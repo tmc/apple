@@ -88,8 +88,12 @@ func NewMPSNNReduceFeatureChannelsAndWeightsMean() MPSNNReduceFeatureChannelsAnd
 	return rv
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsAndWeightsMean instead.
-var NewReduceFeatureChannelsAndWeightsMean = NewMPSNNReduceFeatureChannelsAndWeightsMean
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsMean] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsMean() MPSNNReduceFeatureChannelsAndWeightsMean {
+	return NewMPSNNReduceFeatureChannelsAndWeightsMean()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsAndWeightsMean {
@@ -98,8 +102,12 @@ func NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoder(aDecoder foundation.IN
 	return MPSNNReduceFeatureChannelsAndWeightsMeanFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoder instead.
-var NewReduceFeatureChannelsAndWeightsMeanWithCoder = NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoder
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoder] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsAndWeightsMean {
+	return NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsAndWeightsMean/init(coder:device:)
 func NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
@@ -108,8 +116,12 @@ func NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoderDevice(aDecoder foundat
 	return MPSNNReduceFeatureChannelsAndWeightsMeanFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoderDevice instead.
-var NewReduceFeatureChannelsAndWeightsMeanWithCoderDevice = NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoderDevice
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
+	return NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsAndWeightsMean/init(device:)
 func NewMPSNNReduceFeatureChannelsAndWeightsMeanWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
@@ -118,5 +130,9 @@ func NewMPSNNReduceFeatureChannelsAndWeightsMeanWithDevice(device metal.MTLDevic
 	return MPSNNReduceFeatureChannelsAndWeightsMeanFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsAndWeightsMeanWithDevice instead.
-var NewReduceFeatureChannelsAndWeightsMeanWithDevice = NewMPSNNReduceFeatureChannelsAndWeightsMeanWithDevice
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsMeanWithDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsMeanWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
+	return NewMPSNNReduceFeatureChannelsAndWeightsMeanWithDevice(device)
+}

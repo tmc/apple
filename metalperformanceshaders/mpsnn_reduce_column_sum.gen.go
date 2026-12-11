@@ -88,8 +88,12 @@ func NewMPSNNReduceColumnSum() MPSNNReduceColumnSum {
 	return rv
 }
 
-// Deprecated: use NewMPSNNReduceColumnSum instead.
-var NewReduceColumnSum = NewMPSNNReduceColumnSum
+// Deprecated: Use [NewMPSNNReduceColumnSum] instead.
+//
+//go:fix inline
+func NewReduceColumnSum() MPSNNReduceColumnSum {
+	return NewMPSNNReduceColumnSum()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnSum {
@@ -98,8 +102,12 @@ func NewMPSNNReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceC
 	return MPSNNReduceColumnSumFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceColumnSumWithCoder instead.
-var NewReduceColumnSumWithCoder = NewMPSNNReduceColumnSumWithCoder
+// Deprecated: Use [NewMPSNNReduceColumnSumWithCoder] instead.
+//
+//go:fix inline
+func NewReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnSum {
+	return NewMPSNNReduceColumnSumWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnSum/init(coder:device:)
 func NewMPSNNReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnSum {
@@ -108,8 +116,12 @@ func NewMPSNNReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSNNReduceColumnSumFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceColumnSumWithCoderDevice instead.
-var NewReduceColumnSumWithCoderDevice = NewMPSNNReduceColumnSumWithCoderDevice
+// Deprecated: Use [NewMPSNNReduceColumnSumWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnSum {
+	return NewMPSNNReduceColumnSumWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnSum/init(device:)
 func NewMPSNNReduceColumnSumWithDevice(device metal.MTLDevice) MPSNNReduceColumnSum {
@@ -118,5 +130,9 @@ func NewMPSNNReduceColumnSumWithDevice(device metal.MTLDevice) MPSNNReduceColumn
 	return MPSNNReduceColumnSumFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceColumnSumWithDevice instead.
-var NewReduceColumnSumWithDevice = NewMPSNNReduceColumnSumWithDevice
+// Deprecated: Use [NewMPSNNReduceColumnSumWithDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnSumWithDevice(device metal.MTLDevice) MPSNNReduceColumnSum {
+	return NewMPSNNReduceColumnSumWithDevice(device)
+}

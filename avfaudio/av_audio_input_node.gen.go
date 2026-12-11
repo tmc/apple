@@ -216,14 +216,16 @@ func NewAudioInputNode() AVAudioInputNode {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioInputNode/setManualRenderingInputPCMFormat(_:inputBlock:)
 func (a AVAudioInputNode) SetManualRenderingInputPCMFormatInputBlock(format IAVAudioFormat, block AudioBufferListUint32Handler) bool {
-	_block1, _ := NewAudioBufferListUint32Block(block)
+	_block1, _cleanup1 := NewAudioBufferListUint32Block(block)
+	defer _cleanup1()
 	rv := objc.Send[bool](a.ID, objc.Sel("setManualRenderingInputPCMFormat:inputBlock:"), format, _block1)
 	return rv
 }
 
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioInputNode/setMutedSpeechActivityEventListener(_:)
 func (a AVAudioInputNode) SetMutedSpeechActivityEventListener(listenerBlock AVAudioVoiceProcessingSpeechActivityEventHandler) bool {
-	_block0, _ := NewAVAudioVoiceProcessingSpeechActivityEventBlock(listenerBlock)
+	_block0, _cleanup0 := NewAVAudioVoiceProcessingSpeechActivityEventBlock(listenerBlock)
+	defer _cleanup0()
 	rv := objc.Send[bool](a.ID, objc.Sel("setMutedSpeechActivityEventListener:"), _block0)
 	return rv
 }

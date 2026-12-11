@@ -5,6 +5,7 @@ package vision
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -94,8 +95,12 @@ func NewVNTrackTranslationalImageRegistrationRequest() VNTrackTranslationalImage
 	return rv
 }
 
-// Deprecated: use NewVNTrackTranslationalImageRegistrationRequest instead.
-var NewTrackTranslationalImageRegistrationRequest = NewVNTrackTranslationalImageRegistrationRequest
+// Deprecated: Use [NewVNTrackTranslationalImageRegistrationRequest] instead.
+//
+//go:fix inline
+func NewTrackTranslationalImageRegistrationRequest() VNTrackTranslationalImageRegistrationRequest {
+	return NewVNTrackTranslationalImageRegistrationRequest()
+}
 
 // Creates a new request that tracks the translational registration of two
 // images, with a system callback on completion.
@@ -111,5 +116,38 @@ func NewVNTrackTranslationalImageRegistrationRequestWithCompletionHandler(comple
 	return VNTrackTranslationalImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNTrackTranslationalImageRegistrationRequestWithCompletionHandler instead.
-var NewTrackTranslationalImageRegistrationRequestWithCompletionHandler = NewVNTrackTranslationalImageRegistrationRequestWithCompletionHandler
+// Deprecated: Use [NewVNTrackTranslationalImageRegistrationRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackTranslationalImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackTranslationalImageRegistrationRequest {
+	return NewVNTrackTranslationalImageRegistrationRequestWithCompletionHandler(completionHandler)
+}
+
+// Initializes a video-based request.
+//
+// frameAnalysisSpacing: A [CMTime] value that indicates the duration between analysis operations.
+// Increase this value to reduce the number of frames analyzed on slower
+// devices. Set this argument to [zero] to analyze all frames.
+//
+// completionHandler: A closure that’s invoked after the request has completed its processing.
+// The system invokes the completion handler on the same dispatch queue as the
+// request performs its processing.
+//
+// See: https://developer.apple.com/documentation/Vision/VNStatefulRequest/init(frameAnalysisSpacing:completionHandler:)
+//
+// [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func NewVNTrackTranslationalImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackTranslationalImageRegistrationRequest {
+	_block1, _cleanup1 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup1()
+	instance := getVNTrackTranslationalImageRegistrationRequestClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
+	return VNTrackTranslationalImageRegistrationRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackTranslationalImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackTranslationalImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackTranslationalImageRegistrationRequest {
+	return NewVNTrackTranslationalImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
+}

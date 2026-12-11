@@ -27,12 +27,15 @@ func (e KODExpirationTime) String() string {
 type KODMatch uint32
 
 const (
-	KODMatchAny         KODMatch = 0x1
-	KODMatchBeginsWith  KODMatch = 0x2002
-	KODMatchContains    KODMatch = 0x2004
-	KODMatchEndsWith    KODMatch = 0x2003
-	KODMatchEqualTo     KODMatch = 0x2001
-	KODMatchGreaterThan KODMatch = 0x2006
+	KODMatchAny                 KODMatch = 0x1
+	KODMatchBeginsWith          KODMatch = 0x2002
+	KODMatchContains            KODMatch = 0x2004
+	KODMatchEndsWith            KODMatch = 0x2003
+	KODMatchEqualTo             KODMatch = 0x2001
+	KODMatchGreaterThan         KODMatch = 0x2006
+	KODMatchInsensitiveEndsWith KODMatch = 8451
+	KODMatchInsensitiveEqualTo  KODMatch = 8449
+	KODMatchLessThan            KODMatch = 8199
 	// Deprecated.
 	KODMatchInsensitiveBeginsWith KODMatch = 0x2102
 	// Deprecated.
@@ -53,6 +56,12 @@ func (e KODMatch) String() string {
 		return "KODMatchEqualTo"
 	case KODMatchGreaterThan:
 		return "KODMatchGreaterThan"
+	case KODMatchInsensitiveEndsWith:
+		return "KODMatchInsensitiveEndsWith"
+	case KODMatchInsensitiveEqualTo:
+		return "KODMatchInsensitiveEqualTo"
+	case KODMatchLessThan:
+		return "KODMatchLessThan"
 	case KODMatchInsensitiveBeginsWith:
 		return "KODMatchInsensitiveBeginsWith"
 	case KODMatchInsensitiveContains:
@@ -349,6 +358,19 @@ func (e ODFrameworkErrors) String() string {
 	default:
 		return fmt.Sprintf("ODFrameworkErrors(%d)", e)
 	}
+}
+
+// Error implements the error interface for [ODFrameworkErrors].
+func (e ODFrameworkErrors) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KODErrorSuccess], or e as a Go error otherwise.
+func (e ODFrameworkErrors) Err() error {
+	if e == KODErrorSuccess {
+		return nil
+	}
+	return e
 }
 
 type ODPacketEncryption uint32

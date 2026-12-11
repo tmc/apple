@@ -173,8 +173,12 @@ func NewAUAudioUnitBusArray() AUAudioUnitBusArray {
 	return rv
 }
 
-// Deprecated: use NewAUAudioUnitBusArray instead.
-var NewAudioUnitBusArray = NewAUAudioUnitBusArray
+// Deprecated: Use [NewAUAudioUnitBusArray] instead.
+//
+//go:fix inline
+func NewAudioUnitBusArray() AUAudioUnitBusArray {
+	return NewAUAudioUnitBusArray()
+}
 
 // Initializes an empty bus array.
 //
@@ -193,8 +197,12 @@ func NewAUAudioUnitBusArrayWithAudioUnitBusType(owner IAUAudioUnit, busType AUAu
 	return AUAudioUnitBusArrayFromID(rv)
 }
 
-// Deprecated: use NewAUAudioUnitBusArrayWithAudioUnitBusType instead.
-var NewAudioUnitBusArrayWithAudioUnitBusType = NewAUAudioUnitBusArrayWithAudioUnitBusType
+// Deprecated: Use [NewAUAudioUnitBusArrayWithAudioUnitBusType] instead.
+//
+//go:fix inline
+func NewAudioUnitBusArrayWithAudioUnitBusType(owner IAUAudioUnit, busType AUAudioUnitBusType) AUAudioUnitBusArray {
+	return NewAUAudioUnitBusArrayWithAudioUnitBusType(owner, busType)
+}
 
 // Initializes a bus array by making a copy of the supplied busses.
 //
@@ -215,8 +223,12 @@ func NewAUAudioUnitBusArrayWithAudioUnitBusTypeBusses(owner IAUAudioUnit, busTyp
 	return AUAudioUnitBusArrayFromID(rv)
 }
 
-// Deprecated: use NewAUAudioUnitBusArrayWithAudioUnitBusTypeBusses instead.
-var NewAudioUnitBusArrayWithAudioUnitBusTypeBusses = NewAUAudioUnitBusArrayWithAudioUnitBusTypeBusses
+// Deprecated: Use [NewAUAudioUnitBusArrayWithAudioUnitBusTypeBusses] instead.
+//
+//go:fix inline
+func NewAudioUnitBusArrayWithAudioUnitBusTypeBusses(owner IAUAudioUnit, busType AUAudioUnitBusType, busArray []AUAudioUnitBus) AUAudioUnitBusArray {
+	return NewAUAudioUnitBusArrayWithAudioUnitBusTypeBusses(owner, busType, busArray)
+}
 
 // Initializes an empty bus array.
 //

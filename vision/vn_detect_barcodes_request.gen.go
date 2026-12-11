@@ -119,8 +119,12 @@ func NewVNDetectBarcodesRequest() VNDetectBarcodesRequest {
 	return rv
 }
 
-// Deprecated: use NewVNDetectBarcodesRequest instead.
-var NewDetectBarcodesRequest = NewVNDetectBarcodesRequest
+// Deprecated: Use [NewVNDetectBarcodesRequest] instead.
+//
+//go:fix inline
+func NewDetectBarcodesRequest() VNDetectBarcodesRequest {
+	return NewVNDetectBarcodesRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -141,8 +145,12 @@ func NewVNDetectBarcodesRequestWithCompletionHandler(completionHandler VNRequest
 	return VNDetectBarcodesRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectBarcodesRequestWithCompletionHandler instead.
-var NewDetectBarcodesRequestWithCompletionHandler = NewVNDetectBarcodesRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectBarcodesRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectBarcodesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectBarcodesRequest {
+	return NewVNDetectBarcodesRequestWithCompletionHandler(completionHandler)
+}
 
 // Returns the barcode symbologies that the request supports.
 //

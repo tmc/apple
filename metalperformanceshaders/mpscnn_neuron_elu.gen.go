@@ -92,8 +92,12 @@ func NewMPSCNNNeuronELU() MPSCNNNeuronELU {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuronELU instead.
-var NewCNNNeuronELU = NewMPSCNNNeuronELU
+// Deprecated: Use [NewMPSCNNNeuronELU] instead.
+//
+//go:fix inline
+func NewCNNNeuronELU() MPSCNNNeuronELU {
+	return NewMPSCNNNeuronELU()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNNeuronELUWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronELU {
@@ -102,8 +106,12 @@ func NewMPSCNNNeuronELUWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronELU {
 	return MPSCNNNeuronELUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronELUWithCoder instead.
-var NewCNNNeuronELUWithCoder = NewMPSCNNNeuronELUWithCoder
+// Deprecated: Use [NewMPSCNNNeuronELUWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronELUWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronELU {
+	return NewMPSCNNNeuronELUWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
 func NewMPSCNNNeuronELUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronELU {
@@ -112,8 +120,12 @@ func NewMPSCNNNeuronELUWithCoderDevice(aDecoder foundation.INSCoder, device meta
 	return MPSCNNNeuronELUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronELUWithCoderDevice instead.
-var NewCNNNeuronELUWithCoderDevice = NewMPSCNNNeuronELUWithCoderDevice
+// Deprecated: Use [NewMPSCNNNeuronELUWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronELUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronELU {
+	return NewMPSCNNNeuronELUWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNNeuronELUWithDevice(device metal.MTLDevice) MPSCNNNeuronELU {
@@ -122,8 +134,12 @@ func NewMPSCNNNeuronELUWithDevice(device metal.MTLDevice) MPSCNNNeuronELU {
 	return MPSCNNNeuronELUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronELUWithDevice instead.
-var NewCNNNeuronELUWithDevice = NewMPSCNNNeuronELUWithDevice
+// Deprecated: Use [NewMPSCNNNeuronELUWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronELUWithDevice(device metal.MTLDevice) MPSCNNNeuronELU {
+	return NewMPSCNNNeuronELUWithDevice(device)
+}
 
 // Initializes a parametric ELU neuron filter.
 //
@@ -134,8 +150,12 @@ func NewMPSCNNNeuronELUWithDeviceA(device metal.MTLDevice, a float32) MPSCNNNeur
 	return MPSCNNNeuronELUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronELUWithDeviceA instead.
-var NewCNNNeuronELUWithDeviceA = NewMPSCNNNeuronELUWithDeviceA
+// Deprecated: Use [NewMPSCNNNeuronELUWithDeviceA] instead.
+//
+//go:fix inline
+func NewCNNNeuronELUWithDeviceA(device metal.MTLDevice, a float32) MPSCNNNeuronELU {
+	return NewMPSCNNNeuronELUWithDeviceA(device, a)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
 func NewMPSCNNNeuronELUWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronELU {
@@ -144,5 +164,9 @@ func NewMPSCNNNeuronELUWithDeviceNeuronDescriptor(device metal.MTLDevice, neuron
 	return MPSCNNNeuronELUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronELUWithDeviceNeuronDescriptor instead.
-var NewCNNNeuronELUWithDeviceNeuronDescriptor = NewMPSCNNNeuronELUWithDeviceNeuronDescriptor
+// Deprecated: Use [NewMPSCNNNeuronELUWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronELUWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronELU {
+	return NewMPSCNNNeuronELUWithDeviceNeuronDescriptor(device, neuronDescriptor)
+}

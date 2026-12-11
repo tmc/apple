@@ -5,6 +5,7 @@ package vision
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -56,6 +57,7 @@ func (vc VNObservationClass) Alloc() VNObservation {
 //
 // # Evaluating Observations
 //
+//   - [VNObservation.TimeRange]: The time range of the reported observation.
 //   - [VNObservation.Confidence]: The level of confidence in the observation’s accuracy.
 //
 // See: https://developer.apple.com/documentation/Vision/VNObservation
@@ -81,6 +83,7 @@ func VNObservationFromID(id objc.ID) VNObservation {
 //
 // # Evaluating Observations
 //
+//   - [IVNObservation.TimeRange]: The time range of the reported observation.
 //   - [IVNObservation.Confidence]: The level of confidence in the observation’s accuracy.
 //
 // See: https://developer.apple.com/documentation/Vision/VNObservation
@@ -94,6 +97,8 @@ type IVNObservation interface {
 
 	// Topic: Evaluating Observations
 
+	// The time range of the reported observation.
+	TimeRange() coremedia.CMTimeRange
 	// The level of confidence in the observation’s accuracy.
 	Confidence() VNConfidence
 
@@ -122,8 +127,12 @@ func NewVNObservation() VNObservation {
 	return rv
 }
 
-// Deprecated: use NewVNObservation instead.
-var NewObservation = NewVNObservation
+// Deprecated: Use [NewVNObservation] instead.
+//
+//go:fix inline
+func NewObservation() VNObservation {
+	return NewVNObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNObservationWithCoder(coder foundation.INSCoder) VNObservation {
@@ -132,8 +141,12 @@ func NewVNObservationWithCoder(coder foundation.INSCoder) VNObservation {
 	return VNObservationFromID(rv)
 }
 
-// Deprecated: use NewVNObservationWithCoder instead.
-var NewObservationWithCoder = NewVNObservationWithCoder
+// Deprecated: Use [NewVNObservationWithCoder] instead.
+//
+//go:fix inline
+func NewObservationWithCoder(coder foundation.INSCoder) VNObservation {
+	return NewVNObservationWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func (o VNObservation) InitWithCoder(coder foundation.INSCoder) VNObservation {
@@ -157,8 +170,25 @@ func (o VNObservation) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/Vision/VNObservation/uuid
 func (o VNObservation) Uuid() foundation.NSUUID {
-	rv := objc.Send[foundation.NSUUID](o.ID, objc.Sel("uuid"))
-	return foundation.NSUUID(rv)
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("uuid"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
+}
+
+// The time range of the reported observation.
+//
+// # Discussion
+//
+// When evaluating a sequence of image buffers, use this property to determine
+// each observation’s start time and duration. If a request doesn’t
+// support time ranges, or the time range is unknown, the value of this
+// property is [zero].
+//
+// See: https://developer.apple.com/documentation/Vision/VNObservation/timeRange
+//
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/zero
+func (o VNObservation) TimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](o.ID, objc.Sel("timeRange"))
+	return coremedia.CMTimeRange(rv)
 }
 
 // The level of confidence in the observation’s accuracy.

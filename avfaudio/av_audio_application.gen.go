@@ -188,7 +188,8 @@ func (a AVAudioApplication) SetInputMutedError(muted bool) (bool, error) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioApplication/setInputMuteStateChangeHandler(_:)
 func (a AVAudioApplication) SetInputMuteStateChangeHandlerError(inputMuteHandler func(bool) bool) (bool, error) {
-	_block0, _ := NewBoolBoolBlock(inputMuteHandler)
+	_block0, _cleanup0 := NewBoolBoolBlock(inputMuteHandler)
+	defer _cleanup0()
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("setInputMuteStateChangeHandler:error:"), _block0, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -226,7 +227,8 @@ func (a AVAudioApplication) SetInputMuteStateChangeHandlerError(inputMuteHandler
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioApplication/requestRecordPermission(completionHandler:)
 func (_AVAudioApplicationClass AVAudioApplicationClass) RequestRecordPermissionWithCompletionHandler(response BoolHandler) {
-	_block0, _ := NewBoolBlock(response)
+	_block0, _cleanup0 := NewBoolBlock(response)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_AVAudioApplicationClass.class), objc.Sel("requestRecordPermissionWithCompletionHandler:"), _block0)
 }
 

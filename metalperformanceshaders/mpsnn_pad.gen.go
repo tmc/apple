@@ -124,8 +124,12 @@ func NewMPSNNPad() MPSNNPad {
 	return rv
 }
 
-// Deprecated: use NewMPSNNPad instead.
-var NewPad = NewMPSNNPad
+// Deprecated: Use [NewMPSNNPad] instead.
+//
+//go:fix inline
+func NewPad() MPSNNPad {
+	return NewMPSNNPad()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNPadWithCoder(aDecoder foundation.INSCoder) MPSNNPad {
@@ -134,8 +138,12 @@ func NewMPSNNPadWithCoder(aDecoder foundation.INSCoder) MPSNNPad {
 	return MPSNNPadFromID(rv)
 }
 
-// Deprecated: use NewMPSNNPadWithCoder instead.
-var NewPadWithCoder = NewMPSNNPadWithCoder
+// Deprecated: Use [NewMPSNNPadWithCoder] instead.
+//
+//go:fix inline
+func NewPadWithCoder(aDecoder foundation.INSCoder) MPSNNPad {
+	return NewMPSNNPadWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPad/init(coder:device:)
 func NewMPSNNPadWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNPad {
@@ -144,8 +152,12 @@ func NewMPSNNPadWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDe
 	return MPSNNPadFromID(rv)
 }
 
-// Deprecated: use NewMPSNNPadWithCoderDevice instead.
-var NewPadWithCoderDevice = NewMPSNNPadWithCoderDevice
+// Deprecated: Use [NewMPSNNPadWithCoderDevice] instead.
+//
+//go:fix inline
+func NewPadWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNPad {
+	return NewMPSNNPadWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPad/init(device:)
 func NewMPSNNPadWithDevice(device metal.MTLDevice) MPSNNPad {
@@ -154,8 +166,12 @@ func NewMPSNNPadWithDevice(device metal.MTLDevice) MPSNNPad {
 	return MPSNNPadFromID(rv)
 }
 
-// Deprecated: use NewMPSNNPadWithDevice instead.
-var NewPadWithDevice = NewMPSNNPadWithDevice
+// Deprecated: Use [NewMPSNNPadWithDevice] instead.
+//
+//go:fix inline
+func NewPadWithDevice(device metal.MTLDevice) MPSNNPad {
+	return NewMPSNNPadWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPad/init(device:paddingSizeBefore:paddingSizeAfter:)
 func NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfter(device metal.MTLDevice, paddingSizeBefore MPSImageCoordinate, paddingSizeAfter MPSImageCoordinate) MPSNNPad {
@@ -164,8 +180,12 @@ func NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfter(device metal.MTLDevi
 	return MPSNNPadFromID(rv)
 }
 
-// Deprecated: use NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfter instead.
-var NewPadWithDevicePaddingSizeBeforePaddingSizeAfter = NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfter
+// Deprecated: Use [NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfter] instead.
+//
+//go:fix inline
+func NewPadWithDevicePaddingSizeBeforePaddingSizeAfter(device metal.MTLDevice, paddingSizeBefore MPSImageCoordinate, paddingSizeAfter MPSImageCoordinate) MPSNNPad {
+	return NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfter(device, paddingSizeBefore, paddingSizeAfter)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPad/init(device:paddingSizeBefore:paddingSizeAfter:fillValueArray:)
 func NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfterFillValueArray(device metal.MTLDevice, paddingSizeBefore MPSImageCoordinate, paddingSizeAfter MPSImageCoordinate, fillValueArray foundation.NSData) MPSNNPad {
@@ -174,8 +194,12 @@ func NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfterFillValueArray(device
 	return MPSNNPadFromID(rv)
 }
 
-// Deprecated: use NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfterFillValueArray instead.
-var NewPadWithDevicePaddingSizeBeforePaddingSizeAfterFillValueArray = NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfterFillValueArray
+// Deprecated: Use [NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfterFillValueArray] instead.
+//
+//go:fix inline
+func NewPadWithDevicePaddingSizeBeforePaddingSizeAfterFillValueArray(device metal.MTLDevice, paddingSizeBefore MPSImageCoordinate, paddingSizeAfter MPSImageCoordinate, fillValueArray foundation.NSData) MPSNNPad {
+	return NewMPSNNPadWithDevicePaddingSizeBeforePaddingSizeAfterFillValueArray(device, paddingSizeBefore, paddingSizeAfter, fillValueArray)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPad/init(device:paddingSizeBefore:paddingSizeAfter:)
 func (p MPSNNPad) InitWithDevicePaddingSizeBeforePaddingSizeAfter(device metal.MTLDevice, paddingSizeBefore MPSImageCoordinate, paddingSizeAfter MPSImageCoordinate) MPSNNPad {

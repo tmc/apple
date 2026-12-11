@@ -54,6 +54,8 @@ func (mc MPSMatrixCopyToImageClass) Alloc() MPSMatrixCopyToImage {
 //   - [MPSMatrixCopyToImage.DataLayout]
 //   - [MPSMatrixCopyToImage.SourceMatrixBatchIndex]
 //   - [MPSMatrixCopyToImage.SetSourceMatrixBatchIndex]
+//   - [MPSMatrixCopyToImage.SourceMatrixOrigin]
+//   - [MPSMatrixCopyToImage.SetSourceMatrixOrigin]
 //
 // # Instance Methods
 //
@@ -86,6 +88,8 @@ func MPSMatrixCopyToImageFromID(id objc.ID) MPSMatrixCopyToImage {
 //   - [IMPSMatrixCopyToImage.DataLayout]
 //   - [IMPSMatrixCopyToImage.SourceMatrixBatchIndex]
 //   - [IMPSMatrixCopyToImage.SetSourceMatrixBatchIndex]
+//   - [IMPSMatrixCopyToImage.SourceMatrixOrigin]
+//   - [IMPSMatrixCopyToImage.SetSourceMatrixOrigin]
 //
 // # Instance Methods
 //
@@ -105,6 +109,8 @@ type IMPSMatrixCopyToImage interface {
 	DataLayout() MPSDataLayout
 	SourceMatrixBatchIndex() uint
 	SetSourceMatrixBatchIndex(value uint)
+	SourceMatrixOrigin() metal.MTLOrigin
+	SetSourceMatrixOrigin(value metal.MTLOrigin)
 
 	// Topic: Instance Methods
 
@@ -131,8 +137,12 @@ func NewMPSMatrixCopyToImage() MPSMatrixCopyToImage {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixCopyToImage instead.
-var NewMatrixCopyToImage = NewMPSMatrixCopyToImage
+// Deprecated: Use [NewMPSMatrixCopyToImage] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImage() MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImage()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixCopyToImageWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopyToImage {
@@ -141,8 +151,12 @@ func NewMPSMatrixCopyToImageWithCoder(aDecoder foundation.INSCoder) MPSMatrixCop
 	return MPSMatrixCopyToImageFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixCopyToImageWithCoder instead.
-var NewMatrixCopyToImageWithCoder = NewMPSMatrixCopyToImageWithCoder
+// Deprecated: Use [NewMPSMatrixCopyToImageWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImageWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImageWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyToImage/init(coder:device:)
 func NewMPSMatrixCopyToImageWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopyToImage {
@@ -151,8 +165,12 @@ func NewMPSMatrixCopyToImageWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSMatrixCopyToImageFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixCopyToImageWithCoderDevice instead.
-var NewMatrixCopyToImageWithCoderDevice = NewMPSMatrixCopyToImageWithCoderDevice
+// Deprecated: Use [NewMPSMatrixCopyToImageWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImageWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImageWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -175,8 +193,12 @@ func NewMPSMatrixCopyToImageWithDevice(device metal.MTLDevice) MPSMatrixCopyToIm
 	return MPSMatrixCopyToImageFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixCopyToImageWithDevice instead.
-var NewMatrixCopyToImageWithDevice = NewMPSMatrixCopyToImageWithDevice
+// Deprecated: Use [NewMPSMatrixCopyToImageWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImageWithDevice(device metal.MTLDevice) MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImageWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyToImage/init(device:dataLayout:)
 func NewMPSMatrixCopyToImageWithDeviceDataLayout(device metal.MTLDevice, dataLayout MPSDataLayout) MPSMatrixCopyToImage {
@@ -185,8 +207,12 @@ func NewMPSMatrixCopyToImageWithDeviceDataLayout(device metal.MTLDevice, dataLay
 	return MPSMatrixCopyToImageFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixCopyToImageWithDeviceDataLayout instead.
-var NewMatrixCopyToImageWithDeviceDataLayout = NewMPSMatrixCopyToImageWithDeviceDataLayout
+// Deprecated: Use [NewMPSMatrixCopyToImageWithDeviceDataLayout] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImageWithDeviceDataLayout(device metal.MTLDevice, dataLayout MPSDataLayout) MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImageWithDeviceDataLayout(device, dataLayout)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyToImage/init(device:dataLayout:)
 func (m MPSMatrixCopyToImage) InitWithDeviceDataLayout(device metal.MTLDevice, dataLayout MPSDataLayout) MPSMatrixCopyToImage {
@@ -217,4 +243,13 @@ func (m MPSMatrixCopyToImage) SourceMatrixBatchIndex() uint {
 }
 func (m MPSMatrixCopyToImage) SetSourceMatrixBatchIndex(value uint) {
 	objc.Send[struct{}](m.ID, objc.Sel("setSourceMatrixBatchIndex:"), value)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyToImage/sourceMatrixOrigin
+func (m MPSMatrixCopyToImage) SourceMatrixOrigin() metal.MTLOrigin {
+	rv := objc.Send[metal.MTLOrigin](m.ID, objc.Sel("sourceMatrixOrigin"))
+	return metal.MTLOrigin(rv)
+}
+func (m MPSMatrixCopyToImage) SetSourceMatrixOrigin(value metal.MTLOrigin) {
+	objc.Send[struct{}](m.ID, objc.Sel("setSourceMatrixOrigin:"), value)
 }

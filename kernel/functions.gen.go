@@ -1350,6 +1350,31 @@ func Clock_set_time(clock_ctrl Clock_ctrl_t, new_time Mach_timespec_t) Kern_retu
 	return result
 }
 
+var _clock_sleep_trapSymbol uintptr
+var _clock_sleep_trapErr error
+
+// TryClock_sleep_trap is like [Clock_sleep_trap] but returns an error
+// instead of panicking if clock_sleep_trap is unavailable at run time.
+func TryClock_sleep_trap(clock_name Mach_port_name_t, sleep_type Sleep_type_t, sleep_sec int32, sleep_nsec int32, wakeup_time *Mach_timespec_t) (Kern_return_t, error) {
+	if _clock_sleep_trapSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("clock_sleep_trap", "", _clock_sleep_trapErr)
+	}
+	_r1 := appleffi.Call5(_clock_sleep_trapSymbol, uintptr(clock_name), uintptr(sleep_type), uintptr(sleep_sec), uintptr(sleep_nsec), uintptr(unsafe.Pointer(wakeup_time)))
+	return Kern_return_t(_r1), nil
+}
+
+// Clock_sleep_trap.
+//
+// It panics if clock_sleep_trap is unavailable at run time;
+// use [TryClock_sleep_trap] to get an error instead.
+func Clock_sleep_trap(clock_name Mach_port_name_t, sleep_type Sleep_type_t, sleep_sec int32, sleep_nsec int32, wakeup_time *Mach_timespec_t) Kern_return_t {
+	result, callErr := TryClock_sleep_trap(clock_name, sleep_type, sleep_sec, sleep_nsec, wakeup_time)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _copysignSymbol uintptr
 var _copysignErr error
 
@@ -1626,6 +1651,31 @@ func TryCosl(arg0 float64) (float64, error) {
 // See: https://developer.apple.com/documentation/kernel/1557255-cosl
 func Cosl(arg0 float64) float64 {
 	result, callErr := TryCosl(arg0)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _debug_control_port_for_pidSymbol uintptr
+var _debug_control_port_for_pidErr error
+
+// TryDebug_control_port_for_pid is like [Debug_control_port_for_pid] but returns an error
+// instead of panicking if debug_control_port_for_pid is unavailable at run time.
+func TryDebug_control_port_for_pid(target_tport Mach_port_name_t, pid int32, t *Mach_port_name_t) (Kern_return_t, error) {
+	if _debug_control_port_for_pidSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("debug_control_port_for_pid", "", _debug_control_port_for_pidErr)
+	}
+	_r1 := appleffi.Call3(_debug_control_port_for_pidSymbol, uintptr(target_tport), uintptr(pid), uintptr(unsafe.Pointer(t)))
+	return Kern_return_t(_r1), nil
+}
+
+// Debug_control_port_for_pid.
+//
+// It panics if debug_control_port_for_pid is unavailable at run time;
+// use [TryDebug_control_port_for_pid] to get an error instead.
+func Debug_control_port_for_pid(target_tport Mach_port_name_t, pid int32, t *Mach_port_name_t) Kern_return_t {
+	result, callErr := TryDebug_control_port_for_pid(target_tport, pid, t)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2378,7 +2428,7 @@ var _ffsErr error
 
 // TryFfs is like [Ffs] but returns an error
 // instead of panicking if ffs is unavailable at run time.
-func TryFfs(arg0 uint32) (int32, error) {
+func TryFfs(arg0 int32) (int32, error) {
 	if _ffsSymbol == 0 {
 		return 0, symbolCallError("ffs", "10.0", _ffsErr)
 	}
@@ -2394,7 +2444,7 @@ func TryFfs(arg0 uint32) (int32, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/kernel/1441046-ffs
-func Ffs(arg0 uint32) int32 {
+func Ffs(arg0 int32) int32 {
 	result, callErr := TryFfs(arg0)
 	if callErr != nil {
 		panic(callErr)
@@ -2407,7 +2457,7 @@ var _ffsllErr error
 
 // TryFfsll is like [Ffsll] but returns an error
 // instead of panicking if ffsll is unavailable at run time.
-func TryFfsll(arg0 uint64) (int32, error) {
+func TryFfsll(arg0 int64) (int32, error) {
 	if _ffsllSymbol == 0 {
 		return 0, symbolCallError("ffsll", "10.13", _ffsllErr)
 	}
@@ -2423,7 +2473,7 @@ func TryFfsll(arg0 uint64) (int32, error) {
 // Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/kernel/2869615-ffsll
-func Ffsll(arg0 uint64) int32 {
+func Ffsll(arg0 int64) int32 {
 	result, callErr := TryFfsll(arg0)
 	if callErr != nil {
 		panic(callErr)
@@ -2529,7 +2579,7 @@ var _flsErr error
 
 // TryFls is like [Fls] but returns an error
 // instead of panicking if fls is unavailable at run time.
-func TryFls(arg0 uint32) (int32, error) {
+func TryFls(arg0 int32) (int32, error) {
 	if _flsSymbol == 0 {
 		return 0, symbolCallError("fls", "10.13", _flsErr)
 	}
@@ -2545,7 +2595,7 @@ func TryFls(arg0 uint32) (int32, error) {
 // Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/kernel/2869617-fls
-func Fls(arg0 uint32) int32 {
+func Fls(arg0 int32) int32 {
 	result, callErr := TryFls(arg0)
 	if callErr != nil {
 		panic(callErr)
@@ -2558,7 +2608,7 @@ var _flsllErr error
 
 // TryFlsll is like [Flsll] but returns an error
 // instead of panicking if flsll is unavailable at run time.
-func TryFlsll(arg0 uint64) (int32, error) {
+func TryFlsll(arg0 int64) (int32, error) {
 	if _flsllSymbol == 0 {
 		return 0, symbolCallError("flsll", "10.13", _flsllErr)
 	}
@@ -2574,7 +2624,7 @@ func TryFlsll(arg0 uint64) (int32, error) {
 // Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/kernel/2869614-flsll
-func Flsll(arg0 uint64) int32 {
+func Flsll(arg0 int64) int32 {
 	result, callErr := TryFlsll(arg0)
 	if callErr != nil {
 		panic(callErr)
@@ -3108,6 +3158,30 @@ func Host_create_mach_voucher(host Host_t, recipes Mach_voucher_attr_raw_recipe_
 	return result
 }
 
+var _host_create_mach_voucher_trap func(host Mach_port_name_t, recipes Mach_voucher_attr_raw_recipe_array_t, recipes_size int32, voucher *Mach_port_name_t) Kern_return_t
+var _host_create_mach_voucher_trapErr error
+
+// TryHost_create_mach_voucher_trap is like [Host_create_mach_voucher_trap] but returns an error
+// instead of panicking if host_create_mach_voucher_trap is unavailable at run time.
+func TryHost_create_mach_voucher_trap(host Mach_port_name_t, recipes Mach_voucher_attr_raw_recipe_array_t, recipes_size int32, voucher *Mach_port_name_t) (Kern_return_t, error) {
+	if _host_create_mach_voucher_trap == nil {
+		return *new(Kern_return_t), symbolCallError("host_create_mach_voucher_trap", "", _host_create_mach_voucher_trapErr)
+	}
+	return _host_create_mach_voucher_trap(host, recipes, recipes_size, voucher), nil
+}
+
+// Host_create_mach_voucher_trap.
+//
+// It panics if host_create_mach_voucher_trap is unavailable at run time;
+// use [TryHost_create_mach_voucher_trap] to get an error instead.
+func Host_create_mach_voucher_trap(host Mach_port_name_t, recipes Mach_voucher_attr_raw_recipe_array_t, recipes_size int32, voucher *Mach_port_name_t) Kern_return_t {
+	result, callErr := TryHost_create_mach_voucher_trap(host, recipes, recipes_size, voucher)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _host_default_memory_managerSymbol uintptr
 var _host_default_memory_managerErr error
 
@@ -3436,7 +3510,14 @@ func TryHost_page_size(host Host_t, out_page_size *Vm_size_t) (Kern_return_t, er
 	if _host_page_sizeSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("host_page_size", "10.0", _host_page_sizeErr)
 	}
-	_r1 := appleffi.Call2(_host_page_sizeSymbol, uintptr(host), uintptr(unsafe.Pointer(out_page_size)))
+	if out_page_size == nil {
+		_r1 := appleffi.Call2(_host_page_sizeSymbol, uintptr(host), 0)
+		return Kern_return_t(_r1), nil
+	}
+	_r1, _out := appleffi.CallOut2(_host_page_sizeSymbol, uintptr(host))
+	if _r1 == 0 || _out != 0 {
+		*out_page_size = Vm_size_t(_out)
+	}
 	return Kern_return_t(_r1), nil
 }
 
@@ -3711,6 +3792,62 @@ func TryHost_request_notification(host Host_t, notify_type Host_flavor_t, notify
 // See: https://developer.apple.com/documentation/kernel/1502649-host_request_notification
 func Host_request_notification(host Host_t, notify_type Host_flavor_t, notify_port uint32) Kern_return_t {
 	result, callErr := TryHost_request_notification(host, notify_type, notify_port)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _host_security_create_task_token func(host_security Host_security_t, parent_task Task_t, sec_token Security_token_t, audit_token struct{ Val [8]uint32 }, host Host_t, ledgers Ledger_array_t, ledgersCnt Mach_msg_type_number_t, inherit_memory Boolean_t, child_task *Task_t) Kern_return_t
+var _host_security_create_task_tokenErr error
+
+// TryHost_security_create_task_token is like [Host_security_create_task_token] but returns an error
+// instead of panicking if host_security_create_task_token is unavailable at run time.
+func TryHost_security_create_task_token(host_security Host_security_t, parent_task Task_t, sec_token Security_token_t, audit_token struct{ Val [8]uint32 }, host Host_t, ledgers Ledger_array_t, ledgersCnt Mach_msg_type_number_t, inherit_memory Boolean_t, child_task *Task_t) (Kern_return_t, error) {
+	if _host_security_create_task_token == nil {
+		return *new(Kern_return_t), symbolCallError("host_security_create_task_token", "10.0", _host_security_create_task_tokenErr)
+	}
+	return _host_security_create_task_token(host_security, parent_task, sec_token, audit_token, host, ledgers, ledgersCnt, inherit_memory, child_task), nil
+}
+
+// Host_security_create_task_token.
+//
+// It panics if host_security_create_task_token is unavailable at run time;
+// use [TryHost_security_create_task_token] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// See: https://developer.apple.com/documentation/kernel/1437156-host_security_create_task_token
+func Host_security_create_task_token(host_security Host_security_t, parent_task Task_t, sec_token Security_token_t, audit_token struct{ Val [8]uint32 }, host Host_t, ledgers Ledger_array_t, ledgersCnt Mach_msg_type_number_t, inherit_memory Boolean_t, child_task *Task_t) Kern_return_t {
+	result, callErr := TryHost_security_create_task_token(host_security, parent_task, sec_token, audit_token, host, ledgers, ledgersCnt, inherit_memory, child_task)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _host_security_set_task_token func(host_security Host_security_t, target_task Task_t, sec_token Security_token_t, audit_token struct{ Val [8]uint32 }, host Host_t) Kern_return_t
+var _host_security_set_task_tokenErr error
+
+// TryHost_security_set_task_token is like [Host_security_set_task_token] but returns an error
+// instead of panicking if host_security_set_task_token is unavailable at run time.
+func TryHost_security_set_task_token(host_security Host_security_t, target_task Task_t, sec_token Security_token_t, audit_token struct{ Val [8]uint32 }, host Host_t) (Kern_return_t, error) {
+	if _host_security_set_task_token == nil {
+		return *new(Kern_return_t), symbolCallError("host_security_set_task_token", "10.0", _host_security_set_task_tokenErr)
+	}
+	return _host_security_set_task_token(host_security, target_task, sec_token, audit_token, host), nil
+}
+
+// Host_security_set_task_token.
+//
+// It panics if host_security_set_task_token is unavailable at run time;
+// use [TryHost_security_set_task_token] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// See: https://developer.apple.com/documentation/kernel/1437135-host_security_set_task_token
+func Host_security_set_task_token(host_security Host_security_t, target_task Task_t, sec_token Security_token_t, audit_token struct{ Val [8]uint32 }, host Host_t) Kern_return_t {
+	result, callErr := TryHost_security_set_task_token(host_security, target_task, sec_token, audit_token, host)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4517,6 +4654,31 @@ func Kdebug_using_continuous_time() bool {
 	return result
 }
 
+var _keventFuncSymbol uintptr
+var _keventFuncErr error
+
+// TryKeventFunc is like [KeventFunc] but returns an error
+// instead of panicking if kevent is unavailable at run time.
+func TryKeventFunc(kq int32, changelist uintptr, nchanges int32, eventlist uintptr, nevents int32, timeout uintptr) (int32, error) {
+	if _keventFuncSymbol == 0 {
+		return 0, symbolCallError("kevent", "", _keventFuncErr)
+	}
+	_r1 := appleffi.Call6(_keventFuncSymbol, uintptr(kq), changelist, uintptr(nchanges), eventlist, uintptr(nevents), timeout)
+	return int32(_r1), nil
+}
+
+// KeventFunc.
+//
+// It panics if kevent is unavailable at run time;
+// use [TryKeventFunc] to get an error instead.
+func KeventFunc(kq int32, changelist uintptr, nchanges int32, eventlist uintptr, nevents int32, timeout uintptr) int32 {
+	result, callErr := TryKeventFunc(kq, changelist, nchanges, eventlist, nevents, timeout)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _kevent64Symbol uintptr
 var _kevent64Err error
 
@@ -4530,7 +4692,7 @@ func TryKevent64(kq int32, changelist uintptr, nchanges int32, eventlist uintptr
 	return int32(_r1), nil
 }
 
-// Kevent64 registers changes to a kernel event queue and waits for pending events.
+// Kevent64.
 //
 // It panics if kevent64 is unavailable at run time;
 // use [TryKevent64] to get an error instead.
@@ -4727,7 +4889,7 @@ func TryKqueue() (int32, error) {
 	return int32(_r1), nil
 }
 
-// Kqueue creates a kernel event queue and returns a descriptor for it.
+// Kqueue.
 //
 // It panics if kqueue is unavailable at run time;
 // use [TryKqueue] to get an error instead.
@@ -5908,6 +6070,56 @@ func Mach_continuous_time() uint64 {
 	return result
 }
 
+var _mach_generate_activity_idSymbol uintptr
+var _mach_generate_activity_idErr error
+
+// TryMach_generate_activity_id is like [Mach_generate_activity_id] but returns an error
+// instead of panicking if mach_generate_activity_id is unavailable at run time.
+func TryMach_generate_activity_id(target Mach_port_name_t, count int32, activity_id *uint64) (Kern_return_t, error) {
+	if _mach_generate_activity_idSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("mach_generate_activity_id", "", _mach_generate_activity_idErr)
+	}
+	_r1 := appleffi.Call3(_mach_generate_activity_idSymbol, uintptr(target), uintptr(count), uintptr(unsafe.Pointer(activity_id)))
+	return Kern_return_t(_r1), nil
+}
+
+// Mach_generate_activity_id.
+//
+// It panics if mach_generate_activity_id is unavailable at run time;
+// use [TryMach_generate_activity_id] to get an error instead.
+func Mach_generate_activity_id(target Mach_port_name_t, count int32, activity_id *uint64) Kern_return_t {
+	result, callErr := TryMach_generate_activity_id(target, count, activity_id)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _mach_host_selfSymbol uintptr
+var _mach_host_selfErr error
+
+// TryMach_host_self is like [Mach_host_self] but returns an error
+// instead of panicking if mach_host_self is unavailable at run time.
+func TryMach_host_self() (uint32, error) {
+	if _mach_host_selfSymbol == 0 {
+		return 0, symbolCallError("mach_host_self", "", _mach_host_selfErr)
+	}
+	_r1 := appleffi.Call0(_mach_host_selfSymbol)
+	return uint32(_r1), nil
+}
+
+// Mach_host_self.
+//
+// It panics if mach_host_self is unavailable at run time;
+// use [TryMach_host_self] to get an error instead.
+func Mach_host_self() uint32 {
+	result, callErr := TryMach_host_self()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _mach_make_memory_entrySymbol uintptr
 var _mach_make_memory_entryErr error
 
@@ -6153,7 +6365,7 @@ func TryMach_msg(msg unsafe.Pointer, option Mach_msg_option_t, send_size Mach_ms
 	return Mach_msg_return_t(_r1), nil
 }
 
-// Mach_msg sends and receives a Mach message, according to the option bits.
+// Mach_msg.
 //
 // It panics if mach_msg is unavailable at run time;
 // use [TryMach_msg] to get an error instead.
@@ -6221,7 +6433,14 @@ func TryMach_port_allocate(task Ipc_space_t, right Mach_port_right_t, name *Mach
 	if _mach_port_allocateSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_port_allocate", "10.0", _mach_port_allocateErr)
 	}
-	_r1 := appleffi.Call3(_mach_port_allocateSymbol, uintptr(task), uintptr(right), uintptr(unsafe.Pointer(name)))
+	if name == nil {
+		_r1 := appleffi.Call3(_mach_port_allocateSymbol, uintptr(task), uintptr(right), 0)
+		return Kern_return_t(_r1), nil
+	}
+	_r1, _out := appleffi.CallOut3(_mach_port_allocateSymbol, uintptr(task), uintptr(right))
+	if _r1 == 0 || _out != 0 {
+		*name = Mach_port_name_t(uint32(_out))
+	}
 	return Kern_return_t(_r1), nil
 }
 
@@ -6598,7 +6817,14 @@ func TryMach_port_get_context(task Ipc_space_read_t, name Mach_port_name_t, cont
 	if _mach_port_get_contextSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_port_get_context", "10.6", _mach_port_get_contextErr)
 	}
-	_r1 := appleffi.Call3(_mach_port_get_contextSymbol, uintptr(task), uintptr(name), uintptr(unsafe.Pointer(context)))
+	if context == nil {
+		_r1 := appleffi.Call3(_mach_port_get_contextSymbol, uintptr(task), uintptr(name), 0)
+		return Kern_return_t(_r1), nil
+	}
+	_r1, _out := appleffi.CallOut3(_mach_port_get_contextSymbol, uintptr(task), uintptr(name))
+	if _r1 == 0 || _out != 0 {
+		*context = Mach_vm_address_t(_out)
+	}
 	return Kern_return_t(_r1), nil
 }
 
@@ -6627,7 +6853,14 @@ func TryMach_port_get_refs(task Ipc_space_t, name Mach_port_name_t, right Mach_p
 	if _mach_port_get_refsSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_port_get_refs", "10.0", _mach_port_get_refsErr)
 	}
-	_r1 := appleffi.Call4(_mach_port_get_refsSymbol, uintptr(task), uintptr(name), uintptr(right), uintptr(unsafe.Pointer(refs)))
+	if refs == nil {
+		_r1 := appleffi.Call4(_mach_port_get_refsSymbol, uintptr(task), uintptr(name), uintptr(right), 0)
+		return Kern_return_t(_r1), nil
+	}
+	_r1, _out := appleffi.CallOut4(_mach_port_get_refsSymbol, uintptr(task), uintptr(name), uintptr(right))
+	if _r1 == 0 || _out != 0 {
+		*refs = Mach_port_urefs_t(uint32(_out))
+	}
 	return Kern_return_t(_r1), nil
 }
 
@@ -7352,7 +7585,14 @@ func TryMach_port_type(task Ipc_space_t, name Mach_port_name_t, ptype *Mach_port
 	if _mach_port_typeSymbol == 0 {
 		return *new(Kern_return_t), symbolCallError("mach_port_type", "10.0", _mach_port_typeErr)
 	}
-	_r1 := appleffi.Call3(_mach_port_typeSymbol, uintptr(task), uintptr(name), uintptr(unsafe.Pointer(ptype)))
+	if ptype == nil {
+		_r1 := appleffi.Call3(_mach_port_typeSymbol, uintptr(task), uintptr(name), 0)
+		return Kern_return_t(_r1), nil
+	}
+	_r1, _out := appleffi.CallOut3(_mach_port_typeSymbol, uintptr(task), uintptr(name))
+	if _r1 == 0 || _out != 0 {
+		*ptype = Mach_port_type_t(uint32(_out))
+	}
 	return Kern_return_t(_r1), nil
 }
 
@@ -7406,12 +7646,12 @@ var _mach_task_is_selfErr error
 
 // TryMach_task_is_self is like [Mach_task_is_self] but returns an error
 // instead of panicking if mach_task_is_self is unavailable at run time.
-func TryMach_task_is_self(task Task_name_t, is_self *Boolean_t) (Kern_return_t, error) {
+func TryMach_task_is_self(task Task_name_t) (Boolean_t, error) {
 	if _mach_task_is_selfSymbol == 0 {
-		return *new(Kern_return_t), symbolCallError("mach_task_is_self", "11.3", _mach_task_is_selfErr)
+		return *new(Boolean_t), symbolCallError("mach_task_is_self", "11.3", _mach_task_is_selfErr)
 	}
-	_r1 := appleffi.Call2(_mach_task_is_selfSymbol, uintptr(task), uintptr(unsafe.Pointer(is_self)))
-	return Kern_return_t(_r1), nil
+	_r1 := appleffi.Call1(_mach_task_is_selfSymbol, uintptr(task))
+	return Boolean_t(_r1), nil
 }
 
 // Mach_task_is_self.
@@ -7422,8 +7662,8 @@ func TryMach_task_is_self(task Task_name_t, is_self *Boolean_t) (Kern_return_t, 
 // Introduced in macOS 11.3.
 //
 // See: https://developer.apple.com/documentation/kernel/3727993-mach_task_is_self
-func Mach_task_is_self(task Task_name_t, is_self *Boolean_t) Kern_return_t {
-	result, callErr := TryMach_task_is_self(task, is_self)
+func Mach_task_is_self(task Task_name_t) Boolean_t {
+	result, callErr := TryMach_task_is_self(task)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7449,6 +7689,31 @@ func TryMach_task_self() (uint32, error) {
 // use [TryMach_task_self] to get an error instead.
 func Mach_task_self() uint32 {
 	result, callErr := TryMach_task_self()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _mach_thread_selfSymbol uintptr
+var _mach_thread_selfErr error
+
+// TryMach_thread_self is like [Mach_thread_self] but returns an error
+// instead of panicking if mach_thread_self is unavailable at run time.
+func TryMach_thread_self() (uint32, error) {
+	if _mach_thread_selfSymbol == 0 {
+		return 0, symbolCallError("mach_thread_self", "", _mach_thread_selfErr)
+	}
+	_r1 := appleffi.Call0(_mach_thread_selfSymbol)
+	return uint32(_r1), nil
+}
+
+// Mach_thread_self.
+//
+// It panics if mach_thread_self is unavailable at run time;
+// use [TryMach_thread_self] to get an error instead.
+func Mach_thread_self() uint32 {
+	result, callErr := TryMach_thread_self()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8051,6 +8316,31 @@ func Mach_vm_read_overwrite(target_task Vm_map_read_t, address Mach_vm_address_t
 	return result
 }
 
+var _mach_vm_reclaim_update_kernel_accounting_trapSymbol uintptr
+var _mach_vm_reclaim_update_kernel_accounting_trapErr error
+
+// TryMach_vm_reclaim_update_kernel_accounting_trap is like [Mach_vm_reclaim_update_kernel_accounting_trap] but returns an error
+// instead of panicking if mach_vm_reclaim_update_kernel_accounting_trap is unavailable at run time.
+func TryMach_vm_reclaim_update_kernel_accounting_trap(target_tport Mach_port_name_t, bytes_reclaimed *uint64, next_deadline *uint64) (Mach_error_t, error) {
+	if _mach_vm_reclaim_update_kernel_accounting_trapSymbol == 0 {
+		return *new(Mach_error_t), symbolCallError("mach_vm_reclaim_update_kernel_accounting_trap", "", _mach_vm_reclaim_update_kernel_accounting_trapErr)
+	}
+	_r1 := appleffi.Call3(_mach_vm_reclaim_update_kernel_accounting_trapSymbol, uintptr(target_tport), uintptr(unsafe.Pointer(bytes_reclaimed)), uintptr(unsafe.Pointer(next_deadline)))
+	return Mach_error_t(_r1), nil
+}
+
+// Mach_vm_reclaim_update_kernel_accounting_trap.
+//
+// It panics if mach_vm_reclaim_update_kernel_accounting_trap is unavailable at run time;
+// use [TryMach_vm_reclaim_update_kernel_accounting_trap] to get an error instead.
+func Mach_vm_reclaim_update_kernel_accounting_trap(target_tport Mach_port_name_t, bytes_reclaimed *uint64, next_deadline *uint64) Mach_error_t {
+	result, callErr := TryMach_vm_reclaim_update_kernel_accounting_trap(target_tport, bytes_reclaimed, next_deadline)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _mach_vm_regionSymbol uintptr
 var _mach_vm_regionErr error
 
@@ -8300,6 +8590,31 @@ func Mach_voucher_attr_command(voucher Ipc_voucher_t, key Mach_voucher_attr_key_
 	return result
 }
 
+var _mach_voucher_deallocateSymbol uintptr
+var _mach_voucher_deallocateErr error
+
+// TryMach_voucher_deallocate is like [Mach_voucher_deallocate] but returns an error
+// instead of panicking if mach_voucher_deallocate is unavailable at run time.
+func TryMach_voucher_deallocate(voucher Mach_port_name_t) (Kern_return_t, error) {
+	if _mach_voucher_deallocateSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("mach_voucher_deallocate", "", _mach_voucher_deallocateErr)
+	}
+	_r1 := appleffi.Call1(_mach_voucher_deallocateSymbol, uintptr(voucher))
+	return Kern_return_t(_r1), nil
+}
+
+// Mach_voucher_deallocate.
+//
+// It panics if mach_voucher_deallocate is unavailable at run time;
+// use [TryMach_voucher_deallocate] to get an error instead.
+func Mach_voucher_deallocate(voucher Mach_port_name_t) Kern_return_t {
+	result, callErr := TryMach_voucher_deallocate(voucher)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _mach_voucher_debug_info func(task Ipc_space_read_t, voucher_name Mach_port_name_t, recipes Mach_voucher_attr_raw_recipe_array_t, recipesCnt *Mach_msg_type_number_t) Kern_return_t
 var _mach_voucher_debug_infoErr error
 
@@ -8408,6 +8723,31 @@ func TryMach_voucher_extract_attr_recipe(voucher Ipc_voucher_t, key Mach_voucher
 // See: https://developer.apple.com/documentation/kernel/1410137-mach_voucher_extract_attr_recipe
 func Mach_voucher_extract_attr_recipe(voucher Ipc_voucher_t, key Mach_voucher_attr_key_t, recipe Mach_voucher_attr_raw_recipe_t, recipeCnt *Mach_msg_type_number_t) Kern_return_t {
 	result, callErr := TryMach_voucher_extract_attr_recipe(voucher, key, recipe, recipeCnt)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _mach_voucher_extract_attr_recipe_trapSymbol uintptr
+var _mach_voucher_extract_attr_recipe_trapErr error
+
+// TryMach_voucher_extract_attr_recipe_trap is like [Mach_voucher_extract_attr_recipe_trap] but returns an error
+// instead of panicking if mach_voucher_extract_attr_recipe_trap is unavailable at run time.
+func TryMach_voucher_extract_attr_recipe_trap(voucher_name Mach_port_name_t, key Mach_voucher_attr_key_t, recipe Mach_voucher_attr_raw_recipe_t, recipe_size *Mach_msg_type_number_t) (Kern_return_t, error) {
+	if _mach_voucher_extract_attr_recipe_trapSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("mach_voucher_extract_attr_recipe_trap", "", _mach_voucher_extract_attr_recipe_trapErr)
+	}
+	_r1 := appleffi.Call4(_mach_voucher_extract_attr_recipe_trapSymbol, uintptr(voucher_name), uintptr(key), uintptr(unsafe.Pointer(recipe)), uintptr(unsafe.Pointer(recipe_size)))
+	return Kern_return_t(_r1), nil
+}
+
+// Mach_voucher_extract_attr_recipe_trap.
+//
+// It panics if mach_voucher_extract_attr_recipe_trap is unavailable at run time;
+// use [TryMach_voucher_extract_attr_recipe_trap] to get an error instead.
+func Mach_voucher_extract_attr_recipe_trap(voucher_name Mach_port_name_t, key Mach_voucher_attr_key_t, recipe Mach_voucher_attr_raw_recipe_t, recipe_size *Mach_msg_type_number_t) Kern_return_t {
+	result, callErr := TryMach_voucher_extract_attr_recipe_trap(voucher_name, key, recipe, recipe_size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8586,6 +8926,131 @@ func Mach_zone_info_for_zone(host Host_priv_t, name Mach_zone_name_t, info *Mach
 	return result
 }
 
+var _macx_backing_store_recoverySymbol uintptr
+var _macx_backing_store_recoveryErr error
+
+// TryMacx_backing_store_recovery is like [Macx_backing_store_recovery] but returns an error
+// instead of panicking if macx_backing_store_recovery is unavailable at run time.
+func TryMacx_backing_store_recovery(pid int32) (Kern_return_t, error) {
+	if _macx_backing_store_recoverySymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("macx_backing_store_recovery", "", _macx_backing_store_recoveryErr)
+	}
+	_r1 := appleffi.Call1(_macx_backing_store_recoverySymbol, uintptr(pid))
+	return Kern_return_t(_r1), nil
+}
+
+// Macx_backing_store_recovery.
+//
+// It panics if macx_backing_store_recovery is unavailable at run time;
+// use [TryMacx_backing_store_recovery] to get an error instead.
+func Macx_backing_store_recovery(pid int32) Kern_return_t {
+	result, callErr := TryMacx_backing_store_recovery(pid)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _macx_backing_store_suspendSymbol uintptr
+var _macx_backing_store_suspendErr error
+
+// TryMacx_backing_store_suspend is like [Macx_backing_store_suspend] but returns an error
+// instead of panicking if macx_backing_store_suspend is unavailable at run time.
+func TryMacx_backing_store_suspend(suspend Boolean_t) (Kern_return_t, error) {
+	if _macx_backing_store_suspendSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("macx_backing_store_suspend", "", _macx_backing_store_suspendErr)
+	}
+	_r1 := appleffi.Call1(_macx_backing_store_suspendSymbol, uintptr(suspend))
+	return Kern_return_t(_r1), nil
+}
+
+// Macx_backing_store_suspend.
+//
+// It panics if macx_backing_store_suspend is unavailable at run time;
+// use [TryMacx_backing_store_suspend] to get an error instead.
+func Macx_backing_store_suspend(suspend Boolean_t) Kern_return_t {
+	result, callErr := TryMacx_backing_store_suspend(suspend)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _macx_swapoffSymbol uintptr
+var _macx_swapoffErr error
+
+// TryMacx_swapoff is like [Macx_swapoff] but returns an error
+// instead of panicking if macx_swapoff is unavailable at run time.
+func TryMacx_swapoff(filename uint64, flags int32) (Kern_return_t, error) {
+	if _macx_swapoffSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("macx_swapoff", "", _macx_swapoffErr)
+	}
+	_r1 := appleffi.Call2(_macx_swapoffSymbol, uintptr(filename), uintptr(flags))
+	return Kern_return_t(_r1), nil
+}
+
+// Macx_swapoff.
+//
+// It panics if macx_swapoff is unavailable at run time;
+// use [TryMacx_swapoff] to get an error instead.
+func Macx_swapoff(filename uint64, flags int32) Kern_return_t {
+	result, callErr := TryMacx_swapoff(filename, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _macx_swaponSymbol uintptr
+var _macx_swaponErr error
+
+// TryMacx_swapon is like [Macx_swapon] but returns an error
+// instead of panicking if macx_swapon is unavailable at run time.
+func TryMacx_swapon(filename uint64, flags int32, size int32, priority int32) (Kern_return_t, error) {
+	if _macx_swaponSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("macx_swapon", "", _macx_swaponErr)
+	}
+	_r1 := appleffi.Call4(_macx_swaponSymbol, uintptr(filename), uintptr(flags), uintptr(size), uintptr(priority))
+	return Kern_return_t(_r1), nil
+}
+
+// Macx_swapon.
+//
+// It panics if macx_swapon is unavailable at run time;
+// use [TryMacx_swapon] to get an error instead.
+func Macx_swapon(filename uint64, flags int32, size int32, priority int32) Kern_return_t {
+	result, callErr := TryMacx_swapon(filename, flags, size, priority)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _macx_triggersSymbol uintptr
+var _macx_triggersErr error
+
+// TryMacx_triggers is like [Macx_triggers] but returns an error
+// instead of panicking if macx_triggers is unavailable at run time.
+func TryMacx_triggers(hi_water int32, low_water int32, flags int32, alert_port uint32) (Kern_return_t, error) {
+	if _macx_triggersSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("macx_triggers", "", _macx_triggersErr)
+	}
+	_r1 := appleffi.Call4(_macx_triggersSymbol, uintptr(hi_water), uintptr(low_water), uintptr(flags), uintptr(alert_port))
+	return Kern_return_t(_r1), nil
+}
+
+// Macx_triggers.
+//
+// It panics if macx_triggers is unavailable at run time;
+// use [TryMacx_triggers] to get an error instead.
+func Macx_triggers(hi_water int32, low_water int32, flags int32, alert_port uint32) Kern_return_t {
+	result, callErr := TryMacx_triggers(hi_water, low_water, flags, alert_port)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _memchrSymbol uintptr
 var _memchrErr error
 
@@ -8731,17 +9196,16 @@ func Memset(s unsafe.Pointer, c int32, n uintptr) unsafe.Pointer {
 	return result
 }
 
-var _memset_sSymbol uintptr
+var _memset_s func(s unsafe.Pointer, smax Rsize_t, c int32, n Rsize_t) Errno_t
 var _memset_sErr error
 
 // TryMemset_s is like [Memset_s] but returns an error
 // instead of panicking if memset_s is unavailable at run time.
-func TryMemset_s(s unsafe.Pointer, smax uintptr, c int32, n uintptr) (int32, error) {
-	if _memset_sSymbol == 0 {
-		return 0, symbolCallError("memset_s", "10.13", _memset_sErr)
+func TryMemset_s(s unsafe.Pointer, smax Rsize_t, c int32, n Rsize_t) (Errno_t, error) {
+	if _memset_s == nil {
+		return *new(Errno_t), symbolCallError("memset_s", "10.13", _memset_sErr)
 	}
-	_r1 := appleffi.Call4(_memset_sSymbol, uintptr(s), smax, uintptr(c), n)
-	return int32(_r1), nil
+	return _memset_s(s, smax, c, n), nil
 }
 
 // Memset_s.
@@ -8752,7 +9216,7 @@ func TryMemset_s(s unsafe.Pointer, smax uintptr, c int32, n uintptr) (int32, err
 // Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/kernel/2876438-memset_s
-func Memset_s(s unsafe.Pointer, smax uintptr, c int32, n uintptr) int32 {
+func Memset_s(s unsafe.Pointer, smax Rsize_t, c int32, n Rsize_t) Errno_t {
 	result, callErr := TryMemset_s(s, smax, c, n)
 	if callErr != nil {
 		panic(callErr)
@@ -9519,6 +9983,31 @@ func Os_retain(object unsafe.Pointer) unsafe.Pointer {
 	return result
 }
 
+var _pid_for_taskSymbol uintptr
+var _pid_for_taskErr error
+
+// TryPid_for_task is like [Pid_for_task] but returns an error
+// instead of panicking if pid_for_task is unavailable at run time.
+func TryPid_for_task(t Mach_port_name_t, x *int32) (Kern_return_t, error) {
+	if _pid_for_taskSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("pid_for_task", "", _pid_for_taskErr)
+	}
+	_r1 := appleffi.Call2(_pid_for_taskSymbol, uintptr(t), uintptr(unsafe.Pointer(x)))
+	return Kern_return_t(_r1), nil
+}
+
+// Pid_for_task.
+//
+// It panics if pid_for_task is unavailable at run time;
+// use [TryPid_for_task] to get an error instead.
+func Pid_for_task(t Mach_port_name_t, x *int32) Kern_return_t {
+	result, callErr := TryPid_for_task(t, x)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _powSymbol uintptr
 var _powErr error
 
@@ -10198,12 +10687,12 @@ var _randomErr error
 
 // TryRandom is like [Random] but returns an error
 // instead of panicking if random is unavailable at run time.
-func TryRandom() (U_int32_t, error) {
+func TryRandom() (int, error) {
 	if _randomSymbol == 0 {
-		return *new(U_int32_t), symbolCallError("random", "10.0", _randomErr)
+		return 0, symbolCallError("random", "10.0", _randomErr)
 	}
 	_r1 := appleffi.Call0(_randomSymbol)
-	return U_int32_t(_r1), nil
+	return int(_r1), nil
 }
 
 // Random.
@@ -10214,7 +10703,7 @@ func TryRandom() (U_int32_t, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/kernel/1441069-random
-func Random() U_int32_t {
+func Random() int {
 	result, callErr := TryRandom()
 	if callErr != nil {
 		panic(callErr)
@@ -10874,11 +11363,11 @@ var _selectFuncErr error
 
 // TrySelectFunc is like [SelectFunc] but returns an error
 // instead of panicking if select is unavailable at run time.
-func TrySelectFunc(arg0 int32, arg1 *Fd_set, arg2 *Fd_set, arg3 *Fd_set, arg4 *Timeval) (int32, error) {
+func TrySelectFunc(arg0 int32, arg1 *Fd_set, arg2 *Fd_set, arg3 *Fd_set, arg4 uintptr) (int32, error) {
 	if _selectFuncSymbol == 0 {
 		return 0, symbolCallError("select", "11.0", _selectFuncErr)
 	}
-	_r1 := appleffi.Call5(_selectFuncSymbol, uintptr(arg0), uintptr(unsafe.Pointer(arg1)), uintptr(unsafe.Pointer(arg2)), uintptr(unsafe.Pointer(arg3)), uintptr(unsafe.Pointer(arg4)))
+	_r1 := appleffi.Call5(_selectFuncSymbol, uintptr(arg0), uintptr(unsafe.Pointer(arg1)), uintptr(unsafe.Pointer(arg2)), uintptr(unsafe.Pointer(arg3)), arg4)
 	return int32(_r1), nil
 }
 
@@ -10890,7 +11379,7 @@ func TrySelectFunc(arg0 int32, arg1 *Fd_set, arg2 *Fd_set, arg3 *Fd_set, arg4 *T
 // Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/kernel/3589483-select
-func SelectFunc(arg0 int32, arg1 *Fd_set, arg2 *Fd_set, arg3 *Fd_set, arg4 *Timeval) int32 {
+func SelectFunc(arg0 int32, arg1 *Fd_set, arg2 *Fd_set, arg3 *Fd_set, arg4 uintptr) int32 {
 	result, callErr := TrySelectFunc(arg0, arg1, arg2, arg3, arg4)
 	if callErr != nil {
 		panic(callErr)
@@ -11043,17 +11532,16 @@ func Semaphore_wait(semaphore Semaphore_t) Kern_return_t {
 	return result
 }
 
-var _signalSymbol uintptr
+var _signal func(arg0 int32, arg1 func(int32)) func(int32)
 var _signalErr error
 
 // TrySignal is like [Signal] but returns an error
 // instead of panicking if signal is unavailable at run time.
-func TrySignal(arg0 int32, arg1 unsafe.Pointer) (unsafe.Pointer, error) {
-	if _signalSymbol == 0 {
+func TrySignal(arg0 int32, arg1 func(int32)) (func(int32), error) {
+	if _signal == nil {
 		return nil, symbolCallError("signal", "10.0", _signalErr)
 	}
-	_r1 := appleffi.Call2(_signalSymbol, uintptr(arg0), uintptr(arg1))
-	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
+	return _signal(arg0, arg1), nil
 }
 
 // Signal.
@@ -11064,7 +11552,7 @@ func TrySignal(arg0 int32, arg1 unsafe.Pointer) (unsafe.Pointer, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/kernel/1591562-signal
-func Signal(arg0 int32, arg1 unsafe.Pointer) unsafe.Pointer {
+func Signal(arg0 int32, arg1 func(int32)) func(int32) {
 	result, callErr := TrySignal(arg0, arg1)
 	if callErr != nil {
 		panic(callErr)
@@ -11495,12 +11983,12 @@ func Strcpy(arg0 string, arg1 string) *byte {
 	return result
 }
 
-var _strlcat func(dst *byte, src string, n uintptr) uintptr
+var _strlcat func(dst *byte, src string, n uintptr) uint
 var _strlcatErr error
 
 // TryStrlcat is like [Strlcat] but returns an error
 // instead of panicking if strlcat is unavailable at run time.
-func TryStrlcat(dst *byte, src string, n uintptr) (uintptr, error) {
+func TryStrlcat(dst *byte, src string, n uintptr) (uint, error) {
 	if _strlcat == nil {
 		return 0, symbolCallError("strlcat", "10.5", _strlcatErr)
 	}
@@ -11515,7 +12003,7 @@ func TryStrlcat(dst *byte, src string, n uintptr) (uintptr, error) {
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/kernel/1579344-strlcat
-func Strlcat(dst *byte, src string, n uintptr) uintptr {
+func Strlcat(dst *byte, src string, n uintptr) uint {
 	result, callErr := TryStrlcat(dst, src, n)
 	if callErr != nil {
 		panic(callErr)
@@ -11523,12 +12011,12 @@ func Strlcat(dst *byte, src string, n uintptr) uintptr {
 	return result
 }
 
-var _strlcpy func(dst *byte, src string, n uintptr) uintptr
+var _strlcpy func(dst *byte, src string, n uintptr) uint
 var _strlcpyErr error
 
 // TryStrlcpy is like [Strlcpy] but returns an error
 // instead of panicking if strlcpy is unavailable at run time.
-func TryStrlcpy(dst *byte, src string, n uintptr) (uintptr, error) {
+func TryStrlcpy(dst *byte, src string, n uintptr) (uint, error) {
 	if _strlcpy == nil {
 		return 0, symbolCallError("strlcpy", "10.5", _strlcpyErr)
 	}
@@ -11543,7 +12031,7 @@ func TryStrlcpy(dst *byte, src string, n uintptr) (uintptr, error) {
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/kernel/1579349-strlcpy
-func Strlcpy(dst *byte, src string, n uintptr) uintptr {
+func Strlcpy(dst *byte, src string, n uintptr) uint {
 	result, callErr := TryStrlcpy(dst, src, n)
 	if callErr != nil {
 		panic(callErr)
@@ -11551,12 +12039,12 @@ func Strlcpy(dst *byte, src string, n uintptr) uintptr {
 	return result
 }
 
-var _strlen func(s string) uintptr
+var _strlen func(s string) uint
 var _strlenErr error
 
 // TryStrlen is like [Strlen] but returns an error
 // instead of panicking if strlen is unavailable at run time.
-func TryStrlen(s string) (uintptr, error) {
+func TryStrlen(s string) (uint, error) {
 	if _strlen == nil {
 		return 0, symbolCallError("strlen", "10.0", _strlenErr)
 	}
@@ -11571,7 +12059,7 @@ func TryStrlen(s string) (uintptr, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/kernel/1579342-strlen
-func Strlen(s string) uintptr {
+func Strlen(s string) uint {
 	result, callErr := TryStrlen(s)
 	if callErr != nil {
 		panic(callErr)
@@ -11807,14 +12295,14 @@ func Strtol(arg0 string, arg1 **byte, arg2 int32) int {
 	return result
 }
 
-var _strtoq func(arg0 string, arg1 **byte, arg2 int32) Quad_t
+var _strtoq func(arg0 string, arg1 **byte, arg2 int32) int64
 var _strtoqErr error
 
 // TryStrtoq is like [Strtoq] but returns an error
 // instead of panicking if strtoq is unavailable at run time.
-func TryStrtoq(arg0 string, arg1 **byte, arg2 int32) (Quad_t, error) {
+func TryStrtoq(arg0 string, arg1 **byte, arg2 int32) (int64, error) {
 	if _strtoq == nil {
-		return *new(Quad_t), symbolCallError("strtoq", "10.1", _strtoqErr)
+		return 0, symbolCallError("strtoq", "10.1", _strtoqErr)
 	}
 	return _strtoq(arg0, arg1, arg2), nil
 }
@@ -11827,7 +12315,7 @@ func TryStrtoq(arg0 string, arg1 **byte, arg2 int32) (Quad_t, error) {
 // Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/kernel/1441090-strtoq
-func Strtoq(arg0 string, arg1 **byte, arg2 int32) Quad_t {
+func Strtoq(arg0 string, arg1 **byte, arg2 int32) int64 {
 	result, callErr := TryStrtoq(arg0, arg1, arg2)
 	if callErr != nil {
 		panic(callErr)
@@ -11835,14 +12323,14 @@ func Strtoq(arg0 string, arg1 **byte, arg2 int32) Quad_t {
 	return result
 }
 
-var _strtoul func(arg0 string, arg1 **byte, arg2 int32) U_long
+var _strtoul func(arg0 string, arg1 **byte, arg2 int32) uint
 var _strtoulErr error
 
 // TryStrtoul is like [Strtoul] but returns an error
 // instead of panicking if strtoul is unavailable at run time.
-func TryStrtoul(arg0 string, arg1 **byte, arg2 int32) (U_long, error) {
+func TryStrtoul(arg0 string, arg1 **byte, arg2 int32) (uint, error) {
 	if _strtoul == nil {
-		return *new(U_long), symbolCallError("strtoul", "10.0", _strtoulErr)
+		return 0, symbolCallError("strtoul", "10.0", _strtoulErr)
 	}
 	return _strtoul(arg0, arg1, arg2), nil
 }
@@ -11855,7 +12343,7 @@ func TryStrtoul(arg0 string, arg1 **byte, arg2 int32) (U_long, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/kernel/1441100-strtoul
-func Strtoul(arg0 string, arg1 **byte, arg2 int32) U_long {
+func Strtoul(arg0 string, arg1 **byte, arg2 int32) uint {
 	result, callErr := TryStrtoul(arg0, arg1, arg2)
 	if callErr != nil {
 		panic(callErr)
@@ -11863,14 +12351,14 @@ func Strtoul(arg0 string, arg1 **byte, arg2 int32) U_long {
 	return result
 }
 
-var _strtouq func(arg0 string, arg1 **byte, arg2 int32) U_quad_t
+var _strtouq func(arg0 string, arg1 **byte, arg2 int32) uint64
 var _strtouqErr error
 
 // TryStrtouq is like [Strtouq] but returns an error
 // instead of panicking if strtouq is unavailable at run time.
-func TryStrtouq(arg0 string, arg1 **byte, arg2 int32) (U_quad_t, error) {
+func TryStrtouq(arg0 string, arg1 **byte, arg2 int32) (uint64, error) {
 	if _strtouq == nil {
-		return *new(U_quad_t), symbolCallError("strtouq", "10.1", _strtouqErr)
+		return 0, symbolCallError("strtouq", "10.1", _strtouqErr)
 	}
 	return _strtouq(arg0, arg1, arg2), nil
 }
@@ -11883,8 +12371,58 @@ func TryStrtouq(arg0 string, arg1 **byte, arg2 int32) (U_quad_t, error) {
 // Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/kernel/1441084-strtouq
-func Strtouq(arg0 string, arg1 **byte, arg2 int32) U_quad_t {
+func Strtouq(arg0 string, arg1 **byte, arg2 int32) uint64 {
 	result, callErr := TryStrtouq(arg0, arg1, arg2)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _swtchSymbol uintptr
+var _swtchErr error
+
+// TrySwtch is like [Swtch] but returns an error
+// instead of panicking if swtch is unavailable at run time.
+func TrySwtch() (Boolean_t, error) {
+	if _swtchSymbol == 0 {
+		return *new(Boolean_t), symbolCallError("swtch", "", _swtchErr)
+	}
+	_r1 := appleffi.Call0(_swtchSymbol)
+	return Boolean_t(_r1), nil
+}
+
+// Swtch.
+//
+// It panics if swtch is unavailable at run time;
+// use [TrySwtch] to get an error instead.
+func Swtch() Boolean_t {
+	result, callErr := TrySwtch()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _swtch_priSymbol uintptr
+var _swtch_priErr error
+
+// TrySwtch_pri is like [Swtch_pri] but returns an error
+// instead of panicking if swtch_pri is unavailable at run time.
+func TrySwtch_pri(pri int32) (Boolean_t, error) {
+	if _swtch_priSymbol == 0 {
+		return *new(Boolean_t), symbolCallError("swtch_pri", "", _swtch_priErr)
+	}
+	_r1 := appleffi.Call1(_swtch_priSymbol, uintptr(pri))
+	return Boolean_t(_r1), nil
+}
+
+// Swtch_pri.
+//
+// It panics if swtch_pri is unavailable at run time;
+// use [TrySwtch_pri] to get an error instead.
+func Swtch_pri(pri int32) Boolean_t {
+	result, callErr := TrySwtch_pri(pri)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -12250,6 +12788,31 @@ func Task_dyld_process_info_notify_deregister(target_task Task_read_t, notify Ma
 	return result
 }
 
+var _task_dyld_process_info_notify_getSymbol uintptr
+var _task_dyld_process_info_notify_getErr error
+
+// TryTask_dyld_process_info_notify_get is like [Task_dyld_process_info_notify_get] but returns an error
+// instead of panicking if task_dyld_process_info_notify_get is unavailable at run time.
+func TryTask_dyld_process_info_notify_get(names_addr Mach_port_name_array_t, names_count_addr *Natural_t) (Kern_return_t, error) {
+	if _task_dyld_process_info_notify_getSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("task_dyld_process_info_notify_get", "", _task_dyld_process_info_notify_getErr)
+	}
+	_r1 := appleffi.Call2(_task_dyld_process_info_notify_getSymbol, uintptr(unsafe.Pointer(names_addr)), uintptr(unsafe.Pointer(names_count_addr)))
+	return Kern_return_t(_r1), nil
+}
+
+// Task_dyld_process_info_notify_get.
+//
+// It panics if task_dyld_process_info_notify_get is unavailable at run time;
+// use [TryTask_dyld_process_info_notify_get] to get an error instead.
+func Task_dyld_process_info_notify_get(names_addr Mach_port_name_array_t, names_count_addr *Natural_t) Kern_return_t {
+	result, callErr := TryTask_dyld_process_info_notify_get(names_addr, names_count_addr)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _task_dyld_process_info_notify_registerSymbol uintptr
 var _task_dyld_process_info_notify_registerErr error
 
@@ -12273,6 +12836,31 @@ func TryTask_dyld_process_info_notify_register(target_task Task_read_t, notify u
 // See: https://developer.apple.com/documentation/kernel/3727996-task_dyld_process_info_notify_re
 func Task_dyld_process_info_notify_register(target_task Task_read_t, notify uint32) Kern_return_t {
 	result, callErr := TryTask_dyld_process_info_notify_register(target_task, notify)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _task_for_pidSymbol uintptr
+var _task_for_pidErr error
+
+// TryTask_for_pid is like [Task_for_pid] but returns an error
+// instead of panicking if task_for_pid is unavailable at run time.
+func TryTask_for_pid(target_tport Mach_port_name_t, pid int32, t *Mach_port_name_t) (Kern_return_t, error) {
+	if _task_for_pidSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("task_for_pid", "", _task_for_pidErr)
+	}
+	_r1 := appleffi.Call3(_task_for_pidSymbol, uintptr(target_tport), uintptr(pid), uintptr(unsafe.Pointer(t)))
+	return Kern_return_t(_r1), nil
+}
+
+// Task_for_pid.
+//
+// It panics if task_for_pid is unavailable at run time;
+// use [TryTask_for_pid] to get an error instead.
+func Task_for_pid(target_tport Mach_port_name_t, pid int32, t *Mach_port_name_t) Kern_return_t {
+	result, callErr := TryTask_for_pid(target_tport, pid, t)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -12743,6 +13331,31 @@ func Task_map_kcdata_object_64(task Task_t, kcdata_object Kcdata_object_t, kcd_a
 	return result
 }
 
+var _task_name_for_pidSymbol uintptr
+var _task_name_for_pidErr error
+
+// TryTask_name_for_pid is like [Task_name_for_pid] but returns an error
+// instead of panicking if task_name_for_pid is unavailable at run time.
+func TryTask_name_for_pid(target_tport Mach_port_name_t, pid int32, tn *Mach_port_name_t) (Kern_return_t, error) {
+	if _task_name_for_pidSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("task_name_for_pid", "", _task_name_for_pidErr)
+	}
+	_r1 := appleffi.Call3(_task_name_for_pidSymbol, uintptr(target_tport), uintptr(pid), uintptr(unsafe.Pointer(tn)))
+	return Kern_return_t(_r1), nil
+}
+
+// Task_name_for_pid.
+//
+// It panics if task_name_for_pid is unavailable at run time;
+// use [TryTask_name_for_pid] to get an error instead.
+func Task_name_for_pid(target_tport Mach_port_name_t, pid int32, tn *Mach_port_name_t) Kern_return_t {
+	result, callErr := TryTask_name_for_pid(target_tport, pid, tn)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _task_policySymbol uintptr
 var _task_policyErr error
 
@@ -13142,6 +13755,31 @@ func TryTask_sample(task Task_t, reply uint32) (Kern_return_t, error) {
 // See: https://developer.apple.com/documentation/kernel/1537655-task_sample
 func Task_sample(task Task_t, reply uint32) Kern_return_t {
 	result, callErr := TryTask_sample(task, reply)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _task_self_trapSymbol uintptr
+var _task_self_trapErr error
+
+// TryTask_self_trap is like [Task_self_trap] but returns an error
+// instead of panicking if task_self_trap is unavailable at run time.
+func TryTask_self_trap() (Mach_port_name_t, error) {
+	if _task_self_trapSymbol == 0 {
+		return *new(Mach_port_name_t), symbolCallError("task_self_trap", "", _task_self_trapErr)
+	}
+	_r1 := appleffi.Call0(_task_self_trapSymbol)
+	return Mach_port_name_t(_r1), nil
+}
+
+// Task_self_trap.
+//
+// It panics if task_self_trap is unavailable at run time;
+// use [TryTask_self_trap] to get an error instead.
+func Task_self_trap() Mach_port_name_t {
+	result, callErr := TryTask_self_trap()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -14690,6 +15328,31 @@ func Thread_set_state(target_act Thread_act_t, flavor Thread_state_flavor_t, new
 	return result
 }
 
+var _thread_set_x86_64_compatSymbol uintptr
+var _thread_set_x86_64_compatErr error
+
+// TryThread_set_x86_64_compat is like [Thread_set_x86_64_compat] but returns an error
+// instead of panicking if thread_set_x86_64_compat is unavailable at run time.
+func TryThread_set_x86_64_compat(enable uint32) (Kern_return_t, error) {
+	if _thread_set_x86_64_compatSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("thread_set_x86_64_compat", "", _thread_set_x86_64_compatErr)
+	}
+	_r1 := appleffi.Call1(_thread_set_x86_64_compatSymbol, uintptr(enable))
+	return Kern_return_t(_r1), nil
+}
+
+// Thread_set_x86_64_compat.
+//
+// It panics if thread_set_x86_64_compat is unavailable at run time;
+// use [TryThread_set_x86_64_compat] to get an error instead.
+func Thread_set_x86_64_compat(enable uint32) Kern_return_t {
+	result, callErr := TryThread_set_x86_64_compat(enable)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _thread_suspendSymbol uintptr
 var _thread_suspendErr error
 
@@ -14799,6 +15462,31 @@ func TryThread_swap_mach_voucher(thr_act Thread_act_t, new_voucher Ipc_voucher_t
 // See: https://developer.apple.com/documentation/kernel/1418678-thread_swap_mach_voucher
 func Thread_swap_mach_voucher(thr_act Thread_act_t, new_voucher Ipc_voucher_t, old_voucher *Ipc_voucher_t) Kern_return_t {
 	result, callErr := TryThread_swap_mach_voucher(thr_act, new_voucher, old_voucher)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _thread_switchSymbol uintptr
+var _thread_switchErr error
+
+// TryThread_switch is like [Thread_switch] but returns an error
+// instead of panicking if thread_switch is unavailable at run time.
+func TryThread_switch(thread_name Mach_port_name_t, option int32, option_time Mach_msg_timeout_t) (Kern_return_t, error) {
+	if _thread_switchSymbol == 0 {
+		return *new(Kern_return_t), symbolCallError("thread_switch", "", _thread_switchErr)
+	}
+	_r1 := appleffi.Call3(_thread_switchSymbol, uintptr(thread_name), uintptr(option), uintptr(option_time))
+	return Kern_return_t(_r1), nil
+}
+
+// Thread_switch.
+//
+// It panics if thread_switch is unavailable at run time;
+// use [TryThread_switch] to get an error instead.
+func Thread_switch(thread_name Mach_port_name_t, option int32, option_time Mach_msg_timeout_t) Kern_return_t {
+	result, callErr := TryThread_switch(thread_name, option, option_time)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -14985,16 +15673,16 @@ func Truncl(arg0 float64) float64 {
 	return result
 }
 
-var _uuid_clearSymbol uintptr
+var _uuid_clear func(uu *[16]byte)
 var _uuid_clearErr error
 
 // TryUuid_clear is like [Uuid_clear] but returns an error
 // instead of panicking if uuid_clear is unavailable at run time.
 func TryUuid_clear(uu *[16]byte) error {
-	if _uuid_clearSymbol == 0 {
+	if _uuid_clear == nil {
 		return symbolCallError("uuid_clear", "10.4", _uuid_clearErr)
 	}
-	appleffi.Call1(_uuid_clearSymbol, uintptr(unsafe.Pointer(uu)))
+	_uuid_clear(uu)
 	return nil
 }
 
@@ -15012,17 +15700,16 @@ func Uuid_clear(uu *[16]byte) {
 	}
 }
 
-var _uuid_compareSymbol uintptr
+var _uuid_compare func(uu1 *[16]byte, uu2 *[16]byte) int32
 var _uuid_compareErr error
 
 // TryUuid_compare is like [Uuid_compare] but returns an error
 // instead of panicking if uuid_compare is unavailable at run time.
-func TryUuid_compare(uu1 *[16]byte, uu2 *[16]byte) (int32, error) {
-	if _uuid_compareSymbol == 0 {
+func TryUuid_compare(uu1 [16]byte, uu2 [16]byte) (int32, error) {
+	if _uuid_compare == nil {
 		return 0, symbolCallError("uuid_compare", "10.4", _uuid_compareErr)
 	}
-	_r1 := appleffi.Call2(_uuid_compareSymbol, uintptr(unsafe.Pointer(uu1)), uintptr(unsafe.Pointer(uu2)))
-	return int32(_r1), nil
+	return _uuid_compare(&uu1, &uu2), nil
 }
 
 // Uuid_compare.
@@ -15033,7 +15720,7 @@ func TryUuid_compare(uu1 *[16]byte, uu2 *[16]byte) (int32, error) {
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/kernel/1470610-uuid_compare
-func Uuid_compare(uu1 *[16]byte, uu2 *[16]byte) int32 {
+func Uuid_compare(uu1 [16]byte, uu2 [16]byte) int32 {
 	result, callErr := TryUuid_compare(uu1, uu2)
 	if callErr != nil {
 		panic(callErr)
@@ -15041,16 +15728,16 @@ func Uuid_compare(uu1 *[16]byte, uu2 *[16]byte) int32 {
 	return result
 }
 
-var _uuid_copySymbol uintptr
+var _uuid_copy func(dst *[16]byte, src *[16]byte)
 var _uuid_copyErr error
 
 // TryUuid_copy is like [Uuid_copy] but returns an error
 // instead of panicking if uuid_copy is unavailable at run time.
-func TryUuid_copy(dst *[16]byte, src *[16]byte) error {
-	if _uuid_copySymbol == 0 {
+func TryUuid_copy(dst *[16]byte, src [16]byte) error {
+	if _uuid_copy == nil {
 		return symbolCallError("uuid_copy", "10.4", _uuid_copyErr)
 	}
-	appleffi.Call2(_uuid_copySymbol, uintptr(unsafe.Pointer(dst)), uintptr(unsafe.Pointer(src)))
+	_uuid_copy(dst, &src)
 	return nil
 }
 
@@ -15062,22 +15749,22 @@ func TryUuid_copy(dst *[16]byte, src *[16]byte) error {
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/kernel/1470608-uuid_copy
-func Uuid_copy(dst *[16]byte, src *[16]byte) {
+func Uuid_copy(dst *[16]byte, src [16]byte) {
 	if callErr := TryUuid_copy(dst, src); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _uuid_generateSymbol uintptr
+var _uuid_generate func(out *[16]byte)
 var _uuid_generateErr error
 
 // TryUuid_generate is like [Uuid_generate] but returns an error
 // instead of panicking if uuid_generate is unavailable at run time.
 func TryUuid_generate(out *[16]byte) error {
-	if _uuid_generateSymbol == 0 {
+	if _uuid_generate == nil {
 		return symbolCallError("uuid_generate", "10.4", _uuid_generateErr)
 	}
-	appleffi.Call1(_uuid_generateSymbol, uintptr(unsafe.Pointer(out)))
+	_uuid_generate(out)
 	return nil
 }
 
@@ -15095,16 +15782,16 @@ func Uuid_generate(out *[16]byte) {
 	}
 }
 
-var _uuid_generate_randomSymbol uintptr
+var _uuid_generate_random func(out *[16]byte)
 var _uuid_generate_randomErr error
 
 // TryUuid_generate_random is like [Uuid_generate_random] but returns an error
 // instead of panicking if uuid_generate_random is unavailable at run time.
 func TryUuid_generate_random(out *[16]byte) error {
-	if _uuid_generate_randomSymbol == 0 {
+	if _uuid_generate_random == nil {
 		return symbolCallError("uuid_generate_random", "10.4", _uuid_generate_randomErr)
 	}
-	appleffi.Call1(_uuid_generate_randomSymbol, uintptr(unsafe.Pointer(out)))
+	_uuid_generate_random(out)
 	return nil
 }
 
@@ -15122,16 +15809,16 @@ func Uuid_generate_random(out *[16]byte) {
 	}
 }
 
-var _uuid_generate_timeSymbol uintptr
+var _uuid_generate_time func(out *[16]byte)
 var _uuid_generate_timeErr error
 
 // TryUuid_generate_time is like [Uuid_generate_time] but returns an error
 // instead of panicking if uuid_generate_time is unavailable at run time.
 func TryUuid_generate_time(out *[16]byte) error {
-	if _uuid_generate_timeSymbol == 0 {
+	if _uuid_generate_time == nil {
 		return symbolCallError("uuid_generate_time", "10.4", _uuid_generate_timeErr)
 	}
-	appleffi.Call1(_uuid_generate_timeSymbol, uintptr(unsafe.Pointer(out)))
+	_uuid_generate_time(out)
 	return nil
 }
 
@@ -15149,17 +15836,16 @@ func Uuid_generate_time(out *[16]byte) {
 	}
 }
 
-var _uuid_is_nullSymbol uintptr
+var _uuid_is_null func(uu *[16]byte) int32
 var _uuid_is_nullErr error
 
 // TryUuid_is_null is like [Uuid_is_null] but returns an error
 // instead of panicking if uuid_is_null is unavailable at run time.
-func TryUuid_is_null(uu *[16]byte) (int32, error) {
-	if _uuid_is_nullSymbol == 0 {
+func TryUuid_is_null(uu [16]byte) (int32, error) {
+	if _uuid_is_null == nil {
 		return 0, symbolCallError("uuid_is_null", "10.4", _uuid_is_nullErr)
 	}
-	_r1 := appleffi.Call1(_uuid_is_nullSymbol, uintptr(unsafe.Pointer(uu)))
-	return int32(_r1), nil
+	return _uuid_is_null(&uu), nil
 }
 
 // Uuid_is_null.
@@ -15170,7 +15856,7 @@ func TryUuid_is_null(uu *[16]byte) (int32, error) {
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/kernel/1470616-uuid_is_null
-func Uuid_is_null(uu *[16]byte) int32 {
+func Uuid_is_null(uu [16]byte) int32 {
 	result, callErr := TryUuid_is_null(uu)
 	if callErr != nil {
 		panic(callErr)
@@ -15178,17 +15864,16 @@ func Uuid_is_null(uu *[16]byte) int32 {
 	return result
 }
 
-var _uuid_parseSymbol uintptr
+var _uuid_parse func(in Uuid_string_t, uu *[16]byte) int32
 var _uuid_parseErr error
 
 // TryUuid_parse is like [Uuid_parse] but returns an error
 // instead of panicking if uuid_parse is unavailable at run time.
-func TryUuid_parse(in *Uuid_string_t, uu *[16]byte) (int32, error) {
-	if _uuid_parseSymbol == 0 {
+func TryUuid_parse(in Uuid_string_t, uu *[16]byte) (int32, error) {
+	if _uuid_parse == nil {
 		return 0, symbolCallError("uuid_parse", "10.4", _uuid_parseErr)
 	}
-	_r1 := appleffi.Call2(_uuid_parseSymbol, uintptr(unsafe.Pointer(in)), uintptr(unsafe.Pointer(uu)))
-	return int32(_r1), nil
+	return _uuid_parse(in, uu), nil
 }
 
 // Uuid_parse.
@@ -15199,7 +15884,7 @@ func TryUuid_parse(in *Uuid_string_t, uu *[16]byte) (int32, error) {
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/kernel/1470624-uuid_parse
-func Uuid_parse(in *Uuid_string_t, uu *[16]byte) int32 {
+func Uuid_parse(in Uuid_string_t, uu *[16]byte) int32 {
 	result, callErr := TryUuid_parse(in, uu)
 	if callErr != nil {
 		panic(callErr)
@@ -15207,16 +15892,16 @@ func Uuid_parse(in *Uuid_string_t, uu *[16]byte) int32 {
 	return result
 }
 
-var _uuid_unparseSymbol uintptr
+var _uuid_unparse func(uu *[16]byte, out *Uuid_string_t)
 var _uuid_unparseErr error
 
 // TryUuid_unparse is like [Uuid_unparse] but returns an error
 // instead of panicking if uuid_unparse is unavailable at run time.
-func TryUuid_unparse(uu *[16]byte, out *Uuid_string_t) error {
-	if _uuid_unparseSymbol == 0 {
+func TryUuid_unparse(uu [16]byte, out *Uuid_string_t) error {
+	if _uuid_unparse == nil {
 		return symbolCallError("uuid_unparse", "10.4", _uuid_unparseErr)
 	}
-	appleffi.Call2(_uuid_unparseSymbol, uintptr(unsafe.Pointer(uu)), uintptr(unsafe.Pointer(out)))
+	_uuid_unparse(&uu, out)
 	return nil
 }
 
@@ -15228,22 +15913,22 @@ func TryUuid_unparse(uu *[16]byte, out *Uuid_string_t) error {
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/kernel/1470620-uuid_unparse
-func Uuid_unparse(uu *[16]byte, out *Uuid_string_t) {
+func Uuid_unparse(uu [16]byte, out *Uuid_string_t) {
 	if callErr := TryUuid_unparse(uu, out); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _uuid_unparse_lowerSymbol uintptr
+var _uuid_unparse_lower func(uu *[16]byte, out *Uuid_string_t)
 var _uuid_unparse_lowerErr error
 
 // TryUuid_unparse_lower is like [Uuid_unparse_lower] but returns an error
 // instead of panicking if uuid_unparse_lower is unavailable at run time.
-func TryUuid_unparse_lower(uu *[16]byte, out *Uuid_string_t) error {
-	if _uuid_unparse_lowerSymbol == 0 {
+func TryUuid_unparse_lower(uu [16]byte, out *Uuid_string_t) error {
+	if _uuid_unparse_lower == nil {
 		return symbolCallError("uuid_unparse_lower", "10.4", _uuid_unparse_lowerErr)
 	}
-	appleffi.Call2(_uuid_unparse_lowerSymbol, uintptr(unsafe.Pointer(uu)), uintptr(unsafe.Pointer(out)))
+	_uuid_unparse_lower(&uu, out)
 	return nil
 }
 
@@ -15255,22 +15940,22 @@ func TryUuid_unparse_lower(uu *[16]byte, out *Uuid_string_t) error {
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/kernel/1470622-uuid_unparse_lower
-func Uuid_unparse_lower(uu *[16]byte, out *Uuid_string_t) {
+func Uuid_unparse_lower(uu [16]byte, out *Uuid_string_t) {
 	if callErr := TryUuid_unparse_lower(uu, out); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _uuid_unparse_upperSymbol uintptr
+var _uuid_unparse_upper func(uu *[16]byte, out *Uuid_string_t)
 var _uuid_unparse_upperErr error
 
 // TryUuid_unparse_upper is like [Uuid_unparse_upper] but returns an error
 // instead of panicking if uuid_unparse_upper is unavailable at run time.
-func TryUuid_unparse_upper(uu *[16]byte, out *Uuid_string_t) error {
-	if _uuid_unparse_upperSymbol == 0 {
+func TryUuid_unparse_upper(uu [16]byte, out *Uuid_string_t) error {
+	if _uuid_unparse_upper == nil {
 		return symbolCallError("uuid_unparse_upper", "10.4", _uuid_unparse_upperErr)
 	}
-	appleffi.Call2(_uuid_unparse_upperSymbol, uintptr(unsafe.Pointer(uu)), uintptr(unsafe.Pointer(out)))
+	_uuid_unparse_upper(&uu, out)
 	return nil
 }
 
@@ -15282,7 +15967,7 @@ func TryUuid_unparse_upper(uu *[16]byte, out *Uuid_string_t) error {
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/kernel/1470618-uuid_unparse_upper
-func Uuid_unparse_upper(uu *[16]byte, out *Uuid_string_t) {
+func Uuid_unparse_upper(uu [16]byte, out *Uuid_string_t) {
 	if callErr := TryUuid_unparse_upper(uu, out); callErr != nil {
 		panic(callErr)
 	}
@@ -16211,6 +16896,7 @@ func init() {
 	registerSymbol(&_clock_get_timeSymbol, &_clock_get_timeErr, frameworkHandle, "clock_get_time", "10.0")
 	registerSymbol(&_clock_set_attributesSymbol, &_clock_set_attributesErr, frameworkHandle, "clock_set_attributes", "10.0")
 	registerFunc(&_clock_set_time, &_clock_set_timeErr, frameworkHandle, "clock_set_time", "10.0")
+	registerSymbol(&_clock_sleep_trapSymbol, &_clock_sleep_trapErr, frameworkHandle, "clock_sleep_trap", "")
 	registerSymbol(&_copysignSymbol, &_copysignErr, frameworkHandle, "copysign", "10.10")
 	registerSymbol(&_copysignfSymbol, &_copysignfErr, frameworkHandle, "copysignf", "10.10")
 	registerSymbol(&_copysignlSymbol, &_copysignlErr, frameworkHandle, "copysignl", "10.10")
@@ -16220,6 +16906,7 @@ func init() {
 	registerSymbol(&_coshfSymbol, &_coshfErr, frameworkHandle, "coshf", "10.10")
 	registerSymbol(&_coshlSymbol, &_coshlErr, frameworkHandle, "coshl", "10.10")
 	registerSymbol(&_coslSymbol, &_coslErr, frameworkHandle, "cosl", "10.10")
+	registerSymbol(&_debug_control_port_for_pidSymbol, &_debug_control_port_for_pidErr, frameworkHandle, "debug_control_port_for_pid", "")
 	registerSymbol(&_erfSymbol, &_erfErr, frameworkHandle, "erf", "10.10")
 	registerSymbol(&_erfcSymbol, &_erfcErr, frameworkHandle, "erfc", "10.10")
 	registerSymbol(&_erfcfSymbol, &_erfcfErr, frameworkHandle, "erfcf", "10.10")
@@ -16267,6 +16954,7 @@ func init() {
 	registerSymbol(&_frexpfSymbol, &_frexpfErr, frameworkHandle, "frexpf", "10.10")
 	registerSymbol(&_frexplSymbol, &_frexplErr, frameworkHandle, "frexpl", "10.10")
 	registerFunc(&_host_create_mach_voucher, &_host_create_mach_voucherErr, frameworkHandle, "host_create_mach_voucher", "10.10")
+	registerFunc(&_host_create_mach_voucher_trap, &_host_create_mach_voucher_trapErr, frameworkHandle, "host_create_mach_voucher_trap", "")
 	registerSymbol(&_host_default_memory_managerSymbol, &_host_default_memory_managerErr, frameworkHandle, "host_default_memory_manager", "10.0")
 	registerSymbol(&_host_get_UNDServerSymbol, &_host_get_UNDServerErr, frameworkHandle, "host_get_UNDServer", "10.0")
 	registerSymbol(&_host_get_boot_infoSymbol, &_host_get_boot_infoErr, frameworkHandle, "host_get_boot_info", "10.0")
@@ -16288,6 +16976,8 @@ func init() {
 	registerSymbol(&_host_register_mach_voucher_attr_managerSymbol, &_host_register_mach_voucher_attr_managerErr, frameworkHandle, "host_register_mach_voucher_attr_manager", "10.10")
 	registerSymbol(&_host_register_well_known_mach_voucher_attr_managerSymbol, &_host_register_well_known_mach_voucher_attr_managerErr, frameworkHandle, "host_register_well_known_mach_voucher_attr_manager", "10.10")
 	registerSymbol(&_host_request_notificationSymbol, &_host_request_notificationErr, frameworkHandle, "host_request_notification", "10.3")
+	registerFunc(&_host_security_create_task_token, &_host_security_create_task_tokenErr, frameworkHandle, "host_security_create_task_token", "10.0")
+	registerFunc(&_host_security_set_task_token, &_host_security_set_task_tokenErr, frameworkHandle, "host_security_set_task_token", "10.0")
 	registerSymbol(&_host_selfSymbol, &_host_selfErr, frameworkHandle, "host_self", "10.0")
 	registerSymbol(&_host_set_UNDServerSymbol, &_host_set_UNDServerErr, frameworkHandle, "host_set_UNDServer", "10.0")
 	registerSymbol(&_host_set_atm_diagnostic_flagSymbol, &_host_set_atm_diagnostic_flagErr, frameworkHandle, "host_set_atm_diagnostic_flag", "10.11")
@@ -16314,6 +17004,7 @@ func init() {
 	registerSymbol(&_kdebug_timestamp_from_absoluteSymbol, &_kdebug_timestamp_from_absoluteErr, frameworkHandle, "kdebug_timestamp_from_absolute", "12.0")
 	registerSymbol(&_kdebug_timestamp_from_continuousSymbol, &_kdebug_timestamp_from_continuousErr, frameworkHandle, "kdebug_timestamp_from_continuous", "12.0")
 	registerSymbol(&_kdebug_using_continuous_timeSymbol, &_kdebug_using_continuous_timeErr, frameworkHandle, "kdebug_using_continuous_time", "10.15")
+	registerSymbol(&_keventFuncSymbol, &_keventFuncErr, frameworkHandle, "kevent", "")
 	registerSymbol(&_kevent64Symbol, &_kevent64Err, frameworkHandle, "kevent64", "")
 	registerSymbol(&_kext_requestSymbol, &_kext_requestErr, frameworkHandle, "kext_request", "10.6")
 	registerSymbol(&_kmod_controlSymbol, &_kmod_controlErr, frameworkHandle, "kmod_control", "10.0")
@@ -16359,6 +17050,8 @@ func init() {
 	registerSymbol(&_mach_approximate_timeSymbol, &_mach_approximate_timeErr, frameworkHandle, "mach_approximate_time", "10.10")
 	registerSymbol(&_mach_continuous_approximate_timeSymbol, &_mach_continuous_approximate_timeErr, frameworkHandle, "mach_continuous_approximate_time", "10.12")
 	registerSymbol(&_mach_continuous_timeSymbol, &_mach_continuous_timeErr, frameworkHandle, "mach_continuous_time", "10.12")
+	registerSymbol(&_mach_generate_activity_idSymbol, &_mach_generate_activity_idErr, frameworkHandle, "mach_generate_activity_id", "")
+	registerSymbol(&_mach_host_selfSymbol, &_mach_host_selfErr, frameworkHandle, "mach_host_self", "")
 	registerSymbol(&_mach_make_memory_entrySymbol, &_mach_make_memory_entryErr, frameworkHandle, "mach_make_memory_entry", "10.0")
 	registerSymbol(&_mach_make_memory_entry_64Symbol, &_mach_make_memory_entry_64Err, frameworkHandle, "mach_make_memory_entry_64", "10.0")
 	registerSymbol(&_mach_memory_entry_access_trackingSymbol, &_mach_memory_entry_access_trackingErr, frameworkHandle, "mach_memory_entry_access_tracking", "10.14")
@@ -16412,6 +17105,7 @@ func init() {
 	registerSymbol(&_mach_port_unguardSymbol, &_mach_port_unguardErr, frameworkHandle, "mach_port_unguard", "10.9")
 	registerSymbol(&_mach_task_is_selfSymbol, &_mach_task_is_selfErr, frameworkHandle, "mach_task_is_self", "11.3")
 	registerSymbol(&_mach_task_selfSymbol, &_mach_task_selfErr, frameworkHandle, "mach_task_self", "")
+	registerSymbol(&_mach_thread_selfSymbol, &_mach_thread_selfErr, frameworkHandle, "mach_thread_self", "")
 	registerSymbol(&_mach_vm_allocateSymbol, &_mach_vm_allocateErr, frameworkHandle, "mach_vm_allocate", "10.4")
 	registerSymbol(&_mach_vm_behavior_setSymbol, &_mach_vm_behavior_setErr, frameworkHandle, "mach_vm_behavior_set", "10.4")
 	registerSymbol(&_mach_vm_copySymbol, &_mach_vm_copyErr, frameworkHandle, "mach_vm_copy", "10.4")
@@ -16432,6 +17126,7 @@ func init() {
 	registerSymbol(&_mach_vm_readSymbol, &_mach_vm_readErr, frameworkHandle, "mach_vm_read", "10.4")
 	registerFunc(&_mach_vm_read_list, &_mach_vm_read_listErr, frameworkHandle, "mach_vm_read_list", "10.4")
 	registerSymbol(&_mach_vm_read_overwriteSymbol, &_mach_vm_read_overwriteErr, frameworkHandle, "mach_vm_read_overwrite", "10.4")
+	registerSymbol(&_mach_vm_reclaim_update_kernel_accounting_trapSymbol, &_mach_vm_reclaim_update_kernel_accounting_trapErr, frameworkHandle, "mach_vm_reclaim_update_kernel_accounting_trap", "")
 	registerSymbol(&_mach_vm_regionSymbol, &_mach_vm_regionErr, frameworkHandle, "mach_vm_region", "10.4")
 	registerSymbol(&_mach_vm_region_recurseSymbol, &_mach_vm_region_recurseErr, frameworkHandle, "mach_vm_region_recurse", "10.4")
 	registerSymbol(&_mach_vm_remapSymbol, &_mach_vm_remapErr, frameworkHandle, "mach_vm_remap", "10.4")
@@ -16439,22 +17134,29 @@ func init() {
 	registerSymbol(&_mach_vm_wireSymbol, &_mach_vm_wireErr, frameworkHandle, "mach_vm_wire", "10.4")
 	registerSymbol(&_mach_vm_writeSymbol, &_mach_vm_writeErr, frameworkHandle, "mach_vm_write", "10.4")
 	registerSymbol(&_mach_voucher_attr_commandSymbol, &_mach_voucher_attr_commandErr, frameworkHandle, "mach_voucher_attr_command", "10.10")
+	registerSymbol(&_mach_voucher_deallocateSymbol, &_mach_voucher_deallocateErr, frameworkHandle, "mach_voucher_deallocate", "")
 	registerFunc(&_mach_voucher_debug_info, &_mach_voucher_debug_infoErr, frameworkHandle, "mach_voucher_debug_info", "10.10")
 	registerFunc(&_mach_voucher_extract_all_attr_recipes, &_mach_voucher_extract_all_attr_recipesErr, frameworkHandle, "mach_voucher_extract_all_attr_recipes", "10.10")
 	registerSymbol(&_mach_voucher_extract_attr_contentSymbol, &_mach_voucher_extract_attr_contentErr, frameworkHandle, "mach_voucher_extract_attr_content", "10.10")
 	registerSymbol(&_mach_voucher_extract_attr_recipeSymbol, &_mach_voucher_extract_attr_recipeErr, frameworkHandle, "mach_voucher_extract_attr_recipe", "10.10")
+	registerSymbol(&_mach_voucher_extract_attr_recipe_trapSymbol, &_mach_voucher_extract_attr_recipe_trapErr, frameworkHandle, "mach_voucher_extract_attr_recipe_trap", "")
 	registerSymbol(&_mach_zone_force_gcSymbol, &_mach_zone_force_gcErr, frameworkHandle, "mach_zone_force_gc", "10.8")
 	registerFunc(&_mach_zone_get_btlog_records, &_mach_zone_get_btlog_recordsErr, frameworkHandle, "mach_zone_get_btlog_records", "10.14")
 	registerSymbol(&_mach_zone_get_zlog_zonesSymbol, &_mach_zone_get_zlog_zonesErr, frameworkHandle, "mach_zone_get_zlog_zones", "10.14")
 	registerSymbol(&_mach_zone_infoSymbol, &_mach_zone_infoErr, frameworkHandle, "mach_zone_info", "10.7")
 	registerSymbol(&_mach_zone_info_for_largest_zoneSymbol, &_mach_zone_info_for_largest_zoneErr, frameworkHandle, "mach_zone_info_for_largest_zone", "10.13.4")
 	registerFunc(&_mach_zone_info_for_zone, &_mach_zone_info_for_zoneErr, frameworkHandle, "mach_zone_info_for_zone", "10.13.4")
+	registerSymbol(&_macx_backing_store_recoverySymbol, &_macx_backing_store_recoveryErr, frameworkHandle, "macx_backing_store_recovery", "")
+	registerSymbol(&_macx_backing_store_suspendSymbol, &_macx_backing_store_suspendErr, frameworkHandle, "macx_backing_store_suspend", "")
+	registerSymbol(&_macx_swapoffSymbol, &_macx_swapoffErr, frameworkHandle, "macx_swapoff", "")
+	registerSymbol(&_macx_swaponSymbol, &_macx_swaponErr, frameworkHandle, "macx_swapon", "")
+	registerSymbol(&_macx_triggersSymbol, &_macx_triggersErr, frameworkHandle, "macx_triggers", "")
 	registerSymbol(&_memchrSymbol, &_memchrErr, frameworkHandle, "memchr", "10.9")
 	registerSymbol(&_memcmpSymbol, &_memcmpErr, frameworkHandle, "memcmp", "10.0")
 	registerSymbol(&_memcpySymbol, &_memcpyErr, frameworkHandle, "memcpy", "10.0")
 	registerSymbol(&_memmoveSymbol, &_memmoveErr, frameworkHandle, "memmove", "10.0")
 	registerSymbol(&_memsetSymbol, &_memsetErr, frameworkHandle, "memset", "10.0")
-	registerSymbol(&_memset_sSymbol, &_memset_sErr, frameworkHandle, "memset_s", "10.13")
+	registerFunc(&_memset_s, &_memset_sErr, frameworkHandle, "memset_s", "10.13")
 	registerSymbol(&_mig_allocateSymbol, &_mig_allocateErr, frameworkHandle, "mig_allocate", "10.4")
 	registerSymbol(&_mig_dealloc_reply_portSymbol, &_mig_dealloc_reply_portErr, frameworkHandle, "mig_dealloc_reply_port", "10.0")
 	registerSymbol(&_mig_deallocateSymbol, &_mig_deallocateErr, frameworkHandle, "mig_deallocate", "10.4")
@@ -16481,6 +17183,7 @@ func init() {
 	registerFunc(&_os_log_create, &_os_log_createErr, frameworkHandle, "os_log_create", "10.12")
 	registerSymbol(&_os_releaseSymbol, &_os_releaseErr, frameworkHandle, "os_release", "10.12")
 	registerSymbol(&_os_retainSymbol, &_os_retainErr, frameworkHandle, "os_retain", "10.12")
+	registerSymbol(&_pid_for_taskSymbol, &_pid_for_taskErr, frameworkHandle, "pid_for_task", "")
 	registerSymbol(&_powSymbol, &_powErr, frameworkHandle, "pow", "10.10")
 	registerSymbol(&_powfSymbol, &_powfErr, frameworkHandle, "powf", "10.10")
 	registerSymbol(&_powlSymbol, &_powlErr, frameworkHandle, "powl", "10.10")
@@ -16531,7 +17234,7 @@ func init() {
 	registerSymbol(&_semaphore_signalSymbol, &_semaphore_signalErr, frameworkHandle, "semaphore_signal", "10.0")
 	registerSymbol(&_semaphore_signal_allSymbol, &_semaphore_signal_allErr, frameworkHandle, "semaphore_signal_all", "10.0")
 	registerSymbol(&_semaphore_waitSymbol, &_semaphore_waitErr, frameworkHandle, "semaphore_wait", "10.0")
-	registerSymbol(&_signalSymbol, &_signalErr, frameworkHandle, "signal", "10.0")
+	registerFunc(&_signal, &_signalErr, frameworkHandle, "signal", "10.0")
 	registerSymbol(&_sinSymbol, &_sinErr, frameworkHandle, "sin", "10.10")
 	registerSymbol(&_sinfSymbol, &_sinfErr, frameworkHandle, "sinf", "10.10")
 	registerSymbol(&_sinhSymbol, &_sinhErr, frameworkHandle, "sinh", "10.10")
@@ -16560,6 +17263,8 @@ func init() {
 	registerFunc(&_strtoq, &_strtoqErr, frameworkHandle, "strtoq", "10.1")
 	registerFunc(&_strtoul, &_strtoulErr, frameworkHandle, "strtoul", "10.0")
 	registerFunc(&_strtouq, &_strtouqErr, frameworkHandle, "strtouq", "10.1")
+	registerSymbol(&_swtchSymbol, &_swtchErr, frameworkHandle, "swtch", "")
+	registerSymbol(&_swtch_priSymbol, &_swtch_priErr, frameworkHandle, "swtch_pri", "")
 	registerFunc(&_sysctlbyname, &_sysctlbynameErr, frameworkHandle, "sysctlbyname", "10.0")
 	registerSymbol(&_tanSymbol, &_tanErr, frameworkHandle, "tan", "10.10")
 	registerSymbol(&_tanfSymbol, &_tanfErr, frameworkHandle, "tanf", "10.10")
@@ -16572,7 +17277,9 @@ func init() {
 	registerSymbol(&_task_createSymbol, &_task_createErr, frameworkHandle, "task_create", "10.0")
 	registerSymbol(&_task_create_identity_tokenSymbol, &_task_create_identity_tokenErr, frameworkHandle, "task_create_identity_token", "11.3")
 	registerSymbol(&_task_dyld_process_info_notify_deregisterSymbol, &_task_dyld_process_info_notify_deregisterErr, frameworkHandle, "task_dyld_process_info_notify_deregister", "11.3")
+	registerSymbol(&_task_dyld_process_info_notify_getSymbol, &_task_dyld_process_info_notify_getErr, frameworkHandle, "task_dyld_process_info_notify_get", "")
 	registerSymbol(&_task_dyld_process_info_notify_registerSymbol, &_task_dyld_process_info_notify_registerErr, frameworkHandle, "task_dyld_process_info_notify_register", "11.3")
+	registerSymbol(&_task_for_pidSymbol, &_task_for_pidErr, frameworkHandle, "task_for_pid", "")
 	registerSymbol(&_task_generate_corpseSymbol, &_task_generate_corpseErr, frameworkHandle, "task_generate_corpse", "10.12")
 	registerSymbol(&_task_get_assignmentSymbol, &_task_get_assignmentErr, frameworkHandle, "task_get_assignment", "10.0")
 	registerSymbol(&_task_get_dyld_image_infosSymbol, &_task_get_dyld_image_infosErr, frameworkHandle, "task_get_dyld_image_infos", "10.12")
@@ -16589,6 +17296,7 @@ func init() {
 	registerSymbol(&_task_map_corpse_infoSymbol, &_task_map_corpse_infoErr, frameworkHandle, "task_map_corpse_info", "10.12")
 	registerSymbol(&_task_map_corpse_info_64Symbol, &_task_map_corpse_info_64Err, frameworkHandle, "task_map_corpse_info_64", "10.12")
 	registerSymbol(&_task_map_kcdata_object_64Symbol, &_task_map_kcdata_object_64Err, frameworkHandle, "task_map_kcdata_object_64", "13.0")
+	registerSymbol(&_task_name_for_pidSymbol, &_task_name_for_pidErr, frameworkHandle, "task_name_for_pid", "")
 	registerSymbol(&_task_policySymbol, &_task_policyErr, frameworkHandle, "task_policy", "10.0")
 	registerSymbol(&_task_policy_getSymbol, &_task_policy_getErr, frameworkHandle, "task_policy_get", "10.0")
 	registerSymbol(&_task_policy_setSymbol, &_task_policy_setErr, frameworkHandle, "task_policy_set", "10.0")
@@ -16603,6 +17311,7 @@ func init() {
 	registerSymbol(&_task_resumeSymbol, &_task_resumeErr, frameworkHandle, "task_resume", "10.0")
 	registerSymbol(&_task_resume2Symbol, &_task_resume2Err, frameworkHandle, "task_resume2", "10.9")
 	registerSymbol(&_task_sampleSymbol, &_task_sampleErr, frameworkHandle, "task_sample", "10.0")
+	registerSymbol(&_task_self_trapSymbol, &_task_self_trapErr, frameworkHandle, "task_self_trap", "")
 	registerSymbol(&_task_set_corpse_forking_behaviorSymbol, &_task_set_corpse_forking_behaviorErr, frameworkHandle, "task_set_corpse_forking_behavior", "12.0")
 	registerSymbol(&_task_set_emulationSymbol, &_task_set_emulationErr, frameworkHandle, "task_set_emulation", "10.0")
 	registerSymbol(&_task_set_emulation_vectorSymbol, &_task_set_emulation_vectorErr, frameworkHandle, "task_set_emulation_vector", "10.0")
@@ -16655,26 +17364,28 @@ func init() {
 	registerSymbol(&_thread_set_policySymbol, &_thread_set_policyErr, frameworkHandle, "thread_set_policy", "10.0")
 	registerSymbol(&_thread_set_special_portSymbol, &_thread_set_special_portErr, frameworkHandle, "thread_set_special_port", "10.0")
 	registerSymbol(&_thread_set_stateSymbol, &_thread_set_stateErr, frameworkHandle, "thread_set_state", "10.0")
+	registerSymbol(&_thread_set_x86_64_compatSymbol, &_thread_set_x86_64_compatErr, frameworkHandle, "thread_set_x86_64_compat", "")
 	registerSymbol(&_thread_suspendSymbol, &_thread_suspendErr, frameworkHandle, "thread_suspend", "10.0")
 	registerSymbol(&_thread_swap_exception_portsSymbol, &_thread_swap_exception_portsErr, frameworkHandle, "thread_swap_exception_ports", "10.0")
 	registerSymbol(&_thread_swap_mach_voucherSymbol, &_thread_swap_mach_voucherErr, frameworkHandle, "thread_swap_mach_voucher", "10.10")
+	registerSymbol(&_thread_switchSymbol, &_thread_switchErr, frameworkHandle, "thread_switch", "")
 	registerSymbol(&_thread_terminateSymbol, &_thread_terminateErr, frameworkHandle, "thread_terminate", "10.0")
 	registerSymbol(&_thread_wireSymbol, &_thread_wireErr, frameworkHandle, "thread_wire", "10.0")
 	registerSymbol(&_timingsafe_bcmpSymbol, &_timingsafe_bcmpErr, frameworkHandle, "timingsafe_bcmp", "10.15")
 	registerSymbol(&_truncSymbol, &_truncErr, frameworkHandle, "trunc", "10.10")
 	registerSymbol(&_truncfSymbol, &_truncfErr, frameworkHandle, "truncf", "10.10")
 	registerSymbol(&_trunclSymbol, &_trunclErr, frameworkHandle, "truncl", "10.10")
-	registerSymbol(&_uuid_clearSymbol, &_uuid_clearErr, frameworkHandle, "uuid_clear", "10.4")
-	registerSymbol(&_uuid_compareSymbol, &_uuid_compareErr, frameworkHandle, "uuid_compare", "10.4")
-	registerSymbol(&_uuid_copySymbol, &_uuid_copyErr, frameworkHandle, "uuid_copy", "10.4")
-	registerSymbol(&_uuid_generateSymbol, &_uuid_generateErr, frameworkHandle, "uuid_generate", "10.4")
-	registerSymbol(&_uuid_generate_randomSymbol, &_uuid_generate_randomErr, frameworkHandle, "uuid_generate_random", "10.4")
-	registerSymbol(&_uuid_generate_timeSymbol, &_uuid_generate_timeErr, frameworkHandle, "uuid_generate_time", "10.4")
-	registerSymbol(&_uuid_is_nullSymbol, &_uuid_is_nullErr, frameworkHandle, "uuid_is_null", "10.4")
-	registerSymbol(&_uuid_parseSymbol, &_uuid_parseErr, frameworkHandle, "uuid_parse", "10.4")
-	registerSymbol(&_uuid_unparseSymbol, &_uuid_unparseErr, frameworkHandle, "uuid_unparse", "10.4")
-	registerSymbol(&_uuid_unparse_lowerSymbol, &_uuid_unparse_lowerErr, frameworkHandle, "uuid_unparse_lower", "10.4")
-	registerSymbol(&_uuid_unparse_upperSymbol, &_uuid_unparse_upperErr, frameworkHandle, "uuid_unparse_upper", "10.4")
+	registerFunc(&_uuid_clear, &_uuid_clearErr, frameworkHandle, "uuid_clear", "10.4")
+	registerFunc(&_uuid_compare, &_uuid_compareErr, frameworkHandle, "uuid_compare", "10.4")
+	registerFunc(&_uuid_copy, &_uuid_copyErr, frameworkHandle, "uuid_copy", "10.4")
+	registerFunc(&_uuid_generate, &_uuid_generateErr, frameworkHandle, "uuid_generate", "10.4")
+	registerFunc(&_uuid_generate_random, &_uuid_generate_randomErr, frameworkHandle, "uuid_generate_random", "10.4")
+	registerFunc(&_uuid_generate_time, &_uuid_generate_timeErr, frameworkHandle, "uuid_generate_time", "10.4")
+	registerFunc(&_uuid_is_null, &_uuid_is_nullErr, frameworkHandle, "uuid_is_null", "10.4")
+	registerFunc(&_uuid_parse, &_uuid_parseErr, frameworkHandle, "uuid_parse", "10.4")
+	registerFunc(&_uuid_unparse, &_uuid_unparseErr, frameworkHandle, "uuid_unparse", "10.4")
+	registerFunc(&_uuid_unparse_lower, &_uuid_unparse_lowerErr, frameworkHandle, "uuid_unparse_lower", "10.4")
+	registerFunc(&_uuid_unparse_upper, &_uuid_unparse_upperErr, frameworkHandle, "uuid_unparse_upper", "10.4")
 	registerSymbol(&_vm_allocateSymbol, &_vm_allocateErr, frameworkHandle, "vm_allocate", "10.0")
 	registerSymbol(&_vm_allocate_cpmSymbol, &_vm_allocate_cpmErr, frameworkHandle, "vm_allocate_cpm", "10.0")
 	registerSymbol(&_vm_behavior_setSymbol, &_vm_behavior_setErr, frameworkHandle, "vm_behavior_set", "10.0")

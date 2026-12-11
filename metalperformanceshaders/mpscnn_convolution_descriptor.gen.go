@@ -202,8 +202,12 @@ func NewMPSCNNConvolutionDescriptor() MPSCNNConvolutionDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNConvolutionDescriptor instead.
-var NewCNNConvolutionDescriptor = NewMPSCNNConvolutionDescriptor
+// Deprecated: Use [NewMPSCNNConvolutionDescriptor] instead.
+//
+//go:fix inline
+func NewCNNConvolutionDescriptor() MPSCNNConvolutionDescriptor {
+	return NewMPSCNNConvolutionDescriptor()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDescriptor/init(kernelWidth:kernelHeight:inputFeatureChannels:outputFeatureChannels:)
 func NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(kernelWidth uint, kernelHeight uint, inputFeatureChannels uint, outputFeatureChannels uint) MPSCNNConvolutionDescriptor {
@@ -211,8 +215,12 @@ func NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernel
 	return MPSCNNConvolutionDescriptorFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels instead.
-var NewCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels = NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels
+// Deprecated: Use [NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels] instead.
+//
+//go:fix inline
+func NewCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(kernelWidth uint, kernelHeight uint, inputFeatureChannels uint, outputFeatureChannels uint) MPSCNNConvolutionDescriptor {
+	return NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(kernelWidth, kernelHeight, inputFeatureChannels, outputFeatureChannels)
+}
 
 // Creates a convolution descriptor with an optional neuron filter.
 //
@@ -245,8 +253,12 @@ func NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernel
 	return MPSCNNConvolutionDescriptorFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter instead.
-var NewCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter = NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter
+// Deprecated: Use [NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter] instead.
+//
+//go:fix inline
+func NewCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter(kernelWidth uint, kernelHeight uint, inputFeatureChannels uint, outputFeatureChannels uint, neuronFilter IMPSCNNNeuron) MPSCNNConvolutionDescriptor {
+	return NewMPSCNNConvolutionDescriptorCnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter(kernelWidth, kernelHeight, inputFeatureChannels, outputFeatureChannels, neuronFilter)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDescriptor/init(coder:)
 func NewMPSCNNConvolutionDescriptorWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionDescriptor {
@@ -255,8 +267,12 @@ func NewMPSCNNConvolutionDescriptorWithCoder(aDecoder foundation.INSCoder) MPSCN
 	return MPSCNNConvolutionDescriptorFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionDescriptorWithCoder instead.
-var NewCNNConvolutionDescriptorWithCoder = NewMPSCNNConvolutionDescriptorWithCoder
+// Deprecated: Use [NewMPSCNNConvolutionDescriptorWithCoder] instead.
+//
+//go:fix inline
+func NewCNNConvolutionDescriptorWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionDescriptor {
+	return NewMPSCNNConvolutionDescriptorWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDescriptor/init(coder:)
 func (c MPSCNNConvolutionDescriptor) InitWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionDescriptor {

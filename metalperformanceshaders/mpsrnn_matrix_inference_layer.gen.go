@@ -186,8 +186,12 @@ func NewMPSRNNMatrixInferenceLayer() MPSRNNMatrixInferenceLayer {
 	return rv
 }
 
-// Deprecated: use NewMPSRNNMatrixInferenceLayer instead.
-var NewRNNMatrixInferenceLayer = NewMPSRNNMatrixInferenceLayer
+// Deprecated: Use [NewMPSRNNMatrixInferenceLayer] instead.
+//
+//go:fix inline
+func NewRNNMatrixInferenceLayer() MPSRNNMatrixInferenceLayer {
+	return NewMPSRNNMatrixInferenceLayer()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSRNNMatrixInferenceLayerWithCoder(aDecoder foundation.INSCoder) MPSRNNMatrixInferenceLayer {
@@ -196,8 +200,12 @@ func NewMPSRNNMatrixInferenceLayerWithCoder(aDecoder foundation.INSCoder) MPSRNN
 	return MPSRNNMatrixInferenceLayerFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixInferenceLayerWithCoder instead.
-var NewRNNMatrixInferenceLayerWithCoder = NewMPSRNNMatrixInferenceLayerWithCoder
+// Deprecated: Use [NewMPSRNNMatrixInferenceLayerWithCoder] instead.
+//
+//go:fix inline
+func NewRNNMatrixInferenceLayerWithCoder(aDecoder foundation.INSCoder) MPSRNNMatrixInferenceLayer {
+	return NewMPSRNNMatrixInferenceLayerWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/init(coder:device:)
 func NewMPSRNNMatrixInferenceLayerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRNNMatrixInferenceLayer {
@@ -206,8 +214,12 @@ func NewMPSRNNMatrixInferenceLayerWithCoderDevice(aDecoder foundation.INSCoder, 
 	return MPSRNNMatrixInferenceLayerFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixInferenceLayerWithCoderDevice instead.
-var NewRNNMatrixInferenceLayerWithCoderDevice = NewMPSRNNMatrixInferenceLayerWithCoderDevice
+// Deprecated: Use [NewMPSRNNMatrixInferenceLayerWithCoderDevice] instead.
+//
+//go:fix inline
+func NewRNNMatrixInferenceLayerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRNNMatrixInferenceLayer {
+	return NewMPSRNNMatrixInferenceLayerWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -230,8 +242,12 @@ func NewMPSRNNMatrixInferenceLayerWithDevice(device metal.MTLDevice) MPSRNNMatri
 	return MPSRNNMatrixInferenceLayerFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixInferenceLayerWithDevice instead.
-var NewRNNMatrixInferenceLayerWithDevice = NewMPSRNNMatrixInferenceLayerWithDevice
+// Deprecated: Use [NewMPSRNNMatrixInferenceLayerWithDevice] instead.
+//
+//go:fix inline
+func NewRNNMatrixInferenceLayerWithDevice(device metal.MTLDevice) MPSRNNMatrixInferenceLayer {
+	return NewMPSRNNMatrixInferenceLayerWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/init(device:rnnDescriptor:)
 func NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptor(device metal.MTLDevice, rnnDescriptor IMPSRNNDescriptor) MPSRNNMatrixInferenceLayer {
@@ -240,8 +256,12 @@ func NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptor(device metal.MTLDevice
 	return MPSRNNMatrixInferenceLayerFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptor instead.
-var NewRNNMatrixInferenceLayerWithDeviceRnnDescriptor = NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptor
+// Deprecated: Use [NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptor] instead.
+//
+//go:fix inline
+func NewRNNMatrixInferenceLayerWithDeviceRnnDescriptor(device metal.MTLDevice, rnnDescriptor IMPSRNNDescriptor) MPSRNNMatrixInferenceLayer {
+	return NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptor(device, rnnDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/init(device:rnnDescriptors:)
 func NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptors(device metal.MTLDevice, rnnDescriptors []MPSRNNDescriptor) MPSRNNMatrixInferenceLayer {
@@ -250,8 +270,12 @@ func NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptors(device metal.MTLDevic
 	return MPSRNNMatrixInferenceLayerFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptors instead.
-var NewRNNMatrixInferenceLayerWithDeviceRnnDescriptors = NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptors
+// Deprecated: Use [NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptors] instead.
+//
+//go:fix inline
+func NewRNNMatrixInferenceLayerWithDeviceRnnDescriptors(device metal.MTLDevice, rnnDescriptors []MPSRNNDescriptor) MPSRNNMatrixInferenceLayer {
+	return NewMPSRNNMatrixInferenceLayerWithDeviceRnnDescriptors(device, rnnDescriptors)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/init(device:rnnDescriptor:)
 func (r MPSRNNMatrixInferenceLayer) InitWithDeviceRnnDescriptor(device metal.MTLDevice, rnnDescriptor IMPSRNNDescriptor) MPSRNNMatrixInferenceLayer {

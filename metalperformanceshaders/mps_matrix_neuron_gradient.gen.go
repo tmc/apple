@@ -143,8 +143,12 @@ func NewMPSMatrixNeuronGradient() MPSMatrixNeuronGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixNeuronGradient instead.
-var NewMatrixNeuronGradient = NewMPSMatrixNeuronGradient
+// Deprecated: Use [NewMPSMatrixNeuronGradient] instead.
+//
+//go:fix inline
+func NewMatrixNeuronGradient() MPSMatrixNeuronGradient {
+	return NewMPSMatrixNeuronGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixNeuronGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixNeuronGradient {
@@ -153,8 +157,12 @@ func NewMPSMatrixNeuronGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrix
 	return MPSMatrixNeuronGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixNeuronGradientWithCoder instead.
-var NewMatrixNeuronGradientWithCoder = NewMPSMatrixNeuronGradientWithCoder
+// Deprecated: Use [NewMPSMatrixNeuronGradientWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixNeuronGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixNeuronGradient {
+	return NewMPSMatrixNeuronGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuronGradient/init(coder:device:)
 func NewMPSMatrixNeuronGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixNeuronGradient {
@@ -163,8 +171,12 @@ func NewMPSMatrixNeuronGradientWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSMatrixNeuronGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixNeuronGradientWithCoderDevice instead.
-var NewMatrixNeuronGradientWithCoderDevice = NewMPSMatrixNeuronGradientWithCoderDevice
+// Deprecated: Use [NewMPSMatrixNeuronGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixNeuronGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixNeuronGradient {
+	return NewMPSMatrixNeuronGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuronGradient/init(device:)
 func NewMPSMatrixNeuronGradientWithDevice(device metal.MTLDevice) MPSMatrixNeuronGradient {
@@ -173,8 +185,12 @@ func NewMPSMatrixNeuronGradientWithDevice(device metal.MTLDevice) MPSMatrixNeuro
 	return MPSMatrixNeuronGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixNeuronGradientWithDevice instead.
-var NewMatrixNeuronGradientWithDevice = NewMPSMatrixNeuronGradientWithDevice
+// Deprecated: Use [NewMPSMatrixNeuronGradientWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixNeuronGradientWithDevice(device metal.MTLDevice) MPSMatrixNeuronGradient {
+	return NewMPSMatrixNeuronGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuronGradient/encode(to:gradientMatrix:inputMatrix:biasVector:resultGradientForDataMatrix:resultGradientForBiasVector:)
 func (m MPSMatrixNeuronGradient) EncodeToCommandBufferGradientMatrixInputMatrixBiasVectorResultGradientForDataMatrixResultGradientForBiasVector(commandBuffer metal.MTLCommandBuffer, gradientMatrix IMPSMatrix, inputMatrix IMPSMatrix, biasVector IMPSVector, resultGradientForDataMatrix IMPSMatrix, resultGradientForBiasVector IMPSVector) {

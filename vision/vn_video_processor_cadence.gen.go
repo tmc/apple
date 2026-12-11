@@ -85,5 +85,9 @@ func NewVNVideoProcessorCadence() VNVideoProcessorCadence {
 	return rv
 }
 
-// Deprecated: use NewVNVideoProcessorCadence instead.
-var NewVideoProcessorCadence = NewVNVideoProcessorCadence
+// Deprecated: Use [NewVNVideoProcessorCadence] instead.
+//
+//go:fix inline
+func NewVideoProcessorCadence() VNVideoProcessorCadence {
+	return NewVNVideoProcessorCadence()
+}

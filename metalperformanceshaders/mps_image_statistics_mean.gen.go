@@ -45,6 +45,11 @@ func (mc MPSImageStatisticsMeanClass) Alloc() MPSImageStatisticsMean {
 
 // A kernel that computes the mean for a given region of an image.
 //
+// # Instance Properties
+//
+//   - [MPSImageStatisticsMean.ClipRectSource]
+//   - [MPSImageStatisticsMean.SetClipRectSource]
+//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMean
 type MPSImageStatisticsMean struct {
 	MPSUnaryImageKernel
@@ -62,9 +67,19 @@ func MPSImageStatisticsMeanFromID(id objc.ID) MPSImageStatisticsMean {
 
 // An interface definition for the [MPSImageStatisticsMean] class.
 //
+// # Instance Properties
+//
+//   - [IMPSImageStatisticsMean.ClipRectSource]
+//   - [IMPSImageStatisticsMean.SetClipRectSource]
+//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMean
 type IMPSImageStatisticsMean interface {
 	IMPSUnaryImageKernel
+
+	// Topic: Instance Properties
+
+	ClipRectSource() metal.MTLRegion
+	SetClipRectSource(value metal.MTLRegion)
 }
 
 // Init initializes the instance.
@@ -86,8 +101,12 @@ func NewMPSImageStatisticsMean() MPSImageStatisticsMean {
 	return rv
 }
 
-// Deprecated: use NewMPSImageStatisticsMean instead.
-var NewImageStatisticsMean = NewMPSImageStatisticsMean
+// Deprecated: Use [NewMPSImageStatisticsMean] instead.
+//
+//go:fix inline
+func NewImageStatisticsMean() MPSImageStatisticsMean {
+	return NewMPSImageStatisticsMean()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageStatisticsMeanWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMean {
@@ -96,8 +115,12 @@ func NewMPSImageStatisticsMeanWithCoder(aDecoder foundation.INSCoder) MPSImageSt
 	return MPSImageStatisticsMeanFromID(rv)
 }
 
-// Deprecated: use NewMPSImageStatisticsMeanWithCoder instead.
-var NewImageStatisticsMeanWithCoder = NewMPSImageStatisticsMeanWithCoder
+// Deprecated: Use [NewMPSImageStatisticsMeanWithCoder] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMean {
+	return NewMPSImageStatisticsMeanWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMean/init(coder:device:)
 func NewMPSImageStatisticsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMean {
@@ -106,8 +129,12 @@ func NewMPSImageStatisticsMeanWithCoderDevice(aDecoder foundation.INSCoder, devi
 	return MPSImageStatisticsMeanFromID(rv)
 }
 
-// Deprecated: use NewMPSImageStatisticsMeanWithCoderDevice instead.
-var NewImageStatisticsMeanWithCoderDevice = NewMPSImageStatisticsMeanWithCoderDevice
+// Deprecated: Use [NewMPSImageStatisticsMeanWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMean {
+	return NewMPSImageStatisticsMeanWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMean/init(device:)
 func NewMPSImageStatisticsMeanWithDevice(device metal.MTLDevice) MPSImageStatisticsMean {
@@ -116,5 +143,18 @@ func NewMPSImageStatisticsMeanWithDevice(device metal.MTLDevice) MPSImageStatist
 	return MPSImageStatisticsMeanFromID(rv)
 }
 
-// Deprecated: use NewMPSImageStatisticsMeanWithDevice instead.
-var NewImageStatisticsMeanWithDevice = NewMPSImageStatisticsMeanWithDevice
+// Deprecated: Use [NewMPSImageStatisticsMeanWithDevice] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanWithDevice(device metal.MTLDevice) MPSImageStatisticsMean {
+	return NewMPSImageStatisticsMeanWithDevice(device)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMean/clipRectSource
+func (i MPSImageStatisticsMean) ClipRectSource() metal.MTLRegion {
+	rv := objc.Send[metal.MTLRegion](i.ID, objc.Sel("clipRectSource"))
+	return metal.MTLRegion(rv)
+}
+func (i MPSImageStatisticsMean) SetClipRectSource(value metal.MTLRegion) {
+	objc.Send[struct{}](i.ID, objc.Sel("setClipRectSource:"), value)
+}

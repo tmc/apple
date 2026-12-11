@@ -125,8 +125,12 @@ func NewMPSCNNSpatialNormalizationGradient() MPSCNNSpatialNormalizationGradient 
 	return rv
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalizationGradient instead.
-var NewCNNSpatialNormalizationGradient = NewMPSCNNSpatialNormalizationGradient
+// Deprecated: Use [NewMPSCNNSpatialNormalizationGradient] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationGradient() MPSCNNSpatialNormalizationGradient {
+	return NewMPSCNNSpatialNormalizationGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNSpatialNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNSpatialNormalizationGradient {
@@ -135,8 +139,12 @@ func NewMPSCNNSpatialNormalizationGradientWithCoder(aDecoder foundation.INSCoder
 	return MPSCNNSpatialNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalizationGradientWithCoder instead.
-var NewCNNSpatialNormalizationGradientWithCoder = NewMPSCNNSpatialNormalizationGradientWithCoder
+// Deprecated: Use [NewMPSCNNSpatialNormalizationGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNSpatialNormalizationGradient {
+	return NewMPSCNNSpatialNormalizationGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationGradient/init(coder:device:)
 func NewMPSCNNSpatialNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSpatialNormalizationGradient {
@@ -145,8 +153,12 @@ func NewMPSCNNSpatialNormalizationGradientWithCoderDevice(aDecoder foundation.IN
 	return MPSCNNSpatialNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalizationGradientWithCoderDevice instead.
-var NewCNNSpatialNormalizationGradientWithCoderDevice = NewMPSCNNSpatialNormalizationGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNSpatialNormalizationGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSpatialNormalizationGradient {
+	return NewMPSCNNSpatialNormalizationGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNSpatialNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNSpatialNormalizationGradient {
@@ -155,8 +167,12 @@ func NewMPSCNNSpatialNormalizationGradientWithDevice(device metal.MTLDevice) MPS
 	return MPSCNNSpatialNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalizationGradientWithDevice instead.
-var NewCNNSpatialNormalizationGradientWithDevice = NewMPSCNNSpatialNormalizationGradientWithDevice
+// Deprecated: Use [NewMPSCNNSpatialNormalizationGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNSpatialNormalizationGradient {
+	return NewMPSCNNSpatialNormalizationGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationGradient/init(device:kernelWidth:kernelHeight:)
 func NewMPSCNNSpatialNormalizationGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNSpatialNormalizationGradient {
@@ -165,8 +181,12 @@ func NewMPSCNNSpatialNormalizationGradientWithDeviceKernelWidthKernelHeight(devi
 	return MPSCNNSpatialNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalizationGradientWithDeviceKernelWidthKernelHeight instead.
-var NewCNNSpatialNormalizationGradientWithDeviceKernelWidthKernelHeight = NewMPSCNNSpatialNormalizationGradientWithDeviceKernelWidthKernelHeight
+// Deprecated: Use [NewMPSCNNSpatialNormalizationGradientWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNSpatialNormalizationGradient {
+	return NewMPSCNNSpatialNormalizationGradientWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationGradient/init(device:kernelWidth:kernelHeight:)
 func (c MPSCNNSpatialNormalizationGradient) InitWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNSpatialNormalizationGradient {

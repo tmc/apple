@@ -113,8 +113,12 @@ func NewMPSNNGramMatrixCalculationNode() MPSNNGramMatrixCalculationNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNGramMatrixCalculationNode instead.
-var NewGramMatrixCalculationNode = NewMPSNNGramMatrixCalculationNode
+// Deprecated: Use [NewMPSNNGramMatrixCalculationNode] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationNode() MPSNNGramMatrixCalculationNode {
+	return NewMPSNNGramMatrixCalculationNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationNode/init(source:)
 func NewMPSNNGramMatrixCalculationNodeWithSource(sourceNode IMPSNNImageNode) MPSNNGramMatrixCalculationNode {
@@ -123,8 +127,12 @@ func NewMPSNNGramMatrixCalculationNodeWithSource(sourceNode IMPSNNImageNode) MPS
 	return MPSNNGramMatrixCalculationNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNGramMatrixCalculationNodeWithSource instead.
-var NewGramMatrixCalculationNodeWithSource = NewMPSNNGramMatrixCalculationNodeWithSource
+// Deprecated: Use [NewMPSNNGramMatrixCalculationNodeWithSource] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationNodeWithSource(sourceNode IMPSNNImageNode) MPSNNGramMatrixCalculationNode {
+	return NewMPSNNGramMatrixCalculationNodeWithSource(sourceNode)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationNode/init(source:alpha:)
 func NewMPSNNGramMatrixCalculationNodeWithSourceAlpha(sourceNode IMPSNNImageNode, alpha float32) MPSNNGramMatrixCalculationNode {
@@ -133,8 +141,12 @@ func NewMPSNNGramMatrixCalculationNodeWithSourceAlpha(sourceNode IMPSNNImageNode
 	return MPSNNGramMatrixCalculationNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNGramMatrixCalculationNodeWithSourceAlpha instead.
-var NewGramMatrixCalculationNodeWithSourceAlpha = NewMPSNNGramMatrixCalculationNodeWithSourceAlpha
+// Deprecated: Use [NewMPSNNGramMatrixCalculationNodeWithSourceAlpha] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationNodeWithSourceAlpha(sourceNode IMPSNNImageNode, alpha float32) MPSNNGramMatrixCalculationNode {
+	return NewMPSNNGramMatrixCalculationNodeWithSourceAlpha(sourceNode, alpha)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationNode/init(source:)
 func (g MPSNNGramMatrixCalculationNode) InitWithSource(sourceNode IMPSNNImageNode) MPSNNGramMatrixCalculationNode {

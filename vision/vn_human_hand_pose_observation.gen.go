@@ -124,8 +124,12 @@ func NewVNHumanHandPoseObservation() VNHumanHandPoseObservation {
 	return rv
 }
 
-// Deprecated: use NewVNHumanHandPoseObservation instead.
-var NewHumanHandPoseObservation = NewVNHumanHandPoseObservation
+// Deprecated: Use [NewVNHumanHandPoseObservation] instead.
+//
+//go:fix inline
+func NewHumanHandPoseObservation() VNHumanHandPoseObservation {
+	return NewVNHumanHandPoseObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNHumanHandPoseObservationWithCoder(coder foundation.INSCoder) VNHumanHandPoseObservation {
@@ -134,8 +138,12 @@ func NewVNHumanHandPoseObservationWithCoder(coder foundation.INSCoder) VNHumanHa
 	return VNHumanHandPoseObservationFromID(rv)
 }
 
-// Deprecated: use NewVNHumanHandPoseObservationWithCoder instead.
-var NewHumanHandPoseObservationWithCoder = NewVNHumanHandPoseObservationWithCoder
+// Deprecated: Use [NewVNHumanHandPoseObservationWithCoder] instead.
+//
+//go:fix inline
+func NewHumanHandPoseObservationWithCoder(coder foundation.INSCoder) VNHumanHandPoseObservation {
+	return NewVNHumanHandPoseObservationWithCoder(coder)
+}
 
 // Retrieves the recognized point for a joint name.
 //

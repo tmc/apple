@@ -59,13 +59,21 @@ func (mc MPSBinaryImageKernelClass) Alloc() MPSBinaryImageKernel {
 //   - [MPSBinaryImageKernel.EncodeToCommandBufferInPlacePrimaryTextureSecondaryTextureFallbackCopyAllocator]: This method attempts to apply a kernel in place on a texture.
 //   - [MPSBinaryImageKernel.EncodeToCommandBufferPrimaryTextureSecondaryTextureDestinationTexture]: Encodes a kernel into a command buffer, out-of-place.
 //   - [MPSBinaryImageKernel.EncodeToCommandBufferPrimaryImageSecondaryImageDestinationImage]
+//   - [MPSBinaryImageKernel.PrimarySourceRegionForDestinationSize]: Determines the region of the primary source texture that will be read for an encode operation.
+//   - [MPSBinaryImageKernel.SecondarySourceRegionForDestinationSize]: Determines the region of the secondary source texture that will be read for an encode operation.
 //
 // # Properties
 //
+//   - [MPSBinaryImageKernel.PrimaryOffset]: The position of the destination clip rectangle origin relative to the primary source buffer.
+//   - [MPSBinaryImageKernel.SetPrimaryOffset]
+//   - [MPSBinaryImageKernel.SecondaryOffset]: The position of the destination clip rectangle origin relative to the secondary source buffer.
+//   - [MPSBinaryImageKernel.SetSecondaryOffset]
 //   - [MPSBinaryImageKernel.PrimaryEdgeMode]: The edge mode to use when texture reads stray off the edge of the primary source image.
 //   - [MPSBinaryImageKernel.SetPrimaryEdgeMode]
 //   - [MPSBinaryImageKernel.SecondaryEdgeMode]: The edge mode to use when texture reads stray off the edge of the secondary source image.
 //   - [MPSBinaryImageKernel.SetSecondaryEdgeMode]
+//   - [MPSBinaryImageKernel.ClipRect]: An optional clip rectangle to use when writing data. Only the pixels in the rectangle will be overwritten.
+//   - [MPSBinaryImageKernel.SetClipRect]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel
 type MPSBinaryImageKernel struct {
@@ -90,13 +98,21 @@ func MPSBinaryImageKernelFromID(id objc.ID) MPSBinaryImageKernel {
 //   - [IMPSBinaryImageKernel.EncodeToCommandBufferInPlacePrimaryTextureSecondaryTextureFallbackCopyAllocator]: This method attempts to apply a kernel in place on a texture.
 //   - [IMPSBinaryImageKernel.EncodeToCommandBufferPrimaryTextureSecondaryTextureDestinationTexture]: Encodes a kernel into a command buffer, out-of-place.
 //   - [IMPSBinaryImageKernel.EncodeToCommandBufferPrimaryImageSecondaryImageDestinationImage]
+//   - [IMPSBinaryImageKernel.PrimarySourceRegionForDestinationSize]: Determines the region of the primary source texture that will be read for an encode operation.
+//   - [IMPSBinaryImageKernel.SecondarySourceRegionForDestinationSize]: Determines the region of the secondary source texture that will be read for an encode operation.
 //
 // # Properties
 //
+//   - [IMPSBinaryImageKernel.PrimaryOffset]: The position of the destination clip rectangle origin relative to the primary source buffer.
+//   - [IMPSBinaryImageKernel.SetPrimaryOffset]
+//   - [IMPSBinaryImageKernel.SecondaryOffset]: The position of the destination clip rectangle origin relative to the secondary source buffer.
+//   - [IMPSBinaryImageKernel.SetSecondaryOffset]
 //   - [IMPSBinaryImageKernel.PrimaryEdgeMode]: The edge mode to use when texture reads stray off the edge of the primary source image.
 //   - [IMPSBinaryImageKernel.SetPrimaryEdgeMode]
 //   - [IMPSBinaryImageKernel.SecondaryEdgeMode]: The edge mode to use when texture reads stray off the edge of the secondary source image.
 //   - [IMPSBinaryImageKernel.SetSecondaryEdgeMode]
+//   - [IMPSBinaryImageKernel.ClipRect]: An optional clip rectangle to use when writing data. Only the pixels in the rectangle will be overwritten.
+//   - [IMPSBinaryImageKernel.SetClipRect]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel
 type IMPSBinaryImageKernel interface {
@@ -111,15 +127,28 @@ type IMPSBinaryImageKernel interface {
 	// Encodes a kernel into a command buffer, out-of-place.
 	EncodeToCommandBufferPrimaryTextureSecondaryTextureDestinationTexture(commandBuffer metal.MTLCommandBuffer, primaryTexture metal.MTLTexture, secondaryTexture metal.MTLTexture, destinationTexture metal.MTLTexture)
 	EncodeToCommandBufferPrimaryImageSecondaryImageDestinationImage(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, destinationImage IMPSImage)
+	// Determines the region of the primary source texture that will be read for an encode operation.
+	PrimarySourceRegionForDestinationSize(destinationSize metal.MTLSize) MPSRegion
+	// Determines the region of the secondary source texture that will be read for an encode operation.
+	SecondarySourceRegionForDestinationSize(destinationSize metal.MTLSize) MPSRegion
 
 	// Topic: Properties
 
+	// The position of the destination clip rectangle origin relative to the primary source buffer.
+	PrimaryOffset() MPSOffset
+	SetPrimaryOffset(value MPSOffset)
+	// The position of the destination clip rectangle origin relative to the secondary source buffer.
+	SecondaryOffset() MPSOffset
+	SetSecondaryOffset(value MPSOffset)
 	// The edge mode to use when texture reads stray off the edge of the primary source image.
 	PrimaryEdgeMode() MPSImageEdgeMode
 	SetPrimaryEdgeMode(value MPSImageEdgeMode)
 	// The edge mode to use when texture reads stray off the edge of the secondary source image.
 	SecondaryEdgeMode() MPSImageEdgeMode
 	SetSecondaryEdgeMode(value MPSImageEdgeMode)
+	// An optional clip rectangle to use when writing data. Only the pixels in the rectangle will be overwritten.
+	ClipRect() metal.MTLRegion
+	SetClipRect(value metal.MTLRegion)
 }
 
 // Init initializes the instance.
@@ -141,8 +170,12 @@ func NewMPSBinaryImageKernel() MPSBinaryImageKernel {
 	return rv
 }
 
-// Deprecated: use NewMPSBinaryImageKernel instead.
-var NewBinaryImageKernel = NewMPSBinaryImageKernel
+// Deprecated: Use [NewMPSBinaryImageKernel] instead.
+//
+//go:fix inline
+func NewBinaryImageKernel() MPSBinaryImageKernel {
+	return NewMPSBinaryImageKernel()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSBinaryImageKernelWithCoder(aDecoder foundation.INSCoder) MPSBinaryImageKernel {
@@ -151,8 +184,12 @@ func NewMPSBinaryImageKernelWithCoder(aDecoder foundation.INSCoder) MPSBinaryIma
 	return MPSBinaryImageKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSBinaryImageKernelWithCoder instead.
-var NewBinaryImageKernelWithCoder = NewMPSBinaryImageKernelWithCoder
+// Deprecated: Use [NewMPSBinaryImageKernelWithCoder] instead.
+//
+//go:fix inline
+func NewBinaryImageKernelWithCoder(aDecoder foundation.INSCoder) MPSBinaryImageKernel {
+	return NewMPSBinaryImageKernelWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(coder:device:)
 func NewMPSBinaryImageKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSBinaryImageKernel {
@@ -161,8 +198,12 @@ func NewMPSBinaryImageKernelWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSBinaryImageKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSBinaryImageKernelWithCoderDevice instead.
-var NewBinaryImageKernelWithCoderDevice = NewMPSBinaryImageKernelWithCoderDevice
+// Deprecated: Use [NewMPSBinaryImageKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewBinaryImageKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSBinaryImageKernel {
+	return NewMPSBinaryImageKernelWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(device:)
 func NewMPSBinaryImageKernelWithDevice(device metal.MTLDevice) MPSBinaryImageKernel {
@@ -171,8 +212,12 @@ func NewMPSBinaryImageKernelWithDevice(device metal.MTLDevice) MPSBinaryImageKer
 	return MPSBinaryImageKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSBinaryImageKernelWithDevice instead.
-var NewBinaryImageKernelWithDevice = NewMPSBinaryImageKernelWithDevice
+// Deprecated: Use [NewMPSBinaryImageKernelWithDevice] instead.
+//
+//go:fix inline
+func NewBinaryImageKernelWithDevice(device metal.MTLDevice) MPSBinaryImageKernel {
+	return NewMPSBinaryImageKernelWithDevice(device)
+}
 
 // This method attempts to apply a kernel in place on a texture.
 //
@@ -311,6 +356,112 @@ func (b MPSBinaryImageKernel) EncodeToCommandBufferPrimaryImageSecondaryImageDes
 	objc.Send[struct{}](b.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationImage:"), commandBuffer, primaryImage, secondaryImage, destinationImage)
 }
 
+// Determines the region of the primary source texture that will be read for
+// an encode operation.
+//
+// destinationSize: The size of the full virtual destination image.
+//
+// # Return Value
+//
+// The area in the virtual source image that will be read.
+//
+// # Discussion
+//
+// This method is used to determine which region of the primary source texture
+// will be read by the
+// [MPSBinaryImageKernel.EncodeToCommandBufferPrimaryTextureSecondaryTextureDestinationTexture]
+// method when the filter runs. This information may be needed if the primary
+// source image is broken into multiple textures. The size of the full
+// (untiled) destination image is provided. The region of the full (untiled)
+// source image that will be read is returned. You can then piece together an
+// appropriate texture containing that information for use in your tiled
+// context.
+//
+// This method will consult the [MPSBinaryImageKernel.PrimaryOffset] and
+// [MPSBinaryImageKernel.ClipRect] properties to determine the full region
+// read by the function. Other properties, such as kernel height and width,
+// will be consulted as necessary. All properties should be set to their
+// intended values prior to calling this method.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/primarySourceRegion(forDestinationSize:)
+func (b MPSBinaryImageKernel) PrimarySourceRegionForDestinationSize(destinationSize metal.MTLSize) MPSRegion {
+	rv := objc.Send[MPSRegion](b.ID, objc.Sel("primarySourceRegionForDestinationSize:"), destinationSize)
+	return MPSRegion(rv)
+}
+
+// Determines the region of the secondary source texture that will be read for
+// an encode operation.
+//
+// destinationSize: The size of the full virtual destination image.
+//
+// # Return Value
+//
+// The area in the virtual source image that will be read.
+//
+// # Discussion
+//
+// This method is used to determine which region of the secondary source
+// texture will be read by the
+// [MPSBinaryImageKernel.EncodeToCommandBufferPrimaryTextureSecondaryTextureDestinationTexture]
+// method when the filter runs. This information may be needed if the
+// secondary source image is broken into multiple textures. The size of the
+// full (untiled) destination image is provided. The region of the full
+// (untiled) source image that will be read is returned. You can then piece
+// together an appropriate texture containing that information for use in your
+// tiled context.
+//
+// This method will consult the [MPSBinaryImageKernel.SecondaryOffset] and
+// [MPSBinaryImageKernel.ClipRect] properties to determine the full region
+// read by the function. Other properties, such as kernel height and width,
+// will be consulted as necessary. All properties should be set to their
+// intended values prior to calling this method.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/secondarySourceRegion(forDestinationSize:)
+func (b MPSBinaryImageKernel) SecondarySourceRegionForDestinationSize(destinationSize metal.MTLSize) MPSRegion {
+	rv := objc.Send[MPSRegion](b.ID, objc.Sel("secondarySourceRegionForDestinationSize:"), destinationSize)
+	return MPSRegion(rv)
+}
+
+// The position of the destination clip rectangle origin relative to the
+// primary source buffer.
+//
+// # Discussion
+//
+// The offset is defined to be the position of the `origin` value of
+// [MPSBinaryImageKernel.ClipRect], in source coordinates.
+//
+// The default value is `{0, 0, 0}`, indicating that the top left corners of
+// the clip rectangle and the primary source image align.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/primaryOffset
+func (b MPSBinaryImageKernel) PrimaryOffset() MPSOffset {
+	rv := objc.Send[MPSOffset](b.ID, objc.Sel("primaryOffset"))
+	return MPSOffset(rv)
+}
+func (b MPSBinaryImageKernel) SetPrimaryOffset(value MPSOffset) {
+	objc.Send[struct{}](b.ID, objc.Sel("setPrimaryOffset:"), value)
+}
+
+// The position of the destination clip rectangle origin relative to the
+// secondary source buffer.
+//
+// # Discussion
+//
+// The offset is defined to be the position of the `origin` value of
+// [MPSBinaryImageKernel.ClipRect], in source coordinates.
+//
+// The default value is `{0, 0, 0}`, indicating that the top left corners of
+// the clip rectangle and the secondary source image align.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/secondaryOffset
+func (b MPSBinaryImageKernel) SecondaryOffset() MPSOffset {
+	rv := objc.Send[MPSOffset](b.ID, objc.Sel("secondaryOffset"))
+	return MPSOffset(rv)
+}
+func (b MPSBinaryImageKernel) SetSecondaryOffset(value MPSOffset) {
+	objc.Send[struct{}](b.ID, objc.Sel("setSecondaryOffset:"), value)
+}
+
 // The edge mode to use when texture reads stray off the edge of the primary
 // source image.
 //
@@ -355,4 +506,28 @@ func (b MPSBinaryImageKernel) SecondaryEdgeMode() MPSImageEdgeMode {
 }
 func (b MPSBinaryImageKernel) SetSecondaryEdgeMode(value MPSImageEdgeMode) {
 	objc.Send[struct{}](b.ID, objc.Sel("setSecondaryEdgeMode:"), value)
+}
+
+// An optional clip rectangle to use when writing data. Only the pixels in the
+// rectangle will be overwritten.
+//
+// # Discussion
+//
+// This value indicates which part of the destination to overwrite. If the
+// clip rectangle does not lie completely within the destination image, then
+// the intersection between the clip rectangle and destination bounds is used
+// instead.
+//
+// The default value is [MPSRectNoClip], indicating that the entire image is
+// used.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/clipRect
+//
+// [MPSRectNoClip]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRectNoClip
+func (b MPSBinaryImageKernel) ClipRect() metal.MTLRegion {
+	rv := objc.Send[metal.MTLRegion](b.ID, objc.Sel("clipRect"))
+	return metal.MTLRegion(rv)
+}
+func (b MPSBinaryImageKernel) SetClipRect(value metal.MTLRegion) {
+	objc.Send[struct{}](b.ID, objc.Sel("setClipRect:"), value)
 }

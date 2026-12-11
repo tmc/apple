@@ -80,8 +80,12 @@ func NewMPSNNReductionFeatureChannelsMinNode() MPSNNReductionFeatureChannelsMinN
 	return rv
 }
 
-// Deprecated: use NewMPSNNReductionFeatureChannelsMinNode instead.
-var NewReductionFeatureChannelsMinNode = NewMPSNNReductionFeatureChannelsMinNode
+// Deprecated: Use [NewMPSNNReductionFeatureChannelsMinNode] instead.
+//
+//go:fix inline
+func NewReductionFeatureChannelsMinNode() MPSNNReductionFeatureChannelsMinNode {
+	return NewMPSNNReductionFeatureChannelsMinNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
 func NewMPSNNReductionFeatureChannelsMinNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsMinNode {
@@ -90,5 +94,9 @@ func NewMPSNNReductionFeatureChannelsMinNodeWithSource(sourceNode IMPSNNImageNod
 	return MPSNNReductionFeatureChannelsMinNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReductionFeatureChannelsMinNodeWithSource instead.
-var NewReductionFeatureChannelsMinNodeWithSource = NewMPSNNReductionFeatureChannelsMinNodeWithSource
+// Deprecated: Use [NewMPSNNReductionFeatureChannelsMinNodeWithSource] instead.
+//
+//go:fix inline
+func NewReductionFeatureChannelsMinNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsMinNode {
+	return NewMPSNNReductionFeatureChannelsMinNodeWithSource(sourceNode)
+}

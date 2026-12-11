@@ -108,8 +108,12 @@ func NewVNSaliencyImageObservation() VNSaliencyImageObservation {
 	return rv
 }
 
-// Deprecated: use NewVNSaliencyImageObservation instead.
-var NewSaliencyImageObservation = NewVNSaliencyImageObservation
+// Deprecated: Use [NewVNSaliencyImageObservation] instead.
+//
+//go:fix inline
+func NewSaliencyImageObservation() VNSaliencyImageObservation {
+	return NewVNSaliencyImageObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNSaliencyImageObservationWithCoder(coder foundation.INSCoder) VNSaliencyImageObservation {
@@ -118,8 +122,12 @@ func NewVNSaliencyImageObservationWithCoder(coder foundation.INSCoder) VNSalienc
 	return VNSaliencyImageObservationFromID(rv)
 }
 
-// Deprecated: use NewVNSaliencyImageObservationWithCoder instead.
-var NewSaliencyImageObservationWithCoder = NewVNSaliencyImageObservationWithCoder
+// Deprecated: Use [NewVNSaliencyImageObservationWithCoder] instead.
+//
+//go:fix inline
+func NewSaliencyImageObservationWithCoder(coder foundation.INSCoder) VNSaliencyImageObservation {
+	return NewVNSaliencyImageObservationWithCoder(coder)
+}
 
 // A collection of objects describing the distinct areas of the saliency heat
 // map.

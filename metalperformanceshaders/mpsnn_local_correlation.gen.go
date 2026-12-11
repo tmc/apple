@@ -127,8 +127,12 @@ func NewMPSNNLocalCorrelation() MPSNNLocalCorrelation {
 	return rv
 }
 
-// Deprecated: use NewMPSNNLocalCorrelation instead.
-var NewLocalCorrelation = NewMPSNNLocalCorrelation
+// Deprecated: Use [NewMPSNNLocalCorrelation] instead.
+//
+//go:fix inline
+func NewLocalCorrelation() MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelation()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNLocalCorrelationWithCoder(aDecoder foundation.INSCoder) MPSNNLocalCorrelation {
@@ -137,8 +141,12 @@ func NewMPSNNLocalCorrelationWithCoder(aDecoder foundation.INSCoder) MPSNNLocalC
 	return MPSNNLocalCorrelationFromID(rv)
 }
 
-// Deprecated: use NewMPSNNLocalCorrelationWithCoder instead.
-var NewLocalCorrelationWithCoder = NewMPSNNLocalCorrelationWithCoder
+// Deprecated: Use [NewMPSNNLocalCorrelationWithCoder] instead.
+//
+//go:fix inline
+func NewLocalCorrelationWithCoder(aDecoder foundation.INSCoder) MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelationWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLocalCorrelation/init(coder:device:)
 func NewMPSNNLocalCorrelationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNLocalCorrelation {
@@ -147,8 +155,12 @@ func NewMPSNNLocalCorrelationWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSNNLocalCorrelationFromID(rv)
 }
 
-// Deprecated: use NewMPSNNLocalCorrelationWithCoderDevice instead.
-var NewLocalCorrelationWithCoderDevice = NewMPSNNLocalCorrelationWithCoderDevice
+// Deprecated: Use [NewMPSNNLocalCorrelationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewLocalCorrelationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelationWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLocalCorrelation/init(device:)
 func NewMPSNNLocalCorrelationWithDevice(device metal.MTLDevice) MPSNNLocalCorrelation {
@@ -157,8 +169,12 @@ func NewMPSNNLocalCorrelationWithDevice(device metal.MTLDevice) MPSNNLocalCorrel
 	return MPSNNLocalCorrelationFromID(rv)
 }
 
-// Deprecated: use NewMPSNNLocalCorrelationWithDevice instead.
-var NewLocalCorrelationWithDevice = NewMPSNNLocalCorrelationWithDevice
+// Deprecated: Use [NewMPSNNLocalCorrelationWithDevice] instead.
+//
+//go:fix inline
+func NewLocalCorrelationWithDevice(device metal.MTLDevice) MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelationWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLocalCorrelation/init(device:windowInX:windowInY:strideInX:strideInY:)
 func NewMPSNNLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY(device metal.MTLDevice, windowInX uint, windowInY uint, strideInX uint, strideInY uint) MPSNNLocalCorrelation {
@@ -167,8 +183,12 @@ func NewMPSNNLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY(devi
 	return MPSNNLocalCorrelationFromID(rv)
 }
 
-// Deprecated: use NewMPSNNLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY instead.
-var NewLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY = NewMPSNNLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY
+// Deprecated: Use [NewMPSNNLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY] instead.
+//
+//go:fix inline
+func NewLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY(device metal.MTLDevice, windowInX uint, windowInY uint, strideInX uint, strideInY uint) MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY(device, windowInX, windowInY, strideInX, strideInY)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLocalCorrelation/init(device:windowInX:windowInY:strideInX:strideInY:)
 func (l MPSNNLocalCorrelation) InitWithDeviceWindowInXWindowInYStrideInXStrideInY(device metal.MTLDevice, windowInX uint, windowInY uint, strideInX uint, strideInY uint) MPSNNLocalCorrelation {

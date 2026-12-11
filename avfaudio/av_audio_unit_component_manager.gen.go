@@ -221,7 +221,8 @@ func (a AVAudioUnitComponentManager) ComponentsMatchingPredicate(predicate found
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitComponentManager/components(passingTest:)
 func (a AVAudioUnitComponentManager) ComponentsPassingTest(testHandler BoolAVAudioUnitComponentInt8Handler) []AVAudioUnitComponent {
-	_block0, _ := NewBoolAVAudioUnitComponentInt8Block(testHandler)
+	_block0, _cleanup0 := NewBoolAVAudioUnitComponentInt8Block(testHandler)
+	defer _cleanup0()
 	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("componentsPassingTest:"), _block0)
 	return objc.ConvertSlice(rv, func(id objc.ID) AVAudioUnitComponent {
 		return AVAudioUnitComponentFromID(id)

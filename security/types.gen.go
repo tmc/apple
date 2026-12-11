@@ -199,10 +199,10 @@ func (u *CE_Data) AuthorityKeyID() *CE_AuthorityKeyID {
 	return (*CE_AuthorityKeyID)(unsafe.Pointer(u))
 }
 
-// SubjectKeyID returns the union interpreted as *CE_SubjectKeyID.
+// SubjectKeyID returns the union interpreted as *Cssm_data.
 // The returned pointer aliases the receiver's memory.
-func (u *CE_Data) SubjectKeyID() *CE_SubjectKeyID {
-	return (*CE_SubjectKeyID)(unsafe.Pointer(u))
+func (u *CE_Data) SubjectKeyID() *Cssm_data {
+	return (*Cssm_data)(unsafe.Pointer(u))
 }
 
 // KeyUsage returns the union interpreted as *CE_KeyUsage.

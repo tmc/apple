@@ -127,8 +127,6 @@ var (
 	KCGColorSpaceGenericCMYK string
 	// KCGColorSpaceGenericGray is the name of the generic gray color space.
 	//
-	// Deprecated: Use [genericGrayGamma2_2](<https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/genericGrayGamma2_2>) instead.
-	//
 	// See: https://developer.apple.com/documentation/CoreGraphics/kCGColorSpaceGenericGray
 	KCGColorSpaceGenericGray string
 	// KCGColorSpaceGenericGrayGamma2_2 is the generic gray color space that has an exponential transfer function with a power of 2.2.
@@ -140,8 +138,6 @@ var (
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/genericLab
 	KCGColorSpaceGenericLab string
 	// KCGColorSpaceGenericRGB is the name of the generic RGB color space.
-	//
-	// Deprecated: Use [sRGB](<https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/sRGB>) instead.
 	//
 	// See: https://developer.apple.com/documentation/CoreGraphics/kCGColorSpaceGenericRGB
 	KCGColorSpaceGenericRGB string

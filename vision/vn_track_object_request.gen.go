@@ -110,8 +110,12 @@ func NewVNTrackObjectRequest() VNTrackObjectRequest {
 	return rv
 }
 
-// Deprecated: use NewVNTrackObjectRequest instead.
-var NewTrackObjectRequest = NewVNTrackObjectRequest
+// Deprecated: Use [NewVNTrackObjectRequest] instead.
+//
+//go:fix inline
+func NewTrackObjectRequest() VNTrackObjectRequest {
+	return NewVNTrackObjectRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -132,8 +136,12 @@ func NewVNTrackObjectRequestWithCompletionHandler(completionHandler VNRequestErr
 	return VNTrackObjectRequestFromID(rv)
 }
 
-// Deprecated: use NewVNTrackObjectRequestWithCompletionHandler instead.
-var NewTrackObjectRequestWithCompletionHandler = NewVNTrackObjectRequestWithCompletionHandler
+// Deprecated: Use [NewVNTrackObjectRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackObjectRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackObjectRequest {
+	return NewVNTrackObjectRequestWithCompletionHandler(completionHandler)
+}
 
 // Creates a new object tracking request with a detected object observation.
 //
@@ -146,8 +154,12 @@ func NewVNTrackObjectRequestWithDetectedObjectObservation(observation IVNDetecte
 	return VNTrackObjectRequestFromID(rv)
 }
 
-// Deprecated: use NewVNTrackObjectRequestWithDetectedObjectObservation instead.
-var NewTrackObjectRequestWithDetectedObjectObservation = NewVNTrackObjectRequestWithDetectedObjectObservation
+// Deprecated: Use [NewVNTrackObjectRequestWithDetectedObjectObservation] instead.
+//
+//go:fix inline
+func NewTrackObjectRequestWithDetectedObjectObservation(observation IVNDetectedObjectObservation) VNTrackObjectRequest {
+	return NewVNTrackObjectRequestWithDetectedObjectObservation(observation)
+}
 
 // Creates a new object tracking request with a detected object observation.
 //
@@ -164,8 +176,12 @@ func NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler(obser
 	return VNTrackObjectRequestFromID(rv)
 }
 
-// Deprecated: use NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler instead.
-var NewTrackObjectRequestWithDetectedObjectObservationCompletionHandler = NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler
+// Deprecated: Use [NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackObjectRequestWithDetectedObjectObservationCompletionHandler(observation IVNDetectedObjectObservation, completionHandler VNRequestErrorHandler) VNTrackObjectRequest {
+	return NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler(observation, completionHandler)
+}
 
 // Creates a new object tracking request with a detected object observation.
 //

@@ -127,8 +127,12 @@ func NewMPSNNNeuronDescriptor() MPSNNNeuronDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMPSNNNeuronDescriptor instead.
-var NewNeuronDescriptor = NewMPSNNNeuronDescriptor
+// Deprecated: Use [NewMPSNNNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewNeuronDescriptor() MPSNNNeuronDescriptor {
+	return NewMPSNNNeuronDescriptor()
+}
 
 func (n MPSNNNeuronDescriptor) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
@@ -193,8 +197,8 @@ func (n MPSNNNeuronDescriptor) SetC(value float32) {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNNeuronDescriptor/data
 func (n MPSNNNeuronDescriptor) Data() foundation.NSData {
-	rv := objc.Send[foundation.NSData](n.ID, objc.Sel("data"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](n.ID, objc.Sel("data"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (n MPSNNNeuronDescriptor) SetData(value foundation.NSData) {
 	objc.Send[struct{}](n.ID, objc.Sel("setData:"), value)

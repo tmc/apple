@@ -141,8 +141,12 @@ func NewMPSNNOptimizerRMSProp() MPSNNOptimizerRMSProp {
 	return rv
 }
 
-// Deprecated: use NewMPSNNOptimizerRMSProp instead.
-var NewOptimizerRMSProp = NewMPSNNOptimizerRMSProp
+// Deprecated: Use [NewMPSNNOptimizerRMSProp] instead.
+//
+//go:fix inline
+func NewOptimizerRMSProp() MPSNNOptimizerRMSProp {
+	return NewMPSNNOptimizerRMSProp()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNOptimizerRMSPropWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizerRMSProp {
@@ -151,8 +155,12 @@ func NewMPSNNOptimizerRMSPropWithCoder(aDecoder foundation.INSCoder) MPSNNOptimi
 	return MPSNNOptimizerRMSPropFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerRMSPropWithCoder instead.
-var NewOptimizerRMSPropWithCoder = NewMPSNNOptimizerRMSPropWithCoder
+// Deprecated: Use [NewMPSNNOptimizerRMSPropWithCoder] instead.
+//
+//go:fix inline
+func NewOptimizerRMSPropWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizerRMSProp {
+	return NewMPSNNOptimizerRMSPropWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSNNOptimizerRMSPropWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizerRMSProp {
@@ -161,8 +169,12 @@ func NewMPSNNOptimizerRMSPropWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSNNOptimizerRMSPropFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerRMSPropWithCoderDevice instead.
-var NewOptimizerRMSPropWithCoderDevice = NewMPSNNOptimizerRMSPropWithCoderDevice
+// Deprecated: Use [NewMPSNNOptimizerRMSPropWithCoderDevice] instead.
+//
+//go:fix inline
+func NewOptimizerRMSPropWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizerRMSProp {
+	return NewMPSNNOptimizerRMSPropWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -185,8 +197,12 @@ func NewMPSNNOptimizerRMSPropWithDevice(device metal.MTLDevice) MPSNNOptimizerRM
 	return MPSNNOptimizerRMSPropFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerRMSPropWithDevice instead.
-var NewOptimizerRMSPropWithDevice = NewMPSNNOptimizerRMSPropWithDevice
+// Deprecated: Use [NewMPSNNOptimizerRMSPropWithDevice] instead.
+//
+//go:fix inline
+func NewOptimizerRMSPropWithDevice(device metal.MTLDevice) MPSNNOptimizerRMSProp {
+	return NewMPSNNOptimizerRMSPropWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerRMSProp/init(device:decay:epsilon:optimizerDescriptor:)
 func NewMPSNNOptimizerRMSPropWithDeviceDecayEpsilonOptimizerDescriptor(device metal.MTLDevice, decay float64, epsilon float32, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerRMSProp {
@@ -195,8 +211,12 @@ func NewMPSNNOptimizerRMSPropWithDeviceDecayEpsilonOptimizerDescriptor(device me
 	return MPSNNOptimizerRMSPropFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerRMSPropWithDeviceDecayEpsilonOptimizerDescriptor instead.
-var NewOptimizerRMSPropWithDeviceDecayEpsilonOptimizerDescriptor = NewMPSNNOptimizerRMSPropWithDeviceDecayEpsilonOptimizerDescriptor
+// Deprecated: Use [NewMPSNNOptimizerRMSPropWithDeviceDecayEpsilonOptimizerDescriptor] instead.
+//
+//go:fix inline
+func NewOptimizerRMSPropWithDeviceDecayEpsilonOptimizerDescriptor(device metal.MTLDevice, decay float64, epsilon float32, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerRMSProp {
+	return NewMPSNNOptimizerRMSPropWithDeviceDecayEpsilonOptimizerDescriptor(device, decay, epsilon, optimizerDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerRMSProp/init(device:learningRate:)
 func NewMPSNNOptimizerRMSPropWithDeviceLearningRate(device metal.MTLDevice, learningRate float32) MPSNNOptimizerRMSProp {
@@ -205,8 +225,12 @@ func NewMPSNNOptimizerRMSPropWithDeviceLearningRate(device metal.MTLDevice, lear
 	return MPSNNOptimizerRMSPropFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerRMSPropWithDeviceLearningRate instead.
-var NewOptimizerRMSPropWithDeviceLearningRate = NewMPSNNOptimizerRMSPropWithDeviceLearningRate
+// Deprecated: Use [NewMPSNNOptimizerRMSPropWithDeviceLearningRate] instead.
+//
+//go:fix inline
+func NewOptimizerRMSPropWithDeviceLearningRate(device metal.MTLDevice, learningRate float32) MPSNNOptimizerRMSProp {
+	return NewMPSNNOptimizerRMSPropWithDeviceLearningRate(device, learningRate)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerRMSProp/init(device:decay:epsilon:optimizerDescriptor:)
 func (o MPSNNOptimizerRMSProp) InitWithDeviceDecayEpsilonOptimizerDescriptor(device metal.MTLDevice, decay float64, epsilon float32, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerRMSProp {

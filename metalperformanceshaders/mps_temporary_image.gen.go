@@ -181,8 +181,12 @@ func NewMPSTemporaryImage() MPSTemporaryImage {
 	return rv
 }
 
-// Deprecated: use NewMPSTemporaryImage instead.
-var NewTemporaryImage = NewMPSTemporaryImage
+// Deprecated: Use [NewMPSTemporaryImage] instead.
+//
+//go:fix inline
+func NewTemporaryImage() MPSTemporaryImage {
+	return NewMPSTemporaryImage()
+}
 
 // Initializes a temporary image for use on a command buffer.
 //
@@ -206,8 +210,12 @@ func NewMPSTemporaryImageWithCommandBufferImageDescriptor(commandBuffer metal.MT
 	return MPSTemporaryImageFromID(rv)
 }
 
-// Deprecated: use NewMPSTemporaryImageWithCommandBufferImageDescriptor instead.
-var NewTemporaryImageWithCommandBufferImageDescriptor = NewMPSTemporaryImageWithCommandBufferImageDescriptor
+// Deprecated: Use [NewMPSTemporaryImageWithCommandBufferImageDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithCommandBufferImageDescriptor(commandBuffer metal.MTLCommandBuffer, imageDescriptor IMPSImageDescriptor) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithCommandBufferImageDescriptor(commandBuffer, imageDescriptor)
+}
 
 // Low-level interface for creating a temporary image using a texture
 // descriptor.
@@ -248,8 +256,12 @@ func NewMPSTemporaryImageWithCommandBufferTextureDescriptor(commandBuffer metal.
 	return MPSTemporaryImageFromID(rv)
 }
 
-// Deprecated: use NewMPSTemporaryImageWithCommandBufferTextureDescriptor instead.
-var NewTemporaryImageWithCommandBufferTextureDescriptor = NewMPSTemporaryImageWithCommandBufferTextureDescriptor
+// Deprecated: Use [NewMPSTemporaryImageWithCommandBufferTextureDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithCommandBufferTextureDescriptor(commandBuffer metal.MTLCommandBuffer, textureDescriptor metal.MTLTextureDescriptor) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithCommandBufferTextureDescriptor(commandBuffer, textureDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryImage/init(commandBuffer:textureDescriptor:featureChannels:)
 func NewMPSTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(commandBuffer metal.MTLCommandBuffer, textureDescriptor metal.MTLTextureDescriptor, featureChannels uint) MPSTemporaryImage {
@@ -257,8 +269,12 @@ func NewMPSTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(comma
 	return MPSTemporaryImageFromID(rv)
 }
 
-// Deprecated: use NewMPSTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels instead.
-var NewTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels = NewMPSTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels
+// Deprecated: Use [NewMPSTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(commandBuffer metal.MTLCommandBuffer, textureDescriptor metal.MTLTextureDescriptor, featureChannels uint) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(commandBuffer, textureDescriptor, featureChannels)
+}
 
 // Initializes an empty image.
 //
@@ -282,8 +298,12 @@ func NewMPSTemporaryImageWithDeviceImageDescriptor(device metal.MTLDevice, image
 	return MPSTemporaryImageFromID(rv)
 }
 
-// Deprecated: use NewMPSTemporaryImageWithDeviceImageDescriptor instead.
-var NewTemporaryImageWithDeviceImageDescriptor = NewMPSTemporaryImageWithDeviceImageDescriptor
+// Deprecated: Use [NewMPSTemporaryImageWithDeviceImageDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithDeviceImageDescriptor(device metal.MTLDevice, imageDescriptor IMPSImageDescriptor) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithDeviceImageDescriptor(device, imageDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/init(parentImage:sliceRange:featureChannels:)
 func NewMPSTemporaryImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSTemporaryImage {
@@ -292,8 +312,12 @@ func NewMPSTemporaryImageWithParentImageSliceRangeFeatureChannels(parent IMPSIma
 	return MPSTemporaryImageFromID(rv)
 }
 
-// Deprecated: use NewMPSTemporaryImageWithParentImageSliceRangeFeatureChannels instead.
-var NewTemporaryImageWithParentImageSliceRangeFeatureChannels = NewMPSTemporaryImageWithParentImageSliceRangeFeatureChannels
+// Deprecated: Use [NewMPSTemporaryImageWithParentImageSliceRangeFeatureChannels] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithParentImageSliceRangeFeatureChannels(parent, sliceRange, featureChannels)
+}
 
 // Initializes an image from a texture. The user-allocated texture has been
 // created for a specific number of feature channels and number of images.
@@ -341,8 +365,12 @@ func NewMPSTemporaryImageWithTextureFeatureChannels(texture metal.MTLTexture, fe
 	return MPSTemporaryImageFromID(rv)
 }
 
-// Deprecated: use NewMPSTemporaryImageWithTextureFeatureChannels instead.
-var NewTemporaryImageWithTextureFeatureChannels = NewMPSTemporaryImageWithTextureFeatureChannels
+// Deprecated: Use [NewMPSTemporaryImageWithTextureFeatureChannels] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithTextureFeatureChannels(texture metal.MTLTexture, featureChannels uint) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithTextureFeatureChannels(texture, featureChannels)
+}
 
 // A method that helps the framework decide which allocations to make ahead of
 // time.

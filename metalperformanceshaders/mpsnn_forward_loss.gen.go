@@ -155,8 +155,12 @@ func NewMPSNNForwardLoss() MPSNNForwardLoss {
 	return rv
 }
 
-// Deprecated: use NewMPSNNForwardLoss instead.
-var NewForwardLoss = NewMPSNNForwardLoss
+// Deprecated: Use [NewMPSNNForwardLoss] instead.
+//
+//go:fix inline
+func NewForwardLoss() MPSNNForwardLoss {
+	return NewMPSNNForwardLoss()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNForwardLossWithCoder(aDecoder foundation.INSCoder) MPSNNForwardLoss {
@@ -165,8 +169,12 @@ func NewMPSNNForwardLossWithCoder(aDecoder foundation.INSCoder) MPSNNForwardLoss
 	return MPSNNForwardLossFromID(rv)
 }
 
-// Deprecated: use NewMPSNNForwardLossWithCoder instead.
-var NewForwardLossWithCoder = NewMPSNNForwardLossWithCoder
+// Deprecated: Use [NewMPSNNForwardLossWithCoder] instead.
+//
+//go:fix inline
+func NewForwardLossWithCoder(aDecoder foundation.INSCoder) MPSNNForwardLoss {
+	return NewMPSNNForwardLossWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNForwardLoss/init(coder:device:)
 func NewMPSNNForwardLossWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNForwardLoss {
@@ -175,8 +183,12 @@ func NewMPSNNForwardLossWithCoderDevice(aDecoder foundation.INSCoder, device met
 	return MPSNNForwardLossFromID(rv)
 }
 
-// Deprecated: use NewMPSNNForwardLossWithCoderDevice instead.
-var NewForwardLossWithCoderDevice = NewMPSNNForwardLossWithCoderDevice
+// Deprecated: Use [NewMPSNNForwardLossWithCoderDevice] instead.
+//
+//go:fix inline
+func NewForwardLossWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNForwardLoss {
+	return NewMPSNNForwardLossWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSNNForwardLossWithDevice(device metal.MTLDevice) MPSNNForwardLoss {
@@ -185,8 +197,12 @@ func NewMPSNNForwardLossWithDevice(device metal.MTLDevice) MPSNNForwardLoss {
 	return MPSNNForwardLossFromID(rv)
 }
 
-// Deprecated: use NewMPSNNForwardLossWithDevice instead.
-var NewForwardLossWithDevice = NewMPSNNForwardLossWithDevice
+// Deprecated: Use [NewMPSNNForwardLossWithDevice] instead.
+//
+//go:fix inline
+func NewForwardLossWithDevice(device metal.MTLDevice) MPSNNForwardLoss {
+	return NewMPSNNForwardLossWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNForwardLoss/init(device:lossDescriptor:)
 func NewMPSNNForwardLossWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNLossDescriptor) MPSNNForwardLoss {
@@ -195,8 +211,12 @@ func NewMPSNNForwardLossWithDeviceLossDescriptor(device metal.MTLDevice, lossDes
 	return MPSNNForwardLossFromID(rv)
 }
 
-// Deprecated: use NewMPSNNForwardLossWithDeviceLossDescriptor instead.
-var NewForwardLossWithDeviceLossDescriptor = NewMPSNNForwardLossWithDeviceLossDescriptor
+// Deprecated: Use [NewMPSNNForwardLossWithDeviceLossDescriptor] instead.
+//
+//go:fix inline
+func NewForwardLossWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNLossDescriptor) MPSNNForwardLoss {
+	return NewMPSNNForwardLossWithDeviceLossDescriptor(device, lossDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNForwardLoss/init(device:lossDescriptor:)
 func (f MPSNNForwardLoss) InitWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNLossDescriptor) MPSNNForwardLoss {

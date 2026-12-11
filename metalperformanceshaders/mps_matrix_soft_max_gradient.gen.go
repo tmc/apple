@@ -119,8 +119,12 @@ func NewMPSMatrixSoftMaxGradient() MPSMatrixSoftMaxGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixSoftMaxGradient instead.
-var NewMatrixSoftMaxGradient = NewMPSMatrixSoftMaxGradient
+// Deprecated: Use [NewMPSMatrixSoftMaxGradient] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxGradient() MPSMatrixSoftMaxGradient {
+	return NewMPSMatrixSoftMaxGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixSoftMaxGradient {
@@ -129,8 +133,12 @@ func NewMPSMatrixSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSMatri
 	return MPSMatrixSoftMaxGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixSoftMaxGradientWithCoder instead.
-var NewMatrixSoftMaxGradientWithCoder = NewMPSMatrixSoftMaxGradientWithCoder
+// Deprecated: Use [NewMPSMatrixSoftMaxGradientWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixSoftMaxGradient {
+	return NewMPSMatrixSoftMaxGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/init(coder:device:)
 func NewMPSMatrixSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSoftMaxGradient {
@@ -139,8 +147,12 @@ func NewMPSMatrixSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSMatrixSoftMaxGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixSoftMaxGradientWithCoderDevice instead.
-var NewMatrixSoftMaxGradientWithCoderDevice = NewMPSMatrixSoftMaxGradientWithCoderDevice
+// Deprecated: Use [NewMPSMatrixSoftMaxGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSoftMaxGradient {
+	return NewMPSMatrixSoftMaxGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/init(device:)
 func NewMPSMatrixSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixSoftMaxGradient {
@@ -149,8 +161,12 @@ func NewMPSMatrixSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixSoft
 	return MPSMatrixSoftMaxGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixSoftMaxGradientWithDevice instead.
-var NewMatrixSoftMaxGradientWithDevice = NewMPSMatrixSoftMaxGradientWithDevice
+// Deprecated: Use [NewMPSMatrixSoftMaxGradientWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixSoftMaxGradient {
+	return NewMPSMatrixSoftMaxGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/encode(to:gradientMatrix:forwardOutputMatrix:resultMatrix:)
 func (m MPSMatrixSoftMaxGradient) EncodeToCommandBufferGradientMatrixForwardOutputMatrixResultMatrix(commandBuffer metal.MTLCommandBuffer, gradientMatrix IMPSMatrix, forwardOutputMatrix IMPSMatrix, resultMatrix IMPSMatrix) {

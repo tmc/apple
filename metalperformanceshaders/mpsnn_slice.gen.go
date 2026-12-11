@@ -86,8 +86,12 @@ func NewMPSNNSlice() MPSNNSlice {
 	return rv
 }
 
-// Deprecated: use NewMPSNNSlice instead.
-var NewSlice = NewMPSNNSlice
+// Deprecated: Use [NewMPSNNSlice] instead.
+//
+//go:fix inline
+func NewSlice() MPSNNSlice {
+	return NewMPSNNSlice()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNSliceWithCoder(aDecoder foundation.INSCoder) MPSNNSlice {
@@ -96,8 +100,12 @@ func NewMPSNNSliceWithCoder(aDecoder foundation.INSCoder) MPSNNSlice {
 	return MPSNNSliceFromID(rv)
 }
 
-// Deprecated: use NewMPSNNSliceWithCoder instead.
-var NewSliceWithCoder = NewMPSNNSliceWithCoder
+// Deprecated: Use [NewMPSNNSliceWithCoder] instead.
+//
+//go:fix inline
+func NewSliceWithCoder(aDecoder foundation.INSCoder) MPSNNSlice {
+	return NewMPSNNSliceWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNSlice/init(coder:device:)
 func NewMPSNNSliceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNSlice {
@@ -106,8 +114,12 @@ func NewMPSNNSliceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTL
 	return MPSNNSliceFromID(rv)
 }
 
-// Deprecated: use NewMPSNNSliceWithCoderDevice instead.
-var NewSliceWithCoderDevice = NewMPSNNSliceWithCoderDevice
+// Deprecated: Use [NewMPSNNSliceWithCoderDevice] instead.
+//
+//go:fix inline
+func NewSliceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNSlice {
+	return NewMPSNNSliceWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNSlice/init(device:)
 func NewMPSNNSliceWithDevice(device metal.MTLDevice) MPSNNSlice {
@@ -116,5 +128,9 @@ func NewMPSNNSliceWithDevice(device metal.MTLDevice) MPSNNSlice {
 	return MPSNNSliceFromID(rv)
 }
 
-// Deprecated: use NewMPSNNSliceWithDevice instead.
-var NewSliceWithDevice = NewMPSNNSliceWithDevice
+// Deprecated: Use [NewMPSNNSliceWithDevice] instead.
+//
+//go:fix inline
+func NewSliceWithDevice(device metal.MTLDevice) MPSNNSlice {
+	return NewMPSNNSliceWithDevice(device)
+}

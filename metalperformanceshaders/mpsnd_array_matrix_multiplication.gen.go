@@ -103,8 +103,12 @@ func NewMPSNDArrayMatrixMultiplication() MPSNDArrayMatrixMultiplication {
 	return rv
 }
 
-// Deprecated: use NewMPSNDArrayMatrixMultiplication instead.
-var NewNDArrayMatrixMultiplication = NewMPSNDArrayMatrixMultiplication
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplication] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplication() MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplication()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMatrixMultiplication {
@@ -113,8 +117,12 @@ func NewMPSNDArrayMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MP
 	return MPSNDArrayMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayMatrixMultiplicationWithCoder instead.
-var NewNDArrayMatrixMultiplicationWithCoder = NewMPSNDArrayMatrixMultiplicationWithCoder
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplicationWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplicationWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(coder:device:)
 func NewMPSNDArrayMatrixMultiplicationWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMatrixMultiplication {
@@ -123,8 +131,12 @@ func NewMPSNDArrayMatrixMultiplicationWithCoderDevice(coder foundation.INSCoder,
 	return MPSNDArrayMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayMatrixMultiplicationWithCoderDevice instead.
-var NewNDArrayMatrixMultiplicationWithCoderDevice = NewMPSNDArrayMatrixMultiplicationWithCoderDevice
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplicationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplicationWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplicationWithCoderDevice(coder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -147,8 +159,12 @@ func NewMPSNDArrayMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSNDAr
 	return MPSNDArrayMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayMatrixMultiplicationWithDevice instead.
-var NewNDArrayMatrixMultiplicationWithDevice = NewMPSNDArrayMatrixMultiplicationWithDevice
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplicationWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplicationWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
 func NewMPSNDArrayMatrixMultiplicationWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMatrixMultiplication {
@@ -157,8 +173,12 @@ func NewMPSNDArrayMatrixMultiplicationWithDeviceSourceCount(device metal.MTLDevi
 	return MPSNDArrayMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayMatrixMultiplicationWithDeviceSourceCount instead.
-var NewNDArrayMatrixMultiplicationWithDeviceSourceCount = NewMPSNDArrayMatrixMultiplicationWithDeviceSourceCount
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplicationWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplicationWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplicationWithDeviceSourceCount(device, count)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMatrixMultiplication/alpha
 func (n MPSNDArrayMatrixMultiplication) Alpha() float64 {

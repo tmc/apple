@@ -112,8 +112,12 @@ func NewMPSVectorDescriptor() MPSVectorDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMPSVectorDescriptor instead.
-var NewVectorDescriptor = NewMPSVectorDescriptor
+// Deprecated: Use [NewMPSVectorDescriptor] instead.
+//
+//go:fix inline
+func NewVectorDescriptor() MPSVectorDescriptor {
+	return NewMPSVectorDescriptor()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVectorDescriptor/init(length:dataType:)
 func NewMPSVectorDescriptorWithLengthDataType(length uint, dataType MPSDataType) MPSVectorDescriptor {
@@ -121,8 +125,12 @@ func NewMPSVectorDescriptorWithLengthDataType(length uint, dataType MPSDataType)
 	return MPSVectorDescriptorFromID(rv)
 }
 
-// Deprecated: use NewMPSVectorDescriptorWithLengthDataType instead.
-var NewVectorDescriptorWithLengthDataType = NewMPSVectorDescriptorWithLengthDataType
+// Deprecated: Use [NewMPSVectorDescriptorWithLengthDataType] instead.
+//
+//go:fix inline
+func NewVectorDescriptorWithLengthDataType(length uint, dataType MPSDataType) MPSVectorDescriptor {
+	return NewMPSVectorDescriptorWithLengthDataType(length, dataType)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVectorDescriptor/init(length:vectors:vectorBytes:dataType:)
 func NewMPSVectorDescriptorWithLengthVectorsVectorBytesDataType(length uint, vectors uint, vectorBytes uint, dataType MPSDataType) MPSVectorDescriptor {
@@ -130,8 +138,12 @@ func NewMPSVectorDescriptorWithLengthVectorsVectorBytesDataType(length uint, vec
 	return MPSVectorDescriptorFromID(rv)
 }
 
-// Deprecated: use NewMPSVectorDescriptorWithLengthVectorsVectorBytesDataType instead.
-var NewVectorDescriptorWithLengthVectorsVectorBytesDataType = NewMPSVectorDescriptorWithLengthVectorsVectorBytesDataType
+// Deprecated: Use [NewMPSVectorDescriptorWithLengthVectorsVectorBytesDataType] instead.
+//
+//go:fix inline
+func NewVectorDescriptorWithLengthVectorsVectorBytesDataType(length uint, vectors uint, vectorBytes uint, dataType MPSDataType) MPSVectorDescriptor {
+	return NewMPSVectorDescriptorWithLengthVectorsVectorBytesDataType(length, vectors, vectorBytes, dataType)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVectorDescriptor/vectorBytes(forLength:dataType:)
 func (_MPSVectorDescriptorClass MPSVectorDescriptorClass) VectorBytesForLengthDataType(length uint, dataType MPSDataType) uintptr {

@@ -112,8 +112,12 @@ func NewMPSCNNBatchNormalizationNode() MPSCNNBatchNormalizationNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationNode instead.
-var NewCNNBatchNormalizationNode = NewMPSCNNBatchNormalizationNode
+// Deprecated: Use [NewMPSCNNBatchNormalizationNode] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationNode() MPSCNNBatchNormalizationNode {
+	return NewMPSCNNBatchNormalizationNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationNode/init(source:dataSource:)
 func NewMPSCNNBatchNormalizationNodeWithSourceDataSource(source IMPSNNImageNode, dataSource MPSCNNBatchNormalizationDataSource) MPSCNNBatchNormalizationNode {
@@ -122,8 +126,12 @@ func NewMPSCNNBatchNormalizationNodeWithSourceDataSource(source IMPSNNImageNode,
 	return MPSCNNBatchNormalizationNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationNodeWithSourceDataSource instead.
-var NewCNNBatchNormalizationNodeWithSourceDataSource = NewMPSCNNBatchNormalizationNodeWithSourceDataSource
+// Deprecated: Use [NewMPSCNNBatchNormalizationNodeWithSourceDataSource] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationNodeWithSourceDataSource(source IMPSNNImageNode, dataSource MPSCNNBatchNormalizationDataSource) MPSCNNBatchNormalizationNode {
+	return NewMPSCNNBatchNormalizationNodeWithSourceDataSource(source, dataSource)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationNode/init(source:dataSource:)
 func (c MPSCNNBatchNormalizationNode) InitWithSourceDataSource(source IMPSNNImageNode, dataSource MPSCNNBatchNormalizationDataSource) MPSCNNBatchNormalizationNode {

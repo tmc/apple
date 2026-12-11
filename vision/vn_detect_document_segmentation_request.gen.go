@@ -92,8 +92,12 @@ func NewVNDetectDocumentSegmentationRequest() VNDetectDocumentSegmentationReques
 	return rv
 }
 
-// Deprecated: use NewVNDetectDocumentSegmentationRequest instead.
-var NewDetectDocumentSegmentationRequest = NewVNDetectDocumentSegmentationRequest
+// Deprecated: Use [NewVNDetectDocumentSegmentationRequest] instead.
+//
+//go:fix inline
+func NewDetectDocumentSegmentationRequest() VNDetectDocumentSegmentationRequest {
+	return NewVNDetectDocumentSegmentationRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -114,5 +118,9 @@ func NewVNDetectDocumentSegmentationRequestWithCompletionHandler(completionHandl
 	return VNDetectDocumentSegmentationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectDocumentSegmentationRequestWithCompletionHandler instead.
-var NewDetectDocumentSegmentationRequestWithCompletionHandler = NewVNDetectDocumentSegmentationRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectDocumentSegmentationRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectDocumentSegmentationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectDocumentSegmentationRequest {
+	return NewVNDetectDocumentSegmentationRequestWithCompletionHandler(completionHandler)
+}

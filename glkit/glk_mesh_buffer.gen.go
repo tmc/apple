@@ -4,7 +4,6 @@ package glkit
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -81,7 +80,7 @@ type IGLKMeshBuffer interface {
 	// Topic: Instance Properties
 
 	Allocator() IGLKMeshBufferAllocator
-	GlBufferName() unsafe.Pointer
+	GlBufferName() uint32
 	Length() uint
 	Offset() uint
 	Type() uint
@@ -113,8 +112,8 @@ func (g GLKMeshBuffer) Allocator() IGLKMeshBufferAllocator {
 }
 
 // See: https://developer.apple.com/documentation/GLKit/GLKMeshBuffer/glBufferName
-func (g GLKMeshBuffer) GlBufferName() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("glBufferName"))
+func (g GLKMeshBuffer) GlBufferName() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("glBufferName"))
 	return rv
 }
 

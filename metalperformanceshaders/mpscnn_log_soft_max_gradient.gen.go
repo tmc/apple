@@ -86,8 +86,12 @@ func NewMPSCNNLogSoftMaxGradient() MPSCNNLogSoftMaxGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNLogSoftMaxGradient instead.
-var NewCNNLogSoftMaxGradient = NewMPSCNNLogSoftMaxGradient
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradient] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradient() MPSCNNLogSoftMaxGradient {
+	return NewMPSCNNLogSoftMaxGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNLogSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLogSoftMaxGradient {
@@ -96,8 +100,12 @@ func NewMPSCNNLogSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLo
 	return MPSCNNLogSoftMaxGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLogSoftMaxGradientWithCoder instead.
-var NewCNNLogSoftMaxGradientWithCoder = NewMPSCNNLogSoftMaxGradientWithCoder
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLogSoftMaxGradient {
+	return NewMPSCNNLogSoftMaxGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLogSoftMaxGradient/init(coder:device:)
 func NewMPSCNNLogSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
@@ -106,8 +114,12 @@ func NewMPSCNNLogSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSCNNLogSoftMaxGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLogSoftMaxGradientWithCoderDevice instead.
-var NewCNNLogSoftMaxGradientWithCoderDevice = NewMPSCNNLogSoftMaxGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
+	return NewMPSCNNLogSoftMaxGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLogSoftMaxGradient/init(device:)
 func NewMPSCNNLogSoftMaxGradientWithDevice(device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
@@ -116,5 +128,9 @@ func NewMPSCNNLogSoftMaxGradientWithDevice(device metal.MTLDevice) MPSCNNLogSoft
 	return MPSCNNLogSoftMaxGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLogSoftMaxGradientWithDevice instead.
-var NewCNNLogSoftMaxGradientWithDevice = NewMPSCNNLogSoftMaxGradientWithDevice
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradientWithDevice(device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
+	return NewMPSCNNLogSoftMaxGradientWithDevice(device)
+}

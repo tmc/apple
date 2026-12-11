@@ -131,7 +131,6 @@ func (ac AVAudioEngineClass) Alloc() AVAudioEngine {
 //
 // # Getting Manual Rendering Properties
 //
-//   - [AVAudioEngine.ManualRenderingBlock]: The block that renders the engine when operating in manual rendering mode.
 //   - [AVAudioEngine.ManualRenderingFormat]: The render format of the engine in manual rendering mode.
 //   - [AVAudioEngine.ManualRenderingMaximumFrameCount]: The maximum number of PCM sample frames the engine produces in any single render call in manual rendering mode.
 //   - [AVAudioEngine.ManualRenderingMode]: The manual rendering mode configured on the engine.
@@ -213,7 +212,6 @@ func AVAudioEngineFromID(id objc.ID) AVAudioEngine {
 //
 // # Getting Manual Rendering Properties
 //
-//   - [IAVAudioEngine.ManualRenderingBlock]: The block that renders the engine when operating in manual rendering mode.
 //   - [IAVAudioEngine.ManualRenderingFormat]: The render format of the engine in manual rendering mode.
 //   - [IAVAudioEngine.ManualRenderingMaximumFrameCount]: The maximum number of PCM sample frames the engine produces in any single render call in manual rendering mode.
 //   - [IAVAudioEngine.ManualRenderingMode]: The manual rendering mode configured on the engine.
@@ -309,8 +307,6 @@ type IAVAudioEngine interface {
 
 	// Topic: Getting Manual Rendering Properties
 
-	// The block that renders the engine when operating in manual rendering mode.
-	ManualRenderingBlock() AVAudioEngineManualRenderingStatusUint32Handler
 	// The render format of the engine in manual rendering mode.
 	ManualRenderingFormat() IAVAudioFormat
 	// The maximum number of PCM sample frames the engine produces in any single render call in manual rendering mode.
@@ -516,7 +512,8 @@ func (a AVAudioEngine) DisconnectNodeOutputBus(node IAVAudioNode, bus AVAudioNod
 // [kAudioUnitType_MusicDevice]: https://developer.apple.com/documentation/AudioToolbox/kAudioUnitType_MusicDevice
 // [kAudioUnitType_MusicEffect]: https://developer.apple.com/documentation/AudioToolbox/kAudioUnitType_MusicEffect
 func (a AVAudioEngine) ConnectMIDIToFormatEventListBlock(sourceNode IAVAudioNode, destinationNode IAVAudioNode, format IAVAudioFormat, tapBlock ErrorHandler) {
-	_block3, _ := NewErrorBlock(tapBlock)
+	_block3, _cleanup3 := NewErrorBlock(tapBlock)
+	defer _cleanup3()
 	objc.Send[struct{}](a.ID, objc.Sel("connectMIDI:to:format:eventListBlock:"), sourceNode, destinationNode, format, _block3)
 }
 
@@ -558,7 +555,8 @@ func (a AVAudioEngine) ConnectMIDIToFormatEventListBlock(sourceNode IAVAudioNode
 // [kAudioUnitType_MusicDevice]: https://developer.apple.com/documentation/AudioToolbox/kAudioUnitType_MusicDevice
 // [kAudioUnitType_MusicEffect]: https://developer.apple.com/documentation/AudioToolbox/kAudioUnitType_MusicEffect
 func (a AVAudioEngine) ConnectMIDIToNodesFormatEventListBlock(sourceNode IAVAudioNode, destinationNodes []AVAudioNode, format IAVAudioFormat, tapBlock ErrorHandler) {
-	_block3, _ := NewErrorBlock(tapBlock)
+	_block3, _cleanup3 := NewErrorBlock(tapBlock)
+	defer _cleanup3()
 	objc.Send[struct{}](a.ID, objc.Sel("connectMIDI:toNodes:format:eventListBlock:"), sourceNode, destinationNodes, format, _block3)
 }
 
@@ -948,15 +946,6 @@ func (a AVAudioEngine) MusicSequence() audiotoolbox.MusicSequence {
 }
 func (a AVAudioEngine) SetMusicSequence(value audiotoolbox.MusicSequence) {
 	objc.Send[struct{}](a.ID, objc.Sel("setMusicSequence:"), value)
-}
-
-// The block that renders the engine when operating in manual rendering mode.
-//
-// See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/manualRenderingBlock
-func (a AVAudioEngine) ManualRenderingBlock() AVAudioEngineManualRenderingStatusUint32Handler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("manualRenderingBlock"))
-	_ = rv
-	return nil
 }
 
 // The render format of the engine in manual rendering mode.

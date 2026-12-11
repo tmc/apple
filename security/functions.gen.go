@@ -735,17 +735,16 @@ func CMSDecoderCopySignerSigningTime(cmsDecoder CMSDecoderRef, signerIndex uintp
 	return result
 }
 
-var _cMSDecoderCopySignerStatusSymbol uintptr
+var _cMSDecoderCopySignerStatus func(cmsDecoder CMSDecoderRef, signerIndex uintptr, policyOrArray corefoundation.CFTypeRef, evaluateSecTrust bool, signerStatusOut *CMSSignerStatus, secTrustOut *SecTrustRef, certVerifyResultCodeOut *int32) int32
 var _cMSDecoderCopySignerStatusErr error
 
 // TryCMSDecoderCopySignerStatus is like [CMSDecoderCopySignerStatus] but returns an error
 // instead of panicking if CMSDecoderCopySignerStatus is unavailable at run time.
 func TryCMSDecoderCopySignerStatus(cmsDecoder CMSDecoderRef, signerIndex uintptr, policyOrArray corefoundation.CFTypeRef, evaluateSecTrust bool, signerStatusOut *CMSSignerStatus, secTrustOut *SecTrustRef, certVerifyResultCodeOut *int32) (int32, error) {
-	if _cMSDecoderCopySignerStatusSymbol == 0 {
+	if _cMSDecoderCopySignerStatus == nil {
 		return 0, symbolCallError("CMSDecoderCopySignerStatus", "10.5", _cMSDecoderCopySignerStatusErr)
 	}
-	_r1 := appleffi.Call7(_cMSDecoderCopySignerStatusSymbol, uintptr(cmsDecoder), signerIndex, uintptr(policyOrArray), ffiBoolToUintptr(evaluateSecTrust), uintptr(unsafe.Pointer(signerStatusOut)), uintptr(unsafe.Pointer(secTrustOut)), uintptr(unsafe.Pointer(certVerifyResultCodeOut)))
-	return int32(_r1), nil
+	return _cMSDecoderCopySignerStatus(cmsDecoder, signerIndex, policyOrArray, evaluateSecTrust, signerStatusOut, secTrustOut, certVerifyResultCodeOut), nil
 }
 
 // CMSDecoderCopySignerStatus obtains the status of a CMS message’s signature.
@@ -822,17 +821,16 @@ func CMSDecoderCopySignerTimestampCertificates(cmsDecoder CMSDecoderRef, signerI
 	return result
 }
 
-var _cMSDecoderCopySignerTimestampWithPolicySymbol uintptr
+var _cMSDecoderCopySignerTimestampWithPolicy func(cmsDecoder CMSDecoderRef, timeStampPolicy corefoundation.CFTypeRef, signerIndex uintptr, timestamp *corefoundation.CFAbsoluteTime) int32
 var _cMSDecoderCopySignerTimestampWithPolicyErr error
 
 // TryCMSDecoderCopySignerTimestampWithPolicy is like [CMSDecoderCopySignerTimestampWithPolicy] but returns an error
 // instead of panicking if CMSDecoderCopySignerTimestampWithPolicy is unavailable at run time.
 func TryCMSDecoderCopySignerTimestampWithPolicy(cmsDecoder CMSDecoderRef, timeStampPolicy corefoundation.CFTypeRef, signerIndex uintptr, timestamp *corefoundation.CFAbsoluteTime) (int32, error) {
-	if _cMSDecoderCopySignerTimestampWithPolicySymbol == 0 {
+	if _cMSDecoderCopySignerTimestampWithPolicy == nil {
 		return 0, symbolCallError("CMSDecoderCopySignerTimestampWithPolicy", "10.10", _cMSDecoderCopySignerTimestampWithPolicyErr)
 	}
-	_r1 := appleffi.Call4(_cMSDecoderCopySignerTimestampWithPolicySymbol, uintptr(cmsDecoder), uintptr(timeStampPolicy), signerIndex, uintptr(unsafe.Pointer(timestamp)))
-	return int32(_r1), nil
+	return _cMSDecoderCopySignerTimestampWithPolicy(cmsDecoder, timeStampPolicy, signerIndex, timestamp), nil
 }
 
 // CMSDecoderCopySignerTimestampWithPolicy returns the timestamp of a signer of a CMS message using a given policy, if present.
@@ -1025,17 +1023,16 @@ func CMSDecoderSetDetachedContent(cmsDecoder CMSDecoderRef, detachedContent core
 	return result
 }
 
-var _cMSDecoderSetSearchKeychainSymbol uintptr
+var _cMSDecoderSetSearchKeychain func(cmsDecoder CMSDecoderRef, keychainOrArray corefoundation.CFTypeRef) int32
 var _cMSDecoderSetSearchKeychainErr error
 
 // TryCMSDecoderSetSearchKeychain is like [CMSDecoderSetSearchKeychain] but returns an error
 // instead of panicking if CMSDecoderSetSearchKeychain is unavailable at run time.
 func TryCMSDecoderSetSearchKeychain(cmsDecoder CMSDecoderRef, keychainOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _cMSDecoderSetSearchKeychainSymbol == 0 {
+	if _cMSDecoderSetSearchKeychain == nil {
 		return 0, symbolCallError("CMSDecoderSetSearchKeychain", "10.5", _cMSDecoderSetSearchKeychainErr)
 	}
-	_r1 := appleffi.Call2(_cMSDecoderSetSearchKeychainSymbol, uintptr(cmsDecoder), uintptr(keychainOrArray))
-	return int32(_r1), nil
+	return _cMSDecoderSetSearchKeychain(cmsDecoder, keychainOrArray), nil
 }
 
 // CMSDecoderSetSearchKeychain specifies the keychains to search for intermediate certificates to be used in verifying a signed message’s signer certificates.
@@ -1085,17 +1082,16 @@ func CMSDecoderUpdateMessage(cmsDecoder CMSDecoderRef, msgBytes unsafe.Pointer, 
 	return result
 }
 
-var _cMSEncodeSymbol uintptr
+var _cMSEncode func(signers corefoundation.CFTypeRef, recipients corefoundation.CFTypeRef, eContentType unsafe.Pointer, detachedContent bool, signedAttributes CMSSignedAttributes, content unsafe.Pointer, contentLen uintptr, encodedContentOut *corefoundation.CFDataRef) int32
 var _cMSEncodeErr error
 
 // TryCMSEncode is like [CMSEncode] but returns an error
 // instead of panicking if CMSEncode is unavailable at run time.
 func TryCMSEncode(signers corefoundation.CFTypeRef, recipients corefoundation.CFTypeRef, eContentType unsafe.Pointer, detachedContent bool, signedAttributes CMSSignedAttributes, content unsafe.Pointer, contentLen uintptr, encodedContentOut *corefoundation.CFDataRef) (int32, error) {
-	if _cMSEncodeSymbol == 0 {
+	if _cMSEncode == nil {
 		return 0, symbolCallError("CMSEncode", "10.5", _cMSEncodeErr)
 	}
-	_r1 := appleffi.Call8(_cMSEncodeSymbol, uintptr(signers), uintptr(recipients), uintptr(eContentType), ffiBoolToUintptr(detachedContent), uintptr(signedAttributes), uintptr(content), contentLen, uintptr(unsafe.Pointer(encodedContentOut)))
-	return int32(_r1), nil
+	return _cMSEncode(signers, recipients, eContentType, detachedContent, signedAttributes, content, contentLen, encodedContentOut), nil
 }
 
 // CMSEncode encodes a message and obtains the result in one high-level function call.
@@ -1116,17 +1112,16 @@ func CMSEncode(signers corefoundation.CFTypeRef, recipients corefoundation.CFTyp
 	return result
 }
 
-var _cMSEncodeContentSymbol uintptr
+var _cMSEncodeContent func(signers corefoundation.CFTypeRef, recipients corefoundation.CFTypeRef, eContentTypeOID corefoundation.CFTypeRef, detachedContent bool, signedAttributes CMSSignedAttributes, content unsafe.Pointer, contentLen uintptr, encodedContentOut *corefoundation.CFDataRef) int32
 var _cMSEncodeContentErr error
 
 // TryCMSEncodeContent is like [CMSEncodeContent] but returns an error
 // instead of panicking if CMSEncodeContent is unavailable at run time.
 func TryCMSEncodeContent(signers corefoundation.CFTypeRef, recipients corefoundation.CFTypeRef, eContentTypeOID corefoundation.CFTypeRef, detachedContent bool, signedAttributes CMSSignedAttributes, content unsafe.Pointer, contentLen uintptr, encodedContentOut *corefoundation.CFDataRef) (int32, error) {
-	if _cMSEncodeContentSymbol == 0 {
+	if _cMSEncodeContent == nil {
 		return 0, symbolCallError("CMSEncodeContent", "10.7", _cMSEncodeContentErr)
 	}
-	_r1 := appleffi.Call8(_cMSEncodeContentSymbol, uintptr(signers), uintptr(recipients), uintptr(eContentTypeOID), ffiBoolToUintptr(detachedContent), uintptr(signedAttributes), uintptr(content), contentLen, uintptr(unsafe.Pointer(encodedContentOut)))
-	return int32(_r1), nil
+	return _cMSEncodeContent(signers, recipients, eContentTypeOID, detachedContent, signedAttributes, content, contentLen, encodedContentOut), nil
 }
 
 // CMSEncodeContent encodes a message and obtains the result in one high-level function call.
@@ -1145,17 +1140,16 @@ func CMSEncodeContent(signers corefoundation.CFTypeRef, recipients corefoundatio
 	return result
 }
 
-var _cMSEncoderAddRecipientsSymbol uintptr
+var _cMSEncoderAddRecipients func(cmsEncoder CMSEncoderRef, recipientOrArray corefoundation.CFTypeRef) int32
 var _cMSEncoderAddRecipientsErr error
 
 // TryCMSEncoderAddRecipients is like [CMSEncoderAddRecipients] but returns an error
 // instead of panicking if CMSEncoderAddRecipients is unavailable at run time.
 func TryCMSEncoderAddRecipients(cmsEncoder CMSEncoderRef, recipientOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _cMSEncoderAddRecipientsSymbol == 0 {
+	if _cMSEncoderAddRecipients == nil {
 		return 0, symbolCallError("CMSEncoderAddRecipients", "10.5", _cMSEncoderAddRecipientsErr)
 	}
-	_r1 := appleffi.Call2(_cMSEncoderAddRecipientsSymbol, uintptr(cmsEncoder), uintptr(recipientOrArray))
-	return int32(_r1), nil
+	return _cMSEncoderAddRecipients(cmsEncoder, recipientOrArray), nil
 }
 
 // CMSEncoderAddRecipients specifies a message is to be encrypted and specifies the recipients of the message.
@@ -1203,17 +1197,16 @@ func CMSEncoderAddSignedAttributes(cmsEncoder CMSEncoderRef, signedAttributes CM
 	return result
 }
 
-var _cMSEncoderAddSignersSymbol uintptr
+var _cMSEncoderAddSigners func(cmsEncoder CMSEncoderRef, signerOrArray corefoundation.CFTypeRef) int32
 var _cMSEncoderAddSignersErr error
 
 // TryCMSEncoderAddSigners is like [CMSEncoderAddSigners] but returns an error
 // instead of panicking if CMSEncoderAddSigners is unavailable at run time.
 func TryCMSEncoderAddSigners(cmsEncoder CMSEncoderRef, signerOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _cMSEncoderAddSignersSymbol == 0 {
+	if _cMSEncoderAddSigners == nil {
 		return 0, symbolCallError("CMSEncoderAddSigners", "10.5", _cMSEncoderAddSignersErr)
 	}
-	_r1 := appleffi.Call2(_cMSEncoderAddSignersSymbol, uintptr(cmsEncoder), uintptr(signerOrArray))
-	return int32(_r1), nil
+	return _cMSEncoderAddSigners(cmsEncoder, signerOrArray), nil
 }
 
 // CMSEncoderAddSigners specifies signers of the message.
@@ -1232,17 +1225,16 @@ func CMSEncoderAddSigners(cmsEncoder CMSEncoderRef, signerOrArray corefoundation
 	return result
 }
 
-var _cMSEncoderAddSupportingCertsSymbol uintptr
+var _cMSEncoderAddSupportingCerts func(cmsEncoder CMSEncoderRef, certOrArray corefoundation.CFTypeRef) int32
 var _cMSEncoderAddSupportingCertsErr error
 
 // TryCMSEncoderAddSupportingCerts is like [CMSEncoderAddSupportingCerts] but returns an error
 // instead of panicking if CMSEncoderAddSupportingCerts is unavailable at run time.
 func TryCMSEncoderAddSupportingCerts(cmsEncoder CMSEncoderRef, certOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _cMSEncoderAddSupportingCertsSymbol == 0 {
+	if _cMSEncoderAddSupportingCerts == nil {
 		return 0, symbolCallError("CMSEncoderAddSupportingCerts", "10.5", _cMSEncoderAddSupportingCertsErr)
 	}
-	_r1 := appleffi.Call2(_cMSEncoderAddSupportingCertsSymbol, uintptr(cmsEncoder), uintptr(certOrArray))
-	return int32(_r1), nil
+	return _cMSEncoderAddSupportingCerts(cmsEncoder, certOrArray), nil
 }
 
 // CMSEncoderAddSupportingCerts adds certificates to a message.
@@ -1377,17 +1369,16 @@ func CMSEncoderCopySignerTimestamp(cmsEncoder CMSEncoderRef, signerIndex uintptr
 	return result
 }
 
-var _cMSEncoderCopySignerTimestampWithPolicySymbol uintptr
+var _cMSEncoderCopySignerTimestampWithPolicy func(cmsEncoder CMSEncoderRef, timeStampPolicy corefoundation.CFTypeRef, signerIndex uintptr, timestamp *corefoundation.CFAbsoluteTime) int32
 var _cMSEncoderCopySignerTimestampWithPolicyErr error
 
 // TryCMSEncoderCopySignerTimestampWithPolicy is like [CMSEncoderCopySignerTimestampWithPolicy] but returns an error
 // instead of panicking if CMSEncoderCopySignerTimestampWithPolicy is unavailable at run time.
 func TryCMSEncoderCopySignerTimestampWithPolicy(cmsEncoder CMSEncoderRef, timeStampPolicy corefoundation.CFTypeRef, signerIndex uintptr, timestamp *corefoundation.CFAbsoluteTime) (int32, error) {
-	if _cMSEncoderCopySignerTimestampWithPolicySymbol == 0 {
+	if _cMSEncoderCopySignerTimestampWithPolicy == nil {
 		return 0, symbolCallError("CMSEncoderCopySignerTimestampWithPolicy", "10.10", _cMSEncoderCopySignerTimestampWithPolicyErr)
 	}
-	_r1 := appleffi.Call4(_cMSEncoderCopySignerTimestampWithPolicySymbol, uintptr(cmsEncoder), uintptr(timeStampPolicy), signerIndex, uintptr(unsafe.Pointer(timestamp)))
-	return int32(_r1), nil
+	return _cMSEncoderCopySignerTimestampWithPolicy(cmsEncoder, timeStampPolicy, signerIndex, timestamp), nil
 }
 
 // CMSEncoderCopySignerTimestampWithPolicy returns the timestamp of a signer of a CMS message using a particular policy, if present.
@@ -1640,17 +1631,16 @@ func CMSEncoderSetEncapsulatedContentType(cmsEncoder CMSEncoderRef, eContentType
 	return result
 }
 
-var _cMSEncoderSetEncapsulatedContentTypeOIDSymbol uintptr
+var _cMSEncoderSetEncapsulatedContentTypeOID func(cmsEncoder CMSEncoderRef, eContentTypeOID corefoundation.CFTypeRef) int32
 var _cMSEncoderSetEncapsulatedContentTypeOIDErr error
 
 // TryCMSEncoderSetEncapsulatedContentTypeOID is like [CMSEncoderSetEncapsulatedContentTypeOID] but returns an error
 // instead of panicking if CMSEncoderSetEncapsulatedContentTypeOID is unavailable at run time.
 func TryCMSEncoderSetEncapsulatedContentTypeOID(cmsEncoder CMSEncoderRef, eContentTypeOID corefoundation.CFTypeRef) (int32, error) {
-	if _cMSEncoderSetEncapsulatedContentTypeOIDSymbol == 0 {
+	if _cMSEncoderSetEncapsulatedContentTypeOID == nil {
 		return 0, symbolCallError("CMSEncoderSetEncapsulatedContentTypeOID", "10.7", _cMSEncoderSetEncapsulatedContentTypeOIDErr)
 	}
-	_r1 := appleffi.Call2(_cMSEncoderSetEncapsulatedContentTypeOIDSymbol, uintptr(cmsEncoder), uintptr(eContentTypeOID))
-	return int32(_r1), nil
+	return _cMSEncoderSetEncapsulatedContentTypeOID(cmsEncoder, eContentTypeOID), nil
 }
 
 // CMSEncoderSetEncapsulatedContentTypeOID specifies an object identifier for the encapsulated data of a signed message.
@@ -1761,11 +1751,11 @@ var _cSSM_AC_AuthComputeErr error
 
 // TryCSSM_AC_AuthCompute is like [CSSM_AC_AuthCompute] but returns an error
 // instead of panicking if CSSM_AC_AuthCompute is unavailable at run time.
-func TryCSSM_AC_AuthCompute(ACHandle CSSM_AC_HANDLE, BaseAuthorizations unsafe.Pointer, Credentials unsafe.Pointer, NumberOfRequestors uint32, Requestors unsafe.Pointer, RequestedAuthorizationPeriod unsafe.Pointer, RequestedAuthorization unsafe.Pointer, AuthorizationResult CSSM_TUPLEGROUP_PTR) (CSSM_RETURN, error) {
+func TryCSSM_AC_AuthCompute(ACHandle CSSM_AC_HANDLE, BaseAuthorizations *CSSM_TUPLEGROUP, Credentials *CSSM_TUPLEGROUP, NumberOfRequestors uint32, Requestors *CSSM_LIST, RequestedAuthorizationPeriod *CSSM_LIST, RequestedAuthorization *CSSM_LIST, AuthorizationResult CSSM_TUPLEGROUP_PTR) (CSSM_RETURN, error) {
 	if _cSSM_AC_AuthComputeSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_AC_AuthCompute", "10.0", _cSSM_AC_AuthComputeErr)
 	}
-	_r1 := appleffi.Call8(_cSSM_AC_AuthComputeSymbol, uintptr(ACHandle), uintptr(BaseAuthorizations), uintptr(Credentials), uintptr(NumberOfRequestors), uintptr(Requestors), uintptr(RequestedAuthorizationPeriod), uintptr(RequestedAuthorization), uintptr(AuthorizationResult))
+	_r1 := appleffi.Call8(_cSSM_AC_AuthComputeSymbol, uintptr(ACHandle), uintptr(unsafe.Pointer(BaseAuthorizations)), uintptr(unsafe.Pointer(Credentials)), uintptr(NumberOfRequestors), uintptr(unsafe.Pointer(Requestors)), uintptr(unsafe.Pointer(RequestedAuthorizationPeriod)), uintptr(unsafe.Pointer(RequestedAuthorization)), uintptr(AuthorizationResult))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -1779,7 +1769,7 @@ func TryCSSM_AC_AuthCompute(ACHandle CSSM_AC_HANDLE, BaseAuthorizations unsafe.P
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_AC_AuthCompute
-func CSSM_AC_AuthCompute(ACHandle CSSM_AC_HANDLE, BaseAuthorizations unsafe.Pointer, Credentials unsafe.Pointer, NumberOfRequestors uint32, Requestors unsafe.Pointer, RequestedAuthorizationPeriod unsafe.Pointer, RequestedAuthorization unsafe.Pointer, AuthorizationResult CSSM_TUPLEGROUP_PTR) CSSM_RETURN {
+func CSSM_AC_AuthCompute(ACHandle CSSM_AC_HANDLE, BaseAuthorizations *CSSM_TUPLEGROUP, Credentials *CSSM_TUPLEGROUP, NumberOfRequestors uint32, Requestors *CSSM_LIST, RequestedAuthorizationPeriod *CSSM_LIST, RequestedAuthorization *CSSM_LIST, AuthorizationResult CSSM_TUPLEGROUP_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_AC_AuthCompute(ACHandle, BaseAuthorizations, Credentials, NumberOfRequestors, Requestors, RequestedAuthorizationPeriod, RequestedAuthorization, AuthorizationResult)
 	if callErr != nil {
 		panic(callErr)
@@ -1792,11 +1782,11 @@ var _cSSM_AC_PassThroughErr error
 
 // TryCSSM_AC_PassThrough is like [CSSM_AC_PassThrough] but returns an error
 // instead of panicking if CSSM_AC_PassThrough is unavailable at run time.
-func TryCSSM_AC_PassThrough(ACHandle CSSM_AC_HANDLE, TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, DBList unsafe.Pointer, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_AC_PassThrough(ACHandle CSSM_AC_HANDLE, TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, DBList *CSSM_DL_DB_LIST, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_AC_PassThroughSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_AC_PassThrough", "10.0", _cSSM_AC_PassThroughErr)
 	}
-	_r1 := appleffi.Call8(_cSSM_AC_PassThroughSymbol, uintptr(ACHandle), uintptr(TPHandle), uintptr(CLHandle), uintptr(CCHandle), uintptr(DBList), uintptr(PassThroughId), uintptr(InputParams), uintptr(OutputParams))
+	_r1 := appleffi.Call8(_cSSM_AC_PassThroughSymbol, uintptr(ACHandle), uintptr(TPHandle), uintptr(CLHandle), uintptr(CCHandle), uintptr(unsafe.Pointer(DBList)), uintptr(PassThroughId), uintptr(InputParams), uintptr(OutputParams))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -1810,7 +1800,7 @@ func TryCSSM_AC_PassThrough(ACHandle CSSM_AC_HANDLE, TPHandle CSSM_TP_HANDLE, CL
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_AC_PassThrough
-func CSSM_AC_PassThrough(ACHandle CSSM_AC_HANDLE, TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, DBList unsafe.Pointer, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) CSSM_RETURN {
+func CSSM_AC_PassThrough(ACHandle CSSM_AC_HANDLE, TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, DBList *CSSM_DL_DB_LIST, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_AC_PassThrough(ACHandle, TPHandle, CLHandle, CCHandle, DBList, PassThroughId, InputParams, OutputParams)
 	if callErr != nil {
 		panic(callErr)
@@ -1880,12 +1870,12 @@ func CSSM_CL_CertAbortQuery(CLHandle CSSM_CL_HANDLE, ResultsHandle CSSM_HANDLE) 
 	return result
 }
 
-var _cSSM_CL_CertCache func(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CertHandle CSSM_HANDLE_PTR) CSSM_RETURN
+var _cSSM_CL_CertCache func(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, CertHandle CSSM_HANDLE_PTR) CSSM_RETURN
 var _cSSM_CL_CertCacheErr error
 
 // TryCSSM_CL_CertCache is like [CSSM_CL_CertCache] but returns an error
 // instead of panicking if CSSM_CL_CertCache is unavailable at run time.
-func TryCSSM_CL_CertCache(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CertHandle CSSM_HANDLE_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertCache(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, CertHandle CSSM_HANDLE_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertCache == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertCache", "10.0", _cSSM_CL_CertCacheErr)
 	}
@@ -1902,7 +1892,7 @@ func TryCSSM_CL_CertCache(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CertHand
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertCache
-func CSSM_CL_CertCache(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CertHandle CSSM_HANDLE_PTR) CSSM_RETURN {
+func CSSM_CL_CertCache(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, CertHandle CSSM_HANDLE_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertCache(CLHandle, Cert, CertHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -1910,12 +1900,12 @@ func CSSM_CL_CertCache(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CertHandle 
 	return result
 }
 
-var _cSSM_CL_CertCreateTemplate func(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields unsafe.Pointer, CertTemplate CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_CL_CertCreateTemplate func(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields *CSSM_FIELD, CertTemplate CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_CL_CertCreateTemplateErr error
 
 // TryCSSM_CL_CertCreateTemplate is like [CSSM_CL_CertCreateTemplate] but returns an error
 // instead of panicking if CSSM_CL_CertCreateTemplate is unavailable at run time.
-func TryCSSM_CL_CertCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields unsafe.Pointer, CertTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields *CSSM_FIELD, CertTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertCreateTemplate == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertCreateTemplate", "10.0", _cSSM_CL_CertCreateTemplateErr)
 	}
@@ -1932,7 +1922,7 @@ func TryCSSM_CL_CertCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint3
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertCreateTemplate
-func CSSM_CL_CertCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields unsafe.Pointer, CertTemplate CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_CL_CertCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields *CSSM_FIELD, CertTemplate CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertCreateTemplate(CLHandle, NumberOfFields, CertFields, CertTemplate)
 	if callErr != nil {
 		panic(callErr)
@@ -1976,11 +1966,11 @@ var _cSSM_CL_CertGetAllFieldsErr error
 
 // TryCSSM_CL_CertGetAllFields is like [CSSM_CL_CertGetAllFields] but returns an error
 // instead of panicking if CSSM_CL_CertGetAllFields is unavailable at run time.
-func TryCSSM_CL_CertGetAllFields(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, NumberOfFields *uint32, CertFields unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertGetAllFields(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, NumberOfFields *uint32, CertFields unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertGetAllFieldsSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertGetAllFields", "10.0", _cSSM_CL_CertGetAllFieldsErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_CL_CertGetAllFieldsSymbol, uintptr(CLHandle), uintptr(Cert), uintptr(unsafe.Pointer(NumberOfFields)), uintptr(CertFields))
+	_r1 := appleffi.Call4(_cSSM_CL_CertGetAllFieldsSymbol, uintptr(CLHandle), uintptr(unsafe.Pointer(Cert)), uintptr(unsafe.Pointer(NumberOfFields)), uintptr(CertFields))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -1994,7 +1984,7 @@ func TryCSSM_CL_CertGetAllFields(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, N
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertGetAllFields
-func CSSM_CL_CertGetAllFields(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, NumberOfFields *uint32, CertFields unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CertGetAllFields(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, NumberOfFields *uint32, CertFields unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertGetAllFields(CLHandle, Cert, NumberOfFields, CertFields)
 	if callErr != nil {
 		panic(callErr)
@@ -2007,11 +1997,11 @@ var _cSSM_CL_CertGetAllTemplateFieldsErr error
 
 // TryCSSM_CL_CertGetAllTemplateFields is like [CSSM_CL_CertGetAllTemplateFields] but returns an error
 // instead of panicking if CSSM_CL_CertGetAllTemplateFields is unavailable at run time.
-func TryCSSM_CL_CertGetAllTemplateFields(CLHandle CSSM_CL_HANDLE, CertTemplate unsafe.Pointer, NumberOfFields *uint32, CertFields unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertGetAllTemplateFields(CLHandle CSSM_CL_HANDLE, CertTemplate *SecAsn1Item, NumberOfFields *uint32, CertFields unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertGetAllTemplateFieldsSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertGetAllTemplateFields", "10.0", _cSSM_CL_CertGetAllTemplateFieldsErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_CL_CertGetAllTemplateFieldsSymbol, uintptr(CLHandle), uintptr(CertTemplate), uintptr(unsafe.Pointer(NumberOfFields)), uintptr(CertFields))
+	_r1 := appleffi.Call4(_cSSM_CL_CertGetAllTemplateFieldsSymbol, uintptr(CLHandle), uintptr(unsafe.Pointer(CertTemplate)), uintptr(unsafe.Pointer(NumberOfFields)), uintptr(CertFields))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2025,7 +2015,7 @@ func TryCSSM_CL_CertGetAllTemplateFields(CLHandle CSSM_CL_HANDLE, CertTemplate u
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertGetAllTemplateFields
-func CSSM_CL_CertGetAllTemplateFields(CLHandle CSSM_CL_HANDLE, CertTemplate unsafe.Pointer, NumberOfFields *uint32, CertFields unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CertGetAllTemplateFields(CLHandle CSSM_CL_HANDLE, CertTemplate *SecAsn1Item, NumberOfFields *uint32, CertFields unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertGetAllTemplateFields(CLHandle, CertTemplate, NumberOfFields, CertFields)
 	if callErr != nil {
 		panic(callErr)
@@ -2063,12 +2053,12 @@ func CSSM_CL_CertGetFirstCachedFieldValue(CLHandle CSSM_CL_HANDLE, CertHandle CS
 	return result
 }
 
-var _cSSM_CL_CertGetFirstFieldValue func(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CertField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN
+var _cSSM_CL_CertGetFirstFieldValue func(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, CertField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN
 var _cSSM_CL_CertGetFirstFieldValueErr error
 
 // TryCSSM_CL_CertGetFirstFieldValue is like [CSSM_CL_CertGetFirstFieldValue] but returns an error
 // instead of panicking if CSSM_CL_CertGetFirstFieldValue is unavailable at run time.
-func TryCSSM_CL_CertGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CertField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, CertField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertGetFirstFieldValue == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertGetFirstFieldValue", "10.0", _cSSM_CL_CertGetFirstFieldValueErr)
 	}
@@ -2085,7 +2075,7 @@ func TryCSSM_CL_CertGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Cert unsafe.Poin
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertGetFirstFieldValue
-func CSSM_CL_CertGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CertField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CertGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, CertField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertGetFirstFieldValue(CLHandle, Cert, CertField, ResultsHandle, NumberOfMatchedFields, Value)
 	if callErr != nil {
 		panic(callErr)
@@ -2098,11 +2088,11 @@ var _cSSM_CL_CertGetKeyInfoErr error
 
 // TryCSSM_CL_CertGetKeyInfo is like [CSSM_CL_CertGetKeyInfo] but returns an error
 // instead of panicking if CSSM_CL_CertGetKeyInfo is unavailable at run time.
-func TryCSSM_CL_CertGetKeyInfo(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, Key unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertGetKeyInfo(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, Key unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertGetKeyInfoSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertGetKeyInfo", "10.0", _cSSM_CL_CertGetKeyInfoErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_CL_CertGetKeyInfoSymbol, uintptr(CLHandle), uintptr(Cert), uintptr(Key))
+	_r1 := appleffi.Call3(_cSSM_CL_CertGetKeyInfoSymbol, uintptr(CLHandle), uintptr(unsafe.Pointer(Cert)), uintptr(Key))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2116,7 +2106,7 @@ func TryCSSM_CL_CertGetKeyInfo(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, Key
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertGetKeyInfo
-func CSSM_CL_CertGetKeyInfo(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, Key unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CertGetKeyInfo(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, Key unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertGetKeyInfo(CLHandle, Cert, Key)
 	if callErr != nil {
 		panic(callErr)
@@ -2191,11 +2181,11 @@ var _cSSM_CL_CertGroupFromVerifiedBundleErr error
 
 // TryCSSM_CL_CertGroupFromVerifiedBundle is like [CSSM_CL_CertGroupFromVerifiedBundle] but returns an error
 // instead of panicking if CSSM_CL_CertGroupFromVerifiedBundle is unavailable at run time.
-func TryCSSM_CL_CertGroupFromVerifiedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertBundle unsafe.Pointer, SignerCert unsafe.Pointer, CertGroup unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertGroupFromVerifiedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertBundle *CSSM_CERT_BUNDLE, SignerCert *SecAsn1Item, CertGroup unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertGroupFromVerifiedBundleSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertGroupFromVerifiedBundle", "10.0", _cSSM_CL_CertGroupFromVerifiedBundleErr)
 	}
-	_r1 := appleffi.Call5(_cSSM_CL_CertGroupFromVerifiedBundleSymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(CertBundle), uintptr(SignerCert), uintptr(CertGroup))
+	_r1 := appleffi.Call5(_cSSM_CL_CertGroupFromVerifiedBundleSymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(unsafe.Pointer(CertBundle)), uintptr(unsafe.Pointer(SignerCert)), uintptr(CertGroup))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2209,7 +2199,7 @@ func TryCSSM_CL_CertGroupFromVerifiedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CS
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertGroupFromVerifiedBundle
-func CSSM_CL_CertGroupFromVerifiedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertBundle unsafe.Pointer, SignerCert unsafe.Pointer, CertGroup unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CertGroupFromVerifiedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertBundle *CSSM_CERT_BUNDLE, SignerCert *SecAsn1Item, CertGroup unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertGroupFromVerifiedBundle(CLHandle, CCHandle, CertBundle, SignerCert, CertGroup)
 	if callErr != nil {
 		panic(callErr)
@@ -2217,12 +2207,12 @@ func CSSM_CL_CertGroupFromVerifiedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_
 	return result
 }
 
-var _cSSM_CL_CertGroupToSignedBundle func(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertGroupToBundle unsafe.Pointer, BundleInfo unsafe.Pointer, SignedBundle CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_CL_CertGroupToSignedBundle func(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertGroupToBundle *CSSM_CERTGROUP, BundleInfo *CSSM_CERT_BUNDLE_HEADER, SignedBundle CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_CL_CertGroupToSignedBundleErr error
 
 // TryCSSM_CL_CertGroupToSignedBundle is like [CSSM_CL_CertGroupToSignedBundle] but returns an error
 // instead of panicking if CSSM_CL_CertGroupToSignedBundle is unavailable at run time.
-func TryCSSM_CL_CertGroupToSignedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertGroupToBundle unsafe.Pointer, BundleInfo unsafe.Pointer, SignedBundle CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertGroupToSignedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertGroupToBundle *CSSM_CERTGROUP, BundleInfo *CSSM_CERT_BUNDLE_HEADER, SignedBundle CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertGroupToSignedBundle == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertGroupToSignedBundle", "10.0", _cSSM_CL_CertGroupToSignedBundleErr)
 	}
@@ -2239,7 +2229,7 @@ func TryCSSM_CL_CertGroupToSignedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_C
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertGroupToSignedBundle
-func CSSM_CL_CertGroupToSignedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertGroupToBundle unsafe.Pointer, BundleInfo unsafe.Pointer, SignedBundle CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_CL_CertGroupToSignedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertGroupToBundle *CSSM_CERTGROUP, BundleInfo *CSSM_CERT_BUNDLE_HEADER, SignedBundle CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertGroupToSignedBundle(CLHandle, CCHandle, CertGroupToBundle, BundleInfo, SignedBundle)
 	if callErr != nil {
 		panic(callErr)
@@ -2247,12 +2237,12 @@ func CSSM_CL_CertGroupToSignedBundle(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_H
 	return result
 }
 
-var _cSSM_CL_CertSign func(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplate unsafe.Pointer, SignScope unsafe.Pointer, ScopeSize uint32, SignedCert CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_CL_CertSign func(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplate *SecAsn1Item, SignScope *CSSM_FIELD, ScopeSize uint32, SignedCert CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_CL_CertSignErr error
 
 // TryCSSM_CL_CertSign is like [CSSM_CL_CertSign] but returns an error
 // instead of panicking if CSSM_CL_CertSign is unavailable at run time.
-func TryCSSM_CL_CertSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplate unsafe.Pointer, SignScope unsafe.Pointer, ScopeSize uint32, SignedCert CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplate *SecAsn1Item, SignScope *CSSM_FIELD, ScopeSize uint32, SignedCert CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertSign == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertSign", "10.0", _cSSM_CL_CertSignErr)
 	}
@@ -2269,7 +2259,7 @@ func TryCSSM_CL_CertSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertT
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertSign
-func CSSM_CL_CertSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplate unsafe.Pointer, SignScope unsafe.Pointer, ScopeSize uint32, SignedCert CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_CL_CertSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplate *SecAsn1Item, SignScope *CSSM_FIELD, ScopeSize uint32, SignedCert CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertSign(CLHandle, CCHandle, CertTemplate, SignScope, ScopeSize, SignedCert)
 	if callErr != nil {
 		panic(callErr)
@@ -2282,11 +2272,11 @@ var _cSSM_CL_CertVerifyErr error
 
 // TryCSSM_CL_CertVerify is like [CSSM_CL_CertVerify] but returns an error
 // instead of panicking if CSSM_CL_CertVerify is unavailable at run time.
-func TryCSSM_CL_CertVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertToBeVerified unsafe.Pointer, SignerCert unsafe.Pointer, VerifyScope unsafe.Pointer, ScopeSize uint32) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertToBeVerified *SecAsn1Item, SignerCert *SecAsn1Item, VerifyScope *CSSM_FIELD, ScopeSize uint32) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertVerifySymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertVerify", "10.0", _cSSM_CL_CertVerifyErr)
 	}
-	_r1 := appleffi.Call6(_cSSM_CL_CertVerifySymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(CertToBeVerified), uintptr(SignerCert), uintptr(VerifyScope), uintptr(ScopeSize))
+	_r1 := appleffi.Call6(_cSSM_CL_CertVerifySymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(unsafe.Pointer(CertToBeVerified)), uintptr(unsafe.Pointer(SignerCert)), uintptr(unsafe.Pointer(VerifyScope)), uintptr(ScopeSize))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2300,7 +2290,7 @@ func TryCSSM_CL_CertVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Cer
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertVerify
-func CSSM_CL_CertVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertToBeVerified unsafe.Pointer, SignerCert unsafe.Pointer, VerifyScope unsafe.Pointer, ScopeSize uint32) CSSM_RETURN {
+func CSSM_CL_CertVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertToBeVerified *SecAsn1Item, SignerCert *SecAsn1Item, VerifyScope *CSSM_FIELD, ScopeSize uint32) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertVerify(CLHandle, CCHandle, CertToBeVerified, SignerCert, VerifyScope, ScopeSize)
 	if callErr != nil {
 		panic(callErr)
@@ -2313,11 +2303,11 @@ var _cSSM_CL_CertVerifyWithKeyErr error
 
 // TryCSSM_CL_CertVerifyWithKey is like [CSSM_CL_CertVerifyWithKey] but returns an error
 // instead of panicking if CSSM_CL_CertVerifyWithKey is unavailable at run time.
-func TryCSSM_CL_CertVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertToBeVerified unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CertVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertToBeVerified *SecAsn1Item) (CSSM_RETURN, error) {
 	if _cSSM_CL_CertVerifyWithKeySymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CertVerifyWithKey", "10.0", _cSSM_CL_CertVerifyWithKeyErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_CL_CertVerifyWithKeySymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(CertToBeVerified))
+	_r1 := appleffi.Call3(_cSSM_CL_CertVerifyWithKeySymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(unsafe.Pointer(CertToBeVerified)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2331,7 +2321,7 @@ func TryCSSM_CL_CertVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HAND
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CertVerifyWithKey
-func CSSM_CL_CertVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertToBeVerified unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CertVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertToBeVerified *SecAsn1Item) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CertVerifyWithKey(CLHandle, CCHandle, CertToBeVerified)
 	if callErr != nil {
 		panic(callErr)
@@ -2401,12 +2391,12 @@ func CSSM_CL_CrlAbortQuery(CLHandle CSSM_CL_HANDLE, ResultsHandle CSSM_HANDLE) C
 	return result
 }
 
-var _cSSM_CL_CrlAddCert func(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Cert unsafe.Pointer, NumberOfFields uint32, CrlEntryFields unsafe.Pointer, OldCrl unsafe.Pointer, NewCrl CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_CL_CrlAddCert func(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Cert *SecAsn1Item, NumberOfFields uint32, CrlEntryFields *CSSM_FIELD, OldCrl *SecAsn1Item, NewCrl CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_CL_CrlAddCertErr error
 
 // TryCSSM_CL_CrlAddCert is like [CSSM_CL_CrlAddCert] but returns an error
 // instead of panicking if CSSM_CL_CrlAddCert is unavailable at run time.
-func TryCSSM_CL_CrlAddCert(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Cert unsafe.Pointer, NumberOfFields uint32, CrlEntryFields unsafe.Pointer, OldCrl unsafe.Pointer, NewCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlAddCert(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Cert *SecAsn1Item, NumberOfFields uint32, CrlEntryFields *CSSM_FIELD, OldCrl *SecAsn1Item, NewCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlAddCert == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlAddCert", "10.0", _cSSM_CL_CrlAddCertErr)
 	}
@@ -2423,7 +2413,7 @@ func TryCSSM_CL_CrlAddCert(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Cer
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlAddCert
-func CSSM_CL_CrlAddCert(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Cert unsafe.Pointer, NumberOfFields uint32, CrlEntryFields unsafe.Pointer, OldCrl unsafe.Pointer, NewCrl CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_CL_CrlAddCert(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Cert *SecAsn1Item, NumberOfFields uint32, CrlEntryFields *CSSM_FIELD, OldCrl *SecAsn1Item, NewCrl CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlAddCert(CLHandle, CCHandle, Cert, NumberOfFields, CrlEntryFields, OldCrl, NewCrl)
 	if callErr != nil {
 		panic(callErr)
@@ -2431,12 +2421,12 @@ func CSSM_CL_CrlAddCert(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Cert u
 	return result
 }
 
-var _cSSM_CL_CrlCache func(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, CrlHandle CSSM_HANDLE_PTR) CSSM_RETURN
+var _cSSM_CL_CrlCache func(CLHandle CSSM_CL_HANDLE, Crl *SecAsn1Item, CrlHandle CSSM_HANDLE_PTR) CSSM_RETURN
 var _cSSM_CL_CrlCacheErr error
 
 // TryCSSM_CL_CrlCache is like [CSSM_CL_CrlCache] but returns an error
 // instead of panicking if CSSM_CL_CrlCache is unavailable at run time.
-func TryCSSM_CL_CrlCache(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, CrlHandle CSSM_HANDLE_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlCache(CLHandle CSSM_CL_HANDLE, Crl *SecAsn1Item, CrlHandle CSSM_HANDLE_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlCache == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlCache", "10.0", _cSSM_CL_CrlCacheErr)
 	}
@@ -2453,7 +2443,7 @@ func TryCSSM_CL_CrlCache(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, CrlHandle 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlCache
-func CSSM_CL_CrlCache(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, CrlHandle CSSM_HANDLE_PTR) CSSM_RETURN {
+func CSSM_CL_CrlCache(CLHandle CSSM_CL_HANDLE, Crl *SecAsn1Item, CrlHandle CSSM_HANDLE_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlCache(CLHandle, Crl, CrlHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -2461,12 +2451,12 @@ func CSSM_CL_CrlCache(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, CrlHandle CSS
 	return result
 }
 
-var _cSSM_CL_CrlCreateTemplate func(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate unsafe.Pointer, NewCrl CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_CL_CrlCreateTemplate func(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate *CSSM_FIELD, NewCrl CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_CL_CrlCreateTemplateErr error
 
 // TryCSSM_CL_CrlCreateTemplate is like [CSSM_CL_CrlCreateTemplate] but returns an error
 // instead of panicking if CSSM_CL_CrlCreateTemplate is unavailable at run time.
-func TryCSSM_CL_CrlCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate unsafe.Pointer, NewCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate *CSSM_FIELD, NewCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlCreateTemplate == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlCreateTemplate", "10.0", _cSSM_CL_CrlCreateTemplateErr)
 	}
@@ -2483,7 +2473,7 @@ func TryCSSM_CL_CrlCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlCreateTemplate
-func CSSM_CL_CrlCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate unsafe.Pointer, NewCrl CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_CL_CrlCreateTemplate(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate *CSSM_FIELD, NewCrl CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlCreateTemplate(CLHandle, NumberOfFields, CrlTemplate, NewCrl)
 	if callErr != nil {
 		panic(callErr)
@@ -2527,11 +2517,11 @@ var _cSSM_CL_CrlGetAllCachedRecordFieldsErr error
 
 // TryCSSM_CL_CrlGetAllCachedRecordFields is like [CSSM_CL_CrlGetAllCachedRecordFields] but returns an error
 // instead of panicking if CSSM_CL_CrlGetAllCachedRecordFields is unavailable at run time.
-func TryCSSM_CL_CrlGetAllCachedRecordFields(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex unsafe.Pointer, NumberOfFields *uint32, CrlFields unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlGetAllCachedRecordFields(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex *SecAsn1Item, NumberOfFields *uint32, CrlFields unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlGetAllCachedRecordFieldsSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlGetAllCachedRecordFields", "10.0", _cSSM_CL_CrlGetAllCachedRecordFieldsErr)
 	}
-	_r1 := appleffi.Call5(_cSSM_CL_CrlGetAllCachedRecordFieldsSymbol, uintptr(CLHandle), uintptr(CrlHandle), uintptr(CrlRecordIndex), uintptr(unsafe.Pointer(NumberOfFields)), uintptr(CrlFields))
+	_r1 := appleffi.Call5(_cSSM_CL_CrlGetAllCachedRecordFieldsSymbol, uintptr(CLHandle), uintptr(CrlHandle), uintptr(unsafe.Pointer(CrlRecordIndex)), uintptr(unsafe.Pointer(NumberOfFields)), uintptr(CrlFields))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2545,7 +2535,7 @@ func TryCSSM_CL_CrlGetAllCachedRecordFields(CLHandle CSSM_CL_HANDLE, CrlHandle C
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlGetAllCachedRecordFields
-func CSSM_CL_CrlGetAllCachedRecordFields(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex unsafe.Pointer, NumberOfFields *uint32, CrlFields unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CrlGetAllCachedRecordFields(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex *SecAsn1Item, NumberOfFields *uint32, CrlFields unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlGetAllCachedRecordFields(CLHandle, CrlHandle, CrlRecordIndex, NumberOfFields, CrlFields)
 	if callErr != nil {
 		panic(callErr)
@@ -2558,11 +2548,11 @@ var _cSSM_CL_CrlGetAllFieldsErr error
 
 // TryCSSM_CL_CrlGetAllFields is like [CSSM_CL_CrlGetAllFields] but returns an error
 // instead of panicking if CSSM_CL_CrlGetAllFields is unavailable at run time.
-func TryCSSM_CL_CrlGetAllFields(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, NumberOfCrlFields *uint32, CrlFields unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlGetAllFields(CLHandle CSSM_CL_HANDLE, Crl *SecAsn1Item, NumberOfCrlFields *uint32, CrlFields unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlGetAllFieldsSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlGetAllFields", "10.0", _cSSM_CL_CrlGetAllFieldsErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_CL_CrlGetAllFieldsSymbol, uintptr(CLHandle), uintptr(Crl), uintptr(unsafe.Pointer(NumberOfCrlFields)), uintptr(CrlFields))
+	_r1 := appleffi.Call4(_cSSM_CL_CrlGetAllFieldsSymbol, uintptr(CLHandle), uintptr(unsafe.Pointer(Crl)), uintptr(unsafe.Pointer(NumberOfCrlFields)), uintptr(CrlFields))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2576,7 +2566,7 @@ func TryCSSM_CL_CrlGetAllFields(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, Num
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlGetAllFields
-func CSSM_CL_CrlGetAllFields(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, NumberOfCrlFields *uint32, CrlFields unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CrlGetAllFields(CLHandle CSSM_CL_HANDLE, Crl *SecAsn1Item, NumberOfCrlFields *uint32, CrlFields unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlGetAllFields(CLHandle, Crl, NumberOfCrlFields, CrlFields)
 	if callErr != nil {
 		panic(callErr)
@@ -2584,12 +2574,12 @@ func CSSM_CL_CrlGetAllFields(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, Number
 	return result
 }
 
-var _cSSM_CL_CrlGetFirstCachedFieldValue func(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex unsafe.Pointer, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN
+var _cSSM_CL_CrlGetFirstCachedFieldValue func(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex *SecAsn1Item, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN
 var _cSSM_CL_CrlGetFirstCachedFieldValueErr error
 
 // TryCSSM_CL_CrlGetFirstCachedFieldValue is like [CSSM_CL_CrlGetFirstCachedFieldValue] but returns an error
 // instead of panicking if CSSM_CL_CrlGetFirstCachedFieldValue is unavailable at run time.
-func TryCSSM_CL_CrlGetFirstCachedFieldValue(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex unsafe.Pointer, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlGetFirstCachedFieldValue(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex *SecAsn1Item, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlGetFirstCachedFieldValue == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlGetFirstCachedFieldValue", "10.0", _cSSM_CL_CrlGetFirstCachedFieldValueErr)
 	}
@@ -2606,7 +2596,7 @@ func TryCSSM_CL_CrlGetFirstCachedFieldValue(CLHandle CSSM_CL_HANDLE, CrlHandle C
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlGetFirstCachedFieldValue
-func CSSM_CL_CrlGetFirstCachedFieldValue(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex unsafe.Pointer, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CrlGetFirstCachedFieldValue(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM_HANDLE, CrlRecordIndex *SecAsn1Item, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlGetFirstCachedFieldValue(CLHandle, CrlHandle, CrlRecordIndex, CrlField, ResultsHandle, NumberOfMatchedFields, Value)
 	if callErr != nil {
 		panic(callErr)
@@ -2614,12 +2604,12 @@ func CSSM_CL_CrlGetFirstCachedFieldValue(CLHandle CSSM_CL_HANDLE, CrlHandle CSSM
 	return result
 }
 
-var _cSSM_CL_CrlGetFirstFieldValue func(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN
+var _cSSM_CL_CrlGetFirstFieldValue func(CLHandle CSSM_CL_HANDLE, Crl *SecAsn1Item, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN
 var _cSSM_CL_CrlGetFirstFieldValueErr error
 
 // TryCSSM_CL_CrlGetFirstFieldValue is like [CSSM_CL_CrlGetFirstFieldValue] but returns an error
 // instead of panicking if CSSM_CL_CrlGetFirstFieldValue is unavailable at run time.
-func TryCSSM_CL_CrlGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Crl *SecAsn1Item, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlGetFirstFieldValue == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlGetFirstFieldValue", "10.0", _cSSM_CL_CrlGetFirstFieldValueErr)
 	}
@@ -2636,7 +2626,7 @@ func TryCSSM_CL_CrlGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointe
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlGetFirstFieldValue
-func CSSM_CL_CrlGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Crl unsafe.Pointer, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CrlGetFirstFieldValue(CLHandle CSSM_CL_HANDLE, Crl *SecAsn1Item, CrlField unsafe.Pointer, ResultsHandle CSSM_HANDLE_PTR, NumberOfMatchedFields *uint32, Value unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlGetFirstFieldValue(CLHandle, Crl, CrlField, ResultsHandle, NumberOfMatchedFields, Value)
 	if callErr != nil {
 		panic(callErr)
@@ -2706,12 +2696,12 @@ func CSSM_CL_CrlGetNextFieldValue(CLHandle CSSM_CL_HANDLE, ResultsHandle CSSM_HA
 	return result
 }
 
-var _cSSM_CL_CrlRemoveCert func(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, OldCrl unsafe.Pointer, NewCrl CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_CL_CrlRemoveCert func(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, OldCrl *SecAsn1Item, NewCrl CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_CL_CrlRemoveCertErr error
 
 // TryCSSM_CL_CrlRemoveCert is like [CSSM_CL_CrlRemoveCert] but returns an error
 // instead of panicking if CSSM_CL_CrlRemoveCert is unavailable at run time.
-func TryCSSM_CL_CrlRemoveCert(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, OldCrl unsafe.Pointer, NewCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlRemoveCert(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, OldCrl *SecAsn1Item, NewCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlRemoveCert == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlRemoveCert", "10.0", _cSSM_CL_CrlRemoveCertErr)
 	}
@@ -2728,7 +2718,7 @@ func TryCSSM_CL_CrlRemoveCert(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, OldC
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlRemoveCert
-func CSSM_CL_CrlRemoveCert(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, OldCrl unsafe.Pointer, NewCrl CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_CL_CrlRemoveCert(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, OldCrl *SecAsn1Item, NewCrl CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlRemoveCert(CLHandle, Cert, OldCrl, NewCrl)
 	if callErr != nil {
 		panic(callErr)
@@ -2736,12 +2726,12 @@ func CSSM_CL_CrlRemoveCert(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, OldCrl 
 	return result
 }
 
-var _cSSM_CL_CrlSetFields func(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate unsafe.Pointer, OldCrl unsafe.Pointer, ModifiedCrl CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_CL_CrlSetFields func(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate *CSSM_FIELD, OldCrl *SecAsn1Item, ModifiedCrl CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_CL_CrlSetFieldsErr error
 
 // TryCSSM_CL_CrlSetFields is like [CSSM_CL_CrlSetFields] but returns an error
 // instead of panicking if CSSM_CL_CrlSetFields is unavailable at run time.
-func TryCSSM_CL_CrlSetFields(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate unsafe.Pointer, OldCrl unsafe.Pointer, ModifiedCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlSetFields(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate *CSSM_FIELD, OldCrl *SecAsn1Item, ModifiedCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlSetFields == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlSetFields", "10.0", _cSSM_CL_CrlSetFieldsErr)
 	}
@@ -2758,7 +2748,7 @@ func TryCSSM_CL_CrlSetFields(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, Crl
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlSetFields
-func CSSM_CL_CrlSetFields(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate unsafe.Pointer, OldCrl unsafe.Pointer, ModifiedCrl CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_CL_CrlSetFields(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTemplate *CSSM_FIELD, OldCrl *SecAsn1Item, ModifiedCrl CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlSetFields(CLHandle, NumberOfFields, CrlTemplate, OldCrl, ModifiedCrl)
 	if callErr != nil {
 		panic(callErr)
@@ -2766,12 +2756,12 @@ func CSSM_CL_CrlSetFields(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlTem
 	return result
 }
 
-var _cSSM_CL_CrlSign func(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, UnsignedCrl unsafe.Pointer, SignScope unsafe.Pointer, ScopeSize uint32, SignedCrl CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_CL_CrlSign func(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, UnsignedCrl *SecAsn1Item, SignScope *CSSM_FIELD, ScopeSize uint32, SignedCrl CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_CL_CrlSignErr error
 
 // TryCSSM_CL_CrlSign is like [CSSM_CL_CrlSign] but returns an error
 // instead of panicking if CSSM_CL_CrlSign is unavailable at run time.
-func TryCSSM_CL_CrlSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, UnsignedCrl unsafe.Pointer, SignScope unsafe.Pointer, ScopeSize uint32, SignedCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, UnsignedCrl *SecAsn1Item, SignScope *CSSM_FIELD, ScopeSize uint32, SignedCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlSign == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlSign", "10.0", _cSSM_CL_CrlSignErr)
 	}
@@ -2788,7 +2778,7 @@ func TryCSSM_CL_CrlSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, Unsign
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlSign
-func CSSM_CL_CrlSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, UnsignedCrl unsafe.Pointer, SignScope unsafe.Pointer, ScopeSize uint32, SignedCrl CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_CL_CrlSign(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, UnsignedCrl *SecAsn1Item, SignScope *CSSM_FIELD, ScopeSize uint32, SignedCrl CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlSign(CLHandle, CCHandle, UnsignedCrl, SignScope, ScopeSize, SignedCrl)
 	if callErr != nil {
 		panic(callErr)
@@ -2801,11 +2791,11 @@ var _cSSM_CL_CrlVerifyErr error
 
 // TryCSSM_CL_CrlVerify is like [CSSM_CL_CrlVerify] but returns an error
 // instead of panicking if CSSM_CL_CrlVerify is unavailable at run time.
-func TryCSSM_CL_CrlVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeVerified unsafe.Pointer, SignerCert unsafe.Pointer, VerifyScope unsafe.Pointer, ScopeSize uint32) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeVerified *SecAsn1Item, SignerCert *SecAsn1Item, VerifyScope *CSSM_FIELD, ScopeSize uint32) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlVerifySymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlVerify", "10.0", _cSSM_CL_CrlVerifyErr)
 	}
-	_r1 := appleffi.Call6(_cSSM_CL_CrlVerifySymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(CrlToBeVerified), uintptr(SignerCert), uintptr(VerifyScope), uintptr(ScopeSize))
+	_r1 := appleffi.Call6(_cSSM_CL_CrlVerifySymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(unsafe.Pointer(CrlToBeVerified)), uintptr(unsafe.Pointer(SignerCert)), uintptr(unsafe.Pointer(VerifyScope)), uintptr(ScopeSize))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2819,7 +2809,7 @@ func TryCSSM_CL_CrlVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlT
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlVerify
-func CSSM_CL_CrlVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeVerified unsafe.Pointer, SignerCert unsafe.Pointer, VerifyScope unsafe.Pointer, ScopeSize uint32) CSSM_RETURN {
+func CSSM_CL_CrlVerify(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeVerified *SecAsn1Item, SignerCert *SecAsn1Item, VerifyScope *CSSM_FIELD, ScopeSize uint32) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlVerify(CLHandle, CCHandle, CrlToBeVerified, SignerCert, VerifyScope, ScopeSize)
 	if callErr != nil {
 		panic(callErr)
@@ -2832,11 +2822,11 @@ var _cSSM_CL_CrlVerifyWithKeyErr error
 
 // TryCSSM_CL_CrlVerifyWithKey is like [CSSM_CL_CrlVerifyWithKey] but returns an error
 // instead of panicking if CSSM_CL_CrlVerifyWithKey is unavailable at run time.
-func TryCSSM_CL_CrlVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeVerified unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_CrlVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeVerified *SecAsn1Item) (CSSM_RETURN, error) {
 	if _cSSM_CL_CrlVerifyWithKeySymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_CrlVerifyWithKey", "10.0", _cSSM_CL_CrlVerifyWithKeyErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_CL_CrlVerifyWithKeySymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(CrlToBeVerified))
+	_r1 := appleffi.Call3(_cSSM_CL_CrlVerifyWithKeySymbol, uintptr(CLHandle), uintptr(CCHandle), uintptr(unsafe.Pointer(CrlToBeVerified)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2850,7 +2840,7 @@ func TryCSSM_CL_CrlVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDL
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_CrlVerifyWithKey
-func CSSM_CL_CrlVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeVerified unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_CrlVerifyWithKey(CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeVerified *SecAsn1Item) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_CrlVerifyWithKey(CLHandle, CCHandle, CrlToBeVerified)
 	if callErr != nil {
 		panic(callErr)
@@ -2919,12 +2909,12 @@ func CSSM_CL_FreeFields(CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, Fields u
 	return result
 }
 
-var _cSSM_CL_IsCertInCachedCrl func(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CrlHandle CSSM_HANDLE, CertFound unsafe.Pointer, CrlRecordIndex CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_CL_IsCertInCachedCrl func(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, CrlHandle CSSM_HANDLE, CertFound unsafe.Pointer, CrlRecordIndex CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_CL_IsCertInCachedCrlErr error
 
 // TryCSSM_CL_IsCertInCachedCrl is like [CSSM_CL_IsCertInCachedCrl] but returns an error
 // instead of panicking if CSSM_CL_IsCertInCachedCrl is unavailable at run time.
-func TryCSSM_CL_IsCertInCachedCrl(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CrlHandle CSSM_HANDLE, CertFound unsafe.Pointer, CrlRecordIndex CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_CL_IsCertInCachedCrl(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, CrlHandle CSSM_HANDLE, CertFound unsafe.Pointer, CrlRecordIndex CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_CL_IsCertInCachedCrl == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_IsCertInCachedCrl", "10.0", _cSSM_CL_IsCertInCachedCrlErr)
 	}
@@ -2941,7 +2931,7 @@ func TryCSSM_CL_IsCertInCachedCrl(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_IsCertInCachedCrl
-func CSSM_CL_IsCertInCachedCrl(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, CrlHandle CSSM_HANDLE, CertFound unsafe.Pointer, CrlRecordIndex CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_CL_IsCertInCachedCrl(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, CrlHandle CSSM_HANDLE, CertFound unsafe.Pointer, CrlRecordIndex CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_IsCertInCachedCrl(CLHandle, Cert, CrlHandle, CertFound, CrlRecordIndex)
 	if callErr != nil {
 		panic(callErr)
@@ -2954,11 +2944,11 @@ var _cSSM_CL_IsCertInCrlErr error
 
 // TryCSSM_CL_IsCertInCrl is like [CSSM_CL_IsCertInCrl] but returns an error
 // instead of panicking if CSSM_CL_IsCertInCrl is unavailable at run time.
-func TryCSSM_CL_IsCertInCrl(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, Crl unsafe.Pointer, CertFound unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CL_IsCertInCrl(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, Crl *SecAsn1Item, CertFound unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CL_IsCertInCrlSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CL_IsCertInCrl", "10.0", _cSSM_CL_IsCertInCrlErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_CL_IsCertInCrlSymbol, uintptr(CLHandle), uintptr(Cert), uintptr(Crl), uintptr(CertFound))
+	_r1 := appleffi.Call4(_cSSM_CL_IsCertInCrlSymbol, uintptr(CLHandle), uintptr(unsafe.Pointer(Cert)), uintptr(unsafe.Pointer(Crl)), uintptr(CertFound))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -2972,7 +2962,7 @@ func TryCSSM_CL_IsCertInCrl(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, Crl un
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CL_IsCertInCrl
-func CSSM_CL_IsCertInCrl(CLHandle CSSM_CL_HANDLE, Cert unsafe.Pointer, Crl unsafe.Pointer, CertFound unsafe.Pointer) CSSM_RETURN {
+func CSSM_CL_IsCertInCrl(CLHandle CSSM_CL_HANDLE, Cert *SecAsn1Item, Crl *SecAsn1Item, CertFound unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CL_IsCertInCrl(CLHandle, Cert, Crl, CertFound)
 	if callErr != nil {
 		panic(callErr)
@@ -3016,11 +3006,11 @@ var _cSSM_CSP_ChangeLoginAclErr error
 
 // TryCSSM_CSP_ChangeLoginAcl is like [CSSM_CSP_ChangeLoginAcl] but returns an error
 // instead of panicking if CSSM_CSP_ChangeLoginAcl is unavailable at run time.
-func TryCSSM_CSP_ChangeLoginAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, AclEdit unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_ChangeLoginAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, AclEdit *CSSM_ACL_EDIT) (CSSM_RETURN, error) {
 	if _cSSM_CSP_ChangeLoginAclSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_ChangeLoginAcl", "10.0", _cSSM_CSP_ChangeLoginAclErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_CSP_ChangeLoginAclSymbol, uintptr(CSPHandle), uintptr(AccessCred), uintptr(AclEdit))
+	_r1 := appleffi.Call3(_cSSM_CSP_ChangeLoginAclSymbol, uintptr(CSPHandle), uintptr(unsafe.Pointer(AccessCred)), uintptr(unsafe.Pointer(AclEdit)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -3034,7 +3024,7 @@ func TryCSSM_CSP_ChangeLoginAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Poi
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_ChangeLoginAcl
-func CSSM_CSP_ChangeLoginAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, AclEdit unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_ChangeLoginAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, AclEdit *CSSM_ACL_EDIT) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_ChangeLoginAcl(CSPHandle, AccessCred, AclEdit)
 	if callErr != nil {
 		panic(callErr)
@@ -3047,11 +3037,11 @@ var _cSSM_CSP_ChangeLoginOwnerErr error
 
 // TryCSSM_CSP_ChangeLoginOwner is like [CSSM_CSP_ChangeLoginOwner] but returns an error
 // instead of panicking if CSSM_CSP_ChangeLoginOwner is unavailable at run time.
-func TryCSSM_CSP_ChangeLoginOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, NewOwner unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_ChangeLoginOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, NewOwner *CSSM_ACL_OWNER_PROTOTYPE) (CSSM_RETURN, error) {
 	if _cSSM_CSP_ChangeLoginOwnerSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_ChangeLoginOwner", "10.0", _cSSM_CSP_ChangeLoginOwnerErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_CSP_ChangeLoginOwnerSymbol, uintptr(CSPHandle), uintptr(AccessCred), uintptr(NewOwner))
+	_r1 := appleffi.Call3(_cSSM_CSP_ChangeLoginOwnerSymbol, uintptr(CSPHandle), uintptr(unsafe.Pointer(AccessCred)), uintptr(unsafe.Pointer(NewOwner)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -3065,7 +3055,7 @@ func TryCSSM_CSP_ChangeLoginOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.P
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_ChangeLoginOwner
-func CSSM_CSP_ChangeLoginOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, NewOwner unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_ChangeLoginOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, NewOwner *CSSM_ACL_OWNER_PROTOTYPE) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_ChangeLoginOwner(CSPHandle, AccessCred, NewOwner)
 	if callErr != nil {
 		panic(callErr)
@@ -3078,11 +3068,11 @@ var _cSSM_CSP_CreateAsymmetricContextErr error
 
 // TryCSSM_CSP_CreateAsymmetricContext is like [CSSM_CSP_CreateAsymmetricContext] but returns an error
 // instead of panicking if CSSM_CSP_CreateAsymmetricContext is unavailable at run time.
-func TryCSSM_CSP_CreateAsymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, AccessCred unsafe.Pointer, Key unsafe.Pointer, Padding CSSM_PADDING, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_CreateAsymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, Padding CSSM_PADDING, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CSP_CreateAsymmetricContextSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_CreateAsymmetricContext", "10.0", _cSSM_CSP_CreateAsymmetricContextErr)
 	}
-	_r1 := appleffi.Call6(_cSSM_CSP_CreateAsymmetricContextSymbol, uintptr(CSPHandle), uintptr(AlgorithmID), uintptr(AccessCred), uintptr(Key), uintptr(Padding), uintptr(NewContextHandle))
+	_r1 := appleffi.Call6(_cSSM_CSP_CreateAsymmetricContextSymbol, uintptr(CSPHandle), uintptr(AlgorithmID), uintptr(unsafe.Pointer(AccessCred)), uintptr(Key), uintptr(Padding), uintptr(NewContextHandle))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -3096,7 +3086,7 @@ func TryCSSM_CSP_CreateAsymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_CreateAsymmetricContext
-func CSSM_CSP_CreateAsymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, AccessCred unsafe.Pointer, Key unsafe.Pointer, Padding CSSM_PADDING, NewContextHandle unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_CreateAsymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, Padding CSSM_PADDING, NewContextHandle unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_CreateAsymmetricContext(CSPHandle, AlgorithmID, AccessCred, Key, Padding, NewContextHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -3109,7 +3099,7 @@ var _cSSM_CSP_CreateDeriveKeyContextErr error
 
 // TryCSSM_CSP_CreateDeriveKeyContext is like [CSSM_CSP_CreateDeriveKeyContext] but returns an error
 // instead of panicking if CSSM_CSP_CreateDeriveKeyContext is unavailable at run time.
-func TryCSSM_CSP_CreateDeriveKeyContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, DeriveKeyType CSSM_KEY_TYPE, DeriveKeyLengthInBits uint32, AccessCred unsafe.Pointer, BaseKey unsafe.Pointer, IterationCount uint32, Salt unsafe.Pointer, Seed unsafe.Pointer, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_CreateDeriveKeyContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, DeriveKeyType CSSM_KEY_TYPE, DeriveKeyLengthInBits uint32, AccessCred *CSSM_ACCESS_CREDENTIALS, BaseKey unsafe.Pointer, IterationCount uint32, Salt *SecAsn1Item, Seed *CSSM_CRYPTO_DATA, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CSP_CreateDeriveKeyContextSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_CreateDeriveKeyContext", "10.0", _cSSM_CSP_CreateDeriveKeyContextErr)
 	}
@@ -3135,11 +3125,11 @@ func TryCSSM_CSP_CreateDeriveKeyContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID C
 	_args[1] = uintptr(AlgorithmID)
 	_args[2] = uintptr(DeriveKeyType)
 	_args[3] = uintptr(DeriveKeyLengthInBits)
-	_args[4] = uintptr(AccessCred)
+	_args[4] = uintptr(unsafe.Pointer(AccessCred))
 	_args[5] = uintptr(BaseKey)
 	_args[6] = uintptr(IterationCount)
-	_args[7] = uintptr(Salt)
-	_args[8] = uintptr(Seed)
+	_args[7] = uintptr(unsafe.Pointer(Salt))
+	_args[8] = uintptr(unsafe.Pointer(Seed))
 	_args[9] = uintptr(NewContextHandle)
 	_r1, _, _ := appleffi.Call(_cSSM_CSP_CreateDeriveKeyContextSymbol, 10, &_args, 0)
 	return CSSM_RETURN(_r1), nil
@@ -3155,7 +3145,7 @@ func TryCSSM_CSP_CreateDeriveKeyContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID C
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_CreateDeriveKeyContext
-func CSSM_CSP_CreateDeriveKeyContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, DeriveKeyType CSSM_KEY_TYPE, DeriveKeyLengthInBits uint32, AccessCred unsafe.Pointer, BaseKey unsafe.Pointer, IterationCount uint32, Salt unsafe.Pointer, Seed unsafe.Pointer, NewContextHandle unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_CreateDeriveKeyContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, DeriveKeyType CSSM_KEY_TYPE, DeriveKeyLengthInBits uint32, AccessCred *CSSM_ACCESS_CREDENTIALS, BaseKey unsafe.Pointer, IterationCount uint32, Salt *SecAsn1Item, Seed *CSSM_CRYPTO_DATA, NewContextHandle unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_CreateDeriveKeyContext(CSPHandle, AlgorithmID, DeriveKeyType, DeriveKeyLengthInBits, AccessCred, BaseKey, IterationCount, Salt, Seed, NewContextHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -3199,7 +3189,7 @@ var _cSSM_CSP_CreateKeyGenContextErr error
 
 // TryCSSM_CSP_CreateKeyGenContext is like [CSSM_CSP_CreateKeyGenContext] but returns an error
 // instead of panicking if CSSM_CSP_CreateKeyGenContext is unavailable at run time.
-func TryCSSM_CSP_CreateKeyGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, KeySizeInBits uint32, Seed unsafe.Pointer, Salt unsafe.Pointer, StartDate unsafe.Pointer, EndDate unsafe.Pointer, Params unsafe.Pointer, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_CreateKeyGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, KeySizeInBits uint32, Seed *CSSM_CRYPTO_DATA, Salt *SecAsn1Item, StartDate *CSSM_DATE, EndDate *CSSM_DATE, Params *SecAsn1Item, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CSP_CreateKeyGenContextSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_CreateKeyGenContext", "10.0", _cSSM_CSP_CreateKeyGenContextErr)
 	}
@@ -3227,11 +3217,11 @@ func TryCSSM_CSP_CreateKeyGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM
 	_args[0] = uintptr(CSPHandle)
 	_args[1] = uintptr(AlgorithmID)
 	_args[2] = uintptr(KeySizeInBits)
-	_args[3] = uintptr(Seed)
-	_args[4] = uintptr(Salt)
-	_args[5] = uintptr(StartDate)
-	_args[6] = uintptr(EndDate)
-	_args[7] = uintptr(Params)
+	_args[3] = uintptr(unsafe.Pointer(Seed))
+	_args[4] = uintptr(unsafe.Pointer(Salt))
+	_args[5] = uintptr(unsafe.Pointer(StartDate))
+	_args[6] = uintptr(unsafe.Pointer(EndDate))
+	_args[7] = uintptr(unsafe.Pointer(Params))
 	_args[8] = uintptr(NewContextHandle)
 	_r1, _, _ := appleffi.Call(_cSSM_CSP_CreateKeyGenContextSymbol, 9, &_args, 0)
 	return CSSM_RETURN(_r1), nil
@@ -3247,7 +3237,7 @@ func TryCSSM_CSP_CreateKeyGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_CreateKeyGenContext
-func CSSM_CSP_CreateKeyGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, KeySizeInBits uint32, Seed unsafe.Pointer, Salt unsafe.Pointer, StartDate unsafe.Pointer, EndDate unsafe.Pointer, Params unsafe.Pointer, NewContextHandle unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_CreateKeyGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, KeySizeInBits uint32, Seed *CSSM_CRYPTO_DATA, Salt *SecAsn1Item, StartDate *CSSM_DATE, EndDate *CSSM_DATE, Params *SecAsn1Item, NewContextHandle unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_CreateKeyGenContext(CSPHandle, AlgorithmID, KeySizeInBits, Seed, Salt, StartDate, EndDate, Params, NewContextHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -3322,11 +3312,11 @@ var _cSSM_CSP_CreateRandomGenContextErr error
 
 // TryCSSM_CSP_CreateRandomGenContext is like [CSSM_CSP_CreateRandomGenContext] but returns an error
 // instead of panicking if CSSM_CSP_CreateRandomGenContext is unavailable at run time.
-func TryCSSM_CSP_CreateRandomGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, Seed unsafe.Pointer, Length CSSM_SIZE, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_CreateRandomGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, Seed *CSSM_CRYPTO_DATA, Length CSSM_SIZE, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CSP_CreateRandomGenContextSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_CreateRandomGenContext", "10.0", _cSSM_CSP_CreateRandomGenContextErr)
 	}
-	_r1 := appleffi.Call5(_cSSM_CSP_CreateRandomGenContextSymbol, uintptr(CSPHandle), uintptr(AlgorithmID), uintptr(Seed), uintptr(Length), uintptr(NewContextHandle))
+	_r1 := appleffi.Call5(_cSSM_CSP_CreateRandomGenContextSymbol, uintptr(CSPHandle), uintptr(AlgorithmID), uintptr(unsafe.Pointer(Seed)), uintptr(Length), uintptr(NewContextHandle))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -3340,7 +3330,7 @@ func TryCSSM_CSP_CreateRandomGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID C
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_CreateRandomGenContext
-func CSSM_CSP_CreateRandomGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, Seed unsafe.Pointer, Length CSSM_SIZE, NewContextHandle unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_CreateRandomGenContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, Seed *CSSM_CRYPTO_DATA, Length CSSM_SIZE, NewContextHandle unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_CreateRandomGenContext(CSPHandle, AlgorithmID, Seed, Length, NewContextHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -3353,11 +3343,11 @@ var _cSSM_CSP_CreateSignatureContextErr error
 
 // TryCSSM_CSP_CreateSignatureContext is like [CSSM_CSP_CreateSignatureContext] but returns an error
 // instead of panicking if CSSM_CSP_CreateSignatureContext is unavailable at run time.
-func TryCSSM_CSP_CreateSignatureContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, AccessCred unsafe.Pointer, Key unsafe.Pointer, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_CreateSignatureContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CSP_CreateSignatureContextSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_CreateSignatureContext", "10.0", _cSSM_CSP_CreateSignatureContextErr)
 	}
-	_r1 := appleffi.Call5(_cSSM_CSP_CreateSignatureContextSymbol, uintptr(CSPHandle), uintptr(AlgorithmID), uintptr(AccessCred), uintptr(Key), uintptr(NewContextHandle))
+	_r1 := appleffi.Call5(_cSSM_CSP_CreateSignatureContextSymbol, uintptr(CSPHandle), uintptr(AlgorithmID), uintptr(unsafe.Pointer(AccessCred)), uintptr(Key), uintptr(NewContextHandle))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -3371,7 +3361,7 @@ func TryCSSM_CSP_CreateSignatureContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID C
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_CreateSignatureContext
-func CSSM_CSP_CreateSignatureContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, AccessCred unsafe.Pointer, Key unsafe.Pointer, NewContextHandle unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_CreateSignatureContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, NewContextHandle unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_CreateSignatureContext(CSPHandle, AlgorithmID, AccessCred, Key, NewContextHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -3384,7 +3374,7 @@ var _cSSM_CSP_CreateSymmetricContextErr error
 
 // TryCSSM_CSP_CreateSymmetricContext is like [CSSM_CSP_CreateSymmetricContext] but returns an error
 // instead of panicking if CSSM_CSP_CreateSymmetricContext is unavailable at run time.
-func TryCSSM_CSP_CreateSymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, Mode CSSM_ENCRYPT_MODE, AccessCred unsafe.Pointer, Key unsafe.Pointer, InitVector unsafe.Pointer, Padding CSSM_PADDING, Reserved unsafe.Pointer, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_CreateSymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, Mode CSSM_ENCRYPT_MODE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, InitVector *SecAsn1Item, Padding CSSM_PADDING, Reserved unsafe.Pointer, NewContextHandle unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CSP_CreateSymmetricContextSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_CreateSymmetricContext", "10.0", _cSSM_CSP_CreateSymmetricContextErr)
 	}
@@ -3409,9 +3399,9 @@ func TryCSSM_CSP_CreateSymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID C
 	_args[0] = uintptr(CSPHandle)
 	_args[1] = uintptr(AlgorithmID)
 	_args[2] = uintptr(Mode)
-	_args[3] = uintptr(AccessCred)
+	_args[3] = uintptr(unsafe.Pointer(AccessCred))
 	_args[4] = uintptr(Key)
-	_args[5] = uintptr(InitVector)
+	_args[5] = uintptr(unsafe.Pointer(InitVector))
 	_args[6] = uintptr(Padding)
 	_args[7] = uintptr(Reserved)
 	_args[8] = uintptr(NewContextHandle)
@@ -3429,7 +3419,7 @@ func TryCSSM_CSP_CreateSymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID C
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_CreateSymmetricContext
-func CSSM_CSP_CreateSymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, Mode CSSM_ENCRYPT_MODE, AccessCred unsafe.Pointer, Key unsafe.Pointer, InitVector unsafe.Pointer, Padding CSSM_PADDING, Reserved unsafe.Pointer, NewContextHandle unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_CreateSymmetricContext(CSPHandle CSSM_CSP_HANDLE, AlgorithmID CSSM_ALGORITHMS, Mode CSSM_ENCRYPT_MODE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, InitVector *SecAsn1Item, Padding CSSM_PADDING, Reserved unsafe.Pointer, NewContextHandle unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_CreateSymmetricContext(CSPHandle, AlgorithmID, Mode, AccessCred, Key, InitVector, Padding, Reserved, NewContextHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -3442,11 +3432,11 @@ var _cSSM_CSP_GetLoginAclErr error
 
 // TryCSSM_CSP_GetLoginAcl is like [CSSM_CSP_GetLoginAcl] but returns an error
 // instead of panicking if CSSM_CSP_GetLoginAcl is unavailable at run time.
-func TryCSSM_CSP_GetLoginAcl(CSPHandle CSSM_CSP_HANDLE, SelectionTag unsafe.Pointer, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_GetLoginAcl(CSPHandle CSSM_CSP_HANDLE, SelectionTag *CSSM_STRING, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CSP_GetLoginAclSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_GetLoginAcl", "10.0", _cSSM_CSP_GetLoginAclErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_CSP_GetLoginAclSymbol, uintptr(CSPHandle), uintptr(SelectionTag), uintptr(unsafe.Pointer(NumberOfAclInfos)), uintptr(AclInfos))
+	_r1 := appleffi.Call4(_cSSM_CSP_GetLoginAclSymbol, uintptr(CSPHandle), uintptr(unsafe.Pointer(SelectionTag)), uintptr(unsafe.Pointer(NumberOfAclInfos)), uintptr(AclInfos))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -3460,7 +3450,7 @@ func TryCSSM_CSP_GetLoginAcl(CSPHandle CSSM_CSP_HANDLE, SelectionTag unsafe.Poin
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_GetLoginAcl
-func CSSM_CSP_GetLoginAcl(CSPHandle CSSM_CSP_HANDLE, SelectionTag unsafe.Pointer, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_GetLoginAcl(CSPHandle CSSM_CSP_HANDLE, SelectionTag *CSSM_STRING, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_GetLoginAcl(CSPHandle, SelectionTag, NumberOfAclInfos, AclInfos)
 	if callErr != nil {
 		panic(callErr)
@@ -3535,11 +3525,11 @@ var _cSSM_CSP_LoginErr error
 
 // TryCSSM_CSP_Login is like [CSSM_CSP_Login] but returns an error
 // instead of panicking if CSSM_CSP_Login is unavailable at run time.
-func TryCSSM_CSP_Login(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, LoginName unsafe.Pointer, Reserved unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_CSP_Login(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, LoginName *SecAsn1Item, Reserved unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_CSP_LoginSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_CSP_Login", "10.0", _cSSM_CSP_LoginErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_CSP_LoginSymbol, uintptr(CSPHandle), uintptr(AccessCred), uintptr(LoginName), uintptr(Reserved))
+	_r1 := appleffi.Call4(_cSSM_CSP_LoginSymbol, uintptr(CSPHandle), uintptr(unsafe.Pointer(AccessCred)), uintptr(unsafe.Pointer(LoginName)), uintptr(Reserved))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -3553,7 +3543,7 @@ func TryCSSM_CSP_Login(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, Log
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_CSP_Login
-func CSSM_CSP_Login(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, LoginName unsafe.Pointer, Reserved unsafe.Pointer) CSSM_RETURN {
+func CSSM_CSP_Login(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, LoginName *SecAsn1Item, Reserved unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_CSP_Login(CSPHandle, AccessCred, LoginName, Reserved)
 	if callErr != nil {
 		panic(callErr)
@@ -3659,11 +3649,11 @@ var _cSSM_ChangeKeyAclErr error
 
 // TryCSSM_ChangeKeyAcl is like [CSSM_ChangeKeyAcl] but returns an error
 // instead of panicking if CSSM_ChangeKeyAcl is unavailable at run time.
-func TryCSSM_ChangeKeyAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, AclEdit unsafe.Pointer, Key unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_ChangeKeyAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, AclEdit *CSSM_ACL_EDIT, Key unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_ChangeKeyAclSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_ChangeKeyAcl", "10.0", _cSSM_ChangeKeyAclErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_ChangeKeyAclSymbol, uintptr(CSPHandle), uintptr(AccessCred), uintptr(AclEdit), uintptr(Key))
+	_r1 := appleffi.Call4(_cSSM_ChangeKeyAclSymbol, uintptr(CSPHandle), uintptr(unsafe.Pointer(AccessCred)), uintptr(unsafe.Pointer(AclEdit)), uintptr(Key))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -3677,7 +3667,7 @@ func TryCSSM_ChangeKeyAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_ChangeKeyAcl
-func CSSM_ChangeKeyAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, AclEdit unsafe.Pointer, Key unsafe.Pointer) CSSM_RETURN {
+func CSSM_ChangeKeyAcl(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, AclEdit *CSSM_ACL_EDIT, Key unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_ChangeKeyAcl(CSPHandle, AccessCred, AclEdit, Key)
 	if callErr != nil {
 		panic(callErr)
@@ -3690,11 +3680,11 @@ var _cSSM_ChangeKeyOwnerErr error
 
 // TryCSSM_ChangeKeyOwner is like [CSSM_ChangeKeyOwner] but returns an error
 // instead of panicking if CSSM_ChangeKeyOwner is unavailable at run time.
-func TryCSSM_ChangeKeyOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, Key unsafe.Pointer, NewOwner unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_ChangeKeyOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, NewOwner *CSSM_ACL_OWNER_PROTOTYPE) (CSSM_RETURN, error) {
 	if _cSSM_ChangeKeyOwnerSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_ChangeKeyOwner", "10.0", _cSSM_ChangeKeyOwnerErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_ChangeKeyOwnerSymbol, uintptr(CSPHandle), uintptr(AccessCred), uintptr(Key), uintptr(NewOwner))
+	_r1 := appleffi.Call4(_cSSM_ChangeKeyOwnerSymbol, uintptr(CSPHandle), uintptr(unsafe.Pointer(AccessCred)), uintptr(Key), uintptr(unsafe.Pointer(NewOwner)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -3708,7 +3698,7 @@ func TryCSSM_ChangeKeyOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_ChangeKeyOwner
-func CSSM_ChangeKeyOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, Key unsafe.Pointer, NewOwner unsafe.Pointer) CSSM_RETURN {
+func CSSM_ChangeKeyOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, NewOwner *CSSM_ACL_OWNER_PROTOTYPE) CSSM_RETURN {
 	result, callErr := TryCSSM_ChangeKeyOwner(CSPHandle, AccessCred, Key, NewOwner)
 	if callErr != nil {
 		panic(callErr)
@@ -3716,12 +3706,480 @@ func CSSM_ChangeKeyOwner(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, K
 	return result
 }
 
-var _cSSM_DL_DbCreate func(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.Pointer, DBInfo unsafe.Pointer, AccessRequest CSSM_DB_ACCESS_TYPE, CredAndAclEntry unsafe.Pointer, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) CSSM_RETURN
+var _cSSM_DL_Authenticate func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, AccessRequest CSSM_DB_ACCESS_TYPE, AccessCred *CSSM_ACCESS_CREDENTIALS) CSSM_RETURN
+var _cSSM_DL_AuthenticateErr error
+
+// TryCSSM_DL_Authenticate is like [CSSM_DL_Authenticate] but returns an error
+// instead of panicking if CSSM_DL_Authenticate is unavailable at run time.
+func TryCSSM_DL_Authenticate(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, AccessRequest CSSM_DB_ACCESS_TYPE, AccessCred *CSSM_ACCESS_CREDENTIALS) (CSSM_RETURN, error) {
+	if _cSSM_DL_Authenticate == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_Authenticate", "10.0", _cSSM_DL_AuthenticateErr)
+	}
+	return _cSSM_DL_Authenticate(DLDBHandle, AccessRequest, AccessCred), nil
+}
+
+// CSSM_DL_Authenticate.
+//
+// It panics if CSSM_DL_Authenticate is unavailable at run time;
+// use [TryCSSM_DL_Authenticate] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_Authenticate
+func CSSM_DL_Authenticate(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, AccessRequest CSSM_DB_ACCESS_TYPE, AccessCred *CSSM_ACCESS_CREDENTIALS) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_Authenticate(DLDBHandle, AccessRequest, AccessCred)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_ChangeDbAcl func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, AccessCred *CSSM_ACCESS_CREDENTIALS, AclEdit *CSSM_ACL_EDIT) CSSM_RETURN
+var _cSSM_DL_ChangeDbAclErr error
+
+// TryCSSM_DL_ChangeDbAcl is like [CSSM_DL_ChangeDbAcl] but returns an error
+// instead of panicking if CSSM_DL_ChangeDbAcl is unavailable at run time.
+func TryCSSM_DL_ChangeDbAcl(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, AccessCred *CSSM_ACCESS_CREDENTIALS, AclEdit *CSSM_ACL_EDIT) (CSSM_RETURN, error) {
+	if _cSSM_DL_ChangeDbAcl == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_ChangeDbAcl", "10.0", _cSSM_DL_ChangeDbAclErr)
+	}
+	return _cSSM_DL_ChangeDbAcl(DLDBHandle, AccessCred, AclEdit), nil
+}
+
+// CSSM_DL_ChangeDbAcl.
+//
+// It panics if CSSM_DL_ChangeDbAcl is unavailable at run time;
+// use [TryCSSM_DL_ChangeDbAcl] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_ChangeDbAcl
+func CSSM_DL_ChangeDbAcl(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, AccessCred *CSSM_ACCESS_CREDENTIALS, AclEdit *CSSM_ACL_EDIT) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_ChangeDbAcl(DLDBHandle, AccessCred, AclEdit)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_ChangeDbOwner func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, AccessCred *CSSM_ACCESS_CREDENTIALS, NewOwner *CSSM_ACL_OWNER_PROTOTYPE) CSSM_RETURN
+var _cSSM_DL_ChangeDbOwnerErr error
+
+// TryCSSM_DL_ChangeDbOwner is like [CSSM_DL_ChangeDbOwner] but returns an error
+// instead of panicking if CSSM_DL_ChangeDbOwner is unavailable at run time.
+func TryCSSM_DL_ChangeDbOwner(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, AccessCred *CSSM_ACCESS_CREDENTIALS, NewOwner *CSSM_ACL_OWNER_PROTOTYPE) (CSSM_RETURN, error) {
+	if _cSSM_DL_ChangeDbOwner == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_ChangeDbOwner", "10.0", _cSSM_DL_ChangeDbOwnerErr)
+	}
+	return _cSSM_DL_ChangeDbOwner(DLDBHandle, AccessCred, NewOwner), nil
+}
+
+// CSSM_DL_ChangeDbOwner.
+//
+// It panics if CSSM_DL_ChangeDbOwner is unavailable at run time;
+// use [TryCSSM_DL_ChangeDbOwner] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_ChangeDbOwner
+func CSSM_DL_ChangeDbOwner(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, AccessCred *CSSM_ACCESS_CREDENTIALS, NewOwner *CSSM_ACL_OWNER_PROTOTYPE) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_ChangeDbOwner(DLDBHandle, AccessCred, NewOwner)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_CreateRelation func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RelationID CSSM_DB_RECORDTYPE, RelationName string, NumberOfAttributes uint32, pAttributeInfo *CSSM_DB_SCHEMA_ATTRIBUTE_INFO, NumberOfIndexes uint32, pIndexInfo *CSSM_DB_SCHEMA_INDEX_INFO) CSSM_RETURN
+var _cSSM_DL_CreateRelationErr error
+
+// TryCSSM_DL_CreateRelation is like [CSSM_DL_CreateRelation] but returns an error
+// instead of panicking if CSSM_DL_CreateRelation is unavailable at run time.
+func TryCSSM_DL_CreateRelation(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RelationID CSSM_DB_RECORDTYPE, RelationName string, NumberOfAttributes uint32, pAttributeInfo *CSSM_DB_SCHEMA_ATTRIBUTE_INFO, NumberOfIndexes uint32, pIndexInfo *CSSM_DB_SCHEMA_INDEX_INFO) (CSSM_RETURN, error) {
+	if _cSSM_DL_CreateRelation == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_CreateRelation", "10.0", _cSSM_DL_CreateRelationErr)
+	}
+	return _cSSM_DL_CreateRelation(DLDBHandle, RelationID, RelationName, NumberOfAttributes, pAttributeInfo, NumberOfIndexes, pIndexInfo), nil
+}
+
+// CSSM_DL_CreateRelation.
+//
+// It panics if CSSM_DL_CreateRelation is unavailable at run time;
+// use [TryCSSM_DL_CreateRelation] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_CreateRelation
+func CSSM_DL_CreateRelation(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RelationID CSSM_DB_RECORDTYPE, RelationName string, NumberOfAttributes uint32, pAttributeInfo *CSSM_DB_SCHEMA_ATTRIBUTE_INFO, NumberOfIndexes uint32, pIndexInfo *CSSM_DB_SCHEMA_INDEX_INFO) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_CreateRelation(DLDBHandle, RelationID, RelationName, NumberOfAttributes, pAttributeInfo, NumberOfIndexes, pIndexInfo)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DataAbortQuery func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, ResultsHandle CSSM_HANDLE) CSSM_RETURN
+var _cSSM_DL_DataAbortQueryErr error
+
+// TryCSSM_DL_DataAbortQuery is like [CSSM_DL_DataAbortQuery] but returns an error
+// instead of panicking if CSSM_DL_DataAbortQuery is unavailable at run time.
+func TryCSSM_DL_DataAbortQuery(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, ResultsHandle CSSM_HANDLE) (CSSM_RETURN, error) {
+	if _cSSM_DL_DataAbortQuery == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DataAbortQuery", "10.0", _cSSM_DL_DataAbortQueryErr)
+	}
+	return _cSSM_DL_DataAbortQuery(DLDBHandle, ResultsHandle), nil
+}
+
+// CSSM_DL_DataAbortQuery.
+//
+// It panics if CSSM_DL_DataAbortQuery is unavailable at run time;
+// use [TryCSSM_DL_DataAbortQuery] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_DataAbortQuery
+func CSSM_DL_DataAbortQuery(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, ResultsHandle CSSM_HANDLE) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_DataAbortQuery(DLDBHandle, ResultsHandle)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DataDelete func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, UniqueRecordIdentifier *CSSM_DB_UNIQUE_RECORD) CSSM_RETURN
+var _cSSM_DL_DataDeleteErr error
+
+// TryCSSM_DL_DataDelete is like [CSSM_DL_DataDelete] but returns an error
+// instead of panicking if CSSM_DL_DataDelete is unavailable at run time.
+func TryCSSM_DL_DataDelete(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, UniqueRecordIdentifier *CSSM_DB_UNIQUE_RECORD) (CSSM_RETURN, error) {
+	if _cSSM_DL_DataDelete == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DataDelete", "10.0", _cSSM_DL_DataDeleteErr)
+	}
+	return _cSSM_DL_DataDelete(DLDBHandle, UniqueRecordIdentifier), nil
+}
+
+// CSSM_DL_DataDelete.
+//
+// It panics if CSSM_DL_DataDelete is unavailable at run time;
+// use [TryCSSM_DL_DataDelete] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_DataDelete
+func CSSM_DL_DataDelete(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, UniqueRecordIdentifier *CSSM_DB_UNIQUE_RECORD) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_DataDelete(DLDBHandle, UniqueRecordIdentifier)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DataGetFirst func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, Query *CSSM_QUERY, ResultsHandle CSSM_HANDLE_PTR, Attributes CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, Data CSSM_DATA_PTR, UniqueId unsafe.Pointer) CSSM_RETURN
+var _cSSM_DL_DataGetFirstErr error
+
+// TryCSSM_DL_DataGetFirst is like [CSSM_DL_DataGetFirst] but returns an error
+// instead of panicking if CSSM_DL_DataGetFirst is unavailable at run time.
+func TryCSSM_DL_DataGetFirst(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, Query *CSSM_QUERY, ResultsHandle CSSM_HANDLE_PTR, Attributes CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, Data CSSM_DATA_PTR, UniqueId unsafe.Pointer) (CSSM_RETURN, error) {
+	if _cSSM_DL_DataGetFirst == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DataGetFirst", "10.0", _cSSM_DL_DataGetFirstErr)
+	}
+	return _cSSM_DL_DataGetFirst(DLDBHandle, Query, ResultsHandle, Attributes, Data, UniqueId), nil
+}
+
+// CSSM_DL_DataGetFirst.
+//
+// It panics if CSSM_DL_DataGetFirst is unavailable at run time;
+// use [TryCSSM_DL_DataGetFirst] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_DataGetFirst
+func CSSM_DL_DataGetFirst(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, Query *CSSM_QUERY, ResultsHandle CSSM_HANDLE_PTR, Attributes CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, Data CSSM_DATA_PTR, UniqueId unsafe.Pointer) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_DataGetFirst(DLDBHandle, Query, ResultsHandle, Attributes, Data, UniqueId)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DataGetFromUniqueRecordId func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, UniqueRecord *CSSM_DB_UNIQUE_RECORD, Attributes CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, Data CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_DL_DataGetFromUniqueRecordIdErr error
+
+// TryCSSM_DL_DataGetFromUniqueRecordId is like [CSSM_DL_DataGetFromUniqueRecordId] but returns an error
+// instead of panicking if CSSM_DL_DataGetFromUniqueRecordId is unavailable at run time.
+func TryCSSM_DL_DataGetFromUniqueRecordId(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, UniqueRecord *CSSM_DB_UNIQUE_RECORD, Attributes CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, Data CSSM_DATA_PTR) (CSSM_RETURN, error) {
+	if _cSSM_DL_DataGetFromUniqueRecordId == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DataGetFromUniqueRecordId", "10.0", _cSSM_DL_DataGetFromUniqueRecordIdErr)
+	}
+	return _cSSM_DL_DataGetFromUniqueRecordId(DLDBHandle, UniqueRecord, Attributes, Data), nil
+}
+
+// CSSM_DL_DataGetFromUniqueRecordId.
+//
+// It panics if CSSM_DL_DataGetFromUniqueRecordId is unavailable at run time;
+// use [TryCSSM_DL_DataGetFromUniqueRecordId] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_DataGetFromUniqueRecordId
+func CSSM_DL_DataGetFromUniqueRecordId(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, UniqueRecord *CSSM_DB_UNIQUE_RECORD, Attributes CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, Data CSSM_DATA_PTR) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_DataGetFromUniqueRecordId(DLDBHandle, UniqueRecord, Attributes, Data)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DataGetNext func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, ResultsHandle CSSM_HANDLE, Attributes CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, Data CSSM_DATA_PTR, UniqueId unsafe.Pointer) CSSM_RETURN
+var _cSSM_DL_DataGetNextErr error
+
+// TryCSSM_DL_DataGetNext is like [CSSM_DL_DataGetNext] but returns an error
+// instead of panicking if CSSM_DL_DataGetNext is unavailable at run time.
+func TryCSSM_DL_DataGetNext(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, ResultsHandle CSSM_HANDLE, Attributes CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, Data CSSM_DATA_PTR, UniqueId unsafe.Pointer) (CSSM_RETURN, error) {
+	if _cSSM_DL_DataGetNext == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DataGetNext", "10.0", _cSSM_DL_DataGetNextErr)
+	}
+	return _cSSM_DL_DataGetNext(DLDBHandle, ResultsHandle, Attributes, Data, UniqueId), nil
+}
+
+// CSSM_DL_DataGetNext.
+//
+// It panics if CSSM_DL_DataGetNext is unavailable at run time;
+// use [TryCSSM_DL_DataGetNext] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_DataGetNext
+func CSSM_DL_DataGetNext(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, ResultsHandle CSSM_HANDLE, Attributes CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, Data CSSM_DATA_PTR, UniqueId unsafe.Pointer) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_DataGetNext(DLDBHandle, ResultsHandle, Attributes, Data, UniqueId)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DataInsert func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RecordType CSSM_DB_RECORDTYPE, Attributes *CSSM_DB_RECORD_ATTRIBUTE_DATA, Data *SecAsn1Item, UniqueId unsafe.Pointer) CSSM_RETURN
+var _cSSM_DL_DataInsertErr error
+
+// TryCSSM_DL_DataInsert is like [CSSM_DL_DataInsert] but returns an error
+// instead of panicking if CSSM_DL_DataInsert is unavailable at run time.
+func TryCSSM_DL_DataInsert(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RecordType CSSM_DB_RECORDTYPE, Attributes *CSSM_DB_RECORD_ATTRIBUTE_DATA, Data *SecAsn1Item, UniqueId unsafe.Pointer) (CSSM_RETURN, error) {
+	if _cSSM_DL_DataInsert == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DataInsert", "10.0", _cSSM_DL_DataInsertErr)
+	}
+	return _cSSM_DL_DataInsert(DLDBHandle, RecordType, Attributes, Data, UniqueId), nil
+}
+
+// CSSM_DL_DataInsert.
+//
+// It panics if CSSM_DL_DataInsert is unavailable at run time;
+// use [TryCSSM_DL_DataInsert] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_DataInsert
+func CSSM_DL_DataInsert(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RecordType CSSM_DB_RECORDTYPE, Attributes *CSSM_DB_RECORD_ATTRIBUTE_DATA, Data *SecAsn1Item, UniqueId unsafe.Pointer) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_DataInsert(DLDBHandle, RecordType, Attributes, Data, UniqueId)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DataModify func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RecordType CSSM_DB_RECORDTYPE, UniqueRecordIdentifier CSSM_DB_UNIQUE_RECORD_PTR, AttributesToBeModified *CSSM_DB_RECORD_ATTRIBUTE_DATA, DataToBeModified *SecAsn1Item, ModifyMode CSSM_DB_MODIFY_MODE) CSSM_RETURN
+var _cSSM_DL_DataModifyErr error
+
+// TryCSSM_DL_DataModify is like [CSSM_DL_DataModify] but returns an error
+// instead of panicking if CSSM_DL_DataModify is unavailable at run time.
+func TryCSSM_DL_DataModify(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RecordType CSSM_DB_RECORDTYPE, UniqueRecordIdentifier CSSM_DB_UNIQUE_RECORD_PTR, AttributesToBeModified *CSSM_DB_RECORD_ATTRIBUTE_DATA, DataToBeModified *SecAsn1Item, ModifyMode CSSM_DB_MODIFY_MODE) (CSSM_RETURN, error) {
+	if _cSSM_DL_DataModify == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DataModify", "10.0", _cSSM_DL_DataModifyErr)
+	}
+	return _cSSM_DL_DataModify(DLDBHandle, RecordType, UniqueRecordIdentifier, AttributesToBeModified, DataToBeModified, ModifyMode), nil
+}
+
+// CSSM_DL_DataModify.
+//
+// It panics if CSSM_DL_DataModify is unavailable at run time;
+// use [TryCSSM_DL_DataModify] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_DataModify
+func CSSM_DL_DataModify(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RecordType CSSM_DB_RECORDTYPE, UniqueRecordIdentifier CSSM_DB_UNIQUE_RECORD_PTR, AttributesToBeModified *CSSM_DB_RECORD_ATTRIBUTE_DATA, DataToBeModified *SecAsn1Item, ModifyMode CSSM_DB_MODIFY_MODE) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_DataModify(DLDBHandle, RecordType, UniqueRecordIdentifier, AttributesToBeModified, DataToBeModified, ModifyMode)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DbClose func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}) CSSM_RETURN
+var _cSSM_DL_DbCloseErr error
+
+// TryCSSM_DL_DbClose is like [CSSM_DL_DbClose] but returns an error
+// instead of panicking if CSSM_DL_DbClose is unavailable at run time.
+func TryCSSM_DL_DbClose(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}) (CSSM_RETURN, error) {
+	if _cSSM_DL_DbClose == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DbClose", "10.0", _cSSM_DL_DbCloseErr)
+	}
+	return _cSSM_DL_DbClose(DLDBHandle), nil
+}
+
+// CSSM_DL_DbClose.
+//
+// It panics if CSSM_DL_DbClose is unavailable at run time;
+// use [TryCSSM_DL_DbClose] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_DbClose
+func CSSM_DL_DbClose(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_DbClose(DLDBHandle)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DbCreate func(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation *CSSM_NET_ADDRESS, DBInfo *CSSM_DBINFO, AccessRequest CSSM_DB_ACCESS_TYPE, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) CSSM_RETURN
 var _cSSM_DL_DbCreateErr error
 
 // TryCSSM_DL_DbCreate is like [CSSM_DL_DbCreate] but returns an error
 // instead of panicking if CSSM_DL_DbCreate is unavailable at run time.
-func TryCSSM_DL_DbCreate(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.Pointer, DBInfo unsafe.Pointer, AccessRequest CSSM_DB_ACCESS_TYPE, CredAndAclEntry unsafe.Pointer, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_DL_DbCreate(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation *CSSM_NET_ADDRESS, DBInfo *CSSM_DBINFO, AccessRequest CSSM_DB_ACCESS_TYPE, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_DL_DbCreate == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DbCreate", "10.0", _cSSM_DL_DbCreateErr)
 	}
@@ -3738,7 +4196,7 @@ func TryCSSM_DL_DbCreate(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsa
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DL_DbCreate
-func CSSM_DL_DbCreate(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.Pointer, DBInfo unsafe.Pointer, AccessRequest CSSM_DB_ACCESS_TYPE, CredAndAclEntry unsafe.Pointer, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) CSSM_RETURN {
+func CSSM_DL_DbCreate(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation *CSSM_NET_ADDRESS, DBInfo *CSSM_DBINFO, AccessRequest CSSM_DB_ACCESS_TYPE, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_DL_DbCreate(DLHandle, DbName, DbLocation, DBInfo, AccessRequest, CredAndAclEntry, OpenParameters, DbHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -3746,12 +4204,12 @@ func CSSM_DL_DbCreate(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.
 	return result
 }
 
-var _cSSM_DL_DbDelete func(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.Pointer, AccessCred unsafe.Pointer) CSSM_RETURN
+var _cSSM_DL_DbDelete func(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation *CSSM_NET_ADDRESS, AccessCred *CSSM_ACCESS_CREDENTIALS) CSSM_RETURN
 var _cSSM_DL_DbDeleteErr error
 
 // TryCSSM_DL_DbDelete is like [CSSM_DL_DbDelete] but returns an error
 // instead of panicking if CSSM_DL_DbDelete is unavailable at run time.
-func TryCSSM_DL_DbDelete(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.Pointer, AccessCred unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_DL_DbDelete(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation *CSSM_NET_ADDRESS, AccessCred *CSSM_ACCESS_CREDENTIALS) (CSSM_RETURN, error) {
 	if _cSSM_DL_DbDelete == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DbDelete", "10.0", _cSSM_DL_DbDeleteErr)
 	}
@@ -3768,7 +4226,7 @@ func TryCSSM_DL_DbDelete(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsa
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DL_DbDelete
-func CSSM_DL_DbDelete(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.Pointer, AccessCred unsafe.Pointer) CSSM_RETURN {
+func CSSM_DL_DbDelete(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation *CSSM_NET_ADDRESS, AccessCred *CSSM_ACCESS_CREDENTIALS) CSSM_RETURN {
 	result, callErr := TryCSSM_DL_DbDelete(DLHandle, DbName, DbLocation, AccessCred)
 	if callErr != nil {
 		panic(callErr)
@@ -3776,12 +4234,12 @@ func CSSM_DL_DbDelete(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.
 	return result
 }
 
-var _cSSM_DL_DbOpen func(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.Pointer, AccessRequest CSSM_DB_ACCESS_TYPE, AccessCred unsafe.Pointer, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) CSSM_RETURN
+var _cSSM_DL_DbOpen func(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation *CSSM_NET_ADDRESS, AccessRequest CSSM_DB_ACCESS_TYPE, AccessCred *CSSM_ACCESS_CREDENTIALS, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) CSSM_RETURN
 var _cSSM_DL_DbOpenErr error
 
 // TryCSSM_DL_DbOpen is like [CSSM_DL_DbOpen] but returns an error
 // instead of panicking if CSSM_DL_DbOpen is unavailable at run time.
-func TryCSSM_DL_DbOpen(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.Pointer, AccessRequest CSSM_DB_ACCESS_TYPE, AccessCred unsafe.Pointer, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_DL_DbOpen(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation *CSSM_NET_ADDRESS, AccessRequest CSSM_DB_ACCESS_TYPE, AccessCred *CSSM_ACCESS_CREDENTIALS, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_DL_DbOpen == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DbOpen", "10.0", _cSSM_DL_DbOpenErr)
 	}
@@ -3798,8 +4256,47 @@ func TryCSSM_DL_DbOpen(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DL_DbOpen
-func CSSM_DL_DbOpen(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation unsafe.Pointer, AccessRequest CSSM_DB_ACCESS_TYPE, AccessCred unsafe.Pointer, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) CSSM_RETURN {
+func CSSM_DL_DbOpen(DLHandle CSSM_DL_HANDLE, DbName string, DbLocation *CSSM_NET_ADDRESS, AccessRequest CSSM_DB_ACCESS_TYPE, AccessCred *CSSM_ACCESS_CREDENTIALS, OpenParameters unsafe.Pointer, DbHandle unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_DL_DbOpen(DLHandle, DbName, DbLocation, AccessRequest, AccessCred, OpenParameters, DbHandle)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_DestroyRelation func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RelationID CSSM_DB_RECORDTYPE) CSSM_RETURN
+var _cSSM_DL_DestroyRelationErr error
+
+// TryCSSM_DL_DestroyRelation is like [CSSM_DL_DestroyRelation] but returns an error
+// instead of panicking if CSSM_DL_DestroyRelation is unavailable at run time.
+func TryCSSM_DL_DestroyRelation(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RelationID CSSM_DB_RECORDTYPE) (CSSM_RETURN, error) {
+	if _cSSM_DL_DestroyRelation == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_DestroyRelation", "10.0", _cSSM_DL_DestroyRelationErr)
+	}
+	return _cSSM_DL_DestroyRelation(DLDBHandle, RelationID), nil
+}
+
+// CSSM_DL_DestroyRelation.
+//
+// It panics if CSSM_DL_DestroyRelation is unavailable at run time;
+// use [TryCSSM_DL_DestroyRelation] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_DestroyRelation
+func CSSM_DL_DestroyRelation(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, RelationID CSSM_DB_RECORDTYPE) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_DestroyRelation(DLDBHandle, RelationID)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3837,6 +4334,123 @@ func CSSM_DL_FreeNameList(DLHandle CSSM_DL_HANDLE, NameList CSSM_NAME_LIST_PTR) 
 	return result
 }
 
+var _cSSM_DL_FreeUniqueRecord func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, UniqueRecord CSSM_DB_UNIQUE_RECORD_PTR) CSSM_RETURN
+var _cSSM_DL_FreeUniqueRecordErr error
+
+// TryCSSM_DL_FreeUniqueRecord is like [CSSM_DL_FreeUniqueRecord] but returns an error
+// instead of panicking if CSSM_DL_FreeUniqueRecord is unavailable at run time.
+func TryCSSM_DL_FreeUniqueRecord(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, UniqueRecord CSSM_DB_UNIQUE_RECORD_PTR) (CSSM_RETURN, error) {
+	if _cSSM_DL_FreeUniqueRecord == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_FreeUniqueRecord", "10.0", _cSSM_DL_FreeUniqueRecordErr)
+	}
+	return _cSSM_DL_FreeUniqueRecord(DLDBHandle, UniqueRecord), nil
+}
+
+// CSSM_DL_FreeUniqueRecord.
+//
+// It panics if CSSM_DL_FreeUniqueRecord is unavailable at run time;
+// use [TryCSSM_DL_FreeUniqueRecord] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_FreeUniqueRecord
+func CSSM_DL_FreeUniqueRecord(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, UniqueRecord CSSM_DB_UNIQUE_RECORD_PTR) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_FreeUniqueRecord(DLDBHandle, UniqueRecord)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_GetDbAcl func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, SelectionTag *CSSM_STRING, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) CSSM_RETURN
+var _cSSM_DL_GetDbAclErr error
+
+// TryCSSM_DL_GetDbAcl is like [CSSM_DL_GetDbAcl] but returns an error
+// instead of panicking if CSSM_DL_GetDbAcl is unavailable at run time.
+func TryCSSM_DL_GetDbAcl(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, SelectionTag *CSSM_STRING, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) (CSSM_RETURN, error) {
+	if _cSSM_DL_GetDbAcl == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_GetDbAcl", "10.0", _cSSM_DL_GetDbAclErr)
+	}
+	return _cSSM_DL_GetDbAcl(DLDBHandle, SelectionTag, NumberOfAclInfos, AclInfos), nil
+}
+
+// CSSM_DL_GetDbAcl.
+//
+// It panics if CSSM_DL_GetDbAcl is unavailable at run time;
+// use [TryCSSM_DL_GetDbAcl] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_GetDbAcl
+func CSSM_DL_GetDbAcl(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, SelectionTag *CSSM_STRING, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_GetDbAcl(DLDBHandle, SelectionTag, NumberOfAclInfos, AclInfos)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_GetDbNameFromHandle func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, DbName **byte) CSSM_RETURN
+var _cSSM_DL_GetDbNameFromHandleErr error
+
+// TryCSSM_DL_GetDbNameFromHandle is like [CSSM_DL_GetDbNameFromHandle] but returns an error
+// instead of panicking if CSSM_DL_GetDbNameFromHandle is unavailable at run time.
+func TryCSSM_DL_GetDbNameFromHandle(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, DbName **byte) (CSSM_RETURN, error) {
+	if _cSSM_DL_GetDbNameFromHandle == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_GetDbNameFromHandle", "10.0", _cSSM_DL_GetDbNameFromHandleErr)
+	}
+	return _cSSM_DL_GetDbNameFromHandle(DLDBHandle, DbName), nil
+}
+
+// CSSM_DL_GetDbNameFromHandle.
+//
+// It panics if CSSM_DL_GetDbNameFromHandle is unavailable at run time;
+// use [TryCSSM_DL_GetDbNameFromHandle] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_GetDbNameFromHandle
+func CSSM_DL_GetDbNameFromHandle(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, DbName **byte) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_GetDbNameFromHandle(DLDBHandle, DbName)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cSSM_DL_GetDbNamesSymbol uintptr
 var _cSSM_DL_GetDbNamesErr error
 
@@ -3868,12 +4482,90 @@ func CSSM_DL_GetDbNames(DLHandle CSSM_DL_HANDLE, NameList unsafe.Pointer) CSSM_R
 	return result
 }
 
-var _cSSM_DecryptData func(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_DL_GetDbOwner func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, Owner CSSM_ACL_OWNER_PROTOTYPE_PTR) CSSM_RETURN
+var _cSSM_DL_GetDbOwnerErr error
+
+// TryCSSM_DL_GetDbOwner is like [CSSM_DL_GetDbOwner] but returns an error
+// instead of panicking if CSSM_DL_GetDbOwner is unavailable at run time.
+func TryCSSM_DL_GetDbOwner(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, Owner CSSM_ACL_OWNER_PROTOTYPE_PTR) (CSSM_RETURN, error) {
+	if _cSSM_DL_GetDbOwner == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_GetDbOwner", "10.0", _cSSM_DL_GetDbOwnerErr)
+	}
+	return _cSSM_DL_GetDbOwner(DLDBHandle, Owner), nil
+}
+
+// CSSM_DL_GetDbOwner.
+//
+// It panics if CSSM_DL_GetDbOwner is unavailable at run time;
+// use [TryCSSM_DL_GetDbOwner] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_GetDbOwner
+func CSSM_DL_GetDbOwner(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, Owner CSSM_ACL_OWNER_PROTOTYPE_PTR) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_GetDbOwner(DLDBHandle, Owner)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DL_PassThrough func(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) CSSM_RETURN
+var _cSSM_DL_PassThroughErr error
+
+// TryCSSM_DL_PassThrough is like [CSSM_DL_PassThrough] but returns an error
+// instead of panicking if CSSM_DL_PassThrough is unavailable at run time.
+func TryCSSM_DL_PassThrough(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) (CSSM_RETURN, error) {
+	if _cSSM_DL_PassThrough == nil {
+		return *new(CSSM_RETURN), symbolCallError("CSSM_DL_PassThrough", "10.0", _cSSM_DL_PassThroughErr)
+	}
+	return _cSSM_DL_PassThrough(DLDBHandle, PassThroughId, InputParams, OutputParams), nil
+}
+
+// CSSM_DL_PassThrough.
+//
+// It panics if CSSM_DL_PassThrough is unavailable at run time;
+// use [TryCSSM_DL_PassThrough] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7.
+//
+// See: https://developer.apple.com/documentation/Security/CSSM_DL_PassThrough
+func CSSM_DL_PassThrough(DLDBHandle struct {
+	DLHandle uint64
+	DBHandle uint64
+}, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) CSSM_RETURN {
+	result, callErr := TryCSSM_DL_PassThrough(DLDBHandle, PassThroughId, InputParams, OutputParams)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cSSM_DecryptData func(CCHandle CSSM_CC_HANDLE, CipherBufs *SecAsn1Item, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_DecryptDataErr error
 
 // TryCSSM_DecryptData is like [CSSM_DecryptData] but returns an error
 // instead of panicking if CSSM_DecryptData is unavailable at run time.
-func TryCSSM_DecryptData(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_DecryptData(CCHandle CSSM_CC_HANDLE, CipherBufs *SecAsn1Item, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_DecryptData == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DecryptData", "10.0", _cSSM_DecryptDataErr)
 	}
@@ -3890,7 +4582,7 @@ func TryCSSM_DecryptData(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, Cip
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DecryptData
-func CSSM_DecryptData(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_DecryptData(CCHandle CSSM_CC_HANDLE, CipherBufs *SecAsn1Item, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_DecryptData(CCHandle, CipherBufs, CipherBufCount, ClearBufs, ClearBufCount, bytesDecrypted, RemData)
 	if callErr != nil {
 		panic(callErr)
@@ -3990,12 +4682,12 @@ func CSSM_DecryptDataInitP(CCHandle CSSM_CC_HANDLE, Privilege CSSM_PRIVILEGE) CS
 	return result
 }
 
-var _cSSM_DecryptDataP func(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN
+var _cSSM_DecryptDataP func(CCHandle CSSM_CC_HANDLE, CipherBufs *SecAsn1Item, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN
 var _cSSM_DecryptDataPErr error
 
 // TryCSSM_DecryptDataP is like [CSSM_DecryptDataP] but returns an error
 // instead of panicking if CSSM_DecryptDataP is unavailable at run time.
-func TryCSSM_DecryptDataP(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
+func TryCSSM_DecryptDataP(CCHandle CSSM_CC_HANDLE, CipherBufs *SecAsn1Item, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
 	if _cSSM_DecryptDataP == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DecryptDataP", "10.0", _cSSM_DecryptDataPErr)
 	}
@@ -4012,7 +4704,7 @@ func TryCSSM_DecryptDataP(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, Ci
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DecryptDataP
-func CSSM_DecryptDataP(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
+func CSSM_DecryptDataP(CCHandle CSSM_CC_HANDLE, CipherBufs *SecAsn1Item, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
 	result, callErr := TryCSSM_DecryptDataP(CCHandle, CipherBufs, CipherBufCount, ClearBufs, ClearBufCount, bytesDecrypted, RemData, Privilege)
 	if callErr != nil {
 		panic(callErr)
@@ -4020,12 +4712,12 @@ func CSSM_DecryptDataP(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, Ciphe
 	return result
 }
 
-var _cSSM_DecryptDataUpdate func(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer) CSSM_RETURN
+var _cSSM_DecryptDataUpdate func(CCHandle CSSM_CC_HANDLE, CipherBufs *SecAsn1Item, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer) CSSM_RETURN
 var _cSSM_DecryptDataUpdateErr error
 
 // TryCSSM_DecryptDataUpdate is like [CSSM_DecryptDataUpdate] but returns an error
 // instead of panicking if CSSM_DecryptDataUpdate is unavailable at run time.
-func TryCSSM_DecryptDataUpdate(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_DecryptDataUpdate(CCHandle CSSM_CC_HANDLE, CipherBufs *SecAsn1Item, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_DecryptDataUpdate == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DecryptDataUpdate", "10.0", _cSSM_DecryptDataUpdateErr)
 	}
@@ -4042,7 +4734,7 @@ func TryCSSM_DecryptDataUpdate(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointe
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DecryptDataUpdate
-func CSSM_DecryptDataUpdate(CCHandle CSSM_CC_HANDLE, CipherBufs unsafe.Pointer, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer) CSSM_RETURN {
+func CSSM_DecryptDataUpdate(CCHandle CSSM_CC_HANDLE, CipherBufs *SecAsn1Item, CipherBufCount uint32, ClearBufs CSSM_DATA_PTR, ClearBufCount uint32, bytesDecrypted unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_DecryptDataUpdate(CCHandle, CipherBufs, CipherBufCount, ClearBufs, ClearBufCount, bytesDecrypted)
 	if callErr != nil {
 		panic(callErr)
@@ -4086,11 +4778,11 @@ var _cSSM_DeleteContextAttributesErr error
 
 // TryCSSM_DeleteContextAttributes is like [CSSM_DeleteContextAttributes] but returns an error
 // instead of panicking if CSSM_DeleteContextAttributes is unavailable at run time.
-func TryCSSM_DeleteContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes uint32, ContextAttributes unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_DeleteContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes uint32, ContextAttributes *CSSM_CONTEXT_ATTRIBUTE) (CSSM_RETURN, error) {
 	if _cSSM_DeleteContextAttributesSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DeleteContextAttributes", "10.0", _cSSM_DeleteContextAttributesErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_DeleteContextAttributesSymbol, uintptr(CCHandle), uintptr(NumberOfAttributes), uintptr(ContextAttributes))
+	_r1 := appleffi.Call3(_cSSM_DeleteContextAttributesSymbol, uintptr(CCHandle), uintptr(NumberOfAttributes), uintptr(unsafe.Pointer(ContextAttributes)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -4104,7 +4796,7 @@ func TryCSSM_DeleteContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DeleteContextAttributes
-func CSSM_DeleteContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes uint32, ContextAttributes unsafe.Pointer) CSSM_RETURN {
+func CSSM_DeleteContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes uint32, ContextAttributes *CSSM_CONTEXT_ATTRIBUTE) CSSM_RETURN {
 	result, callErr := TryCSSM_DeleteContextAttributes(CCHandle, NumberOfAttributes, ContextAttributes)
 	if callErr != nil {
 		panic(callErr)
@@ -4112,12 +4804,12 @@ func CSSM_DeleteContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes ui
 	return result
 }
 
-var _cSSM_DeriveKey func(CCHandle CSSM_CC_HANDLE, Param CSSM_DATA_PTR, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, DerivedKey unsafe.Pointer) CSSM_RETURN
+var _cSSM_DeriveKey func(CCHandle CSSM_CC_HANDLE, Param CSSM_DATA_PTR, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, DerivedKey unsafe.Pointer) CSSM_RETURN
 var _cSSM_DeriveKeyErr error
 
 // TryCSSM_DeriveKey is like [CSSM_DeriveKey] but returns an error
 // instead of panicking if CSSM_DeriveKey is unavailable at run time.
-func TryCSSM_DeriveKey(CCHandle CSSM_CC_HANDLE, Param CSSM_DATA_PTR, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, DerivedKey unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_DeriveKey(CCHandle CSSM_CC_HANDLE, Param CSSM_DATA_PTR, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, DerivedKey unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_DeriveKey == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DeriveKey", "10.0", _cSSM_DeriveKeyErr)
 	}
@@ -4134,7 +4826,7 @@ func TryCSSM_DeriveKey(CCHandle CSSM_CC_HANDLE, Param CSSM_DATA_PTR, KeyUsage ui
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DeriveKey
-func CSSM_DeriveKey(CCHandle CSSM_CC_HANDLE, Param CSSM_DATA_PTR, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, DerivedKey unsafe.Pointer) CSSM_RETURN {
+func CSSM_DeriveKey(CCHandle CSSM_CC_HANDLE, Param CSSM_DATA_PTR, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, DerivedKey unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_DeriveKey(CCHandle, Param, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, DerivedKey)
 	if callErr != nil {
 		panic(callErr)
@@ -4142,12 +4834,12 @@ func CSSM_DeriveKey(CCHandle CSSM_CC_HANDLE, Param CSSM_DATA_PTR, KeyUsage uint3
 	return result
 }
 
-var _cSSM_DigestData func(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, Digest CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_DigestData func(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, Digest CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_DigestDataErr error
 
 // TryCSSM_DigestData is like [CSSM_DigestData] but returns an error
 // instead of panicking if CSSM_DigestData is unavailable at run time.
-func TryCSSM_DigestData(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, Digest CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_DigestData(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, Digest CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_DigestData == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DigestData", "10.0", _cSSM_DigestDataErr)
 	}
@@ -4164,7 +4856,7 @@ func TryCSSM_DigestData(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBu
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DigestData
-func CSSM_DigestData(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, Digest CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_DigestData(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, Digest CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_DigestData(CCHandle, DataBufs, DataBufCount, Digest)
 	if callErr != nil {
 		panic(callErr)
@@ -4269,11 +4961,11 @@ var _cSSM_DigestDataUpdateErr error
 
 // TryCSSM_DigestDataUpdate is like [CSSM_DigestDataUpdate] but returns an error
 // instead of panicking if CSSM_DigestDataUpdate is unavailable at run time.
-func TryCSSM_DigestDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) (CSSM_RETURN, error) {
+func TryCSSM_DigestDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) (CSSM_RETURN, error) {
 	if _cSSM_DigestDataUpdateSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_DigestDataUpdate", "10.0", _cSSM_DigestDataUpdateErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_DigestDataUpdateSymbol, uintptr(CCHandle), uintptr(DataBufs), uintptr(DataBufCount))
+	_r1 := appleffi.Call3(_cSSM_DigestDataUpdateSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(DataBufs)), uintptr(DataBufCount))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -4287,7 +4979,7 @@ func TryCSSM_DigestDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_DigestDataUpdate
-func CSSM_DigestDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) CSSM_RETURN {
+func CSSM_DigestDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) CSSM_RETURN {
 	result, callErr := TryCSSM_DigestDataUpdate(CCHandle, DataBufs, DataBufCount)
 	if callErr != nil {
 		panic(callErr)
@@ -4295,12 +4987,12 @@ func CSSM_DigestDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, Dat
 	return result
 }
 
-var _cSSM_EncryptData func(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_EncryptData func(CCHandle CSSM_CC_HANDLE, ClearBufs *SecAsn1Item, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_EncryptDataErr error
 
 // TryCSSM_EncryptData is like [CSSM_EncryptData] but returns an error
 // instead of panicking if CSSM_EncryptData is unavailable at run time.
-func TryCSSM_EncryptData(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_EncryptData(CCHandle CSSM_CC_HANDLE, ClearBufs *SecAsn1Item, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_EncryptData == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_EncryptData", "10.0", _cSSM_EncryptDataErr)
 	}
@@ -4317,7 +5009,7 @@ func TryCSSM_EncryptData(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, Clea
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_EncryptData
-func CSSM_EncryptData(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_EncryptData(CCHandle CSSM_CC_HANDLE, ClearBufs *SecAsn1Item, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_EncryptData(CCHandle, ClearBufs, ClearBufCount, CipherBufs, CipherBufCount, bytesEncrypted, RemData)
 	if callErr != nil {
 		panic(callErr)
@@ -4417,12 +5109,12 @@ func CSSM_EncryptDataInitP(CCHandle CSSM_CC_HANDLE, Privilege CSSM_PRIVILEGE) CS
 	return result
 }
 
-var _cSSM_EncryptDataP func(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN
+var _cSSM_EncryptDataP func(CCHandle CSSM_CC_HANDLE, ClearBufs *SecAsn1Item, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN
 var _cSSM_EncryptDataPErr error
 
 // TryCSSM_EncryptDataP is like [CSSM_EncryptDataP] but returns an error
 // instead of panicking if CSSM_EncryptDataP is unavailable at run time.
-func TryCSSM_EncryptDataP(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
+func TryCSSM_EncryptDataP(CCHandle CSSM_CC_HANDLE, ClearBufs *SecAsn1Item, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
 	if _cSSM_EncryptDataP == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_EncryptDataP", "10.0", _cSSM_EncryptDataPErr)
 	}
@@ -4439,7 +5131,7 @@ func TryCSSM_EncryptDataP(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, Cle
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_EncryptDataP
-func CSSM_EncryptDataP(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
+func CSSM_EncryptDataP(CCHandle CSSM_CC_HANDLE, ClearBufs *SecAsn1Item, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer, RemData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
 	result, callErr := TryCSSM_EncryptDataP(CCHandle, ClearBufs, ClearBufCount, CipherBufs, CipherBufCount, bytesEncrypted, RemData, Privilege)
 	if callErr != nil {
 		panic(callErr)
@@ -4447,12 +5139,12 @@ func CSSM_EncryptDataP(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearB
 	return result
 }
 
-var _cSSM_EncryptDataUpdate func(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer) CSSM_RETURN
+var _cSSM_EncryptDataUpdate func(CCHandle CSSM_CC_HANDLE, ClearBufs *SecAsn1Item, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer) CSSM_RETURN
 var _cSSM_EncryptDataUpdateErr error
 
 // TryCSSM_EncryptDataUpdate is like [CSSM_EncryptDataUpdate] but returns an error
 // instead of panicking if CSSM_EncryptDataUpdate is unavailable at run time.
-func TryCSSM_EncryptDataUpdate(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_EncryptDataUpdate(CCHandle CSSM_CC_HANDLE, ClearBufs *SecAsn1Item, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_EncryptDataUpdate == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_EncryptDataUpdate", "10.0", _cSSM_EncryptDataUpdateErr)
 	}
@@ -4469,7 +5161,7 @@ func TryCSSM_EncryptDataUpdate(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_EncryptDataUpdate
-func CSSM_EncryptDataUpdate(CCHandle CSSM_CC_HANDLE, ClearBufs unsafe.Pointer, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer) CSSM_RETURN {
+func CSSM_EncryptDataUpdate(CCHandle CSSM_CC_HANDLE, ClearBufs *SecAsn1Item, ClearBufCount uint32, CipherBufs CSSM_DATA_PTR, CipherBufCount uint32, bytesEncrypted unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_EncryptDataUpdate(CCHandle, ClearBufs, ClearBufCount, CipherBufs, CipherBufCount, bytesEncrypted)
 	if callErr != nil {
 		panic(callErr)
@@ -4513,11 +5205,11 @@ var _cSSM_FreeKeyErr error
 
 // TryCSSM_FreeKey is like [CSSM_FreeKey] but returns an error
 // instead of panicking if CSSM_FreeKey is unavailable at run time.
-func TryCSSM_FreeKey(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, KeyPtr unsafe.Pointer, Delete CSSM_BOOL) (CSSM_RETURN, error) {
+func TryCSSM_FreeKey(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, KeyPtr unsafe.Pointer, Delete CSSM_BOOL) (CSSM_RETURN, error) {
 	if _cSSM_FreeKeySymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_FreeKey", "10.0", _cSSM_FreeKeyErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_FreeKeySymbol, uintptr(CSPHandle), uintptr(AccessCred), uintptr(KeyPtr), uintptr(Delete))
+	_r1 := appleffi.Call4(_cSSM_FreeKeySymbol, uintptr(CSPHandle), uintptr(unsafe.Pointer(AccessCred)), uintptr(KeyPtr), uintptr(Delete))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -4531,7 +5223,7 @@ func TryCSSM_FreeKey(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, KeyPt
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_FreeKey
-func CSSM_FreeKey(CSPHandle CSSM_CSP_HANDLE, AccessCred unsafe.Pointer, KeyPtr unsafe.Pointer, Delete CSSM_BOOL) CSSM_RETURN {
+func CSSM_FreeKey(CSPHandle CSSM_CSP_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, KeyPtr unsafe.Pointer, Delete CSSM_BOOL) CSSM_RETURN {
 	result, callErr := TryCSSM_FreeKey(CSPHandle, AccessCred, KeyPtr, Delete)
 	if callErr != nil {
 		panic(callErr)
@@ -4574,11 +5266,11 @@ var _cSSM_GenerateKeyErr error
 
 // TryCSSM_GenerateKey is like [CSSM_GenerateKey] but returns an error
 // instead of panicking if CSSM_GenerateKey is unavailable at run time.
-func TryCSSM_GenerateKey(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, Key unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_GenerateKey(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, Key unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_GenerateKeySymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_GenerateKey", "10.0", _cSSM_GenerateKeyErr)
 	}
-	_r1 := appleffi.Call6(_cSSM_GenerateKeySymbol, uintptr(CCHandle), uintptr(KeyUsage), uintptr(KeyAttr), uintptr(KeyLabel), uintptr(CredAndAclEntry), uintptr(Key))
+	_r1 := appleffi.Call6(_cSSM_GenerateKeySymbol, uintptr(CCHandle), uintptr(KeyUsage), uintptr(KeyAttr), uintptr(unsafe.Pointer(KeyLabel)), uintptr(unsafe.Pointer(CredAndAclEntry)), uintptr(Key))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -4592,7 +5284,7 @@ func TryCSSM_GenerateKey(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint3
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_GenerateKey
-func CSSM_GenerateKey(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, Key unsafe.Pointer) CSSM_RETURN {
+func CSSM_GenerateKey(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, Key unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_GenerateKey(CCHandle, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, Key)
 	if callErr != nil {
 		panic(callErr)
@@ -4605,11 +5297,11 @@ var _cSSM_GenerateKeyPErr error
 
 // TryCSSM_GenerateKeyP is like [CSSM_GenerateKeyP] but returns an error
 // instead of panicking if CSSM_GenerateKeyP is unavailable at run time.
-func TryCSSM_GenerateKeyP(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, Key unsafe.Pointer, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
+func TryCSSM_GenerateKeyP(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, Key unsafe.Pointer, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
 	if _cSSM_GenerateKeyPSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_GenerateKeyP", "10.0", _cSSM_GenerateKeyPErr)
 	}
-	_r1 := appleffi.Call7(_cSSM_GenerateKeyPSymbol, uintptr(CCHandle), uintptr(KeyUsage), uintptr(KeyAttr), uintptr(KeyLabel), uintptr(CredAndAclEntry), uintptr(Key), uintptr(Privilege))
+	_r1 := appleffi.Call7(_cSSM_GenerateKeyPSymbol, uintptr(CCHandle), uintptr(KeyUsage), uintptr(KeyAttr), uintptr(unsafe.Pointer(KeyLabel)), uintptr(unsafe.Pointer(CredAndAclEntry)), uintptr(Key), uintptr(Privilege))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -4623,7 +5315,7 @@ func TryCSSM_GenerateKeyP(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_GenerateKeyP
-func CSSM_GenerateKeyP(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, Key unsafe.Pointer, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
+func CSSM_GenerateKeyP(CCHandle CSSM_CC_HANDLE, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, Key unsafe.Pointer, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
 	result, callErr := TryCSSM_GenerateKeyP(CCHandle, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, Key, Privilege)
 	if callErr != nil {
 		panic(callErr)
@@ -4636,7 +5328,7 @@ var _cSSM_GenerateKeyPairErr error
 
 // TryCSSM_GenerateKeyPair is like [CSSM_GenerateKeyPair] but returns an error
 // instead of panicking if CSSM_GenerateKeyPair is unavailable at run time.
-func TryCSSM_GenerateKeyPair(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, PublicKeyAttr uint32, PublicKeyLabel unsafe.Pointer, PublicKey unsafe.Pointer, PrivateKeyUsage uint32, PrivateKeyAttr uint32, PrivateKeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, PrivateKey unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_GenerateKeyPair(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, PublicKeyAttr uint32, PublicKeyLabel *SecAsn1Item, PublicKey unsafe.Pointer, PrivateKeyUsage uint32, PrivateKeyAttr uint32, PrivateKeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, PrivateKey unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_GenerateKeyPairSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_GenerateKeyPair", "10.0", _cSSM_GenerateKeyPairErr)
 	}
@@ -4661,12 +5353,12 @@ func TryCSSM_GenerateKeyPair(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, Pub
 	_args[0] = uintptr(CCHandle)
 	_args[1] = uintptr(PublicKeyUsage)
 	_args[2] = uintptr(PublicKeyAttr)
-	_args[3] = uintptr(PublicKeyLabel)
+	_args[3] = uintptr(unsafe.Pointer(PublicKeyLabel))
 	_args[4] = uintptr(PublicKey)
 	_args[5] = uintptr(PrivateKeyUsage)
 	_args[6] = uintptr(PrivateKeyAttr)
-	_args[7] = uintptr(PrivateKeyLabel)
-	_args[8] = uintptr(CredAndAclEntry)
+	_args[7] = uintptr(unsafe.Pointer(PrivateKeyLabel))
+	_args[8] = uintptr(unsafe.Pointer(CredAndAclEntry))
 	_args[9] = uintptr(PrivateKey)
 	_r1, _, _ := appleffi.Call(_cSSM_GenerateKeyPairSymbol, 10, &_args, 0)
 	return CSSM_RETURN(_r1), nil
@@ -4682,7 +5374,7 @@ func TryCSSM_GenerateKeyPair(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, Pub
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_GenerateKeyPair
-func CSSM_GenerateKeyPair(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, PublicKeyAttr uint32, PublicKeyLabel unsafe.Pointer, PublicKey unsafe.Pointer, PrivateKeyUsage uint32, PrivateKeyAttr uint32, PrivateKeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, PrivateKey unsafe.Pointer) CSSM_RETURN {
+func CSSM_GenerateKeyPair(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, PublicKeyAttr uint32, PublicKeyLabel *SecAsn1Item, PublicKey unsafe.Pointer, PrivateKeyUsage uint32, PrivateKeyAttr uint32, PrivateKeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, PrivateKey unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_GenerateKeyPair(CCHandle, PublicKeyUsage, PublicKeyAttr, PublicKeyLabel, PublicKey, PrivateKeyUsage, PrivateKeyAttr, PrivateKeyLabel, CredAndAclEntry, PrivateKey)
 	if callErr != nil {
 		panic(callErr)
@@ -4695,7 +5387,7 @@ var _cSSM_GenerateKeyPairPErr error
 
 // TryCSSM_GenerateKeyPairP is like [CSSM_GenerateKeyPairP] but returns an error
 // instead of panicking if CSSM_GenerateKeyPairP is unavailable at run time.
-func TryCSSM_GenerateKeyPairP(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, PublicKeyAttr uint32, PublicKeyLabel unsafe.Pointer, PublicKey unsafe.Pointer, PrivateKeyUsage uint32, PrivateKeyAttr uint32, PrivateKeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, PrivateKey unsafe.Pointer, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
+func TryCSSM_GenerateKeyPairP(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, PublicKeyAttr uint32, PublicKeyLabel *SecAsn1Item, PublicKey unsafe.Pointer, PrivateKeyUsage uint32, PrivateKeyAttr uint32, PrivateKeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, PrivateKey unsafe.Pointer, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
 	if _cSSM_GenerateKeyPairPSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_GenerateKeyPairP", "10.0", _cSSM_GenerateKeyPairPErr)
 	}
@@ -4720,12 +5412,12 @@ func TryCSSM_GenerateKeyPairP(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, Pu
 	_args[0] = uintptr(CCHandle)
 	_args[1] = uintptr(PublicKeyUsage)
 	_args[2] = uintptr(PublicKeyAttr)
-	_args[3] = uintptr(PublicKeyLabel)
+	_args[3] = uintptr(unsafe.Pointer(PublicKeyLabel))
 	_args[4] = uintptr(PublicKey)
 	_args[5] = uintptr(PrivateKeyUsage)
 	_args[6] = uintptr(PrivateKeyAttr)
-	_args[7] = uintptr(PrivateKeyLabel)
-	_args[8] = uintptr(CredAndAclEntry)
+	_args[7] = uintptr(unsafe.Pointer(PrivateKeyLabel))
+	_args[8] = uintptr(unsafe.Pointer(CredAndAclEntry))
 	_args[9] = uintptr(PrivateKey)
 	_args[10] = uintptr(Privilege)
 	_r1, _, _ := appleffi.Call(_cSSM_GenerateKeyPairPSymbol, 11, &_args, 0)
@@ -4742,7 +5434,7 @@ func TryCSSM_GenerateKeyPairP(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, Pu
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_GenerateKeyPairP
-func CSSM_GenerateKeyPairP(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, PublicKeyAttr uint32, PublicKeyLabel unsafe.Pointer, PublicKey unsafe.Pointer, PrivateKeyUsage uint32, PrivateKeyAttr uint32, PrivateKeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, PrivateKey unsafe.Pointer, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
+func CSSM_GenerateKeyPairP(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, PublicKeyAttr uint32, PublicKeyLabel *SecAsn1Item, PublicKey unsafe.Pointer, PrivateKeyUsage uint32, PrivateKeyAttr uint32, PrivateKeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, PrivateKey unsafe.Pointer, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
 	result, callErr := TryCSSM_GenerateKeyPairP(CCHandle, PublicKeyUsage, PublicKeyAttr, PublicKeyLabel, PublicKey, PrivateKeyUsage, PrivateKeyAttr, PrivateKeyLabel, CredAndAclEntry, PrivateKey, Privilege)
 	if callErr != nil {
 		panic(callErr)
@@ -4750,12 +5442,12 @@ func CSSM_GenerateKeyPairP(CCHandle CSSM_CC_HANDLE, PublicKeyUsage uint32, Publi
 	return result
 }
 
-var _cSSM_GenerateMac func(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, Mac CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_GenerateMac func(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, Mac CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_GenerateMacErr error
 
 // TryCSSM_GenerateMac is like [CSSM_GenerateMac] but returns an error
 // instead of panicking if CSSM_GenerateMac is unavailable at run time.
-func TryCSSM_GenerateMac(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, Mac CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_GenerateMac(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, Mac CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_GenerateMac == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_GenerateMac", "10.0", _cSSM_GenerateMacErr)
 	}
@@ -4772,7 +5464,7 @@ func TryCSSM_GenerateMac(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataB
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_GenerateMac
-func CSSM_GenerateMac(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, Mac CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_GenerateMac(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, Mac CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_GenerateMac(CCHandle, DataBufs, DataBufCount, Mac)
 	if callErr != nil {
 		panic(callErr)
@@ -4846,11 +5538,11 @@ var _cSSM_GenerateMacUpdateErr error
 
 // TryCSSM_GenerateMacUpdate is like [CSSM_GenerateMacUpdate] but returns an error
 // instead of panicking if CSSM_GenerateMacUpdate is unavailable at run time.
-func TryCSSM_GenerateMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) (CSSM_RETURN, error) {
+func TryCSSM_GenerateMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) (CSSM_RETURN, error) {
 	if _cSSM_GenerateMacUpdateSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_GenerateMacUpdate", "10.0", _cSSM_GenerateMacUpdateErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_GenerateMacUpdateSymbol, uintptr(CCHandle), uintptr(DataBufs), uintptr(DataBufCount))
+	_r1 := appleffi.Call3(_cSSM_GenerateMacUpdateSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(DataBufs)), uintptr(DataBufCount))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -4864,7 +5556,7 @@ func TryCSSM_GenerateMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer,
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_GenerateMacUpdate
-func CSSM_GenerateMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) CSSM_RETURN {
+func CSSM_GenerateMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) CSSM_RETURN {
 	result, callErr := TryCSSM_GenerateMacUpdate(CCHandle, DataBufs, DataBufCount)
 	if callErr != nil {
 		panic(callErr)
@@ -4968,11 +5660,11 @@ var _cSSM_GetContextAttributeErr error
 
 // TryCSSM_GetContextAttribute is like [CSSM_GetContextAttribute] but returns an error
 // instead of panicking if CSSM_GetContextAttribute is unavailable at run time.
-func TryCSSM_GetContextAttribute(Context unsafe.Pointer, AttributeType uint32, ContextAttribute unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_GetContextAttribute(Context *CSSM_CONTEXT, AttributeType uint32, ContextAttribute unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_GetContextAttributeSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_GetContextAttribute", "10.0", _cSSM_GetContextAttributeErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_GetContextAttributeSymbol, uintptr(Context), uintptr(AttributeType), uintptr(ContextAttribute))
+	_r1 := appleffi.Call3(_cSSM_GetContextAttributeSymbol, uintptr(unsafe.Pointer(Context)), uintptr(AttributeType), uintptr(ContextAttribute))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -4986,7 +5678,7 @@ func TryCSSM_GetContextAttribute(Context unsafe.Pointer, AttributeType uint32, C
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_GetContextAttribute
-func CSSM_GetContextAttribute(Context unsafe.Pointer, AttributeType uint32, ContextAttribute unsafe.Pointer) CSSM_RETURN {
+func CSSM_GetContextAttribute(Context *CSSM_CONTEXT, AttributeType uint32, ContextAttribute unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_GetContextAttribute(Context, AttributeType, ContextAttribute)
 	if callErr != nil {
 		panic(callErr)
@@ -4999,11 +5691,11 @@ var _cSSM_GetKeyAclErr error
 
 // TryCSSM_GetKeyAcl is like [CSSM_GetKeyAcl] but returns an error
 // instead of panicking if CSSM_GetKeyAcl is unavailable at run time.
-func TryCSSM_GetKeyAcl(CSPHandle CSSM_CSP_HANDLE, Key unsafe.Pointer, SelectionTag unsafe.Pointer, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_GetKeyAcl(CSPHandle CSSM_CSP_HANDLE, Key unsafe.Pointer, SelectionTag *CSSM_STRING, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_GetKeyAclSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_GetKeyAcl", "10.0", _cSSM_GetKeyAclErr)
 	}
-	_r1 := appleffi.Call5(_cSSM_GetKeyAclSymbol, uintptr(CSPHandle), uintptr(Key), uintptr(SelectionTag), uintptr(unsafe.Pointer(NumberOfAclInfos)), uintptr(AclInfos))
+	_r1 := appleffi.Call5(_cSSM_GetKeyAclSymbol, uintptr(CSPHandle), uintptr(Key), uintptr(unsafe.Pointer(SelectionTag)), uintptr(unsafe.Pointer(NumberOfAclInfos)), uintptr(AclInfos))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5017,7 +5709,7 @@ func TryCSSM_GetKeyAcl(CSPHandle CSSM_CSP_HANDLE, Key unsafe.Pointer, SelectionT
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_GetKeyAcl
-func CSSM_GetKeyAcl(CSPHandle CSSM_CSP_HANDLE, Key unsafe.Pointer, SelectionTag unsafe.Pointer, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) CSSM_RETURN {
+func CSSM_GetKeyAcl(CSPHandle CSSM_CSP_HANDLE, Key unsafe.Pointer, SelectionTag *CSSM_STRING, NumberOfAclInfos *uint32, AclInfos unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_GetKeyAcl(CSPHandle, Key, SelectionTag, NumberOfAclInfos, AclInfos)
 	if callErr != nil {
 		panic(callErr)
@@ -5185,11 +5877,11 @@ var _cSSM_InitErr error
 
 // TryCSSM_Init is like [CSSM_Init] but returns an error
 // instead of panicking if CSSM_Init is unavailable at run time.
-func TryCSSM_Init(Version unsafe.Pointer, Scope CSSM_PRIVILEGE_SCOPE, CallerGuid unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARCHY, PvcPolicy unsafe.Pointer, Reserved unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_Init(Version *CSSM_VERSION, Scope CSSM_PRIVILEGE_SCOPE, CallerGuid *CSSM_GUID, KeyHierarchy CSSM_KEY_HIERARCHY, PvcPolicy unsafe.Pointer, Reserved unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_InitSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_Init", "10.0", _cSSM_InitErr)
 	}
-	_r1 := appleffi.Call6(_cSSM_InitSymbol, uintptr(Version), uintptr(Scope), uintptr(CallerGuid), uintptr(KeyHierarchy), uintptr(PvcPolicy), uintptr(Reserved))
+	_r1 := appleffi.Call6(_cSSM_InitSymbol, uintptr(unsafe.Pointer(Version)), uintptr(Scope), uintptr(unsafe.Pointer(CallerGuid)), uintptr(KeyHierarchy), uintptr(PvcPolicy), uintptr(Reserved))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5203,7 +5895,7 @@ func TryCSSM_Init(Version unsafe.Pointer, Scope CSSM_PRIVILEGE_SCOPE, CallerGuid
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_Init
-func CSSM_Init(Version unsafe.Pointer, Scope CSSM_PRIVILEGE_SCOPE, CallerGuid unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARCHY, PvcPolicy unsafe.Pointer, Reserved unsafe.Pointer) CSSM_RETURN {
+func CSSM_Init(Version *CSSM_VERSION, Scope CSSM_PRIVILEGE_SCOPE, CallerGuid *CSSM_GUID, KeyHierarchy CSSM_KEY_HIERARCHY, PvcPolicy unsafe.Pointer, Reserved unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_Init(Version, Scope, CallerGuid, KeyHierarchy, PvcPolicy, Reserved)
 	if callErr != nil {
 		panic(callErr)
@@ -5216,11 +5908,11 @@ var _cSSM_IntroduceErr error
 
 // TryCSSM_Introduce is like [CSSM_Introduce] but returns an error
 // instead of panicking if CSSM_Introduce is unavailable at run time.
-func TryCSSM_Introduce(ModuleID unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARCHY) (CSSM_RETURN, error) {
+func TryCSSM_Introduce(ModuleID *CSSM_GUID, KeyHierarchy CSSM_KEY_HIERARCHY) (CSSM_RETURN, error) {
 	if _cSSM_IntroduceSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_Introduce", "10.0", _cSSM_IntroduceErr)
 	}
-	_r1 := appleffi.Call2(_cSSM_IntroduceSymbol, uintptr(ModuleID), uintptr(KeyHierarchy))
+	_r1 := appleffi.Call2(_cSSM_IntroduceSymbol, uintptr(unsafe.Pointer(ModuleID)), uintptr(KeyHierarchy))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5234,7 +5926,7 @@ func TryCSSM_Introduce(ModuleID unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARCHY)
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_Introduce
-func CSSM_Introduce(ModuleID unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARCHY) CSSM_RETURN {
+func CSSM_Introduce(ModuleID *CSSM_GUID, KeyHierarchy CSSM_KEY_HIERARCHY) CSSM_RETURN {
 	result, callErr := TryCSSM_Introduce(ModuleID, KeyHierarchy)
 	if callErr != nil {
 		panic(callErr)
@@ -5273,12 +5965,12 @@ func CSSM_ListAttachedModuleManagers(NumberOfModuleManagers *uint32, ModuleManag
 	return result
 }
 
-var _cSSM_ModuleAttach func(ModuleGuid unsafe.Pointer, Version unsafe.Pointer, MemoryFuncs unsafe.Pointer, SubserviceID uint32, SubServiceType CSSM_SERVICE_TYPE, AttachFlags CSSM_ATTACH_FLAGS, KeyHierarchy CSSM_KEY_HIERARCHY, FunctionTable unsafe.Pointer, NumFunctionTable uint32, Reserved unsafe.Pointer, NewModuleHandle CSSM_MODULE_HANDLE_PTR) CSSM_RETURN
+var _cSSM_ModuleAttach func(ModuleGuid *CSSM_GUID, Version *CSSM_VERSION, MemoryFuncs *CSSM_API_MEMORY_FUNCS, SubserviceID uint32, SubServiceType CSSM_SERVICE_TYPE, AttachFlags CSSM_ATTACH_FLAGS, KeyHierarchy CSSM_KEY_HIERARCHY, FunctionTable unsafe.Pointer, NumFunctionTable uint32, Reserved unsafe.Pointer, NewModuleHandle CSSM_MODULE_HANDLE_PTR) CSSM_RETURN
 var _cSSM_ModuleAttachErr error
 
 // TryCSSM_ModuleAttach is like [CSSM_ModuleAttach] but returns an error
 // instead of panicking if CSSM_ModuleAttach is unavailable at run time.
-func TryCSSM_ModuleAttach(ModuleGuid unsafe.Pointer, Version unsafe.Pointer, MemoryFuncs unsafe.Pointer, SubserviceID uint32, SubServiceType CSSM_SERVICE_TYPE, AttachFlags CSSM_ATTACH_FLAGS, KeyHierarchy CSSM_KEY_HIERARCHY, FunctionTable unsafe.Pointer, NumFunctionTable uint32, Reserved unsafe.Pointer, NewModuleHandle CSSM_MODULE_HANDLE_PTR) (CSSM_RETURN, error) {
+func TryCSSM_ModuleAttach(ModuleGuid *CSSM_GUID, Version *CSSM_VERSION, MemoryFuncs *CSSM_API_MEMORY_FUNCS, SubserviceID uint32, SubServiceType CSSM_SERVICE_TYPE, AttachFlags CSSM_ATTACH_FLAGS, KeyHierarchy CSSM_KEY_HIERARCHY, FunctionTable unsafe.Pointer, NumFunctionTable uint32, Reserved unsafe.Pointer, NewModuleHandle CSSM_MODULE_HANDLE_PTR) (CSSM_RETURN, error) {
 	if _cSSM_ModuleAttach == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_ModuleAttach", "10.0", _cSSM_ModuleAttachErr)
 	}
@@ -5295,7 +5987,7 @@ func TryCSSM_ModuleAttach(ModuleGuid unsafe.Pointer, Version unsafe.Pointer, Mem
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_ModuleAttach
-func CSSM_ModuleAttach(ModuleGuid unsafe.Pointer, Version unsafe.Pointer, MemoryFuncs unsafe.Pointer, SubserviceID uint32, SubServiceType CSSM_SERVICE_TYPE, AttachFlags CSSM_ATTACH_FLAGS, KeyHierarchy CSSM_KEY_HIERARCHY, FunctionTable unsafe.Pointer, NumFunctionTable uint32, Reserved unsafe.Pointer, NewModuleHandle CSSM_MODULE_HANDLE_PTR) CSSM_RETURN {
+func CSSM_ModuleAttach(ModuleGuid *CSSM_GUID, Version *CSSM_VERSION, MemoryFuncs *CSSM_API_MEMORY_FUNCS, SubserviceID uint32, SubServiceType CSSM_SERVICE_TYPE, AttachFlags CSSM_ATTACH_FLAGS, KeyHierarchy CSSM_KEY_HIERARCHY, FunctionTable unsafe.Pointer, NumFunctionTable uint32, Reserved unsafe.Pointer, NewModuleHandle CSSM_MODULE_HANDLE_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_ModuleAttach(ModuleGuid, Version, MemoryFuncs, SubserviceID, SubServiceType, AttachFlags, KeyHierarchy, FunctionTable, NumFunctionTable, Reserved, NewModuleHandle)
 	if callErr != nil {
 		panic(callErr)
@@ -5334,12 +6026,12 @@ func CSSM_ModuleDetach(ModuleHandle CSSM_MODULE_HANDLE) CSSM_RETURN {
 	return result
 }
 
-var _cSSM_ModuleLoad func(ModuleGuid unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARCHY, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) CSSM_RETURN
+var _cSSM_ModuleLoad func(ModuleGuid *CSSM_GUID, KeyHierarchy CSSM_KEY_HIERARCHY, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) CSSM_RETURN
 var _cSSM_ModuleLoadErr error
 
 // TryCSSM_ModuleLoad is like [CSSM_ModuleLoad] but returns an error
 // instead of panicking if CSSM_ModuleLoad is unavailable at run time.
-func TryCSSM_ModuleLoad(ModuleGuid unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARCHY, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_ModuleLoad(ModuleGuid *CSSM_GUID, KeyHierarchy CSSM_KEY_HIERARCHY, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_ModuleLoad == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_ModuleLoad", "10.0", _cSSM_ModuleLoadErr)
 	}
@@ -5356,7 +6048,7 @@ func TryCSSM_ModuleLoad(ModuleGuid unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARC
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_ModuleLoad
-func CSSM_ModuleLoad(ModuleGuid unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARCHY, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) CSSM_RETURN {
+func CSSM_ModuleLoad(ModuleGuid *CSSM_GUID, KeyHierarchy CSSM_KEY_HIERARCHY, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_ModuleLoad(ModuleGuid, KeyHierarchy, AppNotifyCallback, AppNotifyCallbackCtx)
 	if callErr != nil {
 		panic(callErr)
@@ -5364,12 +6056,12 @@ func CSSM_ModuleLoad(ModuleGuid unsafe.Pointer, KeyHierarchy CSSM_KEY_HIERARCHY,
 	return result
 }
 
-var _cSSM_ModuleUnload func(ModuleGuid unsafe.Pointer, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) CSSM_RETURN
+var _cSSM_ModuleUnload func(ModuleGuid *CSSM_GUID, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) CSSM_RETURN
 var _cSSM_ModuleUnloadErr error
 
 // TryCSSM_ModuleUnload is like [CSSM_ModuleUnload] but returns an error
 // instead of panicking if CSSM_ModuleUnload is unavailable at run time.
-func TryCSSM_ModuleUnload(ModuleGuid unsafe.Pointer, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_ModuleUnload(ModuleGuid *CSSM_GUID, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_ModuleUnload == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_ModuleUnload", "10.0", _cSSM_ModuleUnloadErr)
 	}
@@ -5386,7 +6078,7 @@ func TryCSSM_ModuleUnload(ModuleGuid unsafe.Pointer, AppNotifyCallback CSSM_API_
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_ModuleUnload
-func CSSM_ModuleUnload(ModuleGuid unsafe.Pointer, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) CSSM_RETURN {
+func CSSM_ModuleUnload(ModuleGuid *CSSM_GUID, AppNotifyCallback CSSM_API_ModuleEventHandler, AppNotifyCallbackCtx unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_ModuleUnload(ModuleGuid, AppNotifyCallback, AppNotifyCallbackCtx)
 	if callErr != nil {
 		panic(callErr)
@@ -5521,11 +6213,11 @@ var _cSSM_SetContextErr error
 
 // TryCSSM_SetContext is like [CSSM_SetContext] but returns an error
 // instead of panicking if CSSM_SetContext is unavailable at run time.
-func TryCSSM_SetContext(CCHandle CSSM_CC_HANDLE, Context unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_SetContext(CCHandle CSSM_CC_HANDLE, Context *CSSM_CONTEXT) (CSSM_RETURN, error) {
 	if _cSSM_SetContextSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_SetContext", "10.0", _cSSM_SetContextErr)
 	}
-	_r1 := appleffi.Call2(_cSSM_SetContextSymbol, uintptr(CCHandle), uintptr(Context))
+	_r1 := appleffi.Call2(_cSSM_SetContextSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(Context)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5539,7 +6231,7 @@ func TryCSSM_SetContext(CCHandle CSSM_CC_HANDLE, Context unsafe.Pointer) (CSSM_R
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_SetContext
-func CSSM_SetContext(CCHandle CSSM_CC_HANDLE, Context unsafe.Pointer) CSSM_RETURN {
+func CSSM_SetContext(CCHandle CSSM_CC_HANDLE, Context *CSSM_CONTEXT) CSSM_RETURN {
 	result, callErr := TryCSSM_SetContext(CCHandle, Context)
 	if callErr != nil {
 		panic(callErr)
@@ -5578,12 +6270,12 @@ func CSSM_SetPrivilege(Privilege CSSM_PRIVILEGE) CSSM_RETURN {
 	return result
 }
 
-var _cSSM_SignData func(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_SignData func(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_SignDataErr error
 
 // TryCSSM_SignData is like [CSSM_SignData] but returns an error
 // instead of panicking if CSSM_SignData is unavailable at run time.
-func TryCSSM_SignData(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_SignData(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_SignData == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_SignData", "10.0", _cSSM_SignDataErr)
 	}
@@ -5600,7 +6292,7 @@ func TryCSSM_SignData(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufC
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_SignData
-func CSSM_SignData(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_SignData(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_SignData(CCHandle, DataBufs, DataBufCount, DigestAlgorithm, Signature)
 	if callErr != nil {
 		panic(callErr)
@@ -5674,11 +6366,11 @@ var _cSSM_SignDataUpdateErr error
 
 // TryCSSM_SignDataUpdate is like [CSSM_SignDataUpdate] but returns an error
 // instead of panicking if CSSM_SignDataUpdate is unavailable at run time.
-func TryCSSM_SignDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) (CSSM_RETURN, error) {
+func TryCSSM_SignDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) (CSSM_RETURN, error) {
 	if _cSSM_SignDataUpdateSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_SignDataUpdate", "10.0", _cSSM_SignDataUpdateErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_SignDataUpdateSymbol, uintptr(CCHandle), uintptr(DataBufs), uintptr(DataBufCount))
+	_r1 := appleffi.Call3(_cSSM_SignDataUpdateSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(DataBufs)), uintptr(DataBufCount))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5692,7 +6384,7 @@ func TryCSSM_SignDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, Da
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_SignDataUpdate
-func CSSM_SignDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) CSSM_RETURN {
+func CSSM_SignDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) CSSM_RETURN {
 	result, callErr := TryCSSM_SignDataUpdate(CCHandle, DataBufs, DataBufCount)
 	if callErr != nil {
 		panic(callErr)
@@ -5705,11 +6397,11 @@ var _cSSM_TP_ApplyCrlToDbErr error
 
 // TryCSSM_TP_ApplyCrlToDb is like [CSSM_TP_ApplyCrlToDb] but returns an error
 // instead of panicking if CSSM_TP_ApplyCrlToDb is unavailable at run time.
-func TryCSSM_TP_ApplyCrlToDb(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CrlToBeApplied unsafe.Pointer, SignerCertGroup unsafe.Pointer, ApplyCrlVerifyContext unsafe.Pointer, ApplyCrlVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_ApplyCrlToDb(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CrlToBeApplied *CSSM_ENCODED_CRL, SignerCertGroup *CSSM_CERTGROUP, ApplyCrlVerifyContext *CSSM_TP_VERIFY_CONTEXT, ApplyCrlVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_ApplyCrlToDbSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_ApplyCrlToDb", "10.0", _cSSM_TP_ApplyCrlToDbErr)
 	}
-	_r1 := appleffi.Call7(_cSSM_TP_ApplyCrlToDbSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CSPHandle), uintptr(CrlToBeApplied), uintptr(SignerCertGroup), uintptr(ApplyCrlVerifyContext), uintptr(ApplyCrlVerifyResult))
+	_r1 := appleffi.Call7(_cSSM_TP_ApplyCrlToDbSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CSPHandle), uintptr(unsafe.Pointer(CrlToBeApplied)), uintptr(unsafe.Pointer(SignerCertGroup)), uintptr(unsafe.Pointer(ApplyCrlVerifyContext)), uintptr(ApplyCrlVerifyResult))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5723,7 +6415,7 @@ func TryCSSM_TP_ApplyCrlToDb(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, C
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_ApplyCrlToDb
-func CSSM_TP_ApplyCrlToDb(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CrlToBeApplied unsafe.Pointer, SignerCertGroup unsafe.Pointer, ApplyCrlVerifyContext unsafe.Pointer, ApplyCrlVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) CSSM_RETURN {
+func CSSM_TP_ApplyCrlToDb(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CrlToBeApplied *CSSM_ENCODED_CRL, SignerCertGroup *CSSM_CERTGROUP, ApplyCrlVerifyContext *CSSM_TP_VERIFY_CONTEXT, ApplyCrlVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_ApplyCrlToDb(TPHandle, CLHandle, CSPHandle, CrlToBeApplied, SignerCertGroup, ApplyCrlVerifyContext, ApplyCrlVerifyResult)
 	if callErr != nil {
 		panic(callErr)
@@ -5731,12 +6423,12 @@ func CSSM_TP_ApplyCrlToDb(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPH
 	return result
 }
 
-var _cSSM_TP_CertCreateTemplate func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields unsafe.Pointer, CertTemplate CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_TP_CertCreateTemplate func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields *CSSM_FIELD, CertTemplate CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_TP_CertCreateTemplateErr error
 
 // TryCSSM_TP_CertCreateTemplate is like [CSSM_TP_CertCreateTemplate] but returns an error
 // instead of panicking if CSSM_TP_CertCreateTemplate is unavailable at run time.
-func TryCSSM_TP_CertCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields unsafe.Pointer, CertTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields *CSSM_FIELD, CertTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertCreateTemplate == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertCreateTemplate", "10.0", _cSSM_TP_CertCreateTemplateErr)
 	}
@@ -5753,7 +6445,7 @@ func TryCSSM_TP_CertCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HAN
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertCreateTemplate
-func CSSM_TP_CertCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields unsafe.Pointer, CertTemplate CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_TP_CertCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CertFields *CSSM_FIELD, CertTemplate CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertCreateTemplate(TPHandle, CLHandle, NumberOfFields, CertFields, CertTemplate)
 	if callErr != nil {
 		panic(callErr)
@@ -5766,11 +6458,11 @@ var _cSSM_TP_CertGetAllTemplateFieldsErr error
 
 // TryCSSM_TP_CertGetAllTemplateFields is like [CSSM_TP_CertGetAllTemplateFields] but returns an error
 // instead of panicking if CSSM_TP_CertGetAllTemplateFields is unavailable at run time.
-func TryCSSM_TP_CertGetAllTemplateFields(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CertTemplate unsafe.Pointer, NumberOfFields *uint32, CertFields unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertGetAllTemplateFields(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CertTemplate *SecAsn1Item, NumberOfFields *uint32, CertFields unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertGetAllTemplateFieldsSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertGetAllTemplateFields", "10.0", _cSSM_TP_CertGetAllTemplateFieldsErr)
 	}
-	_r1 := appleffi.Call5(_cSSM_TP_CertGetAllTemplateFieldsSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CertTemplate), uintptr(unsafe.Pointer(NumberOfFields)), uintptr(CertFields))
+	_r1 := appleffi.Call5(_cSSM_TP_CertGetAllTemplateFieldsSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(unsafe.Pointer(CertTemplate)), uintptr(unsafe.Pointer(NumberOfFields)), uintptr(CertFields))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5784,7 +6476,7 @@ func TryCSSM_TP_CertGetAllTemplateFields(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertGetAllTemplateFields
-func CSSM_TP_CertGetAllTemplateFields(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CertTemplate unsafe.Pointer, NumberOfFields *uint32, CertFields unsafe.Pointer) CSSM_RETURN {
+func CSSM_TP_CertGetAllTemplateFields(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CertTemplate *SecAsn1Item, NumberOfFields *uint32, CertFields unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertGetAllTemplateFields(TPHandle, CLHandle, CertTemplate, NumberOfFields, CertFields)
 	if callErr != nil {
 		panic(callErr)
@@ -5797,11 +6489,11 @@ var _cSSM_TP_CertGroupConstructErr error
 
 // TryCSSM_TP_CertGroupConstruct is like [CSSM_TP_CertGroupConstruct] but returns an error
 // instead of panicking if CSSM_TP_CertGroupConstruct is unavailable at run time.
-func TryCSSM_TP_CertGroupConstruct(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, DBList unsafe.Pointer, ConstructParams unsafe.Pointer, CertGroupFrag unsafe.Pointer, CertGroup unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertGroupConstruct(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, DBList *CSSM_DL_DB_LIST, ConstructParams unsafe.Pointer, CertGroupFrag *CSSM_CERTGROUP, CertGroup unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertGroupConstructSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertGroupConstruct", "10.0", _cSSM_TP_CertGroupConstructErr)
 	}
-	_r1 := appleffi.Call7(_cSSM_TP_CertGroupConstructSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CSPHandle), uintptr(DBList), uintptr(ConstructParams), uintptr(CertGroupFrag), uintptr(CertGroup))
+	_r1 := appleffi.Call7(_cSSM_TP_CertGroupConstructSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CSPHandle), uintptr(unsafe.Pointer(DBList)), uintptr(ConstructParams), uintptr(unsafe.Pointer(CertGroupFrag)), uintptr(CertGroup))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5815,7 +6507,7 @@ func TryCSSM_TP_CertGroupConstruct(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HAN
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertGroupConstruct
-func CSSM_TP_CertGroupConstruct(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, DBList unsafe.Pointer, ConstructParams unsafe.Pointer, CertGroupFrag unsafe.Pointer, CertGroup unsafe.Pointer) CSSM_RETURN {
+func CSSM_TP_CertGroupConstruct(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, DBList *CSSM_DL_DB_LIST, ConstructParams unsafe.Pointer, CertGroupFrag *CSSM_CERTGROUP, CertGroup unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertGroupConstruct(TPHandle, CLHandle, CSPHandle, DBList, ConstructParams, CertGroupFrag, CertGroup)
 	if callErr != nil {
 		panic(callErr)
@@ -5828,11 +6520,11 @@ var _cSSM_TP_CertGroupPruneErr error
 
 // TryCSSM_TP_CertGroupPrune is like [CSSM_TP_CertGroupPrune] but returns an error
 // instead of panicking if CSSM_TP_CertGroupPrune is unavailable at run time.
-func TryCSSM_TP_CertGroupPrune(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, DBList unsafe.Pointer, OrderedCertGroup unsafe.Pointer, PrunedCertGroup unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertGroupPrune(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, DBList *CSSM_DL_DB_LIST, OrderedCertGroup *CSSM_CERTGROUP, PrunedCertGroup unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertGroupPruneSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertGroupPrune", "10.0", _cSSM_TP_CertGroupPruneErr)
 	}
-	_r1 := appleffi.Call5(_cSSM_TP_CertGroupPruneSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(DBList), uintptr(OrderedCertGroup), uintptr(PrunedCertGroup))
+	_r1 := appleffi.Call5(_cSSM_TP_CertGroupPruneSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(unsafe.Pointer(DBList)), uintptr(unsafe.Pointer(OrderedCertGroup)), uintptr(PrunedCertGroup))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5846,7 +6538,7 @@ func TryCSSM_TP_CertGroupPrune(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE,
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertGroupPrune
-func CSSM_TP_CertGroupPrune(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, DBList unsafe.Pointer, OrderedCertGroup unsafe.Pointer, PrunedCertGroup unsafe.Pointer) CSSM_RETURN {
+func CSSM_TP_CertGroupPrune(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, DBList *CSSM_DL_DB_LIST, OrderedCertGroup *CSSM_CERTGROUP, PrunedCertGroup unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertGroupPrune(TPHandle, CLHandle, DBList, OrderedCertGroup, PrunedCertGroup)
 	if callErr != nil {
 		panic(callErr)
@@ -5859,11 +6551,11 @@ var _cSSM_TP_CertGroupToTupleGroupErr error
 
 // TryCSSM_TP_CertGroupToTupleGroup is like [CSSM_TP_CertGroupToTupleGroup] but returns an error
 // instead of panicking if CSSM_TP_CertGroupToTupleGroup is unavailable at run time.
-func TryCSSM_TP_CertGroupToTupleGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CertGroup unsafe.Pointer, TupleGroup unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertGroupToTupleGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CertGroup *CSSM_CERTGROUP, TupleGroup unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertGroupToTupleGroupSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertGroupToTupleGroup", "10.0", _cSSM_TP_CertGroupToTupleGroupErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_TP_CertGroupToTupleGroupSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CertGroup), uintptr(TupleGroup))
+	_r1 := appleffi.Call4(_cSSM_TP_CertGroupToTupleGroupSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(unsafe.Pointer(CertGroup)), uintptr(TupleGroup))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5877,7 +6569,7 @@ func TryCSSM_TP_CertGroupToTupleGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertGroupToTupleGroup
-func CSSM_TP_CertGroupToTupleGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CertGroup unsafe.Pointer, TupleGroup unsafe.Pointer) CSSM_RETURN {
+func CSSM_TP_CertGroupToTupleGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CertGroup *CSSM_CERTGROUP, TupleGroup unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertGroupToTupleGroup(TPHandle, CLHandle, CertGroup, TupleGroup)
 	if callErr != nil {
 		panic(callErr)
@@ -5890,11 +6582,11 @@ var _cSSM_TP_CertGroupVerifyErr error
 
 // TryCSSM_TP_CertGroupVerify is like [CSSM_TP_CertGroupVerify] but returns an error
 // instead of panicking if CSSM_TP_CertGroupVerify is unavailable at run time.
-func TryCSSM_TP_CertGroupVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CertGroupToBeVerified unsafe.Pointer, VerifyContext unsafe.Pointer, VerifyContextResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertGroupVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CertGroupToBeVerified *CSSM_CERTGROUP, VerifyContext *CSSM_TP_VERIFY_CONTEXT, VerifyContextResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertGroupVerifySymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertGroupVerify", "10.0", _cSSM_TP_CertGroupVerifyErr)
 	}
-	_r1 := appleffi.Call6(_cSSM_TP_CertGroupVerifySymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CSPHandle), uintptr(CertGroupToBeVerified), uintptr(VerifyContext), uintptr(VerifyContextResult))
+	_r1 := appleffi.Call6(_cSSM_TP_CertGroupVerifySymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CSPHandle), uintptr(unsafe.Pointer(CertGroupToBeVerified)), uintptr(unsafe.Pointer(VerifyContext)), uintptr(VerifyContextResult))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5908,7 +6600,7 @@ func TryCSSM_TP_CertGroupVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertGroupVerify
-func CSSM_TP_CertGroupVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CertGroupToBeVerified unsafe.Pointer, VerifyContext unsafe.Pointer, VerifyContextResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) CSSM_RETURN {
+func CSSM_TP_CertGroupVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CertGroupToBeVerified *CSSM_CERTGROUP, VerifyContext *CSSM_TP_VERIFY_CONTEXT, VerifyContextResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertGroupVerify(TPHandle, CLHandle, CSPHandle, CertGroupToBeVerified, VerifyContext, VerifyContextResult)
 	if callErr != nil {
 		panic(callErr)
@@ -5952,11 +6644,11 @@ var _cSSM_TP_CertReclaimKeyErr error
 
 // TryCSSM_TP_CertReclaimKey is like [CSSM_TP_CertReclaimKey] but returns an error
 // instead of panicking if CSSM_TP_CertReclaimKey is unavailable at run time.
-func TryCSSM_TP_CertReclaimKey(TPHandle CSSM_TP_HANDLE, CertGroup unsafe.Pointer, CertIndex uint32, KeyCacheHandle CSSM_LONG_HANDLE, CSPHandle CSSM_CSP_HANDLE, CredAndAclEntry unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertReclaimKey(TPHandle CSSM_TP_HANDLE, CertGroup *CSSM_CERTGROUP, CertIndex uint32, KeyCacheHandle CSSM_LONG_HANDLE, CSPHandle CSSM_CSP_HANDLE, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertReclaimKeySymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertReclaimKey", "10.0", _cSSM_TP_CertReclaimKeyErr)
 	}
-	_r1 := appleffi.Call6(_cSSM_TP_CertReclaimKeySymbol, uintptr(TPHandle), uintptr(CertGroup), uintptr(CertIndex), uintptr(KeyCacheHandle), uintptr(CSPHandle), uintptr(CredAndAclEntry))
+	_r1 := appleffi.Call6(_cSSM_TP_CertReclaimKeySymbol, uintptr(TPHandle), uintptr(unsafe.Pointer(CertGroup)), uintptr(CertIndex), uintptr(KeyCacheHandle), uintptr(CSPHandle), uintptr(unsafe.Pointer(CredAndAclEntry)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -5970,7 +6662,7 @@ func TryCSSM_TP_CertReclaimKey(TPHandle CSSM_TP_HANDLE, CertGroup unsafe.Pointer
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertReclaimKey
-func CSSM_TP_CertReclaimKey(TPHandle CSSM_TP_HANDLE, CertGroup unsafe.Pointer, CertIndex uint32, KeyCacheHandle CSSM_LONG_HANDLE, CSPHandle CSSM_CSP_HANDLE, CredAndAclEntry unsafe.Pointer) CSSM_RETURN {
+func CSSM_TP_CertReclaimKey(TPHandle CSSM_TP_HANDLE, CertGroup *CSSM_CERTGROUP, CertIndex uint32, KeyCacheHandle CSSM_LONG_HANDLE, CSPHandle CSSM_CSP_HANDLE, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertReclaimKey(TPHandle, CertGroup, CertIndex, KeyCacheHandle, CSPHandle, CredAndAclEntry)
 	if callErr != nil {
 		panic(callErr)
@@ -5978,12 +6670,12 @@ func CSSM_TP_CertReclaimKey(TPHandle CSSM_TP_HANDLE, CertGroup unsafe.Pointer, C
 	return result
 }
 
-var _cSSM_TP_CertRemoveFromCrlTemplate func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate unsafe.Pointer, CertGroupToBeRemoved unsafe.Pointer, RevokerCertGroup unsafe.Pointer, RevokerVerifyContext unsafe.Pointer, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_TP_CertRemoveFromCrlTemplate func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate *SecAsn1Item, CertGroupToBeRemoved *CSSM_CERTGROUP, RevokerCertGroup *CSSM_CERTGROUP, RevokerVerifyContext *CSSM_TP_VERIFY_CONTEXT, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_TP_CertRemoveFromCrlTemplateErr error
 
 // TryCSSM_TP_CertRemoveFromCrlTemplate is like [CSSM_TP_CertRemoveFromCrlTemplate] but returns an error
 // instead of panicking if CSSM_TP_CertRemoveFromCrlTemplate is unavailable at run time.
-func TryCSSM_TP_CertRemoveFromCrlTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate unsafe.Pointer, CertGroupToBeRemoved unsafe.Pointer, RevokerCertGroup unsafe.Pointer, RevokerVerifyContext unsafe.Pointer, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, NewCrlTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertRemoveFromCrlTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate *SecAsn1Item, CertGroupToBeRemoved *CSSM_CERTGROUP, RevokerCertGroup *CSSM_CERTGROUP, RevokerVerifyContext *CSSM_TP_VERIFY_CONTEXT, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, NewCrlTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertRemoveFromCrlTemplate == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertRemoveFromCrlTemplate", "10.0", _cSSM_TP_CertRemoveFromCrlTemplateErr)
 	}
@@ -6000,7 +6692,7 @@ func TryCSSM_TP_CertRemoveFromCrlTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertRemoveFromCrlTemplate
-func CSSM_TP_CertRemoveFromCrlTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate unsafe.Pointer, CertGroupToBeRemoved unsafe.Pointer, RevokerCertGroup unsafe.Pointer, RevokerVerifyContext unsafe.Pointer, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_TP_CertRemoveFromCrlTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate *SecAsn1Item, CertGroupToBeRemoved *CSSM_CERTGROUP, RevokerCertGroup *CSSM_CERTGROUP, RevokerVerifyContext *CSSM_TP_VERIFY_CONTEXT, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertRemoveFromCrlTemplate(TPHandle, CLHandle, CSPHandle, OldCrlTemplate, CertGroupToBeRemoved, RevokerCertGroup, RevokerVerifyContext, RevokerVerifyResult, NewCrlTemplate)
 	if callErr != nil {
 		panic(callErr)
@@ -6008,12 +6700,12 @@ func CSSM_TP_CertRemoveFromCrlTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL
 	return result
 }
 
-var _cSSM_TP_CertRevoke func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate unsafe.Pointer, CertGroupToBeRevoked unsafe.Pointer, RevokerCertGroup unsafe.Pointer, RevokerVerifyContext unsafe.Pointer, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, Reason CSSM_TP_CERTCHANGE_REASON, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_TP_CertRevoke func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate *SecAsn1Item, CertGroupToBeRevoked *CSSM_CERTGROUP, RevokerCertGroup *CSSM_CERTGROUP, RevokerVerifyContext *CSSM_TP_VERIFY_CONTEXT, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, Reason CSSM_TP_CERTCHANGE_REASON, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_TP_CertRevokeErr error
 
 // TryCSSM_TP_CertRevoke is like [CSSM_TP_CertRevoke] but returns an error
 // instead of panicking if CSSM_TP_CertRevoke is unavailable at run time.
-func TryCSSM_TP_CertRevoke(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate unsafe.Pointer, CertGroupToBeRevoked unsafe.Pointer, RevokerCertGroup unsafe.Pointer, RevokerVerifyContext unsafe.Pointer, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, Reason CSSM_TP_CERTCHANGE_REASON, NewCrlTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertRevoke(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate *SecAsn1Item, CertGroupToBeRevoked *CSSM_CERTGROUP, RevokerCertGroup *CSSM_CERTGROUP, RevokerVerifyContext *CSSM_TP_VERIFY_CONTEXT, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, Reason CSSM_TP_CERTCHANGE_REASON, NewCrlTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertRevoke == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertRevoke", "10.0", _cSSM_TP_CertRevokeErr)
 	}
@@ -6030,7 +6722,7 @@ func TryCSSM_TP_CertRevoke(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSP
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertRevoke
-func CSSM_TP_CertRevoke(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate unsafe.Pointer, CertGroupToBeRevoked unsafe.Pointer, RevokerCertGroup unsafe.Pointer, RevokerVerifyContext unsafe.Pointer, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, Reason CSSM_TP_CERTCHANGE_REASON, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_TP_CertRevoke(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, OldCrlTemplate *SecAsn1Item, CertGroupToBeRevoked *CSSM_CERTGROUP, RevokerCertGroup *CSSM_CERTGROUP, RevokerVerifyContext *CSSM_TP_VERIFY_CONTEXT, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, Reason CSSM_TP_CERTCHANGE_REASON, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertRevoke(TPHandle, CLHandle, CSPHandle, OldCrlTemplate, CertGroupToBeRevoked, RevokerCertGroup, RevokerVerifyContext, RevokerVerifyResult, Reason, NewCrlTemplate)
 	if callErr != nil {
 		panic(callErr)
@@ -6038,12 +6730,12 @@ func CSSM_TP_CertRevoke(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHan
 	return result
 }
 
-var _cSSM_TP_CertSign func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplateToBeSigned unsafe.Pointer, SignerCertGroup unsafe.Pointer, SignerVerifyContext unsafe.Pointer, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCert CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_TP_CertSign func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplateToBeSigned *SecAsn1Item, SignerCertGroup *CSSM_CERTGROUP, SignerVerifyContext *CSSM_TP_VERIFY_CONTEXT, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCert CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_TP_CertSignErr error
 
 // TryCSSM_TP_CertSign is like [CSSM_TP_CertSign] but returns an error
 // instead of panicking if CSSM_TP_CertSign is unavailable at run time.
-func TryCSSM_TP_CertSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplateToBeSigned unsafe.Pointer, SignerCertGroup unsafe.Pointer, SignerVerifyContext unsafe.Pointer, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCert CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_CertSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplateToBeSigned *SecAsn1Item, SignerCertGroup *CSSM_CERTGROUP, SignerVerifyContext *CSSM_TP_VERIFY_CONTEXT, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCert CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_CertSign == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CertSign", "10.0", _cSSM_TP_CertSignErr)
 	}
@@ -6060,7 +6752,7 @@ func TryCSSM_TP_CertSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHan
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CertSign
-func CSSM_TP_CertSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplateToBeSigned unsafe.Pointer, SignerCertGroup unsafe.Pointer, SignerVerifyContext unsafe.Pointer, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCert CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_TP_CertSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CertTemplateToBeSigned *SecAsn1Item, SignerCertGroup *CSSM_CERTGROUP, SignerVerifyContext *CSSM_TP_VERIFY_CONTEXT, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCert CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CertSign(TPHandle, CLHandle, CCHandle, CertTemplateToBeSigned, SignerCertGroup, SignerVerifyContext, SignerVerifyResult, SignedCert)
 	if callErr != nil {
 		panic(callErr)
@@ -6073,11 +6765,11 @@ var _cSSM_TP_ConfirmCredResultErr error
 
 // TryCSSM_TP_ConfirmCredResult is like [CSSM_TP_ConfirmCredResult] but returns an error
 // instead of panicking if CSSM_TP_ConfirmCredResult is unavailable at run time.
-func TryCSSM_TP_ConfirmCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier unsafe.Pointer, CallerAuthCredentials unsafe.Pointer, Responses unsafe.Pointer, PreferredAuthority unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_TP_ConfirmCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier *SecAsn1Item, CallerAuthCredentials *CSSM_TP_CALLERAUTH_CONTEXT, Responses *CSSM_TP_CONFIRM_RESPONSE, PreferredAuthority *CSSM_TP_AUTHORITY_ID) (CSSM_RETURN, error) {
 	if _cSSM_TP_ConfirmCredResultSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_ConfirmCredResult", "10.0", _cSSM_TP_ConfirmCredResultErr)
 	}
-	_r1 := appleffi.Call5(_cSSM_TP_ConfirmCredResultSymbol, uintptr(TPHandle), uintptr(ReferenceIdentifier), uintptr(CallerAuthCredentials), uintptr(Responses), uintptr(PreferredAuthority))
+	_r1 := appleffi.Call5(_cSSM_TP_ConfirmCredResultSymbol, uintptr(TPHandle), uintptr(unsafe.Pointer(ReferenceIdentifier)), uintptr(unsafe.Pointer(CallerAuthCredentials)), uintptr(unsafe.Pointer(Responses)), uintptr(unsafe.Pointer(PreferredAuthority)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6091,7 +6783,7 @@ func TryCSSM_TP_ConfirmCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier u
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_ConfirmCredResult
-func CSSM_TP_ConfirmCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier unsafe.Pointer, CallerAuthCredentials unsafe.Pointer, Responses unsafe.Pointer, PreferredAuthority unsafe.Pointer) CSSM_RETURN {
+func CSSM_TP_ConfirmCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier *SecAsn1Item, CallerAuthCredentials *CSSM_TP_CALLERAUTH_CONTEXT, Responses *CSSM_TP_CONFIRM_RESPONSE, PreferredAuthority *CSSM_TP_AUTHORITY_ID) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_ConfirmCredResult(TPHandle, ReferenceIdentifier, CallerAuthCredentials, Responses, PreferredAuthority)
 	if callErr != nil {
 		panic(callErr)
@@ -6099,12 +6791,12 @@ func CSSM_TP_ConfirmCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier unsa
 	return result
 }
 
-var _cSSM_TP_CrlCreateTemplate func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlFields unsafe.Pointer, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_TP_CrlCreateTemplate func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlFields *CSSM_FIELD, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_TP_CrlCreateTemplateErr error
 
 // TryCSSM_TP_CrlCreateTemplate is like [CSSM_TP_CrlCreateTemplate] but returns an error
 // instead of panicking if CSSM_TP_CrlCreateTemplate is unavailable at run time.
-func TryCSSM_TP_CrlCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlFields unsafe.Pointer, NewCrlTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_CrlCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlFields *CSSM_FIELD, NewCrlTemplate CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_CrlCreateTemplate == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CrlCreateTemplate", "10.0", _cSSM_TP_CrlCreateTemplateErr)
 	}
@@ -6121,7 +6813,7 @@ func TryCSSM_TP_CrlCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HAND
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CrlCreateTemplate
-func CSSM_TP_CrlCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlFields unsafe.Pointer, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_TP_CrlCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, NumberOfFields uint32, CrlFields *CSSM_FIELD, NewCrlTemplate CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CrlCreateTemplate(TPHandle, CLHandle, NumberOfFields, CrlFields, NewCrlTemplate)
 	if callErr != nil {
 		panic(callErr)
@@ -6129,12 +6821,12 @@ func CSSM_TP_CrlCreateTemplate(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE,
 	return result
 }
 
-var _cSSM_TP_CrlSign func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeSigned unsafe.Pointer, SignerCertGroup unsafe.Pointer, SignerVerifyContext unsafe.Pointer, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCrl CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_TP_CrlSign func(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeSigned *CSSM_ENCODED_CRL, SignerCertGroup *CSSM_CERTGROUP, SignerVerifyContext *CSSM_TP_VERIFY_CONTEXT, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCrl CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_TP_CrlSignErr error
 
 // TryCSSM_TP_CrlSign is like [CSSM_TP_CrlSign] but returns an error
 // instead of panicking if CSSM_TP_CrlSign is unavailable at run time.
-func TryCSSM_TP_CrlSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeSigned unsafe.Pointer, SignerCertGroup unsafe.Pointer, SignerVerifyContext unsafe.Pointer, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_CrlSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeSigned *CSSM_ENCODED_CRL, SignerCertGroup *CSSM_CERTGROUP, SignerVerifyContext *CSSM_TP_VERIFY_CONTEXT, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCrl CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_CrlSign == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CrlSign", "10.0", _cSSM_TP_CrlSignErr)
 	}
@@ -6151,7 +6843,7 @@ func TryCSSM_TP_CrlSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHand
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CrlSign
-func CSSM_TP_CrlSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeSigned unsafe.Pointer, SignerCertGroup unsafe.Pointer, SignerVerifyContext unsafe.Pointer, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCrl CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_TP_CrlSign(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, CrlToBeSigned *CSSM_ENCODED_CRL, SignerCertGroup *CSSM_CERTGROUP, SignerVerifyContext *CSSM_TP_VERIFY_CONTEXT, SignerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, SignedCrl CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CrlSign(TPHandle, CLHandle, CCHandle, CrlToBeSigned, SignerCertGroup, SignerVerifyContext, SignerVerifyResult, SignedCrl)
 	if callErr != nil {
 		panic(callErr)
@@ -6164,11 +6856,11 @@ var _cSSM_TP_CrlVerifyErr error
 
 // TryCSSM_TP_CrlVerify is like [CSSM_TP_CrlVerify] but returns an error
 // instead of panicking if CSSM_TP_CrlVerify is unavailable at run time.
-func TryCSSM_TP_CrlVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CrlToBeVerified unsafe.Pointer, SignerCertGroup unsafe.Pointer, VerifyContext unsafe.Pointer, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_CrlVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CrlToBeVerified *CSSM_ENCODED_CRL, SignerCertGroup *CSSM_CERTGROUP, VerifyContext *CSSM_TP_VERIFY_CONTEXT, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_CrlVerifySymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_CrlVerify", "10.0", _cSSM_TP_CrlVerifyErr)
 	}
-	_r1 := appleffi.Call7(_cSSM_TP_CrlVerifySymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CSPHandle), uintptr(CrlToBeVerified), uintptr(SignerCertGroup), uintptr(VerifyContext), uintptr(RevokerVerifyResult))
+	_r1 := appleffi.Call7(_cSSM_TP_CrlVerifySymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CSPHandle), uintptr(unsafe.Pointer(CrlToBeVerified)), uintptr(unsafe.Pointer(SignerCertGroup)), uintptr(unsafe.Pointer(VerifyContext)), uintptr(RevokerVerifyResult))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6182,7 +6874,7 @@ func TryCSSM_TP_CrlVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPH
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_CrlVerify
-func CSSM_TP_CrlVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CrlToBeVerified unsafe.Pointer, SignerCertGroup unsafe.Pointer, VerifyContext unsafe.Pointer, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) CSSM_RETURN {
+func CSSM_TP_CrlVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHandle CSSM_CSP_HANDLE, CrlToBeVerified *CSSM_ENCODED_CRL, SignerCertGroup *CSSM_CERTGROUP, VerifyContext *CSSM_TP_VERIFY_CONTEXT, RevokerVerifyResult CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_CrlVerify(TPHandle, CLHandle, CSPHandle, CrlToBeVerified, SignerCertGroup, VerifyContext, RevokerVerifyResult)
 	if callErr != nil {
 		panic(callErr)
@@ -6190,12 +6882,12 @@ func CSSM_TP_CrlVerify(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CSPHand
 	return result
 }
 
-var _cSSM_TP_FormRequest func(TPHandle CSSM_TP_HANDLE, PreferredAuthority unsafe.Pointer, FormType CSSM_TP_FORM_TYPE, BlankForm CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_TP_FormRequest func(TPHandle CSSM_TP_HANDLE, PreferredAuthority *CSSM_TP_AUTHORITY_ID, FormType CSSM_TP_FORM_TYPE, BlankForm CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_TP_FormRequestErr error
 
 // TryCSSM_TP_FormRequest is like [CSSM_TP_FormRequest] but returns an error
 // instead of panicking if CSSM_TP_FormRequest is unavailable at run time.
-func TryCSSM_TP_FormRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority unsafe.Pointer, FormType CSSM_TP_FORM_TYPE, BlankForm CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_FormRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority *CSSM_TP_AUTHORITY_ID, FormType CSSM_TP_FORM_TYPE, BlankForm CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_FormRequest == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_FormRequest", "10.0", _cSSM_TP_FormRequestErr)
 	}
@@ -6212,7 +6904,7 @@ func TryCSSM_TP_FormRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority unsafe.P
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_FormRequest
-func CSSM_TP_FormRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority unsafe.Pointer, FormType CSSM_TP_FORM_TYPE, BlankForm CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_TP_FormRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority *CSSM_TP_AUTHORITY_ID, FormType CSSM_TP_FORM_TYPE, BlankForm CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_FormRequest(TPHandle, PreferredAuthority, FormType, BlankForm)
 	if callErr != nil {
 		panic(callErr)
@@ -6225,11 +6917,11 @@ var _cSSM_TP_FormSubmitErr error
 
 // TryCSSM_TP_FormSubmit is like [CSSM_TP_FormSubmit] but returns an error
 // instead of panicking if CSSM_TP_FormSubmit is unavailable at run time.
-func TryCSSM_TP_FormSubmit(TPHandle CSSM_TP_HANDLE, FormType CSSM_TP_FORM_TYPE, Form unsafe.Pointer, ClearanceAuthority unsafe.Pointer, RepresentedAuthority unsafe.Pointer, Credentials CSSM_ACCESS_CREDENTIALS_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_FormSubmit(TPHandle CSSM_TP_HANDLE, FormType CSSM_TP_FORM_TYPE, Form *SecAsn1Item, ClearanceAuthority *CSSM_TP_AUTHORITY_ID, RepresentedAuthority *CSSM_TP_AUTHORITY_ID, Credentials CSSM_ACCESS_CREDENTIALS_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_FormSubmitSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_FormSubmit", "10.0", _cSSM_TP_FormSubmitErr)
 	}
-	_r1 := appleffi.Call6(_cSSM_TP_FormSubmitSymbol, uintptr(TPHandle), uintptr(FormType), uintptr(Form), uintptr(ClearanceAuthority), uintptr(RepresentedAuthority), uintptr(Credentials))
+	_r1 := appleffi.Call6(_cSSM_TP_FormSubmitSymbol, uintptr(TPHandle), uintptr(FormType), uintptr(unsafe.Pointer(Form)), uintptr(unsafe.Pointer(ClearanceAuthority)), uintptr(unsafe.Pointer(RepresentedAuthority)), uintptr(Credentials))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6243,7 +6935,7 @@ func TryCSSM_TP_FormSubmit(TPHandle CSSM_TP_HANDLE, FormType CSSM_TP_FORM_TYPE, 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_FormSubmit
-func CSSM_TP_FormSubmit(TPHandle CSSM_TP_HANDLE, FormType CSSM_TP_FORM_TYPE, Form unsafe.Pointer, ClearanceAuthority unsafe.Pointer, RepresentedAuthority unsafe.Pointer, Credentials CSSM_ACCESS_CREDENTIALS_PTR) CSSM_RETURN {
+func CSSM_TP_FormSubmit(TPHandle CSSM_TP_HANDLE, FormType CSSM_TP_FORM_TYPE, Form *SecAsn1Item, ClearanceAuthority *CSSM_TP_AUTHORITY_ID, RepresentedAuthority *CSSM_TP_AUTHORITY_ID, Credentials CSSM_ACCESS_CREDENTIALS_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_FormSubmit(TPHandle, FormType, Form, ClearanceAuthority, RepresentedAuthority, Credentials)
 	if callErr != nil {
 		panic(callErr)
@@ -6256,11 +6948,11 @@ var _cSSM_TP_PassThroughErr error
 
 // TryCSSM_TP_PassThrough is like [CSSM_TP_PassThrough] but returns an error
 // instead of panicking if CSSM_TP_PassThrough is unavailable at run time.
-func TryCSSM_TP_PassThrough(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, DBList unsafe.Pointer, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_TP_PassThrough(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, DBList *CSSM_DL_DB_LIST, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_TP_PassThroughSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_PassThrough", "10.0", _cSSM_TP_PassThroughErr)
 	}
-	_r1 := appleffi.Call7(_cSSM_TP_PassThroughSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CCHandle), uintptr(DBList), uintptr(PassThroughId), uintptr(InputParams), uintptr(OutputParams))
+	_r1 := appleffi.Call7(_cSSM_TP_PassThroughSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(CCHandle), uintptr(unsafe.Pointer(DBList)), uintptr(PassThroughId), uintptr(InputParams), uintptr(OutputParams))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6274,7 +6966,7 @@ func TryCSSM_TP_PassThrough(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CC
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_PassThrough
-func CSSM_TP_PassThrough(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, DBList unsafe.Pointer, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) CSSM_RETURN {
+func CSSM_TP_PassThrough(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, CCHandle CSSM_CC_HANDLE, DBList *CSSM_DL_DB_LIST, PassThroughId uint32, InputParams unsafe.Pointer, OutputParams unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_PassThrough(TPHandle, CLHandle, CCHandle, DBList, PassThroughId, InputParams, OutputParams)
 	if callErr != nil {
 		panic(callErr)
@@ -6287,11 +6979,11 @@ var _cSSM_TP_ReceiveConfirmationErr error
 
 // TryCSSM_TP_ReceiveConfirmation is like [CSSM_TP_ReceiveConfirmation] but returns an error
 // instead of panicking if CSSM_TP_ReceiveConfirmation is unavailable at run time.
-func TryCSSM_TP_ReceiveConfirmation(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier unsafe.Pointer, Responses unsafe.Pointer, ElapsedTime *int32) (CSSM_RETURN, error) {
+func TryCSSM_TP_ReceiveConfirmation(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier *SecAsn1Item, Responses unsafe.Pointer, ElapsedTime *int32) (CSSM_RETURN, error) {
 	if _cSSM_TP_ReceiveConfirmationSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_ReceiveConfirmation", "10.0", _cSSM_TP_ReceiveConfirmationErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_TP_ReceiveConfirmationSymbol, uintptr(TPHandle), uintptr(ReferenceIdentifier), uintptr(Responses), uintptr(unsafe.Pointer(ElapsedTime)))
+	_r1 := appleffi.Call4(_cSSM_TP_ReceiveConfirmationSymbol, uintptr(TPHandle), uintptr(unsafe.Pointer(ReferenceIdentifier)), uintptr(Responses), uintptr(unsafe.Pointer(ElapsedTime)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6305,7 +6997,7 @@ func TryCSSM_TP_ReceiveConfirmation(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_ReceiveConfirmation
-func CSSM_TP_ReceiveConfirmation(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier unsafe.Pointer, Responses unsafe.Pointer, ElapsedTime *int32) CSSM_RETURN {
+func CSSM_TP_ReceiveConfirmation(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier *SecAsn1Item, Responses unsafe.Pointer, ElapsedTime *int32) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_ReceiveConfirmation(TPHandle, ReferenceIdentifier, Responses, ElapsedTime)
 	if callErr != nil {
 		panic(callErr)
@@ -6318,11 +7010,11 @@ var _cSSM_TP_RetrieveCredResultErr error
 
 // TryCSSM_TP_RetrieveCredResult is like [CSSM_TP_RetrieveCredResult] but returns an error
 // instead of panicking if CSSM_TP_RetrieveCredResult is unavailable at run time.
-func TryCSSM_TP_RetrieveCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier unsafe.Pointer, CallerAuthCredentials unsafe.Pointer, EstimatedTime *int32, ConfirmationRequired unsafe.Pointer, RetrieveOutput unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_TP_RetrieveCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier *SecAsn1Item, CallerAuthCredentials *CSSM_TP_CALLERAUTH_CONTEXT, EstimatedTime *int32, ConfirmationRequired unsafe.Pointer, RetrieveOutput unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_TP_RetrieveCredResultSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_RetrieveCredResult", "10.0", _cSSM_TP_RetrieveCredResultErr)
 	}
-	_r1 := appleffi.Call6(_cSSM_TP_RetrieveCredResultSymbol, uintptr(TPHandle), uintptr(ReferenceIdentifier), uintptr(CallerAuthCredentials), uintptr(unsafe.Pointer(EstimatedTime)), uintptr(ConfirmationRequired), uintptr(RetrieveOutput))
+	_r1 := appleffi.Call6(_cSSM_TP_RetrieveCredResultSymbol, uintptr(TPHandle), uintptr(unsafe.Pointer(ReferenceIdentifier)), uintptr(unsafe.Pointer(CallerAuthCredentials)), uintptr(unsafe.Pointer(EstimatedTime)), uintptr(ConfirmationRequired), uintptr(RetrieveOutput))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6336,7 +7028,7 @@ func TryCSSM_TP_RetrieveCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_RetrieveCredResult
-func CSSM_TP_RetrieveCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier unsafe.Pointer, CallerAuthCredentials unsafe.Pointer, EstimatedTime *int32, ConfirmationRequired unsafe.Pointer, RetrieveOutput unsafe.Pointer) CSSM_RETURN {
+func CSSM_TP_RetrieveCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier *SecAsn1Item, CallerAuthCredentials *CSSM_TP_CALLERAUTH_CONTEXT, EstimatedTime *int32, ConfirmationRequired unsafe.Pointer, RetrieveOutput unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_RetrieveCredResult(TPHandle, ReferenceIdentifier, CallerAuthCredentials, EstimatedTime, ConfirmationRequired, RetrieveOutput)
 	if callErr != nil {
 		panic(callErr)
@@ -6344,12 +7036,12 @@ func CSSM_TP_RetrieveCredResult(TPHandle CSSM_TP_HANDLE, ReferenceIdentifier uns
 	return result
 }
 
-var _cSSM_TP_SubmitCredRequest func(TPHandle CSSM_TP_HANDLE, PreferredAuthority unsafe.Pointer, RequestType CSSM_TP_AUTHORITY_REQUEST_TYPE, RequestInput unsafe.Pointer, CallerAuthContext unsafe.Pointer, EstimatedTime *int32, ReferenceIdentifier CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_TP_SubmitCredRequest func(TPHandle CSSM_TP_HANDLE, PreferredAuthority *CSSM_TP_AUTHORITY_ID, RequestType CSSM_TP_AUTHORITY_REQUEST_TYPE, RequestInput *CSSM_TP_REQUEST_SET, CallerAuthContext *CSSM_TP_CALLERAUTH_CONTEXT, EstimatedTime *int32, ReferenceIdentifier CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_TP_SubmitCredRequestErr error
 
 // TryCSSM_TP_SubmitCredRequest is like [CSSM_TP_SubmitCredRequest] but returns an error
 // instead of panicking if CSSM_TP_SubmitCredRequest is unavailable at run time.
-func TryCSSM_TP_SubmitCredRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority unsafe.Pointer, RequestType CSSM_TP_AUTHORITY_REQUEST_TYPE, RequestInput unsafe.Pointer, CallerAuthContext unsafe.Pointer, EstimatedTime *int32, ReferenceIdentifier CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_TP_SubmitCredRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority *CSSM_TP_AUTHORITY_ID, RequestType CSSM_TP_AUTHORITY_REQUEST_TYPE, RequestInput *CSSM_TP_REQUEST_SET, CallerAuthContext *CSSM_TP_CALLERAUTH_CONTEXT, EstimatedTime *int32, ReferenceIdentifier CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_TP_SubmitCredRequest == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_SubmitCredRequest", "10.0", _cSSM_TP_SubmitCredRequestErr)
 	}
@@ -6366,7 +7058,7 @@ func TryCSSM_TP_SubmitCredRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority un
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_SubmitCredRequest
-func CSSM_TP_SubmitCredRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority unsafe.Pointer, RequestType CSSM_TP_AUTHORITY_REQUEST_TYPE, RequestInput unsafe.Pointer, CallerAuthContext unsafe.Pointer, EstimatedTime *int32, ReferenceIdentifier CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_TP_SubmitCredRequest(TPHandle CSSM_TP_HANDLE, PreferredAuthority *CSSM_TP_AUTHORITY_ID, RequestType CSSM_TP_AUTHORITY_REQUEST_TYPE, RequestInput *CSSM_TP_REQUEST_SET, CallerAuthContext *CSSM_TP_CALLERAUTH_CONTEXT, EstimatedTime *int32, ReferenceIdentifier CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_SubmitCredRequest(TPHandle, PreferredAuthority, RequestType, RequestInput, CallerAuthContext, EstimatedTime, ReferenceIdentifier)
 	if callErr != nil {
 		panic(callErr)
@@ -6379,11 +7071,11 @@ var _cSSM_TP_TupleGroupToCertGroupErr error
 
 // TryCSSM_TP_TupleGroupToCertGroup is like [CSSM_TP_TupleGroupToCertGroup] but returns an error
 // instead of panicking if CSSM_TP_TupleGroupToCertGroup is unavailable at run time.
-func TryCSSM_TP_TupleGroupToCertGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, TupleGroup unsafe.Pointer, CertTemplates unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_TP_TupleGroupToCertGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, TupleGroup *CSSM_TUPLEGROUP, CertTemplates unsafe.Pointer) (CSSM_RETURN, error) {
 	if _cSSM_TP_TupleGroupToCertGroupSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_TP_TupleGroupToCertGroup", "10.0", _cSSM_TP_TupleGroupToCertGroupErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_TP_TupleGroupToCertGroupSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(TupleGroup), uintptr(CertTemplates))
+	_r1 := appleffi.Call4(_cSSM_TP_TupleGroupToCertGroupSymbol, uintptr(TPHandle), uintptr(CLHandle), uintptr(unsafe.Pointer(TupleGroup)), uintptr(CertTemplates))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6397,7 +7089,7 @@ func TryCSSM_TP_TupleGroupToCertGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_TP_TupleGroupToCertGroup
-func CSSM_TP_TupleGroupToCertGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, TupleGroup unsafe.Pointer, CertTemplates unsafe.Pointer) CSSM_RETURN {
+func CSSM_TP_TupleGroupToCertGroup(TPHandle CSSM_TP_HANDLE, CLHandle CSSM_CL_HANDLE, TupleGroup *CSSM_TUPLEGROUP, CertTemplates unsafe.Pointer) CSSM_RETURN {
 	result, callErr := TryCSSM_TP_TupleGroupToCertGroup(TPHandle, CLHandle, TupleGroup, CertTemplates)
 	if callErr != nil {
 		panic(callErr)
@@ -6441,11 +7133,11 @@ var _cSSM_UnintroduceErr error
 
 // TryCSSM_Unintroduce is like [CSSM_Unintroduce] but returns an error
 // instead of panicking if CSSM_Unintroduce is unavailable at run time.
-func TryCSSM_Unintroduce(ModuleID unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_Unintroduce(ModuleID *CSSM_GUID) (CSSM_RETURN, error) {
 	if _cSSM_UnintroduceSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_Unintroduce", "10.0", _cSSM_UnintroduceErr)
 	}
-	_r1 := appleffi.Call1(_cSSM_UnintroduceSymbol, uintptr(ModuleID))
+	_r1 := appleffi.Call1(_cSSM_UnintroduceSymbol, uintptr(unsafe.Pointer(ModuleID)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6459,7 +7151,7 @@ func TryCSSM_Unintroduce(ModuleID unsafe.Pointer) (CSSM_RETURN, error) {
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_Unintroduce
-func CSSM_Unintroduce(ModuleID unsafe.Pointer) CSSM_RETURN {
+func CSSM_Unintroduce(ModuleID *CSSM_GUID) CSSM_RETURN {
 	result, callErr := TryCSSM_Unintroduce(ModuleID)
 	if callErr != nil {
 		panic(callErr)
@@ -6467,12 +7159,12 @@ func CSSM_Unintroduce(ModuleID unsafe.Pointer) CSSM_RETURN {
 	return result
 }
 
-var _cSSM_UnwrapKey func(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey unsafe.Pointer, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR) CSSM_RETURN
+var _cSSM_UnwrapKey func(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey *CSSM_WRAP_KEY, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR) CSSM_RETURN
 var _cSSM_UnwrapKeyErr error
 
 // TryCSSM_UnwrapKey is like [CSSM_UnwrapKey] but returns an error
 // instead of panicking if CSSM_UnwrapKey is unavailable at run time.
-func TryCSSM_UnwrapKey(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey unsafe.Pointer, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR) (CSSM_RETURN, error) {
+func TryCSSM_UnwrapKey(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey *CSSM_WRAP_KEY, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR) (CSSM_RETURN, error) {
 	if _cSSM_UnwrapKey == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_UnwrapKey", "10.0", _cSSM_UnwrapKeyErr)
 	}
@@ -6489,7 +7181,7 @@ func TryCSSM_UnwrapKey(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, Wrappe
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_UnwrapKey
-func CSSM_UnwrapKey(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey unsafe.Pointer, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR) CSSM_RETURN {
+func CSSM_UnwrapKey(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey *CSSM_WRAP_KEY, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_UnwrapKey(CCHandle, PublicKey, WrappedKey, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, UnwrappedKey, DescriptiveData)
 	if callErr != nil {
 		panic(callErr)
@@ -6497,12 +7189,12 @@ func CSSM_UnwrapKey(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKe
 	return result
 }
 
-var _cSSM_UnwrapKeyP func(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey unsafe.Pointer, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN
+var _cSSM_UnwrapKeyP func(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey *CSSM_WRAP_KEY, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN
 var _cSSM_UnwrapKeyPErr error
 
 // TryCSSM_UnwrapKeyP is like [CSSM_UnwrapKeyP] but returns an error
 // instead of panicking if CSSM_UnwrapKeyP is unavailable at run time.
-func TryCSSM_UnwrapKeyP(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey unsafe.Pointer, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
+func TryCSSM_UnwrapKeyP(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey *CSSM_WRAP_KEY, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
 	if _cSSM_UnwrapKeyP == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_UnwrapKeyP", "10.0", _cSSM_UnwrapKeyPErr)
 	}
@@ -6519,7 +7211,7 @@ func TryCSSM_UnwrapKeyP(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, Wrapp
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_UnwrapKeyP
-func CSSM_UnwrapKeyP(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey unsafe.Pointer, KeyUsage uint32, KeyAttr uint32, KeyLabel unsafe.Pointer, CredAndAclEntry unsafe.Pointer, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
+func CSSM_UnwrapKeyP(CCHandle CSSM_CC_HANDLE, PublicKey unsafe.Pointer, WrappedKey *CSSM_WRAP_KEY, KeyUsage uint32, KeyAttr uint32, KeyLabel *SecAsn1Item, CredAndAclEntry *CSSM_RESOURCE_CONTROL_CONTEXT, UnwrappedKey unsafe.Pointer, DescriptiveData CSSM_DATA_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
 	result, callErr := TryCSSM_UnwrapKeyP(CCHandle, PublicKey, WrappedKey, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, UnwrappedKey, DescriptiveData, Privilege)
 	if callErr != nil {
 		panic(callErr)
@@ -6532,11 +7224,11 @@ var _cSSM_UpdateContextAttributesErr error
 
 // TryCSSM_UpdateContextAttributes is like [CSSM_UpdateContextAttributes] but returns an error
 // instead of panicking if CSSM_UpdateContextAttributes is unavailable at run time.
-func TryCSSM_UpdateContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes uint32, ContextAttributes unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_UpdateContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes uint32, ContextAttributes *CSSM_CONTEXT_ATTRIBUTE) (CSSM_RETURN, error) {
 	if _cSSM_UpdateContextAttributesSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_UpdateContextAttributes", "10.0", _cSSM_UpdateContextAttributesErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_UpdateContextAttributesSymbol, uintptr(CCHandle), uintptr(NumberOfAttributes), uintptr(ContextAttributes))
+	_r1 := appleffi.Call3(_cSSM_UpdateContextAttributesSymbol, uintptr(CCHandle), uintptr(NumberOfAttributes), uintptr(unsafe.Pointer(ContextAttributes)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6550,7 +7242,7 @@ func TryCSSM_UpdateContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_UpdateContextAttributes
-func CSSM_UpdateContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes uint32, ContextAttributes unsafe.Pointer) CSSM_RETURN {
+func CSSM_UpdateContextAttributes(CCHandle CSSM_CC_HANDLE, NumberOfAttributes uint32, ContextAttributes *CSSM_CONTEXT_ATTRIBUTE) CSSM_RETURN {
 	result, callErr := TryCSSM_UpdateContextAttributes(CCHandle, NumberOfAttributes, ContextAttributes)
 	if callErr != nil {
 		panic(callErr)
@@ -6563,11 +7255,11 @@ var _cSSM_VerifyDataErr error
 
 // TryCSSM_VerifyData is like [CSSM_VerifyData] but returns an error
 // instead of panicking if CSSM_VerifyData is unavailable at run time.
-func TryCSSM_VerifyData(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_VerifyData(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature *SecAsn1Item) (CSSM_RETURN, error) {
 	if _cSSM_VerifyDataSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_VerifyData", "10.0", _cSSM_VerifyDataErr)
 	}
-	_r1 := appleffi.Call5(_cSSM_VerifyDataSymbol, uintptr(CCHandle), uintptr(DataBufs), uintptr(DataBufCount), uintptr(DigestAlgorithm), uintptr(Signature))
+	_r1 := appleffi.Call5(_cSSM_VerifyDataSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(DataBufs)), uintptr(DataBufCount), uintptr(DigestAlgorithm), uintptr(unsafe.Pointer(Signature)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6581,7 +7273,7 @@ func TryCSSM_VerifyData(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBu
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_VerifyData
-func CSSM_VerifyData(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature unsafe.Pointer) CSSM_RETURN {
+func CSSM_VerifyData(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, DigestAlgorithm CSSM_ALGORITHMS, Signature *SecAsn1Item) CSSM_RETURN {
 	result, callErr := TryCSSM_VerifyData(CCHandle, DataBufs, DataBufCount, DigestAlgorithm, Signature)
 	if callErr != nil {
 		panic(callErr)
@@ -6594,11 +7286,11 @@ var _cSSM_VerifyDataFinalErr error
 
 // TryCSSM_VerifyDataFinal is like [CSSM_VerifyDataFinal] but returns an error
 // instead of panicking if CSSM_VerifyDataFinal is unavailable at run time.
-func TryCSSM_VerifyDataFinal(CCHandle CSSM_CC_HANDLE, Signature unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_VerifyDataFinal(CCHandle CSSM_CC_HANDLE, Signature *SecAsn1Item) (CSSM_RETURN, error) {
 	if _cSSM_VerifyDataFinalSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_VerifyDataFinal", "10.0", _cSSM_VerifyDataFinalErr)
 	}
-	_r1 := appleffi.Call2(_cSSM_VerifyDataFinalSymbol, uintptr(CCHandle), uintptr(Signature))
+	_r1 := appleffi.Call2(_cSSM_VerifyDataFinalSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(Signature)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6612,7 +7304,7 @@ func TryCSSM_VerifyDataFinal(CCHandle CSSM_CC_HANDLE, Signature unsafe.Pointer) 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_VerifyDataFinal
-func CSSM_VerifyDataFinal(CCHandle CSSM_CC_HANDLE, Signature unsafe.Pointer) CSSM_RETURN {
+func CSSM_VerifyDataFinal(CCHandle CSSM_CC_HANDLE, Signature *SecAsn1Item) CSSM_RETURN {
 	result, callErr := TryCSSM_VerifyDataFinal(CCHandle, Signature)
 	if callErr != nil {
 		panic(callErr)
@@ -6656,11 +7348,11 @@ var _cSSM_VerifyDataUpdateErr error
 
 // TryCSSM_VerifyDataUpdate is like [CSSM_VerifyDataUpdate] but returns an error
 // instead of panicking if CSSM_VerifyDataUpdate is unavailable at run time.
-func TryCSSM_VerifyDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) (CSSM_RETURN, error) {
+func TryCSSM_VerifyDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) (CSSM_RETURN, error) {
 	if _cSSM_VerifyDataUpdateSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_VerifyDataUpdate", "10.0", _cSSM_VerifyDataUpdateErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_VerifyDataUpdateSymbol, uintptr(CCHandle), uintptr(DataBufs), uintptr(DataBufCount))
+	_r1 := appleffi.Call3(_cSSM_VerifyDataUpdateSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(DataBufs)), uintptr(DataBufCount))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6674,7 +7366,7 @@ func TryCSSM_VerifyDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_VerifyDataUpdate
-func CSSM_VerifyDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) CSSM_RETURN {
+func CSSM_VerifyDataUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) CSSM_RETURN {
 	result, callErr := TryCSSM_VerifyDataUpdate(CCHandle, DataBufs, DataBufCount)
 	if callErr != nil {
 		panic(callErr)
@@ -6687,11 +7379,11 @@ var _cSSM_VerifyDeviceErr error
 
 // TryCSSM_VerifyDevice is like [CSSM_VerifyDevice] but returns an error
 // instead of panicking if CSSM_VerifyDevice is unavailable at run time.
-func TryCSSM_VerifyDevice(CSPHandle CSSM_CSP_HANDLE, DeviceCert unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_VerifyDevice(CSPHandle CSSM_CSP_HANDLE, DeviceCert *SecAsn1Item) (CSSM_RETURN, error) {
 	if _cSSM_VerifyDeviceSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_VerifyDevice", "10.0", _cSSM_VerifyDeviceErr)
 	}
-	_r1 := appleffi.Call2(_cSSM_VerifyDeviceSymbol, uintptr(CSPHandle), uintptr(DeviceCert))
+	_r1 := appleffi.Call2(_cSSM_VerifyDeviceSymbol, uintptr(CSPHandle), uintptr(unsafe.Pointer(DeviceCert)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6705,7 +7397,7 @@ func TryCSSM_VerifyDevice(CSPHandle CSSM_CSP_HANDLE, DeviceCert unsafe.Pointer) 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_VerifyDevice
-func CSSM_VerifyDevice(CSPHandle CSSM_CSP_HANDLE, DeviceCert unsafe.Pointer) CSSM_RETURN {
+func CSSM_VerifyDevice(CSPHandle CSSM_CSP_HANDLE, DeviceCert *SecAsn1Item) CSSM_RETURN {
 	result, callErr := TryCSSM_VerifyDevice(CSPHandle, DeviceCert)
 	if callErr != nil {
 		panic(callErr)
@@ -6718,11 +7410,11 @@ var _cSSM_VerifyMacErr error
 
 // TryCSSM_VerifyMac is like [CSSM_VerifyMac] but returns an error
 // instead of panicking if CSSM_VerifyMac is unavailable at run time.
-func TryCSSM_VerifyMac(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, Mac unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_VerifyMac(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, Mac *SecAsn1Item) (CSSM_RETURN, error) {
 	if _cSSM_VerifyMacSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_VerifyMac", "10.0", _cSSM_VerifyMacErr)
 	}
-	_r1 := appleffi.Call4(_cSSM_VerifyMacSymbol, uintptr(CCHandle), uintptr(DataBufs), uintptr(DataBufCount), uintptr(Mac))
+	_r1 := appleffi.Call4(_cSSM_VerifyMacSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(DataBufs)), uintptr(DataBufCount), uintptr(unsafe.Pointer(Mac)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6736,7 +7428,7 @@ func TryCSSM_VerifyMac(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBuf
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_VerifyMac
-func CSSM_VerifyMac(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32, Mac unsafe.Pointer) CSSM_RETURN {
+func CSSM_VerifyMac(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32, Mac *SecAsn1Item) CSSM_RETURN {
 	result, callErr := TryCSSM_VerifyMac(CCHandle, DataBufs, DataBufCount, Mac)
 	if callErr != nil {
 		panic(callErr)
@@ -6749,11 +7441,11 @@ var _cSSM_VerifyMacFinalErr error
 
 // TryCSSM_VerifyMacFinal is like [CSSM_VerifyMacFinal] but returns an error
 // instead of panicking if CSSM_VerifyMacFinal is unavailable at run time.
-func TryCSSM_VerifyMacFinal(CCHandle CSSM_CC_HANDLE, Mac unsafe.Pointer) (CSSM_RETURN, error) {
+func TryCSSM_VerifyMacFinal(CCHandle CSSM_CC_HANDLE, Mac *SecAsn1Item) (CSSM_RETURN, error) {
 	if _cSSM_VerifyMacFinalSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_VerifyMacFinal", "10.0", _cSSM_VerifyMacFinalErr)
 	}
-	_r1 := appleffi.Call2(_cSSM_VerifyMacFinalSymbol, uintptr(CCHandle), uintptr(Mac))
+	_r1 := appleffi.Call2(_cSSM_VerifyMacFinalSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(Mac)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6767,7 +7459,7 @@ func TryCSSM_VerifyMacFinal(CCHandle CSSM_CC_HANDLE, Mac unsafe.Pointer) (CSSM_R
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_VerifyMacFinal
-func CSSM_VerifyMacFinal(CCHandle CSSM_CC_HANDLE, Mac unsafe.Pointer) CSSM_RETURN {
+func CSSM_VerifyMacFinal(CCHandle CSSM_CC_HANDLE, Mac *SecAsn1Item) CSSM_RETURN {
 	result, callErr := TryCSSM_VerifyMacFinal(CCHandle, Mac)
 	if callErr != nil {
 		panic(callErr)
@@ -6811,11 +7503,11 @@ var _cSSM_VerifyMacUpdateErr error
 
 // TryCSSM_VerifyMacUpdate is like [CSSM_VerifyMacUpdate] but returns an error
 // instead of panicking if CSSM_VerifyMacUpdate is unavailable at run time.
-func TryCSSM_VerifyMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) (CSSM_RETURN, error) {
+func TryCSSM_VerifyMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) (CSSM_RETURN, error) {
 	if _cSSM_VerifyMacUpdateSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_VerifyMacUpdate", "10.0", _cSSM_VerifyMacUpdateErr)
 	}
-	_r1 := appleffi.Call3(_cSSM_VerifyMacUpdateSymbol, uintptr(CCHandle), uintptr(DataBufs), uintptr(DataBufCount))
+	_r1 := appleffi.Call3(_cSSM_VerifyMacUpdateSymbol, uintptr(CCHandle), uintptr(unsafe.Pointer(DataBufs)), uintptr(DataBufCount))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6829,7 +7521,7 @@ func TryCSSM_VerifyMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, D
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_VerifyMacUpdate
-func CSSM_VerifyMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, DataBufCount uint32) CSSM_RETURN {
+func CSSM_VerifyMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs *SecAsn1Item, DataBufCount uint32) CSSM_RETURN {
 	result, callErr := TryCSSM_VerifyMacUpdate(CCHandle, DataBufs, DataBufCount)
 	if callErr != nil {
 		panic(callErr)
@@ -6837,12 +7529,12 @@ func CSSM_VerifyMacUpdate(CCHandle CSSM_CC_HANDLE, DataBufs unsafe.Pointer, Data
 	return result
 }
 
-var _cSSM_WrapKey func(CCHandle CSSM_CC_HANDLE, AccessCred unsafe.Pointer, Key unsafe.Pointer, DescriptiveData unsafe.Pointer, WrappedKey CSSM_WRAP_KEY_PTR) CSSM_RETURN
+var _cSSM_WrapKey func(CCHandle CSSM_CC_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, DescriptiveData *SecAsn1Item, WrappedKey CSSM_WRAP_KEY_PTR) CSSM_RETURN
 var _cSSM_WrapKeyErr error
 
 // TryCSSM_WrapKey is like [CSSM_WrapKey] but returns an error
 // instead of panicking if CSSM_WrapKey is unavailable at run time.
-func TryCSSM_WrapKey(CCHandle CSSM_CC_HANDLE, AccessCred unsafe.Pointer, Key unsafe.Pointer, DescriptiveData unsafe.Pointer, WrappedKey CSSM_WRAP_KEY_PTR) (CSSM_RETURN, error) {
+func TryCSSM_WrapKey(CCHandle CSSM_CC_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, DescriptiveData *SecAsn1Item, WrappedKey CSSM_WRAP_KEY_PTR) (CSSM_RETURN, error) {
 	if _cSSM_WrapKey == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_WrapKey", "10.0", _cSSM_WrapKeyErr)
 	}
@@ -6859,7 +7551,7 @@ func TryCSSM_WrapKey(CCHandle CSSM_CC_HANDLE, AccessCred unsafe.Pointer, Key uns
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_WrapKey
-func CSSM_WrapKey(CCHandle CSSM_CC_HANDLE, AccessCred unsafe.Pointer, Key unsafe.Pointer, DescriptiveData unsafe.Pointer, WrappedKey CSSM_WRAP_KEY_PTR) CSSM_RETURN {
+func CSSM_WrapKey(CCHandle CSSM_CC_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, DescriptiveData *SecAsn1Item, WrappedKey CSSM_WRAP_KEY_PTR) CSSM_RETURN {
 	result, callErr := TryCSSM_WrapKey(CCHandle, AccessCred, Key, DescriptiveData, WrappedKey)
 	if callErr != nil {
 		panic(callErr)
@@ -6867,12 +7559,12 @@ func CSSM_WrapKey(CCHandle CSSM_CC_HANDLE, AccessCred unsafe.Pointer, Key unsafe
 	return result
 }
 
-var _cSSM_WrapKeyP func(CCHandle CSSM_CC_HANDLE, AccessCred unsafe.Pointer, Key unsafe.Pointer, DescriptiveData unsafe.Pointer, WrappedKey CSSM_WRAP_KEY_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN
+var _cSSM_WrapKeyP func(CCHandle CSSM_CC_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, DescriptiveData *SecAsn1Item, WrappedKey CSSM_WRAP_KEY_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN
 var _cSSM_WrapKeyPErr error
 
 // TryCSSM_WrapKeyP is like [CSSM_WrapKeyP] but returns an error
 // instead of panicking if CSSM_WrapKeyP is unavailable at run time.
-func TryCSSM_WrapKeyP(CCHandle CSSM_CC_HANDLE, AccessCred unsafe.Pointer, Key unsafe.Pointer, DescriptiveData unsafe.Pointer, WrappedKey CSSM_WRAP_KEY_PTR, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
+func TryCSSM_WrapKeyP(CCHandle CSSM_CC_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, DescriptiveData *SecAsn1Item, WrappedKey CSSM_WRAP_KEY_PTR, Privilege CSSM_PRIVILEGE) (CSSM_RETURN, error) {
 	if _cSSM_WrapKeyP == nil {
 		return *new(CSSM_RETURN), symbolCallError("CSSM_WrapKeyP", "10.0", _cSSM_WrapKeyPErr)
 	}
@@ -6889,7 +7581,7 @@ func TryCSSM_WrapKeyP(CCHandle CSSM_CC_HANDLE, AccessCred unsafe.Pointer, Key un
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/CSSM_WrapKeyP
-func CSSM_WrapKeyP(CCHandle CSSM_CC_HANDLE, AccessCred unsafe.Pointer, Key unsafe.Pointer, DescriptiveData unsafe.Pointer, WrappedKey CSSM_WRAP_KEY_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
+func CSSM_WrapKeyP(CCHandle CSSM_CC_HANDLE, AccessCred *CSSM_ACCESS_CREDENTIALS, Key unsafe.Pointer, DescriptiveData *SecAsn1Item, WrappedKey CSSM_WRAP_KEY_PTR, Privilege CSSM_PRIVILEGE) CSSM_RETURN {
 	result, callErr := TryCSSM_WrapKeyP(CCHandle, AccessCred, Key, DescriptiveData, WrappedKey, Privilege)
 	if callErr != nil {
 		panic(callErr)
@@ -6902,11 +7594,11 @@ var _mDS_InitializeErr error
 
 // TryMDS_Initialize is like [MDS_Initialize] but returns an error
 // instead of panicking if MDS_Initialize is unavailable at run time.
-func TryMDS_Initialize(pCallerGuid unsafe.Pointer, pMemoryFunctions unsafe.Pointer, pDlFunctions unsafe.Pointer, hMds *MDS_HANDLE) (CSSM_RETURN, error) {
+func TryMDS_Initialize(pCallerGuid *CSSM_GUID, pMemoryFunctions *CSSM_MEMORY_FUNCS, pDlFunctions unsafe.Pointer, hMds *MDS_HANDLE) (CSSM_RETURN, error) {
 	if _mDS_InitializeSymbol == 0 {
 		return *new(CSSM_RETURN), symbolCallError("MDS_Initialize", "10.0", _mDS_InitializeErr)
 	}
-	_r1 := appleffi.Call4(_mDS_InitializeSymbol, uintptr(pCallerGuid), uintptr(pMemoryFunctions), uintptr(pDlFunctions), uintptr(unsafe.Pointer(hMds)))
+	_r1 := appleffi.Call4(_mDS_InitializeSymbol, uintptr(unsafe.Pointer(pCallerGuid)), uintptr(unsafe.Pointer(pMemoryFunctions)), uintptr(pDlFunctions), uintptr(unsafe.Pointer(hMds)))
 	return CSSM_RETURN(_r1), nil
 }
 
@@ -6920,7 +7612,7 @@ func TryMDS_Initialize(pCallerGuid unsafe.Pointer, pMemoryFunctions unsafe.Point
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/MDS_Initialize
-func MDS_Initialize(pCallerGuid unsafe.Pointer, pMemoryFunctions unsafe.Pointer, pDlFunctions unsafe.Pointer, hMds *MDS_HANDLE) CSSM_RETURN {
+func MDS_Initialize(pCallerGuid *CSSM_GUID, pMemoryFunctions *CSSM_MEMORY_FUNCS, pDlFunctions unsafe.Pointer, hMds *MDS_HANDLE) CSSM_RETURN {
 	result, callErr := TryMDS_Initialize(pCallerGuid, pMemoryFunctions, pDlFunctions, hMds)
 	if callErr != nil {
 		panic(callErr)
@@ -8507,17 +9199,16 @@ func SSLSetCertificate(context SSLContextRef, certRefs corefoundation.CFArrayRef
 	return result
 }
 
-var _sSLSetCertificateAuthoritiesSymbol uintptr
+var _sSLSetCertificateAuthorities func(context SSLContextRef, certificateOrArray corefoundation.CFTypeRef, replaceExisting bool) int32
 var _sSLSetCertificateAuthoritiesErr error
 
 // TrySSLSetCertificateAuthorities is like [SSLSetCertificateAuthorities] but returns an error
 // instead of panicking if SSLSetCertificateAuthorities is unavailable at run time.
 func TrySSLSetCertificateAuthorities(context SSLContextRef, certificateOrArray corefoundation.CFTypeRef, replaceExisting bool) (int32, error) {
-	if _sSLSetCertificateAuthoritiesSymbol == 0 {
+	if _sSLSetCertificateAuthorities == nil {
 		return 0, symbolCallError("SSLSetCertificateAuthorities", "10.5", _sSLSetCertificateAuthoritiesErr)
 	}
-	_r1 := appleffi.Call3(_sSLSetCertificateAuthoritiesSymbol, uintptr(context), uintptr(certificateOrArray), ffiBoolToUintptr(replaceExisting))
-	return int32(_r1), nil
+	return _sSLSetCertificateAuthorities(context, certificateOrArray, replaceExisting), nil
 }
 
 // SSLSetCertificateAuthorities adds one or more certificates to a server’s list of certification authorities (CAs) acceptable for client authentication.
@@ -9346,11 +10037,11 @@ var _secACLCreateFromSimpleContentsErr error
 
 // TrySecACLCreateFromSimpleContents is like [SecACLCreateFromSimpleContents] but returns an error
 // instead of panicking if SecACLCreateFromSimpleContents is unavailable at run time.
-func TrySecACLCreateFromSimpleContents(access SecAccessRef, applicationList corefoundation.CFArrayRef, description corefoundation.CFStringRef, promptSelector unsafe.Pointer, newAcl *SecACLRef) (int32, error) {
+func TrySecACLCreateFromSimpleContents(access SecAccessRef, applicationList corefoundation.CFArrayRef, description corefoundation.CFStringRef, promptSelector *CSSM_ACL_KEYCHAIN_PROMPT_SELECTOR, newAcl *SecACLRef) (int32, error) {
 	if _secACLCreateFromSimpleContentsSymbol == 0 {
 		return 0, symbolCallError("SecACLCreateFromSimpleContents", "10.0", _secACLCreateFromSimpleContentsErr)
 	}
-	_r1 := appleffi.Call5(_secACLCreateFromSimpleContentsSymbol, uintptr(access), uintptr(applicationList), uintptr(description), uintptr(promptSelector), uintptr(unsafe.Pointer(newAcl)))
+	_r1 := appleffi.Call5(_secACLCreateFromSimpleContentsSymbol, uintptr(access), uintptr(applicationList), uintptr(description), uintptr(unsafe.Pointer(promptSelector)), uintptr(unsafe.Pointer(newAcl)))
 	return int32(_r1), nil
 }
 
@@ -9364,7 +10055,7 @@ func TrySecACLCreateFromSimpleContents(access SecAccessRef, applicationList core
 // Deprecated: Deprecated since macOS 10.7. Use [SecACLCreateWithSimpleContents(_:_:_:_:_:)](<https://developer.apple.com/documentation/Security/SecACLCreateWithSimpleContents(_:_:_:_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/Security/SecACLCreateFromSimpleContents
-func SecACLCreateFromSimpleContents(access SecAccessRef, applicationList corefoundation.CFArrayRef, description corefoundation.CFStringRef, promptSelector unsafe.Pointer, newAcl *SecACLRef) int32 {
+func SecACLCreateFromSimpleContents(access SecAccessRef, applicationList corefoundation.CFArrayRef, description corefoundation.CFStringRef, promptSelector *CSSM_ACL_KEYCHAIN_PROMPT_SELECTOR, newAcl *SecACLRef) int32 {
 	result, callErr := TrySecACLCreateFromSimpleContents(access, applicationList, description, promptSelector, newAcl)
 	if callErr != nil {
 		panic(callErr)
@@ -9563,11 +10254,11 @@ var _secACLSetSimpleContentsErr error
 
 // TrySecACLSetSimpleContents is like [SecACLSetSimpleContents] but returns an error
 // instead of panicking if SecACLSetSimpleContents is unavailable at run time.
-func TrySecACLSetSimpleContents(acl SecACLRef, applicationList corefoundation.CFArrayRef, description corefoundation.CFStringRef, promptSelector unsafe.Pointer) (int32, error) {
+func TrySecACLSetSimpleContents(acl SecACLRef, applicationList corefoundation.CFArrayRef, description corefoundation.CFStringRef, promptSelector *CSSM_ACL_KEYCHAIN_PROMPT_SELECTOR) (int32, error) {
 	if _secACLSetSimpleContentsSymbol == 0 {
 		return 0, symbolCallError("SecACLSetSimpleContents", "10.0", _secACLSetSimpleContentsErr)
 	}
-	_r1 := appleffi.Call4(_secACLSetSimpleContentsSymbol, uintptr(acl), uintptr(applicationList), uintptr(description), uintptr(promptSelector))
+	_r1 := appleffi.Call4(_secACLSetSimpleContentsSymbol, uintptr(acl), uintptr(applicationList), uintptr(description), uintptr(unsafe.Pointer(promptSelector)))
 	return int32(_r1), nil
 }
 
@@ -9581,7 +10272,7 @@ func TrySecACLSetSimpleContents(acl SecACLRef, applicationList corefoundation.CF
 // Deprecated: Deprecated since macOS 10.7. Use [SecACLSetContents(_:_:_:_:)](<https://developer.apple.com/documentation/Security/SecACLSetContents(_:_:_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/Security/SecACLSetSimpleContents
-func SecACLSetSimpleContents(acl SecACLRef, applicationList corefoundation.CFArrayRef, description corefoundation.CFStringRef, promptSelector unsafe.Pointer) int32 {
+func SecACLSetSimpleContents(acl SecACLRef, applicationList corefoundation.CFArrayRef, description corefoundation.CFStringRef, promptSelector *CSSM_ACL_KEYCHAIN_PROMPT_SELECTOR) int32 {
 	result, callErr := TrySecACLSetSimpleContents(acl, applicationList, description, promptSelector)
 	if callErr != nil {
 		panic(callErr)
@@ -9620,17 +10311,16 @@ func SecACLUpdateAuthorizations(acl SecACLRef, authorizations corefoundation.CFA
 	return result
 }
 
-var _secAccessControlCreateWithFlagsSymbol uintptr
+var _secAccessControlCreateWithFlags func(allocator corefoundation.CFAllocatorRef, protection corefoundation.CFTypeRef, flags uint64, err *corefoundation.CFErrorRef) SecAccessControlRef
 var _secAccessControlCreateWithFlagsErr error
 
 // TrySecAccessControlCreateWithFlags is like [SecAccessControlCreateWithFlags] but returns an error
 // instead of panicking if SecAccessControlCreateWithFlags is unavailable at run time.
 func TrySecAccessControlCreateWithFlags(allocator corefoundation.CFAllocatorRef, protection corefoundation.CFTypeRef, flags uint64, err *corefoundation.CFErrorRef) (SecAccessControlRef, error) {
-	if _secAccessControlCreateWithFlagsSymbol == 0 {
+	if _secAccessControlCreateWithFlags == nil {
 		return *new(SecAccessControlRef), symbolCallError("SecAccessControlCreateWithFlags", "10.10", _secAccessControlCreateWithFlagsErr)
 	}
-	_r1 := appleffi.Call4(_secAccessControlCreateWithFlagsSymbol, uintptr(allocator), uintptr(protection), uintptr(flags), uintptr(unsafe.Pointer(err)))
-	return SecAccessControlRef(_r1), nil
+	return _secAccessControlCreateWithFlags(allocator, protection, flags, err), nil
 }
 
 // SecAccessControlCreateWithFlags creates a new access control object with the specified protection type and flags.
@@ -9709,17 +10399,16 @@ func SecAccessCopyACLList(accessRef SecAccessRef, aclList *corefoundation.CFArra
 	return result
 }
 
-var _secAccessCopyMatchingACLListSymbol uintptr
+var _secAccessCopyMatchingACLList func(accessRef SecAccessRef, authorizationTag corefoundation.CFTypeRef) corefoundation.CFArrayRef
 var _secAccessCopyMatchingACLListErr error
 
 // TrySecAccessCopyMatchingACLList is like [SecAccessCopyMatchingACLList] but returns an error
 // instead of panicking if SecAccessCopyMatchingACLList is unavailable at run time.
 func TrySecAccessCopyMatchingACLList(accessRef SecAccessRef, authorizationTag corefoundation.CFTypeRef) (corefoundation.CFArrayRef, error) {
-	if _secAccessCopyMatchingACLListSymbol == 0 {
+	if _secAccessCopyMatchingACLList == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SecAccessCopyMatchingACLList", "10.7", _secAccessCopyMatchingACLListErr)
 	}
-	_r1 := appleffi.Call2(_secAccessCopyMatchingACLListSymbol, uintptr(accessRef), uintptr(authorizationTag))
-	return corefoundation.CFArrayRef(_r1), nil
+	return _secAccessCopyMatchingACLList(accessRef, authorizationTag), nil
 }
 
 // SecAccessCopyMatchingACLList retrieves selected ACL entries from a given access instance.
@@ -9838,11 +10527,11 @@ var _secAccessCreateFromOwnerAndACLErr error
 
 // TrySecAccessCreateFromOwnerAndACL is like [SecAccessCreateFromOwnerAndACL] but returns an error
 // instead of panicking if SecAccessCreateFromOwnerAndACL is unavailable at run time.
-func TrySecAccessCreateFromOwnerAndACL(owner unsafe.Pointer, aclCount uint32, acls unsafe.Pointer, accessRef *SecAccessRef) (int32, error) {
+func TrySecAccessCreateFromOwnerAndACL(owner *CSSM_ACL_OWNER_PROTOTYPE, aclCount uint32, acls *CSSM_ACL_ENTRY_INFO, accessRef *SecAccessRef) (int32, error) {
 	if _secAccessCreateFromOwnerAndACLSymbol == 0 {
 		return 0, symbolCallError("SecAccessCreateFromOwnerAndACL", "10.0", _secAccessCreateFromOwnerAndACLErr)
 	}
-	_r1 := appleffi.Call4(_secAccessCreateFromOwnerAndACLSymbol, uintptr(owner), uintptr(aclCount), uintptr(acls), uintptr(unsafe.Pointer(accessRef)))
+	_r1 := appleffi.Call4(_secAccessCreateFromOwnerAndACLSymbol, uintptr(unsafe.Pointer(owner)), uintptr(aclCount), uintptr(unsafe.Pointer(acls)), uintptr(unsafe.Pointer(accessRef)))
 	return int32(_r1), nil
 }
 
@@ -9856,7 +10545,7 @@ func TrySecAccessCreateFromOwnerAndACL(owner unsafe.Pointer, aclCount uint32, ac
 // Deprecated: Deprecated since macOS 10.7. Use [SecAccessCreateWithOwnerAndACL(_:_:_:_:_:)](<https://developer.apple.com/documentation/Security/SecAccessCreateWithOwnerAndACL(_:_:_:_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/Security/SecAccessCreateFromOwnerAndACL
-func SecAccessCreateFromOwnerAndACL(owner unsafe.Pointer, aclCount uint32, acls unsafe.Pointer, accessRef *SecAccessRef) int32 {
+func SecAccessCreateFromOwnerAndACL(owner *CSSM_ACL_OWNER_PROTOTYPE, aclCount uint32, acls *CSSM_ACL_ENTRY_INFO, accessRef *SecAccessRef) int32 {
 	result, callErr := TrySecAccessCreateFromOwnerAndACL(owner, aclCount, acls, accessRef)
 	if callErr != nil {
 		panic(callErr)
@@ -9957,16 +10646,16 @@ func SecAccessGetTypeID() uint {
 	return result
 }
 
-var _secAddSharedWebCredentialSymbol uintptr
+var _secAddSharedWebCredential func(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef, completionHandler func(unsafe.Pointer))
 var _secAddSharedWebCredentialErr error
 
 // TrySecAddSharedWebCredential is like [SecAddSharedWebCredential] but returns an error
 // instead of panicking if SecAddSharedWebCredential is unavailable at run time.
-func TrySecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef) error {
-	if _secAddSharedWebCredentialSymbol == 0 {
+func TrySecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef, completionHandler func(unsafe.Pointer)) error {
+	if _secAddSharedWebCredential == nil {
 		return symbolCallError("SecAddSharedWebCredential", "11.0", _secAddSharedWebCredentialErr)
 	}
-	appleffi.Call3(_secAddSharedWebCredentialSymbol, uintptr(fqdn), uintptr(account), uintptr(password))
+	_secAddSharedWebCredential(fqdn, account, password, completionHandler)
 	return nil
 }
 
@@ -9980,8 +10669,8 @@ func TrySecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account coref
 // Deprecated: Deprecated since macOS 26.2. Use ASCredentialDataManager.save(password:for:title:anchor:) (AuthenticationServices framework)
 //
 // See: https://developer.apple.com/documentation/Security/SecAddSharedWebCredential(_:_:_:_:)
-func SecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef) {
-	if callErr := TrySecAddSharedWebCredential(fqdn, account, password); callErr != nil {
+func SecAddSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, password corefoundation.CFStringRef, completionHandler func(unsafe.Pointer)) {
+	if callErr := TrySecAddSharedWebCredential(fqdn, account, password, completionHandler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -10891,11 +11580,11 @@ var _secCertificateCreateFromDataErr error
 
 // TrySecCertificateCreateFromData is like [SecCertificateCreateFromData] but returns an error
 // instead of panicking if SecCertificateCreateFromData is unavailable at run time.
-func TrySecCertificateCreateFromData(data unsafe.Pointer, type_ CSSM_CERT_TYPE, encoding CSSM_CERT_ENCODING, certificate *SecCertificateRef) (int32, error) {
+func TrySecCertificateCreateFromData(data *SecAsn1Item, type_ CSSM_CERT_TYPE, encoding CSSM_CERT_ENCODING, certificate *SecCertificateRef) (int32, error) {
 	if _secCertificateCreateFromDataSymbol == 0 {
 		return 0, symbolCallError("SecCertificateCreateFromData", "10.0", _secCertificateCreateFromDataErr)
 	}
-	_r1 := appleffi.Call4(_secCertificateCreateFromDataSymbol, uintptr(data), uintptr(type_), uintptr(encoding), uintptr(unsafe.Pointer(certificate)))
+	_r1 := appleffi.Call4(_secCertificateCreateFromDataSymbol, uintptr(unsafe.Pointer(data)), uintptr(type_), uintptr(encoding), uintptr(unsafe.Pointer(certificate)))
 	return int32(_r1), nil
 }
 
@@ -10909,7 +11598,7 @@ func TrySecCertificateCreateFromData(data unsafe.Pointer, type_ CSSM_CERT_TYPE, 
 // Deprecated: Deprecated since macOS 10.7. Use [SecCertificateCreateWithData(_:_:)](<https://developer.apple.com/documentation/Security/SecCertificateCreateWithData(_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/Security/SecCertificateCreateFromData
-func SecCertificateCreateFromData(data unsafe.Pointer, type_ CSSM_CERT_TYPE, encoding CSSM_CERT_ENCODING, certificate *SecCertificateRef) int32 {
+func SecCertificateCreateFromData(data *SecAsn1Item, type_ CSSM_CERT_TYPE, encoding CSSM_CERT_ENCODING, certificate *SecCertificateRef) int32 {
 	result, callErr := TrySecCertificateCreateFromData(data, type_, encoding, certificate)
 	if callErr != nil {
 		panic(callErr)
@@ -11655,17 +12344,16 @@ func SecCreateSharedWebCredentialPassword() corefoundation.CFStringRef {
 	return result
 }
 
-var _secDecodeTransformCreateSymbol uintptr
+var _secDecodeTransformCreate func(DecodeType corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) SecTransformRef
 var _secDecodeTransformCreateErr error
 
 // TrySecDecodeTransformCreate is like [SecDecodeTransformCreate] but returns an error
 // instead of panicking if SecDecodeTransformCreate is unavailable at run time.
 func TrySecDecodeTransformCreate(DecodeType corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secDecodeTransformCreateSymbol == 0 {
+	if _secDecodeTransformCreate == nil {
 		return *new(SecTransformRef), symbolCallError("SecDecodeTransformCreate", "10.7", _secDecodeTransformCreateErr)
 	}
-	_r1 := appleffi.Call2(_secDecodeTransformCreateSymbol, uintptr(DecodeType), uintptr(unsafe.Pointer(err)))
-	return SecTransformRef(_r1), nil
+	return _secDecodeTransformCreate(DecodeType, err), nil
 }
 
 // SecDecodeTransformCreate creates a decode transform object.
@@ -11686,17 +12374,16 @@ func SecDecodeTransformCreate(DecodeType corefoundation.CFTypeRef, err *corefoun
 	return result
 }
 
-var _secDecryptTransformCreateSymbol uintptr
+var _secDecryptTransformCreate func(keyRef SecKeyRef, err *corefoundation.CFErrorRef) SecTransformRef
 var _secDecryptTransformCreateErr error
 
 // TrySecDecryptTransformCreate is like [SecDecryptTransformCreate] but returns an error
 // instead of panicking if SecDecryptTransformCreate is unavailable at run time.
 func TrySecDecryptTransformCreate(keyRef SecKeyRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secDecryptTransformCreateSymbol == 0 {
+	if _secDecryptTransformCreate == nil {
 		return *new(SecTransformRef), symbolCallError("SecDecryptTransformCreate", "10.7", _secDecryptTransformCreateErr)
 	}
-	_r1 := appleffi.Call2(_secDecryptTransformCreateSymbol, uintptr(keyRef), uintptr(unsafe.Pointer(err)))
-	return SecTransformRef(_r1), nil
+	return _secDecryptTransformCreate(keyRef, err), nil
 }
 
 // SecDecryptTransformCreate creates a decryption transform object.
@@ -11748,17 +12435,16 @@ func SecDecryptTransformGetTypeID() uint {
 	return result
 }
 
-var _secDigestTransformCreateSymbol uintptr
+var _secDigestTransformCreate func(digestType corefoundation.CFTypeRef, digestLength int, err *corefoundation.CFErrorRef) SecTransformRef
 var _secDigestTransformCreateErr error
 
 // TrySecDigestTransformCreate is like [SecDigestTransformCreate] but returns an error
 // instead of panicking if SecDigestTransformCreate is unavailable at run time.
 func TrySecDigestTransformCreate(digestType corefoundation.CFTypeRef, digestLength int, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secDigestTransformCreateSymbol == 0 {
+	if _secDigestTransformCreate == nil {
 		return *new(SecTransformRef), symbolCallError("SecDigestTransformCreate", "10.7", _secDigestTransformCreateErr)
 	}
-	_r1 := appleffi.Call3(_secDigestTransformCreateSymbol, uintptr(digestType), uintptr(digestLength), uintptr(unsafe.Pointer(err)))
-	return SecTransformRef(_r1), nil
+	return _secDigestTransformCreate(digestType, digestLength, err), nil
 }
 
 // SecDigestTransformCreate creates a digest transform object.
@@ -11810,17 +12496,16 @@ func SecDigestTransformGetTypeID() uint {
 	return result
 }
 
-var _secEncodeTransformCreateSymbol uintptr
+var _secEncodeTransformCreate func(encodeType corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) SecTransformRef
 var _secEncodeTransformCreateErr error
 
 // TrySecEncodeTransformCreate is like [SecEncodeTransformCreate] but returns an error
 // instead of panicking if SecEncodeTransformCreate is unavailable at run time.
 func TrySecEncodeTransformCreate(encodeType corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secEncodeTransformCreateSymbol == 0 {
+	if _secEncodeTransformCreate == nil {
 		return *new(SecTransformRef), symbolCallError("SecEncodeTransformCreate", "10.7", _secEncodeTransformCreateErr)
 	}
-	_r1 := appleffi.Call2(_secEncodeTransformCreateSymbol, uintptr(encodeType), uintptr(unsafe.Pointer(err)))
-	return SecTransformRef(_r1), nil
+	return _secEncodeTransformCreate(encodeType, err), nil
 }
 
 // SecEncodeTransformCreate creates an encode transform object.
@@ -11841,17 +12526,16 @@ func SecEncodeTransformCreate(encodeType corefoundation.CFTypeRef, err *corefoun
 	return result
 }
 
-var _secEncryptTransformCreateSymbol uintptr
+var _secEncryptTransformCreate func(keyRef SecKeyRef, err *corefoundation.CFErrorRef) SecTransformRef
 var _secEncryptTransformCreateErr error
 
 // TrySecEncryptTransformCreate is like [SecEncryptTransformCreate] but returns an error
 // instead of panicking if SecEncryptTransformCreate is unavailable at run time.
 func TrySecEncryptTransformCreate(keyRef SecKeyRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secEncryptTransformCreateSymbol == 0 {
+	if _secEncryptTransformCreate == nil {
 		return *new(SecTransformRef), symbolCallError("SecEncryptTransformCreate", "10.7", _secEncryptTransformCreateErr)
 	}
-	_r1 := appleffi.Call2(_secEncryptTransformCreateSymbol, uintptr(keyRef), uintptr(unsafe.Pointer(err)))
-	return SecTransformRef(_r1), nil
+	return _secEncryptTransformCreate(keyRef, err), nil
 }
 
 // SecEncryptTransformCreate creates an encryption transform object.
@@ -12296,17 +12980,16 @@ func SecIdentityCreate(allocator corefoundation.CFAllocatorRef, certificate SecC
 	return result
 }
 
-var _secIdentityCreateWithCertificateSymbol uintptr
+var _secIdentityCreateWithCertificate func(keychainOrArray corefoundation.CFTypeRef, certificateRef SecCertificateRef, identityRef *SecIdentityRef) int32
 var _secIdentityCreateWithCertificateErr error
 
 // TrySecIdentityCreateWithCertificate is like [SecIdentityCreateWithCertificate] but returns an error
 // instead of panicking if SecIdentityCreateWithCertificate is unavailable at run time.
 func TrySecIdentityCreateWithCertificate(keychainOrArray corefoundation.CFTypeRef, certificateRef SecCertificateRef, identityRef *SecIdentityRef) (int32, error) {
-	if _secIdentityCreateWithCertificateSymbol == 0 {
+	if _secIdentityCreateWithCertificate == nil {
 		return 0, symbolCallError("SecIdentityCreateWithCertificate", "10.5", _secIdentityCreateWithCertificateErr)
 	}
-	_r1 := appleffi.Call3(_secIdentityCreateWithCertificateSymbol, uintptr(keychainOrArray), uintptr(certificateRef), uintptr(unsafe.Pointer(identityRef)))
-	return int32(_r1), nil
+	return _secIdentityCreateWithCertificate(keychainOrArray, certificateRef, identityRef), nil
 }
 
 // SecIdentityCreateWithCertificate creates a new identity for a certificate and its associated private key.
@@ -12385,17 +13068,16 @@ func SecIdentitySearchCopyNext(searchRef SecIdentitySearchRef, identity *SecIden
 	return result
 }
 
-var _secIdentitySearchCreateSymbol uintptr
+var _secIdentitySearchCreate func(keychainOrArray corefoundation.CFTypeRef, keyUsage CSSM_KEYUSE, searchRef *SecIdentitySearchRef) int32
 var _secIdentitySearchCreateErr error
 
 // TrySecIdentitySearchCreate is like [SecIdentitySearchCreate] but returns an error
 // instead of panicking if SecIdentitySearchCreate is unavailable at run time.
 func TrySecIdentitySearchCreate(keychainOrArray corefoundation.CFTypeRef, keyUsage CSSM_KEYUSE, searchRef *SecIdentitySearchRef) (int32, error) {
-	if _secIdentitySearchCreateSymbol == 0 {
+	if _secIdentitySearchCreate == nil {
 		return 0, symbolCallError("SecIdentitySearchCreate", "10.0", _secIdentitySearchCreateErr)
 	}
-	_r1 := appleffi.Call3(_secIdentitySearchCreateSymbol, uintptr(keychainOrArray), uintptr(keyUsage), uintptr(unsafe.Pointer(searchRef)))
-	return int32(_r1), nil
+	return _secIdentitySearchCreate(keychainOrArray, keyUsage, searchRef), nil
 }
 
 // SecIdentitySearchCreate creates a search object for finding identities.
@@ -12623,17 +13305,16 @@ func SecItemDelete(query corefoundation.CFDictionaryRef) int32 {
 	return result
 }
 
-var _secItemExportSymbol uintptr
+var _secItemExport func(secItemOrArray corefoundation.CFTypeRef, outputFormat SecExternalFormat, flags SecItemImportExportFlags, keyParams *SecItemImportExportKeyParameters, exportedData *corefoundation.CFDataRef) int32
 var _secItemExportErr error
 
 // TrySecItemExport is like [SecItemExport] but returns an error
 // instead of panicking if SecItemExport is unavailable at run time.
 func TrySecItemExport(secItemOrArray corefoundation.CFTypeRef, outputFormat SecExternalFormat, flags SecItemImportExportFlags, keyParams *SecItemImportExportKeyParameters, exportedData *corefoundation.CFDataRef) (int32, error) {
-	if _secItemExportSymbol == 0 {
+	if _secItemExport == nil {
 		return 0, symbolCallError("SecItemExport", "10.7", _secItemExportErr)
 	}
-	_r1 := appleffi.Call5(_secItemExportSymbol, uintptr(secItemOrArray), uintptr(outputFormat), uintptr(flags), uintptr(unsafe.Pointer(keyParams)), uintptr(unsafe.Pointer(exportedData)))
-	return int32(_r1), nil
+	return _secItemExport(secItemOrArray, outputFormat, flags, keyParams, exportedData), nil
 }
 
 // SecItemExport exports one or more certificates, keys, or identities.
@@ -13966,6 +14647,43 @@ func SecKeychainGetCSPHandle(keychain SecKeychainRef, cspHandle unsafe.Pointer) 
 	return result
 }
 
+var _secKeychainGetDLDBHandleSymbol uintptr
+var _secKeychainGetDLDBHandleErr error
+
+// TrySecKeychainGetDLDBHandle is like [SecKeychainGetDLDBHandle] but returns an error
+// instead of panicking if SecKeychainGetDLDBHandle is unavailable at run time.
+func TrySecKeychainGetDLDBHandle(keychain SecKeychainRef, dldbHandle *struct {
+	DLHandle uint64
+	DBHandle uint64
+}) (int32, error) {
+	if _secKeychainGetDLDBHandleSymbol == 0 {
+		return 0, symbolCallError("SecKeychainGetDLDBHandle", "10.0", _secKeychainGetDLDBHandleErr)
+	}
+	_r1 := appleffi.Call2(_secKeychainGetDLDBHandleSymbol, uintptr(keychain), uintptr(unsafe.Pointer(dldbHandle)))
+	return int32(_r1), nil
+}
+
+// SecKeychainGetDLDBHandle returns the CSSM database handle for a given keychain object.
+//
+// It panics if SecKeychainGetDLDBHandle is unavailable at run time;
+// use [TrySecKeychainGetDLDBHandle] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7. The common security services manager module is no longer used.
+//
+// See: https://developer.apple.com/documentation/Security/SecKeychainGetDLDBHandle
+func SecKeychainGetDLDBHandle(keychain SecKeychainRef, dldbHandle *struct {
+	DLHandle uint64
+	DBHandle uint64
+}) int32 {
+	result, callErr := TrySecKeychainGetDLDBHandle(keychain, dldbHandle)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _secKeychainGetPath func(keychain SecKeychainRef, ioPathLength *uint32, pathName string) int32
 var _secKeychainGetPathErr error
 
@@ -14430,17 +15148,16 @@ func SecKeychainItemDelete(itemRef SecKeychainItemRef) int32 {
 	return result
 }
 
-var _secKeychainItemExportSymbol uintptr
+var _secKeychainItemExport func(keychainItemOrArray corefoundation.CFTypeRef, outputFormat SecExternalFormat, flags SecItemImportExportFlags, keyParams *SecKeyImportExportParameters, exportedData *corefoundation.CFDataRef) int32
 var _secKeychainItemExportErr error
 
 // TrySecKeychainItemExport is like [SecKeychainItemExport] but returns an error
 // instead of panicking if SecKeychainItemExport is unavailable at run time.
 func TrySecKeychainItemExport(keychainItemOrArray corefoundation.CFTypeRef, outputFormat SecExternalFormat, flags SecItemImportExportFlags, keyParams *SecKeyImportExportParameters, exportedData *corefoundation.CFDataRef) (int32, error) {
-	if _secKeychainItemExportSymbol == 0 {
+	if _secKeychainItemExport == nil {
 		return 0, symbolCallError("SecKeychainItemExport", "10.0", _secKeychainItemExportErr)
 	}
-	_r1 := appleffi.Call5(_secKeychainItemExportSymbol, uintptr(keychainItemOrArray), uintptr(outputFormat), uintptr(flags), uintptr(unsafe.Pointer(keyParams)), uintptr(unsafe.Pointer(exportedData)))
-	return int32(_r1), nil
+	return _secKeychainItemExport(keychainItemOrArray, outputFormat, flags, keyParams, exportedData), nil
 }
 
 // SecKeychainItemExport exports one or more certificates, keys, or identities.
@@ -14517,6 +15234,43 @@ func TrySecKeychainItemFreeContent(attrList *SecKeychainAttributeList, data unsa
 // See: https://developer.apple.com/documentation/Security/SecKeychainItemFreeContent(_:_:)
 func SecKeychainItemFreeContent(attrList *SecKeychainAttributeList, data unsafe.Pointer) int32 {
 	result, callErr := TrySecKeychainItemFreeContent(attrList, data)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _secKeychainItemGetDLDBHandleSymbol uintptr
+var _secKeychainItemGetDLDBHandleErr error
+
+// TrySecKeychainItemGetDLDBHandle is like [SecKeychainItemGetDLDBHandle] but returns an error
+// instead of panicking if SecKeychainItemGetDLDBHandle is unavailable at run time.
+func TrySecKeychainItemGetDLDBHandle(keyItemRef SecKeychainItemRef, dldbHandle *struct {
+	DLHandle uint64
+	DBHandle uint64
+}) (int32, error) {
+	if _secKeychainItemGetDLDBHandleSymbol == 0 {
+		return 0, symbolCallError("SecKeychainItemGetDLDBHandle", "10.0", _secKeychainItemGetDLDBHandleErr)
+	}
+	_r1 := appleffi.Call2(_secKeychainItemGetDLDBHandleSymbol, uintptr(keyItemRef), uintptr(unsafe.Pointer(dldbHandle)))
+	return int32(_r1), nil
+}
+
+// SecKeychainItemGetDLDBHandle returns the CSSM database handle for a given keychain item object.
+//
+// It panics if SecKeychainItemGetDLDBHandle is unavailable at run time;
+// use [TrySecKeychainItemGetDLDBHandle] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.7. The common security services manager module is no longer used.
+//
+// See: https://developer.apple.com/documentation/Security/SecKeychainItemGetDLDBHandle
+func SecKeychainItemGetDLDBHandle(keyItemRef SecKeychainItemRef, dldbHandle *struct {
+	DLHandle uint64
+	DBHandle uint64
+}) int32 {
+	result, callErr := TrySecKeychainItemGetDLDBHandle(keyItemRef, dldbHandle)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -14862,17 +15616,16 @@ func SecKeychainSearchCopyNext(searchRef SecKeychainSearchRef, itemRef *SecKeych
 	return result
 }
 
-var _secKeychainSearchCreateFromAttributesSymbol uintptr
+var _secKeychainSearchCreateFromAttributes func(keychainOrArray corefoundation.CFTypeRef, itemClass SecItemClass, attrList *SecKeychainAttributeList, searchRef *SecKeychainSearchRef) int32
 var _secKeychainSearchCreateFromAttributesErr error
 
 // TrySecKeychainSearchCreateFromAttributes is like [SecKeychainSearchCreateFromAttributes] but returns an error
 // instead of panicking if SecKeychainSearchCreateFromAttributes is unavailable at run time.
 func TrySecKeychainSearchCreateFromAttributes(keychainOrArray corefoundation.CFTypeRef, itemClass SecItemClass, attrList *SecKeychainAttributeList, searchRef *SecKeychainSearchRef) (int32, error) {
-	if _secKeychainSearchCreateFromAttributesSymbol == 0 {
+	if _secKeychainSearchCreateFromAttributes == nil {
 		return 0, symbolCallError("SecKeychainSearchCreateFromAttributes", "10.0", _secKeychainSearchCreateFromAttributesErr)
 	}
-	_r1 := appleffi.Call4(_secKeychainSearchCreateFromAttributesSymbol, uintptr(keychainOrArray), uintptr(itemClass), uintptr(unsafe.Pointer(attrList)), uintptr(unsafe.Pointer(searchRef)))
-	return int32(_r1), nil
+	return _secKeychainSearchCreateFromAttributes(keychainOrArray, itemClass, attrList, searchRef), nil
 }
 
 // SecKeychainSearchCreateFromAttributes creates a search object matching a list of zero or more attributes.
@@ -15348,17 +16101,16 @@ func SecPolicyCreateSSL(server bool, hostname corefoundation.CFStringRef) SecPol
 	return result
 }
 
-var _secPolicyCreateWithOIDSymbol uintptr
+var _secPolicyCreateWithOID func(policyOID corefoundation.CFTypeRef) SecPolicyRef
 var _secPolicyCreateWithOIDErr error
 
 // TrySecPolicyCreateWithOID is like [SecPolicyCreateWithOID] but returns an error
 // instead of panicking if SecPolicyCreateWithOID is unavailable at run time.
 func TrySecPolicyCreateWithOID(policyOID corefoundation.CFTypeRef) (SecPolicyRef, error) {
-	if _secPolicyCreateWithOIDSymbol == 0 {
+	if _secPolicyCreateWithOID == nil {
 		return *new(SecPolicyRef), symbolCallError("SecPolicyCreateWithOID", "10.7", _secPolicyCreateWithOIDErr)
 	}
-	_r1 := appleffi.Call1(_secPolicyCreateWithOIDSymbol, uintptr(policyOID))
-	return SecPolicyRef(_r1), nil
+	return _secPolicyCreateWithOID(policyOID), nil
 }
 
 // SecPolicyCreateWithOID returns a policy object for the specified policy type object identifier.
@@ -15379,17 +16131,16 @@ func SecPolicyCreateWithOID(policyOID corefoundation.CFTypeRef) SecPolicyRef {
 	return result
 }
 
-var _secPolicyCreateWithPropertiesSymbol uintptr
+var _secPolicyCreateWithProperties func(policyIdentifier corefoundation.CFTypeRef, properties corefoundation.CFDictionaryRef) SecPolicyRef
 var _secPolicyCreateWithPropertiesErr error
 
 // TrySecPolicyCreateWithProperties is like [SecPolicyCreateWithProperties] but returns an error
 // instead of panicking if SecPolicyCreateWithProperties is unavailable at run time.
 func TrySecPolicyCreateWithProperties(policyIdentifier corefoundation.CFTypeRef, properties corefoundation.CFDictionaryRef) (SecPolicyRef, error) {
-	if _secPolicyCreateWithPropertiesSymbol == 0 {
+	if _secPolicyCreateWithProperties == nil {
 		return *new(SecPolicyRef), symbolCallError("SecPolicyCreateWithProperties", "10.9", _secPolicyCreateWithPropertiesErr)
 	}
-	_r1 := appleffi.Call2(_secPolicyCreateWithPropertiesSymbol, uintptr(policyIdentifier), uintptr(properties))
-	return SecPolicyRef(_r1), nil
+	return _secPolicyCreateWithProperties(policyIdentifier, properties), nil
 }
 
 // SecPolicyCreateWithProperties returns a policy object based on an object identifier for the policy type.
@@ -15566,11 +16317,11 @@ var _secPolicySearchCreateErr error
 
 // TrySecPolicySearchCreate is like [SecPolicySearchCreate] but returns an error
 // instead of panicking if SecPolicySearchCreate is unavailable at run time.
-func TrySecPolicySearchCreate(certType CSSM_CERT_TYPE, policyOID unsafe.Pointer, value unsafe.Pointer, searchRef *SecPolicySearchRef) (int32, error) {
+func TrySecPolicySearchCreate(certType CSSM_CERT_TYPE, policyOID unsafe.Pointer, value *SecAsn1Item, searchRef *SecPolicySearchRef) (int32, error) {
 	if _secPolicySearchCreateSymbol == 0 {
 		return 0, symbolCallError("SecPolicySearchCreate", "10.0", _secPolicySearchCreateErr)
 	}
-	_r1 := appleffi.Call4(_secPolicySearchCreateSymbol, uintptr(certType), uintptr(policyOID), uintptr(value), uintptr(unsafe.Pointer(searchRef)))
+	_r1 := appleffi.Call4(_secPolicySearchCreateSymbol, uintptr(certType), uintptr(policyOID), uintptr(unsafe.Pointer(value)), uintptr(unsafe.Pointer(searchRef)))
 	return int32(_r1), nil
 }
 
@@ -15584,7 +16335,7 @@ func TrySecPolicySearchCreate(certType CSSM_CERT_TYPE, policyOID unsafe.Pointer,
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/SecPolicySearchCreate
-func SecPolicySearchCreate(certType CSSM_CERT_TYPE, policyOID unsafe.Pointer, value unsafe.Pointer, searchRef *SecPolicySearchRef) int32 {
+func SecPolicySearchCreate(certType CSSM_CERT_TYPE, policyOID unsafe.Pointer, value *SecAsn1Item, searchRef *SecPolicySearchRef) int32 {
 	result, callErr := TrySecPolicySearchCreate(certType, policyOID, value, searchRef)
 	if callErr != nil {
 		panic(callErr)
@@ -15659,11 +16410,11 @@ var _secPolicySetValueErr error
 
 // TrySecPolicySetValue is like [SecPolicySetValue] but returns an error
 // instead of panicking if SecPolicySetValue is unavailable at run time.
-func TrySecPolicySetValue(policyRef SecPolicyRef, value unsafe.Pointer) (int32, error) {
+func TrySecPolicySetValue(policyRef SecPolicyRef, value *SecAsn1Item) (int32, error) {
 	if _secPolicySetValueSymbol == 0 {
 		return 0, symbolCallError("SecPolicySetValue", "10.2", _secPolicySetValueErr)
 	}
-	_r1 := appleffi.Call2(_secPolicySetValueSymbol, uintptr(policyRef), uintptr(value))
+	_r1 := appleffi.Call2(_secPolicySetValueSymbol, uintptr(policyRef), uintptr(unsafe.Pointer(value)))
 	return int32(_r1), nil
 }
 
@@ -15677,7 +16428,7 @@ func TrySecPolicySetValue(policyRef SecPolicyRef, value unsafe.Pointer) (int32, 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Security/SecPolicySetValue
-func SecPolicySetValue(policyRef SecPolicyRef, value unsafe.Pointer) int32 {
+func SecPolicySetValue(policyRef SecPolicyRef, value *SecAsn1Item) int32 {
 	result, callErr := TrySecPolicySetValue(policyRef, value)
 	if callErr != nil {
 		panic(callErr)
@@ -15714,16 +16465,16 @@ func SecRandomCopyBytes(rnd SecRandomRef, count uintptr, bytes unsafe.Pointer) i
 	return result
 }
 
-var _secRequestSharedWebCredentialSymbol uintptr
+var _secRequestSharedWebCredential func(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, completionHandler func(unsafe.Pointer, unsafe.Pointer))
 var _secRequestSharedWebCredentialErr error
 
 // TrySecRequestSharedWebCredential is like [SecRequestSharedWebCredential] but returns an error
 // instead of panicking if SecRequestSharedWebCredential is unavailable at run time.
-func TrySecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef) error {
-	if _secRequestSharedWebCredentialSymbol == 0 {
+func TrySecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, completionHandler func(unsafe.Pointer, unsafe.Pointer)) error {
+	if _secRequestSharedWebCredential == nil {
 		return symbolCallError("SecRequestSharedWebCredential", "11.0", _secRequestSharedWebCredentialErr)
 	}
-	appleffi.Call2(_secRequestSharedWebCredentialSymbol, uintptr(fqdn), uintptr(account))
+	_secRequestSharedWebCredential(fqdn, account, completionHandler)
 	return nil
 }
 
@@ -15737,8 +16488,8 @@ func TrySecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account c
 // Deprecated: Deprecated since macOS 11.0. Use [ASAuthorizationController](<https://developer.apple.com/documentation/AuthenticationServices/ASAuthorizationController>) to make an [ASAuthorizationPasswordRequest](<https://developer.apple.com/documentation/AuthenticationServices/ASAuthorizationPasswordRequest>) instead.
 //
 // See: https://developer.apple.com/documentation/Security/SecRequestSharedWebCredential(_:_:_:)
-func SecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef) {
-	if callErr := TrySecRequestSharedWebCredential(fqdn, account); callErr != nil {
+func SecRequestSharedWebCredential(fqdn corefoundation.CFStringRef, account corefoundation.CFStringRef, completionHandler func(unsafe.Pointer, unsafe.Pointer)) {
+	if callErr := TrySecRequestSharedWebCredential(fqdn, account, completionHandler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -15917,17 +16668,16 @@ func SecRequirementGetTypeID() uint {
 	return result
 }
 
-var _secSignTransformCreateSymbol uintptr
+var _secSignTransformCreate func(key SecKeyRef, err *corefoundation.CFErrorRef) SecTransformRef
 var _secSignTransformCreateErr error
 
 // TrySecSignTransformCreate is like [SecSignTransformCreate] but returns an error
 // instead of panicking if SecSignTransformCreate is unavailable at run time.
 func TrySecSignTransformCreate(key SecKeyRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secSignTransformCreateSymbol == 0 {
+	if _secSignTransformCreate == nil {
 		return *new(SecTransformRef), symbolCallError("SecSignTransformCreate", "10.7", _secSignTransformCreateErr)
 	}
-	_r1 := appleffi.Call2(_secSignTransformCreateSymbol, uintptr(key), uintptr(unsafe.Pointer(err)))
-	return SecTransformRef(_r1), nil
+	return _secSignTransformCreate(key, err), nil
 }
 
 // SecSignTransformCreate creates a signing transform object.
@@ -16122,17 +16872,16 @@ func SecTaskCopySigningIdentifier(task SecTaskRef, err *corefoundation.CFErrorRe
 	return result
 }
 
-var _secTaskCopyValueForEntitlementSymbol uintptr
+var _secTaskCopyValueForEntitlement func(task SecTaskRef, entitlement corefoundation.CFStringRef, err *corefoundation.CFErrorRef) corefoundation.CFTypeRef
 var _secTaskCopyValueForEntitlementErr error
 
 // TrySecTaskCopyValueForEntitlement is like [SecTaskCopyValueForEntitlement] but returns an error
 // instead of panicking if SecTaskCopyValueForEntitlement is unavailable at run time.
 func TrySecTaskCopyValueForEntitlement(task SecTaskRef, entitlement corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (corefoundation.CFTypeRef, error) {
-	if _secTaskCopyValueForEntitlementSymbol == 0 {
+	if _secTaskCopyValueForEntitlement == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTaskCopyValueForEntitlement", "10.0", _secTaskCopyValueForEntitlementErr)
 	}
-	_r1 := appleffi.Call3(_secTaskCopyValueForEntitlementSymbol, uintptr(task), uintptr(entitlement), uintptr(unsafe.Pointer(err)))
-	return corefoundation.CFTypeRef(_r1), nil
+	return _secTaskCopyValueForEntitlement(task, entitlement, err), nil
 }
 
 // SecTaskCopyValueForEntitlement returns the value of a single entitlement for the represented task.
@@ -16209,6 +16958,34 @@ func SecTaskCreateFromSelf(allocator corefoundation.CFAllocatorRef) SecTaskRef {
 	return result
 }
 
+var _secTaskCreateWithAuditToken func(allocator corefoundation.CFAllocatorRef, token struct{ Val [8]uint32 }) SecTaskRef
+var _secTaskCreateWithAuditTokenErr error
+
+// TrySecTaskCreateWithAuditToken is like [SecTaskCreateWithAuditToken] but returns an error
+// instead of panicking if SecTaskCreateWithAuditToken is unavailable at run time.
+func TrySecTaskCreateWithAuditToken(allocator corefoundation.CFAllocatorRef, token struct{ Val [8]uint32 }) (SecTaskRef, error) {
+	if _secTaskCreateWithAuditToken == nil {
+		return *new(SecTaskRef), symbolCallError("SecTaskCreateWithAuditToken", "10.0", _secTaskCreateWithAuditTokenErr)
+	}
+	return _secTaskCreateWithAuditToken(allocator, token), nil
+}
+
+// SecTaskCreateWithAuditToken creates a task object for the task that sent the Mach message represented by the audit token.
+//
+// It panics if SecTaskCreateWithAuditToken is unavailable at run time;
+// use [TrySecTaskCreateWithAuditToken] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// See: https://developer.apple.com/documentation/Security/SecTaskCreateWithAuditToken(_:_:)
+func SecTaskCreateWithAuditToken(allocator corefoundation.CFAllocatorRef, token struct{ Val [8]uint32 }) SecTaskRef {
+	result, callErr := TrySecTaskCreateWithAuditToken(allocator, token)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _secTaskGetTypeIDSymbol uintptr
 var _secTaskGetTypeIDErr error
 
@@ -16238,17 +17015,16 @@ func SecTaskGetTypeID() uint {
 	return result
 }
 
-var _secTranformCustomGetAttributeSymbol uintptr
+var _secTranformCustomGetAttribute func(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, type_ SecTransformMetaAttributeType) corefoundation.CFTypeRef
 var _secTranformCustomGetAttributeErr error
 
 // TrySecTranformCustomGetAttribute is like [SecTranformCustomGetAttribute] but returns an error
 // instead of panicking if SecTranformCustomGetAttribute is unavailable at run time.
 func TrySecTranformCustomGetAttribute(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, type_ SecTransformMetaAttributeType) (corefoundation.CFTypeRef, error) {
-	if _secTranformCustomGetAttributeSymbol == 0 {
+	if _secTranformCustomGetAttribute == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTranformCustomGetAttribute", "10.7", _secTranformCustomGetAttributeErr)
 	}
-	_r1 := appleffi.Call3(_secTranformCustomGetAttributeSymbol, uintptr(ref), uintptr(attribute), uintptr(type_))
-	return corefoundation.CFTypeRef(_r1), nil
+	return _secTranformCustomGetAttribute(ref, attribute, type_), nil
 }
 
 // SecTranformCustomGetAttribute gets an attribute value from a custom transform.
@@ -16269,17 +17045,16 @@ func SecTranformCustomGetAttribute(ref SecTransformImplementationRef, attribute 
 	return result
 }
 
-var _secTransformConnectTransformsSymbol uintptr
+var _secTransformConnectTransforms func(sourceTransformRef SecTransformRef, sourceAttributeName corefoundation.CFStringRef, destinationTransformRef SecTransformRef, destinationAttributeName corefoundation.CFStringRef, group SecGroupTransformRef, err *corefoundation.CFErrorRef) SecGroupTransformRef
 var _secTransformConnectTransformsErr error
 
 // TrySecTransformConnectTransforms is like [SecTransformConnectTransforms] but returns an error
 // instead of panicking if SecTransformConnectTransforms is unavailable at run time.
 func TrySecTransformConnectTransforms(sourceTransformRef SecTransformRef, sourceAttributeName corefoundation.CFStringRef, destinationTransformRef SecTransformRef, destinationAttributeName corefoundation.CFStringRef, group SecGroupTransformRef, err *corefoundation.CFErrorRef) (SecGroupTransformRef, error) {
-	if _secTransformConnectTransformsSymbol == 0 {
+	if _secTransformConnectTransforms == nil {
 		return *new(SecGroupTransformRef), symbolCallError("SecTransformConnectTransforms", "10.7", _secTransformConnectTransformsErr)
 	}
-	_r1 := appleffi.Call6(_secTransformConnectTransformsSymbol, uintptr(sourceTransformRef), uintptr(sourceAttributeName), uintptr(destinationTransformRef), uintptr(destinationAttributeName), uintptr(group), uintptr(unsafe.Pointer(err)))
-	return SecGroupTransformRef(_r1), nil
+	return _secTransformConnectTransforms(sourceTransformRef, sourceAttributeName, destinationTransformRef, destinationAttributeName, group, err), nil
 }
 
 // SecTransformConnectTransforms chains transforms together.
@@ -16300,17 +17075,16 @@ func SecTransformConnectTransforms(sourceTransformRef SecTransformRef, sourceAtt
 	return result
 }
 
-var _secTransformCopyExternalRepresentationSymbol uintptr
+var _secTransformCopyExternalRepresentation func(transformRef SecTransformRef) corefoundation.CFDictionaryRef
 var _secTransformCopyExternalRepresentationErr error
 
 // TrySecTransformCopyExternalRepresentation is like [SecTransformCopyExternalRepresentation] but returns an error
 // instead of panicking if SecTransformCopyExternalRepresentation is unavailable at run time.
 func TrySecTransformCopyExternalRepresentation(transformRef SecTransformRef) (corefoundation.CFDictionaryRef, error) {
-	if _secTransformCopyExternalRepresentationSymbol == 0 {
+	if _secTransformCopyExternalRepresentation == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SecTransformCopyExternalRepresentation", "10.7", _secTransformCopyExternalRepresentationErr)
 	}
-	_r1 := appleffi.Call1(_secTransformCopyExternalRepresentationSymbol, uintptr(transformRef))
-	return corefoundation.CFDictionaryRef(_r1), nil
+	return _secTransformCopyExternalRepresentation(transformRef), nil
 }
 
 // SecTransformCopyExternalRepresentation creates a dictionary that contains enough information to be able to recreate a transform.
@@ -16331,17 +17105,16 @@ func SecTransformCopyExternalRepresentation(transformRef SecTransformRef) corefo
 	return result
 }
 
-var _secTransformCreateSymbol uintptr
+var _secTransformCreate func(name corefoundation.CFStringRef, err *corefoundation.CFErrorRef) SecTransformRef
 var _secTransformCreateErr error
 
 // TrySecTransformCreate is like [SecTransformCreate] but returns an error
 // instead of panicking if SecTransformCreate is unavailable at run time.
 func TrySecTransformCreate(name corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secTransformCreateSymbol == 0 {
+	if _secTransformCreate == nil {
 		return *new(SecTransformRef), symbolCallError("SecTransformCreate", "10.7", _secTransformCreateErr)
 	}
-	_r1 := appleffi.Call2(_secTransformCreateSymbol, uintptr(name), uintptr(unsafe.Pointer(err)))
-	return SecTransformRef(_r1), nil
+	return _secTransformCreate(name, err), nil
 }
 
 // SecTransformCreate creates a transform computation object.
@@ -16362,17 +17135,16 @@ func SecTransformCreate(name corefoundation.CFStringRef, err *corefoundation.CFE
 	return result
 }
 
-var _secTransformCreateFromExternalRepresentationSymbol uintptr
+var _secTransformCreateFromExternalRepresentation func(dictionary corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) SecTransformRef
 var _secTransformCreateFromExternalRepresentationErr error
 
 // TrySecTransformCreateFromExternalRepresentation is like [SecTransformCreateFromExternalRepresentation] but returns an error
 // instead of panicking if SecTransformCreateFromExternalRepresentation is unavailable at run time.
 func TrySecTransformCreateFromExternalRepresentation(dictionary corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secTransformCreateFromExternalRepresentationSymbol == 0 {
+	if _secTransformCreateFromExternalRepresentation == nil {
 		return *new(SecTransformRef), symbolCallError("SecTransformCreateFromExternalRepresentation", "10.7", _secTransformCreateFromExternalRepresentationErr)
 	}
-	_r1 := appleffi.Call2(_secTransformCreateFromExternalRepresentationSymbol, uintptr(dictionary), uintptr(unsafe.Pointer(err)))
-	return SecTransformRef(_r1), nil
+	return _secTransformCreateFromExternalRepresentation(dictionary, err), nil
 }
 
 // SecTransformCreateFromExternalRepresentation creates a transform instance from a dictionary of parameters.
@@ -16393,17 +17165,16 @@ func SecTransformCreateFromExternalRepresentation(dictionary corefoundation.CFDi
 	return result
 }
 
-var _secTransformCreateGroupTransformSymbol uintptr
+var _secTransformCreateGroupTransform func() SecGroupTransformRef
 var _secTransformCreateGroupTransformErr error
 
 // TrySecTransformCreateGroupTransform is like [SecTransformCreateGroupTransform] but returns an error
 // instead of panicking if SecTransformCreateGroupTransform is unavailable at run time.
 func TrySecTransformCreateGroupTransform() (SecGroupTransformRef, error) {
-	if _secTransformCreateGroupTransformSymbol == 0 {
+	if _secTransformCreateGroupTransform == nil {
 		return *new(SecGroupTransformRef), symbolCallError("SecTransformCreateGroupTransform", "10.7", _secTransformCreateGroupTransformErr)
 	}
-	_r1 := appleffi.Call0(_secTransformCreateGroupTransformSymbol)
-	return SecGroupTransformRef(_r1), nil
+	return _secTransformCreateGroupTransform(), nil
 }
 
 // SecTransformCreateGroupTransform creates an object that acts as a container for a set of connected transforms.
@@ -16424,17 +17195,16 @@ func SecTransformCreateGroupTransform() SecGroupTransformRef {
 	return result
 }
 
-var _secTransformCreateReadTransformWithReadStreamSymbol uintptr
+var _secTransformCreateReadTransformWithReadStream func(inputStream corefoundation.CFReadStreamRef) SecTransformRef
 var _secTransformCreateReadTransformWithReadStreamErr error
 
 // TrySecTransformCreateReadTransformWithReadStream is like [SecTransformCreateReadTransformWithReadStream] but returns an error
 // instead of panicking if SecTransformCreateReadTransformWithReadStream is unavailable at run time.
 func TrySecTransformCreateReadTransformWithReadStream(inputStream corefoundation.CFReadStreamRef) (SecTransformRef, error) {
-	if _secTransformCreateReadTransformWithReadStreamSymbol == 0 {
+	if _secTransformCreateReadTransformWithReadStream == nil {
 		return *new(SecTransformRef), symbolCallError("SecTransformCreateReadTransformWithReadStream", "10.7", _secTransformCreateReadTransformWithReadStreamErr)
 	}
-	_r1 := appleffi.Call1(_secTransformCreateReadTransformWithReadStreamSymbol, uintptr(inputStream))
-	return SecTransformRef(_r1), nil
+	return _secTransformCreateReadTransformWithReadStream(inputStream), nil
 }
 
 // SecTransformCreateReadTransformWithReadStream creates a read transform from a read stream reference.
@@ -16455,17 +17225,16 @@ func SecTransformCreateReadTransformWithReadStream(inputStream corefoundation.CF
 	return result
 }
 
-var _secTransformCustomSetAttributeSymbol uintptr
+var _secTransformCustomSetAttribute func(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, type_ SecTransformMetaAttributeType, value corefoundation.CFTypeRef) corefoundation.CFTypeRef
 var _secTransformCustomSetAttributeErr error
 
 // TrySecTransformCustomSetAttribute is like [SecTransformCustomSetAttribute] but returns an error
 // instead of panicking if SecTransformCustomSetAttribute is unavailable at run time.
 func TrySecTransformCustomSetAttribute(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, type_ SecTransformMetaAttributeType, value corefoundation.CFTypeRef) (corefoundation.CFTypeRef, error) {
-	if _secTransformCustomSetAttributeSymbol == 0 {
+	if _secTransformCustomSetAttribute == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformCustomSetAttribute", "10.7", _secTransformCustomSetAttributeErr)
 	}
-	_r1 := appleffi.Call4(_secTransformCustomSetAttributeSymbol, uintptr(ref), uintptr(attribute), uintptr(type_), uintptr(value))
-	return corefoundation.CFTypeRef(_r1), nil
+	return _secTransformCustomSetAttribute(ref, attribute, type_, value), nil
 }
 
 // SecTransformCustomSetAttribute sets an attribute value on a custom transform.
@@ -16486,17 +17255,16 @@ func SecTransformCustomSetAttribute(ref SecTransformImplementationRef, attribute
 	return result
 }
 
-var _secTransformExecuteSymbol uintptr
+var _secTransformExecute func(transformRef SecTransformRef, errorRef *corefoundation.CFErrorRef) corefoundation.CFTypeRef
 var _secTransformExecuteErr error
 
 // TrySecTransformExecute is like [SecTransformExecute] but returns an error
 // instead of panicking if SecTransformExecute is unavailable at run time.
 func TrySecTransformExecute(transformRef SecTransformRef, errorRef *corefoundation.CFErrorRef) (corefoundation.CFTypeRef, error) {
-	if _secTransformExecuteSymbol == 0 {
+	if _secTransformExecute == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformExecute", "10.7", _secTransformExecuteErr)
 	}
-	_r1 := appleffi.Call2(_secTransformExecuteSymbol, uintptr(transformRef), uintptr(unsafe.Pointer(errorRef)))
-	return corefoundation.CFTypeRef(_r1), nil
+	return _secTransformExecute(transformRef, errorRef), nil
 }
 
 // SecTransformExecute executes a transform or transform group synchronously.
@@ -16551,17 +17319,16 @@ func SecTransformExecuteAsync(transformRef SecTransformRef, deliveryQueue dispat
 	}
 }
 
-var _secTransformFindByNameSymbol uintptr
+var _secTransformFindByName func(transform SecGroupTransformRef, name corefoundation.CFStringRef) SecTransformRef
 var _secTransformFindByNameErr error
 
 // TrySecTransformFindByName is like [SecTransformFindByName] but returns an error
 // instead of panicking if SecTransformFindByName is unavailable at run time.
 func TrySecTransformFindByName(transform SecGroupTransformRef, name corefoundation.CFStringRef) (SecTransformRef, error) {
-	if _secTransformFindByNameSymbol == 0 {
+	if _secTransformFindByName == nil {
 		return *new(SecTransformRef), symbolCallError("SecTransformFindByName", "10.7", _secTransformFindByNameErr)
 	}
-	_r1 := appleffi.Call2(_secTransformFindByNameSymbol, uintptr(transform), uintptr(name))
-	return SecTransformRef(_r1), nil
+	return _secTransformFindByName(transform, name), nil
 }
 
 // SecTransformFindByName finds a member of a transform group by its name.
@@ -16582,17 +17349,16 @@ func SecTransformFindByName(transform SecGroupTransformRef, name corefoundation.
 	return result
 }
 
-var _secTransformGetAttributeSymbol uintptr
+var _secTransformGetAttribute func(transformRef SecTransformRef, key corefoundation.CFStringRef) corefoundation.CFTypeRef
 var _secTransformGetAttributeErr error
 
 // TrySecTransformGetAttribute is like [SecTransformGetAttribute] but returns an error
 // instead of panicking if SecTransformGetAttribute is unavailable at run time.
 func TrySecTransformGetAttribute(transformRef SecTransformRef, key corefoundation.CFStringRef) (corefoundation.CFTypeRef, error) {
-	if _secTransformGetAttributeSymbol == 0 {
+	if _secTransformGetAttribute == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformGetAttribute", "10.7", _secTransformGetAttributeErr)
 	}
-	_r1 := appleffi.Call2(_secTransformGetAttributeSymbol, uintptr(transformRef), uintptr(key))
-	return corefoundation.CFTypeRef(_r1), nil
+	return _secTransformGetAttribute(transformRef, key), nil
 }
 
 // SecTransformGetAttribute gets the current value of a transform attribute.
@@ -16644,17 +17410,16 @@ func SecTransformGetTypeID() uint {
 	return result
 }
 
-var _secTransformNoDataSymbol uintptr
+var _secTransformNoData func() corefoundation.CFTypeRef
 var _secTransformNoDataErr error
 
 // TrySecTransformNoData is like [SecTransformNoData] but returns an error
 // instead of panicking if SecTransformNoData is unavailable at run time.
 func TrySecTransformNoData() (corefoundation.CFTypeRef, error) {
-	if _secTransformNoDataSymbol == 0 {
+	if _secTransformNoData == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformNoData", "10.7", _secTransformNoDataErr)
 	}
-	_r1 := appleffi.Call0(_secTransformNoDataSymbol)
-	return corefoundation.CFTypeRef(_r1), nil
+	return _secTransformNoData(), nil
 }
 
 // SecTransformNoData returns an object from inside a ProcessData override that says that although no data is being returned the transform is still active and awaiting data.
@@ -16675,17 +17440,16 @@ func SecTransformNoData() corefoundation.CFTypeRef {
 	return result
 }
 
-var _secTransformPushbackAttributeSymbol uintptr
+var _secTransformPushbackAttribute func(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, value corefoundation.CFTypeRef) corefoundation.CFTypeRef
 var _secTransformPushbackAttributeErr error
 
 // TrySecTransformPushbackAttribute is like [SecTransformPushbackAttribute] but returns an error
 // instead of panicking if SecTransformPushbackAttribute is unavailable at run time.
 func TrySecTransformPushbackAttribute(ref SecTransformImplementationRef, attribute SecTransformStringOrAttributeRef, value corefoundation.CFTypeRef) (corefoundation.CFTypeRef, error) {
-	if _secTransformPushbackAttributeSymbol == 0 {
+	if _secTransformPushbackAttribute == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("SecTransformPushbackAttribute", "10.7", _secTransformPushbackAttributeErr)
 	}
-	_r1 := appleffi.Call3(_secTransformPushbackAttributeSymbol, uintptr(ref), uintptr(attribute), uintptr(value))
-	return corefoundation.CFTypeRef(_r1), nil
+	return _secTransformPushbackAttribute(ref, attribute, value), nil
 }
 
 // SecTransformPushbackAttribute pushes a single value back for a specific attribute.
@@ -16737,17 +17501,16 @@ func SecTransformRegister(uniqueName corefoundation.CFStringRef, createTransform
 	return result
 }
 
-var _secTransformSetAttributeSymbol uintptr
+var _secTransformSetAttribute func(transformRef SecTransformRef, key corefoundation.CFStringRef, value corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) bool
 var _secTransformSetAttributeErr error
 
 // TrySecTransformSetAttribute is like [SecTransformSetAttribute] but returns an error
 // instead of panicking if SecTransformSetAttribute is unavailable at run time.
 func TrySecTransformSetAttribute(transformRef SecTransformRef, key corefoundation.CFStringRef, value corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _secTransformSetAttributeSymbol == 0 {
+	if _secTransformSetAttribute == nil {
 		return false, symbolCallError("SecTransformSetAttribute", "10.7", _secTransformSetAttributeErr)
 	}
-	_r1 := appleffi.Call4(_secTransformSetAttributeSymbol, uintptr(transformRef), uintptr(key), uintptr(value), uintptr(unsafe.Pointer(err)))
-	return byte(_r1) != 0, nil
+	return _secTransformSetAttribute(transformRef, key, value, err), nil
 }
 
 // SecTransformSetAttribute sets a static value for an attribute in a transform.
@@ -17123,17 +17886,16 @@ func SecTrustCopyResult(trust SecTrustRef) corefoundation.CFDictionaryRef {
 	return result
 }
 
-var _secTrustCreateWithCertificatesSymbol uintptr
+var _secTrustCreateWithCertificates func(certificates corefoundation.CFTypeRef, policies corefoundation.CFTypeRef, trust *SecTrustRef) int32
 var _secTrustCreateWithCertificatesErr error
 
 // TrySecTrustCreateWithCertificates is like [SecTrustCreateWithCertificates] but returns an error
 // instead of panicking if SecTrustCreateWithCertificates is unavailable at run time.
 func TrySecTrustCreateWithCertificates(certificates corefoundation.CFTypeRef, policies corefoundation.CFTypeRef, trust *SecTrustRef) (int32, error) {
-	if _secTrustCreateWithCertificatesSymbol == 0 {
+	if _secTrustCreateWithCertificates == nil {
 		return 0, symbolCallError("SecTrustCreateWithCertificates", "10.3", _secTrustCreateWithCertificatesErr)
 	}
-	_r1 := appleffi.Call3(_secTrustCreateWithCertificatesSymbol, uintptr(certificates), uintptr(policies), uintptr(unsafe.Pointer(trust)))
-	return int32(_r1), nil
+	return _secTrustCreateWithCertificates(certificates, policies, trust), nil
 }
 
 // SecTrustCreateWithCertificates creates a trust management object based on certificates and policies.
@@ -17664,17 +18426,16 @@ func SecTrustSetExceptions(trust SecTrustRef, exceptions corefoundation.CFDataRe
 	return result
 }
 
-var _secTrustSetKeychainsSymbol uintptr
+var _secTrustSetKeychains func(trust SecTrustRef, keychainOrArray corefoundation.CFTypeRef) int32
 var _secTrustSetKeychainsErr error
 
 // TrySecTrustSetKeychains is like [SecTrustSetKeychains] but returns an error
 // instead of panicking if SecTrustSetKeychains is unavailable at run time.
 func TrySecTrustSetKeychains(trust SecTrustRef, keychainOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _secTrustSetKeychainsSymbol == 0 {
+	if _secTrustSetKeychains == nil {
 		return 0, symbolCallError("SecTrustSetKeychains", "10.3", _secTrustSetKeychainsErr)
 	}
-	_r1 := appleffi.Call2(_secTrustSetKeychainsSymbol, uintptr(trust), uintptr(keychainOrArray))
-	return int32(_r1), nil
+	return _secTrustSetKeychains(trust, keychainOrArray), nil
 }
 
 // SecTrustSetKeychains sets the keychains searched for intermediate certificates when evaluating a trust management object.
@@ -17724,17 +18485,16 @@ func SecTrustSetNetworkFetchAllowed(trust SecTrustRef, allowFetch bool) int32 {
 	return result
 }
 
-var _secTrustSetOCSPResponseSymbol uintptr
+var _secTrustSetOCSPResponse func(trust SecTrustRef, responseData corefoundation.CFTypeRef) int32
 var _secTrustSetOCSPResponseErr error
 
 // TrySecTrustSetOCSPResponse is like [SecTrustSetOCSPResponse] but returns an error
 // instead of panicking if SecTrustSetOCSPResponse is unavailable at run time.
 func TrySecTrustSetOCSPResponse(trust SecTrustRef, responseData corefoundation.CFTypeRef) (int32, error) {
-	if _secTrustSetOCSPResponseSymbol == 0 {
+	if _secTrustSetOCSPResponse == nil {
 		return 0, symbolCallError("SecTrustSetOCSPResponse", "10.9", _secTrustSetOCSPResponseErr)
 	}
-	_r1 := appleffi.Call2(_secTrustSetOCSPResponseSymbol, uintptr(trust), uintptr(responseData))
-	return int32(_r1), nil
+	return _secTrustSetOCSPResponse(trust, responseData), nil
 }
 
 // SecTrustSetOCSPResponse attaches Online Certificate Status Protocol (OSCP) response data to a trust object.
@@ -17813,17 +18573,16 @@ func SecTrustSetParameters(trustRef SecTrustRef, action CSSM_TP_ACTION, actionDa
 	return result
 }
 
-var _secTrustSetPoliciesSymbol uintptr
+var _secTrustSetPolicies func(trust SecTrustRef, policies corefoundation.CFTypeRef) int32
 var _secTrustSetPoliciesErr error
 
 // TrySecTrustSetPolicies is like [SecTrustSetPolicies] but returns an error
 // instead of panicking if SecTrustSetPolicies is unavailable at run time.
 func TrySecTrustSetPolicies(trust SecTrustRef, policies corefoundation.CFTypeRef) (int32, error) {
-	if _secTrustSetPoliciesSymbol == 0 {
+	if _secTrustSetPolicies == nil {
 		return 0, symbolCallError("SecTrustSetPolicies", "10.3", _secTrustSetPoliciesErr)
 	}
-	_r1 := appleffi.Call2(_secTrustSetPoliciesSymbol, uintptr(trust), uintptr(policies))
-	return int32(_r1), nil
+	return _secTrustSetPolicies(trust, policies), nil
 }
 
 // SecTrustSetPolicies sets the policies to use in an evaluation.
@@ -18074,17 +18833,16 @@ func SecTrustSettingsRemoveTrustSettings(certRef SecCertificateRef, domain SecTr
 	return result
 }
 
-var _secTrustSettingsSetTrustSettingsSymbol uintptr
+var _secTrustSettingsSetTrustSettings func(certRef SecCertificateRef, domain SecTrustSettingsDomain, trustSettingsDictOrArray corefoundation.CFTypeRef) int32
 var _secTrustSettingsSetTrustSettingsErr error
 
 // TrySecTrustSettingsSetTrustSettings is like [SecTrustSettingsSetTrustSettings] but returns an error
 // instead of panicking if SecTrustSettingsSetTrustSettings is unavailable at run time.
 func TrySecTrustSettingsSetTrustSettings(certRef SecCertificateRef, domain SecTrustSettingsDomain, trustSettingsDictOrArray corefoundation.CFTypeRef) (int32, error) {
-	if _secTrustSettingsSetTrustSettingsSymbol == 0 {
+	if _secTrustSettingsSetTrustSettings == nil {
 		return 0, symbolCallError("SecTrustSettingsSetTrustSettings", "10.0", _secTrustSettingsSetTrustSettingsErr)
 	}
-	_r1 := appleffi.Call3(_secTrustSettingsSetTrustSettingsSymbol, uintptr(certRef), uintptr(domain), uintptr(trustSettingsDictOrArray))
-	return int32(_r1), nil
+	return _secTrustSettingsSetTrustSettings(certRef, domain, trustSettingsDictOrArray), nil
 }
 
 // SecTrustSettingsSetTrustSettings specifies trust settings for a certificate.
@@ -18226,17 +18984,16 @@ func SecTrustedApplicationSetData(appRef SecTrustedApplicationRef, data corefoun
 	return result
 }
 
-var _secVerifyTransformCreateSymbol uintptr
+var _secVerifyTransformCreate func(key SecKeyRef, signature corefoundation.CFDataRef, err *corefoundation.CFErrorRef) SecTransformRef
 var _secVerifyTransformCreateErr error
 
 // TrySecVerifyTransformCreate is like [SecVerifyTransformCreate] but returns an error
 // instead of panicking if SecVerifyTransformCreate is unavailable at run time.
 func TrySecVerifyTransformCreate(key SecKeyRef, signature corefoundation.CFDataRef, err *corefoundation.CFErrorRef) (SecTransformRef, error) {
-	if _secVerifyTransformCreateSymbol == 0 {
+	if _secVerifyTransformCreate == nil {
 		return *new(SecTransformRef), symbolCallError("SecVerifyTransformCreate", "10.7", _secVerifyTransformCreateErr)
 	}
-	_r1 := appleffi.Call3(_secVerifyTransformCreateSymbol, uintptr(key), uintptr(signature), uintptr(unsafe.Pointer(err)))
-	return SecTransformRef(_r1), nil
+	return _secVerifyTransformCreate(key, signature, err), nil
 }
 
 // SecVerifyTransformCreate creates a verify transform object.
@@ -18735,16 +19492,16 @@ func Sec_certificate_create(certificate SecCertificateRef) Sec_certificate_t {
 	return result
 }
 
-var _sec_identity_access_certificates func(identity Sec_identity_t) bool
+var _sec_identity_access_certificates func(identity Sec_identity_t, handler objc.ID) bool
 var _sec_identity_access_certificatesErr error
 
 // TrySec_identity_access_certificates is like [Sec_identity_access_certificates] but returns an error
 // instead of panicking if sec_identity_access_certificates is unavailable at run time.
-func TrySec_identity_access_certificates(identity Sec_identity_t) (bool, error) {
+func TrySec_identity_access_certificates(identity Sec_identity_t, handler objc.ID) (bool, error) {
 	if _sec_identity_access_certificates == nil {
 		return false, symbolCallError("sec_identity_access_certificates", "10.15", _sec_identity_access_certificatesErr)
 	}
-	return _sec_identity_access_certificates(identity), nil
+	return _sec_identity_access_certificates(identity, handler), nil
 }
 
 // Sec_identity_access_certificates.
@@ -18755,8 +19512,8 @@ func TrySec_identity_access_certificates(identity Sec_identity_t) (bool, error) 
 // Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/Security/sec_identity_access_certificates(_:_:)
-func Sec_identity_access_certificates(identity Sec_identity_t) bool {
-	result, callErr := TrySec_identity_access_certificates(identity)
+func Sec_identity_access_certificates(identity Sec_identity_t, handler objc.ID) bool {
+	result, callErr := TrySec_identity_access_certificates(identity, handler)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -18875,16 +19632,16 @@ func Sec_identity_create_with_certificates(identity SecIdentityRef, certificates
 	return result
 }
 
-var _sec_protocol_metadata_access_distinguished_names func(metadata Sec_protocol_metadata_t) bool
+var _sec_protocol_metadata_access_distinguished_names func(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) bool
 var _sec_protocol_metadata_access_distinguished_namesErr error
 
 // TrySec_protocol_metadata_access_distinguished_names is like [Sec_protocol_metadata_access_distinguished_names] but returns an error
 // instead of panicking if sec_protocol_metadata_access_distinguished_names is unavailable at run time.
-func TrySec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_metadata_t) (bool, error) {
+func TrySec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) (bool, error) {
 	if _sec_protocol_metadata_access_distinguished_names == nil {
 		return false, symbolCallError("sec_protocol_metadata_access_distinguished_names", "10.14", _sec_protocol_metadata_access_distinguished_namesErr)
 	}
-	return _sec_protocol_metadata_access_distinguished_names(metadata), nil
+	return _sec_protocol_metadata_access_distinguished_names(metadata, handler), nil
 }
 
 // Sec_protocol_metadata_access_distinguished_names.
@@ -18895,24 +19652,24 @@ func TrySec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_m
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_access_distinguished_names(_:_:)
-func Sec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_metadata_t) bool {
-	result, callErr := TrySec_protocol_metadata_access_distinguished_names(metadata)
+func Sec_protocol_metadata_access_distinguished_names(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) bool {
+	result, callErr := TrySec_protocol_metadata_access_distinguished_names(metadata, handler)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _sec_protocol_metadata_access_ocsp_response func(metadata Sec_protocol_metadata_t) bool
+var _sec_protocol_metadata_access_ocsp_response func(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) bool
 var _sec_protocol_metadata_access_ocsp_responseErr error
 
 // TrySec_protocol_metadata_access_ocsp_response is like [Sec_protocol_metadata_access_ocsp_response] but returns an error
 // instead of panicking if sec_protocol_metadata_access_ocsp_response is unavailable at run time.
-func TrySec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadata_t) (bool, error) {
+func TrySec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) (bool, error) {
 	if _sec_protocol_metadata_access_ocsp_response == nil {
 		return false, symbolCallError("sec_protocol_metadata_access_ocsp_response", "10.14", _sec_protocol_metadata_access_ocsp_responseErr)
 	}
-	return _sec_protocol_metadata_access_ocsp_response(metadata), nil
+	return _sec_protocol_metadata_access_ocsp_response(metadata, handler), nil
 }
 
 // Sec_protocol_metadata_access_ocsp_response.
@@ -18923,24 +19680,24 @@ func TrySec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadat
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_access_ocsp_response(_:_:)
-func Sec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadata_t) bool {
-	result, callErr := TrySec_protocol_metadata_access_ocsp_response(metadata)
+func Sec_protocol_metadata_access_ocsp_response(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer)) bool {
+	result, callErr := TrySec_protocol_metadata_access_ocsp_response(metadata, handler)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _sec_protocol_metadata_access_peer_certificate_chain func(metadata Sec_protocol_metadata_t) bool
+var _sec_protocol_metadata_access_peer_certificate_chain func(metadata Sec_protocol_metadata_t, handler objc.ID) bool
 var _sec_protocol_metadata_access_peer_certificate_chainErr error
 
 // TrySec_protocol_metadata_access_peer_certificate_chain is like [Sec_protocol_metadata_access_peer_certificate_chain] but returns an error
 // instead of panicking if sec_protocol_metadata_access_peer_certificate_chain is unavailable at run time.
-func TrySec_protocol_metadata_access_peer_certificate_chain(metadata Sec_protocol_metadata_t) (bool, error) {
+func TrySec_protocol_metadata_access_peer_certificate_chain(metadata Sec_protocol_metadata_t, handler objc.ID) (bool, error) {
 	if _sec_protocol_metadata_access_peer_certificate_chain == nil {
 		return false, symbolCallError("sec_protocol_metadata_access_peer_certificate_chain", "10.14", _sec_protocol_metadata_access_peer_certificate_chainErr)
 	}
-	return _sec_protocol_metadata_access_peer_certificate_chain(metadata), nil
+	return _sec_protocol_metadata_access_peer_certificate_chain(metadata, handler), nil
 }
 
 // Sec_protocol_metadata_access_peer_certificate_chain.
@@ -18951,24 +19708,24 @@ func TrySec_protocol_metadata_access_peer_certificate_chain(metadata Sec_protoco
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_access_peer_certificate_chain(_:_:)
-func Sec_protocol_metadata_access_peer_certificate_chain(metadata Sec_protocol_metadata_t) bool {
-	result, callErr := TrySec_protocol_metadata_access_peer_certificate_chain(metadata)
+func Sec_protocol_metadata_access_peer_certificate_chain(metadata Sec_protocol_metadata_t, handler objc.ID) bool {
+	result, callErr := TrySec_protocol_metadata_access_peer_certificate_chain(metadata, handler)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _sec_protocol_metadata_access_pre_shared_keys func(metadata Sec_protocol_metadata_t) bool
+var _sec_protocol_metadata_access_pre_shared_keys func(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer, unsafe.Pointer)) bool
 var _sec_protocol_metadata_access_pre_shared_keysErr error
 
 // TrySec_protocol_metadata_access_pre_shared_keys is like [Sec_protocol_metadata_access_pre_shared_keys] but returns an error
 // instead of panicking if sec_protocol_metadata_access_pre_shared_keys is unavailable at run time.
-func TrySec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metadata_t) (bool, error) {
+func TrySec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer, unsafe.Pointer)) (bool, error) {
 	if _sec_protocol_metadata_access_pre_shared_keys == nil {
 		return false, symbolCallError("sec_protocol_metadata_access_pre_shared_keys", "10.15", _sec_protocol_metadata_access_pre_shared_keysErr)
 	}
-	return _sec_protocol_metadata_access_pre_shared_keys(metadata), nil
+	return _sec_protocol_metadata_access_pre_shared_keys(metadata, handler), nil
 }
 
 // Sec_protocol_metadata_access_pre_shared_keys.
@@ -18979,24 +19736,24 @@ func TrySec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metad
 // Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_access_pre_shared_keys(_:_:)
-func Sec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metadata_t) bool {
-	result, callErr := TrySec_protocol_metadata_access_pre_shared_keys(metadata)
+func Sec_protocol_metadata_access_pre_shared_keys(metadata Sec_protocol_metadata_t, handler func(unsafe.Pointer, unsafe.Pointer)) bool {
+	result, callErr := TrySec_protocol_metadata_access_pre_shared_keys(metadata, handler)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _sec_protocol_metadata_access_supported_signature_algorithms func(metadata Sec_protocol_metadata_t) bool
+var _sec_protocol_metadata_access_supported_signature_algorithms func(metadata Sec_protocol_metadata_t, handler func(uint16)) bool
 var _sec_protocol_metadata_access_supported_signature_algorithmsErr error
 
 // TrySec_protocol_metadata_access_supported_signature_algorithms is like [Sec_protocol_metadata_access_supported_signature_algorithms] but returns an error
 // instead of panicking if sec_protocol_metadata_access_supported_signature_algorithms is unavailable at run time.
-func TrySec_protocol_metadata_access_supported_signature_algorithms(metadata Sec_protocol_metadata_t) (bool, error) {
+func TrySec_protocol_metadata_access_supported_signature_algorithms(metadata Sec_protocol_metadata_t, handler func(uint16)) (bool, error) {
 	if _sec_protocol_metadata_access_supported_signature_algorithms == nil {
 		return false, symbolCallError("sec_protocol_metadata_access_supported_signature_algorithms", "10.14", _sec_protocol_metadata_access_supported_signature_algorithmsErr)
 	}
-	return _sec_protocol_metadata_access_supported_signature_algorithms(metadata), nil
+	return _sec_protocol_metadata_access_supported_signature_algorithms(metadata, handler), nil
 }
 
 // Sec_protocol_metadata_access_supported_signature_algorithms.
@@ -19007,8 +19764,8 @@ func TrySec_protocol_metadata_access_supported_signature_algorithms(metadata Sec
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_access_supported_signature_algorithms(_:_:)
-func Sec_protocol_metadata_access_supported_signature_algorithms(metadata Sec_protocol_metadata_t) bool {
-	result, callErr := TrySec_protocol_metadata_access_supported_signature_algorithms(metadata)
+func Sec_protocol_metadata_access_supported_signature_algorithms(metadata Sec_protocol_metadata_t, handler func(uint16)) bool {
+	result, callErr := TrySec_protocol_metadata_access_supported_signature_algorithms(metadata, handler)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -19155,16 +19912,16 @@ func Sec_protocol_metadata_create_secret(metadata Sec_protocol_metadata_t, label
 	return result
 }
 
-var _sec_protocol_metadata_create_secret_with_context func(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context *byte, exporter_length uintptr) uintptr
+var _sec_protocol_metadata_create_secret_with_context func(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context *uint8, exporter_length uintptr) uintptr
 var _sec_protocol_metadata_create_secret_with_contextErr error
 
 // TrySec_protocol_metadata_create_secret_with_context is like [Sec_protocol_metadata_create_secret_with_context] but returns an error
 // instead of panicking if sec_protocol_metadata_create_secret_with_context is unavailable at run time.
-func TrySec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context []byte, exporter_length uintptr) (dispatch.Data, error) {
+func TrySec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context *uint8, exporter_length uintptr) (dispatch.Data, error) {
 	if _sec_protocol_metadata_create_secret_with_context == nil {
 		return dispatch.DataFromHandle(0), symbolCallError("sec_protocol_metadata_create_secret_with_context", "10.14", _sec_protocol_metadata_create_secret_with_contextErr)
 	}
-	return dispatch.DataFromHandle(_sec_protocol_metadata_create_secret_with_context(metadata, label_len, label, context_len, unsafe.SliceData(context), exporter_length)), nil
+	return dispatch.DataFromHandle(_sec_protocol_metadata_create_secret_with_context(metadata, label_len, label, context_len, context, exporter_length)), nil
 }
 
 // Sec_protocol_metadata_create_secret_with_context.
@@ -19175,7 +19932,7 @@ func TrySec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_m
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/Security/sec_protocol_metadata_create_secret_with_context(_:_:_:_:_:_:)
-func Sec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context []byte, exporter_length uintptr) dispatch.Data {
+func Sec_protocol_metadata_create_secret_with_context(metadata Sec_protocol_metadata_t, label_len uintptr, label string, context_len uintptr, context *uint8, exporter_length uintptr) dispatch.Data {
 	result, callErr := TrySec_protocol_metadata_create_secret_with_context(metadata, label_len, label, context_len, context, exporter_length)
 	if callErr != nil {
 		panic(callErr)
@@ -19725,58 +20482,6 @@ func Sec_protocol_options_get_default_min_tls_protocol_version() Tls_protocol_ve
 	return result
 }
 
-var _sec_protocol_options_get_enable_encrypted_client_hello func(options Sec_protocol_options_t) bool
-var _sec_protocol_options_get_enable_encrypted_client_helloErr error
-
-// TrySec_protocol_options_get_enable_encrypted_client_hello is like [Sec_protocol_options_get_enable_encrypted_client_hello] but returns an error
-// instead of panicking if sec_protocol_options_get_enable_encrypted_client_hello is unavailable at run time.
-func TrySec_protocol_options_get_enable_encrypted_client_hello(options Sec_protocol_options_t) (bool, error) {
-	if _sec_protocol_options_get_enable_encrypted_client_hello == nil {
-		return false, symbolCallError("sec_protocol_options_get_enable_encrypted_client_hello", "", _sec_protocol_options_get_enable_encrypted_client_helloErr)
-	}
-	return _sec_protocol_options_get_enable_encrypted_client_hello(options), nil
-}
-
-// Sec_protocol_options_get_enable_encrypted_client_hello.
-//
-// It panics if sec_protocol_options_get_enable_encrypted_client_hello is unavailable at run time;
-// use [TrySec_protocol_options_get_enable_encrypted_client_hello] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/Security/sec_protocol_options_get_enable_encrypted_client_hello
-func Sec_protocol_options_get_enable_encrypted_client_hello(options Sec_protocol_options_t) bool {
-	result, callErr := TrySec_protocol_options_get_enable_encrypted_client_hello(options)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _sec_protocol_options_get_quic_use_legacy_codepoint func(options Sec_protocol_options_t) bool
-var _sec_protocol_options_get_quic_use_legacy_codepointErr error
-
-// TrySec_protocol_options_get_quic_use_legacy_codepoint is like [Sec_protocol_options_get_quic_use_legacy_codepoint] but returns an error
-// instead of panicking if sec_protocol_options_get_quic_use_legacy_codepoint is unavailable at run time.
-func TrySec_protocol_options_get_quic_use_legacy_codepoint(options Sec_protocol_options_t) (bool, error) {
-	if _sec_protocol_options_get_quic_use_legacy_codepoint == nil {
-		return false, symbolCallError("sec_protocol_options_get_quic_use_legacy_codepoint", "", _sec_protocol_options_get_quic_use_legacy_codepointErr)
-	}
-	return _sec_protocol_options_get_quic_use_legacy_codepoint(options), nil
-}
-
-// Sec_protocol_options_get_quic_use_legacy_codepoint.
-//
-// It panics if sec_protocol_options_get_quic_use_legacy_codepoint is unavailable at run time;
-// use [TrySec_protocol_options_get_quic_use_legacy_codepoint] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/Security/sec_protocol_options_get_quic_use_legacy_codepoint
-func Sec_protocol_options_get_quic_use_legacy_codepoint(options Sec_protocol_options_t) bool {
-	result, callErr := TrySec_protocol_options_get_quic_use_legacy_codepoint(options)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _sec_protocol_options_set_challenge_block func(options Sec_protocol_options_t, challenge_block unsafe.Pointer, challenge_queue uintptr)
 var _sec_protocol_options_set_challenge_blockErr error
 
@@ -19805,31 +20510,6 @@ func TrySec_protocol_options_set_challenge_block(options Sec_protocol_options_t,
 // See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_challenge_block(_:_:_:)
 func Sec_protocol_options_set_challenge_block(options Sec_protocol_options_t, challenge_block Sec_protocol_challenge_t, challenge_queue dispatch.Queue) {
 	if callErr := TrySec_protocol_options_set_challenge_block(options, challenge_block, challenge_queue); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _sec_protocol_options_set_enable_encrypted_client_hello func(options Sec_protocol_options_t, enable_encrypted_client_hello bool)
-var _sec_protocol_options_set_enable_encrypted_client_helloErr error
-
-// TrySec_protocol_options_set_enable_encrypted_client_hello is like [Sec_protocol_options_set_enable_encrypted_client_hello] but returns an error
-// instead of panicking if sec_protocol_options_set_enable_encrypted_client_hello is unavailable at run time.
-func TrySec_protocol_options_set_enable_encrypted_client_hello(options Sec_protocol_options_t, enable_encrypted_client_hello bool) error {
-	if _sec_protocol_options_set_enable_encrypted_client_hello == nil {
-		return symbolCallError("sec_protocol_options_set_enable_encrypted_client_hello", "", _sec_protocol_options_set_enable_encrypted_client_helloErr)
-	}
-	_sec_protocol_options_set_enable_encrypted_client_hello(options, enable_encrypted_client_hello)
-	return nil
-}
-
-// Sec_protocol_options_set_enable_encrypted_client_hello.
-//
-// It panics if sec_protocol_options_set_enable_encrypted_client_hello is unavailable at run time;
-// use [TrySec_protocol_options_set_enable_encrypted_client_hello] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_enable_encrypted_client_hello
-func Sec_protocol_options_set_enable_encrypted_client_hello(options Sec_protocol_options_t, enable_encrypted_client_hello bool) {
-	if callErr := TrySec_protocol_options_set_enable_encrypted_client_hello(options, enable_encrypted_client_hello); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -19947,31 +20627,6 @@ func Sec_protocol_options_set_min_tls_protocol_version(options Sec_protocol_opti
 	}
 }
 
-var _sec_protocol_options_set_peer_authentication_optional func(options Sec_protocol_options_t, peer_authentication_optional bool)
-var _sec_protocol_options_set_peer_authentication_optionalErr error
-
-// TrySec_protocol_options_set_peer_authentication_optional is like [Sec_protocol_options_set_peer_authentication_optional] but returns an error
-// instead of panicking if sec_protocol_options_set_peer_authentication_optional is unavailable at run time.
-func TrySec_protocol_options_set_peer_authentication_optional(options Sec_protocol_options_t, peer_authentication_optional bool) error {
-	if _sec_protocol_options_set_peer_authentication_optional == nil {
-		return symbolCallError("sec_protocol_options_set_peer_authentication_optional", "", _sec_protocol_options_set_peer_authentication_optionalErr)
-	}
-	_sec_protocol_options_set_peer_authentication_optional(options, peer_authentication_optional)
-	return nil
-}
-
-// Sec_protocol_options_set_peer_authentication_optional.
-//
-// It panics if sec_protocol_options_set_peer_authentication_optional is unavailable at run time;
-// use [TrySec_protocol_options_set_peer_authentication_optional] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_peer_authentication_optional
-func Sec_protocol_options_set_peer_authentication_optional(options Sec_protocol_options_t, peer_authentication_optional bool) {
-	if callErr := TrySec_protocol_options_set_peer_authentication_optional(options, peer_authentication_optional); callErr != nil {
-		panic(callErr)
-	}
-}
-
 var _sec_protocol_options_set_peer_authentication_required func(options Sec_protocol_options_t, peer_authentication_required bool)
 var _sec_protocol_options_set_peer_authentication_requiredErr error
 
@@ -20027,31 +20682,6 @@ func TrySec_protocol_options_set_pre_shared_key_selection_block(options Sec_prot
 // See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_pre_shared_key_selection_block(_:_:_:)
 func Sec_protocol_options_set_pre_shared_key_selection_block(options Sec_protocol_options_t, psk_selection_block Sec_protocol_pre_shared_key_selection_t, psk_selection_queue dispatch.Queue) {
 	if callErr := TrySec_protocol_options_set_pre_shared_key_selection_block(options, psk_selection_block, psk_selection_queue); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _sec_protocol_options_set_quic_use_legacy_codepoint func(options Sec_protocol_options_t, quic_use_legacy_codepoint bool)
-var _sec_protocol_options_set_quic_use_legacy_codepointErr error
-
-// TrySec_protocol_options_set_quic_use_legacy_codepoint is like [Sec_protocol_options_set_quic_use_legacy_codepoint] but returns an error
-// instead of panicking if sec_protocol_options_set_quic_use_legacy_codepoint is unavailable at run time.
-func TrySec_protocol_options_set_quic_use_legacy_codepoint(options Sec_protocol_options_t, quic_use_legacy_codepoint bool) error {
-	if _sec_protocol_options_set_quic_use_legacy_codepoint == nil {
-		return symbolCallError("sec_protocol_options_set_quic_use_legacy_codepoint", "", _sec_protocol_options_set_quic_use_legacy_codepointErr)
-	}
-	_sec_protocol_options_set_quic_use_legacy_codepoint(options, quic_use_legacy_codepoint)
-	return nil
-}
-
-// Sec_protocol_options_set_quic_use_legacy_codepoint.
-//
-// It panics if sec_protocol_options_set_quic_use_legacy_codepoint is unavailable at run time;
-// use [TrySec_protocol_options_set_quic_use_legacy_codepoint] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/Security/sec_protocol_options_set_quic_use_legacy_codepoint
-func Sec_protocol_options_set_quic_use_legacy_codepoint(options Sec_protocol_options_t, quic_use_legacy_codepoint bool) {
-	if callErr := TrySec_protocol_options_set_quic_use_legacy_codepoint(options, quic_use_legacy_codepoint); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -20554,29 +21184,29 @@ func init() {
 	registerSymbol(&_cMSDecoderCopySignerCertSymbol, &_cMSDecoderCopySignerCertErr, frameworkHandle, "CMSDecoderCopySignerCert", "10.5")
 	registerSymbol(&_cMSDecoderCopySignerEmailAddressSymbol, &_cMSDecoderCopySignerEmailAddressErr, frameworkHandle, "CMSDecoderCopySignerEmailAddress", "10.5")
 	registerSymbol(&_cMSDecoderCopySignerSigningTimeSymbol, &_cMSDecoderCopySignerSigningTimeErr, frameworkHandle, "CMSDecoderCopySignerSigningTime", "10.8")
-	registerSymbol(&_cMSDecoderCopySignerStatusSymbol, &_cMSDecoderCopySignerStatusErr, frameworkHandle, "CMSDecoderCopySignerStatus", "10.5")
+	registerFunc(&_cMSDecoderCopySignerStatus, &_cMSDecoderCopySignerStatusErr, frameworkHandle, "CMSDecoderCopySignerStatus", "10.5")
 	registerSymbol(&_cMSDecoderCopySignerTimestampSymbol, &_cMSDecoderCopySignerTimestampErr, frameworkHandle, "CMSDecoderCopySignerTimestamp", "10.8")
 	registerSymbol(&_cMSDecoderCopySignerTimestampCertificatesSymbol, &_cMSDecoderCopySignerTimestampCertificatesErr, frameworkHandle, "CMSDecoderCopySignerTimestampCertificates", "10.8")
-	registerSymbol(&_cMSDecoderCopySignerTimestampWithPolicySymbol, &_cMSDecoderCopySignerTimestampWithPolicyErr, frameworkHandle, "CMSDecoderCopySignerTimestampWithPolicy", "10.10")
+	registerFunc(&_cMSDecoderCopySignerTimestampWithPolicy, &_cMSDecoderCopySignerTimestampWithPolicyErr, frameworkHandle, "CMSDecoderCopySignerTimestampWithPolicy", "10.10")
 	registerSymbol(&_cMSDecoderCreateSymbol, &_cMSDecoderCreateErr, frameworkHandle, "CMSDecoderCreate", "10.5")
 	registerSymbol(&_cMSDecoderFinalizeMessageSymbol, &_cMSDecoderFinalizeMessageErr, frameworkHandle, "CMSDecoderFinalizeMessage", "10.5")
 	registerSymbol(&_cMSDecoderGetNumSignersSymbol, &_cMSDecoderGetNumSignersErr, frameworkHandle, "CMSDecoderGetNumSigners", "10.5")
 	registerSymbol(&_cMSDecoderGetTypeIDSymbol, &_cMSDecoderGetTypeIDErr, frameworkHandle, "CMSDecoderGetTypeID", "10.0")
 	registerSymbol(&_cMSDecoderIsContentEncryptedSymbol, &_cMSDecoderIsContentEncryptedErr, frameworkHandle, "CMSDecoderIsContentEncrypted", "10.5")
 	registerSymbol(&_cMSDecoderSetDetachedContentSymbol, &_cMSDecoderSetDetachedContentErr, frameworkHandle, "CMSDecoderSetDetachedContent", "10.5")
-	registerSymbol(&_cMSDecoderSetSearchKeychainSymbol, &_cMSDecoderSetSearchKeychainErr, frameworkHandle, "CMSDecoderSetSearchKeychain", "10.5")
+	registerFunc(&_cMSDecoderSetSearchKeychain, &_cMSDecoderSetSearchKeychainErr, frameworkHandle, "CMSDecoderSetSearchKeychain", "10.5")
 	registerSymbol(&_cMSDecoderUpdateMessageSymbol, &_cMSDecoderUpdateMessageErr, frameworkHandle, "CMSDecoderUpdateMessage", "10.5")
-	registerSymbol(&_cMSEncodeSymbol, &_cMSEncodeErr, frameworkHandle, "CMSEncode", "10.5")
-	registerSymbol(&_cMSEncodeContentSymbol, &_cMSEncodeContentErr, frameworkHandle, "CMSEncodeContent", "10.7")
-	registerSymbol(&_cMSEncoderAddRecipientsSymbol, &_cMSEncoderAddRecipientsErr, frameworkHandle, "CMSEncoderAddRecipients", "10.5")
+	registerFunc(&_cMSEncode, &_cMSEncodeErr, frameworkHandle, "CMSEncode", "10.5")
+	registerFunc(&_cMSEncodeContent, &_cMSEncodeContentErr, frameworkHandle, "CMSEncodeContent", "10.7")
+	registerFunc(&_cMSEncoderAddRecipients, &_cMSEncoderAddRecipientsErr, frameworkHandle, "CMSEncoderAddRecipients", "10.5")
 	registerSymbol(&_cMSEncoderAddSignedAttributesSymbol, &_cMSEncoderAddSignedAttributesErr, frameworkHandle, "CMSEncoderAddSignedAttributes", "10.5")
-	registerSymbol(&_cMSEncoderAddSignersSymbol, &_cMSEncoderAddSignersErr, frameworkHandle, "CMSEncoderAddSigners", "10.5")
-	registerSymbol(&_cMSEncoderAddSupportingCertsSymbol, &_cMSEncoderAddSupportingCertsErr, frameworkHandle, "CMSEncoderAddSupportingCerts", "10.5")
+	registerFunc(&_cMSEncoderAddSigners, &_cMSEncoderAddSignersErr, frameworkHandle, "CMSEncoderAddSigners", "10.5")
+	registerFunc(&_cMSEncoderAddSupportingCerts, &_cMSEncoderAddSupportingCertsErr, frameworkHandle, "CMSEncoderAddSupportingCerts", "10.5")
 	registerSymbol(&_cMSEncoderCopyEncapsulatedContentTypeSymbol, &_cMSEncoderCopyEncapsulatedContentTypeErr, frameworkHandle, "CMSEncoderCopyEncapsulatedContentType", "10.5")
 	registerSymbol(&_cMSEncoderCopyEncodedContentSymbol, &_cMSEncoderCopyEncodedContentErr, frameworkHandle, "CMSEncoderCopyEncodedContent", "10.5")
 	registerSymbol(&_cMSEncoderCopyRecipientsSymbol, &_cMSEncoderCopyRecipientsErr, frameworkHandle, "CMSEncoderCopyRecipients", "10.5")
 	registerSymbol(&_cMSEncoderCopySignerTimestampSymbol, &_cMSEncoderCopySignerTimestampErr, frameworkHandle, "CMSEncoderCopySignerTimestamp", "10.8")
-	registerSymbol(&_cMSEncoderCopySignerTimestampWithPolicySymbol, &_cMSEncoderCopySignerTimestampWithPolicyErr, frameworkHandle, "CMSEncoderCopySignerTimestampWithPolicy", "10.10")
+	registerFunc(&_cMSEncoderCopySignerTimestampWithPolicy, &_cMSEncoderCopySignerTimestampWithPolicyErr, frameworkHandle, "CMSEncoderCopySignerTimestampWithPolicy", "10.10")
 	registerSymbol(&_cMSEncoderCopySignersSymbol, &_cMSEncoderCopySignersErr, frameworkHandle, "CMSEncoderCopySigners", "10.5")
 	registerSymbol(&_cMSEncoderCopySupportingCertsSymbol, &_cMSEncoderCopySupportingCertsErr, frameworkHandle, "CMSEncoderCopySupportingCerts", "10.5")
 	registerSymbol(&_cMSEncoderCreateSymbol, &_cMSEncoderCreateErr, frameworkHandle, "CMSEncoderCreate", "10.5")
@@ -20585,7 +21215,7 @@ func init() {
 	registerSymbol(&_cMSEncoderGetTypeIDSymbol, &_cMSEncoderGetTypeIDErr, frameworkHandle, "CMSEncoderGetTypeID", "10.5")
 	registerSymbol(&_cMSEncoderSetCertificateChainModeSymbol, &_cMSEncoderSetCertificateChainModeErr, frameworkHandle, "CMSEncoderSetCertificateChainMode", "10.5")
 	registerSymbol(&_cMSEncoderSetEncapsulatedContentTypeSymbol, &_cMSEncoderSetEncapsulatedContentTypeErr, frameworkHandle, "CMSEncoderSetEncapsulatedContentType", "10.5")
-	registerSymbol(&_cMSEncoderSetEncapsulatedContentTypeOIDSymbol, &_cMSEncoderSetEncapsulatedContentTypeOIDErr, frameworkHandle, "CMSEncoderSetEncapsulatedContentTypeOID", "10.7")
+	registerFunc(&_cMSEncoderSetEncapsulatedContentTypeOID, &_cMSEncoderSetEncapsulatedContentTypeOIDErr, frameworkHandle, "CMSEncoderSetEncapsulatedContentTypeOID", "10.7")
 	registerSymbol(&_cMSEncoderSetHasDetachedContentSymbol, &_cMSEncoderSetHasDetachedContentErr, frameworkHandle, "CMSEncoderSetHasDetachedContent", "10.5")
 	registerSymbol(&_cMSEncoderSetSignerAlgorithmSymbol, &_cMSEncoderSetSignerAlgorithmErr, frameworkHandle, "CMSEncoderSetSignerAlgorithm", "10.11")
 	registerSymbol(&_cMSEncoderUpdateContentSymbol, &_cMSEncoderUpdateContentErr, frameworkHandle, "CMSEncoderUpdateContent", "10.5")
@@ -20650,11 +21280,29 @@ func init() {
 	registerSymbol(&_cSSM_CSP_PassThroughSymbol, &_cSSM_CSP_PassThroughErr, frameworkHandle, "CSSM_CSP_PassThrough", "10.0")
 	registerSymbol(&_cSSM_ChangeKeyAclSymbol, &_cSSM_ChangeKeyAclErr, frameworkHandle, "CSSM_ChangeKeyAcl", "10.0")
 	registerSymbol(&_cSSM_ChangeKeyOwnerSymbol, &_cSSM_ChangeKeyOwnerErr, frameworkHandle, "CSSM_ChangeKeyOwner", "10.0")
+	registerFunc(&_cSSM_DL_Authenticate, &_cSSM_DL_AuthenticateErr, frameworkHandle, "CSSM_DL_Authenticate", "10.0")
+	registerFunc(&_cSSM_DL_ChangeDbAcl, &_cSSM_DL_ChangeDbAclErr, frameworkHandle, "CSSM_DL_ChangeDbAcl", "10.0")
+	registerFunc(&_cSSM_DL_ChangeDbOwner, &_cSSM_DL_ChangeDbOwnerErr, frameworkHandle, "CSSM_DL_ChangeDbOwner", "10.0")
+	registerFunc(&_cSSM_DL_CreateRelation, &_cSSM_DL_CreateRelationErr, frameworkHandle, "CSSM_DL_CreateRelation", "10.0")
+	registerFunc(&_cSSM_DL_DataAbortQuery, &_cSSM_DL_DataAbortQueryErr, frameworkHandle, "CSSM_DL_DataAbortQuery", "10.0")
+	registerFunc(&_cSSM_DL_DataDelete, &_cSSM_DL_DataDeleteErr, frameworkHandle, "CSSM_DL_DataDelete", "10.0")
+	registerFunc(&_cSSM_DL_DataGetFirst, &_cSSM_DL_DataGetFirstErr, frameworkHandle, "CSSM_DL_DataGetFirst", "10.0")
+	registerFunc(&_cSSM_DL_DataGetFromUniqueRecordId, &_cSSM_DL_DataGetFromUniqueRecordIdErr, frameworkHandle, "CSSM_DL_DataGetFromUniqueRecordId", "10.0")
+	registerFunc(&_cSSM_DL_DataGetNext, &_cSSM_DL_DataGetNextErr, frameworkHandle, "CSSM_DL_DataGetNext", "10.0")
+	registerFunc(&_cSSM_DL_DataInsert, &_cSSM_DL_DataInsertErr, frameworkHandle, "CSSM_DL_DataInsert", "10.0")
+	registerFunc(&_cSSM_DL_DataModify, &_cSSM_DL_DataModifyErr, frameworkHandle, "CSSM_DL_DataModify", "10.0")
+	registerFunc(&_cSSM_DL_DbClose, &_cSSM_DL_DbCloseErr, frameworkHandle, "CSSM_DL_DbClose", "10.0")
 	registerFunc(&_cSSM_DL_DbCreate, &_cSSM_DL_DbCreateErr, frameworkHandle, "CSSM_DL_DbCreate", "10.0")
 	registerFunc(&_cSSM_DL_DbDelete, &_cSSM_DL_DbDeleteErr, frameworkHandle, "CSSM_DL_DbDelete", "10.0")
 	registerFunc(&_cSSM_DL_DbOpen, &_cSSM_DL_DbOpenErr, frameworkHandle, "CSSM_DL_DbOpen", "10.0")
+	registerFunc(&_cSSM_DL_DestroyRelation, &_cSSM_DL_DestroyRelationErr, frameworkHandle, "CSSM_DL_DestroyRelation", "10.0")
 	registerSymbol(&_cSSM_DL_FreeNameListSymbol, &_cSSM_DL_FreeNameListErr, frameworkHandle, "CSSM_DL_FreeNameList", "10.0")
+	registerFunc(&_cSSM_DL_FreeUniqueRecord, &_cSSM_DL_FreeUniqueRecordErr, frameworkHandle, "CSSM_DL_FreeUniqueRecord", "10.0")
+	registerFunc(&_cSSM_DL_GetDbAcl, &_cSSM_DL_GetDbAclErr, frameworkHandle, "CSSM_DL_GetDbAcl", "10.0")
+	registerFunc(&_cSSM_DL_GetDbNameFromHandle, &_cSSM_DL_GetDbNameFromHandleErr, frameworkHandle, "CSSM_DL_GetDbNameFromHandle", "10.0")
 	registerSymbol(&_cSSM_DL_GetDbNamesSymbol, &_cSSM_DL_GetDbNamesErr, frameworkHandle, "CSSM_DL_GetDbNames", "10.0")
+	registerFunc(&_cSSM_DL_GetDbOwner, &_cSSM_DL_GetDbOwnerErr, frameworkHandle, "CSSM_DL_GetDbOwner", "10.0")
+	registerFunc(&_cSSM_DL_PassThrough, &_cSSM_DL_PassThroughErr, frameworkHandle, "CSSM_DL_PassThrough", "10.0")
 	registerFunc(&_cSSM_DecryptData, &_cSSM_DecryptDataErr, frameworkHandle, "CSSM_DecryptData", "10.0")
 	registerFunc(&_cSSM_DecryptDataFinal, &_cSSM_DecryptDataFinalErr, frameworkHandle, "CSSM_DecryptDataFinal", "10.0")
 	registerSymbol(&_cSSM_DecryptDataInitSymbol, &_cSSM_DecryptDataInitErr, frameworkHandle, "CSSM_DecryptDataInit", "10.0")
@@ -20804,7 +21452,7 @@ func init() {
 	registerSymbol(&_sSLSetAllowsExpiredCertsSymbol, &_sSLSetAllowsExpiredCertsErr, frameworkHandle, "SSLSetAllowsExpiredCerts", "10.2")
 	registerSymbol(&_sSLSetAllowsExpiredRootsSymbol, &_sSLSetAllowsExpiredRootsErr, frameworkHandle, "SSLSetAllowsExpiredRoots", "10.2")
 	registerSymbol(&_sSLSetCertificateSymbol, &_sSLSetCertificateErr, frameworkHandle, "SSLSetCertificate", "10.2")
-	registerSymbol(&_sSLSetCertificateAuthoritiesSymbol, &_sSLSetCertificateAuthoritiesErr, frameworkHandle, "SSLSetCertificateAuthorities", "10.5")
+	registerFunc(&_sSLSetCertificateAuthorities, &_sSLSetCertificateAuthoritiesErr, frameworkHandle, "SSLSetCertificateAuthorities", "10.5")
 	registerSymbol(&_sSLSetClientSideAuthenticateSymbol, &_sSLSetClientSideAuthenticateErr, frameworkHandle, "SSLSetClientSideAuthenticate", "10.2")
 	registerFunc(&_sSLSetConnection, &_sSLSetConnectionErr, frameworkHandle, "SSLSetConnection", "10.2")
 	registerSymbol(&_sSLSetDatagramHelloCookieSymbol, &_sSLSetDatagramHelloCookieErr, frameworkHandle, "SSLSetDatagramHelloCookie", "10.8")
@@ -20840,10 +21488,10 @@ func init() {
 	registerSymbol(&_secACLSetContentsSymbol, &_secACLSetContentsErr, frameworkHandle, "SecACLSetContents", "10.7")
 	registerSymbol(&_secACLSetSimpleContentsSymbol, &_secACLSetSimpleContentsErr, frameworkHandle, "SecACLSetSimpleContents", "10.0")
 	registerSymbol(&_secACLUpdateAuthorizationsSymbol, &_secACLUpdateAuthorizationsErr, frameworkHandle, "SecACLUpdateAuthorizations", "10.7")
-	registerSymbol(&_secAccessControlCreateWithFlagsSymbol, &_secAccessControlCreateWithFlagsErr, frameworkHandle, "SecAccessControlCreateWithFlags", "10.10")
+	registerFunc(&_secAccessControlCreateWithFlags, &_secAccessControlCreateWithFlagsErr, frameworkHandle, "SecAccessControlCreateWithFlags", "10.10")
 	registerSymbol(&_secAccessControlGetTypeIDSymbol, &_secAccessControlGetTypeIDErr, frameworkHandle, "SecAccessControlGetTypeID", "10.10")
 	registerSymbol(&_secAccessCopyACLListSymbol, &_secAccessCopyACLListErr, frameworkHandle, "SecAccessCopyACLList", "10.2")
-	registerSymbol(&_secAccessCopyMatchingACLListSymbol, &_secAccessCopyMatchingACLListErr, frameworkHandle, "SecAccessCopyMatchingACLList", "10.7")
+	registerFunc(&_secAccessCopyMatchingACLList, &_secAccessCopyMatchingACLListErr, frameworkHandle, "SecAccessCopyMatchingACLList", "10.7")
 	registerSymbol(&_secAccessCopyOwnerAndACLSymbol, &_secAccessCopyOwnerAndACLErr, frameworkHandle, "SecAccessCopyOwnerAndACL", "10.7")
 	registerSymbol(&_secAccessCopySelectedACLListSymbol, &_secAccessCopySelectedACLListErr, frameworkHandle, "SecAccessCopySelectedACLList", "10.0")
 	registerSymbol(&_secAccessCreateSymbol, &_secAccessCreateErr, frameworkHandle, "SecAccessCreate", "10.2")
@@ -20851,7 +21499,7 @@ func init() {
 	registerSymbol(&_secAccessCreateWithOwnerAndACLSymbol, &_secAccessCreateWithOwnerAndACLErr, frameworkHandle, "SecAccessCreateWithOwnerAndACL", "10.7")
 	registerSymbol(&_secAccessGetOwnerAndACLSymbol, &_secAccessGetOwnerAndACLErr, frameworkHandle, "SecAccessGetOwnerAndACL", "10.0")
 	registerSymbol(&_secAccessGetTypeIDSymbol, &_secAccessGetTypeIDErr, frameworkHandle, "SecAccessGetTypeID", "10.2")
-	registerSymbol(&_secAddSharedWebCredentialSymbol, &_secAddSharedWebCredentialErr, frameworkHandle, "SecAddSharedWebCredential", "11.0")
+	registerFunc(&_secAddSharedWebCredential, &_secAddSharedWebCredentialErr, frameworkHandle, "SecAddSharedWebCredential", "11.0")
 	registerSymbol(&_secAsn1AllocCopySymbol, &_secAsn1AllocCopyErr, frameworkHandle, "SecAsn1AllocCopy", "10.0")
 	registerSymbol(&_secAsn1AllocCopyItemSymbol, &_secAsn1AllocCopyItemErr, frameworkHandle, "SecAsn1AllocCopyItem", "10.0")
 	registerSymbol(&_secAsn1AllocItemSymbol, &_secAsn1AllocItemErr, frameworkHandle, "SecAsn1AllocItem", "10.0")
@@ -20908,13 +21556,13 @@ func init() {
 	registerSymbol(&_secCodeValidateFileResourceSymbol, &_secCodeValidateFileResourceErr, frameworkHandle, "SecCodeValidateFileResource", "10.13")
 	registerSymbol(&_secCopyErrorMessageStringSymbol, &_secCopyErrorMessageStringErr, frameworkHandle, "SecCopyErrorMessageString", "10.3")
 	registerSymbol(&_secCreateSharedWebCredentialPasswordSymbol, &_secCreateSharedWebCredentialPasswordErr, frameworkHandle, "SecCreateSharedWebCredentialPassword", "11.0")
-	registerSymbol(&_secDecodeTransformCreateSymbol, &_secDecodeTransformCreateErr, frameworkHandle, "SecDecodeTransformCreate", "10.7")
-	registerSymbol(&_secDecryptTransformCreateSymbol, &_secDecryptTransformCreateErr, frameworkHandle, "SecDecryptTransformCreate", "10.7")
+	registerFunc(&_secDecodeTransformCreate, &_secDecodeTransformCreateErr, frameworkHandle, "SecDecodeTransformCreate", "10.7")
+	registerFunc(&_secDecryptTransformCreate, &_secDecryptTransformCreateErr, frameworkHandle, "SecDecryptTransformCreate", "10.7")
 	registerSymbol(&_secDecryptTransformGetTypeIDSymbol, &_secDecryptTransformGetTypeIDErr, frameworkHandle, "SecDecryptTransformGetTypeID", "10.7")
-	registerSymbol(&_secDigestTransformCreateSymbol, &_secDigestTransformCreateErr, frameworkHandle, "SecDigestTransformCreate", "10.7")
+	registerFunc(&_secDigestTransformCreate, &_secDigestTransformCreateErr, frameworkHandle, "SecDigestTransformCreate", "10.7")
 	registerSymbol(&_secDigestTransformGetTypeIDSymbol, &_secDigestTransformGetTypeIDErr, frameworkHandle, "SecDigestTransformGetTypeID", "10.7")
-	registerSymbol(&_secEncodeTransformCreateSymbol, &_secEncodeTransformCreateErr, frameworkHandle, "SecEncodeTransformCreate", "10.7")
-	registerSymbol(&_secEncryptTransformCreateSymbol, &_secEncryptTransformCreateErr, frameworkHandle, "SecEncryptTransformCreate", "10.7")
+	registerFunc(&_secEncodeTransformCreate, &_secEncodeTransformCreateErr, frameworkHandle, "SecEncodeTransformCreate", "10.7")
+	registerFunc(&_secEncryptTransformCreate, &_secEncryptTransformCreateErr, frameworkHandle, "SecEncryptTransformCreate", "10.7")
 	registerSymbol(&_secEncryptTransformGetTypeIDSymbol, &_secEncryptTransformGetTypeIDErr, frameworkHandle, "SecEncryptTransformGetTypeID", "10.7")
 	registerSymbol(&_secGroupTransformGetTypeIDSymbol, &_secGroupTransformGetTypeIDErr, frameworkHandle, "SecGroupTransformGetTypeID", "10.7")
 	registerSymbol(&_secHostCreateGuestSymbol, &_secHostCreateGuestErr, frameworkHandle, "SecHostCreateGuest", "10.5")
@@ -20929,10 +21577,10 @@ func init() {
 	registerSymbol(&_secIdentityCopyPrivateKeySymbol, &_secIdentityCopyPrivateKeyErr, frameworkHandle, "SecIdentityCopyPrivateKey", "10.3")
 	registerSymbol(&_secIdentityCopySystemIdentitySymbol, &_secIdentityCopySystemIdentityErr, frameworkHandle, "SecIdentityCopySystemIdentity", "10.5")
 	registerSymbol(&_secIdentityCreateSymbol, &_secIdentityCreateErr, frameworkHandle, "SecIdentityCreate", "10.12")
-	registerSymbol(&_secIdentityCreateWithCertificateSymbol, &_secIdentityCreateWithCertificateErr, frameworkHandle, "SecIdentityCreateWithCertificate", "10.5")
+	registerFunc(&_secIdentityCreateWithCertificate, &_secIdentityCreateWithCertificateErr, frameworkHandle, "SecIdentityCreateWithCertificate", "10.5")
 	registerSymbol(&_secIdentityGetTypeIDSymbol, &_secIdentityGetTypeIDErr, frameworkHandle, "SecIdentityGetTypeID", "10.3")
 	registerSymbol(&_secIdentitySearchCopyNextSymbol, &_secIdentitySearchCopyNextErr, frameworkHandle, "SecIdentitySearchCopyNext", "10.0")
-	registerSymbol(&_secIdentitySearchCreateSymbol, &_secIdentitySearchCreateErr, frameworkHandle, "SecIdentitySearchCreate", "10.0")
+	registerFunc(&_secIdentitySearchCreate, &_secIdentitySearchCreateErr, frameworkHandle, "SecIdentitySearchCreate", "10.0")
 	registerSymbol(&_secIdentitySearchGetTypeIDSymbol, &_secIdentitySearchGetTypeIDErr, frameworkHandle, "SecIdentitySearchGetTypeID", "10.0")
 	registerSymbol(&_secIdentitySetPreferenceSymbol, &_secIdentitySetPreferenceErr, frameworkHandle, "SecIdentitySetPreference", "10.0")
 	registerSymbol(&_secIdentitySetPreferredSymbol, &_secIdentitySetPreferredErr, frameworkHandle, "SecIdentitySetPreferred", "10.7")
@@ -20940,7 +21588,7 @@ func init() {
 	registerSymbol(&_secItemAddSymbol, &_secItemAddErr, frameworkHandle, "SecItemAdd", "10.6")
 	registerSymbol(&_secItemCopyMatchingSymbol, &_secItemCopyMatchingErr, frameworkHandle, "SecItemCopyMatching", "10.6")
 	registerSymbol(&_secItemDeleteSymbol, &_secItemDeleteErr, frameworkHandle, "SecItemDelete", "10.6")
-	registerSymbol(&_secItemExportSymbol, &_secItemExportErr, frameworkHandle, "SecItemExport", "10.7")
+	registerFunc(&_secItemExport, &_secItemExportErr, frameworkHandle, "SecItemExport", "10.7")
 	registerSymbol(&_secItemImportSymbol, &_secItemImportErr, frameworkHandle, "SecItemImport", "10.7")
 	registerSymbol(&_secItemUpdateSymbol, &_secItemUpdateErr, frameworkHandle, "SecItemUpdate", "10.6")
 	registerSymbol(&_secKeyCopyAttributesSymbol, &_secKeyCopyAttributesErr, frameworkHandle, "SecKeyCopyAttributes", "10.12")
@@ -20984,6 +21632,7 @@ func init() {
 	registerFunc(&_secKeychainFindInternetPassword, &_secKeychainFindInternetPasswordErr, frameworkHandle, "SecKeychainFindInternetPassword", "10.2")
 	registerSymbol(&_secKeychainFreeAttributeInfoSymbol, &_secKeychainFreeAttributeInfoErr, frameworkHandle, "SecKeychainFreeAttributeInfo", "10.2")
 	registerSymbol(&_secKeychainGetCSPHandleSymbol, &_secKeychainGetCSPHandleErr, frameworkHandle, "SecKeychainGetCSPHandle", "10.0")
+	registerSymbol(&_secKeychainGetDLDBHandleSymbol, &_secKeychainGetDLDBHandleErr, frameworkHandle, "SecKeychainGetDLDBHandle", "10.0")
 	registerFunc(&_secKeychainGetPath, &_secKeychainGetPathErr, frameworkHandle, "SecKeychainGetPath", "10.2")
 	registerSymbol(&_secKeychainGetPreferenceDomainSymbol, &_secKeychainGetPreferenceDomainErr, frameworkHandle, "SecKeychainGetPreferenceDomain", "10.2")
 	registerSymbol(&_secKeychainGetStatusSymbol, &_secKeychainGetStatusErr, frameworkHandle, "SecKeychainGetStatus", "10.2")
@@ -20999,9 +21648,10 @@ func init() {
 	registerSymbol(&_secKeychainItemCreateFromContentSymbol, &_secKeychainItemCreateFromContentErr, frameworkHandle, "SecKeychainItemCreateFromContent", "10.2")
 	registerSymbol(&_secKeychainItemCreatePersistentReferenceSymbol, &_secKeychainItemCreatePersistentReferenceErr, frameworkHandle, "SecKeychainItemCreatePersistentReference", "10.2")
 	registerSymbol(&_secKeychainItemDeleteSymbol, &_secKeychainItemDeleteErr, frameworkHandle, "SecKeychainItemDelete", "10.2")
-	registerSymbol(&_secKeychainItemExportSymbol, &_secKeychainItemExportErr, frameworkHandle, "SecKeychainItemExport", "10.0")
+	registerFunc(&_secKeychainItemExport, &_secKeychainItemExportErr, frameworkHandle, "SecKeychainItemExport", "10.0")
 	registerSymbol(&_secKeychainItemFreeAttributesAndDataSymbol, &_secKeychainItemFreeAttributesAndDataErr, frameworkHandle, "SecKeychainItemFreeAttributesAndData", "10.2")
 	registerSymbol(&_secKeychainItemFreeContentSymbol, &_secKeychainItemFreeContentErr, frameworkHandle, "SecKeychainItemFreeContent", "10.2")
+	registerSymbol(&_secKeychainItemGetDLDBHandleSymbol, &_secKeychainItemGetDLDBHandleErr, frameworkHandle, "SecKeychainItemGetDLDBHandle", "10.0")
 	registerSymbol(&_secKeychainItemGetTypeIDSymbol, &_secKeychainItemGetTypeIDErr, frameworkHandle, "SecKeychainItemGetTypeID", "10.2")
 	registerSymbol(&_secKeychainItemGetUniqueRecordIDSymbol, &_secKeychainItemGetUniqueRecordIDErr, frameworkHandle, "SecKeychainItemGetUniqueRecordID", "10.0")
 	registerSymbol(&_secKeychainItemImportSymbol, &_secKeychainItemImportErr, frameworkHandle, "SecKeychainItemImport", "10.0")
@@ -21013,7 +21663,7 @@ func init() {
 	registerFunc(&_secKeychainOpen, &_secKeychainOpenErr, frameworkHandle, "SecKeychainOpen", "10.2")
 	registerFunc(&_secKeychainRemoveCallback, &_secKeychainRemoveCallbackErr, frameworkHandle, "SecKeychainRemoveCallback", "10.2")
 	registerSymbol(&_secKeychainSearchCopyNextSymbol, &_secKeychainSearchCopyNextErr, frameworkHandle, "SecKeychainSearchCopyNext", "10.0")
-	registerSymbol(&_secKeychainSearchCreateFromAttributesSymbol, &_secKeychainSearchCreateFromAttributesErr, frameworkHandle, "SecKeychainSearchCreateFromAttributes", "10.0")
+	registerFunc(&_secKeychainSearchCreateFromAttributes, &_secKeychainSearchCreateFromAttributesErr, frameworkHandle, "SecKeychainSearchCreateFromAttributes", "10.0")
 	registerSymbol(&_secKeychainSearchGetTypeIDSymbol, &_secKeychainSearchGetTypeIDErr, frameworkHandle, "SecKeychainSearchGetTypeID", "10.0")
 	registerSymbol(&_secKeychainSetAccessSymbol, &_secKeychainSetAccessErr, frameworkHandle, "SecKeychainSetAccess", "10.2")
 	registerSymbol(&_secKeychainSetDefaultSymbol, &_secKeychainSetDefaultErr, frameworkHandle, "SecKeychainSetDefault", "10.2")
@@ -21029,8 +21679,8 @@ func init() {
 	registerSymbol(&_secPolicyCreateBasicX509Symbol, &_secPolicyCreateBasicX509Err, frameworkHandle, "SecPolicyCreateBasicX509", "10.6")
 	registerSymbol(&_secPolicyCreateRevocationSymbol, &_secPolicyCreateRevocationErr, frameworkHandle, "SecPolicyCreateRevocation", "10.9")
 	registerSymbol(&_secPolicyCreateSSLSymbol, &_secPolicyCreateSSLErr, frameworkHandle, "SecPolicyCreateSSL", "10.6")
-	registerSymbol(&_secPolicyCreateWithOIDSymbol, &_secPolicyCreateWithOIDErr, frameworkHandle, "SecPolicyCreateWithOID", "10.7")
-	registerSymbol(&_secPolicyCreateWithPropertiesSymbol, &_secPolicyCreateWithPropertiesErr, frameworkHandle, "SecPolicyCreateWithProperties", "10.9")
+	registerFunc(&_secPolicyCreateWithOID, &_secPolicyCreateWithOIDErr, frameworkHandle, "SecPolicyCreateWithOID", "10.7")
+	registerFunc(&_secPolicyCreateWithProperties, &_secPolicyCreateWithPropertiesErr, frameworkHandle, "SecPolicyCreateWithProperties", "10.9")
 	registerSymbol(&_secPolicyGetOIDSymbol, &_secPolicyGetOIDErr, frameworkHandle, "SecPolicyGetOID", "10.2")
 	registerSymbol(&_secPolicyGetTPHandleSymbol, &_secPolicyGetTPHandleErr, frameworkHandle, "SecPolicyGetTPHandle", "10.2")
 	registerSymbol(&_secPolicyGetTypeIDSymbol, &_secPolicyGetTypeIDErr, frameworkHandle, "SecPolicyGetTypeID", "10.3")
@@ -21041,41 +21691,42 @@ func init() {
 	registerSymbol(&_secPolicySetPropertiesSymbol, &_secPolicySetPropertiesErr, frameworkHandle, "SecPolicySetProperties", "10.7")
 	registerSymbol(&_secPolicySetValueSymbol, &_secPolicySetValueErr, frameworkHandle, "SecPolicySetValue", "10.2")
 	registerSymbol(&_secRandomCopyBytesSymbol, &_secRandomCopyBytesErr, frameworkHandle, "SecRandomCopyBytes", "10.7")
-	registerSymbol(&_secRequestSharedWebCredentialSymbol, &_secRequestSharedWebCredentialErr, frameworkHandle, "SecRequestSharedWebCredential", "11.0")
+	registerFunc(&_secRequestSharedWebCredential, &_secRequestSharedWebCredentialErr, frameworkHandle, "SecRequestSharedWebCredential", "11.0")
 	registerSymbol(&_secRequirementCopyDataSymbol, &_secRequirementCopyDataErr, frameworkHandle, "SecRequirementCopyData", "10.0")
 	registerSymbol(&_secRequirementCopyStringSymbol, &_secRequirementCopyStringErr, frameworkHandle, "SecRequirementCopyString", "10.0")
 	registerSymbol(&_secRequirementCreateWithDataSymbol, &_secRequirementCreateWithDataErr, frameworkHandle, "SecRequirementCreateWithData", "10.0")
 	registerSymbol(&_secRequirementCreateWithStringSymbol, &_secRequirementCreateWithStringErr, frameworkHandle, "SecRequirementCreateWithString", "10.0")
 	registerSymbol(&_secRequirementCreateWithStringAndErrorsSymbol, &_secRequirementCreateWithStringAndErrorsErr, frameworkHandle, "SecRequirementCreateWithStringAndErrors", "10.0")
 	registerSymbol(&_secRequirementGetTypeIDSymbol, &_secRequirementGetTypeIDErr, frameworkHandle, "SecRequirementGetTypeID", "10.0")
-	registerSymbol(&_secSignTransformCreateSymbol, &_secSignTransformCreateErr, frameworkHandle, "SecSignTransformCreate", "10.7")
+	registerFunc(&_secSignTransformCreate, &_secSignTransformCreateErr, frameworkHandle, "SecSignTransformCreate", "10.7")
 	registerSymbol(&_secStaticCodeCheckValiditySymbol, &_secStaticCodeCheckValidityErr, frameworkHandle, "SecStaticCodeCheckValidity", "10.0")
 	registerSymbol(&_secStaticCodeCheckValidityWithErrorsSymbol, &_secStaticCodeCheckValidityWithErrorsErr, frameworkHandle, "SecStaticCodeCheckValidityWithErrors", "10.0")
 	registerSymbol(&_secStaticCodeCreateWithPathSymbol, &_secStaticCodeCreateWithPathErr, frameworkHandle, "SecStaticCodeCreateWithPath", "10.0")
 	registerSymbol(&_secStaticCodeCreateWithPathAndAttributesSymbol, &_secStaticCodeCreateWithPathAndAttributesErr, frameworkHandle, "SecStaticCodeCreateWithPathAndAttributes", "10.0")
 	registerSymbol(&_secStaticCodeGetTypeIDSymbol, &_secStaticCodeGetTypeIDErr, frameworkHandle, "SecStaticCodeGetTypeID", "10.0")
 	registerSymbol(&_secTaskCopySigningIdentifierSymbol, &_secTaskCopySigningIdentifierErr, frameworkHandle, "SecTaskCopySigningIdentifier", "10.0")
-	registerSymbol(&_secTaskCopyValueForEntitlementSymbol, &_secTaskCopyValueForEntitlementErr, frameworkHandle, "SecTaskCopyValueForEntitlement", "10.0")
+	registerFunc(&_secTaskCopyValueForEntitlement, &_secTaskCopyValueForEntitlementErr, frameworkHandle, "SecTaskCopyValueForEntitlement", "10.0")
 	registerSymbol(&_secTaskCopyValuesForEntitlementsSymbol, &_secTaskCopyValuesForEntitlementsErr, frameworkHandle, "SecTaskCopyValuesForEntitlements", "10.0")
 	registerSymbol(&_secTaskCreateFromSelfSymbol, &_secTaskCreateFromSelfErr, frameworkHandle, "SecTaskCreateFromSelf", "10.0")
+	registerFunc(&_secTaskCreateWithAuditToken, &_secTaskCreateWithAuditTokenErr, frameworkHandle, "SecTaskCreateWithAuditToken", "10.0")
 	registerSymbol(&_secTaskGetTypeIDSymbol, &_secTaskGetTypeIDErr, frameworkHandle, "SecTaskGetTypeID", "10.0")
-	registerSymbol(&_secTranformCustomGetAttributeSymbol, &_secTranformCustomGetAttributeErr, frameworkHandle, "SecTranformCustomGetAttribute", "10.7")
-	registerSymbol(&_secTransformConnectTransformsSymbol, &_secTransformConnectTransformsErr, frameworkHandle, "SecTransformConnectTransforms", "10.7")
-	registerSymbol(&_secTransformCopyExternalRepresentationSymbol, &_secTransformCopyExternalRepresentationErr, frameworkHandle, "SecTransformCopyExternalRepresentation", "10.7")
-	registerSymbol(&_secTransformCreateSymbol, &_secTransformCreateErr, frameworkHandle, "SecTransformCreate", "10.7")
-	registerSymbol(&_secTransformCreateFromExternalRepresentationSymbol, &_secTransformCreateFromExternalRepresentationErr, frameworkHandle, "SecTransformCreateFromExternalRepresentation", "10.7")
-	registerSymbol(&_secTransformCreateGroupTransformSymbol, &_secTransformCreateGroupTransformErr, frameworkHandle, "SecTransformCreateGroupTransform", "10.7")
-	registerSymbol(&_secTransformCreateReadTransformWithReadStreamSymbol, &_secTransformCreateReadTransformWithReadStreamErr, frameworkHandle, "SecTransformCreateReadTransformWithReadStream", "10.7")
-	registerSymbol(&_secTransformCustomSetAttributeSymbol, &_secTransformCustomSetAttributeErr, frameworkHandle, "SecTransformCustomSetAttribute", "10.7")
-	registerSymbol(&_secTransformExecuteSymbol, &_secTransformExecuteErr, frameworkHandle, "SecTransformExecute", "10.7")
+	registerFunc(&_secTranformCustomGetAttribute, &_secTranformCustomGetAttributeErr, frameworkHandle, "SecTranformCustomGetAttribute", "10.7")
+	registerFunc(&_secTransformConnectTransforms, &_secTransformConnectTransformsErr, frameworkHandle, "SecTransformConnectTransforms", "10.7")
+	registerFunc(&_secTransformCopyExternalRepresentation, &_secTransformCopyExternalRepresentationErr, frameworkHandle, "SecTransformCopyExternalRepresentation", "10.7")
+	registerFunc(&_secTransformCreate, &_secTransformCreateErr, frameworkHandle, "SecTransformCreate", "10.7")
+	registerFunc(&_secTransformCreateFromExternalRepresentation, &_secTransformCreateFromExternalRepresentationErr, frameworkHandle, "SecTransformCreateFromExternalRepresentation", "10.7")
+	registerFunc(&_secTransformCreateGroupTransform, &_secTransformCreateGroupTransformErr, frameworkHandle, "SecTransformCreateGroupTransform", "10.7")
+	registerFunc(&_secTransformCreateReadTransformWithReadStream, &_secTransformCreateReadTransformWithReadStreamErr, frameworkHandle, "SecTransformCreateReadTransformWithReadStream", "10.7")
+	registerFunc(&_secTransformCustomSetAttribute, &_secTransformCustomSetAttributeErr, frameworkHandle, "SecTransformCustomSetAttribute", "10.7")
+	registerFunc(&_secTransformExecute, &_secTransformExecuteErr, frameworkHandle, "SecTransformExecute", "10.7")
 	registerFunc(&_secTransformExecuteAsync, &_secTransformExecuteAsyncErr, frameworkHandle, "SecTransformExecuteAsync", "10.7")
-	registerSymbol(&_secTransformFindByNameSymbol, &_secTransformFindByNameErr, frameworkHandle, "SecTransformFindByName", "10.7")
-	registerSymbol(&_secTransformGetAttributeSymbol, &_secTransformGetAttributeErr, frameworkHandle, "SecTransformGetAttribute", "10.7")
+	registerFunc(&_secTransformFindByName, &_secTransformFindByNameErr, frameworkHandle, "SecTransformFindByName", "10.7")
+	registerFunc(&_secTransformGetAttribute, &_secTransformGetAttributeErr, frameworkHandle, "SecTransformGetAttribute", "10.7")
 	registerSymbol(&_secTransformGetTypeIDSymbol, &_secTransformGetTypeIDErr, frameworkHandle, "SecTransformGetTypeID", "10.7")
-	registerSymbol(&_secTransformNoDataSymbol, &_secTransformNoDataErr, frameworkHandle, "SecTransformNoData", "10.7")
-	registerSymbol(&_secTransformPushbackAttributeSymbol, &_secTransformPushbackAttributeErr, frameworkHandle, "SecTransformPushbackAttribute", "10.7")
+	registerFunc(&_secTransformNoData, &_secTransformNoDataErr, frameworkHandle, "SecTransformNoData", "10.7")
+	registerFunc(&_secTransformPushbackAttribute, &_secTransformPushbackAttributeErr, frameworkHandle, "SecTransformPushbackAttribute", "10.7")
 	registerSymbol(&_secTransformRegisterSymbol, &_secTransformRegisterErr, frameworkHandle, "SecTransformRegister", "10.7")
-	registerSymbol(&_secTransformSetAttributeSymbol, &_secTransformSetAttributeErr, frameworkHandle, "SecTransformSetAttribute", "10.7")
+	registerFunc(&_secTransformSetAttribute, &_secTransformSetAttributeErr, frameworkHandle, "SecTransformSetAttribute", "10.7")
 	registerFunc(&_secTransformSetAttributeAction, &_secTransformSetAttributeActionErr, frameworkHandle, "SecTransformSetAttributeAction", "10.7")
 	registerFunc(&_secTransformSetDataAction, &_secTransformSetDataActionErr, frameworkHandle, "SecTransformSetDataAction", "10.7")
 	registerFunc(&_secTransformSetTransformAction, &_secTransformSetTransformActionErr, frameworkHandle, "SecTransformSetTransformAction", "10.7")
@@ -21088,7 +21739,7 @@ func init() {
 	registerSymbol(&_secTrustCopyPropertiesSymbol, &_secTrustCopyPropertiesErr, frameworkHandle, "SecTrustCopyProperties", "10.7")
 	registerSymbol(&_secTrustCopyPublicKeySymbol, &_secTrustCopyPublicKeyErr, frameworkHandle, "SecTrustCopyPublicKey", "10.7")
 	registerSymbol(&_secTrustCopyResultSymbol, &_secTrustCopyResultErr, frameworkHandle, "SecTrustCopyResult", "10.9")
-	registerSymbol(&_secTrustCreateWithCertificatesSymbol, &_secTrustCreateWithCertificatesErr, frameworkHandle, "SecTrustCreateWithCertificates", "10.3")
+	registerFunc(&_secTrustCreateWithCertificates, &_secTrustCreateWithCertificatesErr, frameworkHandle, "SecTrustCreateWithCertificates", "10.3")
 	registerSymbol(&_secTrustEvaluateSymbol, &_secTrustEvaluateErr, frameworkHandle, "SecTrustEvaluate", "10.3")
 	registerFunc(&_secTrustEvaluateAsync, &_secTrustEvaluateAsyncErr, frameworkHandle, "SecTrustEvaluateAsync", "10.7")
 	registerFunc(&_secTrustEvaluateAsyncWithError, &_secTrustEvaluateAsyncWithErrorErr, frameworkHandle, "SecTrustEvaluateAsyncWithError", "10.15")
@@ -21106,12 +21757,12 @@ func init() {
 	registerSymbol(&_secTrustSetAnchorCertificatesSymbol, &_secTrustSetAnchorCertificatesErr, frameworkHandle, "SecTrustSetAnchorCertificates", "10.3")
 	registerSymbol(&_secTrustSetAnchorCertificatesOnlySymbol, &_secTrustSetAnchorCertificatesOnlyErr, frameworkHandle, "SecTrustSetAnchorCertificatesOnly", "10.6")
 	registerSymbol(&_secTrustSetExceptionsSymbol, &_secTrustSetExceptionsErr, frameworkHandle, "SecTrustSetExceptions", "10.9")
-	registerSymbol(&_secTrustSetKeychainsSymbol, &_secTrustSetKeychainsErr, frameworkHandle, "SecTrustSetKeychains", "10.3")
+	registerFunc(&_secTrustSetKeychains, &_secTrustSetKeychainsErr, frameworkHandle, "SecTrustSetKeychains", "10.3")
 	registerSymbol(&_secTrustSetNetworkFetchAllowedSymbol, &_secTrustSetNetworkFetchAllowedErr, frameworkHandle, "SecTrustSetNetworkFetchAllowed", "10.9")
-	registerSymbol(&_secTrustSetOCSPResponseSymbol, &_secTrustSetOCSPResponseErr, frameworkHandle, "SecTrustSetOCSPResponse", "10.9")
+	registerFunc(&_secTrustSetOCSPResponse, &_secTrustSetOCSPResponseErr, frameworkHandle, "SecTrustSetOCSPResponse", "10.9")
 	registerSymbol(&_secTrustSetOptionsSymbol, &_secTrustSetOptionsErr, frameworkHandle, "SecTrustSetOptions", "10.7")
 	registerSymbol(&_secTrustSetParametersSymbol, &_secTrustSetParametersErr, frameworkHandle, "SecTrustSetParameters", "10.2")
-	registerSymbol(&_secTrustSetPoliciesSymbol, &_secTrustSetPoliciesErr, frameworkHandle, "SecTrustSetPolicies", "10.3")
+	registerFunc(&_secTrustSetPolicies, &_secTrustSetPoliciesErr, frameworkHandle, "SecTrustSetPolicies", "10.3")
 	registerSymbol(&_secTrustSetSignedCertificateTimestampsSymbol, &_secTrustSetSignedCertificateTimestampsErr, frameworkHandle, "SecTrustSetSignedCertificateTimestamps", "10.14.2")
 	registerSymbol(&_secTrustSetVerifyDateSymbol, &_secTrustSetVerifyDateErr, frameworkHandle, "SecTrustSetVerifyDate", "10.3")
 	registerSymbol(&_secTrustSettingsCopyCertificatesSymbol, &_secTrustSettingsCopyCertificatesErr, frameworkHandle, "SecTrustSettingsCopyCertificates", "10.0")
@@ -21120,12 +21771,12 @@ func init() {
 	registerSymbol(&_secTrustSettingsCreateExternalRepresentationSymbol, &_secTrustSettingsCreateExternalRepresentationErr, frameworkHandle, "SecTrustSettingsCreateExternalRepresentation", "10.0")
 	registerSymbol(&_secTrustSettingsImportExternalRepresentationSymbol, &_secTrustSettingsImportExternalRepresentationErr, frameworkHandle, "SecTrustSettingsImportExternalRepresentation", "10.0")
 	registerSymbol(&_secTrustSettingsRemoveTrustSettingsSymbol, &_secTrustSettingsRemoveTrustSettingsErr, frameworkHandle, "SecTrustSettingsRemoveTrustSettings", "10.0")
-	registerSymbol(&_secTrustSettingsSetTrustSettingsSymbol, &_secTrustSettingsSetTrustSettingsErr, frameworkHandle, "SecTrustSettingsSetTrustSettings", "10.0")
+	registerFunc(&_secTrustSettingsSetTrustSettings, &_secTrustSettingsSetTrustSettingsErr, frameworkHandle, "SecTrustSettingsSetTrustSettings", "10.0")
 	registerSymbol(&_secTrustedApplicationCopyDataSymbol, &_secTrustedApplicationCopyDataErr, frameworkHandle, "SecTrustedApplicationCopyData", "10.0")
 	registerFunc(&_secTrustedApplicationCreateFromPath, &_secTrustedApplicationCreateFromPathErr, frameworkHandle, "SecTrustedApplicationCreateFromPath", "10.0")
 	registerSymbol(&_secTrustedApplicationGetTypeIDSymbol, &_secTrustedApplicationGetTypeIDErr, frameworkHandle, "SecTrustedApplicationGetTypeID", "10.2")
 	registerSymbol(&_secTrustedApplicationSetDataSymbol, &_secTrustedApplicationSetDataErr, frameworkHandle, "SecTrustedApplicationSetData", "10.0")
-	registerSymbol(&_secVerifyTransformCreateSymbol, &_secVerifyTransformCreateErr, frameworkHandle, "SecVerifyTransformCreate", "10.7")
+	registerFunc(&_secVerifyTransformCreate, &_secVerifyTransformCreateErr, frameworkHandle, "SecVerifyTransformCreate", "10.7")
 	registerSymbol(&_secureDownloadCopyCreationDateSymbol, &_secureDownloadCopyCreationDateErr, frameworkHandle, "SecureDownloadCopyCreationDate", "10.5")
 	registerSymbol(&_secureDownloadCopyNameSymbol, &_secureDownloadCopyNameErr, frameworkHandle, "SecureDownloadCopyName", "10.5")
 	registerSymbol(&_secureDownloadCopyTicketLocationSymbol, &_secureDownloadCopyTicketLocationErr, frameworkHandle, "SecureDownloadCopyTicketLocation", "10.5")
@@ -21177,18 +21828,13 @@ func init() {
 	registerSymbol(&_sec_protocol_options_get_default_max_tls_protocol_versionSymbol, &_sec_protocol_options_get_default_max_tls_protocol_versionErr, frameworkHandle, "sec_protocol_options_get_default_max_tls_protocol_version", "10.15")
 	registerSymbol(&_sec_protocol_options_get_default_min_dtls_protocol_versionSymbol, &_sec_protocol_options_get_default_min_dtls_protocol_versionErr, frameworkHandle, "sec_protocol_options_get_default_min_dtls_protocol_version", "10.15")
 	registerSymbol(&_sec_protocol_options_get_default_min_tls_protocol_versionSymbol, &_sec_protocol_options_get_default_min_tls_protocol_versionErr, frameworkHandle, "sec_protocol_options_get_default_min_tls_protocol_version", "10.15")
-	registerFunc(&_sec_protocol_options_get_enable_encrypted_client_hello, &_sec_protocol_options_get_enable_encrypted_client_helloErr, frameworkHandle, "sec_protocol_options_get_enable_encrypted_client_hello", "")
-	registerFunc(&_sec_protocol_options_get_quic_use_legacy_codepoint, &_sec_protocol_options_get_quic_use_legacy_codepointErr, frameworkHandle, "sec_protocol_options_get_quic_use_legacy_codepoint", "")
 	registerFunc(&_sec_protocol_options_set_challenge_block, &_sec_protocol_options_set_challenge_blockErr, frameworkHandle, "sec_protocol_options_set_challenge_block", "10.14")
-	registerFunc(&_sec_protocol_options_set_enable_encrypted_client_hello, &_sec_protocol_options_set_enable_encrypted_client_helloErr, frameworkHandle, "sec_protocol_options_set_enable_encrypted_client_hello", "")
 	registerFunc(&_sec_protocol_options_set_key_update_block, &_sec_protocol_options_set_key_update_blockErr, frameworkHandle, "sec_protocol_options_set_key_update_block", "10.14")
 	registerFunc(&_sec_protocol_options_set_local_identity, &_sec_protocol_options_set_local_identityErr, frameworkHandle, "sec_protocol_options_set_local_identity", "10.14")
 	registerFunc(&_sec_protocol_options_set_max_tls_protocol_version, &_sec_protocol_options_set_max_tls_protocol_versionErr, frameworkHandle, "sec_protocol_options_set_max_tls_protocol_version", "10.15")
 	registerFunc(&_sec_protocol_options_set_min_tls_protocol_version, &_sec_protocol_options_set_min_tls_protocol_versionErr, frameworkHandle, "sec_protocol_options_set_min_tls_protocol_version", "10.15")
-	registerFunc(&_sec_protocol_options_set_peer_authentication_optional, &_sec_protocol_options_set_peer_authentication_optionalErr, frameworkHandle, "sec_protocol_options_set_peer_authentication_optional", "")
 	registerFunc(&_sec_protocol_options_set_peer_authentication_required, &_sec_protocol_options_set_peer_authentication_requiredErr, frameworkHandle, "sec_protocol_options_set_peer_authentication_required", "10.14")
 	registerFunc(&_sec_protocol_options_set_pre_shared_key_selection_block, &_sec_protocol_options_set_pre_shared_key_selection_blockErr, frameworkHandle, "sec_protocol_options_set_pre_shared_key_selection_block", "10.15")
-	registerFunc(&_sec_protocol_options_set_quic_use_legacy_codepoint, &_sec_protocol_options_set_quic_use_legacy_codepointErr, frameworkHandle, "sec_protocol_options_set_quic_use_legacy_codepoint", "")
 	registerFunc(&_sec_protocol_options_set_tls_diffie_hellman_parameters, &_sec_protocol_options_set_tls_diffie_hellman_parametersErr, frameworkHandle, "sec_protocol_options_set_tls_diffie_hellman_parameters", "10.14")
 	registerFunc(&_sec_protocol_options_set_tls_false_start_enabled, &_sec_protocol_options_set_tls_false_start_enabledErr, frameworkHandle, "sec_protocol_options_set_tls_false_start_enabled", "10.14")
 	registerFunc(&_sec_protocol_options_set_tls_is_fallback_attempt, &_sec_protocol_options_set_tls_is_fallback_attemptErr, frameworkHandle, "sec_protocol_options_set_tls_is_fallback_attempt", "10.14")

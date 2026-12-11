@@ -82,8 +82,12 @@ func NewMPSNDArrayStridedSliceGradient() MPSNDArrayStridedSliceGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSNDArrayStridedSliceGradient instead.
-var NewNDArrayStridedSliceGradient = NewMPSNDArrayStridedSliceGradient
+// Deprecated: Use [NewMPSNDArrayStridedSliceGradient] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceGradient() MPSNDArrayStridedSliceGradient {
+	return NewMPSNDArrayStridedSliceGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayStridedSliceGradientWithCoder(aDecoder foundation.INSCoder) MPSNDArrayStridedSliceGradient {
@@ -92,8 +96,12 @@ func NewMPSNDArrayStridedSliceGradientWithCoder(aDecoder foundation.INSCoder) MP
 	return MPSNDArrayStridedSliceGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayStridedSliceGradientWithCoder instead.
-var NewNDArrayStridedSliceGradientWithCoder = NewMPSNDArrayStridedSliceGradientWithCoder
+// Deprecated: Use [NewMPSNDArrayStridedSliceGradientWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceGradientWithCoder(aDecoder foundation.INSCoder) MPSNDArrayStridedSliceGradient {
+	return NewMPSNDArrayStridedSliceGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryGradientKernel/init(coder:device:)
 func NewMPSNDArrayStridedSliceGradientWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayStridedSliceGradient {
@@ -102,8 +110,12 @@ func NewMPSNDArrayStridedSliceGradientWithCoderDevice(coder foundation.INSCoder,
 	return MPSNDArrayStridedSliceGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayStridedSliceGradientWithCoderDevice instead.
-var NewNDArrayStridedSliceGradientWithCoderDevice = NewMPSNDArrayStridedSliceGradientWithCoderDevice
+// Deprecated: Use [NewMPSNDArrayStridedSliceGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceGradientWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayStridedSliceGradient {
+	return NewMPSNDArrayStridedSliceGradientWithCoderDevice(coder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryGradientKernel/init(device:)
 func NewMPSNDArrayStridedSliceGradientWithDevice(device metal.MTLDevice) MPSNDArrayStridedSliceGradient {
@@ -112,8 +124,12 @@ func NewMPSNDArrayStridedSliceGradientWithDevice(device metal.MTLDevice) MPSNDAr
 	return MPSNDArrayStridedSliceGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayStridedSliceGradientWithDevice instead.
-var NewNDArrayStridedSliceGradientWithDevice = NewMPSNDArrayStridedSliceGradientWithDevice
+// Deprecated: Use [NewMPSNDArrayStridedSliceGradientWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceGradientWithDevice(device metal.MTLDevice) MPSNDArrayStridedSliceGradient {
+	return NewMPSNDArrayStridedSliceGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryBase/init(device:sourceCount:)
 func NewMPSNDArrayStridedSliceGradientWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayStridedSliceGradient {
@@ -122,8 +138,12 @@ func NewMPSNDArrayStridedSliceGradientWithDeviceSourceCount(device metal.MTLDevi
 	return MPSNDArrayStridedSliceGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayStridedSliceGradientWithDeviceSourceCount instead.
-var NewNDArrayStridedSliceGradientWithDeviceSourceCount = NewMPSNDArrayStridedSliceGradientWithDeviceSourceCount
+// Deprecated: Use [NewMPSNDArrayStridedSliceGradientWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceGradientWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayStridedSliceGradient {
+	return NewMPSNDArrayStridedSliceGradientWithDeviceSourceCount(device, count)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryGradientKernel/init(device:sourceCount:sourceGradientIndex:)
 func NewMPSNDArrayStridedSliceGradientWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayStridedSliceGradient {
@@ -132,5 +152,9 @@ func NewMPSNDArrayStridedSliceGradientWithDeviceSourceCountSourceGradientIndex(d
 	return MPSNDArrayStridedSliceGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayStridedSliceGradientWithDeviceSourceCountSourceGradientIndex instead.
-var NewNDArrayStridedSliceGradientWithDeviceSourceCountSourceGradientIndex = NewMPSNDArrayStridedSliceGradientWithDeviceSourceCountSourceGradientIndex
+// Deprecated: Use [NewMPSNDArrayStridedSliceGradientWithDeviceSourceCountSourceGradientIndex] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceGradientWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayStridedSliceGradient {
+	return NewMPSNDArrayStridedSliceGradientWithDeviceSourceCountSourceGradientIndex(device, count, sourceGradientIndex)
+}

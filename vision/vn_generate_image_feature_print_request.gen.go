@@ -105,8 +105,12 @@ func NewVNGenerateImageFeaturePrintRequest() VNGenerateImageFeaturePrintRequest 
 	return rv
 }
 
-// Deprecated: use NewVNGenerateImageFeaturePrintRequest instead.
-var NewGenerateImageFeaturePrintRequest = NewVNGenerateImageFeaturePrintRequest
+// Deprecated: Use [NewVNGenerateImageFeaturePrintRequest] instead.
+//
+//go:fix inline
+func NewGenerateImageFeaturePrintRequest() VNGenerateImageFeaturePrintRequest {
+	return NewVNGenerateImageFeaturePrintRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -127,8 +131,12 @@ func NewVNGenerateImageFeaturePrintRequestWithCompletionHandler(completionHandle
 	return VNGenerateImageFeaturePrintRequestFromID(rv)
 }
 
-// Deprecated: use NewVNGenerateImageFeaturePrintRequestWithCompletionHandler instead.
-var NewGenerateImageFeaturePrintRequestWithCompletionHandler = NewVNGenerateImageFeaturePrintRequestWithCompletionHandler
+// Deprecated: Use [NewVNGenerateImageFeaturePrintRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewGenerateImageFeaturePrintRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateImageFeaturePrintRequest {
+	return NewVNGenerateImageFeaturePrintRequestWithCompletionHandler(completionHandler)
+}
 
 // An optional setting that tells the algorithm how to scale an input image
 // before generating the feature print.

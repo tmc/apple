@@ -65,6 +65,12 @@ func (mc MPSMatrixMultiplicationClass) Alloc() MPSMatrixMultiplication {
 //
 // # Properties
 //
+//   - [MPSMatrixMultiplication.LeftMatrixOrigin]: The origin of the left input matrix.
+//   - [MPSMatrixMultiplication.SetLeftMatrixOrigin]
+//   - [MPSMatrixMultiplication.RightMatrixOrigin]: The origin of the right input matrix.
+//   - [MPSMatrixMultiplication.SetRightMatrixOrigin]
+//   - [MPSMatrixMultiplication.ResultMatrixOrigin]: The origin of the result matrix.
+//   - [MPSMatrixMultiplication.SetResultMatrixOrigin]
 //   - [MPSMatrixMultiplication.BatchSize]
 //   - [MPSMatrixMultiplication.SetBatchSize]
 //   - [MPSMatrixMultiplication.BatchStart]
@@ -98,6 +104,12 @@ func MPSMatrixMultiplicationFromID(id objc.ID) MPSMatrixMultiplication {
 //
 // # Properties
 //
+//   - [IMPSMatrixMultiplication.LeftMatrixOrigin]: The origin of the left input matrix.
+//   - [IMPSMatrixMultiplication.SetLeftMatrixOrigin]
+//   - [IMPSMatrixMultiplication.RightMatrixOrigin]: The origin of the right input matrix.
+//   - [IMPSMatrixMultiplication.SetRightMatrixOrigin]
+//   - [IMPSMatrixMultiplication.ResultMatrixOrigin]: The origin of the result matrix.
+//   - [IMPSMatrixMultiplication.SetResultMatrixOrigin]
 //   - [IMPSMatrixMultiplication.BatchSize]
 //   - [IMPSMatrixMultiplication.SetBatchSize]
 //   - [IMPSMatrixMultiplication.BatchStart]
@@ -120,6 +132,15 @@ type IMPSMatrixMultiplication interface {
 
 	// Topic: Properties
 
+	// The origin of the left input matrix.
+	LeftMatrixOrigin() metal.MTLOrigin
+	SetLeftMatrixOrigin(value metal.MTLOrigin)
+	// The origin of the right input matrix.
+	RightMatrixOrigin() metal.MTLOrigin
+	SetRightMatrixOrigin(value metal.MTLOrigin)
+	// The origin of the result matrix.
+	ResultMatrixOrigin() metal.MTLOrigin
+	SetResultMatrixOrigin(value metal.MTLOrigin)
 	BatchSize() uint
 	SetBatchSize(value uint)
 	BatchStart() uint
@@ -149,8 +170,12 @@ func NewMPSMatrixMultiplication() MPSMatrixMultiplication {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixMultiplication instead.
-var NewMatrixMultiplication = NewMPSMatrixMultiplication
+// Deprecated: Use [NewMPSMatrixMultiplication] instead.
+//
+//go:fix inline
+func NewMatrixMultiplication() MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplication()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSMatrixMultiplication {
@@ -159,8 +184,12 @@ func NewMPSMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSMatrix
 	return MPSMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixMultiplicationWithCoder instead.
-var NewMatrixMultiplicationWithCoder = NewMPSMatrixMultiplicationWithCoder
+// Deprecated: Use [NewMPSMatrixMultiplicationWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSMatrixMultiplicationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixMultiplication {
@@ -169,8 +198,12 @@ func NewMPSMatrixMultiplicationWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixMultiplicationWithCoderDevice instead.
-var NewMatrixMultiplicationWithCoderDevice = NewMPSMatrixMultiplicationWithCoderDevice
+// Deprecated: Use [NewMPSMatrixMultiplicationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -193,8 +226,12 @@ func NewMPSMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSMatrixMulti
 	return MPSMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixMultiplicationWithDevice instead.
-var NewMatrixMultiplicationWithDevice = NewMPSMatrixMultiplicationWithDevice
+// Deprecated: Use [NewMPSMatrixMultiplicationWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixMultiplication/init(device:resultRows:resultColumns:interiorColumns:)
 func NewMPSMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns(device metal.MTLDevice, resultRows uint, resultColumns uint, interiorColumns uint) MPSMatrixMultiplication {
@@ -203,8 +240,12 @@ func NewMPSMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns(
 	return MPSMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns instead.
-var NewMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns = NewMPSMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns
+// Deprecated: Use [NewMPSMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns(device metal.MTLDevice, resultRows uint, resultColumns uint, interiorColumns uint) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns(device, resultRows, resultColumns, interiorColumns)
+}
 
 // Initializes a matrix multiplication kernel.
 //
@@ -246,8 +287,12 @@ func NewMPSMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsRe
 	return MPSMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta instead.
-var NewMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta = NewMPSMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta
+// Deprecated: Use [NewMPSMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta(device metal.MTLDevice, transposeLeft bool, transposeRight bool, resultRows uint, resultColumns uint, interiorColumns uint, alpha float64, beta float64) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta(device, transposeLeft, transposeRight, resultRows, resultColumns, interiorColumns, alpha, beta)
+}
 
 // Initializes a matrix multiplication kernel.
 //
@@ -323,6 +368,60 @@ func (m MPSMatrixMultiplication) EncodeToCommandBufferLeftMatrixRightMatrixResul
 func (m MPSMatrixMultiplication) InitWithDeviceResultRowsResultColumnsInteriorColumns(device metal.MTLDevice, resultRows uint, resultColumns uint, interiorColumns uint) MPSMatrixMultiplication {
 	rv := objc.Send[MPSMatrixMultiplication](m.ID, objc.Sel("initWithDevice:resultRows:resultColumns:interiorColumns:"), device, resultRows, resultColumns, interiorColumns)
 	return rv
+}
+
+// The origin of the left input matrix.
+//
+// # Discussion
+//
+// The origin, relative to `(0,0)`, at which to start reading values. If a
+// different origin is desired, you must modify this property before encoding
+// the matrix multiplication kernel. The default value is `(0,0,0)` (the `z`
+// value must always be 0).
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixMultiplication/leftMatrixOrigin
+func (m MPSMatrixMultiplication) LeftMatrixOrigin() metal.MTLOrigin {
+	rv := objc.Send[metal.MTLOrigin](m.ID, objc.Sel("leftMatrixOrigin"))
+	return metal.MTLOrigin(rv)
+}
+func (m MPSMatrixMultiplication) SetLeftMatrixOrigin(value metal.MTLOrigin) {
+	objc.Send[struct{}](m.ID, objc.Sel("setLeftMatrixOrigin:"), value)
+}
+
+// The origin of the right input matrix.
+//
+// # Discussion
+//
+// The origin, relative to `(0,0)`, at which to start reading values. If a
+// different origin is desired, you must modify this property before encoding
+// the matrix multiplication kernel. The default value is `(0,0,0)` (the `z`
+// value must always be 0).
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixMultiplication/rightMatrixOrigin
+func (m MPSMatrixMultiplication) RightMatrixOrigin() metal.MTLOrigin {
+	rv := objc.Send[metal.MTLOrigin](m.ID, objc.Sel("rightMatrixOrigin"))
+	return metal.MTLOrigin(rv)
+}
+func (m MPSMatrixMultiplication) SetRightMatrixOrigin(value metal.MTLOrigin) {
+	objc.Send[struct{}](m.ID, objc.Sel("setRightMatrixOrigin:"), value)
+}
+
+// The origin of the result matrix.
+//
+// # Discussion
+//
+// The origin, relative to `(0,0)`, at which to start reading values. If a
+// different origin is desired, you must modify this property before encoding
+// the matrix multiplication kernel. The default value is `(0,0,0)` (the `z`
+// value must always be 0).
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixMultiplication/resultMatrixOrigin
+func (m MPSMatrixMultiplication) ResultMatrixOrigin() metal.MTLOrigin {
+	rv := objc.Send[metal.MTLOrigin](m.ID, objc.Sel("resultMatrixOrigin"))
+	return metal.MTLOrigin(rv)
+}
+func (m MPSMatrixMultiplication) SetResultMatrixOrigin(value metal.MTLOrigin) {
+	objc.Send[struct{}](m.ID, objc.Sel("setResultMatrixOrigin:"), value)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixMultiplication/batchSize

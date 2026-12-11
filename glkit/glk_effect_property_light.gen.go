@@ -166,8 +166,8 @@ type IGLKEffectPropertyLight interface {
 	// Topic: Configuring Common Lighting Properties
 
 	// A Boolean value that indicates whether calculations should be performed on this light.
-	Enabled() unsafe.Pointer
-	SetEnabled(value unsafe.Pointer)
+	Enabled() uint8
+	SetEnabled(value uint8)
 	// A transform applied to the light’s position and direction before calculating the contribution of the light.
 	Transform() IGLKEffectPropertyTransform
 	SetTransform(value IGLKEffectPropertyTransform)
@@ -223,11 +223,11 @@ func NewGLKEffectPropertyLight() GLKEffectPropertyLight {
 // `GL_FALSE`, this light is skipped when computing the fragment color.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyLight/enabled
-func (g GLKEffectPropertyLight) Enabled() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("enabled"))
+func (g GLKEffectPropertyLight) Enabled() uint8 {
+	rv := objc.Send[uint8](g.ID, objc.Sel("enabled"))
 	return rv
 }
-func (g GLKEffectPropertyLight) SetEnabled(value unsafe.Pointer) {
+func (g GLKEffectPropertyLight) SetEnabled(value uint8) {
 	objc.Send[struct{}](g.ID, objc.Sel("setEnabled:"), value)
 }
 

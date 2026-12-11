@@ -287,7 +287,8 @@ func (s AVSpeechSynthesizer) StopSpeakingAtBoundary(boundary AVSpeechBoundary) b
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesizer/write(_:toBufferCallback:)
 func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallback(utterance IAVSpeechUtterance, bufferCallback AVAudioBufferHandler) {
-	_block1, _ := NewAVAudioBufferBlock(bufferCallback)
+	_block1, _cleanup1 := NewAVAudioBufferBlock(bufferCallback)
+	defer _cleanup1()
 	objc.Send[struct{}](s.ID, objc.Sel("writeUtterance:toBufferCallback:"), utterance, _block1)
 }
 
@@ -302,8 +303,10 @@ func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallback(utterance IAVSpeechU
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesizer/write(_:toBufferCallback:toMarkerCallback:)
 func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallbackToMarkerCallback(utterance IAVSpeechUtterance, bufferCallback AVAudioBufferHandler, markerCallback AVSpeechSynthesisMarkerArrayHandler) {
-	_block1, _ := NewAVAudioBufferBlock(bufferCallback)
-	_block2, _ := NewAVSpeechSynthesisMarkerArrayBlock(markerCallback)
+	_block1, _cleanup1 := NewAVAudioBufferBlock(bufferCallback)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewAVSpeechSynthesisMarkerArrayBlock(markerCallback)
+	defer _cleanup2()
 	objc.Send[struct{}](s.ID, objc.Sel("writeUtterance:toBufferCallback:toMarkerCallback:"), utterance, _block1, _block2)
 }
 
@@ -317,7 +320,8 @@ func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallbackToMarkerCallback(utte
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesizer/requestPersonalVoiceAuthorization(completionHandler:)
 func (_AVSpeechSynthesizerClass AVSpeechSynthesizerClass) RequestPersonalVoiceAuthorizationWithCompletionHandler(handler AVSpeechSynthesisPersonalVoiceAuthorizationStatusHandler) {
-	_block0, _ := NewAVSpeechSynthesisPersonalVoiceAuthorizationStatusBlock(handler)
+	_block0, _cleanup0 := NewAVSpeechSynthesisPersonalVoiceAuthorizationStatusBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_AVSpeechSynthesizerClass.class), objc.Sel("requestPersonalVoiceAuthorizationWithCompletionHandler:"), _block0)
 }
 

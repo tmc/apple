@@ -98,8 +98,12 @@ func NewMPSCNNAddGradient() MPSCNNAddGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNAddGradient instead.
-var NewCNNAddGradient = NewMPSCNNAddGradient
+// Deprecated: Use [NewMPSCNNAddGradient] instead.
+//
+//go:fix inline
+func NewCNNAddGradient() MPSCNNAddGradient {
+	return NewMPSCNNAddGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNAddGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNAddGradient {
@@ -108,8 +112,12 @@ func NewMPSCNNAddGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNAddGradie
 	return MPSCNNAddGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNAddGradientWithCoder instead.
-var NewCNNAddGradientWithCoder = NewMPSCNNAddGradientWithCoder
+// Deprecated: Use [NewMPSCNNAddGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNAddGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNAddGradient {
+	return NewMPSCNNAddGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
 func NewMPSCNNAddGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNAddGradient {
@@ -118,8 +126,12 @@ func NewMPSCNNAddGradientWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSCNNAddGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNAddGradientWithCoderDevice instead.
-var NewCNNAddGradientWithCoderDevice = NewMPSCNNAddGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNAddGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNAddGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNAddGradient {
+	return NewMPSCNNAddGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNAddGradientWithDevice(device metal.MTLDevice) MPSCNNAddGradient {
@@ -128,8 +140,12 @@ func NewMPSCNNAddGradientWithDevice(device metal.MTLDevice) MPSCNNAddGradient {
 	return MPSCNNAddGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNAddGradientWithDevice instead.
-var NewCNNAddGradientWithDevice = NewMPSCNNAddGradientWithDevice
+// Deprecated: Use [NewMPSCNNAddGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNAddGradientWithDevice(device metal.MTLDevice) MPSCNNAddGradient {
+	return NewMPSCNNAddGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNAddGradient/init(device:isSecondarySourceFilter:)
 func NewMPSCNNAddGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNAddGradient {
@@ -138,8 +154,12 @@ func NewMPSCNNAddGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevic
 	return MPSCNNAddGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNAddGradientWithDeviceIsSecondarySourceFilter instead.
-var NewCNNAddGradientWithDeviceIsSecondarySourceFilter = NewMPSCNNAddGradientWithDeviceIsSecondarySourceFilter
+// Deprecated: Use [NewMPSCNNAddGradientWithDeviceIsSecondarySourceFilter] instead.
+//
+//go:fix inline
+func NewCNNAddGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNAddGradient {
+	return NewMPSCNNAddGradientWithDeviceIsSecondarySourceFilter(device, isSecondarySourceFilter)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNAddGradient/init(device:isSecondarySourceFilter:)
 func (c MPSCNNAddGradient) InitWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNAddGradient {

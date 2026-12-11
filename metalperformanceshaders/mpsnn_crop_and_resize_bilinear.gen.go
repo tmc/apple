@@ -120,8 +120,12 @@ func NewMPSNNCropAndResizeBilinear() MPSNNCropAndResizeBilinear {
 	return rv
 }
 
-// Deprecated: use NewMPSNNCropAndResizeBilinear instead.
-var NewCropAndResizeBilinear = NewMPSNNCropAndResizeBilinear
+// Deprecated: Use [NewMPSNNCropAndResizeBilinear] instead.
+//
+//go:fix inline
+func NewCropAndResizeBilinear() MPSNNCropAndResizeBilinear {
+	return NewMPSNNCropAndResizeBilinear()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNCropAndResizeBilinearWithCoder(aDecoder foundation.INSCoder) MPSNNCropAndResizeBilinear {
@@ -130,8 +134,12 @@ func NewMPSNNCropAndResizeBilinearWithCoder(aDecoder foundation.INSCoder) MPSNNC
 	return MPSNNCropAndResizeBilinearFromID(rv)
 }
 
-// Deprecated: use NewMPSNNCropAndResizeBilinearWithCoder instead.
-var NewCropAndResizeBilinearWithCoder = NewMPSNNCropAndResizeBilinearWithCoder
+// Deprecated: Use [NewMPSNNCropAndResizeBilinearWithCoder] instead.
+//
+//go:fix inline
+func NewCropAndResizeBilinearWithCoder(aDecoder foundation.INSCoder) MPSNNCropAndResizeBilinear {
+	return NewMPSNNCropAndResizeBilinearWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNCropAndResizeBilinear/init(coder:device:)
 func NewMPSNNCropAndResizeBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNCropAndResizeBilinear {
@@ -140,8 +148,12 @@ func NewMPSNNCropAndResizeBilinearWithCoderDevice(aDecoder foundation.INSCoder, 
 	return MPSNNCropAndResizeBilinearFromID(rv)
 }
 
-// Deprecated: use NewMPSNNCropAndResizeBilinearWithCoderDevice instead.
-var NewCropAndResizeBilinearWithCoderDevice = NewMPSNNCropAndResizeBilinearWithCoderDevice
+// Deprecated: Use [NewMPSNNCropAndResizeBilinearWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCropAndResizeBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNCropAndResizeBilinear {
+	return NewMPSNNCropAndResizeBilinearWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSNNCropAndResizeBilinearWithDevice(device metal.MTLDevice) MPSNNCropAndResizeBilinear {
@@ -150,8 +162,12 @@ func NewMPSNNCropAndResizeBilinearWithDevice(device metal.MTLDevice) MPSNNCropAn
 	return MPSNNCropAndResizeBilinearFromID(rv)
 }
 
-// Deprecated: use NewMPSNNCropAndResizeBilinearWithDevice instead.
-var NewCropAndResizeBilinearWithDevice = NewMPSNNCropAndResizeBilinearWithDevice
+// Deprecated: Use [NewMPSNNCropAndResizeBilinearWithDevice] instead.
+//
+//go:fix inline
+func NewCropAndResizeBilinearWithDevice(device metal.MTLDevice) MPSNNCropAndResizeBilinear {
+	return NewMPSNNCropAndResizeBilinearWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNCropAndResizeBilinear/init(device:resizeWidth:resizeHeight:numberOfRegions:regions:)
 func NewMPSNNCropAndResizeBilinearWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions(device metal.MTLDevice, resizeWidth uint, resizeHeight uint, numberOfRegions uint, regions *MPSRegion) MPSNNCropAndResizeBilinear {
@@ -160,8 +176,12 @@ func NewMPSNNCropAndResizeBilinearWithDeviceResizeWidthResizeHeightNumberOfRegio
 	return MPSNNCropAndResizeBilinearFromID(rv)
 }
 
-// Deprecated: use NewMPSNNCropAndResizeBilinearWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions instead.
-var NewCropAndResizeBilinearWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions = NewMPSNNCropAndResizeBilinearWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions
+// Deprecated: Use [NewMPSNNCropAndResizeBilinearWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions] instead.
+//
+//go:fix inline
+func NewCropAndResizeBilinearWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions(device metal.MTLDevice, resizeWidth uint, resizeHeight uint, numberOfRegions uint, regions *MPSRegion) MPSNNCropAndResizeBilinear {
+	return NewMPSNNCropAndResizeBilinearWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions(device, resizeWidth, resizeHeight, numberOfRegions, regions)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNCropAndResizeBilinear/init(device:resizeWidth:resizeHeight:numberOfRegions:regions:)
 func (c MPSNNCropAndResizeBilinear) InitWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions(device metal.MTLDevice, resizeWidth uint, resizeHeight uint, numberOfRegions uint, regions *MPSRegion) MPSNNCropAndResizeBilinear {

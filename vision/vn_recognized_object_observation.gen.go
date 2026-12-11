@@ -106,8 +106,12 @@ func NewVNRecognizedObjectObservation() VNRecognizedObjectObservation {
 	return rv
 }
 
-// Deprecated: use NewVNRecognizedObjectObservation instead.
-var NewRecognizedObjectObservation = NewVNRecognizedObjectObservation
+// Deprecated: Use [NewVNRecognizedObjectObservation] instead.
+//
+//go:fix inline
+func NewRecognizedObjectObservation() VNRecognizedObjectObservation {
+	return NewVNRecognizedObjectObservation()
+}
 
 // Creates an observation with a bounding box.
 //
@@ -121,8 +125,12 @@ func NewVNRecognizedObjectObservationWithBoundingBox(boundingBox corefoundation.
 	return VNRecognizedObjectObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizedObjectObservationWithBoundingBox instead.
-var NewRecognizedObjectObservationWithBoundingBox = NewVNRecognizedObjectObservationWithBoundingBox
+// Deprecated: Use [NewVNRecognizedObjectObservationWithBoundingBox] instead.
+//
+//go:fix inline
+func NewRecognizedObjectObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNRecognizedObjectObservation {
+	return NewVNRecognizedObjectObservationWithBoundingBox(boundingBox)
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNRecognizedObjectObservationWithCoder(coder foundation.INSCoder) VNRecognizedObjectObservation {
@@ -131,8 +139,12 @@ func NewVNRecognizedObjectObservationWithCoder(coder foundation.INSCoder) VNReco
 	return VNRecognizedObjectObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizedObjectObservationWithCoder instead.
-var NewRecognizedObjectObservationWithCoder = NewVNRecognizedObjectObservationWithCoder
+// Deprecated: Use [NewVNRecognizedObjectObservationWithCoder] instead.
+//
+//go:fix inline
+func NewRecognizedObjectObservationWithCoder(coder foundation.INSCoder) VNRecognizedObjectObservation {
+	return NewVNRecognizedObjectObservationWithCoder(coder)
+}
 
 // Creates an observation with a revision number and bounding box.
 //
@@ -148,8 +160,12 @@ func NewVNRecognizedObjectObservationWithRequestRevisionBoundingBox(requestRevis
 	return VNRecognizedObjectObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizedObjectObservationWithRequestRevisionBoundingBox instead.
-var NewRecognizedObjectObservationWithRequestRevisionBoundingBox = NewVNRecognizedObjectObservationWithRequestRevisionBoundingBox
+// Deprecated: Use [NewVNRecognizedObjectObservationWithRequestRevisionBoundingBox] instead.
+//
+//go:fix inline
+func NewRecognizedObjectObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNRecognizedObjectObservation {
+	return NewVNRecognizedObjectObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
+}
 
 // An array of observations that classify the recognized object.
 //

@@ -106,8 +106,12 @@ func NewVNImageTranslationAlignmentObservation() VNImageTranslationAlignmentObse
 	return rv
 }
 
-// Deprecated: use NewVNImageTranslationAlignmentObservation instead.
-var NewImageTranslationAlignmentObservation = NewVNImageTranslationAlignmentObservation
+// Deprecated: Use [NewVNImageTranslationAlignmentObservation] instead.
+//
+//go:fix inline
+func NewImageTranslationAlignmentObservation() VNImageTranslationAlignmentObservation {
+	return NewVNImageTranslationAlignmentObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNImageTranslationAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageTranslationAlignmentObservation {
@@ -116,8 +120,12 @@ func NewVNImageTranslationAlignmentObservationWithCoder(coder foundation.INSCode
 	return VNImageTranslationAlignmentObservationFromID(rv)
 }
 
-// Deprecated: use NewVNImageTranslationAlignmentObservationWithCoder instead.
-var NewImageTranslationAlignmentObservationWithCoder = NewVNImageTranslationAlignmentObservationWithCoder
+// Deprecated: Use [NewVNImageTranslationAlignmentObservationWithCoder] instead.
+//
+//go:fix inline
+func NewImageTranslationAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageTranslationAlignmentObservation {
+	return NewVNImageTranslationAlignmentObservationWithCoder(coder)
+}
 
 // The alignment transform to align the floating image with the reference
 // image.

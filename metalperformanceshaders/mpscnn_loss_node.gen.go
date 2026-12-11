@@ -108,8 +108,12 @@ func NewMPSCNNLossNode() MPSCNNLossNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNLossNode instead.
-var NewCNNLossNode = NewMPSCNNLossNode
+// Deprecated: Use [NewMPSCNNLossNode] instead.
+//
+//go:fix inline
+func NewCNNLossNode() MPSCNNLossNode {
+	return NewMPSCNNLossNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossNode/init(source:lossDescriptor:)
 func NewMPSCNNLossNodeWithSourceLossDescriptor(source IMPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSCNNLossNode {
@@ -118,8 +122,12 @@ func NewMPSCNNLossNodeWithSourceLossDescriptor(source IMPSNNImageNode, descripto
 	return MPSCNNLossNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLossNodeWithSourceLossDescriptor instead.
-var NewCNNLossNodeWithSourceLossDescriptor = NewMPSCNNLossNodeWithSourceLossDescriptor
+// Deprecated: Use [NewMPSCNNLossNodeWithSourceLossDescriptor] instead.
+//
+//go:fix inline
+func NewCNNLossNodeWithSourceLossDescriptor(source IMPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSCNNLossNode {
+	return NewMPSCNNLossNodeWithSourceLossDescriptor(source, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossNode/init(source:lossDescriptor:)
 func (c MPSCNNLossNode) InitWithSourceLossDescriptor(source IMPSNNImageNode, descriptor IMPSCNNLossDescriptor) MPSCNNLossNode {

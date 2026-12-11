@@ -4,7 +4,6 @@ package glkit
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -57,16 +56,16 @@ func (gc GLKBaseEffectClass) Alloc() GLKBaseEffect {
 // At initialization time, your application first creates a compatible OpenGL
 // or OpenGL ES context and makes it current. Then, it allocates and
 // initializes a new effect object, configures its properties, and calls its
-// [GLKBaseEffect.PrepareToDraw] method. Binding an effect causes a shader to
-// be compiled and bound to the current context. The base effect also requires
-// vertex data to be supplied by your application. To supply vertex data,
-// create one or more vertex array objects. For each attribute required by the
-// shader, the vertex array object should enable the attribute and point to
-// data stored in a vertex buffer object.
+// [prepareToDraw()] method. Binding an effect causes a shader to be compiled
+// and bound to the current context. The base effect also requires vertex data
+// to be supplied by your application. To supply vertex data, create one or
+// more vertex array objects. For each attribute required by the shader, the
+// vertex array object should enable the attribute and point to data stored in
+// a vertex buffer object.
 //
-// At rendering time, your application calls the effect’s
-// [GLKBaseEffect.PrepareToDraw] method to prepare the effect. Then, it binds
-// a vertex array object and submits one or more drawing commands.
+// At rendering time, your application calls the effect’s [prepareToDraw()]
+// method to prepare the effect. Then, it binds a vertex array object and
+// submits one or more drawing commands.
 //
 // Lighting calculations for the base effect are done in eye-space
 // coordinates. The [GLKBaseEffect.Light0], [GLKBaseEffect.Light1] and
@@ -126,6 +125,8 @@ func (gc GLKBaseEffectClass) Alloc() GLKBaseEffect {
 //   - [GLKBaseEffect.SetUseConstantColor]
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKBaseEffect
+//
+// [prepareToDraw()]: https://developer.apple.com/documentation/GLKit/GLKBaseEffect/prepareToDraw()
 type GLKBaseEffect struct {
 	objectivec.Object
 }
@@ -184,7 +185,6 @@ func GLKBaseEffectFromID(id objc.ID) GLKBaseEffect {
 // See: https://developer.apple.com/documentation/GLKit/GLKBaseEffect
 type IGLKBaseEffect interface {
 	objectivec.IObject
-	GLKNamedEffect
 
 	// Topic: Naming the Effect
 
@@ -203,8 +203,8 @@ type IGLKBaseEffect interface {
 	LightingType() GLKLightingType
 	SetLightingType(value GLKLightingType)
 	// A Boolean value that indicates whether lighting is calculated for both sides of a primitive.
-	LightModelTwoSided() unsafe.Pointer
-	SetLightModelTwoSided(value unsafe.Pointer)
+	LightModelTwoSided() uint8
+	SetLightModelTwoSided(value uint8)
 	// The material properties used when calculating the light values for a rendered primitive.
 	Material() IGLKEffectPropertyMaterial
 	// The lighting properties for the first light in the scene.
@@ -232,11 +232,14 @@ type IGLKBaseEffect interface {
 	// Topic: Configuring Color Information
 
 	// A Boolean value that indicates whether or not to use the color vertex attribute when calculating the light’s interaction with the material.
-	ColorMaterialEnabled() unsafe.Pointer
-	SetColorMaterialEnabled(value unsafe.Pointer)
+	ColorMaterialEnabled() uint8
+	SetColorMaterialEnabled(value uint8)
 	// A Boolean value that indicates whether or not to use the constant color.
-	UseConstantColor() unsafe.Pointer
-	SetUseConstantColor(value unsafe.Pointer)
+	UseConstantColor() uint8
+	SetUseConstantColor(value uint8)
+
+	// Prepares an effect for OpenGL ES rendering.
+	PrepareToDraw()
 }
 
 // Init initializes the instance.
@@ -256,6 +259,19 @@ func NewGLKBaseEffect() GLKBaseEffect {
 	class := getGLKBaseEffectClass()
 	rv := objc.Send[GLKBaseEffect](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Prepares an effect for OpenGL ES rendering.
+//
+// # Discussion
+//
+// An effect binds a compiled shader program to the context and returns. Many
+// effects also bind data to other OpenGL state variables—see the
+// appropriate reference for each effect class.
+//
+// See: https://developer.apple.com/documentation/GLKit/GLKNamedEffect/prepareToDraw()
+func (g GLKBaseEffect) PrepareToDraw() {
+	objc.Send[struct{}](g.ID, objc.Sel("prepareToDraw"))
 }
 
 // A string used to name your effect.
@@ -315,11 +331,11 @@ func (g GLKBaseEffect) SetLightingType(value GLKLightingType) {
 // theoretically be visible to the camera.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKBaseEffect/lightModelTwoSided
-func (g GLKBaseEffect) LightModelTwoSided() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("lightModelTwoSided"))
+func (g GLKBaseEffect) LightModelTwoSided() uint8 {
+	rv := objc.Send[uint8](g.ID, objc.Sel("lightModelTwoSided"))
 	return rv
 }
-func (g GLKBaseEffect) SetLightModelTwoSided(value unsafe.Pointer) {
+func (g GLKBaseEffect) SetLightModelTwoSided(value uint8) {
 	objc.Send[struct{}](g.ID, objc.Sel("setLightModelTwoSided:"), value)
 }
 
@@ -416,11 +432,11 @@ func (g GLKBaseEffect) Fog() IGLKEffectPropertyFog {
 // default value is `GL_FALSE`.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKBaseEffect/colorMaterialEnabled
-func (g GLKBaseEffect) ColorMaterialEnabled() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("colorMaterialEnabled"))
+func (g GLKBaseEffect) ColorMaterialEnabled() uint8 {
+	rv := objc.Send[uint8](g.ID, objc.Sel("colorMaterialEnabled"))
 	return rv
 }
-func (g GLKBaseEffect) SetColorMaterialEnabled(value unsafe.Pointer) {
+func (g GLKBaseEffect) SetColorMaterialEnabled(value uint8) {
 	objc.Send[struct{}](g.ID, objc.Sel("setColorMaterialEnabled:"), value)
 }
 
@@ -437,11 +453,11 @@ func (g GLKBaseEffect) SetColorMaterialEnabled(value unsafe.Pointer) {
 // See: https://developer.apple.com/documentation/GLKit/GLKBaseEffect/useConstantColor
 //
 // [GLKVertexAttrib.color]: https://developer.apple.com/documentation/GLKit/GLKVertexAttrib/color
-func (g GLKBaseEffect) UseConstantColor() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("useConstantColor"))
+func (g GLKBaseEffect) UseConstantColor() uint8 {
+	rv := objc.Send[uint8](g.ID, objc.Sel("useConstantColor"))
 	return rv
 }
-func (g GLKBaseEffect) SetUseConstantColor(value unsafe.Pointer) {
+func (g GLKBaseEffect) SetUseConstantColor(value uint8) {
 	objc.Send[struct{}](g.ID, objc.Sel("setUseConstantColor:"), value)
 }
 

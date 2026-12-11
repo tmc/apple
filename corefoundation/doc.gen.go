@@ -16,7 +16,7 @@
 //
 //   - [Base Utilities] ([CFComparatorFunction], [CFIndex], [CFOptionFlags], [CFRange], [CFComparisonResult])
 //   - [Byte-Order Utilities] ([CFSwappedFloat32], [CFSwappedFloat64], [CFByteOrder])
-//   - [Core Foundation URL Access Utilities]
+//   - [Core Foundation URL Access Utilities] ([CFURLError])
 //   - [Preferences Utilities]
 //   - [Socket Name Server Utilities]
 //   - [Time Utilities] ([CFAbsoluteTime], [CFGregorianDate], [CFGregorianUnits], [CFTimeInterval], [CFGregorianUnitFlags])
@@ -97,7 +97,6 @@
 //
 // # Functions
 //
-//   - [CFAllocatorCreateWithZone]
 //   - [CFAttributedStringGetStatisticalWritingDirections]//
 //
 // [Base Utilities]: https://developer.apple.com/documentation/corefoundation/base-utilities

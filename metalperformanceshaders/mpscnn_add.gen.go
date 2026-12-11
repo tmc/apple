@@ -86,8 +86,12 @@ func NewMPSCNNAdd() MPSCNNAdd {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNAdd instead.
-var NewCNNAdd = NewMPSCNNAdd
+// Deprecated: Use [NewMPSCNNAdd] instead.
+//
+//go:fix inline
+func NewCNNAdd() MPSCNNAdd {
+	return NewMPSCNNAdd()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNAddWithCoder(aDecoder foundation.INSCoder) MPSCNNAdd {
@@ -96,8 +100,12 @@ func NewMPSCNNAddWithCoder(aDecoder foundation.INSCoder) MPSCNNAdd {
 	return MPSCNNAddFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNAddWithCoder instead.
-var NewCNNAddWithCoder = NewMPSCNNAddWithCoder
+// Deprecated: Use [NewMPSCNNAddWithCoder] instead.
+//
+//go:fix inline
+func NewCNNAddWithCoder(aDecoder foundation.INSCoder) MPSCNNAdd {
+	return NewMPSCNNAddWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
 func NewMPSCNNAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNAdd {
@@ -106,8 +114,12 @@ func NewMPSCNNAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLD
 	return MPSCNNAddFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNAddWithCoderDevice instead.
-var NewCNNAddWithCoderDevice = NewMPSCNNAddWithCoderDevice
+// Deprecated: Use [NewMPSCNNAddWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNAdd {
+	return NewMPSCNNAddWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNAdd/init(device:)
 func NewMPSCNNAddWithDevice(device metal.MTLDevice) MPSCNNAdd {
@@ -116,5 +128,9 @@ func NewMPSCNNAddWithDevice(device metal.MTLDevice) MPSCNNAdd {
 	return MPSCNNAddFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNAddWithDevice instead.
-var NewCNNAddWithDevice = NewMPSCNNAddWithDevice
+// Deprecated: Use [NewMPSCNNAddWithDevice] instead.
+//
+//go:fix inline
+func NewCNNAddWithDevice(device metal.MTLDevice) MPSCNNAdd {
+	return NewMPSCNNAddWithDevice(device)
+}

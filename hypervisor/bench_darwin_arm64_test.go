@@ -345,7 +345,7 @@ func BenchmarkVCPUConfigGetCCSIDR(b *testing.B) {
 	var values [8]uint64
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		if ret := hypervisor.HVVCPUConfigGetCcsidrEl1SysRegValues(cfg, hypervisor.HVCacheTypeData, &values[0]); ret != hypervisor.HVSuccess {
+		if ret := hypervisor.HVVCPUConfigGetCcsidrEl1SysRegValues(cfg, hypervisor.HVCacheTypeData, &values); ret != hypervisor.HVSuccess {
 			b.Fatalf("HVVCPUConfigGetCcsidrEl1SysRegValues(Data) = %v, want HVSuccess", ret)
 		}
 	}

@@ -99,8 +99,12 @@ func NewMPSCNNNeuronTanHNode() MPSCNNNeuronTanHNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuronTanHNode instead.
-var NewCNNNeuronTanHNode = NewMPSCNNNeuronTanHNode
+// Deprecated: Use [NewMPSCNNNeuronTanHNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanHNode() MPSCNNNeuronTanHNode {
+	return NewMPSCNNNeuronTanHNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronTanHNode/init(source:)
 func NewMPSCNNNeuronTanHNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronTanHNode {
@@ -109,8 +113,12 @@ func NewMPSCNNNeuronTanHNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronT
 	return MPSCNNNeuronTanHNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronTanHNodeWithSource instead.
-var NewCNNNeuronTanHNodeWithSource = NewMPSCNNNeuronTanHNodeWithSource
+// Deprecated: Use [NewMPSCNNNeuronTanHNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanHNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronTanHNode {
+	return NewMPSCNNNeuronTanHNodeWithSource(sourceNode)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronTanHNode/init(source:a:b:)
 func NewMPSCNNNeuronTanHNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronTanHNode {
@@ -119,8 +127,12 @@ func NewMPSCNNNeuronTanHNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, 
 	return MPSCNNNeuronTanHNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronTanHNodeWithSourceAB instead.
-var NewCNNNeuronTanHNodeWithSourceAB = NewMPSCNNNeuronTanHNodeWithSourceAB
+// Deprecated: Use [NewMPSCNNNeuronTanHNodeWithSourceAB] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanHNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronTanHNode {
+	return NewMPSCNNNeuronTanHNodeWithSourceAB(sourceNode, a, b)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
 func NewMPSCNNNeuronTanHNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronTanHNode {
@@ -128,8 +140,12 @@ func NewMPSCNNNeuronTanHNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, des
 	return MPSCNNNeuronTanHNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronTanHNodeWithSourceDescriptor instead.
-var NewCNNNeuronTanHNodeWithSourceDescriptor = NewMPSCNNNeuronTanHNodeWithSourceDescriptor
+// Deprecated: Use [NewMPSCNNNeuronTanHNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanHNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronTanHNode {
+	return NewMPSCNNNeuronTanHNodeWithSourceDescriptor(sourceNode, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronTanHNode/init(source:a:b:)
 func (c MPSCNNNeuronTanHNode) InitWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronTanHNode {

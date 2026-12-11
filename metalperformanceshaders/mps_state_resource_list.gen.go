@@ -103,8 +103,12 @@ func NewMPSStateResourceList() MPSStateResourceList {
 	return rv
 }
 
-// Deprecated: use NewMPSStateResourceList instead.
-var NewStateResourceList = NewMPSStateResourceList
+// Deprecated: Use [NewMPSStateResourceList] instead.
+//
+//go:fix inline
+func NewStateResourceList() MPSStateResourceList {
+	return NewMPSStateResourceList()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSStateResourceList/appendBuffer(_:)
 func (s MPSStateResourceList) AppendBuffer(size uint) {

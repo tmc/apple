@@ -4,7 +4,6 @@ package glkit
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -108,13 +107,13 @@ type IGLKTextureInfo interface {
 	// Topic: Reading Texture Information
 
 	// The OpenGL context’s name for the texture.
-	Name() unsafe.Pointer
+	Name() uint32
 	// The OpenGL binding target for the texture.
-	Target() unsafe.Pointer
+	Target() uint32
 	// The height of the loaded texture.
-	Height() unsafe.Pointer
+	Height() uint32
 	// The width of the loaded texture.
-	Width() unsafe.Pointer
+	Width() uint32
 	// The location of the origin in the loaded texture.
 	TextureOrigin() GLKTextureInfoOrigin
 	// The state of the alpha component in the loaded texture.
@@ -124,9 +123,9 @@ type IGLKTextureInfo interface {
 
 	// Topic: Instance Properties
 
-	ArrayLength() unsafe.Pointer
-	Depth() unsafe.Pointer
-	MimapLevelCount() unsafe.Pointer
+	ArrayLength() uint32
+	Depth() uint32
+	MimapLevelCount() uint32
 }
 
 // Init initializes the instance.
@@ -156,8 +155,8 @@ func NewGLKTextureInfo() GLKTextureInfo {
 // context.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKTextureInfo/name-swift.property
-func (g GLKTextureInfo) Name() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("name"))
+func (g GLKTextureInfo) Name() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("name"))
 	return rv
 }
 
@@ -169,24 +168,24 @@ func (g GLKTextureInfo) Name() unsafe.Pointer {
 // to a context.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKTextureInfo/target-swift.property
-func (g GLKTextureInfo) Target() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("target"))
+func (g GLKTextureInfo) Target() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("target"))
 	return rv
 }
 
 // The height of the loaded texture.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKTextureInfo/height-swift.property
-func (g GLKTextureInfo) Height() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("height"))
+func (g GLKTextureInfo) Height() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("height"))
 	return rv
 }
 
 // The width of the loaded texture.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKTextureInfo/width-swift.property
-func (g GLKTextureInfo) Width() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("width"))
+func (g GLKTextureInfo) Width() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("width"))
 	return rv
 }
 
@@ -215,19 +214,19 @@ func (g GLKTextureInfo) ContainsMipmaps() bool {
 }
 
 // See: https://developer.apple.com/documentation/GLKit/GLKTextureInfo/arrayLength-swift.property
-func (g GLKTextureInfo) ArrayLength() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("arrayLength"))
+func (g GLKTextureInfo) ArrayLength() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("arrayLength"))
 	return rv
 }
 
 // See: https://developer.apple.com/documentation/GLKit/GLKTextureInfo/depth-swift.property
-func (g GLKTextureInfo) Depth() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("depth"))
+func (g GLKTextureInfo) Depth() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("depth"))
 	return rv
 }
 
 // See: https://developer.apple.com/documentation/GLKit/GLKTextureInfo/mimapLevelCount-swift.property
-func (g GLKTextureInfo) MimapLevelCount() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("mimapLevelCount"))
+func (g GLKTextureInfo) MimapLevelCount() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("mimapLevelCount"))
 	return rv
 }

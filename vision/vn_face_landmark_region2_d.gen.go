@@ -125,8 +125,12 @@ func NewVNFaceLandmarkRegion2D() VNFaceLandmarkRegion2D {
 	return rv
 }
 
-// Deprecated: use NewVNFaceLandmarkRegion2D instead.
-var NewFaceLandmarkRegion2D = NewVNFaceLandmarkRegion2D
+// Deprecated: Use [NewVNFaceLandmarkRegion2D] instead.
+//
+//go:fix inline
+func NewFaceLandmarkRegion2D() VNFaceLandmarkRegion2D {
+	return NewVNFaceLandmarkRegion2D()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNFaceLandmarkRegion/init(coder:)
 func NewVNFaceLandmarkRegion2DWithCoder(coder foundation.INSCoder) VNFaceLandmarkRegion2D {
@@ -135,8 +139,12 @@ func NewVNFaceLandmarkRegion2DWithCoder(coder foundation.INSCoder) VNFaceLandmar
 	return VNFaceLandmarkRegion2DFromID(rv)
 }
 
-// Deprecated: use NewVNFaceLandmarkRegion2DWithCoder instead.
-var NewFaceLandmarkRegion2DWithCoder = NewVNFaceLandmarkRegion2DWithCoder
+// Deprecated: Use [NewVNFaceLandmarkRegion2DWithCoder] instead.
+//
+//go:fix inline
+func NewFaceLandmarkRegion2DWithCoder(coder foundation.INSCoder) VNFaceLandmarkRegion2D {
+	return NewVNFaceLandmarkRegion2DWithCoder(coder)
+}
 
 // A buffer in memory containing landmark points in the coordinate space of
 // the specified image size.

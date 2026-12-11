@@ -109,8 +109,12 @@ func NewMPSNDArrayVectorLUTDequantize() MPSNDArrayVectorLUTDequantize {
 	return rv
 }
 
-// Deprecated: use NewMPSNDArrayVectorLUTDequantize instead.
-var NewNDArrayVectorLUTDequantize = NewMPSNDArrayVectorLUTDequantize
+// Deprecated: Use [NewMPSNDArrayVectorLUTDequantize] instead.
+//
+//go:fix inline
+func NewNDArrayVectorLUTDequantize() MPSNDArrayVectorLUTDequantize {
+	return NewMPSNDArrayVectorLUTDequantize()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayVectorLUTDequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayVectorLUTDequantize {
@@ -119,8 +123,12 @@ func NewMPSNDArrayVectorLUTDequantizeWithCoder(aDecoder foundation.INSCoder) MPS
 	return MPSNDArrayVectorLUTDequantizeFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayVectorLUTDequantizeWithCoder instead.
-var NewNDArrayVectorLUTDequantizeWithCoder = NewMPSNDArrayVectorLUTDequantizeWithCoder
+// Deprecated: Use [NewMPSNDArrayVectorLUTDequantizeWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayVectorLUTDequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayVectorLUTDequantize {
+	return NewMPSNDArrayVectorLUTDequantizeWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(coder:device:)
 func NewMPSNDArrayVectorLUTDequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayVectorLUTDequantize {
@@ -129,8 +137,12 @@ func NewMPSNDArrayVectorLUTDequantizeWithCoderDevice(coder foundation.INSCoder, 
 	return MPSNDArrayVectorLUTDequantizeFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayVectorLUTDequantizeWithCoderDevice instead.
-var NewNDArrayVectorLUTDequantizeWithCoderDevice = NewMPSNDArrayVectorLUTDequantizeWithCoderDevice
+// Deprecated: Use [NewMPSNDArrayVectorLUTDequantizeWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayVectorLUTDequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayVectorLUTDequantize {
+	return NewMPSNDArrayVectorLUTDequantizeWithCoderDevice(coder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -153,8 +165,12 @@ func NewMPSNDArrayVectorLUTDequantizeWithDevice(device metal.MTLDevice) MPSNDArr
 	return MPSNDArrayVectorLUTDequantizeFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayVectorLUTDequantizeWithDevice instead.
-var NewNDArrayVectorLUTDequantizeWithDevice = NewMPSNDArrayVectorLUTDequantizeWithDevice
+// Deprecated: Use [NewMPSNDArrayVectorLUTDequantizeWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayVectorLUTDequantizeWithDevice(device metal.MTLDevice) MPSNDArrayVectorLUTDequantize {
+	return NewMPSNDArrayVectorLUTDequantizeWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayVectorLUTDequantize/init(device:axis:)
 func NewMPSNDArrayVectorLUTDequantizeWithDeviceAxis(device metal.MTLDevice, axis uint) MPSNDArrayVectorLUTDequantize {
@@ -163,8 +179,12 @@ func NewMPSNDArrayVectorLUTDequantizeWithDeviceAxis(device metal.MTLDevice, axis
 	return MPSNDArrayVectorLUTDequantizeFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayVectorLUTDequantizeWithDeviceAxis instead.
-var NewNDArrayVectorLUTDequantizeWithDeviceAxis = NewMPSNDArrayVectorLUTDequantizeWithDeviceAxis
+// Deprecated: Use [NewMPSNDArrayVectorLUTDequantizeWithDeviceAxis] instead.
+//
+//go:fix inline
+func NewNDArrayVectorLUTDequantizeWithDeviceAxis(device metal.MTLDevice, axis uint) MPSNDArrayVectorLUTDequantize {
+	return NewMPSNDArrayVectorLUTDequantizeWithDeviceAxis(device, axis)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
 func NewMPSNDArrayVectorLUTDequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayVectorLUTDequantize {
@@ -173,8 +193,12 @@ func NewMPSNDArrayVectorLUTDequantizeWithDeviceSourceCount(device metal.MTLDevic
 	return MPSNDArrayVectorLUTDequantizeFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayVectorLUTDequantizeWithDeviceSourceCount instead.
-var NewNDArrayVectorLUTDequantizeWithDeviceSourceCount = NewMPSNDArrayVectorLUTDequantizeWithDeviceSourceCount
+// Deprecated: Use [NewMPSNDArrayVectorLUTDequantizeWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayVectorLUTDequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayVectorLUTDequantize {
+	return NewMPSNDArrayVectorLUTDequantizeWithDeviceSourceCount(device, count)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayVectorLUTDequantize/init(device:axis:)
 func (n MPSNDArrayVectorLUTDequantize) InitWithDeviceAxis(device metal.MTLDevice, axis uint) MPSNDArrayVectorLUTDequantize {

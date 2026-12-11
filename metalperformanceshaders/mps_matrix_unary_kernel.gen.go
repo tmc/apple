@@ -51,6 +51,10 @@ func (mc MPSMatrixUnaryKernelClass) Alloc() MPSMatrixUnaryKernel {
 //   - [MPSMatrixUnaryKernel.SetBatchSize]
 //   - [MPSMatrixUnaryKernel.BatchStart]
 //   - [MPSMatrixUnaryKernel.SetBatchStart]
+//   - [MPSMatrixUnaryKernel.ResultMatrixOrigin]
+//   - [MPSMatrixUnaryKernel.SetResultMatrixOrigin]
+//   - [MPSMatrixUnaryKernel.SourceMatrixOrigin]
+//   - [MPSMatrixUnaryKernel.SetSourceMatrixOrigin]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixUnaryKernel
 type MPSMatrixUnaryKernel struct {
@@ -75,6 +79,10 @@ func MPSMatrixUnaryKernelFromID(id objc.ID) MPSMatrixUnaryKernel {
 //   - [IMPSMatrixUnaryKernel.SetBatchSize]
 //   - [IMPSMatrixUnaryKernel.BatchStart]
 //   - [IMPSMatrixUnaryKernel.SetBatchStart]
+//   - [IMPSMatrixUnaryKernel.ResultMatrixOrigin]
+//   - [IMPSMatrixUnaryKernel.SetResultMatrixOrigin]
+//   - [IMPSMatrixUnaryKernel.SourceMatrixOrigin]
+//   - [IMPSMatrixUnaryKernel.SetSourceMatrixOrigin]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixUnaryKernel
 type IMPSMatrixUnaryKernel interface {
@@ -86,6 +94,10 @@ type IMPSMatrixUnaryKernel interface {
 	SetBatchSize(value uint)
 	BatchStart() uint
 	SetBatchStart(value uint)
+	ResultMatrixOrigin() metal.MTLOrigin
+	SetResultMatrixOrigin(value metal.MTLOrigin)
+	SourceMatrixOrigin() metal.MTLOrigin
+	SetSourceMatrixOrigin(value metal.MTLOrigin)
 }
 
 // Init initializes the instance.
@@ -107,8 +119,12 @@ func NewMPSMatrixUnaryKernel() MPSMatrixUnaryKernel {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixUnaryKernel instead.
-var NewMatrixUnaryKernel = NewMPSMatrixUnaryKernel
+// Deprecated: Use [NewMPSMatrixUnaryKernel] instead.
+//
+//go:fix inline
+func NewMatrixUnaryKernel() MPSMatrixUnaryKernel {
+	return NewMPSMatrixUnaryKernel()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixUnaryKernel {
@@ -117,8 +133,12 @@ func NewMPSMatrixUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixUna
 	return MPSMatrixUnaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixUnaryKernelWithCoder instead.
-var NewMatrixUnaryKernelWithCoder = NewMPSMatrixUnaryKernelWithCoder
+// Deprecated: Use [NewMPSMatrixUnaryKernelWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixUnaryKernel {
+	return NewMPSMatrixUnaryKernelWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSMatrixUnaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixUnaryKernel {
@@ -127,8 +147,12 @@ func NewMPSMatrixUnaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSMatrixUnaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixUnaryKernelWithCoderDevice instead.
-var NewMatrixUnaryKernelWithCoderDevice = NewMPSMatrixUnaryKernelWithCoderDevice
+// Deprecated: Use [NewMPSMatrixUnaryKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixUnaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixUnaryKernel {
+	return NewMPSMatrixUnaryKernelWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -151,8 +175,12 @@ func NewMPSMatrixUnaryKernelWithDevice(device metal.MTLDevice) MPSMatrixUnaryKer
 	return MPSMatrixUnaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixUnaryKernelWithDevice instead.
-var NewMatrixUnaryKernelWithDevice = NewMPSMatrixUnaryKernelWithDevice
+// Deprecated: Use [NewMPSMatrixUnaryKernelWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixUnaryKernelWithDevice(device metal.MTLDevice) MPSMatrixUnaryKernel {
+	return NewMPSMatrixUnaryKernelWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixUnaryKernel/batchSize
 func (m MPSMatrixUnaryKernel) BatchSize() uint {
@@ -170,4 +198,22 @@ func (m MPSMatrixUnaryKernel) BatchStart() uint {
 }
 func (m MPSMatrixUnaryKernel) SetBatchStart(value uint) {
 	objc.Send[struct{}](m.ID, objc.Sel("setBatchStart:"), value)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixUnaryKernel/resultMatrixOrigin
+func (m MPSMatrixUnaryKernel) ResultMatrixOrigin() metal.MTLOrigin {
+	rv := objc.Send[metal.MTLOrigin](m.ID, objc.Sel("resultMatrixOrigin"))
+	return metal.MTLOrigin(rv)
+}
+func (m MPSMatrixUnaryKernel) SetResultMatrixOrigin(value metal.MTLOrigin) {
+	objc.Send[struct{}](m.ID, objc.Sel("setResultMatrixOrigin:"), value)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixUnaryKernel/sourceMatrixOrigin
+func (m MPSMatrixUnaryKernel) SourceMatrixOrigin() metal.MTLOrigin {
+	rv := objc.Send[metal.MTLOrigin](m.ID, objc.Sel("sourceMatrixOrigin"))
+	return metal.MTLOrigin(rv)
+}
+func (m MPSMatrixUnaryKernel) SetSourceMatrixOrigin(value metal.MTLOrigin) {
+	objc.Send[struct{}](m.ID, objc.Sel("setSourceMatrixOrigin:"), value)
 }

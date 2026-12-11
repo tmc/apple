@@ -103,8 +103,12 @@ func NewMPSNNCompare() MPSNNCompare {
 	return rv
 }
 
-// Deprecated: use NewMPSNNCompare instead.
-var NewCompare = NewMPSNNCompare
+// Deprecated: Use [NewMPSNNCompare] instead.
+//
+//go:fix inline
+func NewCompare() MPSNNCompare {
+	return NewMPSNNCompare()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNCompareWithCoder(aDecoder foundation.INSCoder) MPSNNCompare {
@@ -113,8 +117,12 @@ func NewMPSNNCompareWithCoder(aDecoder foundation.INSCoder) MPSNNCompare {
 	return MPSNNCompareFromID(rv)
 }
 
-// Deprecated: use NewMPSNNCompareWithCoder instead.
-var NewCompareWithCoder = NewMPSNNCompareWithCoder
+// Deprecated: Use [NewMPSNNCompareWithCoder] instead.
+//
+//go:fix inline
+func NewCompareWithCoder(aDecoder foundation.INSCoder) MPSNNCompare {
+	return NewMPSNNCompareWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
 func NewMPSNNCompareWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNCompare {
@@ -123,8 +131,12 @@ func NewMPSNNCompareWithCoderDevice(aDecoder foundation.INSCoder, device metal.M
 	return MPSNNCompareFromID(rv)
 }
 
-// Deprecated: use NewMPSNNCompareWithCoderDevice instead.
-var NewCompareWithCoderDevice = NewMPSNNCompareWithCoderDevice
+// Deprecated: Use [NewMPSNNCompareWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCompareWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNCompare {
+	return NewMPSNNCompareWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNCompare/init(device:)
 func NewMPSNNCompareWithDevice(device metal.MTLDevice) MPSNNCompare {
@@ -133,8 +145,12 @@ func NewMPSNNCompareWithDevice(device metal.MTLDevice) MPSNNCompare {
 	return MPSNNCompareFromID(rv)
 }
 
-// Deprecated: use NewMPSNNCompareWithDevice instead.
-var NewCompareWithDevice = NewMPSNNCompareWithDevice
+// Deprecated: Use [NewMPSNNCompareWithDevice] instead.
+//
+//go:fix inline
+func NewCompareWithDevice(device metal.MTLDevice) MPSNNCompare {
+	return NewMPSNNCompareWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNCompare/comparisonType
 func (c MPSNNCompare) ComparisonType() MPSNNComparisonType {

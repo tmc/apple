@@ -101,8 +101,12 @@ func NewMPSTriangleAccelerationStructure() MPSTriangleAccelerationStructure {
 	return rv
 }
 
-// Deprecated: use NewMPSTriangleAccelerationStructure instead.
-var NewTriangleAccelerationStructure = NewMPSTriangleAccelerationStructure
+// Deprecated: Use [NewMPSTriangleAccelerationStructure] instead.
+//
+//go:fix inline
+func NewTriangleAccelerationStructure() MPSTriangleAccelerationStructure {
+	return NewMPSTriangleAccelerationStructure()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSTriangleAccelerationStructureWithCoder(aDecoder foundation.INSCoder) MPSTriangleAccelerationStructure {
@@ -111,8 +115,12 @@ func NewMPSTriangleAccelerationStructureWithCoder(aDecoder foundation.INSCoder) 
 	return MPSTriangleAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSTriangleAccelerationStructureWithCoder instead.
-var NewTriangleAccelerationStructureWithCoder = NewMPSTriangleAccelerationStructureWithCoder
+// Deprecated: Use [NewMPSTriangleAccelerationStructureWithCoder] instead.
+//
+//go:fix inline
+func NewTriangleAccelerationStructureWithCoder(aDecoder foundation.INSCoder) MPSTriangleAccelerationStructure {
+	return NewMPSTriangleAccelerationStructureWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(coder:device:)
 func NewMPSTriangleAccelerationStructureWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSTriangleAccelerationStructure {
@@ -121,8 +129,12 @@ func NewMPSTriangleAccelerationStructureWithCoderDevice(aDecoder foundation.INSC
 	return MPSTriangleAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSTriangleAccelerationStructureWithCoderDevice instead.
-var NewTriangleAccelerationStructureWithCoderDevice = NewMPSTriangleAccelerationStructureWithCoderDevice
+// Deprecated: Use [NewMPSTriangleAccelerationStructureWithCoderDevice] instead.
+//
+//go:fix inline
+func NewTriangleAccelerationStructureWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSTriangleAccelerationStructure {
+	return NewMPSTriangleAccelerationStructureWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(coder:group:)
 func NewMPSTriangleAccelerationStructureWithCoderGroup(aDecoder foundation.INSCoder, group IMPSAccelerationStructureGroup) MPSTriangleAccelerationStructure {
@@ -131,8 +143,12 @@ func NewMPSTriangleAccelerationStructureWithCoderGroup(aDecoder foundation.INSCo
 	return MPSTriangleAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSTriangleAccelerationStructureWithCoderGroup instead.
-var NewTriangleAccelerationStructureWithCoderGroup = NewMPSTriangleAccelerationStructureWithCoderGroup
+// Deprecated: Use [NewMPSTriangleAccelerationStructureWithCoderGroup] instead.
+//
+//go:fix inline
+func NewTriangleAccelerationStructureWithCoderGroup(aDecoder foundation.INSCoder, group IMPSAccelerationStructureGroup) MPSTriangleAccelerationStructure {
+	return NewMPSTriangleAccelerationStructureWithCoderGroup(aDecoder, group)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(device:)
 func NewMPSTriangleAccelerationStructureWithDevice(device metal.MTLDevice) MPSTriangleAccelerationStructure {
@@ -141,8 +157,12 @@ func NewMPSTriangleAccelerationStructureWithDevice(device metal.MTLDevice) MPSTr
 	return MPSTriangleAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSTriangleAccelerationStructureWithDevice instead.
-var NewTriangleAccelerationStructureWithDevice = NewMPSTriangleAccelerationStructureWithDevice
+// Deprecated: Use [NewMPSTriangleAccelerationStructureWithDevice] instead.
+//
+//go:fix inline
+func NewTriangleAccelerationStructureWithDevice(device metal.MTLDevice) MPSTriangleAccelerationStructure {
+	return NewMPSTriangleAccelerationStructureWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(group:)
 func NewMPSTriangleAccelerationStructureWithGroup(group IMPSAccelerationStructureGroup) MPSTriangleAccelerationStructure {
@@ -151,8 +171,12 @@ func NewMPSTriangleAccelerationStructureWithGroup(group IMPSAccelerationStructur
 	return MPSTriangleAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSTriangleAccelerationStructureWithGroup instead.
-var NewTriangleAccelerationStructureWithGroup = NewMPSTriangleAccelerationStructureWithGroup
+// Deprecated: Use [NewMPSTriangleAccelerationStructureWithGroup] instead.
+//
+//go:fix inline
+func NewTriangleAccelerationStructureWithGroup(group IMPSAccelerationStructureGroup) MPSTriangleAccelerationStructure {
+	return NewMPSTriangleAccelerationStructureWithGroup(group)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTriangleAccelerationStructure/triangleCount
 func (t MPSTriangleAccelerationStructure) TriangleCount() uint {

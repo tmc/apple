@@ -96,8 +96,12 @@ func NewMPSCNNNeuronPReLU() MPSCNNNeuronPReLU {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuronPReLU instead.
-var NewCNNNeuronPReLU = NewMPSCNNNeuronPReLU
+// Deprecated: Use [NewMPSCNNNeuronPReLU] instead.
+//
+//go:fix inline
+func NewCNNNeuronPReLU() MPSCNNNeuronPReLU {
+	return NewMPSCNNNeuronPReLU()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNNeuronPReLUWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronPReLU {
@@ -106,8 +110,12 @@ func NewMPSCNNNeuronPReLUWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronPRe
 	return MPSCNNNeuronPReLUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronPReLUWithCoder instead.
-var NewCNNNeuronPReLUWithCoder = NewMPSCNNNeuronPReLUWithCoder
+// Deprecated: Use [NewMPSCNNNeuronPReLUWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronPReLUWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronPReLU {
+	return NewMPSCNNNeuronPReLUWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
 func NewMPSCNNNeuronPReLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronPReLU {
@@ -116,8 +124,12 @@ func NewMPSCNNNeuronPReLUWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSCNNNeuronPReLUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronPReLUWithCoderDevice instead.
-var NewCNNNeuronPReLUWithCoderDevice = NewMPSCNNNeuronPReLUWithCoderDevice
+// Deprecated: Use [NewMPSCNNNeuronPReLUWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronPReLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronPReLU {
+	return NewMPSCNNNeuronPReLUWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNNeuronPReLUWithDevice(device metal.MTLDevice) MPSCNNNeuronPReLU {
@@ -126,8 +138,12 @@ func NewMPSCNNNeuronPReLUWithDevice(device metal.MTLDevice) MPSCNNNeuronPReLU {
 	return MPSCNNNeuronPReLUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronPReLUWithDevice instead.
-var NewCNNNeuronPReLUWithDevice = NewMPSCNNNeuronPReLUWithDevice
+// Deprecated: Use [NewMPSCNNNeuronPReLUWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronPReLUWithDevice(device metal.MTLDevice) MPSCNNNeuronPReLU {
+	return NewMPSCNNNeuronPReLUWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronPReLU/init(device:a:count:)
 func NewMPSCNNNeuronPReLUWithDeviceACount(device metal.MTLDevice, a []float32, count uint) MPSCNNNeuronPReLU {
@@ -136,8 +152,12 @@ func NewMPSCNNNeuronPReLUWithDeviceACount(device metal.MTLDevice, a []float32, c
 	return MPSCNNNeuronPReLUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronPReLUWithDeviceACount instead.
-var NewCNNNeuronPReLUWithDeviceACount = NewMPSCNNNeuronPReLUWithDeviceACount
+// Deprecated: Use [NewMPSCNNNeuronPReLUWithDeviceACount] instead.
+//
+//go:fix inline
+func NewCNNNeuronPReLUWithDeviceACount(device metal.MTLDevice, a []float32, count uint) MPSCNNNeuronPReLU {
+	return NewMPSCNNNeuronPReLUWithDeviceACount(device, a, count)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
 func NewMPSCNNNeuronPReLUWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronPReLU {
@@ -146,5 +166,9 @@ func NewMPSCNNNeuronPReLUWithDeviceNeuronDescriptor(device metal.MTLDevice, neur
 	return MPSCNNNeuronPReLUFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronPReLUWithDeviceNeuronDescriptor instead.
-var NewCNNNeuronPReLUWithDeviceNeuronDescriptor = NewMPSCNNNeuronPReLUWithDeviceNeuronDescriptor
+// Deprecated: Use [NewMPSCNNNeuronPReLUWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronPReLUWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronPReLU {
+	return NewMPSCNNNeuronPReLUWithDeviceNeuronDescriptor(device, neuronDescriptor)
+}

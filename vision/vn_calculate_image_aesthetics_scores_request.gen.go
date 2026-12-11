@@ -84,8 +84,12 @@ func NewVNCalculateImageAestheticsScoresRequest() VNCalculateImageAestheticsScor
 	return rv
 }
 
-// Deprecated: use NewVNCalculateImageAestheticsScoresRequest instead.
-var NewCalculateImageAestheticsScoresRequest = NewVNCalculateImageAestheticsScoresRequest
+// Deprecated: Use [NewVNCalculateImageAestheticsScoresRequest] instead.
+//
+//go:fix inline
+func NewCalculateImageAestheticsScoresRequest() VNCalculateImageAestheticsScoresRequest {
+	return NewVNCalculateImageAestheticsScoresRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -106,5 +110,9 @@ func NewVNCalculateImageAestheticsScoresRequestWithCompletionHandler(completionH
 	return VNCalculateImageAestheticsScoresRequestFromID(rv)
 }
 
-// Deprecated: use NewVNCalculateImageAestheticsScoresRequestWithCompletionHandler instead.
-var NewCalculateImageAestheticsScoresRequestWithCompletionHandler = NewVNCalculateImageAestheticsScoresRequestWithCompletionHandler
+// Deprecated: Use [NewVNCalculateImageAestheticsScoresRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewCalculateImageAestheticsScoresRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNCalculateImageAestheticsScoresRequest {
+	return NewVNCalculateImageAestheticsScoresRequestWithCompletionHandler(completionHandler)
+}

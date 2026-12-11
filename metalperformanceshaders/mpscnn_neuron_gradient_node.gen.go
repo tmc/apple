@@ -108,8 +108,12 @@ func NewMPSCNNNeuronGradientNode() MPSCNNNeuronGradientNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuronGradientNode instead.
-var NewCNNNeuronGradientNode = NewMPSCNNNeuronGradientNode
+// Deprecated: Use [NewMPSCNNNeuronGradientNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronGradientNode() MPSCNNNeuronGradientNode {
+	return NewMPSCNNNeuronGradientNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGradientNode/init(sourceGradient:sourceImage:gradientState:descriptor:)
 func NewMPSCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGradientNode {
@@ -118,8 +122,12 @@ func NewMPSCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescri
 	return MPSCNNNeuronGradientNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor instead.
-var NewCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor = NewMPSCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor
+// Deprecated: Use [NewMPSCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGradientNode {
+	return NewMPSCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor(sourceGradient, sourceImage, gradientState, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGradientNode/init(sourceGradient:sourceImage:gradientState:descriptor:)
 func (c MPSCNNNeuronGradientNode) InitWithSourceGradientSourceImageGradientStateDescriptor(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGradientNode {

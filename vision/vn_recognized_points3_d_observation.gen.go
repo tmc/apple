@@ -111,8 +111,12 @@ func NewVNRecognizedPoints3DObservation() VNRecognizedPoints3DObservation {
 	return rv
 }
 
-// Deprecated: use NewVNRecognizedPoints3DObservation instead.
-var NewRecognizedPoints3DObservation = NewVNRecognizedPoints3DObservation
+// Deprecated: Use [NewVNRecognizedPoints3DObservation] instead.
+//
+//go:fix inline
+func NewRecognizedPoints3DObservation() VNRecognizedPoints3DObservation {
+	return NewVNRecognizedPoints3DObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNRecognizedPoints3DObservationWithCoder(coder foundation.INSCoder) VNRecognizedPoints3DObservation {
@@ -121,8 +125,12 @@ func NewVNRecognizedPoints3DObservationWithCoder(coder foundation.INSCoder) VNRe
 	return VNRecognizedPoints3DObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizedPoints3DObservationWithCoder instead.
-var NewRecognizedPoints3DObservationWithCoder = NewVNRecognizedPoints3DObservationWithCoder
+// Deprecated: Use [NewVNRecognizedPoints3DObservationWithCoder] instead.
+//
+//go:fix inline
+func NewRecognizedPoints3DObservationWithCoder(coder foundation.INSCoder) VNRecognizedPoints3DObservation {
+	return NewVNRecognizedPoints3DObservationWithCoder(coder)
+}
 
 // Returns a point for a key you specify.
 //

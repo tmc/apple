@@ -10,8 +10,6 @@ import (
 var (
 	// GLKTextureLoaderApplyPremultiplication is whether image data should be premultiplied before being loaded into the sharegroup.
 	//
-	// Deprecated: Deprecated.
-	//
 	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderApplyPremultiplication
 	GLKTextureLoaderApplyPremultiplication string
 	// GLKTextureLoaderErrorDomain is the error domain used by GLKit when returning texture loading errors.
@@ -34,8 +32,6 @@ var (
 	GLKTextureLoaderGLErrorKey string
 	// GLKTextureLoaderGenerateMipmaps is whether or not to create mipmaps for a texture.
 	//
-	// Deprecated: Deprecated.
-	//
 	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderGenerateMipmaps
 	GLKTextureLoaderGenerateMipmaps string
 	// GLKTextureLoaderGrayscaleAsAlpha is whether or not to treat greyscale image data as alpha information.
@@ -43,8 +39,6 @@ var (
 	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderGrayscaleAsAlpha
 	GLKTextureLoaderGrayscaleAsAlpha string
 	// GLKTextureLoaderOriginBottomLeft is whether or not to vertically flip image data to match OpenGL’s coordinate system.
-	//
-	// Deprecated: Deprecated.
 	//
 	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderOriginBottomLeft
 	GLKTextureLoaderOriginBottomLeft string

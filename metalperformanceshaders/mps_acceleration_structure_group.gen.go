@@ -98,8 +98,12 @@ func NewMPSAccelerationStructureGroup() MPSAccelerationStructureGroup {
 	return rv
 }
 
-// Deprecated: use NewMPSAccelerationStructureGroup instead.
-var NewAccelerationStructureGroup = NewMPSAccelerationStructureGroup
+// Deprecated: Use [NewMPSAccelerationStructureGroup] instead.
+//
+//go:fix inline
+func NewAccelerationStructureGroup() MPSAccelerationStructureGroup {
+	return NewMPSAccelerationStructureGroup()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructureGroup/init(device:)
 func NewMPSAccelerationStructureGroupWithDevice(device metal.MTLDevice) MPSAccelerationStructureGroup {
@@ -108,8 +112,12 @@ func NewMPSAccelerationStructureGroupWithDevice(device metal.MTLDevice) MPSAccel
 	return MPSAccelerationStructureGroupFromID(rv)
 }
 
-// Deprecated: use NewMPSAccelerationStructureGroupWithDevice instead.
-var NewAccelerationStructureGroupWithDevice = NewMPSAccelerationStructureGroupWithDevice
+// Deprecated: Use [NewMPSAccelerationStructureGroupWithDevice] instead.
+//
+//go:fix inline
+func NewAccelerationStructureGroupWithDevice(device metal.MTLDevice) MPSAccelerationStructureGroup {
+	return NewMPSAccelerationStructureGroupWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructureGroup/device
 func (a MPSAccelerationStructureGroup) Device() metal.MTLDevice {

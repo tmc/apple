@@ -131,8 +131,12 @@ func NewMPSCNNInstanceNormalization() MPSCNNInstanceNormalization {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNInstanceNormalization instead.
-var NewCNNInstanceNormalization = NewMPSCNNInstanceNormalization
+// Deprecated: Use [NewMPSCNNInstanceNormalization] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalization() MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalization()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNInstanceNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNInstanceNormalization {
@@ -141,8 +145,12 @@ func NewMPSCNNInstanceNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCN
 	return MPSCNNInstanceNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNInstanceNormalizationWithCoder instead.
-var NewCNNInstanceNormalizationWithCoder = NewMPSCNNInstanceNormalizationWithCoder
+// Deprecated: Use [NewMPSCNNInstanceNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalizationWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalization/init(coder:device:)
 func NewMPSCNNInstanceNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNInstanceNormalization {
@@ -151,8 +159,12 @@ func NewMPSCNNInstanceNormalizationWithCoderDevice(aDecoder foundation.INSCoder,
 	return MPSCNNInstanceNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNInstanceNormalizationWithCoderDevice instead.
-var NewCNNInstanceNormalizationWithCoderDevice = NewMPSCNNInstanceNormalizationWithCoderDevice
+// Deprecated: Use [NewMPSCNNInstanceNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalizationWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNInstanceNormalizationWithDevice(device metal.MTLDevice) MPSCNNInstanceNormalization {
@@ -161,8 +173,12 @@ func NewMPSCNNInstanceNormalizationWithDevice(device metal.MTLDevice) MPSCNNInst
 	return MPSCNNInstanceNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNInstanceNormalizationWithDevice instead.
-var NewCNNInstanceNormalizationWithDevice = NewMPSCNNInstanceNormalizationWithDevice
+// Deprecated: Use [NewMPSCNNInstanceNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationWithDevice(device metal.MTLDevice) MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalizationWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalization/init(device:dataSource:)
 func NewMPSCNNInstanceNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNInstanceNormalizationDataSource) MPSCNNInstanceNormalization {
@@ -171,8 +187,12 @@ func NewMPSCNNInstanceNormalizationWithDeviceDataSource(device metal.MTLDevice, 
 	return MPSCNNInstanceNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNInstanceNormalizationWithDeviceDataSource instead.
-var NewCNNInstanceNormalizationWithDeviceDataSource = NewMPSCNNInstanceNormalizationWithDeviceDataSource
+// Deprecated: Use [NewMPSCNNInstanceNormalizationWithDeviceDataSource] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNInstanceNormalizationDataSource) MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalizationWithDeviceDataSource(device, dataSource)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalization/init(device:dataSource:)
 func (c MPSCNNInstanceNormalization) InitWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNInstanceNormalizationDataSource) MPSCNNInstanceNormalization {

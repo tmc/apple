@@ -86,5 +86,9 @@ func NewMPSNNLabelsNode() MPSNNLabelsNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNLabelsNode instead.
-var NewLabelsNode = NewMPSNNLabelsNode
+// Deprecated: Use [NewMPSNNLabelsNode] instead.
+//
+//go:fix inline
+func NewLabelsNode() MPSNNLabelsNode {
+	return NewMPSNNLabelsNode()
+}

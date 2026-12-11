@@ -1150,6 +1150,8 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeClearText
 	KODAuthenticationTypeClearText ODAuthenticationType
+	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeClearTextReadOnly
+	KODAuthenticationTypeClearTextReadOnly ODAuthenticationType
 	// KODAuthenticationTypeCrypt is the authentication type used to specify crypt authentication, which uses a crypt password stored in a user’s record if available.
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeCrypt
@@ -1260,6 +1262,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeSecureHash
 	KODAuthenticationTypeSecureHash ODAuthenticationType
+	// KODAuthenticationTypeSetCertificateHashAsCurrent is an authentication type to set the certificate using the authenticated user’s credentials.
+	//
+	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeSetCertificateHashAsCurrent
+	KODAuthenticationTypeSetCertificateHashAsCurrent ODAuthenticationType
 	// KODAuthenticationTypeSetGlobalPolicy is the authentication type used to set the global authentication policy.
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeSetGlobalPolicy
@@ -3464,6 +3470,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kODAuthenticationTypeClearTextReadOnly"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KODAuthenticationTypeClearTextReadOnly = ODAuthenticationType(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAuthenticationTypeCrypt"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3730,6 +3746,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODAuthenticationTypeSecureHash = ODAuthenticationType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kODAuthenticationTypeSetCertificateHashAsCurrent"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KODAuthenticationTypeSetCertificateHashAsCurrent = ODAuthenticationType(objc.GoString(cstr))
 			}
 		}
 	}

@@ -86,8 +86,12 @@ func NewVNGenerateAttentionBasedSaliencyImageRequest() VNGenerateAttentionBasedS
 	return rv
 }
 
-// Deprecated: use NewVNGenerateAttentionBasedSaliencyImageRequest instead.
-var NewGenerateAttentionBasedSaliencyImageRequest = NewVNGenerateAttentionBasedSaliencyImageRequest
+// Deprecated: Use [NewVNGenerateAttentionBasedSaliencyImageRequest] instead.
+//
+//go:fix inline
+func NewGenerateAttentionBasedSaliencyImageRequest() VNGenerateAttentionBasedSaliencyImageRequest {
+	return NewVNGenerateAttentionBasedSaliencyImageRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -108,5 +112,9 @@ func NewVNGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler(comple
 	return VNGenerateAttentionBasedSaliencyImageRequestFromID(rv)
 }
 
-// Deprecated: use NewVNGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler instead.
-var NewGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler = NewVNGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler
+// Deprecated: Use [NewVNGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateAttentionBasedSaliencyImageRequest {
+	return NewVNGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler(completionHandler)
+}

@@ -1030,6 +1030,19 @@ func (e KAudio) String() string {
 	}
 }
 
+// Error implements the error interface for [KAudio].
+func (e KAudio) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KAudio_NoError], or e as a Go error otherwise.
+func (e KAudio) Err() error {
+	if e == KAudio_NoError {
+		return nil
+	}
+	return e
+}
+
 // See: https://developer.apple.com/documentation/CoreAudioTypes/MPEG4ObjectID
 type MPEG4ObjectID int
 

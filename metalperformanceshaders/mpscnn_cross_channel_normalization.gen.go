@@ -161,8 +161,12 @@ func NewMPSCNNCrossChannelNormalization() MPSCNNCrossChannelNormalization {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalization instead.
-var NewCNNCrossChannelNormalization = NewMPSCNNCrossChannelNormalization
+// Deprecated: Use [NewMPSCNNCrossChannelNormalization] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalization() MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalization()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNCrossChannelNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNCrossChannelNormalization {
@@ -171,8 +175,12 @@ func NewMPSCNNCrossChannelNormalizationWithCoder(aDecoder foundation.INSCoder) M
 	return MPSCNNCrossChannelNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalizationWithCoder instead.
-var NewCNNCrossChannelNormalizationWithCoder = NewMPSCNNCrossChannelNormalizationWithCoder
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalizationWithCoder(aDecoder)
+}
 
 // Initializes a normalization kernel in a channel.
 //
@@ -183,8 +191,12 @@ func NewMPSCNNCrossChannelNormalizationWithCoderDevice(aDecoder foundation.INSCo
 	return MPSCNNCrossChannelNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalizationWithCoderDevice instead.
-var NewCNNCrossChannelNormalizationWithCoderDevice = NewMPSCNNCrossChannelNormalizationWithCoderDevice
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalizationWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNCrossChannelNormalizationWithDevice(device metal.MTLDevice) MPSCNNCrossChannelNormalization {
@@ -193,8 +205,12 @@ func NewMPSCNNCrossChannelNormalizationWithDevice(device metal.MTLDevice) MPSCNN
 	return MPSCNNCrossChannelNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalizationWithDevice instead.
-var NewCNNCrossChannelNormalizationWithDevice = NewMPSCNNCrossChannelNormalizationWithDevice
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationWithDevice(device metal.MTLDevice) MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalizationWithDevice(device)
+}
 
 // Initializes a normalization kernel in a channel.
 //
@@ -213,8 +229,12 @@ func NewMPSCNNCrossChannelNormalizationWithDeviceKernelSize(device metal.MTLDevi
 	return MPSCNNCrossChannelNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalizationWithDeviceKernelSize instead.
-var NewCNNCrossChannelNormalizationWithDeviceKernelSize = NewMPSCNNCrossChannelNormalizationWithDeviceKernelSize
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationWithDeviceKernelSize] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationWithDeviceKernelSize(device metal.MTLDevice, kernelSize uint) MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalizationWithDeviceKernelSize(device, kernelSize)
+}
 
 // Initializes a normalization kernel in a channel.
 //

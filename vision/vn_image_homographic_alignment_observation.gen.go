@@ -92,8 +92,12 @@ func NewVNImageHomographicAlignmentObservation() VNImageHomographicAlignmentObse
 	return rv
 }
 
-// Deprecated: use NewVNImageHomographicAlignmentObservation instead.
-var NewImageHomographicAlignmentObservation = NewVNImageHomographicAlignmentObservation
+// Deprecated: Use [NewVNImageHomographicAlignmentObservation] instead.
+//
+//go:fix inline
+func NewImageHomographicAlignmentObservation() VNImageHomographicAlignmentObservation {
+	return NewVNImageHomographicAlignmentObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNImageHomographicAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageHomographicAlignmentObservation {
@@ -102,5 +106,9 @@ func NewVNImageHomographicAlignmentObservationWithCoder(coder foundation.INSCode
 	return VNImageHomographicAlignmentObservationFromID(rv)
 }
 
-// Deprecated: use NewVNImageHomographicAlignmentObservationWithCoder instead.
-var NewImageHomographicAlignmentObservationWithCoder = NewVNImageHomographicAlignmentObservationWithCoder
+// Deprecated: Use [NewVNImageHomographicAlignmentObservationWithCoder] instead.
+//
+//go:fix inline
+func NewImageHomographicAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageHomographicAlignmentObservation {
+	return NewVNImageHomographicAlignmentObservationWithCoder(coder)
+}

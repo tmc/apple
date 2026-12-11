@@ -98,8 +98,12 @@ func NewMPSCNNUpsamplingBilinearGradient() MPSCNNUpsamplingBilinearGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNUpsamplingBilinearGradient instead.
-var NewCNNUpsamplingBilinearGradient = NewMPSCNNUpsamplingBilinearGradient
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearGradient] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearGradient() MPSCNNUpsamplingBilinearGradient {
+	return NewMPSCNNUpsamplingBilinearGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNUpsamplingBilinearGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingBilinearGradient {
@@ -108,8 +112,12 @@ func NewMPSCNNUpsamplingBilinearGradientWithCoder(aDecoder foundation.INSCoder) 
 	return MPSCNNUpsamplingBilinearGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingBilinearGradientWithCoder instead.
-var NewCNNUpsamplingBilinearGradientWithCoder = NewMPSCNNUpsamplingBilinearGradientWithCoder
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingBilinearGradient {
+	return NewMPSCNNUpsamplingBilinearGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
 func NewMPSCNNUpsamplingBilinearGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingBilinearGradient {
@@ -118,8 +126,12 @@ func NewMPSCNNUpsamplingBilinearGradientWithCoderDevice(aDecoder foundation.INSC
 	return MPSCNNUpsamplingBilinearGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingBilinearGradientWithCoderDevice instead.
-var NewCNNUpsamplingBilinearGradientWithCoderDevice = NewMPSCNNUpsamplingBilinearGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingBilinearGradient {
+	return NewMPSCNNUpsamplingBilinearGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNUpsamplingBilinearGradientWithDevice(device metal.MTLDevice) MPSCNNUpsamplingBilinearGradient {
@@ -128,8 +140,12 @@ func NewMPSCNNUpsamplingBilinearGradientWithDevice(device metal.MTLDevice) MPSCN
 	return MPSCNNUpsamplingBilinearGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingBilinearGradientWithDevice instead.
-var NewCNNUpsamplingBilinearGradientWithDevice = NewMPSCNNUpsamplingBilinearGradientWithDevice
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearGradientWithDevice(device metal.MTLDevice) MPSCNNUpsamplingBilinearGradient {
+	return NewMPSCNNUpsamplingBilinearGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinearGradient/init(device:integerScaleFactorX:integerScaleFactorY:)
 func NewMPSCNNUpsamplingBilinearGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinearGradient {
@@ -138,8 +154,12 @@ func NewMPSCNNUpsamplingBilinearGradientWithDeviceIntegerScaleFactorXIntegerScal
 	return MPSCNNUpsamplingBilinearGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingBilinearGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY instead.
-var NewCNNUpsamplingBilinearGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY = NewMPSCNNUpsamplingBilinearGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinearGradient {
+	return NewMPSCNNUpsamplingBilinearGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device, integerScaleFactorX, integerScaleFactorY)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinearGradient/init(device:integerScaleFactorX:integerScaleFactorY:)
 func (c MPSCNNUpsamplingBilinearGradient) InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinearGradient {

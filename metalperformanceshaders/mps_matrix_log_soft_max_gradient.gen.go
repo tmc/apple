@@ -86,8 +86,12 @@ func NewMPSMatrixLogSoftMaxGradient() MPSMatrixLogSoftMaxGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixLogSoftMaxGradient instead.
-var NewMatrixLogSoftMaxGradient = NewMPSMatrixLogSoftMaxGradient
+// Deprecated: Use [NewMPSMatrixLogSoftMaxGradient] instead.
+//
+//go:fix inline
+func NewMatrixLogSoftMaxGradient() MPSMatrixLogSoftMaxGradient {
+	return NewMPSMatrixLogSoftMaxGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixLogSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixLogSoftMaxGradient {
@@ -96,8 +100,12 @@ func NewMPSMatrixLogSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSMa
 	return MPSMatrixLogSoftMaxGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixLogSoftMaxGradientWithCoder instead.
-var NewMatrixLogSoftMaxGradientWithCoder = NewMPSMatrixLogSoftMaxGradientWithCoder
+// Deprecated: Use [NewMPSMatrixLogSoftMaxGradientWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixLogSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixLogSoftMaxGradient {
+	return NewMPSMatrixLogSoftMaxGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/init(coder:device:)
 func NewMPSMatrixLogSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixLogSoftMaxGradient {
@@ -106,8 +114,12 @@ func NewMPSMatrixLogSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder,
 	return MPSMatrixLogSoftMaxGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixLogSoftMaxGradientWithCoderDevice instead.
-var NewMatrixLogSoftMaxGradientWithCoderDevice = NewMPSMatrixLogSoftMaxGradientWithCoderDevice
+// Deprecated: Use [NewMPSMatrixLogSoftMaxGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixLogSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixLogSoftMaxGradient {
+	return NewMPSMatrixLogSoftMaxGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/init(device:)
 func NewMPSMatrixLogSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixLogSoftMaxGradient {
@@ -116,5 +128,9 @@ func NewMPSMatrixLogSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixL
 	return MPSMatrixLogSoftMaxGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixLogSoftMaxGradientWithDevice instead.
-var NewMatrixLogSoftMaxGradientWithDevice = NewMPSMatrixLogSoftMaxGradientWithDevice
+// Deprecated: Use [NewMPSMatrixLogSoftMaxGradientWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixLogSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixLogSoftMaxGradient {
+	return NewMPSMatrixLogSoftMaxGradientWithDevice(device)
+}

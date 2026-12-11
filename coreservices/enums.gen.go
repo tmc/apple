@@ -6,6 +6,266 @@ import (
 	"fmt"
 )
 
+const (
+	// KAEAnswer: Event that is a reply Apple event.
+	KAEAnswer AEEventID = 'a'<<24 | 'n'<<16 | 's'<<8 | 'r' // 'ansr'
+	// KAEApplicationDied: Event sent by the Process Manager to an application that launched another application when the launched application quits or terminates.
+	KAEApplicationDied AEEventID = 'o'<<24 | 'b'<<16 | 'i'<<8 | 't' // 'obit'
+	// KAENotifyRecording: # Discussion
+	KAENotifyRecording AEEventID = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'r' // 'recr'
+	// KAENotifyStartRecording: An event that notifies an application that recording has been turned on.
+	KAENotifyStartRecording AEEventID = 'r'<<24 | 'e'<<16 | 'c'<<8 | '1' // 'rec1'
+	// KAENotifyStopRecording: An event that notifies an application that recording has been turned off.
+	KAENotifyStopRecording AEEventID = 'r'<<24 | 'e'<<16 | 'c'<<8 | '0' // 'rec0'
+	// KAEOpenApplication: Event that launches an application.
+	KAEOpenApplication AEEventID = 'o'<<24 | 'a'<<16 | 'p'<<8 | 'p' // 'oapp'
+	// KAEOpenContents: # Discussion
+	KAEOpenContents AEEventID = 'o'<<24 | 'c'<<16 | 'o'<<8 | 'n' // 'ocon'
+	// KAEOpenDocuments: # Discussion
+	KAEOpenDocuments AEEventID = 'o'<<24 | 'd'<<16 | 'o'<<8 | 'c' // 'odoc'
+	// KAEPrintDocuments: Event that provides an application with a list of documents to print.
+	KAEPrintDocuments AEEventID = 'p'<<24 | 'd'<<16 | 'o'<<8 | 'c' // 'pdoc'
+	// KAEQuitApplication: Event that causes the application to quit.
+	KAEQuitApplication AEEventID = 'q'<<24 | 'u'<<16 | 'i'<<8 | 't' // 'quit'
+	// KAEShowPreferences: # Discussion
+	KAEShowPreferences AEEventID = 'p'<<24 | 'r'<<16 | 'e'<<8 | 'f' // 'pref'
+	// KAEStartRecording: # Discussion
+	KAEStartRecording AEEventID = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'a' // 'reca'
+	// KAEStopRecording: # Discussion
+	KAEStopRecording AEEventID = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'c' // 'recc'
+)
+
+const (
+	KAEApplicationActivationExpected AEKeyword = 'a'<<24 | 'a'<<16 | 'p'<<8 | 'd' // 'aapd'
+	KAERPCClass                      AEKeyword = 'r'<<24 | 'p'<<16 | 'c'<<8 | ' ' // 'rpc '
+	KAESOAPScheme                    AEKeyword = 'S'<<24 | 'O'<<16 | 'A'<<8 | 'P' // 'SOAP'
+	KAESharedScriptHandler           AEKeyword = 'w'<<24 | 's'<<16 | 'c'<<8 | 'p' // 'wscp'
+	KAEXMLRPCScheme                  AEKeyword = 'R'<<24 | 'P'<<16 | 'C'<<8 | '2' // 'RPC2'
+	// KeyAEAdjustMarksProc: Mark-adjusting function.
+	KeyAEAdjustMarksProc AEKeyword = 'a'<<24 | 'd'<<16 | 'j'<<8 | 'm' // 'adjm'
+	KeyAEAngle           AEKeyword = 'k'<<24 | 'a'<<16 | 'n'<<8 | 'g' // 'kang'
+	KeyAEArcAngle        AEKeyword = 'p'<<24 | 'a'<<16 | 'r'<<8 | 'c' // 'parc'
+	KeyAEBaseAddr        AEKeyword = 'b'<<24 | 'a'<<16 | 'd'<<8 | 'd' // 'badd'
+	KeyAEBestType        AEKeyword = 'p'<<24 | 'b'<<16 | 's'<<8 | 't' // 'pbst'
+	KeyAEBgndColor       AEKeyword = 'k'<<24 | 'b'<<16 | 'c'<<8 | 'l' // 'kbcl'
+	KeyAEBgndPattern     AEKeyword = 'k'<<24 | 'b'<<16 | 'p'<<8 | 't' // 'kbpt'
+	KeyAEBounds          AEKeyword = 'p'<<24 | 'b'<<16 | 'n'<<8 | 'd' // 'pbnd'
+	KeyAECellList        AEKeyword = 'k'<<24 | 'c'<<16 | 'l'<<8 | 't' // 'kclt'
+	KeyAEClassID         AEKeyword = 'c'<<24 | 'l'<<16 | 'I'<<8 | 'D' // 'clID'
+	KeyAEClauseOffsets   AEKeyword = 'c'<<24 | 'l'<<16 | 'a'<<8 | 'u' // 'clau'
+	KeyAEColor           AEKeyword = 'c'<<24 | 'o'<<16 | 'l'<<8 | 'r' // 'colr'
+	KeyAEColorTable      AEKeyword = 'c'<<24 | 'l'<<16 | 't'<<8 | 'b' // 'cltb'
+	// KeyAECompareProc: Object-comparison function.
+	KeyAECompareProc AEKeyword = 'c'<<24 | 'm'<<16 | 'p'<<8 | 'r' // 'cmpr'
+	// KeyAECountProc: Object-counting function.
+	KeyAECountProc      AEKeyword = 'c'<<24 | 'o'<<16 | 'n'<<8 | 't' // 'cont'
+	KeyAECurveHeight    AEKeyword = 'k'<<24 | 'c'<<16 | 'h'<<8 | 'd' // 'kchd'
+	KeyAECurveWidth     AEKeyword = 'k'<<24 | 'c'<<16 | 'w'<<8 | 'd' // 'kcwd'
+	KeyAEDashStyle      AEKeyword = 'p'<<24 | 'd'<<16 | 's'<<8 | 't' // 'pdst'
+	KeyAEData           AEKeyword = 'd'<<24 | 'a'<<16 | 't'<<8 | 'a' // 'data'
+	KeyAEDefaultType    AEKeyword = 'd'<<24 | 'e'<<16 | 'f'<<8 | 't' // 'deft'
+	KeyAEDefinitionRect AEKeyword = 'p'<<24 | 'd'<<16 | 'r'<<8 | 't' // 'pdrt'
+	KeyAEDescType       AEKeyword = 'd'<<24 | 's'<<16 | 't'<<8 | 'p' // 'dstp'
+	KeyAEDestination    AEKeyword = 'd'<<24 | 'e'<<16 | 's'<<8 | 't' // 'dest'
+	KeyAEDoAntiAlias    AEKeyword = 'a'<<24 | 'n'<<16 | 't'<<8 | 'a' // 'anta'
+	KeyAEDoDithered     AEKeyword = 'g'<<24 | 'd'<<16 | 'i'<<8 | 't' // 'gdit'
+	KeyAEDoRotate       AEKeyword = 'k'<<24 | 'd'<<16 | 'r'<<8 | 't' // 'kdrt'
+	KeyAEDoScale        AEKeyword = 'k'<<24 | 's'<<16 | 'c'<<8 | 'a' // 'ksca'
+	KeyAEDoTranslate    AEKeyword = 'k'<<24 | 't'<<16 | 'r'<<8 | 'a' // 'ktra'
+	KeyAEDragging       AEKeyword = 'b'<<24 | 'o'<<16 | 'o'<<8 | 'l' // 'bool'
+	KeyAEEditionFileLoc AEKeyword = 'e'<<24 | 'l'<<16 | 'o'<<8 | 'c' // 'eloc'
+	KeyAEElements       AEKeyword = 'e'<<24 | 'l'<<16 | 'm'<<8 | 's' // 'elms'
+	KeyAEEndPoint       AEKeyword = 'p'<<24 | 'e'<<16 | 'n'<<8 | 'd' // 'pend'
+	KeyAEEventClass     AEKeyword = 'e'<<24 | 'v'<<16 | 'c'<<8 | 'l' // 'evcl'
+	KeyAEEventID        AEKeyword = 'e'<<24 | 'v'<<16 | 't'<<8 | 'i' // 'evti'
+	KeyAEFile           AEKeyword = 'k'<<24 | 'f'<<16 | 'i'<<8 | 'l' // 'kfil'
+	KeyAEFileType       AEKeyword = 'f'<<24 | 'l'<<16 | 't'<<8 | 'p' // 'fltp'
+	KeyAEFillColor      AEKeyword = 'f'<<24 | 'l'<<16 | 'c'<<8 | 'l' // 'flcl'
+	KeyAEFillPattern    AEKeyword = 'f'<<24 | 'l'<<16 | 'p'<<8 | 't' // 'flpt'
+	KeyAEFlipHorizontal AEKeyword = 'k'<<24 | 'f'<<16 | 'h'<<8 | 'o' // 'kfho'
+	KeyAEFlipVertical   AEKeyword = 'k'<<24 | 'f'<<16 | 'v'<<8 | 't' // 'kfvt'
+	KeyAEFont           AEKeyword = 'f'<<24 | 'o'<<16 | 'n'<<8 | 't' // 'font'
+	KeyAEFormula        AEKeyword = 'p'<<24 | 'f'<<16 | 'o'<<8 | 'r' // 'pfor'
+	// KeyAEGetErrDescProc: Get error descriptor callback function.
+	KeyAEGetErrDescProc AEKeyword = 'i'<<24 | 'n'<<16 | 'd'<<8 | 'c' // 'indc'
+	KeyAEGraphicObjects AEKeyword = 'g'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'gobs'
+	KeyAEHiliteRange    AEKeyword = 'h'<<24 | 'r'<<16 | 'n'<<8 | 'g' // 'hrng'
+	KeyAEID             AEKeyword = 'I'<<24 | 'D'<<16 | ' '<<8 | ' ' // 'ID  '
+	KeyAEImageQuality   AEKeyword = 'g'<<24 | 'q'<<16 | 'u'<<8 | 'a' // 'gqua'
+	KeyAEInsertHere     AEKeyword = 'i'<<24 | 'n'<<16 | 's'<<8 | 'h' // 'insh'
+	KeyAEKeyForms       AEKeyword = 'k'<<24 | 'e'<<16 | 'y'<<8 | 'f' // 'keyf'
+	KeyAEKeyword        AEKeyword = 'k'<<24 | 'y'<<16 | 'w'<<8 | 'd' // 'kywd'
+	// KeyAELaunchedAsLogInItem: If present in a `kAEOpenApplication` event, the receiving application was launched as a login item and should only perform actions suitable to that environment—for example, it probably shouldn't open an untitled document.
+	KeyAELaunchedAsLogInItem AEKeyword = 'l'<<24 | 'g'<<16 | 'i'<<8 | 't' // 'lgit'
+	// KeyAELaunchedAsServiceItem: # Discussion
+	KeyAELaunchedAsServiceItem AEKeyword = 's'<<24 | 'v'<<16 | 'i'<<8 | 't' // 'svit'
+	KeyAELeftSide              AEKeyword = 'k'<<24 | 'l'<<16 | 'e'<<8 | 'f' // 'klef'
+	KeyAELevel                 AEKeyword = 'l'<<24 | 'e'<<16 | 'v'<<8 | 'l' // 'levl'
+	KeyAELineArrow             AEKeyword = 'a'<<24 | 'r'<<16 | 'r'<<8 | 'o' // 'arro'
+	// KeyAEMarkProc: Object-marking function.
+	KeyAEMarkProc AEKeyword = 'm'<<24 | 'a'<<16 | 'r'<<8 | 'k' // 'mark'
+	// KeyAEMarkTokenProc: Mark token function.
+	KeyAEMarkTokenProc  AEKeyword = 'm'<<24 | 'k'<<16 | 'i'<<8 | 'd' // 'mkid'
+	KeyAEName           AEKeyword = 'p'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'pnam'
+	KeyAENewElementLoc  AEKeyword = 'p'<<24 | 'n'<<16 | 'e'<<8 | 'l' // 'pnel'
+	KeyAEObject         AEKeyword = 'k'<<24 | 'o'<<16 | 'b'<<8 | 'j' // 'kobj'
+	KeyAEObjectClass    AEKeyword = 'k'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'kocl'
+	KeyAEOffStyles      AEKeyword = 'o'<<24 | 'f'<<16 | 's'<<8 | 't' // 'ofst'
+	KeyAEOffset         AEKeyword = 'o'<<24 | 'f'<<16 | 's'<<8 | 't' // 'ofst'
+	KeyAEOnStyles       AEKeyword = 'o'<<24 | 'n'<<16 | 's'<<8 | 't' // 'onst'
+	KeyAEPMTable        AEKeyword = 'k'<<24 | 'p'<<16 | 'm'<<8 | 't' // 'kpmt'
+	KeyAEPOSTHeaderData AEKeyword = 'p'<<24 | 'h'<<16 | 'e'<<8 | 'd' // 'phed'
+	KeyAEParamFlags     AEKeyword = 'p'<<24 | 'm'<<16 | 'f'<<8 | 'g' // 'pmfg'
+	KeyAEParameters     AEKeyword = 'p'<<24 | 'r'<<16 | 'm'<<8 | 's' // 'prms'
+	KeyAEPenColor       AEKeyword = 'p'<<24 | 'p'<<16 | 'c'<<8 | 'l' // 'ppcl'
+	KeyAEPenPattern     AEKeyword = 'p'<<24 | 'p'<<16 | 'p'<<8 | 'a' // 'pppa'
+	KeyAEPenWidth       AEKeyword = 'p'<<24 | 'p'<<16 | 'w'<<8 | 'd' // 'ppwd'
+	KeyAEPinRange       AEKeyword = 'p'<<24 | 'n'<<16 | 'r'<<8 | 'g' // 'pnrg'
+	KeyAEPixMapMinus    AEKeyword = 'k'<<24 | 'p'<<16 | 'm'<<8 | 'm' // 'kpmm'
+	KeyAEPixelDepth     AEKeyword = 'p'<<24 | 'd'<<16 | 'p'<<8 | 't' // 'pdpt'
+	KeyAEPoint          AEKeyword = 'g'<<24 | 'p'<<16 | 'o'<<8 | 's' // 'gpos'
+	KeyAEPointList      AEKeyword = 'p'<<24 | 't'<<16 | 'l'<<8 | 't' // 'ptlt'
+	KeyAEPointSize      AEKeyword = 'p'<<24 | 't'<<16 | 's'<<8 | 'z' // 'ptsz'
+	KeyAEPosition       AEKeyword = 'k'<<24 | 'p'<<16 | 'o'<<8 | 's' // 'kpos'
+	KeyAEPropData       AEKeyword = 'p'<<24 | 'r'<<16 | 'd'<<8 | 't' // 'prdt'
+	KeyAEPropFlags      AEKeyword = 'p'<<24 | 'r'<<16 | 'f'<<8 | 'g' // 'prfg'
+	KeyAEPropID         AEKeyword = 'p'<<24 | 'r'<<16 | 'o'<<8 | 'p' // 'prop'
+	KeyAEProperties     AEKeyword = 'q'<<24 | 'p'<<16 | 'r'<<8 | 'o' // 'qpro'
+	KeyAEProperty       AEKeyword = 'k'<<24 | 'p'<<16 | 'r'<<8 | 'p' // 'kprp'
+	KeyAEProtection     AEKeyword = 'p'<<24 | 'p'<<16 | 'r'<<8 | 'o' // 'ppro'
+	// KeyAERangeStart: Specifies the first Apple event object in a desired range.
+	KeyAERangeStart AEKeyword = 's'<<24 | 't'<<16 | 'a'<<8 | 'r' // 'star'
+	// KeyAERangeStop: Specifies the last Apple event object in the desired range.
+	KeyAERangeStop AEKeyword = 's'<<24 | 't'<<16 | 'o'<<8 | 'p' // 'stop'
+	// KeyAERecorderCount: Used with the `keyword` parameter of the AEManagerInfo function.
+	KeyAERecorderCount   AEKeyword = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'r' // 'recr'
+	KeyAERegionClass     AEKeyword = 'r'<<24 | 'g'<<16 | 'n'<<8 | 'c' // 'rgnc'
+	KeyAERenderAs        AEKeyword = 'k'<<24 | 'r'<<16 | 'e'<<8 | 'n' // 'kren'
+	KeyAEReplyHeaderData AEKeyword = 'r'<<24 | 'h'<<16 | 'e'<<8 | 'd' // 'rhed'
+	KeyAERequestedType   AEKeyword = 'r'<<24 | 't'<<16 | 'y'<<8 | 'p' // 'rtyp'
+	KeyAEResult          AEKeyword = '-'<<24 | '-'<<16 | '-'<<8 | '-' // '----'
+	KeyAEResultInfo      AEKeyword = 'r'<<24 | 's'<<16 | 'i'<<8 | 'n' // 'rsin'
+	KeyAERotPoint        AEKeyword = 'k'<<24 | 'r'<<16 | 't'<<8 | 'p' // 'krtp'
+	KeyAERotation        AEKeyword = 'p'<<24 | 'r'<<16 | 'o'<<8 | 't' // 'prot'
+	KeyAERowList         AEKeyword = 'k'<<24 | 'r'<<16 | 'l'<<8 | 's' // 'krls'
+	KeyAESaveOptions     AEKeyword = 's'<<24 | 'a'<<16 | 'v'<<8 | 'o' // 'savo'
+	KeyAEScale           AEKeyword = 'p'<<24 | 's'<<16 | 'c'<<8 | 'l' // 'pscl'
+	KeyAEScriptTag       AEKeyword = 'p'<<24 | 's'<<16 | 'c'<<8 | 't' // 'psct'
+	// KeyAESearchText: # Discussion
+	KeyAESearchText      AEKeyword = 's'<<24 | 't'<<16 | 'x'<<8 | 't' // 'stxt'
+	KeyAEShowWhere       AEKeyword = 's'<<24 | 'h'<<16 | 'o'<<8 | 'w' // 'show'
+	KeyAEStartAngle      AEKeyword = 'p'<<24 | 'a'<<16 | 'n'<<8 | 'g' // 'pang'
+	KeyAEStartPoint      AEKeyword = 'p'<<24 | 's'<<16 | 't'<<8 | 'p' // 'pstp'
+	KeyAEStyles          AEKeyword = 'k'<<24 | 's'<<16 | 't'<<8 | 'y' // 'ksty'
+	KeyAESuiteID         AEKeyword = 's'<<24 | 'u'<<16 | 'i'<<8 | 't' // 'suit'
+	KeyAEText            AEKeyword = 'k'<<24 | 't'<<16 | 'x'<<8 | 't' // 'ktxt'
+	KeyAETextColor       AEKeyword = 'p'<<24 | 't'<<16 | 'x'<<8 | 'c' // 'ptxc'
+	KeyAETextFont        AEKeyword = 'p'<<24 | 't'<<16 | 'x'<<8 | 'f' // 'ptxf'
+	KeyAETextLineAscent  AEKeyword = 'k'<<24 | 't'<<16 | 'a'<<8 | 's' // 'ktas'
+	KeyAETextLineHeight  AEKeyword = 'k'<<24 | 't'<<16 | 'l'<<8 | 'h' // 'ktlh'
+	KeyAETextPointSize   AEKeyword = 'p'<<24 | 't'<<16 | 'p'<<8 | 's' // 'ptps'
+	KeyAETextStyles      AEKeyword = 't'<<24 | 'x'<<16 | 's'<<8 | 't' // 'txst'
+	KeyAETheText         AEKeyword = 't'<<24 | 'h'<<16 | 't'<<8 | 'x' // 'thtx'
+	KeyAETransferMode    AEKeyword = 'p'<<24 | 'p'<<16 | 't'<<8 | 'm' // 'pptm'
+	KeyAETranslation     AEKeyword = 'p'<<24 | 't'<<16 | 'r'<<8 | 's' // 'ptrs'
+	KeyAETryAsStructGraf AEKeyword = 't'<<24 | 'o'<<16 | 'o'<<8 | 'g' // 'toog'
+	KeyAEUniformStyles   AEKeyword = 'u'<<24 | 's'<<16 | 't'<<8 | 'l' // 'ustl'
+	KeyAEUpdateOn        AEKeyword = 'p'<<24 | 'u'<<16 | 'p'<<8 | 'd' // 'pupd'
+	KeyAEUserTerm        AEKeyword = 'u'<<24 | 't'<<16 | 'r'<<8 | 'm' // 'utrm'
+	// KeyAEVersion: Used with the `keyword` parameter of the AEManagerInfo function.
+	KeyAEVersion              AEKeyword = 'v'<<24 | 'e'<<16 | 'r'<<8 | 's' // 'vers'
+	KeyAEWindow               AEKeyword = 'w'<<24 | 'n'<<16 | 'd'<<8 | 'w' // 'wndw'
+	KeyAEWritingCode          AEKeyword = 'w'<<24 | 'r'<<16 | 'c'<<8 | 'd' // 'wrcd'
+	KeyAEXMLReplyData         AEKeyword = 'x'<<24 | 'r'<<16 | 'e'<<8 | 'p' // 'xrep'
+	KeyAEXMLRequestData       AEKeyword = 'x'<<24 | 'r'<<16 | 'e'<<8 | 'q' // 'xreq'
+	KeyAcceptTimeoutAttr      AEKeyword = 'a'<<24 | 'c'<<16 | 't'<<8 | 'm' // 'actm'
+	KeyActualSenderAuditToken AEKeyword = 'a'<<24 | 'c'<<16 | 'a'<<8 | 't' // 'acat'
+	KeyAdditionalHTTPHeaders  AEKeyword = 'a'<<24 | 'h'<<16 | 'e'<<8 | 'd' // 'ahed'
+	// KeyAddressAttr: Address of a target or client application.
+	KeyAddressAttr              AEKeyword = 'a'<<24 | 'd'<<16 | 'd'<<8 | 'r' // 'addr'
+	KeyAppleEventAttributesAttr AEKeyword = 'a'<<24 | 't'<<16 | 't'<<8 | 'r' // 'attr'
+	KeyCloseAllWindows          AEKeyword = 'c'<<24 | 'a'<<16 | 'w'<<8 | ' ' // 'caw '
+	// KeyDirectObject: Direct parameter.
+	KeyDirectObject              AEKeyword = '-'<<24 | '-'<<16 | '-'<<8 | '-' // '----'
+	KeyDisableAuthenticationAttr AEKeyword = 'a'<<24 | 'u'<<16 | 't'<<8 | 'h' // 'auth'
+	// KeyDisposeTokenProc: Token disposal function.
+	KeyDisposeTokenProc AEKeyword = 'x'<<24 | 't'<<16 | 'o'<<8 | 'k' // 'xtok'
+	KeyDriveNumber      AEKeyword = 'd'<<24 | 'r'<<16 | 'v'<<8 | '#' // 'drv#'
+	KeyErrorCode        AEKeyword = 'e'<<24 | 'r'<<16 | 'r'<<8 | '#' // 'err#'
+	// KeyErrorNumber: Error number.
+	KeyErrorNumber AEKeyword = 'e'<<24 | 'r'<<16 | 'r'<<8 | 'n' // 'errn'
+	// KeyErrorString: Error string.
+	KeyErrorString AEKeyword = 'e'<<24 | 'r'<<16 | 'r'<<8 | 's' // 'errs'
+	// KeyEventClassAttr: Event class of an Apple event.
+	KeyEventClassAttr AEKeyword = 'e'<<24 | 'v'<<16 | 'c'<<8 | 'l' // 'evcl'
+	// KeyEventIDAttr: Event ID of an Apple event.
+	KeyEventIDAttr AEKeyword = 'e'<<24 | 'v'<<16 | 'i'<<8 | 'd' // 'evid'
+	// KeyEventSourceAttr: Nature of the source application.
+	KeyEventSourceAttr AEKeyword = 'e'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'esrc'
+	KeyHighLevelClass  AEKeyword = 'h'<<24 | 'c'<<16 | 'l'<<8 | 's' // 'hcls'
+	KeyHighLevelID     AEKeyword = 'h'<<24 | 'i'<<16 | 'd'<<8 | ' ' // 'hid '
+	// KeyInteractLevelAttr: Settings for when to allow the Apple Event Manager to bring a server application to the foreground, if necessary, to interact with the user.
+	KeyInteractLevelAttr AEKeyword = 'i'<<24 | 'n'<<16 | 't'<<8 | 'e' // 'inte'
+	KeyKey               AEKeyword = 'k'<<24 | 'e'<<16 | 'y'<<8 | ' ' // 'key '
+	KeyKeyCode           AEKeyword = 'c'<<24 | 'o'<<16 | 'd'<<8 | 'e' // 'code'
+	KeyKeyboard          AEKeyword = 'k'<<24 | 'e'<<16 | 'y'<<8 | 'b' // 'keyb'
+	KeyLocalWhere        AEKeyword = 'l'<<24 | 'w'<<16 | 'h'<<8 | 'r' // 'lwhr'
+	KeyMenuID            AEKeyword = 'm'<<24 | 'i'<<16 | 'd'<<8 | ' ' // 'mid '
+	KeyMenuItem          AEKeyword = 'm'<<24 | 'i'<<16 | 't'<<8 | 'm' // 'mitm'
+	KeyMiscellaneous     AEKeyword = 'f'<<24 | 'm'<<16 | 's'<<8 | 'c' // 'fmsc'
+	// KeyMissedKeywordAttr: # Discussion
+	KeyMissedKeywordAttr AEKeyword = 'm'<<24 | 'i'<<16 | 's'<<8 | 's' // 'miss'
+	KeyModifiers         AEKeyword = 'm'<<24 | 'o'<<16 | 'd'<<8 | 's' // 'mods'
+	KeyNewBounds         AEKeyword = 'n'<<24 | 'b'<<16 | 'n'<<8 | 'd' // 'nbnd'
+	// KeyOptionalKeywordAttr: List of keywords for parameters of an Apple event that should be treated as optional by the target application.
+	KeyOptionalKeywordAttr AEKeyword = 'o'<<24 | 'p'<<16 | 't'<<8 | 'k' // 'optk'
+	// KeyOriginalAddressAttr: Address of original source of Apple event if the event has been forwarded (available only in version 1.01 or later versions of the Apple Event Manager).
+	KeyOriginalAddressAttr AEKeyword = 'f'<<24 | 'r'<<16 | 'o'<<8 | 'm' // 'from'
+	KeyOriginalBounds      AEKeyword = 'o'<<24 | 'b'<<16 | 'n'<<8 | 'd' // 'obnd'
+	// KeyPreDispatch: A predispatch handler (an Apple event handler that the Apple Event Manager calls immediately before it dispatches an Apple event).
+	KeyPreDispatch AEKeyword = 'p'<<24 | 'h'<<16 | 'a'<<8 | 'c' // 'phac'
+	// KeyProcessSerialNumber: Process serial number.
+	KeyProcessSerialNumber AEKeyword = 'p'<<24 | 's'<<16 | 'n'<<8 | ' ' // 'psn '
+	KeyRPCMethodName       AEKeyword = 'm'<<24 | 'e'<<16 | 't'<<8 | 'h' // 'meth'
+	KeyRPCMethodParam      AEKeyword = 'p'<<24 | 'a'<<16 | 'r'<<8 | 'm' // 'parm'
+	KeyRPCMethodParamOrder AEKeyword = '/'<<24 | 'o'<<16 | 'r'<<8 | 'd' // '/ord'
+	KeyReplyPortAttr       AEKeyword = 'r'<<24 | 'e'<<16 | 'p'<<8 | 'p' // 'repp'
+	// KeyReplyRequestedAttr: A Boolean value indicating whether the Apple event expects to be replied to.
+	KeyReplyRequestedAttr AEKeyword = 'r'<<24 | 'e'<<16 | 'p'<<8 | 'q' // 'repq'
+	// KeyReturnIDAttr: Return ID for a reply Apple event.
+	KeyReturnIDAttr           AEKeyword = 'r'<<24 | 't'<<16 | 'i'<<8 | 'd' // 'rtid'
+	KeySOAPAction             AEKeyword = 's'<<24 | 'a'<<16 | 'c'<<8 | 't' // 'sact'
+	KeySOAPMethodNameSpace    AEKeyword = 'm'<<24 | 's'<<16 | 'p'<<8 | 'c' // 'mspc'
+	KeySOAPMethodNameSpaceURI AEKeyword = 'm'<<24 | 's'<<16 | 'p'<<8 | 'u' // 'mspu'
+	KeySOAPSMDNamespace       AEKeyword = 's'<<24 | 's'<<16 | 'n'<<8 | 's' // 'ssns'
+	KeySOAPSMDNamespaceURI    AEKeyword = 's'<<24 | 's'<<16 | 'n'<<8 | 'u' // 'ssnu'
+	KeySOAPSMDType            AEKeyword = 's'<<24 | 's'<<16 | 't'<<8 | 'p' // 'sstp'
+	KeySOAPSchemaVersion      AEKeyword = 's'<<24 | 's'<<16 | 'c'<<8 | 'h' // 'ssch'
+	KeySOAPStructureMetaData  AEKeyword = '/'<<24 | 's'<<16 | 'm'<<8 | 'd' // '/smd'
+	// KeySelectProc: You pass this value in the `functionClass` parameter of the AEManagerInfo function to disable the Object Support Library.
+	KeySelectProc                                 AEKeyword = 's'<<24 | 'e'<<16 | 'l'<<8 | 'h' // 'selh'
+	KeySelection                                  AEKeyword = 'f'<<24 | 's'<<16 | 'e'<<8 | 'l' // 'fsel'
+	KeySenderApplescriptEntitlementsAttr          AEKeyword = 'e'<<24 | 'n'<<16 | 't'<<8 | 'l' // 'entl'
+	KeySenderApplicationIdentifierEntitlementAttr AEKeyword = 'a'<<24 | 'i'<<16 | 'e'<<8 | 'a' // 'aiea'
+	KeySenderApplicationSandboxed                 AEKeyword = 's'<<24 | 's'<<16 | 's'<<8 | 'b' // 'sssb'
+	KeySenderAuditTokenAttr                       AEKeyword = 't'<<24 | 'o'<<16 | 'k'<<8 | 'n' // 'tokn'
+	KeySenderEGIDAttr                             AEKeyword = 's'<<24 | 'g'<<16 | 'i'<<8 | 'd' // 'sgid'
+	KeySenderEUIDAttr                             AEKeyword = 's'<<24 | 'e'<<16 | 'i'<<8 | 'd' // 'seid'
+	KeySenderGIDAttr                              AEKeyword = 'g'<<24 | 'i'<<16 | 'd'<<8 | 's' // 'gids'
+	KeySenderPIDAttr                              AEKeyword = 's'<<24 | 'p'<<16 | 'i'<<8 | 'd' // 'spid'
+	KeySenderUIDAttr                              AEKeyword = 'u'<<24 | 'i'<<16 | 'd'<<8 | 's' // 'uids'
+	// KeyTimeoutAttr: Length of time, in ticks, that the client will wait for a reply or a result from the server.
+	KeyTimeoutAttr AEKeyword = 't'<<24 | 'i'<<16 | 'm'<<8 | 'o' // 'timo'
+	// KeyTransactionIDAttr: Transaction ID identifying a series of Apple events that are part of one transaction.
+	KeyTransactionIDAttr AEKeyword = 't'<<24 | 'r'<<16 | 'a'<<8 | 'n' // 'tran'
+	KeyUserNameAttr      AEKeyword = 'u'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'unam'
+	KeyUserPasswordAttr  AEKeyword = 'p'<<24 | 'a'<<16 | 's'<<8 | 's' // 'pass'
+	KeyWhen              AEKeyword = 'w'<<24 | 'h'<<16 | 'e'<<8 | 'n' // 'when'
+	KeyWhere             AEKeyword = 'w'<<24 | 'h'<<16 | 'e'<<8 | 'r' // 'wher'
+	KeyWindow            AEKeyword = 'k'<<24 | 'w'<<16 | 'n'<<8 | 'd' // 'kwnd'
+	KeyXMLDebuggingAttr  AEKeyword = 'x'<<24 | 'd'<<16 | 'b'<<8 | 'g' // 'xdbg'
+)
+
 type AbortErrConstants int32
 
 const (
@@ -2651,6 +2911,223 @@ func (e DelimPadConstants) String() string {
 		return fmt.Sprintf("DelimPadConstants(%d)", e)
 	}
 }
+
+const (
+	// KCoreEventClass: An Apple event sent by the Mac OS; applications that present a graphical interface to the user should be able to any events sent by the Mac OS that apply to the application.
+	KCoreEventClass      DescType = 'a'<<24 | 'e'<<16 | 'v'<<8 | 't' // 'aevt'
+	KeyAERestoreAppState DescType = 'r'<<24 | 's'<<16 | 't'<<8 | 'o' // 'rsto'
+	// Type128BitFloatingPoint: 128-bit floating point value.
+	Type128BitFloatingPoint DescType = 'l'<<24 | 'd'<<16 | 'b'<<8 | 'l' // 'ldbl'
+	// TypeAEList: List of descriptors.
+	TypeAEList DescType = 'l'<<24 | 'i'<<16 | 's'<<8 | 't' // 'list'
+	// TypeAERecord: List of keyword-specified descriptors.
+	TypeAERecord DescType = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'o' // 'reco'
+	TypeAEText   DescType = 't'<<24 | 'T'<<16 | 'X'<<8 | 'T' // 'tTXT'
+	// TypeAbsoluteOrdinal: Specifies a descriptor whose data consists of one of the constants `kAEFirst`, `kAEMiddle`, `kAELast`, `kAEAny`, or `kAEAll`, which are described in AEDisposeToken.
+	TypeAbsoluteOrdinal DescType = 'a'<<24 | 'b'<<16 | 's'<<8 | 'o' // 'abso'
+	// TypeAlias: Alias.
+	TypeAlias DescType = 'a'<<24 | 'l'<<16 | 'i'<<8 | 's' // 'alis'
+	// TypeAppParameters: Process Manager launch parameters.
+	TypeAppParameters DescType = 'a'<<24 | 'p'<<16 | 'p'<<8 | 'a' // 'appa'
+	// TypeApplSignature: Application signature.
+	TypeApplSignature DescType = 's'<<24 | 'i'<<16 | 'g'<<8 | 'n' // 'sign'
+	// TypeAppleEvent: Apple event.
+	TypeAppleEvent DescType = 'a'<<24 | 'e'<<16 | 'v'<<8 | 't' // 'aevt'
+	// TypeApplicationBundleID: Indicates a descriptor containing UTF-8 characters that specify the bundle ID of an application.
+	TypeApplicationBundleID DescType = 'b'<<24 | 'u'<<16 | 'n'<<8 | 'd' // 'bund'
+	// TypeApplicationURL: For specifying an application by URL.
+	TypeApplicationURL DescType = 'a'<<24 | 'p'<<16 | 'r'<<8 | 'l' // 'aprl'
+	TypeArc            DescType = 'c'<<24 | 'a'<<16 | 'r'<<8 | 'c' // 'carc'
+	TypeAuditToken     DescType = 't'<<24 | 'o'<<16 | 'k'<<8 | 'n' // 'tokn'
+	TypeBest           DescType = 'b'<<24 | 'e'<<16 | 's'<<8 | 't' // 'best'
+	TypeBookmarkData   DescType = 'b'<<24 | 'm'<<16 | 'r'<<8 | 'k' // 'bmrk'
+	// TypeBoolean: Boolean value—single byte with value 0 or 1.
+	TypeBoolean                      DescType = 'b'<<24 | 'o'<<16 | 'o'<<8 | 'l' // 'bool'
+	TypeCFAbsoluteTime               DescType = 'c'<<24 | 'f'<<16 | 'a'<<8 | 't' // 'cfat'
+	TypeCFArrayRef                   DescType = 'c'<<24 | 'f'<<16 | 'a'<<8 | 'r' // 'cfar'
+	TypeCFAttributedStringRef        DescType = 'c'<<24 | 'f'<<16 | 'a'<<8 | 's' // 'cfas'
+	TypeCFBooleanRef                 DescType = 'c'<<24 | 'f'<<16 | 't'<<8 | 'f' // 'cftf'
+	TypeCFDictionaryRef              DescType = 'c'<<24 | 'f'<<16 | 'd'<<8 | 'c' // 'cfdc'
+	TypeCFMutableArrayRef            DescType = 'c'<<24 | 'f'<<16 | 'm'<<8 | 'a' // 'cfma'
+	TypeCFMutableAttributedStringRef DescType = 'c'<<24 | 'f'<<16 | 'a'<<8 | 'a' // 'cfaa'
+	TypeCFMutableDictionaryRef       DescType = 'c'<<24 | 'f'<<16 | 'm'<<8 | 'd' // 'cfmd'
+	TypeCFMutableStringRef           DescType = 'c'<<24 | 'f'<<16 | 'm'<<8 | 's' // 'cfms'
+	TypeCFNumberRef                  DescType = 'c'<<24 | 'f'<<16 | 'n'<<8 | 'b' // 'cfnb'
+	TypeCFStringRef                  DescType = 'c'<<24 | 'f'<<16 | 's'<<8 | 't' // 'cfst'
+	TypeCFTypeRef                    DescType = 'c'<<24 | 'f'<<16 | 't'<<8 | 'y' // 'cfty'
+	// TypeCString: C string—Mac OS Roman characters followed by a NULL byte.
+	TypeCString     DescType = 'c'<<24 | 's'<<16 | 't'<<8 | 'r' // 'cstr'
+	TypeCell        DescType = 'c'<<24 | 'c'<<16 | 'e'<<8 | 'l' // 'ccel'
+	TypeCentimeters DescType = 'c'<<24 | 'm'<<16 | 't'<<8 | 'r' // 'cmtr'
+	// TypeChar: # Discussion
+	TypeChar       DescType = 'T'<<24 | 'E'<<16 | 'X'<<8 | 'T' // 'TEXT'
+	TypeClassInfo  DescType = 'g'<<24 | 'c'<<16 | 'l'<<8 | 'i' // 'gcli'
+	TypeColorTable DescType = 'c'<<24 | 'l'<<16 | 'r'<<8 | 't' // 'clrt'
+	TypeColumn     DescType = 'c'<<24 | 'c'<<16 | 'o'<<8 | 'l' // 'ccol'
+	// TypeCompDescriptor: Specifies a comparison descriptor.
+	TypeCompDescriptor  DescType = 'c'<<24 | 'm'<<16 | 'p'<<8 | 'd' // 'cmpd'
+	TypeCubicCentimeter DescType = 'c'<<24 | 'c'<<16 | 'm'<<8 | 't' // 'ccmt'
+	TypeCubicFeet       DescType = 'c'<<24 | 'f'<<16 | 'e'<<8 | 't' // 'cfet'
+	TypeCubicInches     DescType = 'c'<<24 | 'u'<<16 | 'i'<<8 | 'n' // 'cuin'
+	TypeCubicMeters     DescType = 'c'<<24 | 'm'<<16 | 'e'<<8 | 't' // 'cmet'
+	TypeCubicYards      DescType = 'c'<<24 | 'y'<<16 | 'r'<<8 | 'd' // 'cyrd'
+	// TypeCurrentContainer: Specifies a container for an element that demarcates one boundary in a range.
+	TypeCurrentContainer DescType = 'c'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'ccnt'
+	TypeDashStyle        DescType = 't'<<24 | 'd'<<16 | 'a'<<8 | 's' // 'tdas'
+	TypeData             DescType = 't'<<24 | 'd'<<16 | 't'<<8 | 'a' // 'tdta'
+	// TypeDecimalStruct: Decimal.
+	TypeDecimalStruct DescType = 'd'<<24 | 'e'<<16 | 'c'<<8 | 'm' // 'decm'
+	TypeDegreesC      DescType = 'd'<<24 | 'e'<<16 | 'g'<<8 | 'c' // 'degc'
+	TypeDegreesF      DescType = 'd'<<24 | 'e'<<16 | 'g'<<8 | 'f' // 'degf'
+	TypeDegreesK      DescType = 'd'<<24 | 'e'<<16 | 'g'<<8 | 'k' // 'degk'
+	TypeDrawingArea   DescType = 'c'<<24 | 'd'<<16 | 'r'<<8 | 'w' // 'cdrw'
+	TypeEPS           DescType = 'E'<<24 | 'P'<<16 | 'S'<<8 | ' ' // 'EPS '
+	TypeElemInfo      DescType = 'e'<<24 | 'l'<<16 | 'i'<<8 | 'n' // 'elin'
+	// TypeEncodedString: Styled Unicode text.
+	TypeEncodedString DescType = 'e'<<24 | 'n'<<16 | 'c'<<8 | 's' // 'encs'
+	// TypeEnumerated: Enumerated data.
+	TypeEnumerated  DescType = 'e'<<24 | 'n'<<16 | 'u'<<8 | 'm' // 'enum'
+	TypeEnumeration DescType = 'e'<<24 | 'n'<<16 | 'u'<<8 | 'm' // 'enum'
+	TypeEventInfo   DescType = 'e'<<24 | 'v'<<16 | 'i'<<8 | 'n' // 'evin'
+	TypeEventRecord DescType = 'e'<<24 | 'v'<<16 | 'r'<<8 | 'c' // 'evrc'
+	// TypeFSRef: File system reference.
+	TypeFSRef DescType = 'f'<<24 | 's'<<16 | 'r'<<8 | 'f' // 'fsrf'
+	// TypeFalse: [FALSE] Boolean value.
+	TypeFalse DescType = 'f'<<24 | 'a'<<16 | 'l'<<8 | 's' // 'fals'
+	TypeFeet  DescType = 'f'<<24 | 'e'<<16 | 'e'<<8 | 't' // 'feet'
+	// TypeFileURL: A file URL.
+	TypeFileURL        DescType = 'f'<<24 | 'u'<<16 | 'r'<<8 | 'l' // 'furl'
+	TypeFinderWindow   DescType = 'f'<<24 | 'w'<<16 | 'i'<<8 | 'n' // 'fwin'
+	TypeFixed          DescType = 'f'<<24 | 'i'<<16 | 'x'<<8 | 'd' // 'fixd'
+	TypeFixedPoint     DescType = 'f'<<24 | 'p'<<16 | 'n'<<8 | 't' // 'fpnt'
+	TypeFixedRectangle DescType = 'f'<<24 | 'r'<<16 | 'c'<<8 | 't' // 'frct'
+	TypeGIF            DescType = 'G'<<24 | 'I'<<16 | 'F'<<8 | 'f' // 'GIFf'
+	TypeGallons        DescType = 'g'<<24 | 'a'<<16 | 'l'<<8 | 'n' // 'galn'
+	TypeGrams          DescType = 'g'<<24 | 'r'<<16 | 'a'<<8 | 'm' // 'gram'
+	TypeGraphicLine    DescType = 'g'<<24 | 'l'<<16 | 'i'<<8 | 'n' // 'glin'
+	TypeGraphicText    DescType = 'c'<<24 | 'g'<<16 | 't'<<8 | 'x' // 'cgtx'
+	TypeGroupedGraphic DescType = 'c'<<24 | 'p'<<16 | 'i'<<8 | 'c' // 'cpic'
+	TypeHIMenu         DescType = 'm'<<24 | 'o'<<16 | 'b'<<8 | 'j' // 'mobj'
+	TypeHIWindow       DescType = 'w'<<24 | 'o'<<16 | 'b'<<8 | 'j' // 'wobj'
+	// TypeIEEE32BitFloatingPoint: 32-bit floating point value.
+	TypeIEEE32BitFloatingPoint DescType = 's'<<24 | 'i'<<16 | 'n'<<8 | 'g' // 'sing'
+	// TypeIEEE64BitFloatingPoint: 64-bit floating point value.
+	TypeIEEE64BitFloatingPoint DescType = 'd'<<24 | 'o'<<16 | 'u'<<8 | 'b' // 'doub'
+	TypeISO8601DateTime        DescType = 'i'<<24 | 's'<<16 | 'o'<<8 | 't' // 'isot'
+	TypeInches                 DescType = 'i'<<24 | 'n'<<16 | 'c'<<8 | 'h' // 'inch'
+	// TypeIndexDescriptor: Specifies a descriptor whose data indicates an indexed position within a range of values.
+	TypeIndexDescriptor DescType = 'i'<<24 | 'n'<<16 | 'd'<<8 | 'e' // 'inde'
+	TypeInsertionLoc    DescType = 'i'<<24 | 'n'<<16 | 's'<<8 | 'l' // 'insl'
+	// TypeIntlText: For important information, see the Version Notes section of the typeUnicodeText enum.
+	TypeIntlText        DescType = 'i'<<24 | 't'<<16 | 'x'<<8 | 't' // 'itxt'
+	TypeIntlWritingCode DescType = 'i'<<24 | 'n'<<16 | 't'<<8 | 'l' // 'intl'
+	TypeJPEG            DescType = 'J'<<24 | 'P'<<16 | 'E'<<8 | 'G' // 'JPEG'
+	// TypeKernelProcessID: Indicates a descriptor containing a UNIX process ID.
+	TypeKernelProcessID DescType = 'k'<<24 | 'p'<<16 | 'i'<<8 | 'd' // 'kpid'
+	// TypeKeyword: Apple event keyword.
+	TypeKeyword    DescType = 'k'<<24 | 'e'<<16 | 'y'<<8 | 'w' // 'keyw'
+	TypeKilograms  DescType = 'k'<<24 | 'g'<<16 | 'r'<<8 | 'm' // 'kgrm'
+	TypeKilometers DescType = 'k'<<24 | 'm'<<16 | 't'<<8 | 'r' // 'kmtr'
+	TypeLiters     DescType = 'l'<<24 | 'i'<<16 | 't'<<8 | 'r' // 'litr'
+	// TypeLogicalDescriptor: Specifies a logical descriptor.
+	TypeLogicalDescriptor  DescType = 'l'<<24 | 'o'<<16 | 'g'<<8 | 'i' // 'logi'
+	TypeLongDateTime       DescType = 'l'<<24 | 'd'<<16 | 't'<<8 | ' ' // 'ldt '
+	TypeLongFixed          DescType = 'l'<<24 | 'f'<<16 | 'x'<<8 | 'd' // 'lfxd'
+	TypeLongFixedPoint     DescType = 'l'<<24 | 'f'<<16 | 'p'<<8 | 't' // 'lfpt'
+	TypeLongFixedRectangle DescType = 'l'<<24 | 'f'<<16 | 'r'<<8 | 'c' // 'lfrc'
+	TypeLongPoint          DescType = 'l'<<24 | 'p'<<16 | 'n'<<8 | 't' // 'lpnt'
+	TypeLongRectangle      DescType = 'l'<<24 | 'r'<<16 | 'c'<<8 | 't' // 'lrct'
+	// TypeMachPort: Indicates a descriptor that specifies a Mach port.
+	TypeMachPort   DescType = 'p'<<24 | 'o'<<16 | 'r'<<8 | 't' // 'port'
+	TypeMachineLoc DescType = 'm'<<24 | 'L'<<16 | 'o'<<8 | 'c' // 'mLoc'
+	TypeMeters     DescType = 'm'<<24 | 'e'<<16 | 't'<<8 | 'r' // 'metr'
+	TypeMiles      DescType = 'm'<<24 | 'i'<<16 | 'l'<<8 | 'e' // 'mile'
+	// TypeNull: A null data storage pointer.
+	TypeNull DescType = 'n'<<24 | 'u'<<16 | 'l'<<8 | 'l' // 'null'
+	// TypeOSLTokenList: Specifies a descriptor whose data consists of a list of tokens.
+	TypeOSLTokenList DescType = 'o'<<24 | 's'<<16 | 't'<<8 | 'l' // 'ostl'
+	// TypeObjectBeingExamined: # Discussion
+	TypeObjectBeingExamined DescType = 'e'<<24 | 'x'<<16 | 'm'<<8 | 'n' // 'exmn'
+	// TypeObjectSpecifier: Specifies a descriptor used with the `keyAEContainer` keyword in a keyword-specified descriptor.
+	TypeObjectSpecifier DescType = 'o'<<24 | 'b'<<16 | 'j'<<8 | ' ' // 'obj '
+	TypeOunces          DescType = 'o'<<24 | 'z'<<16 | 's'<<8 | ' ' // 'ozs '
+	TypeOval            DescType = 'c'<<24 | 'o'<<16 | 'v'<<8 | 'l' // 'covl'
+	// TypePString: Pascal string—unsigned length byte followed by Mac OS Roman characters.
+	TypePString     DescType = 'p'<<24 | 's'<<16 | 't'<<8 | 'r' // 'pstr'
+	TypeParamInfo   DescType = 'p'<<24 | 'm'<<16 | 'i'<<8 | 'n' // 'pmin'
+	TypePict        DescType = 'P'<<24 | 'I'<<16 | 'C'<<8 | 'T' // 'PICT'
+	TypePixMapMinus DescType = 't'<<24 | 'p'<<16 | 'm'<<8 | 'm' // 'tpmm'
+	TypePixelMap    DescType = 'c'<<24 | 'p'<<16 | 'i'<<8 | 'x' // 'cpix'
+	TypePolygon     DescType = 'c'<<24 | 'p'<<16 | 'g'<<8 | 'n' // 'cpgn'
+	TypePounds      DescType = 'l'<<24 | 'b'<<16 | 's'<<8 | ' ' // 'lbs '
+	// TypeProcessSerialNumber: A process serial number.
+	TypeProcessSerialNumber DescType = 'p'<<24 | 's'<<16 | 'n'<<8 | ' ' // 'psn '
+	TypePropInfo            DescType = 'p'<<24 | 'i'<<16 | 'n'<<8 | 'f' // 'pinf'
+	// TypeProperty: Apple event object property.
+	TypeProperty    DescType = 'p'<<24 | 'r'<<16 | 'o'<<8 | 'p' // 'prop'
+	TypePtr         DescType = 'p'<<24 | 't'<<16 | 'r'<<8 | ' ' // 'ptr '
+	TypeQDPoint     DescType = 'Q'<<24 | 'D'<<16 | 'p'<<8 | 't' // 'QDpt'
+	TypeQDRectangle DescType = 'q'<<24 | 'd'<<16 | 'r'<<8 | 't' // 'qdrt'
+	TypeQDRegion    DescType = 'Q'<<24 | 'r'<<16 | 'g'<<8 | 'n' // 'Qrgn'
+	TypeQuarts      DescType = 'q'<<24 | 'r'<<16 | 't'<<8 | 's' // 'qrts'
+	TypeRGB16       DescType = 't'<<24 | 'r'<<16 | '1'<<8 | '6' // 'tr16'
+	TypeRGB96       DescType = 't'<<24 | 'r'<<16 | '9'<<8 | '6' // 'tr96'
+	TypeRGBColor    DescType = 'c'<<24 | 'R'<<16 | 'G'<<8 | 'B' // 'cRGB'
+	// TypeRangeDescriptor: # Discussion
+	TypeRangeDescriptor DescType = 'r'<<24 | 'a'<<16 | 'n'<<8 | 'g' // 'rang'
+	TypeRectangle       DescType = 'c'<<24 | 'r'<<16 | 'e'<<8 | 'c' // 'crec'
+	// TypeRelativeDescriptor: Specifies a descriptor whose data consists of one of the constants `kAENext` or `kAEPrevious`, which are described in AEDisposeToken.
+	TypeRelativeDescriptor DescType = 'r'<<24 | 'e'<<16 | 'l'<<8 | ' ' // 'rel '
+	TypeReplyPortAttr      DescType = 'r'<<24 | 'e'<<16 | 'p'<<8 | 'p' // 'repp'
+	TypeRotation           DescType = 't'<<24 | 'r'<<16 | 'o'<<8 | 't' // 'trot'
+	TypeRoundedRectangle   DescType = 'c'<<24 | 'r'<<16 | 'r'<<8 | 'c' // 'crrc'
+	TypeRow                DescType = 'c'<<24 | 'r'<<16 | 'o'<<8 | 'w' // 'crow'
+	// TypeSInt16: 16-bit signed integer.
+	TypeSInt16 DescType = 's'<<24 | 'h'<<16 | 'o'<<8 | 'r' // 'shor'
+	// TypeSInt32: 32-bit signed integer.
+	TypeSInt32 DescType = 'l'<<24 | 'o'<<16 | 'n'<<8 | 'g' // 'long'
+	// TypeSInt64: 64-bit signed integer.
+	TypeSInt64      DescType = 'c'<<24 | 'o'<<16 | 'm'<<8 | 'p' // 'comp'
+	TypeScrapStyles DescType = 's'<<24 | 't'<<16 | 'y'<<8 | 'l' // 'styl'
+	TypeScript      DescType = 's'<<24 | 'c'<<16 | 'p'<<8 | 't' // 'scpt'
+	// TypeSectionH: Handle to a section record.
+	TypeSectionH         DescType = 's'<<24 | 'e'<<16 | 'c'<<8 | 't' // 'sect'
+	TypeSquareFeet       DescType = 's'<<24 | 'q'<<16 | 'f'<<8 | 't' // 'sqft'
+	TypeSquareKilometers DescType = 's'<<24 | 'q'<<16 | 'k'<<8 | 'm' // 'sqkm'
+	TypeSquareMeters     DescType = 's'<<24 | 'q'<<16 | 'r'<<8 | 'm' // 'sqrm'
+	TypeSquareMiles      DescType = 's'<<24 | 'q'<<16 | 'm'<<8 | 'i' // 'sqmi'
+	TypeSquareYards      DescType = 's'<<24 | 'q'<<16 | 'y'<<8 | 'd' // 'sqyd'
+	// TypeStyledText: # Discussion
+	TypeStyledText DescType = 'S'<<24 | 'T'<<16 | 'X'<<8 | 'T' // 'STXT'
+	// TypeStyledUnicodeText: Styled Unicode text.
+	TypeStyledUnicodeText DescType = 's'<<24 | 'u'<<16 | 't'<<8 | 'x' // 'sutx'
+	TypeSuiteInfo         DescType = 's'<<24 | 'u'<<16 | 'i'<<8 | 'n' // 'suin'
+	TypeTIFF              DescType = 'T'<<24 | 'I'<<16 | 'F'<<8 | 'F' // 'TIFF'
+	TypeTable             DescType = 'c'<<24 | 't'<<16 | 'b'<<8 | 'l' // 'ctbl'
+	TypeTextStyles        DescType = 't'<<24 | 's'<<16 | 't'<<8 | 'y' // 'tsty'
+	// TypeToken: Specifies a descriptor whose data storage pointer refers to a structure of type AEDisposeToken.
+	TypeToken DescType = 't'<<24 | 'o'<<16 | 'k'<<8 | 'e' // 'toke'
+	// TypeTrue: [TRUE] Boolean value.
+	TypeTrue DescType = 't'<<24 | 'r'<<16 | 'u'<<8 | 'e' // 'true'
+	// TypeType: Four-character code for event class or event ID
+	TypeType DescType = 't'<<24 | 'y'<<16 | 'p'<<8 | 'e' // 'type'
+	// TypeUInt16: 16-bit unsigned integer.
+	TypeUInt16 DescType = 'u'<<24 | 's'<<16 | 'h'<<8 | 'r' // 'ushr'
+	// TypeUInt32: 32-bit unsigned integer.
+	TypeUInt32 DescType = 'm'<<24 | 'a'<<16 | 'g'<<8 | 'n' // 'magn'
+	// TypeUInt64: 64-bit unsigned integer.
+	TypeUInt64 DescType = 'u'<<24 | 'c'<<16 | 'o'<<8 | 'm' // 'ucom'
+	// TypeUTF16ExternalRepresentation: # Discussion
+	TypeUTF16ExternalRepresentation DescType = 'u'<<24 | 't'<<16 | '1'<<8 | '6' // 'ut16'
+	// TypeUTF8Text: 8-bit Unicode (UTF-8 encoding).
+	TypeUTF8Text DescType = 'u'<<24 | 't'<<16 | 'f'<<8 | '8' // 'utf8'
+	// TypeUnicodeText: Unicode text.
+	TypeUnicodeText DescType = 'u'<<24 | 't'<<16 | 'x'<<8 | 't' // 'utxt'
+	TypeVersion     DescType = 'v'<<24 | 'e'<<16 | 'r'<<8 | 's' // 'vers'
+	// TypeWildCard: Matches any type.
+	TypeWildCard DescType = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
+	TypeYards    DescType = 'y'<<24 | 'a'<<16 | 'r'<<8 | 'd' // 'yard'
+)
 
 type DiaeresisUprYConstants uint32
 
@@ -11730,6 +12207,26 @@ func (e K68kInterruptLevelMaskConstants) String() string {
 	}
 }
 
+type KA int32
+
+const (
+	// KAnyTransactionID: # Discussion
+	KAnyTransactionID KA = 0
+	// KAutoGenerateReturnID: If you pass this value for the `returnID` parameter of the AECreateAppleEvent function, the Apple Event Manager assigns to the created Apple event a return ID that is unique to the current session.
+	KAutoGenerateReturnID KA = -1
+)
+
+func (e KA) String() string {
+	switch e {
+	case KAnyTransactionID:
+		return "KAnyTransactionID"
+	case KAutoGenerateReturnID:
+		return "KAutoGenerateReturnID"
+	default:
+		return fmt.Sprintf("KA(%d)", e)
+	}
+}
+
 type KAEANDConstants uint32
 
 const (
@@ -11815,21 +12312,6 @@ func (e KAEANDConstants) String() string {
 		return "KeyAEObject2"
 	default:
 		return fmt.Sprintf("KAEANDConstants(%d)", e)
-	}
-}
-
-type KAEApplicationActivation uint32
-
-const (
-	KAEApplicationActivationExpected KAEApplicationActivation = 'a'<<24 | 'a'<<16 | 'p'<<8 | 'd' // 'aapd'
-)
-
-func (e KAEApplicationActivation) String() string {
-	switch e {
-	case KAEApplicationActivationExpected:
-		return "KAEApplicationActivationExpected"
-	default:
-		return fmt.Sprintf("KAEApplicationActivation(%d)", e)
 	}
 }
 
@@ -12185,6 +12667,24 @@ func (e KAEHandle) String() string {
 	}
 }
 
+type KAEI uint32
+
+const (
+	KAEISWebStarSuite KAEI = 0x575757bd
+	KAEInternetSuite  KAEI = 'g'<<24 | 'u'<<16 | 'r'<<8 | 'l' // 'gurl'
+)
+
+func (e KAEI) String() string {
+	switch e {
+	case KAEISWebStarSuite:
+		return "KAEISWebStarSuite"
+	case KAEInternetSuite:
+		return "KAEInternetSuite"
+	default:
+		return fmt.Sprintf("KAEI(%d)", e)
+	}
+}
+
 type KAEIDoMinimumConstants uint32
 
 const (
@@ -12320,24 +12820,6 @@ func (e KAEInfoConstants) String() string {
 		return "KAESharing"
 	default:
 		return fmt.Sprintf("KAEInfoConstants(%d)", e)
-	}
-}
-
-type KAEInternetSuiteConstants uint32
-
-const (
-	KAEISWebStarSuite KAEInternetSuiteConstants = 0x575757bd
-	KAEInternetSuite  KAEInternetSuiteConstants = 'g'<<24 | 'u'<<16 | 'r'<<8 | 'l' // 'gurl'
-)
-
-func (e KAEInternetSuiteConstants) String() string {
-	switch e {
-	case KAEISWebStarSuite:
-		return "KAEISWebStarSuite"
-	case KAEInternetSuite:
-		return "KAEInternetSuite"
-	default:
-		return fmt.Sprintf("KAEInternetSuiteConstants(%d)", e)
 	}
 }
 
@@ -12632,50 +13114,6 @@ func (e KAENormalPriorityConstants) String() string {
 	}
 }
 
-type KAEOpenApplicationConstants uint32
-
-const (
-	// KAEAnswer: Event that is a reply Apple event.
-	KAEAnswer KAEOpenApplicationConstants = 'a'<<24 | 'n'<<16 | 's'<<8 | 'r' // 'ansr'
-	// KAEApplicationDied: Event sent by the Process Manager to an application that launched another application when the launched application quits or terminates.
-	KAEApplicationDied KAEOpenApplicationConstants = 'o'<<24 | 'b'<<16 | 'i'<<8 | 't' // 'obit'
-	// KAEOpenApplication: Event that launches an application.
-	KAEOpenApplication KAEOpenApplicationConstants = 'o'<<24 | 'a'<<16 | 'p'<<8 | 'p' // 'oapp'
-	// KAEOpenContents: # Discussion
-	KAEOpenContents KAEOpenApplicationConstants = 'o'<<24 | 'c'<<16 | 'o'<<8 | 'n' // 'ocon'
-	// KAEOpenDocuments: # Discussion
-	KAEOpenDocuments KAEOpenApplicationConstants = 'o'<<24 | 'd'<<16 | 'o'<<8 | 'c' // 'odoc'
-	// KAEPrintDocuments: Event that provides an application with a list of documents to print.
-	KAEPrintDocuments KAEOpenApplicationConstants = 'p'<<24 | 'd'<<16 | 'o'<<8 | 'c' // 'pdoc'
-	// KAEQuitApplication: Event that causes the application to quit.
-	KAEQuitApplication KAEOpenApplicationConstants = 'q'<<24 | 'u'<<16 | 'i'<<8 | 't' // 'quit'
-	// KAEShowPreferences: # Discussion
-	KAEShowPreferences KAEOpenApplicationConstants = 'p'<<24 | 'r'<<16 | 'e'<<8 | 'f' // 'pref'
-)
-
-func (e KAEOpenApplicationConstants) String() string {
-	switch e {
-	case KAEAnswer:
-		return "KAEAnswer"
-	case KAEApplicationDied:
-		return "KAEApplicationDied"
-	case KAEOpenApplication:
-		return "KAEOpenApplication"
-	case KAEOpenContents:
-		return "KAEOpenContents"
-	case KAEOpenDocuments:
-		return "KAEOpenDocuments"
-	case KAEPrintDocuments:
-		return "KAEPrintDocuments"
-	case KAEQuitApplication:
-		return "KAEQuitApplication"
-	case KAEShowPreferences:
-		return "KAEShowPreferences"
-	default:
-		return fmt.Sprintf("KAEOpenApplicationConstants(%d)", e)
-	}
-}
-
 type KAEQDNotOrConstants uint32
 
 const (
@@ -12854,63 +13292,31 @@ func (e KAESocks4ProtocolConstants) String() string {
 	}
 }
 
-type KAEStartRecordingConstants uint32
+type KAEUT uint32
 
 const (
-	// KAENotifyRecording: # Discussion
-	KAENotifyRecording KAEStartRecordingConstants = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'r' // 'recr'
-	// KAENotifyStartRecording: An event that notifies an application that recording has been turned on.
-	KAENotifyStartRecording KAEStartRecordingConstants = 'r'<<24 | 'e'<<16 | 'c'<<8 | '1' // 'rec1'
-	// KAENotifyStopRecording: An event that notifies an application that recording has been turned off.
-	KAENotifyStopRecording KAEStartRecordingConstants = 'r'<<24 | 'e'<<16 | 'c'<<8 | '0' // 'rec0'
-	// KAEStartRecording: # Discussion
-	KAEStartRecording KAEStartRecordingConstants = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'a' // 'reca'
-	// KAEStopRecording: # Discussion
-	KAEStopRecording KAEStartRecordingConstants = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'c' // 'recc'
+	KAEUTApostrophe             KAEUT = 3
+	KAEUTChangesState           KAEUT = 12
+	KAEUTDirectParamIsReference KAEUT = 9
+	KAEUTEnumListIsExclusive    KAEUT = 10
+	KAEUTEnumerated             KAEUT = 13
+	KAEUTEnumsAreTypes          KAEUT = 11
+	KAEUTFeminine               KAEUT = 2
+	KAEUTHasReturningParam      KAEUT = 31
+	KAEUTMasculine              KAEUT = 1
+	KAEUTNotDirectParamIsTarget KAEUT = 8
+	KAEUTOptional               KAEUT = 15
+	KAEUTParamIsReference       KAEUT = 9
+	KAEUTParamIsTarget          KAEUT = 8
+	KAEUTPlural                 KAEUT = 0
+	KAEUTPropertyIsReference    KAEUT = 9
+	KAEUTReadWrite              KAEUT = 12
+	KAEUTReplyIsReference       KAEUT = 9
+	KAEUTTightBindingFunction   KAEUT = 12
+	KAEUTlistOfItems            KAEUT = 14
 )
 
-func (e KAEStartRecordingConstants) String() string {
-	switch e {
-	case KAENotifyRecording:
-		return "KAENotifyRecording"
-	case KAENotifyStartRecording:
-		return "KAENotifyStartRecording"
-	case KAENotifyStopRecording:
-		return "KAENotifyStopRecording"
-	case KAEStartRecording:
-		return "KAEStartRecording"
-	case KAEStopRecording:
-		return "KAEStopRecording"
-	default:
-		return fmt.Sprintf("KAEStartRecordingConstants(%d)", e)
-	}
-}
-
-type KAEUTHasReturningParamConstants uint32
-
-const (
-	KAEUTApostrophe             KAEUTHasReturningParamConstants = 3
-	KAEUTChangesState           KAEUTHasReturningParamConstants = 12
-	KAEUTDirectParamIsReference KAEUTHasReturningParamConstants = 9
-	KAEUTEnumListIsExclusive    KAEUTHasReturningParamConstants = 10
-	KAEUTEnumerated             KAEUTHasReturningParamConstants = 13
-	KAEUTEnumsAreTypes          KAEUTHasReturningParamConstants = 11
-	KAEUTFeminine               KAEUTHasReturningParamConstants = 2
-	KAEUTHasReturningParam      KAEUTHasReturningParamConstants = 31
-	KAEUTMasculine              KAEUTHasReturningParamConstants = 1
-	KAEUTNotDirectParamIsTarget KAEUTHasReturningParamConstants = 8
-	KAEUTOptional               KAEUTHasReturningParamConstants = 15
-	KAEUTParamIsReference       KAEUTHasReturningParamConstants = 9
-	KAEUTParamIsTarget          KAEUTHasReturningParamConstants = 8
-	KAEUTPlural                 KAEUTHasReturningParamConstants = 0
-	KAEUTPropertyIsReference    KAEUTHasReturningParamConstants = 9
-	KAEUTReadWrite              KAEUTHasReturningParamConstants = 12
-	KAEUTReplyIsReference       KAEUTHasReturningParamConstants = 9
-	KAEUTTightBindingFunction   KAEUTHasReturningParamConstants = 12
-	KAEUTlistOfItems            KAEUTHasReturningParamConstants = 14
-)
-
-func (e KAEUTHasReturningParamConstants) String() string {
+func (e KAEUT) String() string {
 	switch e {
 	case KAEUTApostrophe:
 		return "KAEUTApostrophe"
@@ -12939,7 +13345,7 @@ func (e KAEUTHasReturningParamConstants) String() string {
 	case KAEUTlistOfItems:
 		return "KAEUTlistOfItems"
 	default:
-		return fmt.Sprintf("KAEUTHasReturningParamConstants(%d)", e)
+		return fmt.Sprintf("KAEUT(%d)", e)
 	}
 }
 
@@ -13747,26 +14153,6 @@ func (e KAsync) String() string {
 		return "KAsyncUnmountInProgress"
 	default:
 		return fmt.Sprintf("KAsync(%d)", e)
-	}
-}
-
-type KAutoGenerateReturnIDConstants int32
-
-const (
-	// KAnyTransactionID: # Discussion
-	KAnyTransactionID KAutoGenerateReturnIDConstants = 0
-	// KAutoGenerateReturnID: If you pass this value for the `returnID` parameter of the AECreateAppleEvent function, the Apple Event Manager assigns to the created Apple event a return ID that is unique to the current session.
-	KAutoGenerateReturnID KAutoGenerateReturnIDConstants = -1
-)
-
-func (e KAutoGenerateReturnIDConstants) String() string {
-	switch e {
-	case KAnyTransactionID:
-		return "KAnyTransactionID"
-	case KAutoGenerateReturnID:
-		return "KAutoGenerateReturnID"
-	default:
-		return fmt.Sprintf("KAutoGenerateReturnIDConstants(%d)", e)
 	}
 }
 
@@ -15844,22 +16230,6 @@ func (e KCoreEndian) String() string {
 	}
 }
 
-type KCoreEvent uint32
-
-const (
-	// KCoreEventClass: An Apple event sent by the Mac OS; applications that present a graphical interface to the user should be able to any events sent by the Mac OS that apply to the application.
-	KCoreEventClass KCoreEvent = 'a'<<24 | 'e'<<16 | 'v'<<8 | 't' // 'aevt'
-)
-
-func (e KCoreEvent) String() string {
-	switch e {
-	case KCoreEventClass:
-		return "KCoreEventClass"
-	default:
-		return fmt.Sprintf("KCoreEvent(%d)", e)
-	}
-}
-
 type KCreateFolderAtBootConstants uint32
 
 const (
@@ -16470,45 +16840,45 @@ func (e KFAServerAppConstants) String() string {
 	}
 }
 
-type KFBCvTwinExceptionErrConstants int32
+type KFBC int32
 
 const (
-	KFBCaccessCanceled        KFBCvTwinExceptionErrConstants = -30521
-	KFBCaccessorStoreFailed   KFBCvTwinExceptionErrConstants = -30515
-	KFBCaddDocFailed          KFBCvTwinExceptionErrConstants = -30516
-	KFBCallocFailed           KFBCvTwinExceptionErrConstants = -30502
-	KFBCanalysisNotAvailable  KFBCvTwinExceptionErrConstants = -30527
-	KFBCbadIndexFile          KFBCvTwinExceptionErrConstants = -30505
-	KFBCbadIndexFileVersion   KFBCvTwinExceptionErrConstants = -30528
-	KFBCbadParam              KFBCvTwinExceptionErrConstants = -30503
-	KFBCbadSearchSession      KFBCvTwinExceptionErrConstants = -30531
-	KFBCcommitFailed          KFBCvTwinExceptionErrConstants = -30509
-	KFBCcompactionFailed      KFBCvTwinExceptionErrConstants = -30506
-	KFBCdeletionFailed        KFBCvTwinExceptionErrConstants = -30510
-	KFBCfileNotIndexed        KFBCvTwinExceptionErrConstants = -30504
-	KFBCflushFailed           KFBCvTwinExceptionErrConstants = -30517
-	KFBCillegalSessionChange  KFBCvTwinExceptionErrConstants = -30526
-	KFBCindexCreationFailed   KFBCvTwinExceptionErrConstants = -30514
-	KFBCindexDiskIOFailed     KFBCvTwinExceptionErrConstants = -30530
-	KFBCindexFileDestroyed    KFBCvTwinExceptionErrConstants = -30522
-	KFBCindexNotAvailable     KFBCvTwinExceptionErrConstants = -30523
-	KFBCindexNotFound         KFBCvTwinExceptionErrConstants = -30518
-	KFBCindexingCanceled      KFBCvTwinExceptionErrConstants = -30520
-	KFBCindexingFailed        KFBCvTwinExceptionErrConstants = -30508
-	KFBCmergingFailed         KFBCvTwinExceptionErrConstants = -30513
-	KFBCmoveFailed            KFBCvTwinExceptionErrConstants = -30511
-	KFBCnoIndexesFound        KFBCvTwinExceptionErrConstants = -30501
-	KFBCnoSearchSession       KFBCvTwinExceptionErrConstants = -30519
-	KFBCnoSuchHit             KFBCvTwinExceptionErrConstants = -30532
-	KFBCsearchFailed          KFBCvTwinExceptionErrConstants = -30524
-	KFBCsomeFilesNotIndexed   KFBCvTwinExceptionErrConstants = -30525
-	KFBCsummarizationCanceled KFBCvTwinExceptionErrConstants = -30529
-	KFBCtokenizationFailed    KFBCvTwinExceptionErrConstants = -30512
-	KFBCvTwinExceptionErr     KFBCvTwinExceptionErrConstants = -30500
-	KFBCvalidationFailed      KFBCvTwinExceptionErrConstants = -30507
+	KFBCaccessCanceled        KFBC = -30521
+	KFBCaccessorStoreFailed   KFBC = -30515
+	KFBCaddDocFailed          KFBC = -30516
+	KFBCallocFailed           KFBC = -30502
+	KFBCanalysisNotAvailable  KFBC = -30527
+	KFBCbadIndexFile          KFBC = -30505
+	KFBCbadIndexFileVersion   KFBC = -30528
+	KFBCbadParam              KFBC = -30503
+	KFBCbadSearchSession      KFBC = -30531
+	KFBCcommitFailed          KFBC = -30509
+	KFBCcompactionFailed      KFBC = -30506
+	KFBCdeletionFailed        KFBC = -30510
+	KFBCfileNotIndexed        KFBC = -30504
+	KFBCflushFailed           KFBC = -30517
+	KFBCillegalSessionChange  KFBC = -30526
+	KFBCindexCreationFailed   KFBC = -30514
+	KFBCindexDiskIOFailed     KFBC = -30530
+	KFBCindexFileDestroyed    KFBC = -30522
+	KFBCindexNotAvailable     KFBC = -30523
+	KFBCindexNotFound         KFBC = -30518
+	KFBCindexingCanceled      KFBC = -30520
+	KFBCindexingFailed        KFBC = -30508
+	KFBCmergingFailed         KFBC = -30513
+	KFBCmoveFailed            KFBC = -30511
+	KFBCnoIndexesFound        KFBC = -30501
+	KFBCnoSearchSession       KFBC = -30519
+	KFBCnoSuchHit             KFBC = -30532
+	KFBCsearchFailed          KFBC = -30524
+	KFBCsomeFilesNotIndexed   KFBC = -30525
+	KFBCsummarizationCanceled KFBC = -30529
+	KFBCtokenizationFailed    KFBC = -30512
+	KFBCvTwinExceptionErr     KFBC = -30500
+	KFBCvalidationFailed      KFBC = -30507
 )
 
-func (e KFBCvTwinExceptionErrConstants) String() string {
+func (e KFBC) String() string {
 	switch e {
 	case KFBCaccessCanceled:
 		return "KFBCaccessCanceled"
@@ -16577,7 +16947,7 @@ func (e KFBCvTwinExceptionErrConstants) String() string {
 	case KFBCvalidationFailed:
 		return "KFBCvalidationFailed"
 	default:
-		return fmt.Sprintf("KFBCvTwinExceptionErrConstants(%d)", e)
+		return fmt.Sprintf("KFBC(%d)", e)
 	}
 }
 
@@ -17909,17 +18279,17 @@ func (e KHandleIsResourceMaskConstants) String() string {
 	}
 }
 
-type KHuge1BitMaskConstants uint32
+type KHuge uint32
 
 const (
-	KHuge1BitMask  KHuge1BitMaskConstants = 'i'<<24 | 'c'<<16 | 'h'<<8 | '#' // 'ich#'
-	KHuge32BitData KHuge1BitMaskConstants = 'i'<<24 | 'h'<<16 | '3'<<8 | '2' // 'ih32'
-	KHuge4BitData  KHuge1BitMaskConstants = 'i'<<24 | 'c'<<16 | 'h'<<8 | '4' // 'ich4'
-	KHuge8BitData  KHuge1BitMaskConstants = 'i'<<24 | 'c'<<16 | 'h'<<8 | '8' // 'ich8'
-	KHuge8BitMask  KHuge1BitMaskConstants = 'h'<<24 | '8'<<16 | 'm'<<8 | 'k' // 'h8mk'
+	KHuge1BitMask  KHuge = 'i'<<24 | 'c'<<16 | 'h'<<8 | '#' // 'ich#'
+	KHuge32BitData KHuge = 'i'<<24 | 'h'<<16 | '3'<<8 | '2' // 'ih32'
+	KHuge4BitData  KHuge = 'i'<<24 | 'c'<<16 | 'h'<<8 | '4' // 'ich4'
+	KHuge8BitData  KHuge = 'i'<<24 | 'c'<<16 | 'h'<<8 | '8' // 'ich8'
+	KHuge8BitMask  KHuge = 'h'<<24 | '8'<<16 | 'm'<<8 | 'k' // 'h8mk'
 )
 
-func (e KHuge1BitMaskConstants) String() string {
+func (e KHuge) String() string {
 	switch e {
 	case KHuge1BitMask:
 		return "KHuge1BitMask"
@@ -17932,7 +18302,7 @@ func (e KHuge1BitMaskConstants) String() string {
 	case KHuge8BitMask:
 		return "KHuge8BitMask"
 	default:
-		return fmt.Sprintf("KHuge1BitMaskConstants(%d)", e)
+		return fmt.Sprintf("KHuge(%d)", e)
 	}
 }
 
@@ -19740,43 +20110,43 @@ func (e KModem) String() string {
 	}
 }
 
-type KNSL68kContextNotSupportedConstants int32
+type KNSL int32
 
 const (
-	KNSL68kContextNotSupported     KNSL68kContextNotSupportedConstants = -4170
-	KNSLBadClientInfoPtr           KNSL68kContextNotSupportedConstants = -4185
-	KNSLBadDataTypeErr             KNSL68kContextNotSupportedConstants = -4193
-	KNSLBadNetConnection           KNSL68kContextNotSupportedConstants = -4192
-	KNSLBadProtocolTypeErr         KNSL68kContextNotSupportedConstants = -4183
-	KNSLBadReferenceErr            KNSL68kContextNotSupportedConstants = -4195
-	KNSLBadServiceTypeErr          KNSL68kContextNotSupportedConstants = -4194
-	KNSLBadURLSyntax               KNSL68kContextNotSupportedConstants = -4172
-	KNSLBufferTooSmallForData      KNSL68kContextNotSupportedConstants = -4187
-	KNSLCannotContinueLookup       KNSL68kContextNotSupportedConstants = -4186
-	KNSLErrNullPtrError            KNSL68kContextNotSupportedConstants = -4176
-	KNSLInitializationFailed       KNSL68kContextNotSupportedConstants = -4200
-	KNSLInsufficientOTVer          KNSL68kContextNotSupportedConstants = -4197
-	KNSLInsufficientSysVer         KNSL68kContextNotSupportedConstants = -4198
-	KNSLInvalidPluginSpec          KNSL68kContextNotSupportedConstants = -4190
-	KNSLNoCarbonLib                KNSL68kContextNotSupportedConstants = -4173
-	KNSLNoContextAvailable         KNSL68kContextNotSupportedConstants = -4188
-	KNSLNoElementsInList           KNSL68kContextNotSupportedConstants = -4196
-	KNSLNoPluginsForSearch         KNSL68kContextNotSupportedConstants = -4179
-	KNSLNoPluginsFound             KNSL68kContextNotSupportedConstants = -4181
-	KNSLNoSupportForService        KNSL68kContextNotSupportedConstants = -4191
-	KNSLNotImplementedYet          KNSL68kContextNotSupportedConstants = -4175
-	KNSLNotInitialized             KNSL68kContextNotSupportedConstants = -4199
-	KNSLNullListPtr                KNSL68kContextNotSupportedConstants = -4184
-	KNSLNullNeighborhoodPtr        KNSL68kContextNotSupportedConstants = -4178
-	KNSLPluginLoadFailed           KNSL68kContextNotSupportedConstants = -4182
-	KNSLRequestBufferAlreadyInList KNSL68kContextNotSupportedConstants = -4189
-	KNSLSchedulerError             KNSL68kContextNotSupportedConstants = -4171
-	KNSLSearchAlreadyInProgress    KNSL68kContextNotSupportedConstants = -4180
-	KNSLSomePluginsFailedToLoad    KNSL68kContextNotSupportedConstants = -4177
-	KNSLUILibraryNotAvailable      KNSL68kContextNotSupportedConstants = -4174
+	KNSL68kContextNotSupported     KNSL = -4170
+	KNSLBadClientInfoPtr           KNSL = -4185
+	KNSLBadDataTypeErr             KNSL = -4193
+	KNSLBadNetConnection           KNSL = -4192
+	KNSLBadProtocolTypeErr         KNSL = -4183
+	KNSLBadReferenceErr            KNSL = -4195
+	KNSLBadServiceTypeErr          KNSL = -4194
+	KNSLBadURLSyntax               KNSL = -4172
+	KNSLBufferTooSmallForData      KNSL = -4187
+	KNSLCannotContinueLookup       KNSL = -4186
+	KNSLErrNullPtrError            KNSL = -4176
+	KNSLInitializationFailed       KNSL = -4200
+	KNSLInsufficientOTVer          KNSL = -4197
+	KNSLInsufficientSysVer         KNSL = -4198
+	KNSLInvalidPluginSpec          KNSL = -4190
+	KNSLNoCarbonLib                KNSL = -4173
+	KNSLNoContextAvailable         KNSL = -4188
+	KNSLNoElementsInList           KNSL = -4196
+	KNSLNoPluginsForSearch         KNSL = -4179
+	KNSLNoPluginsFound             KNSL = -4181
+	KNSLNoSupportForService        KNSL = -4191
+	KNSLNotImplementedYet          KNSL = -4175
+	KNSLNotInitialized             KNSL = -4199
+	KNSLNullListPtr                KNSL = -4184
+	KNSLNullNeighborhoodPtr        KNSL = -4178
+	KNSLPluginLoadFailed           KNSL = -4182
+	KNSLRequestBufferAlreadyInList KNSL = -4189
+	KNSLSchedulerError             KNSL = -4171
+	KNSLSearchAlreadyInProgress    KNSL = -4180
+	KNSLSomePluginsFailedToLoad    KNSL = -4177
+	KNSLUILibraryNotAvailable      KNSL = -4174
 )
 
-func (e KNSL68kContextNotSupportedConstants) String() string {
+func (e KNSL) String() string {
 	switch e {
 	case KNSL68kContextNotSupported:
 		return "KNSL68kContextNotSupported"
@@ -19841,7 +20211,7 @@ func (e KNSL68kContextNotSupportedConstants) String() string {
 	case KNSLUILibraryNotAvailable:
 		return "KNSLUILibraryNotAvailable"
 	default:
-		return fmt.Sprintf("KNSL68kContextNotSupportedConstants(%d)", e)
+		return fmt.Sprintf("KNSL(%d)", e)
 	}
 }
 
@@ -20121,16 +20491,16 @@ func (e KNoUserAuthenticationConstants) String() string {
 	}
 }
 
-type KOSIZDontOpenResourceFileConstants uint32
+type KOSIZ uint32
 
 const (
-	KOSIZCodeInSharedLibraries  KOSIZDontOpenResourceFileConstants = 11
-	KOSIZDontOpenResourceFile   KOSIZDontOpenResourceFileConstants = 15
-	KOSIZOpenWithReadPermission KOSIZDontOpenResourceFileConstants = 13
-	KOSIZdontAcceptRemoteEvents KOSIZDontOpenResourceFileConstants = 14
+	KOSIZCodeInSharedLibraries  KOSIZ = 11
+	KOSIZDontOpenResourceFile   KOSIZ = 15
+	KOSIZOpenWithReadPermission KOSIZ = 13
+	KOSIZdontAcceptRemoteEvents KOSIZ = 14
 )
 
-func (e KOSIZDontOpenResourceFileConstants) String() string {
+func (e KOSIZ) String() string {
 	switch e {
 	case KOSIZCodeInSharedLibraries:
 		return "KOSIZCodeInSharedLibraries"
@@ -20141,7 +20511,7 @@ func (e KOSIZDontOpenResourceFileConstants) String() string {
 	case KOSIZdontAcceptRemoteEvents:
 		return "KOSIZdontAcceptRemoteEvents"
 	default:
-		return fmt.Sprintf("KOSIZDontOpenResourceFileConstants(%d)", e)
+		return fmt.Sprintf("KOSIZ(%d)", e)
 	}
 }
 
@@ -20438,6 +20808,19 @@ func (e KOTNoErrorConstants) String() string {
 	default:
 		return fmt.Sprintf("KOTNoErrorConstants(%d)", e)
 	}
+}
+
+// Error implements the error interface for [KOTNoErrorConstants].
+func (e KOTNoErrorConstants) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KOTNoError], or e as a Go error otherwise.
+func (e KOTNoErrorConstants) Err() error {
+	if e == KOTNoError {
+		return nil
+	}
+	return e
 }
 
 type KOld68kRTAConstants uint32
@@ -22231,21 +22614,21 @@ func (e KSKSearchOption) String() string {
 	}
 }
 
-type KSOAP1999SchemaConstants uint32
+type KSOAP uint32
 
 const (
-	KSOAP1999Schema KSOAP1999SchemaConstants = 's'<<24 | 's'<<16 | '9'<<8 | '9' // 'ss99'
-	KSOAP2001Schema KSOAP1999SchemaConstants = 's'<<24 | 's'<<16 | '0'<<8 | '1' // 'ss01'
+	KSOAP1999Schema KSOAP = 's'<<24 | 's'<<16 | '9'<<8 | '9' // 'ss99'
+	KSOAP2001Schema KSOAP = 's'<<24 | 's'<<16 | '0'<<8 | '1' // 'ss01'
 )
 
-func (e KSOAP1999SchemaConstants) String() string {
+func (e KSOAP) String() string {
 	switch e {
 	case KSOAP1999Schema:
 		return "KSOAP1999Schema"
 	case KSOAP2001Schema:
 		return "KSOAP2001Schema"
 	default:
-		return fmt.Sprintf("KSOAP1999SchemaConstants(%d)", e)
+		return fmt.Sprintf("KSOAP(%d)", e)
 	}
 }
 
@@ -25258,29 +25641,29 @@ func (e KUCTypeSelectMaxList) String() string {
 	}
 }
 
-type KURLInvalidURLReferenceErrorConstants int32
+type KURL int32
 
 const (
-	KURL68kNotSupportedError          KURLInvalidURLReferenceErrorConstants = -30788
-	KURLAccessNotAvailableError       KURLInvalidURLReferenceErrorConstants = -30787
-	KURLAuthenticationError           KURLInvalidURLReferenceErrorConstants = -30776
-	KURLDestinationExistsError        KURLInvalidURLReferenceErrorConstants = -30772
-	KURLExtensionFailureError         KURLInvalidURLReferenceErrorConstants = -30785
-	KURLFileEmptyError                KURLInvalidURLReferenceErrorConstants = -30783
-	KURLInvalidCallError              KURLInvalidURLReferenceErrorConstants = -30781
-	KURLInvalidConfigurationError     KURLInvalidURLReferenceErrorConstants = -30786
-	KURLInvalidURLError               KURLInvalidURLReferenceErrorConstants = -30773
-	KURLInvalidURLReferenceError      KURLInvalidURLReferenceErrorConstants = -30770
-	KURLProgressAlreadyDisplayedError KURLInvalidURLReferenceErrorConstants = -30771
-	KURLPropertyBufferTooSmallError   KURLInvalidURLReferenceErrorConstants = -30779
-	KURLPropertyNotYetKnownError      KURLInvalidURLReferenceErrorConstants = -30777
-	KURLServerBusyError               KURLInvalidURLReferenceErrorConstants = -30775
-	KURLUnknownPropertyError          KURLInvalidURLReferenceErrorConstants = -30778
-	KURLUnsettablePropertyError       KURLInvalidURLReferenceErrorConstants = -30780
-	KURLUnsupportedSchemeError        KURLInvalidURLReferenceErrorConstants = -30774
+	KURL68kNotSupportedError          KURL = -30788
+	KURLAccessNotAvailableError       KURL = -30787
+	KURLAuthenticationError           KURL = -30776
+	KURLDestinationExistsError        KURL = -30772
+	KURLExtensionFailureError         KURL = -30785
+	KURLFileEmptyError                KURL = -30783
+	KURLInvalidCallError              KURL = -30781
+	KURLInvalidConfigurationError     KURL = -30786
+	KURLInvalidURLError               KURL = -30773
+	KURLInvalidURLReferenceError      KURL = -30770
+	KURLProgressAlreadyDisplayedError KURL = -30771
+	KURLPropertyBufferTooSmallError   KURL = -30779
+	KURLPropertyNotYetKnownError      KURL = -30777
+	KURLServerBusyError               KURL = -30775
+	KURLUnknownPropertyError          KURL = -30778
+	KURLUnsettablePropertyError       KURL = -30780
+	KURLUnsupportedSchemeError        KURL = -30774
 )
 
-func (e KURLInvalidURLReferenceErrorConstants) String() string {
+func (e KURL) String() string {
 	switch e {
 	case KURL68kNotSupportedError:
 		return "KURL68kNotSupportedError"
@@ -25317,7 +25700,7 @@ func (e KURLInvalidURLReferenceErrorConstants) String() string {
 	case KURLUnsupportedSchemeError:
 		return "KURLUnsupportedSchemeError"
 	default:
-		return fmt.Sprintf("KURLInvalidURLReferenceErrorConstants(%d)", e)
+		return fmt.Sprintf("KURL(%d)", e)
 	}
 }
 
@@ -26493,830 +26876,6 @@ func (e KeucKr) String() string {
 		return "KEUC_KR_DOSVariant"
 	default:
 		return fmt.Sprintf("KeucKr(%d)", e)
-	}
-}
-
-type KeyAEAngleConstants uint32
-
-const (
-	KeyAEAngle    KeyAEAngleConstants = 'k'<<24 | 'a'<<16 | 'n'<<8 | 'g' // 'kang'
-	KeyAEArcAngle KeyAEAngleConstants = 'p'<<24 | 'a'<<16 | 'r'<<8 | 'c' // 'parc'
-)
-
-func (e KeyAEAngleConstants) String() string {
-	switch e {
-	case KeyAEAngle:
-		return "KeyAEAngle"
-	case KeyAEArcAngle:
-		return "KeyAEArcAngle"
-	default:
-		return fmt.Sprintf("KeyAEAngleConstants(%d)", e)
-	}
-}
-
-type KeyAEBaseAddrConstants uint32
-
-const (
-	KeyAEBaseAddr       KeyAEBaseAddrConstants = 'b'<<24 | 'a'<<16 | 'd'<<8 | 'd' // 'badd'
-	KeyAEBestType       KeyAEBaseAddrConstants = 'p'<<24 | 'b'<<16 | 's'<<8 | 't' // 'pbst'
-	KeyAEBgndColor      KeyAEBaseAddrConstants = 'k'<<24 | 'b'<<16 | 'c'<<8 | 'l' // 'kbcl'
-	KeyAEBgndPattern    KeyAEBaseAddrConstants = 'k'<<24 | 'b'<<16 | 'p'<<8 | 't' // 'kbpt'
-	KeyAEBounds         KeyAEBaseAddrConstants = 'p'<<24 | 'b'<<16 | 'n'<<8 | 'd' // 'pbnd'
-	KeyAECellList       KeyAEBaseAddrConstants = 'k'<<24 | 'c'<<16 | 'l'<<8 | 't' // 'kclt'
-	KeyAEClassID        KeyAEBaseAddrConstants = 'c'<<24 | 'l'<<16 | 'I'<<8 | 'D' // 'clID'
-	KeyAEColor          KeyAEBaseAddrConstants = 'c'<<24 | 'o'<<16 | 'l'<<8 | 'r' // 'colr'
-	KeyAEColorTable     KeyAEBaseAddrConstants = 'c'<<24 | 'l'<<16 | 't'<<8 | 'b' // 'cltb'
-	KeyAECurveHeight    KeyAEBaseAddrConstants = 'k'<<24 | 'c'<<16 | 'h'<<8 | 'd' // 'kchd'
-	KeyAECurveWidth     KeyAEBaseAddrConstants = 'k'<<24 | 'c'<<16 | 'w'<<8 | 'd' // 'kcwd'
-	KeyAEDashStyle      KeyAEBaseAddrConstants = 'p'<<24 | 'd'<<16 | 's'<<8 | 't' // 'pdst'
-	KeyAEData           KeyAEBaseAddrConstants = 'd'<<24 | 'a'<<16 | 't'<<8 | 'a' // 'data'
-	KeyAEDefaultType    KeyAEBaseAddrConstants = 'd'<<24 | 'e'<<16 | 'f'<<8 | 't' // 'deft'
-	KeyAEDefinitionRect KeyAEBaseAddrConstants = 'p'<<24 | 'd'<<16 | 'r'<<8 | 't' // 'pdrt'
-	KeyAEDescType       KeyAEBaseAddrConstants = 'd'<<24 | 's'<<16 | 't'<<8 | 'p' // 'dstp'
-	KeyAEDestination    KeyAEBaseAddrConstants = 'd'<<24 | 'e'<<16 | 's'<<8 | 't' // 'dest'
-	KeyAEDoAntiAlias    KeyAEBaseAddrConstants = 'a'<<24 | 'n'<<16 | 't'<<8 | 'a' // 'anta'
-	KeyAEDoDithered     KeyAEBaseAddrConstants = 'g'<<24 | 'd'<<16 | 'i'<<8 | 't' // 'gdit'
-	KeyAEDoRotate       KeyAEBaseAddrConstants = 'k'<<24 | 'd'<<16 | 'r'<<8 | 't' // 'kdrt'
-)
-
-func (e KeyAEBaseAddrConstants) String() string {
-	switch e {
-	case KeyAEBaseAddr:
-		return "KeyAEBaseAddr"
-	case KeyAEBestType:
-		return "KeyAEBestType"
-	case KeyAEBgndColor:
-		return "KeyAEBgndColor"
-	case KeyAEBgndPattern:
-		return "KeyAEBgndPattern"
-	case KeyAEBounds:
-		return "KeyAEBounds"
-	case KeyAECellList:
-		return "KeyAECellList"
-	case KeyAEClassID:
-		return "KeyAEClassID"
-	case KeyAEColor:
-		return "KeyAEColor"
-	case KeyAEColorTable:
-		return "KeyAEColorTable"
-	case KeyAECurveHeight:
-		return "KeyAECurveHeight"
-	case KeyAECurveWidth:
-		return "KeyAECurveWidth"
-	case KeyAEDashStyle:
-		return "KeyAEDashStyle"
-	case KeyAEData:
-		return "KeyAEData"
-	case KeyAEDefaultType:
-		return "KeyAEDefaultType"
-	case KeyAEDefinitionRect:
-		return "KeyAEDefinitionRect"
-	case KeyAEDescType:
-		return "KeyAEDescType"
-	case KeyAEDestination:
-		return "KeyAEDestination"
-	case KeyAEDoAntiAlias:
-		return "KeyAEDoAntiAlias"
-	case KeyAEDoDithered:
-		return "KeyAEDoDithered"
-	case KeyAEDoRotate:
-		return "KeyAEDoRotate"
-	default:
-		return fmt.Sprintf("KeyAEBaseAddrConstants(%d)", e)
-	}
-}
-
-type KeyAEDoScaleConstants uint32
-
-const (
-	KeyAEDoScale        KeyAEDoScaleConstants = 'k'<<24 | 's'<<16 | 'c'<<8 | 'a' // 'ksca'
-	KeyAEDoTranslate    KeyAEDoScaleConstants = 'k'<<24 | 't'<<16 | 'r'<<8 | 'a' // 'ktra'
-	KeyAEEditionFileLoc KeyAEDoScaleConstants = 'e'<<24 | 'l'<<16 | 'o'<<8 | 'c' // 'eloc'
-	KeyAEElements       KeyAEDoScaleConstants = 'e'<<24 | 'l'<<16 | 'm'<<8 | 's' // 'elms'
-	KeyAEEndPoint       KeyAEDoScaleConstants = 'p'<<24 | 'e'<<16 | 'n'<<8 | 'd' // 'pend'
-	KeyAEEventClass     KeyAEDoScaleConstants = 'e'<<24 | 'v'<<16 | 'c'<<8 | 'l' // 'evcl'
-	KeyAEEventID        KeyAEDoScaleConstants = 'e'<<24 | 'v'<<16 | 't'<<8 | 'i' // 'evti'
-	KeyAEFile           KeyAEDoScaleConstants = 'k'<<24 | 'f'<<16 | 'i'<<8 | 'l' // 'kfil'
-	KeyAEFileType       KeyAEDoScaleConstants = 'f'<<24 | 'l'<<16 | 't'<<8 | 'p' // 'fltp'
-	KeyAEFillColor      KeyAEDoScaleConstants = 'f'<<24 | 'l'<<16 | 'c'<<8 | 'l' // 'flcl'
-	KeyAEFillPattern    KeyAEDoScaleConstants = 'f'<<24 | 'l'<<16 | 'p'<<8 | 't' // 'flpt'
-	KeyAEFlipHorizontal KeyAEDoScaleConstants = 'k'<<24 | 'f'<<16 | 'h'<<8 | 'o' // 'kfho'
-	KeyAEFlipVertical   KeyAEDoScaleConstants = 'k'<<24 | 'f'<<16 | 'v'<<8 | 't' // 'kfvt'
-	KeyAEFont           KeyAEDoScaleConstants = 'f'<<24 | 'o'<<16 | 'n'<<8 | 't' // 'font'
-	KeyAEFormula        KeyAEDoScaleConstants = 'p'<<24 | 'f'<<16 | 'o'<<8 | 'r' // 'pfor'
-	KeyAEGraphicObjects KeyAEDoScaleConstants = 'g'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'gobs'
-	KeyAEID             KeyAEDoScaleConstants = 'I'<<24 | 'D'<<16 | ' '<<8 | ' ' // 'ID  '
-	KeyAEImageQuality   KeyAEDoScaleConstants = 'g'<<24 | 'q'<<16 | 'u'<<8 | 'a' // 'gqua'
-	KeyAEInsertHere     KeyAEDoScaleConstants = 'i'<<24 | 'n'<<16 | 's'<<8 | 'h' // 'insh'
-	KeyAEKeyForms       KeyAEDoScaleConstants = 'k'<<24 | 'e'<<16 | 'y'<<8 | 'f' // 'keyf'
-)
-
-func (e KeyAEDoScaleConstants) String() string {
-	switch e {
-	case KeyAEDoScale:
-		return "KeyAEDoScale"
-	case KeyAEDoTranslate:
-		return "KeyAEDoTranslate"
-	case KeyAEEditionFileLoc:
-		return "KeyAEEditionFileLoc"
-	case KeyAEElements:
-		return "KeyAEElements"
-	case KeyAEEndPoint:
-		return "KeyAEEndPoint"
-	case KeyAEEventClass:
-		return "KeyAEEventClass"
-	case KeyAEEventID:
-		return "KeyAEEventID"
-	case KeyAEFile:
-		return "KeyAEFile"
-	case KeyAEFileType:
-		return "KeyAEFileType"
-	case KeyAEFillColor:
-		return "KeyAEFillColor"
-	case KeyAEFillPattern:
-		return "KeyAEFillPattern"
-	case KeyAEFlipHorizontal:
-		return "KeyAEFlipHorizontal"
-	case KeyAEFlipVertical:
-		return "KeyAEFlipVertical"
-	case KeyAEFont:
-		return "KeyAEFont"
-	case KeyAEFormula:
-		return "KeyAEFormula"
-	case KeyAEGraphicObjects:
-		return "KeyAEGraphicObjects"
-	case KeyAEID:
-		return "KeyAEID"
-	case KeyAEImageQuality:
-		return "KeyAEImageQuality"
-	case KeyAEInsertHere:
-		return "KeyAEInsertHere"
-	case KeyAEKeyForms:
-		return "KeyAEKeyForms"
-	default:
-		return fmt.Sprintf("KeyAEDoScaleConstants(%d)", e)
-	}
-}
-
-type KeyAEHiliteRangeConstants uint32
-
-const (
-	KeyAEClauseOffsets KeyAEHiliteRangeConstants = 'c'<<24 | 'l'<<16 | 'a'<<8 | 'u' // 'clau'
-	KeyAEDragging      KeyAEHiliteRangeConstants = 'b'<<24 | 'o'<<16 | 'o'<<8 | 'l' // 'bool'
-	KeyAEHiliteRange   KeyAEHiliteRangeConstants = 'h'<<24 | 'r'<<16 | 'n'<<8 | 'g' // 'hrng'
-	KeyAELeftSide      KeyAEHiliteRangeConstants = 'k'<<24 | 'l'<<16 | 'e'<<8 | 'f' // 'klef'
-	KeyAEOffset        KeyAEHiliteRangeConstants = 'o'<<24 | 'f'<<16 | 's'<<8 | 't' // 'ofst'
-	KeyAEPinRange      KeyAEHiliteRangeConstants = 'p'<<24 | 'n'<<16 | 'r'<<8 | 'g' // 'pnrg'
-	KeyAEPoint         KeyAEHiliteRangeConstants = 'g'<<24 | 'p'<<16 | 'o'<<8 | 's' // 'gpos'
-	KeyAERegionClass   KeyAEHiliteRangeConstants = 'r'<<24 | 'g'<<16 | 'n'<<8 | 'c' // 'rgnc'
-)
-
-func (e KeyAEHiliteRangeConstants) String() string {
-	switch e {
-	case KeyAEClauseOffsets:
-		return "KeyAEClauseOffsets"
-	case KeyAEDragging:
-		return "KeyAEDragging"
-	case KeyAEHiliteRange:
-		return "KeyAEHiliteRange"
-	case KeyAELeftSide:
-		return "KeyAELeftSide"
-	case KeyAEOffset:
-		return "KeyAEOffset"
-	case KeyAEPinRange:
-		return "KeyAEPinRange"
-	case KeyAEPoint:
-		return "KeyAEPoint"
-	case KeyAERegionClass:
-		return "KeyAERegionClass"
-	default:
-		return fmt.Sprintf("KeyAEHiliteRangeConstants(%d)", e)
-	}
-}
-
-type KeyAEKeywordConstants uint32
-
-const (
-	KeyAEKeyword       KeyAEKeywordConstants = 'k'<<24 | 'y'<<16 | 'w'<<8 | 'd' // 'kywd'
-	KeyAELevel         KeyAEKeywordConstants = 'l'<<24 | 'e'<<16 | 'v'<<8 | 'l' // 'levl'
-	KeyAELineArrow     KeyAEKeywordConstants = 'a'<<24 | 'r'<<16 | 'r'<<8 | 'o' // 'arro'
-	KeyAEName          KeyAEKeywordConstants = 'p'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'pnam'
-	KeyAENewElementLoc KeyAEKeywordConstants = 'p'<<24 | 'n'<<16 | 'e'<<8 | 'l' // 'pnel'
-	KeyAEObject        KeyAEKeywordConstants = 'k'<<24 | 'o'<<16 | 'b'<<8 | 'j' // 'kobj'
-	KeyAEObjectClass   KeyAEKeywordConstants = 'k'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'kocl'
-	KeyAEOffStyles     KeyAEKeywordConstants = 'o'<<24 | 'f'<<16 | 's'<<8 | 't' // 'ofst'
-	KeyAEOnStyles      KeyAEKeywordConstants = 'o'<<24 | 'n'<<16 | 's'<<8 | 't' // 'onst'
-	KeyAEPMTable       KeyAEKeywordConstants = 'k'<<24 | 'p'<<16 | 'm'<<8 | 't' // 'kpmt'
-	KeyAEParamFlags    KeyAEKeywordConstants = 'p'<<24 | 'm'<<16 | 'f'<<8 | 'g' // 'pmfg'
-	KeyAEParameters    KeyAEKeywordConstants = 'p'<<24 | 'r'<<16 | 'm'<<8 | 's' // 'prms'
-	KeyAEPenColor      KeyAEKeywordConstants = 'p'<<24 | 'p'<<16 | 'c'<<8 | 'l' // 'ppcl'
-	KeyAEPenPattern    KeyAEKeywordConstants = 'p'<<24 | 'p'<<16 | 'p'<<8 | 'a' // 'pppa'
-	KeyAEPenWidth      KeyAEKeywordConstants = 'p'<<24 | 'p'<<16 | 'w'<<8 | 'd' // 'ppwd'
-	KeyAEPixMapMinus   KeyAEKeywordConstants = 'k'<<24 | 'p'<<16 | 'm'<<8 | 'm' // 'kpmm'
-	KeyAEPixelDepth    KeyAEKeywordConstants = 'p'<<24 | 'd'<<16 | 'p'<<8 | 't' // 'pdpt'
-	KeyAEPointList     KeyAEKeywordConstants = 'p'<<24 | 't'<<16 | 'l'<<8 | 't' // 'ptlt'
-	KeyAEPointSize     KeyAEKeywordConstants = 'p'<<24 | 't'<<16 | 's'<<8 | 'z' // 'ptsz'
-	KeyAEPosition      KeyAEKeywordConstants = 'k'<<24 | 'p'<<16 | 'o'<<8 | 's' // 'kpos'
-)
-
-func (e KeyAEKeywordConstants) String() string {
-	switch e {
-	case KeyAEKeyword:
-		return "KeyAEKeyword"
-	case KeyAELevel:
-		return "KeyAELevel"
-	case KeyAELineArrow:
-		return "KeyAELineArrow"
-	case KeyAEName:
-		return "KeyAEName"
-	case KeyAENewElementLoc:
-		return "KeyAENewElementLoc"
-	case KeyAEObject:
-		return "KeyAEObject"
-	case KeyAEObjectClass:
-		return "KeyAEObjectClass"
-	case KeyAEOffStyles:
-		return "KeyAEOffStyles"
-	case KeyAEOnStyles:
-		return "KeyAEOnStyles"
-	case KeyAEPMTable:
-		return "KeyAEPMTable"
-	case KeyAEParamFlags:
-		return "KeyAEParamFlags"
-	case KeyAEParameters:
-		return "KeyAEParameters"
-	case KeyAEPenColor:
-		return "KeyAEPenColor"
-	case KeyAEPenPattern:
-		return "KeyAEPenPattern"
-	case KeyAEPenWidth:
-		return "KeyAEPenWidth"
-	case KeyAEPixMapMinus:
-		return "KeyAEPixMapMinus"
-	case KeyAEPixelDepth:
-		return "KeyAEPixelDepth"
-	case KeyAEPointList:
-		return "KeyAEPointList"
-	case KeyAEPointSize:
-		return "KeyAEPointSize"
-	case KeyAEPosition:
-		return "KeyAEPosition"
-	default:
-		return fmt.Sprintf("KeyAEKeywordConstants(%d)", e)
-	}
-}
-
-type KeyAELaunchedAs uint32
-
-const (
-	// KeyAELaunchedAsLogInItem: If present in a `kAEOpenApplication` event, the receiving application was launched as a login item and should only perform actions suitable to that environment—for example, it probably shouldn't open an untitled document.
-	KeyAELaunchedAsLogInItem KeyAELaunchedAs = 'l'<<24 | 'g'<<16 | 'i'<<8 | 't' // 'lgit'
-	// KeyAELaunchedAsServiceItem: # Discussion
-	KeyAELaunchedAsServiceItem KeyAELaunchedAs = 's'<<24 | 'v'<<16 | 'i'<<8 | 't' // 'svit'
-)
-
-func (e KeyAELaunchedAs) String() string {
-	switch e {
-	case KeyAELaunchedAsLogInItem:
-		return "KeyAELaunchedAsLogInItem"
-	case KeyAELaunchedAsServiceItem:
-		return "KeyAELaunchedAsServiceItem"
-	default:
-		return fmt.Sprintf("KeyAELaunchedAs(%d)", e)
-	}
-}
-
-type KeyAEPropDataConstants uint32
-
-const (
-	KeyAEPropData      KeyAEPropDataConstants = 'p'<<24 | 'r'<<16 | 'd'<<8 | 't' // 'prdt'
-	KeyAEPropFlags     KeyAEPropDataConstants = 'p'<<24 | 'r'<<16 | 'f'<<8 | 'g' // 'prfg'
-	KeyAEPropID        KeyAEPropDataConstants = 'p'<<24 | 'r'<<16 | 'o'<<8 | 'p' // 'prop'
-	KeyAEProperties    KeyAEPropDataConstants = 'q'<<24 | 'p'<<16 | 'r'<<8 | 'o' // 'qpro'
-	KeyAEProperty      KeyAEPropDataConstants = 'k'<<24 | 'p'<<16 | 'r'<<8 | 'p' // 'kprp'
-	KeyAEProtection    KeyAEPropDataConstants = 'p'<<24 | 'p'<<16 | 'r'<<8 | 'o' // 'ppro'
-	KeyAERenderAs      KeyAEPropDataConstants = 'k'<<24 | 'r'<<16 | 'e'<<8 | 'n' // 'kren'
-	KeyAERequestedType KeyAEPropDataConstants = 'r'<<24 | 't'<<16 | 'y'<<8 | 'p' // 'rtyp'
-	KeyAEResult        KeyAEPropDataConstants = '-'<<24 | '-'<<16 | '-'<<8 | '-' // '----'
-	KeyAEResultInfo    KeyAEPropDataConstants = 'r'<<24 | 's'<<16 | 'i'<<8 | 'n' // 'rsin'
-	KeyAERotPoint      KeyAEPropDataConstants = 'k'<<24 | 'r'<<16 | 't'<<8 | 'p' // 'krtp'
-	KeyAERotation      KeyAEPropDataConstants = 'p'<<24 | 'r'<<16 | 'o'<<8 | 't' // 'prot'
-	KeyAERowList       KeyAEPropDataConstants = 'k'<<24 | 'r'<<16 | 'l'<<8 | 's' // 'krls'
-	KeyAESaveOptions   KeyAEPropDataConstants = 's'<<24 | 'a'<<16 | 'v'<<8 | 'o' // 'savo'
-	KeyAEScale         KeyAEPropDataConstants = 'p'<<24 | 's'<<16 | 'c'<<8 | 'l' // 'pscl'
-	KeyAEScriptTag     KeyAEPropDataConstants = 'p'<<24 | 's'<<16 | 'c'<<8 | 't' // 'psct'
-	// KeyAESearchText: # Discussion
-	KeyAESearchText KeyAEPropDataConstants = 's'<<24 | 't'<<16 | 'x'<<8 | 't' // 'stxt'
-	KeyAEShowWhere  KeyAEPropDataConstants = 's'<<24 | 'h'<<16 | 'o'<<8 | 'w' // 'show'
-	KeyAEStartAngle KeyAEPropDataConstants = 'p'<<24 | 'a'<<16 | 'n'<<8 | 'g' // 'pang'
-	KeyAEStartPoint KeyAEPropDataConstants = 'p'<<24 | 's'<<16 | 't'<<8 | 'p' // 'pstp'
-	KeyAEStyles     KeyAEPropDataConstants = 'k'<<24 | 's'<<16 | 't'<<8 | 'y' // 'ksty'
-)
-
-func (e KeyAEPropDataConstants) String() string {
-	switch e {
-	case KeyAEPropData:
-		return "KeyAEPropData"
-	case KeyAEPropFlags:
-		return "KeyAEPropFlags"
-	case KeyAEPropID:
-		return "KeyAEPropID"
-	case KeyAEProperties:
-		return "KeyAEProperties"
-	case KeyAEProperty:
-		return "KeyAEProperty"
-	case KeyAEProtection:
-		return "KeyAEProtection"
-	case KeyAERenderAs:
-		return "KeyAERenderAs"
-	case KeyAERequestedType:
-		return "KeyAERequestedType"
-	case KeyAEResult:
-		return "KeyAEResult"
-	case KeyAEResultInfo:
-		return "KeyAEResultInfo"
-	case KeyAERotPoint:
-		return "KeyAERotPoint"
-	case KeyAERotation:
-		return "KeyAERotation"
-	case KeyAERowList:
-		return "KeyAERowList"
-	case KeyAESaveOptions:
-		return "KeyAESaveOptions"
-	case KeyAEScale:
-		return "KeyAEScale"
-	case KeyAEScriptTag:
-		return "KeyAEScriptTag"
-	case KeyAESearchText:
-		return "KeyAESearchText"
-	case KeyAEShowWhere:
-		return "KeyAEShowWhere"
-	case KeyAEStartAngle:
-		return "KeyAEStartAngle"
-	case KeyAEStartPoint:
-		return "KeyAEStartPoint"
-	case KeyAEStyles:
-		return "KeyAEStyles"
-	default:
-		return fmt.Sprintf("KeyAEPropDataConstants(%d)", e)
-	}
-}
-
-type KeyAERangeStartConstants uint32
-
-const (
-	// KeyAEAdjustMarksProc: Mark-adjusting function.
-	KeyAEAdjustMarksProc KeyAERangeStartConstants = 'a'<<24 | 'd'<<16 | 'j'<<8 | 'm' // 'adjm'
-	// KeyAECompareProc: Object-comparison function.
-	KeyAECompareProc KeyAERangeStartConstants = 'c'<<24 | 'm'<<16 | 'p'<<8 | 'r' // 'cmpr'
-	// KeyAECountProc: Object-counting function.
-	KeyAECountProc KeyAERangeStartConstants = 'c'<<24 | 'o'<<16 | 'n'<<8 | 't' // 'cont'
-	// KeyAEGetErrDescProc: Get error descriptor callback function.
-	KeyAEGetErrDescProc KeyAERangeStartConstants = 'i'<<24 | 'n'<<16 | 'd'<<8 | 'c' // 'indc'
-	// KeyAEMarkProc: Object-marking function.
-	KeyAEMarkProc KeyAERangeStartConstants = 'm'<<24 | 'a'<<16 | 'r'<<8 | 'k' // 'mark'
-	// KeyAEMarkTokenProc: Mark token function.
-	KeyAEMarkTokenProc KeyAERangeStartConstants = 'm'<<24 | 'k'<<16 | 'i'<<8 | 'd' // 'mkid'
-	// KeyAERangeStart: Specifies the first Apple event object in a desired range.
-	KeyAERangeStart KeyAERangeStartConstants = 's'<<24 | 't'<<16 | 'a'<<8 | 'r' // 'star'
-	// KeyAERangeStop: Specifies the last Apple event object in the desired range.
-	KeyAERangeStop KeyAERangeStartConstants = 's'<<24 | 't'<<16 | 'o'<<8 | 'p' // 'stop'
-	// KeyDisposeTokenProc: Token disposal function.
-	KeyDisposeTokenProc KeyAERangeStartConstants = 'x'<<24 | 't'<<16 | 'o'<<8 | 'k' // 'xtok'
-)
-
-func (e KeyAERangeStartConstants) String() string {
-	switch e {
-	case KeyAEAdjustMarksProc:
-		return "KeyAEAdjustMarksProc"
-	case KeyAECompareProc:
-		return "KeyAECompareProc"
-	case KeyAECountProc:
-		return "KeyAECountProc"
-	case KeyAEGetErrDescProc:
-		return "KeyAEGetErrDescProc"
-	case KeyAEMarkProc:
-		return "KeyAEMarkProc"
-	case KeyAEMarkTokenProc:
-		return "KeyAEMarkTokenProc"
-	case KeyAERangeStart:
-		return "KeyAERangeStart"
-	case KeyAERangeStop:
-		return "KeyAERangeStop"
-	case KeyDisposeTokenProc:
-		return "KeyDisposeTokenProc"
-	default:
-		return fmt.Sprintf("KeyAERangeStartConstants(%d)", e)
-	}
-}
-
-type KeyAERestoreApp uint32
-
-const (
-	KeyAERestoreAppState KeyAERestoreApp = 'r'<<24 | 's'<<16 | 't'<<8 | 'o' // 'rsto'
-)
-
-func (e KeyAERestoreApp) String() string {
-	switch e {
-	case KeyAERestoreAppState:
-		return "KeyAERestoreAppState"
-	default:
-		return fmt.Sprintf("KeyAERestoreApp(%d)", e)
-	}
-}
-
-type KeyAESuiteIDConstants uint32
-
-const (
-	KeyAESuiteID         KeyAESuiteIDConstants = 's'<<24 | 'u'<<16 | 'i'<<8 | 't' // 'suit'
-	KeyAEText            KeyAESuiteIDConstants = 'k'<<24 | 't'<<16 | 'x'<<8 | 't' // 'ktxt'
-	KeyAETextColor       KeyAESuiteIDConstants = 'p'<<24 | 't'<<16 | 'x'<<8 | 'c' // 'ptxc'
-	KeyAETextFont        KeyAESuiteIDConstants = 'p'<<24 | 't'<<16 | 'x'<<8 | 'f' // 'ptxf'
-	KeyAETextLineAscent  KeyAESuiteIDConstants = 'k'<<24 | 't'<<16 | 'a'<<8 | 's' // 'ktas'
-	KeyAETextLineHeight  KeyAESuiteIDConstants = 'k'<<24 | 't'<<16 | 'l'<<8 | 'h' // 'ktlh'
-	KeyAETextPointSize   KeyAESuiteIDConstants = 'p'<<24 | 't'<<16 | 'p'<<8 | 's' // 'ptps'
-	KeyAETextStyles      KeyAESuiteIDConstants = 't'<<24 | 'x'<<16 | 's'<<8 | 't' // 'txst'
-	KeyAETheText         KeyAESuiteIDConstants = 't'<<24 | 'h'<<16 | 't'<<8 | 'x' // 'thtx'
-	KeyAETransferMode    KeyAESuiteIDConstants = 'p'<<24 | 'p'<<16 | 't'<<8 | 'm' // 'pptm'
-	KeyAETranslation     KeyAESuiteIDConstants = 'p'<<24 | 't'<<16 | 'r'<<8 | 's' // 'ptrs'
-	KeyAETryAsStructGraf KeyAESuiteIDConstants = 't'<<24 | 'o'<<16 | 'o'<<8 | 'g' // 'toog'
-	KeyAEUniformStyles   KeyAESuiteIDConstants = 'u'<<24 | 's'<<16 | 't'<<8 | 'l' // 'ustl'
-	KeyAEUpdateOn        KeyAESuiteIDConstants = 'p'<<24 | 'u'<<16 | 'p'<<8 | 'd' // 'pupd'
-	KeyAEUserTerm        KeyAESuiteIDConstants = 'u'<<24 | 't'<<16 | 'r'<<8 | 'm' // 'utrm'
-	KeyAEWindow          KeyAESuiteIDConstants = 'w'<<24 | 'n'<<16 | 'd'<<8 | 'w' // 'wndw'
-	KeyAEWritingCode     KeyAESuiteIDConstants = 'w'<<24 | 'r'<<16 | 'c'<<8 | 'd' // 'wrcd'
-)
-
-func (e KeyAESuiteIDConstants) String() string {
-	switch e {
-	case KeyAESuiteID:
-		return "KeyAESuiteID"
-	case KeyAEText:
-		return "KeyAEText"
-	case KeyAETextColor:
-		return "KeyAETextColor"
-	case KeyAETextFont:
-		return "KeyAETextFont"
-	case KeyAETextLineAscent:
-		return "KeyAETextLineAscent"
-	case KeyAETextLineHeight:
-		return "KeyAETextLineHeight"
-	case KeyAETextPointSize:
-		return "KeyAETextPointSize"
-	case KeyAETextStyles:
-		return "KeyAETextStyles"
-	case KeyAETheText:
-		return "KeyAETheText"
-	case KeyAETransferMode:
-		return "KeyAETransferMode"
-	case KeyAETranslation:
-		return "KeyAETranslation"
-	case KeyAETryAsStructGraf:
-		return "KeyAETryAsStructGraf"
-	case KeyAEUniformStyles:
-		return "KeyAEUniformStyles"
-	case KeyAEUpdateOn:
-		return "KeyAEUpdateOn"
-	case KeyAEUserTerm:
-		return "KeyAEUserTerm"
-	case KeyAEWindow:
-		return "KeyAEWindow"
-	case KeyAEWritingCode:
-		return "KeyAEWritingCode"
-	default:
-		return fmt.Sprintf("KeyAESuiteIDConstants(%d)", e)
-	}
-}
-
-type KeyDirectObjectConstants uint32
-
-const (
-	// KeyAERecorderCount: Used with the `keyword` parameter of the AEManagerInfo function.
-	KeyAERecorderCount KeyDirectObjectConstants = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'r' // 'recr'
-	// KeyAEVersion: Used with the `keyword` parameter of the AEManagerInfo function.
-	KeyAEVersion KeyDirectObjectConstants = 'v'<<24 | 'e'<<16 | 'r'<<8 | 's' // 'vers'
-	// KeyDirectObject: Direct parameter.
-	KeyDirectObject KeyDirectObjectConstants = '-'<<24 | '-'<<16 | '-'<<8 | '-' // '----'
-	// KeyErrorNumber: Error number.
-	KeyErrorNumber KeyDirectObjectConstants = 'e'<<24 | 'r'<<16 | 'r'<<8 | 'n' // 'errn'
-	// KeyErrorString: Error string.
-	KeyErrorString KeyDirectObjectConstants = 'e'<<24 | 'r'<<16 | 'r'<<8 | 's' // 'errs'
-	// KeyPreDispatch: A predispatch handler (an Apple event handler that the Apple Event Manager calls immediately before it dispatches an Apple event).
-	KeyPreDispatch KeyDirectObjectConstants = 'p'<<24 | 'h'<<16 | 'a'<<8 | 'c' // 'phac'
-	// KeyProcessSerialNumber: Process serial number.
-	KeyProcessSerialNumber KeyDirectObjectConstants = 'p'<<24 | 's'<<16 | 'n'<<8 | ' ' // 'psn '
-	// KeySelectProc: You pass this value in the `functionClass` parameter of the AEManagerInfo function to disable the Object Support Library.
-	KeySelectProc KeyDirectObjectConstants = 's'<<24 | 'e'<<16 | 'l'<<8 | 'h' // 'selh'
-)
-
-func (e KeyDirectObjectConstants) String() string {
-	switch e {
-	case KeyAERecorderCount:
-		return "KeyAERecorderCount"
-	case KeyAEVersion:
-		return "KeyAEVersion"
-	case KeyDirectObject:
-		return "KeyDirectObject"
-	case KeyErrorNumber:
-		return "KeyErrorNumber"
-	case KeyErrorString:
-		return "KeyErrorString"
-	case KeyPreDispatch:
-		return "KeyPreDispatch"
-	case KeyProcessSerialNumber:
-		return "KeyProcessSerialNumber"
-	case KeySelectProc:
-		return "KeySelectProc"
-	default:
-		return fmt.Sprintf("KeyDirectObjectConstants(%d)", e)
-	}
-}
-
-type KeyMenuIDConstants uint32
-
-const (
-	KeyCloseAllWindows KeyMenuIDConstants = 'c'<<24 | 'a'<<16 | 'w'<<8 | ' ' // 'caw '
-	KeyLocalWhere      KeyMenuIDConstants = 'l'<<24 | 'w'<<16 | 'h'<<8 | 'r' // 'lwhr'
-	KeyMenuID          KeyMenuIDConstants = 'm'<<24 | 'i'<<16 | 'd'<<8 | ' ' // 'mid '
-	KeyMenuItem        KeyMenuIDConstants = 'm'<<24 | 'i'<<16 | 't'<<8 | 'm' // 'mitm'
-	KeyNewBounds       KeyMenuIDConstants = 'n'<<24 | 'b'<<16 | 'n'<<8 | 'd' // 'nbnd'
-	KeyOriginalBounds  KeyMenuIDConstants = 'o'<<24 | 'b'<<16 | 'n'<<8 | 'd' // 'obnd'
-)
-
-func (e KeyMenuIDConstants) String() string {
-	switch e {
-	case KeyCloseAllWindows:
-		return "KeyCloseAllWindows"
-	case KeyLocalWhere:
-		return "KeyLocalWhere"
-	case KeyMenuID:
-		return "KeyMenuID"
-	case KeyMenuItem:
-		return "KeyMenuItem"
-	case KeyNewBounds:
-		return "KeyNewBounds"
-	case KeyOriginalBounds:
-		return "KeyOriginalBounds"
-	default:
-		return fmt.Sprintf("KeyMenuIDConstants(%d)", e)
-	}
-}
-
-type KeyMiscellaneousConstants uint32
-
-const (
-	KeyDriveNumber    KeyMiscellaneousConstants = 'd'<<24 | 'r'<<16 | 'v'<<8 | '#' // 'drv#'
-	KeyErrorCode      KeyMiscellaneousConstants = 'e'<<24 | 'r'<<16 | 'r'<<8 | '#' // 'err#'
-	KeyHighLevelClass KeyMiscellaneousConstants = 'h'<<24 | 'c'<<16 | 'l'<<8 | 's' // 'hcls'
-	KeyHighLevelID    KeyMiscellaneousConstants = 'h'<<24 | 'i'<<16 | 'd'<<8 | ' ' // 'hid '
-	KeyKey            KeyMiscellaneousConstants = 'k'<<24 | 'e'<<16 | 'y'<<8 | ' ' // 'key '
-	KeyKeyCode        KeyMiscellaneousConstants = 'c'<<24 | 'o'<<16 | 'd'<<8 | 'e' // 'code'
-	KeyKeyboard       KeyMiscellaneousConstants = 'k'<<24 | 'e'<<16 | 'y'<<8 | 'b' // 'keyb'
-	KeyMiscellaneous  KeyMiscellaneousConstants = 'f'<<24 | 'm'<<16 | 's'<<8 | 'c' // 'fmsc'
-	KeyModifiers      KeyMiscellaneousConstants = 'm'<<24 | 'o'<<16 | 'd'<<8 | 's' // 'mods'
-	KeySelection      KeyMiscellaneousConstants = 'f'<<24 | 's'<<16 | 'e'<<8 | 'l' // 'fsel'
-	KeyWhen           KeyMiscellaneousConstants = 'w'<<24 | 'h'<<16 | 'e'<<8 | 'n' // 'when'
-	KeyWhere          KeyMiscellaneousConstants = 'w'<<24 | 'h'<<16 | 'e'<<8 | 'r' // 'wher'
-	KeyWindow         KeyMiscellaneousConstants = 'k'<<24 | 'w'<<16 | 'n'<<8 | 'd' // 'kwnd'
-)
-
-func (e KeyMiscellaneousConstants) String() string {
-	switch e {
-	case KeyDriveNumber:
-		return "KeyDriveNumber"
-	case KeyErrorCode:
-		return "KeyErrorCode"
-	case KeyHighLevelClass:
-		return "KeyHighLevelClass"
-	case KeyHighLevelID:
-		return "KeyHighLevelID"
-	case KeyKey:
-		return "KeyKey"
-	case KeyKeyCode:
-		return "KeyKeyCode"
-	case KeyKeyboard:
-		return "KeyKeyboard"
-	case KeyMiscellaneous:
-		return "KeyMiscellaneous"
-	case KeyModifiers:
-		return "KeyModifiers"
-	case KeySelection:
-		return "KeySelection"
-	case KeyWhen:
-		return "KeyWhen"
-	case KeyWhere:
-		return "KeyWhere"
-	case KeyWindow:
-		return "KeyWindow"
-	default:
-		return fmt.Sprintf("KeyMiscellaneousConstants(%d)", e)
-	}
-}
-
-type KeyReplyPort uint32
-
-const (
-	KeyReplyPortAttr KeyReplyPort = 'r'<<24 | 'e'<<16 | 'p'<<8 | 'p' // 'repp'
-)
-
-func (e KeyReplyPort) String() string {
-	switch e {
-	case KeyReplyPortAttr:
-		return "KeyReplyPortAttr"
-	default:
-		return fmt.Sprintf("KeyReplyPort(%d)", e)
-	}
-}
-
-type KeySOAPStructureMetaDataConstants uint32
-
-const (
-	KeySOAPSMDNamespace      KeySOAPStructureMetaDataConstants = 's'<<24 | 's'<<16 | 'n'<<8 | 's' // 'ssns'
-	KeySOAPSMDNamespaceURI   KeySOAPStructureMetaDataConstants = 's'<<24 | 's'<<16 | 'n'<<8 | 'u' // 'ssnu'
-	KeySOAPSMDType           KeySOAPStructureMetaDataConstants = 's'<<24 | 's'<<16 | 't'<<8 | 'p' // 'sstp'
-	KeySOAPStructureMetaData KeySOAPStructureMetaDataConstants = '/'<<24 | 's'<<16 | 'm'<<8 | 'd' // '/smd'
-)
-
-func (e KeySOAPStructureMetaDataConstants) String() string {
-	switch e {
-	case KeySOAPSMDNamespace:
-		return "KeySOAPSMDNamespace"
-	case KeySOAPSMDNamespaceURI:
-		return "KeySOAPSMDNamespaceURI"
-	case KeySOAPSMDType:
-		return "KeySOAPSMDType"
-	case KeySOAPStructureMetaData:
-		return "KeySOAPStructureMetaData"
-	default:
-		return fmt.Sprintf("KeySOAPStructureMetaDataConstants(%d)", e)
-	}
-}
-
-type KeyTransactionIDAttrConstants uint32
-
-const (
-	KeyAcceptTimeoutAttr      KeyTransactionIDAttrConstants = 'a'<<24 | 'c'<<16 | 't'<<8 | 'm' // 'actm'
-	KeyActualSenderAuditToken KeyTransactionIDAttrConstants = 'a'<<24 | 'c'<<16 | 'a'<<8 | 't' // 'acat'
-	// KeyAddressAttr: Address of a target or client application.
-	KeyAddressAttr              KeyTransactionIDAttrConstants = 'a'<<24 | 'd'<<16 | 'd'<<8 | 'r' // 'addr'
-	KeyAppleEventAttributesAttr KeyTransactionIDAttrConstants = 'a'<<24 | 't'<<16 | 't'<<8 | 'r' // 'attr'
-	// KeyEventClassAttr: Event class of an Apple event.
-	KeyEventClassAttr KeyTransactionIDAttrConstants = 'e'<<24 | 'v'<<16 | 'c'<<8 | 'l' // 'evcl'
-	// KeyEventIDAttr: Event ID of an Apple event.
-	KeyEventIDAttr KeyTransactionIDAttrConstants = 'e'<<24 | 'v'<<16 | 'i'<<8 | 'd' // 'evid'
-	// KeyEventSourceAttr: Nature of the source application.
-	KeyEventSourceAttr KeyTransactionIDAttrConstants = 'e'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'esrc'
-	// KeyInteractLevelAttr: Settings for when to allow the Apple Event Manager to bring a server application to the foreground, if necessary, to interact with the user.
-	KeyInteractLevelAttr KeyTransactionIDAttrConstants = 'i'<<24 | 'n'<<16 | 't'<<8 | 'e' // 'inte'
-	// KeyMissedKeywordAttr: # Discussion
-	KeyMissedKeywordAttr KeyTransactionIDAttrConstants = 'm'<<24 | 'i'<<16 | 's'<<8 | 's' // 'miss'
-	// KeyOptionalKeywordAttr: List of keywords for parameters of an Apple event that should be treated as optional by the target application.
-	KeyOptionalKeywordAttr KeyTransactionIDAttrConstants = 'o'<<24 | 'p'<<16 | 't'<<8 | 'k' // 'optk'
-	// KeyOriginalAddressAttr: Address of original source of Apple event if the event has been forwarded (available only in version 1.01 or later versions of the Apple Event Manager).
-	KeyOriginalAddressAttr KeyTransactionIDAttrConstants = 'f'<<24 | 'r'<<16 | 'o'<<8 | 'm' // 'from'
-	// KeyReplyRequestedAttr: A Boolean value indicating whether the Apple event expects to be replied to.
-	KeyReplyRequestedAttr KeyTransactionIDAttrConstants = 'r'<<24 | 'e'<<16 | 'p'<<8 | 'q' // 'repq'
-	// KeyReturnIDAttr: Return ID for a reply Apple event.
-	KeyReturnIDAttr                               KeyTransactionIDAttrConstants = 'r'<<24 | 't'<<16 | 'i'<<8 | 'd' // 'rtid'
-	KeySenderApplescriptEntitlementsAttr          KeyTransactionIDAttrConstants = 'e'<<24 | 'n'<<16 | 't'<<8 | 'l' // 'entl'
-	KeySenderApplicationIdentifierEntitlementAttr KeyTransactionIDAttrConstants = 'a'<<24 | 'i'<<16 | 'e'<<8 | 'a' // 'aiea'
-	KeySenderApplicationSandboxed                 KeyTransactionIDAttrConstants = 's'<<24 | 's'<<16 | 's'<<8 | 'b' // 'sssb'
-	KeySenderAuditTokenAttr                       KeyTransactionIDAttrConstants = 't'<<24 | 'o'<<16 | 'k'<<8 | 'n' // 'tokn'
-	KeySenderEGIDAttr                             KeyTransactionIDAttrConstants = 's'<<24 | 'g'<<16 | 'i'<<8 | 'd' // 'sgid'
-	KeySenderEUIDAttr                             KeyTransactionIDAttrConstants = 's'<<24 | 'e'<<16 | 'i'<<8 | 'd' // 'seid'
-	KeySenderGIDAttr                              KeyTransactionIDAttrConstants = 'g'<<24 | 'i'<<16 | 'd'<<8 | 's' // 'gids'
-	KeySenderPIDAttr                              KeyTransactionIDAttrConstants = 's'<<24 | 'p'<<16 | 'i'<<8 | 'd' // 'spid'
-	KeySenderUIDAttr                              KeyTransactionIDAttrConstants = 'u'<<24 | 'i'<<16 | 'd'<<8 | 's' // 'uids'
-	// KeyTimeoutAttr: Length of time, in ticks, that the client will wait for a reply or a result from the server.
-	KeyTimeoutAttr KeyTransactionIDAttrConstants = 't'<<24 | 'i'<<16 | 'm'<<8 | 'o' // 'timo'
-	// KeyTransactionIDAttr: Transaction ID identifying a series of Apple events that are part of one transaction.
-	KeyTransactionIDAttr KeyTransactionIDAttrConstants = 't'<<24 | 'r'<<16 | 'a'<<8 | 'n' // 'tran'
-)
-
-func (e KeyTransactionIDAttrConstants) String() string {
-	switch e {
-	case KeyAcceptTimeoutAttr:
-		return "KeyAcceptTimeoutAttr"
-	case KeyActualSenderAuditToken:
-		return "KeyActualSenderAuditToken"
-	case KeyAddressAttr:
-		return "KeyAddressAttr"
-	case KeyAppleEventAttributesAttr:
-		return "KeyAppleEventAttributesAttr"
-	case KeyEventClassAttr:
-		return "KeyEventClassAttr"
-	case KeyEventIDAttr:
-		return "KeyEventIDAttr"
-	case KeyEventSourceAttr:
-		return "KeyEventSourceAttr"
-	case KeyInteractLevelAttr:
-		return "KeyInteractLevelAttr"
-	case KeyMissedKeywordAttr:
-		return "KeyMissedKeywordAttr"
-	case KeyOptionalKeywordAttr:
-		return "KeyOptionalKeywordAttr"
-	case KeyOriginalAddressAttr:
-		return "KeyOriginalAddressAttr"
-	case KeyReplyRequestedAttr:
-		return "KeyReplyRequestedAttr"
-	case KeyReturnIDAttr:
-		return "KeyReturnIDAttr"
-	case KeySenderApplescriptEntitlementsAttr:
-		return "KeySenderApplescriptEntitlementsAttr"
-	case KeySenderApplicationIdentifierEntitlementAttr:
-		return "KeySenderApplicationIdentifierEntitlementAttr"
-	case KeySenderApplicationSandboxed:
-		return "KeySenderApplicationSandboxed"
-	case KeySenderAuditTokenAttr:
-		return "KeySenderAuditTokenAttr"
-	case KeySenderEGIDAttr:
-		return "KeySenderEGIDAttr"
-	case KeySenderEUIDAttr:
-		return "KeySenderEUIDAttr"
-	case KeySenderGIDAttr:
-		return "KeySenderGIDAttr"
-	case KeySenderPIDAttr:
-		return "KeySenderPIDAttr"
-	case KeySenderUIDAttr:
-		return "KeySenderUIDAttr"
-	case KeyTimeoutAttr:
-		return "KeyTimeoutAttr"
-	case KeyTransactionIDAttr:
-		return "KeyTransactionIDAttr"
-	default:
-		return fmt.Sprintf("KeyTransactionIDAttrConstants(%d)", e)
-	}
-}
-
-type KeyUserNameAttrConstants uint32
-
-const (
-	KAERPCClass                  KeyUserNameAttrConstants = 'r'<<24 | 'p'<<16 | 'c'<<8 | ' ' // 'rpc '
-	KAESOAPScheme                KeyUserNameAttrConstants = 'S'<<24 | 'O'<<16 | 'A'<<8 | 'P' // 'SOAP'
-	KAESharedScriptHandler       KeyUserNameAttrConstants = 'w'<<24 | 's'<<16 | 'c'<<8 | 'p' // 'wscp'
-	KAEXMLRPCScheme              KeyUserNameAttrConstants = 'R'<<24 | 'P'<<16 | 'C'<<8 | '2' // 'RPC2'
-	KeyAEPOSTHeaderData          KeyUserNameAttrConstants = 'p'<<24 | 'h'<<16 | 'e'<<8 | 'd' // 'phed'
-	KeyAEReplyHeaderData         KeyUserNameAttrConstants = 'r'<<24 | 'h'<<16 | 'e'<<8 | 'd' // 'rhed'
-	KeyAEXMLReplyData            KeyUserNameAttrConstants = 'x'<<24 | 'r'<<16 | 'e'<<8 | 'p' // 'xrep'
-	KeyAEXMLRequestData          KeyUserNameAttrConstants = 'x'<<24 | 'r'<<16 | 'e'<<8 | 'q' // 'xreq'
-	KeyAdditionalHTTPHeaders     KeyUserNameAttrConstants = 'a'<<24 | 'h'<<16 | 'e'<<8 | 'd' // 'ahed'
-	KeyDisableAuthenticationAttr KeyUserNameAttrConstants = 'a'<<24 | 'u'<<16 | 't'<<8 | 'h' // 'auth'
-	KeyRPCMethodName             KeyUserNameAttrConstants = 'm'<<24 | 'e'<<16 | 't'<<8 | 'h' // 'meth'
-	KeyRPCMethodParam            KeyUserNameAttrConstants = 'p'<<24 | 'a'<<16 | 'r'<<8 | 'm' // 'parm'
-	KeyRPCMethodParamOrder       KeyUserNameAttrConstants = '/'<<24 | 'o'<<16 | 'r'<<8 | 'd' // '/ord'
-	KeySOAPAction                KeyUserNameAttrConstants = 's'<<24 | 'a'<<16 | 'c'<<8 | 't' // 'sact'
-	KeySOAPMethodNameSpace       KeyUserNameAttrConstants = 'm'<<24 | 's'<<16 | 'p'<<8 | 'c' // 'mspc'
-	KeySOAPMethodNameSpaceURI    KeyUserNameAttrConstants = 'm'<<24 | 's'<<16 | 'p'<<8 | 'u' // 'mspu'
-	KeySOAPSchemaVersion         KeyUserNameAttrConstants = 's'<<24 | 's'<<16 | 'c'<<8 | 'h' // 'ssch'
-	KeyUserNameAttr              KeyUserNameAttrConstants = 'u'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'unam'
-	KeyUserPasswordAttr          KeyUserNameAttrConstants = 'p'<<24 | 'a'<<16 | 's'<<8 | 's' // 'pass'
-	KeyXMLDebuggingAttr          KeyUserNameAttrConstants = 'x'<<24 | 'd'<<16 | 'b'<<8 | 'g' // 'xdbg'
-)
-
-func (e KeyUserNameAttrConstants) String() string {
-	switch e {
-	case KAERPCClass:
-		return "KAERPCClass"
-	case KAESOAPScheme:
-		return "KAESOAPScheme"
-	case KAESharedScriptHandler:
-		return "KAESharedScriptHandler"
-	case KAEXMLRPCScheme:
-		return "KAEXMLRPCScheme"
-	case KeyAEPOSTHeaderData:
-		return "KeyAEPOSTHeaderData"
-	case KeyAEReplyHeaderData:
-		return "KeyAEReplyHeaderData"
-	case KeyAEXMLReplyData:
-		return "KeyAEXMLReplyData"
-	case KeyAEXMLRequestData:
-		return "KeyAEXMLRequestData"
-	case KeyAdditionalHTTPHeaders:
-		return "KeyAdditionalHTTPHeaders"
-	case KeyDisableAuthenticationAttr:
-		return "KeyDisableAuthenticationAttr"
-	case KeyRPCMethodName:
-		return "KeyRPCMethodName"
-	case KeyRPCMethodParam:
-		return "KeyRPCMethodParam"
-	case KeyRPCMethodParamOrder:
-		return "KeyRPCMethodParamOrder"
-	case KeySOAPAction:
-		return "KeySOAPAction"
-	case KeySOAPMethodNameSpace:
-		return "KeySOAPMethodNameSpace"
-	case KeySOAPMethodNameSpaceURI:
-		return "KeySOAPMethodNameSpaceURI"
-	case KeySOAPSchemaVersion:
-		return "KeySOAPSchemaVersion"
-	case KeyUserNameAttr:
-		return "KeyUserNameAttr"
-	case KeyUserPasswordAttr:
-		return "KeyUserPasswordAttr"
-	case KeyXMLDebuggingAttr:
-		return "KeyXMLDebuggingAttr"
-	default:
-		return fmt.Sprintf("KeyUserNameAttrConstants(%d)", e)
 	}
 }
 
@@ -33343,735 +32902,6 @@ func (e Tsm) String() string {
 		return "TsmUseInputWindowErr"
 	default:
 		return fmt.Sprintf("Tsm(%d)", e)
-	}
-}
-
-type TypeAEListConstants uint32
-
-const (
-	// TypeAEList: List of descriptors.
-	TypeAEList TypeAEListConstants = 'l'<<24 | 'i'<<16 | 's'<<8 | 't' // 'list'
-	// TypeAERecord: List of keyword-specified descriptors.
-	TypeAERecord TypeAEListConstants = 'r'<<24 | 'e'<<16 | 'c'<<8 | 'o' // 'reco'
-	// TypeAlias: Alias.
-	TypeAlias TypeAEListConstants = 'a'<<24 | 'l'<<16 | 'i'<<8 | 's' // 'alis'
-	// TypeAppParameters: Process Manager launch parameters.
-	TypeAppParameters TypeAEListConstants = 'a'<<24 | 'p'<<16 | 'p'<<8 | 'a' // 'appa'
-	// TypeApplSignature: Application signature.
-	TypeApplSignature TypeAEListConstants = 's'<<24 | 'i'<<16 | 'g'<<8 | 'n' // 'sign'
-	// TypeAppleEvent: Apple event.
-	TypeAppleEvent TypeAEListConstants = 'a'<<24 | 'e'<<16 | 'v'<<8 | 't' // 'aevt'
-	// TypeApplicationURL: For specifying an application by URL.
-	TypeApplicationURL TypeAEListConstants = 'a'<<24 | 'p'<<16 | 'r'<<8 | 'l' // 'aprl'
-	TypeBookmarkData   TypeAEListConstants = 'b'<<24 | 'm'<<16 | 'r'<<8 | 'k' // 'bmrk'
-	// TypeEnumerated: Enumerated data.
-	TypeEnumerated  TypeAEListConstants = 'e'<<24 | 'n'<<16 | 'u'<<8 | 'm' // 'enum'
-	TypeEventRecord TypeAEListConstants = 'e'<<24 | 'v'<<16 | 'r'<<8 | 'c' // 'evrc'
-	// TypeFSRef: File system reference.
-	TypeFSRef TypeAEListConstants = 'f'<<24 | 's'<<16 | 'r'<<8 | 'f' // 'fsrf'
-	// TypeFalse: [FALSE] Boolean value.
-	TypeFalse TypeAEListConstants = 'f'<<24 | 'a'<<16 | 'l'<<8 | 's' // 'fals'
-	// TypeFileURL: A file URL.
-	TypeFileURL TypeAEListConstants = 'f'<<24 | 'u'<<16 | 'r'<<8 | 'l' // 'furl'
-	TypeFixed   TypeAEListConstants = 'f'<<24 | 'i'<<16 | 'x'<<8 | 'd' // 'fixd'
-	// TypeKeyword: Apple event keyword.
-	TypeKeyword TypeAEListConstants = 'k'<<24 | 'e'<<16 | 'y'<<8 | 'w' // 'keyw'
-	// TypeNull: A null data storage pointer.
-	TypeNull TypeAEListConstants = 'n'<<24 | 'u'<<16 | 'l'<<8 | 'l' // 'null'
-	// TypeProcessSerialNumber: A process serial number.
-	TypeProcessSerialNumber TypeAEListConstants = 'p'<<24 | 's'<<16 | 'n'<<8 | ' ' // 'psn '
-	// TypeProperty: Apple event object property.
-	TypeProperty    TypeAEListConstants = 'p'<<24 | 'r'<<16 | 'o'<<8 | 'p' // 'prop'
-	TypeQDRectangle TypeAEListConstants = 'q'<<24 | 'd'<<16 | 'r'<<8 | 't' // 'qdrt'
-	// TypeSectionH: Handle to a section record.
-	TypeSectionH TypeAEListConstants = 's'<<24 | 'e'<<16 | 'c'<<8 | 't' // 'sect'
-	// TypeTrue: [TRUE] Boolean value.
-	TypeTrue TypeAEListConstants = 't'<<24 | 'r'<<16 | 'u'<<8 | 'e' // 'true'
-	// TypeType: Four-character code for event class or event ID
-	TypeType TypeAEListConstants = 't'<<24 | 'y'<<16 | 'p'<<8 | 'e' // 'type'
-	// TypeWildCard: Matches any type.
-	TypeWildCard TypeAEListConstants = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
-)
-
-func (e TypeAEListConstants) String() string {
-	switch e {
-	case TypeAEList:
-		return "TypeAEList"
-	case TypeAERecord:
-		return "TypeAERecord"
-	case TypeAlias:
-		return "TypeAlias"
-	case TypeAppParameters:
-		return "TypeAppParameters"
-	case TypeApplSignature:
-		return "TypeApplSignature"
-	case TypeAppleEvent:
-		return "TypeAppleEvent"
-	case TypeApplicationURL:
-		return "TypeApplicationURL"
-	case TypeBookmarkData:
-		return "TypeBookmarkData"
-	case TypeEnumerated:
-		return "TypeEnumerated"
-	case TypeEventRecord:
-		return "TypeEventRecord"
-	case TypeFSRef:
-		return "TypeFSRef"
-	case TypeFalse:
-		return "TypeFalse"
-	case TypeFileURL:
-		return "TypeFileURL"
-	case TypeFixed:
-		return "TypeFixed"
-	case TypeKeyword:
-		return "TypeKeyword"
-	case TypeNull:
-		return "TypeNull"
-	case TypeProcessSerialNumber:
-		return "TypeProcessSerialNumber"
-	case TypeProperty:
-		return "TypeProperty"
-	case TypeQDRectangle:
-		return "TypeQDRectangle"
-	case TypeSectionH:
-		return "TypeSectionH"
-	case TypeTrue:
-		return "TypeTrue"
-	case TypeType:
-		return "TypeType"
-	case TypeWildCard:
-		return "TypeWildCard"
-	default:
-		return fmt.Sprintf("TypeAEListConstants(%d)", e)
-	}
-}
-
-type TypeAETextConstants uint32
-
-const (
-	TypeAEText      TypeAETextConstants = 't'<<24 | 'T'<<16 | 'X'<<8 | 'T' // 'tTXT'
-	TypeArc         TypeAETextConstants = 'c'<<24 | 'a'<<16 | 'r'<<8 | 'c' // 'carc'
-	TypeBest        TypeAETextConstants = 'b'<<24 | 'e'<<16 | 's'<<8 | 't' // 'best'
-	TypeCell        TypeAETextConstants = 'c'<<24 | 'c'<<16 | 'e'<<8 | 'l' // 'ccel'
-	TypeClassInfo   TypeAETextConstants = 'g'<<24 | 'c'<<16 | 'l'<<8 | 'i' // 'gcli'
-	TypeColorTable  TypeAETextConstants = 'c'<<24 | 'l'<<16 | 'r'<<8 | 't' // 'clrt'
-	TypeColumn      TypeAETextConstants = 'c'<<24 | 'c'<<16 | 'o'<<8 | 'l' // 'ccol'
-	TypeDashStyle   TypeAETextConstants = 't'<<24 | 'd'<<16 | 'a'<<8 | 's' // 'tdas'
-	TypeData        TypeAETextConstants = 't'<<24 | 'd'<<16 | 't'<<8 | 'a' // 'tdta'
-	TypeDrawingArea TypeAETextConstants = 'c'<<24 | 'd'<<16 | 'r'<<8 | 'w' // 'cdrw'
-	TypeEPS         TypeAETextConstants = 'E'<<24 | 'P'<<16 | 'S'<<8 | ' ' // 'EPS '
-	TypeElemInfo    TypeAETextConstants = 'e'<<24 | 'l'<<16 | 'i'<<8 | 'n' // 'elin'
-	TypeEnumeration TypeAETextConstants = 'e'<<24 | 'n'<<16 | 'u'<<8 | 'm' // 'enum'
-	TypeEventInfo   TypeAETextConstants = 'e'<<24 | 'v'<<16 | 'i'<<8 | 'n' // 'evin'
-)
-
-func (e TypeAETextConstants) String() string {
-	switch e {
-	case TypeAEText:
-		return "TypeAEText"
-	case TypeArc:
-		return "TypeArc"
-	case TypeBest:
-		return "TypeBest"
-	case TypeCell:
-		return "TypeCell"
-	case TypeClassInfo:
-		return "TypeClassInfo"
-	case TypeColorTable:
-		return "TypeColorTable"
-	case TypeColumn:
-		return "TypeColumn"
-	case TypeDashStyle:
-		return "TypeDashStyle"
-	case TypeData:
-		return "TypeData"
-	case TypeDrawingArea:
-		return "TypeDrawingArea"
-	case TypeEPS:
-		return "TypeEPS"
-	case TypeElemInfo:
-		return "TypeElemInfo"
-	case TypeEnumeration:
-		return "TypeEnumeration"
-	case TypeEventInfo:
-		return "TypeEventInfo"
-	default:
-		return fmt.Sprintf("TypeAETextConstants(%d)", e)
-	}
-}
-
-type TypeApplicationBundle uint32
-
-const (
-	// TypeApplicationBundleID: Indicates a descriptor containing UTF-8 characters that specify the bundle ID of an application.
-	TypeApplicationBundleID TypeApplicationBundle = 'b'<<24 | 'u'<<16 | 'n'<<8 | 'd' // 'bund'
-)
-
-func (e TypeApplicationBundle) String() string {
-	switch e {
-	case TypeApplicationBundleID:
-		return "TypeApplicationBundleID"
-	default:
-		return fmt.Sprintf("TypeApplicationBundle(%d)", e)
-	}
-}
-
-type TypeAudit uint32
-
-const (
-	TypeAuditToken TypeAudit = 't'<<24 | 'o'<<16 | 'k'<<8 | 'n' // 'tokn'
-)
-
-func (e TypeAudit) String() string {
-	switch e {
-	case TypeAuditToken:
-		return "TypeAuditToken"
-	default:
-		return fmt.Sprintf("TypeAudit(%d)", e)
-	}
-}
-
-type TypeBooleanConstants uint32
-
-const (
-	// TypeBoolean: Boolean value—single byte with value 0 or 1.
-	TypeBoolean TypeBooleanConstants = 'b'<<24 | 'o'<<16 | 'o'<<8 | 'l' // 'bool'
-	// TypeChar: # Discussion
-	TypeChar TypeBooleanConstants = 'T'<<24 | 'E'<<16 | 'X'<<8 | 'T' // 'TEXT'
-)
-
-func (e TypeBooleanConstants) String() string {
-	switch e {
-	case TypeBoolean:
-		return "TypeBoolean"
-	case TypeChar:
-		return "TypeChar"
-	default:
-		return fmt.Sprintf("TypeBooleanConstants(%d)", e)
-	}
-}
-
-type TypeCF uint32
-
-const (
-	TypeCFArrayRef                   TypeCF = 'c'<<24 | 'f'<<16 | 'a'<<8 | 'r' // 'cfar'
-	TypeCFAttributedStringRef        TypeCF = 'c'<<24 | 'f'<<16 | 'a'<<8 | 's' // 'cfas'
-	TypeCFBooleanRef                 TypeCF = 'c'<<24 | 'f'<<16 | 't'<<8 | 'f' // 'cftf'
-	TypeCFDictionaryRef              TypeCF = 'c'<<24 | 'f'<<16 | 'd'<<8 | 'c' // 'cfdc'
-	TypeCFMutableArrayRef            TypeCF = 'c'<<24 | 'f'<<16 | 'm'<<8 | 'a' // 'cfma'
-	TypeCFMutableAttributedStringRef TypeCF = 'c'<<24 | 'f'<<16 | 'a'<<8 | 'a' // 'cfaa'
-	TypeCFMutableDictionaryRef       TypeCF = 'c'<<24 | 'f'<<16 | 'm'<<8 | 'd' // 'cfmd'
-	TypeCFMutableStringRef           TypeCF = 'c'<<24 | 'f'<<16 | 'm'<<8 | 's' // 'cfms'
-	TypeCFNumberRef                  TypeCF = 'c'<<24 | 'f'<<16 | 'n'<<8 | 'b' // 'cfnb'
-	TypeCFStringRef                  TypeCF = 'c'<<24 | 'f'<<16 | 's'<<8 | 't' // 'cfst'
-	TypeCFTypeRef                    TypeCF = 'c'<<24 | 'f'<<16 | 't'<<8 | 'y' // 'cfty'
-)
-
-func (e TypeCF) String() string {
-	switch e {
-	case TypeCFArrayRef:
-		return "TypeCFArrayRef"
-	case TypeCFAttributedStringRef:
-		return "TypeCFAttributedStringRef"
-	case TypeCFBooleanRef:
-		return "TypeCFBooleanRef"
-	case TypeCFDictionaryRef:
-		return "TypeCFDictionaryRef"
-	case TypeCFMutableArrayRef:
-		return "TypeCFMutableArrayRef"
-	case TypeCFMutableAttributedStringRef:
-		return "TypeCFMutableAttributedStringRef"
-	case TypeCFMutableDictionaryRef:
-		return "TypeCFMutableDictionaryRef"
-	case TypeCFMutableStringRef:
-		return "TypeCFMutableStringRef"
-	case TypeCFNumberRef:
-		return "TypeCFNumberRef"
-	case TypeCFStringRef:
-		return "TypeCFStringRef"
-	case TypeCFTypeRef:
-		return "TypeCFTypeRef"
-	default:
-		return fmt.Sprintf("TypeCF(%d)", e)
-	}
-}
-
-type TypeFinderWindowConstants uint32
-
-const (
-	TypeCFAbsoluteTime  TypeFinderWindowConstants = 'c'<<24 | 'f'<<16 | 'a'<<8 | 't' // 'cfat'
-	TypeFinderWindow    TypeFinderWindowConstants = 'f'<<24 | 'w'<<16 | 'i'<<8 | 'n' // 'fwin'
-	TypeFixedPoint      TypeFinderWindowConstants = 'f'<<24 | 'p'<<16 | 'n'<<8 | 't' // 'fpnt'
-	TypeFixedRectangle  TypeFinderWindowConstants = 'f'<<24 | 'r'<<16 | 'c'<<8 | 't' // 'frct'
-	TypeGraphicLine     TypeFinderWindowConstants = 'g'<<24 | 'l'<<16 | 'i'<<8 | 'n' // 'glin'
-	TypeGraphicText     TypeFinderWindowConstants = 'c'<<24 | 'g'<<16 | 't'<<8 | 'x' // 'cgtx'
-	TypeGroupedGraphic  TypeFinderWindowConstants = 'c'<<24 | 'p'<<16 | 'i'<<8 | 'c' // 'cpic'
-	TypeISO8601DateTime TypeFinderWindowConstants = 'i'<<24 | 's'<<16 | 'o'<<8 | 't' // 'isot'
-	TypeInsertionLoc    TypeFinderWindowConstants = 'i'<<24 | 'n'<<16 | 's'<<8 | 'l' // 'insl'
-	// TypeIntlText: For important information, see the Version Notes section of the typeUnicodeText enum.
-	TypeIntlText           TypeFinderWindowConstants = 'i'<<24 | 't'<<16 | 'x'<<8 | 't' // 'itxt'
-	TypeIntlWritingCode    TypeFinderWindowConstants = 'i'<<24 | 'n'<<16 | 't'<<8 | 'l' // 'intl'
-	TypeLongDateTime       TypeFinderWindowConstants = 'l'<<24 | 'd'<<16 | 't'<<8 | ' ' // 'ldt '
-	TypeLongFixed          TypeFinderWindowConstants = 'l'<<24 | 'f'<<16 | 'x'<<8 | 'd' // 'lfxd'
-	TypeLongFixedPoint     TypeFinderWindowConstants = 'l'<<24 | 'f'<<16 | 'p'<<8 | 't' // 'lfpt'
-	TypeLongFixedRectangle TypeFinderWindowConstants = 'l'<<24 | 'f'<<16 | 'r'<<8 | 'c' // 'lfrc'
-	TypeLongPoint          TypeFinderWindowConstants = 'l'<<24 | 'p'<<16 | 'n'<<8 | 't' // 'lpnt'
-	TypeLongRectangle      TypeFinderWindowConstants = 'l'<<24 | 'r'<<16 | 'c'<<8 | 't' // 'lrct'
-	TypeMachineLoc         TypeFinderWindowConstants = 'm'<<24 | 'L'<<16 | 'o'<<8 | 'c' // 'mLoc'
-	TypeOval               TypeFinderWindowConstants = 'c'<<24 | 'o'<<16 | 'v'<<8 | 'l' // 'covl'
-	TypeParamInfo          TypeFinderWindowConstants = 'p'<<24 | 'm'<<16 | 'i'<<8 | 'n' // 'pmin'
-	TypePict               TypeFinderWindowConstants = 'P'<<24 | 'I'<<16 | 'C'<<8 | 'T' // 'PICT'
-)
-
-func (e TypeFinderWindowConstants) String() string {
-	switch e {
-	case TypeCFAbsoluteTime:
-		return "TypeCFAbsoluteTime"
-	case TypeFinderWindow:
-		return "TypeFinderWindow"
-	case TypeFixedPoint:
-		return "TypeFixedPoint"
-	case TypeFixedRectangle:
-		return "TypeFixedRectangle"
-	case TypeGraphicLine:
-		return "TypeGraphicLine"
-	case TypeGraphicText:
-		return "TypeGraphicText"
-	case TypeGroupedGraphic:
-		return "TypeGroupedGraphic"
-	case TypeISO8601DateTime:
-		return "TypeISO8601DateTime"
-	case TypeInsertionLoc:
-		return "TypeInsertionLoc"
-	case TypeIntlText:
-		return "TypeIntlText"
-	case TypeIntlWritingCode:
-		return "TypeIntlWritingCode"
-	case TypeLongDateTime:
-		return "TypeLongDateTime"
-	case TypeLongFixed:
-		return "TypeLongFixed"
-	case TypeLongFixedPoint:
-		return "TypeLongFixedPoint"
-	case TypeLongFixedRectangle:
-		return "TypeLongFixedRectangle"
-	case TypeLongPoint:
-		return "TypeLongPoint"
-	case TypeLongRectangle:
-		return "TypeLongRectangle"
-	case TypeMachineLoc:
-		return "TypeMachineLoc"
-	case TypeOval:
-		return "TypeOval"
-	case TypeParamInfo:
-		return "TypeParamInfo"
-	case TypePict:
-		return "TypePict"
-	default:
-		return fmt.Sprintf("TypeFinderWindowConstants(%d)", e)
-	}
-}
-
-type TypeHI uint32
-
-const (
-	TypeHIMenu   TypeHI = 'm'<<24 | 'o'<<16 | 'b'<<8 | 'j' // 'mobj'
-	TypeHIWindow TypeHI = 'w'<<24 | 'o'<<16 | 'b'<<8 | 'j' // 'wobj'
-)
-
-func (e TypeHI) String() string {
-	switch e {
-	case TypeHIMenu:
-		return "TypeHIMenu"
-	case TypeHIWindow:
-		return "TypeHIWindow"
-	default:
-		return fmt.Sprintf("TypeHI(%d)", e)
-	}
-}
-
-type TypeKernelProcessIDConstants uint32
-
-const (
-	// TypeKernelProcessID: Indicates a descriptor containing a UNIX process ID.
-	TypeKernelProcessID TypeKernelProcessIDConstants = 'k'<<24 | 'p'<<16 | 'i'<<8 | 'd' // 'kpid'
-	// TypeMachPort: Indicates a descriptor that specifies a Mach port.
-	TypeMachPort TypeKernelProcessIDConstants = 'p'<<24 | 'o'<<16 | 'r'<<8 | 't' // 'port'
-)
-
-func (e TypeKernelProcessIDConstants) String() string {
-	switch e {
-	case TypeKernelProcessID:
-		return "TypeKernelProcessID"
-	case TypeMachPort:
-		return "TypeMachPort"
-	default:
-		return fmt.Sprintf("TypeKernelProcessIDConstants(%d)", e)
-	}
-}
-
-type TypeMetersConstants uint32
-
-const (
-	TypeCentimeters      TypeMetersConstants = 'c'<<24 | 'm'<<16 | 't'<<8 | 'r' // 'cmtr'
-	TypeCubicCentimeter  TypeMetersConstants = 'c'<<24 | 'c'<<16 | 'm'<<8 | 't' // 'ccmt'
-	TypeCubicFeet        TypeMetersConstants = 'c'<<24 | 'f'<<16 | 'e'<<8 | 't' // 'cfet'
-	TypeCubicInches      TypeMetersConstants = 'c'<<24 | 'u'<<16 | 'i'<<8 | 'n' // 'cuin'
-	TypeCubicMeters      TypeMetersConstants = 'c'<<24 | 'm'<<16 | 'e'<<8 | 't' // 'cmet'
-	TypeCubicYards       TypeMetersConstants = 'c'<<24 | 'y'<<16 | 'r'<<8 | 'd' // 'cyrd'
-	TypeDegreesC         TypeMetersConstants = 'd'<<24 | 'e'<<16 | 'g'<<8 | 'c' // 'degc'
-	TypeDegreesF         TypeMetersConstants = 'd'<<24 | 'e'<<16 | 'g'<<8 | 'f' // 'degf'
-	TypeDegreesK         TypeMetersConstants = 'd'<<24 | 'e'<<16 | 'g'<<8 | 'k' // 'degk'
-	TypeFeet             TypeMetersConstants = 'f'<<24 | 'e'<<16 | 'e'<<8 | 't' // 'feet'
-	TypeGallons          TypeMetersConstants = 'g'<<24 | 'a'<<16 | 'l'<<8 | 'n' // 'galn'
-	TypeGrams            TypeMetersConstants = 'g'<<24 | 'r'<<16 | 'a'<<8 | 'm' // 'gram'
-	TypeInches           TypeMetersConstants = 'i'<<24 | 'n'<<16 | 'c'<<8 | 'h' // 'inch'
-	TypeKilograms        TypeMetersConstants = 'k'<<24 | 'g'<<16 | 'r'<<8 | 'm' // 'kgrm'
-	TypeKilometers       TypeMetersConstants = 'k'<<24 | 'm'<<16 | 't'<<8 | 'r' // 'kmtr'
-	TypeLiters           TypeMetersConstants = 'l'<<24 | 'i'<<16 | 't'<<8 | 'r' // 'litr'
-	TypeMeters           TypeMetersConstants = 'm'<<24 | 'e'<<16 | 't'<<8 | 'r' // 'metr'
-	TypeMiles            TypeMetersConstants = 'm'<<24 | 'i'<<16 | 'l'<<8 | 'e' // 'mile'
-	TypeOunces           TypeMetersConstants = 'o'<<24 | 'z'<<16 | 's'<<8 | ' ' // 'ozs '
-	TypePounds           TypeMetersConstants = 'l'<<24 | 'b'<<16 | 's'<<8 | ' ' // 'lbs '
-	TypeQuarts           TypeMetersConstants = 'q'<<24 | 'r'<<16 | 't'<<8 | 's' // 'qrts'
-	TypeSquareFeet       TypeMetersConstants = 's'<<24 | 'q'<<16 | 'f'<<8 | 't' // 'sqft'
-	TypeSquareKilometers TypeMetersConstants = 's'<<24 | 'q'<<16 | 'k'<<8 | 'm' // 'sqkm'
-	TypeSquareMeters     TypeMetersConstants = 's'<<24 | 'q'<<16 | 'r'<<8 | 'm' // 'sqrm'
-	TypeSquareMiles      TypeMetersConstants = 's'<<24 | 'q'<<16 | 'm'<<8 | 'i' // 'sqmi'
-	TypeSquareYards      TypeMetersConstants = 's'<<24 | 'q'<<16 | 'y'<<8 | 'd' // 'sqyd'
-	TypeYards            TypeMetersConstants = 'y'<<24 | 'a'<<16 | 'r'<<8 | 'd' // 'yard'
-)
-
-func (e TypeMetersConstants) String() string {
-	switch e {
-	case TypeCentimeters:
-		return "TypeCentimeters"
-	case TypeCubicCentimeter:
-		return "TypeCubicCentimeter"
-	case TypeCubicFeet:
-		return "TypeCubicFeet"
-	case TypeCubicInches:
-		return "TypeCubicInches"
-	case TypeCubicMeters:
-		return "TypeCubicMeters"
-	case TypeCubicYards:
-		return "TypeCubicYards"
-	case TypeDegreesC:
-		return "TypeDegreesC"
-	case TypeDegreesF:
-		return "TypeDegreesF"
-	case TypeDegreesK:
-		return "TypeDegreesK"
-	case TypeFeet:
-		return "TypeFeet"
-	case TypeGallons:
-		return "TypeGallons"
-	case TypeGrams:
-		return "TypeGrams"
-	case TypeInches:
-		return "TypeInches"
-	case TypeKilograms:
-		return "TypeKilograms"
-	case TypeKilometers:
-		return "TypeKilometers"
-	case TypeLiters:
-		return "TypeLiters"
-	case TypeMeters:
-		return "TypeMeters"
-	case TypeMiles:
-		return "TypeMiles"
-	case TypeOunces:
-		return "TypeOunces"
-	case TypePounds:
-		return "TypePounds"
-	case TypeQuarts:
-		return "TypeQuarts"
-	case TypeSquareFeet:
-		return "TypeSquareFeet"
-	case TypeSquareKilometers:
-		return "TypeSquareKilometers"
-	case TypeSquareMeters:
-		return "TypeSquareMeters"
-	case TypeSquareMiles:
-		return "TypeSquareMiles"
-	case TypeSquareYards:
-		return "TypeSquareYards"
-	case TypeYards:
-		return "TypeYards"
-	default:
-		return fmt.Sprintf("TypeMetersConstants(%d)", e)
-	}
-}
-
-type TypeObjectSpecifierConstants uint32
-
-const (
-	// TypeAbsoluteOrdinal: Specifies a descriptor whose data consists of one of the constants `kAEFirst`, `kAEMiddle`, `kAELast`, `kAEAny`, or `kAEAll`, which are described in AEDisposeToken.
-	TypeAbsoluteOrdinal TypeObjectSpecifierConstants = 'a'<<24 | 'b'<<16 | 's'<<8 | 'o' // 'abso'
-	// TypeCompDescriptor: Specifies a comparison descriptor.
-	TypeCompDescriptor TypeObjectSpecifierConstants = 'c'<<24 | 'm'<<16 | 'p'<<8 | 'd' // 'cmpd'
-	// TypeCurrentContainer: Specifies a container for an element that demarcates one boundary in a range.
-	TypeCurrentContainer TypeObjectSpecifierConstants = 'c'<<24 | 'c'<<16 | 'n'<<8 | 't' // 'ccnt'
-	// TypeIndexDescriptor: Specifies a descriptor whose data indicates an indexed position within a range of values.
-	TypeIndexDescriptor TypeObjectSpecifierConstants = 'i'<<24 | 'n'<<16 | 'd'<<8 | 'e' // 'inde'
-	// TypeLogicalDescriptor: Specifies a logical descriptor.
-	TypeLogicalDescriptor TypeObjectSpecifierConstants = 'l'<<24 | 'o'<<16 | 'g'<<8 | 'i' // 'logi'
-	// TypeOSLTokenList: Specifies a descriptor whose data consists of a list of tokens.
-	TypeOSLTokenList TypeObjectSpecifierConstants = 'o'<<24 | 's'<<16 | 't'<<8 | 'l' // 'ostl'
-	// TypeObjectBeingExamined: # Discussion
-	TypeObjectBeingExamined TypeObjectSpecifierConstants = 'e'<<24 | 'x'<<16 | 'm'<<8 | 'n' // 'exmn'
-	// TypeObjectSpecifier: Specifies a descriptor used with the `keyAEContainer` keyword in a keyword-specified descriptor.
-	TypeObjectSpecifier TypeObjectSpecifierConstants = 'o'<<24 | 'b'<<16 | 'j'<<8 | ' ' // 'obj '
-	// TypeRangeDescriptor: # Discussion
-	TypeRangeDescriptor TypeObjectSpecifierConstants = 'r'<<24 | 'a'<<16 | 'n'<<8 | 'g' // 'rang'
-	// TypeRelativeDescriptor: Specifies a descriptor whose data consists of one of the constants `kAENext` or `kAEPrevious`, which are described in AEDisposeToken.
-	TypeRelativeDescriptor TypeObjectSpecifierConstants = 'r'<<24 | 'e'<<16 | 'l'<<8 | ' ' // 'rel '
-	// TypeToken: Specifies a descriptor whose data storage pointer refers to a structure of type AEDisposeToken.
-	TypeToken TypeObjectSpecifierConstants = 't'<<24 | 'o'<<16 | 'k'<<8 | 'e' // 'toke'
-)
-
-func (e TypeObjectSpecifierConstants) String() string {
-	switch e {
-	case TypeAbsoluteOrdinal:
-		return "TypeAbsoluteOrdinal"
-	case TypeCompDescriptor:
-		return "TypeCompDescriptor"
-	case TypeCurrentContainer:
-		return "TypeCurrentContainer"
-	case TypeIndexDescriptor:
-		return "TypeIndexDescriptor"
-	case TypeLogicalDescriptor:
-		return "TypeLogicalDescriptor"
-	case TypeOSLTokenList:
-		return "TypeOSLTokenList"
-	case TypeObjectBeingExamined:
-		return "TypeObjectBeingExamined"
-	case TypeObjectSpecifier:
-		return "TypeObjectSpecifier"
-	case TypeRangeDescriptor:
-		return "TypeRangeDescriptor"
-	case TypeRelativeDescriptor:
-		return "TypeRelativeDescriptor"
-	case TypeToken:
-		return "TypeToken"
-	default:
-		return fmt.Sprintf("TypeObjectSpecifierConstants(%d)", e)
-	}
-}
-
-type TypePixelMapConstants uint32
-
-const (
-	TypePixMapMinus      TypePixelMapConstants = 't'<<24 | 'p'<<16 | 'm'<<8 | 'm' // 'tpmm'
-	TypePixelMap         TypePixelMapConstants = 'c'<<24 | 'p'<<16 | 'i'<<8 | 'x' // 'cpix'
-	TypePolygon          TypePixelMapConstants = 'c'<<24 | 'p'<<16 | 'g'<<8 | 'n' // 'cpgn'
-	TypePropInfo         TypePixelMapConstants = 'p'<<24 | 'i'<<16 | 'n'<<8 | 'f' // 'pinf'
-	TypePtr              TypePixelMapConstants = 'p'<<24 | 't'<<16 | 'r'<<8 | ' ' // 'ptr '
-	TypeQDPoint          TypePixelMapConstants = 'Q'<<24 | 'D'<<16 | 'p'<<8 | 't' // 'QDpt'
-	TypeQDRegion         TypePixelMapConstants = 'Q'<<24 | 'r'<<16 | 'g'<<8 | 'n' // 'Qrgn'
-	TypeRGB16            TypePixelMapConstants = 't'<<24 | 'r'<<16 | '1'<<8 | '6' // 'tr16'
-	TypeRGB96            TypePixelMapConstants = 't'<<24 | 'r'<<16 | '9'<<8 | '6' // 'tr96'
-	TypeRGBColor         TypePixelMapConstants = 'c'<<24 | 'R'<<16 | 'G'<<8 | 'B' // 'cRGB'
-	TypeRectangle        TypePixelMapConstants = 'c'<<24 | 'r'<<16 | 'e'<<8 | 'c' // 'crec'
-	TypeRotation         TypePixelMapConstants = 't'<<24 | 'r'<<16 | 'o'<<8 | 't' // 'trot'
-	TypeRoundedRectangle TypePixelMapConstants = 'c'<<24 | 'r'<<16 | 'r'<<8 | 'c' // 'crrc'
-	TypeRow              TypePixelMapConstants = 'c'<<24 | 'r'<<16 | 'o'<<8 | 'w' // 'crow'
-	TypeScrapStyles      TypePixelMapConstants = 's'<<24 | 't'<<16 | 'y'<<8 | 'l' // 'styl'
-	TypeScript           TypePixelMapConstants = 's'<<24 | 'c'<<16 | 'p'<<8 | 't' // 'scpt'
-	// TypeStyledText: # Discussion
-	TypeStyledText TypePixelMapConstants = 'S'<<24 | 'T'<<16 | 'X'<<8 | 'T' // 'STXT'
-	TypeSuiteInfo  TypePixelMapConstants = 's'<<24 | 'u'<<16 | 'i'<<8 | 'n' // 'suin'
-	TypeTable      TypePixelMapConstants = 'c'<<24 | 't'<<16 | 'b'<<8 | 'l' // 'ctbl'
-	TypeTextStyles TypePixelMapConstants = 't'<<24 | 's'<<16 | 't'<<8 | 'y' // 'tsty'
-)
-
-func (e TypePixelMapConstants) String() string {
-	switch e {
-	case TypePixMapMinus:
-		return "TypePixMapMinus"
-	case TypePixelMap:
-		return "TypePixelMap"
-	case TypePolygon:
-		return "TypePolygon"
-	case TypePropInfo:
-		return "TypePropInfo"
-	case TypePtr:
-		return "TypePtr"
-	case TypeQDPoint:
-		return "TypeQDPoint"
-	case TypeQDRegion:
-		return "TypeQDRegion"
-	case TypeRGB16:
-		return "TypeRGB16"
-	case TypeRGB96:
-		return "TypeRGB96"
-	case TypeRGBColor:
-		return "TypeRGBColor"
-	case TypeRectangle:
-		return "TypeRectangle"
-	case TypeRotation:
-		return "TypeRotation"
-	case TypeRoundedRectangle:
-		return "TypeRoundedRectangle"
-	case TypeRow:
-		return "TypeRow"
-	case TypeScrapStyles:
-		return "TypeScrapStyles"
-	case TypeScript:
-		return "TypeScript"
-	case TypeStyledText:
-		return "TypeStyledText"
-	case TypeSuiteInfo:
-		return "TypeSuiteInfo"
-	case TypeTable:
-		return "TypeTable"
-	case TypeTextStyles:
-		return "TypeTextStyles"
-	default:
-		return fmt.Sprintf("TypePixelMapConstants(%d)", e)
-	}
-}
-
-type TypeReplyPort uint32
-
-const (
-	TypeReplyPortAttr TypeReplyPort = 'r'<<24 | 'e'<<16 | 'p'<<8 | 'p' // 'repp'
-)
-
-func (e TypeReplyPort) String() string {
-	switch e {
-	case TypeReplyPortAttr:
-		return "TypeReplyPortAttr"
-	default:
-		return fmt.Sprintf("TypeReplyPort(%d)", e)
-	}
-}
-
-type TypeSInt16Constants uint32
-
-const (
-	// Type128BitFloatingPoint: 128-bit floating point value.
-	Type128BitFloatingPoint TypeSInt16Constants = 'l'<<24 | 'd'<<16 | 'b'<<8 | 'l' // 'ldbl'
-	// TypeDecimalStruct: Decimal.
-	TypeDecimalStruct TypeSInt16Constants = 'd'<<24 | 'e'<<16 | 'c'<<8 | 'm' // 'decm'
-	// TypeIEEE32BitFloatingPoint: 32-bit floating point value.
-	TypeIEEE32BitFloatingPoint TypeSInt16Constants = 's'<<24 | 'i'<<16 | 'n'<<8 | 'g' // 'sing'
-	// TypeIEEE64BitFloatingPoint: 64-bit floating point value.
-	TypeIEEE64BitFloatingPoint TypeSInt16Constants = 'd'<<24 | 'o'<<16 | 'u'<<8 | 'b' // 'doub'
-	// TypeSInt16: 16-bit signed integer.
-	TypeSInt16 TypeSInt16Constants = 's'<<24 | 'h'<<16 | 'o'<<8 | 'r' // 'shor'
-	// TypeSInt32: 32-bit signed integer.
-	TypeSInt32 TypeSInt16Constants = 'l'<<24 | 'o'<<16 | 'n'<<8 | 'g' // 'long'
-	// TypeSInt64: 64-bit signed integer.
-	TypeSInt64 TypeSInt16Constants = 'c'<<24 | 'o'<<16 | 'm'<<8 | 'p' // 'comp'
-	// TypeUInt16: 16-bit unsigned integer.
-	TypeUInt16 TypeSInt16Constants = 'u'<<24 | 's'<<16 | 'h'<<8 | 'r' // 'ushr'
-	// TypeUInt32: 32-bit unsigned integer.
-	TypeUInt32 TypeSInt16Constants = 'm'<<24 | 'a'<<16 | 'g'<<8 | 'n' // 'magn'
-	// TypeUInt64: 64-bit unsigned integer.
-	TypeUInt64 TypeSInt16Constants = 'u'<<24 | 'c'<<16 | 'o'<<8 | 'm' // 'ucom'
-)
-
-func (e TypeSInt16Constants) String() string {
-	switch e {
-	case Type128BitFloatingPoint:
-		return "Type128BitFloatingPoint"
-	case TypeDecimalStruct:
-		return "TypeDecimalStruct"
-	case TypeIEEE32BitFloatingPoint:
-		return "TypeIEEE32BitFloatingPoint"
-	case TypeIEEE64BitFloatingPoint:
-		return "TypeIEEE64BitFloatingPoint"
-	case TypeSInt16:
-		return "TypeSInt16"
-	case TypeSInt32:
-		return "TypeSInt32"
-	case TypeSInt64:
-		return "TypeSInt64"
-	case TypeUInt16:
-		return "TypeUInt16"
-	case TypeUInt32:
-		return "TypeUInt32"
-	case TypeUInt64:
-		return "TypeUInt64"
-	default:
-		return fmt.Sprintf("TypeSInt16Constants(%d)", e)
-	}
-}
-
-type TypeStyledUnicodeTextConstants uint32
-
-const (
-	// TypeCString: C string—Mac OS Roman characters followed by a NULL byte.
-	TypeCString TypeStyledUnicodeTextConstants = 'c'<<24 | 's'<<16 | 't'<<8 | 'r' // 'cstr'
-	// TypeEncodedString: Styled Unicode text.
-	TypeEncodedString TypeStyledUnicodeTextConstants = 'e'<<24 | 'n'<<16 | 'c'<<8 | 's' // 'encs'
-	// TypePString: Pascal string—unsigned length byte followed by Mac OS Roman characters.
-	TypePString TypeStyledUnicodeTextConstants = 'p'<<24 | 's'<<16 | 't'<<8 | 'r' // 'pstr'
-	// TypeStyledUnicodeText: Styled Unicode text.
-	TypeStyledUnicodeText TypeStyledUnicodeTextConstants = 's'<<24 | 'u'<<16 | 't'<<8 | 'x' // 'sutx'
-	// TypeUnicodeText: Unicode text.
-	TypeUnicodeText TypeStyledUnicodeTextConstants = 'u'<<24 | 't'<<16 | 'x'<<8 | 't' // 'utxt'
-)
-
-func (e TypeStyledUnicodeTextConstants) String() string {
-	switch e {
-	case TypeCString:
-		return "TypeCString"
-	case TypeEncodedString:
-		return "TypeEncodedString"
-	case TypePString:
-		return "TypePString"
-	case TypeStyledUnicodeText:
-		return "TypeStyledUnicodeText"
-	case TypeUnicodeText:
-		return "TypeUnicodeText"
-	default:
-		return fmt.Sprintf("TypeStyledUnicodeTextConstants(%d)", e)
-	}
-}
-
-type TypeTIFFConstants uint32
-
-const (
-	TypeGIF     TypeTIFFConstants = 'G'<<24 | 'I'<<16 | 'F'<<8 | 'f' // 'GIFf'
-	TypeJPEG    TypeTIFFConstants = 'J'<<24 | 'P'<<16 | 'E'<<8 | 'G' // 'JPEG'
-	TypeTIFF    TypeTIFFConstants = 'T'<<24 | 'I'<<16 | 'F'<<8 | 'F' // 'TIFF'
-	TypeVersion TypeTIFFConstants = 'v'<<24 | 'e'<<16 | 'r'<<8 | 's' // 'vers'
-)
-
-func (e TypeTIFFConstants) String() string {
-	switch e {
-	case TypeGIF:
-		return "TypeGIF"
-	case TypeJPEG:
-		return "TypeJPEG"
-	case TypeTIFF:
-		return "TypeTIFF"
-	case TypeVersion:
-		return "TypeVersion"
-	default:
-		return fmt.Sprintf("TypeTIFFConstants(%d)", e)
-	}
-}
-
-type TypeUTF16ExternalRepresentationConstants uint32
-
-const (
-	// TypeUTF16ExternalRepresentation: # Discussion
-	TypeUTF16ExternalRepresentation TypeUTF16ExternalRepresentationConstants = 'u'<<24 | 't'<<16 | '1'<<8 | '6' // 'ut16'
-	// TypeUTF8Text: 8-bit Unicode (UTF-8 encoding).
-	TypeUTF8Text TypeUTF16ExternalRepresentationConstants = 'u'<<24 | 't'<<16 | 'f'<<8 | '8' // 'utf8'
-)
-
-func (e TypeUTF16ExternalRepresentationConstants) String() string {
-	switch e {
-	case TypeUTF16ExternalRepresentation:
-		return "TypeUTF16ExternalRepresentation"
-	case TypeUTF8Text:
-		return "TypeUTF8Text"
-	default:
-		return fmt.Sprintf("TypeUTF16ExternalRepresentationConstants(%d)", e)
 	}
 }
 

@@ -135,8 +135,12 @@ func NewMPSCNNLocalContrastNormalizationNode() MPSCNNLocalContrastNormalizationN
 	return rv
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationNode instead.
-var NewCNNLocalContrastNormalizationNode = NewMPSCNNLocalContrastNormalizationNode
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationNode] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationNode() MPSCNNLocalContrastNormalizationNode {
+	return NewMPSCNNLocalContrastNormalizationNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationNode/init(source:)
 func NewMPSCNNLocalContrastNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNLocalContrastNormalizationNode {
@@ -145,8 +149,12 @@ func NewMPSCNNLocalContrastNormalizationNodeWithSource(sourceNode IMPSNNImageNod
 	return MPSCNNLocalContrastNormalizationNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationNodeWithSource instead.
-var NewCNNLocalContrastNormalizationNodeWithSource = NewMPSCNNLocalContrastNormalizationNodeWithSource
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNLocalContrastNormalizationNode {
+	return NewMPSCNNLocalContrastNormalizationNodeWithSource(sourceNode)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationNode/init(source:kernelSize:)
 func NewMPSCNNLocalContrastNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNLocalContrastNormalizationNode {
@@ -155,8 +163,12 @@ func NewMPSCNNLocalContrastNormalizationNodeWithSourceKernelSize(sourceNode IMPS
 	return MPSCNNLocalContrastNormalizationNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationNodeWithSourceKernelSize instead.
-var NewCNNLocalContrastNormalizationNodeWithSourceKernelSize = NewMPSCNNLocalContrastNormalizationNodeWithSourceKernelSize
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationNodeWithSourceKernelSize] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNLocalContrastNormalizationNode {
+	return NewMPSCNNLocalContrastNormalizationNodeWithSourceKernelSize(sourceNode, kernelSize)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationNode/init(source:kernelSize:)
 func (c MPSCNNLocalContrastNormalizationNode) InitWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNLocalContrastNormalizationNode {

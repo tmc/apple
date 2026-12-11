@@ -109,8 +109,12 @@ func NewMPSImageLaplacian() MPSImageLaplacian {
 	return rv
 }
 
-// Deprecated: use NewMPSImageLaplacian instead.
-var NewImageLaplacian = NewMPSImageLaplacian
+// Deprecated: Use [NewMPSImageLaplacian] instead.
+//
+//go:fix inline
+func NewImageLaplacian() MPSImageLaplacian {
+	return NewMPSImageLaplacian()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageLaplacianWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacian {
@@ -119,8 +123,12 @@ func NewMPSImageLaplacianWithCoder(aDecoder foundation.INSCoder) MPSImageLaplaci
 	return MPSImageLaplacianFromID(rv)
 }
 
-// Deprecated: use NewMPSImageLaplacianWithCoder instead.
-var NewImageLaplacianWithCoder = NewMPSImageLaplacianWithCoder
+// Deprecated: Use [NewMPSImageLaplacianWithCoder] instead.
+//
+//go:fix inline
+func NewImageLaplacianWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacian {
+	return NewMPSImageLaplacianWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageLaplacianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacian {
@@ -129,8 +137,12 @@ func NewMPSImageLaplacianWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSImageLaplacianFromID(rv)
 }
 
-// Deprecated: use NewMPSImageLaplacianWithCoderDevice instead.
-var NewImageLaplacianWithCoderDevice = NewMPSImageLaplacianWithCoderDevice
+// Deprecated: Use [NewMPSImageLaplacianWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageLaplacianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacian {
+	return NewMPSImageLaplacianWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageLaplacianWithDevice(device metal.MTLDevice) MPSImageLaplacian {
@@ -139,8 +151,12 @@ func NewMPSImageLaplacianWithDevice(device metal.MTLDevice) MPSImageLaplacian {
 	return MPSImageLaplacianFromID(rv)
 }
 
-// Deprecated: use NewMPSImageLaplacianWithDevice instead.
-var NewImageLaplacianWithDevice = NewMPSImageLaplacianWithDevice
+// Deprecated: Use [NewMPSImageLaplacianWithDevice] instead.
+//
+//go:fix inline
+func NewImageLaplacianWithDevice(device metal.MTLDevice) MPSImageLaplacian {
+	return NewMPSImageLaplacianWithDevice(device)
+}
 
 // The value added to a convolved pixel before it is converted back to its
 // intended storage format.

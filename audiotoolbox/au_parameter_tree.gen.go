@@ -114,8 +114,12 @@ func NewAUParameterTree() AUParameterTree {
 	return rv
 }
 
-// Deprecated: use NewAUParameterTree instead.
-var NewParameterTree = NewAUParameterTree
+// Deprecated: Use [NewAUParameterTree] instead.
+//
+//go:fix inline
+func NewParameterTree() AUParameterTree {
+	return NewAUParameterTree()
+}
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterGroup/init(coder:)
 func NewAUParameterTreeWithCoder(coder foundation.INSCoder) AUParameterTree {
@@ -124,8 +128,12 @@ func NewAUParameterTreeWithCoder(coder foundation.INSCoder) AUParameterTree {
 	return AUParameterTreeFromID(rv)
 }
 
-// Deprecated: use NewAUParameterTreeWithCoder instead.
-var NewParameterTreeWithCoder = NewAUParameterTreeWithCoder
+// Deprecated: Use [NewAUParameterTreeWithCoder] instead.
+//
+//go:fix inline
+func NewParameterTreeWithCoder(coder foundation.INSCoder) AUParameterTree {
+	return NewAUParameterTreeWithCoder(coder)
+}
 
 // Searches the tree for a parameter with a specific address.
 //

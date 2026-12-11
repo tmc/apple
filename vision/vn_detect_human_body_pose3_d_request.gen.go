@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -102,8 +103,12 @@ func NewVNDetectHumanBodyPose3DRequest() VNDetectHumanBodyPose3DRequest {
 	return rv
 }
 
-// Deprecated: use NewVNDetectHumanBodyPose3DRequest instead.
-var NewDetectHumanBodyPose3DRequest = NewVNDetectHumanBodyPose3DRequest
+// Deprecated: Use [NewVNDetectHumanBodyPose3DRequest] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPose3DRequest() VNDetectHumanBodyPose3DRequest {
+	return NewVNDetectHumanBodyPose3DRequest()
+}
 
 // Creates a new 3D body pose request with a completion handler.
 //
@@ -118,8 +123,41 @@ func NewVNDetectHumanBodyPose3DRequestWithCompletionHandler(completionHandler VN
 	return VNDetectHumanBodyPose3DRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectHumanBodyPose3DRequestWithCompletionHandler instead.
-var NewDetectHumanBodyPose3DRequestWithCompletionHandler = NewVNDetectHumanBodyPose3DRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectHumanBodyPose3DRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPose3DRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanBodyPose3DRequest {
+	return NewVNDetectHumanBodyPose3DRequestWithCompletionHandler(completionHandler)
+}
+
+// Initializes a video-based request.
+//
+// frameAnalysisSpacing: A [CMTime] value that indicates the duration between analysis operations.
+// Increase this value to reduce the number of frames analyzed on slower
+// devices. Set this argument to [zero] to analyze all frames.
+//
+// completionHandler: A closure that’s invoked after the request has completed its processing.
+// The system invokes the completion handler on the same dispatch queue as the
+// request performs its processing.
+//
+// See: https://developer.apple.com/documentation/Vision/VNStatefulRequest/init(frameAnalysisSpacing:completionHandler:)
+//
+// [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func NewVNDetectHumanBodyPose3DRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNDetectHumanBodyPose3DRequest {
+	_block1, _cleanup1 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup1()
+	instance := getVNDetectHumanBodyPose3DRequestClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
+	return VNDetectHumanBodyPose3DRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectHumanBodyPose3DRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPose3DRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNDetectHumanBodyPose3DRequest {
+	return NewVNDetectHumanBodyPose3DRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
+}
 
 // Returns the joint names the request supports.
 //

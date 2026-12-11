@@ -127,8 +127,12 @@ func NewMPSCNNNeuron() MPSCNNNeuron {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuron instead.
-var NewCNNNeuron = NewMPSCNNNeuron
+// Deprecated: Use [NewMPSCNNNeuron] instead.
+//
+//go:fix inline
+func NewCNNNeuron() MPSCNNNeuron {
+	return NewMPSCNNNeuron()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNNeuronWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuron {
@@ -137,8 +141,12 @@ func NewMPSCNNNeuronWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuron {
 	return MPSCNNNeuronFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronWithCoder instead.
-var NewCNNNeuronWithCoder = NewMPSCNNNeuronWithCoder
+// Deprecated: Use [NewMPSCNNNeuronWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuron {
+	return NewMPSCNNNeuronWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
 func NewMPSCNNNeuronWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuron {
@@ -147,8 +155,12 @@ func NewMPSCNNNeuronWithCoderDevice(aDecoder foundation.INSCoder, device metal.M
 	return MPSCNNNeuronFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronWithCoderDevice instead.
-var NewCNNNeuronWithCoderDevice = NewMPSCNNNeuronWithCoderDevice
+// Deprecated: Use [NewMPSCNNNeuronWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuron {
+	return NewMPSCNNNeuronWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNNeuronWithDevice(device metal.MTLDevice) MPSCNNNeuron {
@@ -157,8 +169,12 @@ func NewMPSCNNNeuronWithDevice(device metal.MTLDevice) MPSCNNNeuron {
 	return MPSCNNNeuronFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronWithDevice instead.
-var NewCNNNeuronWithDevice = NewMPSCNNNeuronWithDevice
+// Deprecated: Use [NewMPSCNNNeuronWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronWithDevice(device metal.MTLDevice) MPSCNNNeuron {
+	return NewMPSCNNNeuronWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
 func NewMPSCNNNeuronWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuron {
@@ -167,8 +183,12 @@ func NewMPSCNNNeuronWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDes
 	return MPSCNNNeuronFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronWithDeviceNeuronDescriptor instead.
-var NewCNNNeuronWithDeviceNeuronDescriptor = NewMPSCNNNeuronWithDeviceNeuronDescriptor
+// Deprecated: Use [NewMPSCNNNeuronWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuron {
+	return NewMPSCNNNeuronWithDeviceNeuronDescriptor(device, neuronDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
 func (c MPSCNNNeuron) InitWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuron {
@@ -196,8 +216,8 @@ func (c MPSCNNNeuron) C() float32 {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/data
 func (c MPSCNNNeuron) Data() foundation.NSData {
-	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("data"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("data"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/neuronType

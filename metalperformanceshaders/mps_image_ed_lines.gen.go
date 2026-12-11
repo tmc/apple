@@ -49,6 +49,8 @@ func (mc MPSImageEDLinesClass) Alloc() MPSImageEDLines {
 //
 // # Instance Properties
 //
+//   - [MPSImageEDLines.ClipRectSource]
+//   - [MPSImageEDLines.SetClipRectSource]
 //   - [MPSImageEDLines.DetailRatio]
 //   - [MPSImageEDLines.SetDetailRatio]
 //   - [MPSImageEDLines.GaussianSigma]
@@ -88,6 +90,8 @@ func MPSImageEDLinesFromID(id objc.ID) MPSImageEDLines {
 //
 // # Instance Properties
 //
+//   - [IMPSImageEDLines.ClipRectSource]
+//   - [IMPSImageEDLines.SetClipRectSource]
 //   - [IMPSImageEDLines.DetailRatio]
 //   - [IMPSImageEDLines.SetDetailRatio]
 //   - [IMPSImageEDLines.GaussianSigma]
@@ -116,6 +120,8 @@ type IMPSImageEDLines interface {
 
 	// Topic: Instance Properties
 
+	ClipRectSource() metal.MTLRegion
+	SetClipRectSource(value metal.MTLRegion)
 	DetailRatio() uint16
 	SetDetailRatio(value uint16)
 	GaussianSigma() float32
@@ -154,8 +160,12 @@ func NewMPSImageEDLines() MPSImageEDLines {
 	return rv
 }
 
-// Deprecated: use NewMPSImageEDLines instead.
-var NewImageEDLines = NewMPSImageEDLines
+// Deprecated: Use [NewMPSImageEDLines] instead.
+//
+//go:fix inline
+func NewImageEDLines() MPSImageEDLines {
+	return NewMPSImageEDLines()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageEDLinesWithCoder(aDecoder foundation.INSCoder) MPSImageEDLines {
@@ -164,8 +174,12 @@ func NewMPSImageEDLinesWithCoder(aDecoder foundation.INSCoder) MPSImageEDLines {
 	return MPSImageEDLinesFromID(rv)
 }
 
-// Deprecated: use NewMPSImageEDLinesWithCoder instead.
-var NewImageEDLinesWithCoder = NewMPSImageEDLinesWithCoder
+// Deprecated: Use [NewMPSImageEDLinesWithCoder] instead.
+//
+//go:fix inline
+func NewImageEDLinesWithCoder(aDecoder foundation.INSCoder) MPSImageEDLines {
+	return NewMPSImageEDLinesWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/init(coder:device:)
 func NewMPSImageEDLinesWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageEDLines {
@@ -174,8 +188,12 @@ func NewMPSImageEDLinesWithCoderDevice(aDecoder foundation.INSCoder, device meta
 	return MPSImageEDLinesFromID(rv)
 }
 
-// Deprecated: use NewMPSImageEDLinesWithCoderDevice instead.
-var NewImageEDLinesWithCoderDevice = NewMPSImageEDLinesWithCoderDevice
+// Deprecated: Use [NewMPSImageEDLinesWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageEDLinesWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageEDLines {
+	return NewMPSImageEDLinesWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -198,8 +216,12 @@ func NewMPSImageEDLinesWithDevice(device metal.MTLDevice) MPSImageEDLines {
 	return MPSImageEDLinesFromID(rv)
 }
 
-// Deprecated: use NewMPSImageEDLinesWithDevice instead.
-var NewImageEDLinesWithDevice = NewMPSImageEDLinesWithDevice
+// Deprecated: Use [NewMPSImageEDLinesWithDevice] instead.
+//
+//go:fix inline
+func NewImageEDLinesWithDevice(device metal.MTLDevice) MPSImageEDLines {
+	return NewMPSImageEDLinesWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/init(device:gaussianSigma:minLineLength:maxLines:detailRatio:gradientThreshold:lineErrorThreshold:mergeLocalityThreshold:)
 func NewMPSImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold(device metal.MTLDevice, gaussianSigma float32, minLineLength uint16, maxLines uint, detailRatio uint16, gradientThreshold float32, lineErrorThreshold float32, mergeLocalityThreshold float32) MPSImageEDLines {
@@ -208,8 +230,12 @@ func NewMPSImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGr
 	return MPSImageEDLinesFromID(rv)
 }
 
-// Deprecated: use NewMPSImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold instead.
-var NewImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold = NewMPSImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold
+// Deprecated: Use [NewMPSImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold] instead.
+//
+//go:fix inline
+func NewImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold(device metal.MTLDevice, gaussianSigma float32, minLineLength uint16, maxLines uint, detailRatio uint16, gradientThreshold float32, lineErrorThreshold float32, mergeLocalityThreshold float32) MPSImageEDLines {
+	return NewMPSImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold(device, gaussianSigma, minLineLength, maxLines, detailRatio, gradientThreshold, lineErrorThreshold, mergeLocalityThreshold)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/init(device:gaussianSigma:minLineLength:maxLines:detailRatio:gradientThreshold:lineErrorThreshold:mergeLocalityThreshold:)
 func (i MPSImageEDLines) InitWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold(device metal.MTLDevice, gaussianSigma float32, minLineLength uint16, maxLines uint, detailRatio uint16, gradientThreshold float32, lineErrorThreshold float32, mergeLocalityThreshold float32) MPSImageEDLines {
@@ -220,6 +246,15 @@ func (i MPSImageEDLines) InitWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailR
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/encode(to:sourceTexture:destinationTexture:endpointBuffer:endpointOffset:)
 func (i MPSImageEDLines) EncodeToCommandBufferSourceTextureDestinationTextureEndpointBufferEndpointOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, dest metal.MTLTexture, endpointBuffer metal.MTLBuffer, endpointOffset uint) {
 	objc.Send[struct{}](i.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:endpointBuffer:endpointOffset:"), commandBuffer, source, dest, endpointBuffer, endpointOffset)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/clipRectSource
+func (i MPSImageEDLines) ClipRectSource() metal.MTLRegion {
+	rv := objc.Send[metal.MTLRegion](i.ID, objc.Sel("clipRectSource"))
+	return metal.MTLRegion(rv)
+}
+func (i MPSImageEDLines) SetClipRectSource(value metal.MTLRegion) {
+	objc.Send[struct{}](i.ID, objc.Sel("setClipRectSource:"), value)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/detailRatio

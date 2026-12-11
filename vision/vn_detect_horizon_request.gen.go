@@ -84,8 +84,12 @@ func NewVNDetectHorizonRequest() VNDetectHorizonRequest {
 	return rv
 }
 
-// Deprecated: use NewVNDetectHorizonRequest instead.
-var NewDetectHorizonRequest = NewVNDetectHorizonRequest
+// Deprecated: Use [NewVNDetectHorizonRequest] instead.
+//
+//go:fix inline
+func NewDetectHorizonRequest() VNDetectHorizonRequest {
+	return NewVNDetectHorizonRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -106,5 +110,9 @@ func NewVNDetectHorizonRequestWithCompletionHandler(completionHandler VNRequestE
 	return VNDetectHorizonRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectHorizonRequestWithCompletionHandler instead.
-var NewDetectHorizonRequestWithCompletionHandler = NewVNDetectHorizonRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectHorizonRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectHorizonRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHorizonRequest {
+	return NewVNDetectHorizonRequestWithCompletionHandler(completionHandler)
+}

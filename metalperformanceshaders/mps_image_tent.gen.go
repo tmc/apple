@@ -100,8 +100,12 @@ func NewMPSImageTent() MPSImageTent {
 	return rv
 }
 
-// Deprecated: use NewMPSImageTent instead.
-var NewImageTent = NewMPSImageTent
+// Deprecated: Use [NewMPSImageTent] instead.
+//
+//go:fix inline
+func NewImageTent() MPSImageTent {
+	return NewMPSImageTent()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageTentWithCoder(aDecoder foundation.INSCoder) MPSImageTent {
@@ -110,8 +114,12 @@ func NewMPSImageTentWithCoder(aDecoder foundation.INSCoder) MPSImageTent {
 	return MPSImageTentFromID(rv)
 }
 
-// Deprecated: use NewMPSImageTentWithCoder instead.
-var NewImageTentWithCoder = NewMPSImageTentWithCoder
+// Deprecated: Use [NewMPSImageTentWithCoder] instead.
+//
+//go:fix inline
+func NewImageTentWithCoder(aDecoder foundation.INSCoder) MPSImageTent {
+	return NewMPSImageTentWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBox/init(coder:device:)
 func NewMPSImageTentWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTent {
@@ -120,8 +128,12 @@ func NewMPSImageTentWithCoderDevice(aDecoder foundation.INSCoder, device metal.M
 	return MPSImageTentFromID(rv)
 }
 
-// Deprecated: use NewMPSImageTentWithCoderDevice instead.
-var NewImageTentWithCoderDevice = NewMPSImageTentWithCoderDevice
+// Deprecated: Use [NewMPSImageTentWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageTentWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTent {
+	return NewMPSImageTentWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageTentWithDevice(device metal.MTLDevice) MPSImageTent {
@@ -130,8 +142,12 @@ func NewMPSImageTentWithDevice(device metal.MTLDevice) MPSImageTent {
 	return MPSImageTentFromID(rv)
 }
 
-// Deprecated: use NewMPSImageTentWithDevice instead.
-var NewImageTentWithDevice = NewMPSImageTentWithDevice
+// Deprecated: Use [NewMPSImageTentWithDevice] instead.
+//
+//go:fix inline
+func NewImageTentWithDevice(device metal.MTLDevice) MPSImageTent {
+	return NewMPSImageTentWithDevice(device)
+}
 
 // Initializes a box filter.
 //
@@ -152,5 +168,9 @@ func NewMPSImageTentWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, ke
 	return MPSImageTentFromID(rv)
 }
 
-// Deprecated: use NewMPSImageTentWithDeviceKernelWidthKernelHeight instead.
-var NewImageTentWithDeviceKernelWidthKernelHeight = NewMPSImageTentWithDeviceKernelWidthKernelHeight
+// Deprecated: Use [NewMPSImageTentWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewImageTentWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageTent {
+	return NewMPSImageTentWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}

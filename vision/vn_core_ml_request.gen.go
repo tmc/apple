@@ -142,8 +142,12 @@ func NewVNCoreMLRequest() VNCoreMLRequest {
 	return rv
 }
 
-// Deprecated: use NewVNCoreMLRequest instead.
-var NewCoreMLRequest = NewVNCoreMLRequest
+// Deprecated: Use [NewVNCoreMLRequest] instead.
+//
+//go:fix inline
+func NewCoreMLRequest() VNCoreMLRequest {
+	return NewVNCoreMLRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -164,8 +168,12 @@ func NewVNCoreMLRequestWithCompletionHandler(completionHandler VNRequestErrorHan
 	return VNCoreMLRequestFromID(rv)
 }
 
-// Deprecated: use NewVNCoreMLRequestWithCompletionHandler instead.
-var NewCoreMLRequestWithCompletionHandler = NewVNCoreMLRequestWithCompletionHandler
+// Deprecated: Use [NewVNCoreMLRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewCoreMLRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNCoreMLRequest {
+	return NewVNCoreMLRequestWithCompletionHandler(completionHandler)
+}
 
 // Creates a model container to use with an image analysis request based on
 // the model you provide.
@@ -189,8 +197,12 @@ func NewVNCoreMLRequestWithModel(model IVNCoreMLModel) VNCoreMLRequest {
 	return VNCoreMLRequestFromID(rv)
 }
 
-// Deprecated: use NewVNCoreMLRequestWithModel instead.
-var NewCoreMLRequestWithModel = NewVNCoreMLRequestWithModel
+// Deprecated: Use [NewVNCoreMLRequestWithModel] instead.
+//
+//go:fix inline
+func NewCoreMLRequestWithModel(model IVNCoreMLModel) VNCoreMLRequest {
+	return NewVNCoreMLRequestWithModel(model)
+}
 
 // Creates a model container to use with an image analysis request based on
 // the model you provide, with an optional completion handler.
@@ -218,8 +230,12 @@ func NewVNCoreMLRequestWithModelCompletionHandler(model IVNCoreMLModel, completi
 	return VNCoreMLRequestFromID(rv)
 }
 
-// Deprecated: use NewVNCoreMLRequestWithModelCompletionHandler instead.
-var NewCoreMLRequestWithModelCompletionHandler = NewVNCoreMLRequestWithModelCompletionHandler
+// Deprecated: Use [NewVNCoreMLRequestWithModelCompletionHandler] instead.
+//
+//go:fix inline
+func NewCoreMLRequestWithModelCompletionHandler(model IVNCoreMLModel, completionHandler VNRequestErrorHandler) VNCoreMLRequest {
+	return NewVNCoreMLRequestWithModelCompletionHandler(model, completionHandler)
+}
 
 // Creates a model container to use with an image analysis request based on
 // the model you provide.

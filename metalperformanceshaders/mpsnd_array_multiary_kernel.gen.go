@@ -108,8 +108,12 @@ func NewMPSNDArrayMultiaryKernel() MPSNDArrayMultiaryKernel {
 	return rv
 }
 
-// Deprecated: use NewMPSNDArrayMultiaryKernel instead.
-var NewNDArrayMultiaryKernel = NewMPSNDArrayMultiaryKernel
+// Deprecated: Use [NewMPSNDArrayMultiaryKernel] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernel() MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernel()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryKernel {
@@ -118,8 +122,12 @@ func NewMPSNDArrayMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArr
 	return MPSNDArrayMultiaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayMultiaryKernelWithCoder instead.
-var NewNDArrayMultiaryKernelWithCoder = NewMPSNDArrayMultiaryKernelWithCoder
+// Deprecated: Use [NewMPSNDArrayMultiaryKernelWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernelWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(coder:device:)
 func NewMPSNDArrayMultiaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryKernel {
@@ -128,8 +136,12 @@ func NewMPSNDArrayMultiaryKernelWithCoderDevice(coder foundation.INSCoder, devic
 	return MPSNDArrayMultiaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayMultiaryKernelWithCoderDevice instead.
-var NewNDArrayMultiaryKernelWithCoderDevice = NewMPSNDArrayMultiaryKernelWithCoderDevice
+// Deprecated: Use [NewMPSNDArrayMultiaryKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernelWithCoderDevice(coder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -152,8 +164,12 @@ func NewMPSNDArrayMultiaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayMul
 	return MPSNDArrayMultiaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayMultiaryKernelWithDevice instead.
-var NewNDArrayMultiaryKernelWithDevice = NewMPSNDArrayMultiaryKernelWithDevice
+// Deprecated: Use [NewMPSNDArrayMultiaryKernelWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernelWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
 func NewMPSNDArrayMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryKernel {
@@ -162,8 +178,12 @@ func NewMPSNDArrayMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, co
 	return MPSNDArrayMultiaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayMultiaryKernelWithDeviceSourceCount instead.
-var NewNDArrayMultiaryKernelWithDeviceSourceCount = NewMPSNDArrayMultiaryKernelWithDeviceSourceCount
+// Deprecated: Use [NewMPSNDArrayMultiaryKernelWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernelWithDeviceSourceCount(device, count)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/encode(to:commandBuffer:sourceArrays:destinationArray:)
 func (n MPSNDArrayMultiaryKernel) EncodeToCommandEncoderCommandBufferSourceArraysDestinationArray(encoder metal.MTLComputeCommandEncoder, commandBuffer metal.MTLCommandBuffer, sourceArrays []MPSNDArray, destination IMPSNDArray) {

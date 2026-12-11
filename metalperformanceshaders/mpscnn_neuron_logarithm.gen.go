@@ -86,8 +86,12 @@ func NewMPSCNNNeuronLogarithm() MPSCNNNeuronLogarithm {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuronLogarithm instead.
-var NewCNNNeuronLogarithm = NewMPSCNNNeuronLogarithm
+// Deprecated: Use [NewMPSCNNNeuronLogarithm] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithm() MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithm()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNNeuronLogarithmWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronLogarithm {
@@ -96,8 +100,12 @@ func NewMPSCNNNeuronLogarithmWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuro
 	return MPSCNNNeuronLogarithmFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronLogarithmWithCoder instead.
-var NewCNNNeuronLogarithmWithCoder = NewMPSCNNNeuronLogarithmWithCoder
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
 func NewMPSCNNNeuronLogarithmWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronLogarithm {
@@ -106,8 +114,12 @@ func NewMPSCNNNeuronLogarithmWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSCNNNeuronLogarithmFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronLogarithmWithCoderDevice instead.
-var NewCNNNeuronLogarithmWithCoderDevice = NewMPSCNNNeuronLogarithmWithCoderDevice
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNNeuronLogarithmWithDevice(device metal.MTLDevice) MPSCNNNeuronLogarithm {
@@ -116,8 +128,12 @@ func NewMPSCNNNeuronLogarithmWithDevice(device metal.MTLDevice) MPSCNNNeuronLoga
 	return MPSCNNNeuronLogarithmFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronLogarithmWithDevice instead.
-var NewCNNNeuronLogarithmWithDevice = NewMPSCNNNeuronLogarithmWithDevice
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithDevice(device metal.MTLDevice) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronLogarithm/init(device:a:b:c:)
 func NewMPSCNNNeuronLogarithmWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronLogarithm {
@@ -126,8 +142,12 @@ func NewMPSCNNNeuronLogarithmWithDeviceABC(device metal.MTLDevice, a float32, b 
 	return MPSCNNNeuronLogarithmFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronLogarithmWithDeviceABC instead.
-var NewCNNNeuronLogarithmWithDeviceABC = NewMPSCNNNeuronLogarithmWithDeviceABC
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithDeviceABC] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithDeviceABC(device, a, b, c)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
 func NewMPSCNNNeuronLogarithmWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLogarithm {
@@ -136,5 +156,9 @@ func NewMPSCNNNeuronLogarithmWithDeviceNeuronDescriptor(device metal.MTLDevice, 
 	return MPSCNNNeuronLogarithmFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronLogarithmWithDeviceNeuronDescriptor instead.
-var NewCNNNeuronLogarithmWithDeviceNeuronDescriptor = NewMPSCNNNeuronLogarithmWithDeviceNeuronDescriptor
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithDeviceNeuronDescriptor(device, neuronDescriptor)
+}

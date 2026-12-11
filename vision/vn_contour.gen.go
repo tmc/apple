@@ -145,8 +145,12 @@ func NewVNContour() VNContour {
 	return rv
 }
 
-// Deprecated: use NewVNContour instead.
-var NewContour = NewVNContour
+// Deprecated: Use [NewVNContour] instead.
+//
+//go:fix inline
+func NewContour() VNContour {
+	return NewVNContour()
+}
 
 // Simplifies the contour to a polygon using a Ramer-Douglas-Peucker
 // algorithm.
@@ -216,8 +220,8 @@ func (c VNContour) AspectRatio() float32 {
 //
 // See: https://developer.apple.com/documentation/Vision/VNContour/indexPath
 func (c VNContour) IndexPath() foundation.NSIndexPath {
-	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPath"))
-	return foundation.NSIndexPath(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPath"))
+	return foundation.NSIndexPathFromID(objc.ID(rv))
 }
 
 // The contour object as a path in normalized coordinates.

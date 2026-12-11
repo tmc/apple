@@ -86,8 +86,12 @@ func NewMPSCNNNeuronExponential() MPSCNNNeuronExponential {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuronExponential instead.
-var NewCNNNeuronExponential = NewMPSCNNNeuronExponential
+// Deprecated: Use [NewMPSCNNNeuronExponential] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponential() MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponential()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNNeuronExponentialWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronExponential {
@@ -96,8 +100,12 @@ func NewMPSCNNNeuronExponentialWithCoder(aDecoder foundation.INSCoder) MPSCNNNeu
 	return MPSCNNNeuronExponentialFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronExponentialWithCoder instead.
-var NewCNNNeuronExponentialWithCoder = NewMPSCNNNeuronExponentialWithCoder
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
 func NewMPSCNNNeuronExponentialWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronExponential {
@@ -106,8 +114,12 @@ func NewMPSCNNNeuronExponentialWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSCNNNeuronExponentialFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronExponentialWithCoderDevice instead.
-var NewCNNNeuronExponentialWithCoderDevice = NewMPSCNNNeuronExponentialWithCoderDevice
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNNeuronExponentialWithDevice(device metal.MTLDevice) MPSCNNNeuronExponential {
@@ -116,8 +128,12 @@ func NewMPSCNNNeuronExponentialWithDevice(device metal.MTLDevice) MPSCNNNeuronEx
 	return MPSCNNNeuronExponentialFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronExponentialWithDevice instead.
-var NewCNNNeuronExponentialWithDevice = NewMPSCNNNeuronExponentialWithDevice
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithDevice(device metal.MTLDevice) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronExponential/init(device:a:b:c:)
 func NewMPSCNNNeuronExponentialWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronExponential {
@@ -126,8 +142,12 @@ func NewMPSCNNNeuronExponentialWithDeviceABC(device metal.MTLDevice, a float32, 
 	return MPSCNNNeuronExponentialFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronExponentialWithDeviceABC instead.
-var NewCNNNeuronExponentialWithDeviceABC = NewMPSCNNNeuronExponentialWithDeviceABC
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithDeviceABC] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithDeviceABC(device, a, b, c)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
 func NewMPSCNNNeuronExponentialWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronExponential {
@@ -136,5 +156,9 @@ func NewMPSCNNNeuronExponentialWithDeviceNeuronDescriptor(device metal.MTLDevice
 	return MPSCNNNeuronExponentialFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronExponentialWithDeviceNeuronDescriptor instead.
-var NewCNNNeuronExponentialWithDeviceNeuronDescriptor = NewMPSCNNNeuronExponentialWithDeviceNeuronDescriptor
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithDeviceNeuronDescriptor(device, neuronDescriptor)
+}

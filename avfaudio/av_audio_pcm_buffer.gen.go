@@ -253,7 +253,8 @@ var _avaudiopcmbuffer_initwithpcmformat_bufferlistnocopy_deallocator_p2_key byte
 // [mDataByteSize]: https://developer.apple.com/documentation/CoreAudioTypes/AudioBuffer/mDataByteSize
 // [mData]: https://developer.apple.com/documentation/CoreAudioTypes/AudioBuffer/mData
 func (a AVAudioPCMBuffer) InitWithPCMFormatBufferListNoCopyDeallocator(format IAVAudioFormat, bufferList *coreaudiotypes.AudioBufferList, deallocator constAudioBufferListHandler) AVAudioPCMBuffer {
-	_block2, _ := NewconstAudioBufferListBlock(deallocator)
+	_block2, _cleanup2 := NewconstAudioBufferListBlock(deallocator)
+	defer _cleanup2()
 	rv := objc.Send[AVAudioPCMBuffer](a.ID, objc.Sel("initWithPCMFormat:bufferListNoCopy:deallocator:"), format, bufferList, _block2)
 	return rv
 }

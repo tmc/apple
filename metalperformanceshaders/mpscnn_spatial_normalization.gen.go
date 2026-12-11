@@ -148,8 +148,12 @@ func NewMPSCNNSpatialNormalization() MPSCNNSpatialNormalization {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalization instead.
-var NewCNNSpatialNormalization = NewMPSCNNSpatialNormalization
+// Deprecated: Use [NewMPSCNNSpatialNormalization] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalization() MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalization()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNSpatialNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNSpatialNormalization {
@@ -158,8 +162,12 @@ func NewMPSCNNSpatialNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNN
 	return MPSCNNSpatialNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalizationWithCoder instead.
-var NewCNNSpatialNormalizationWithCoder = NewMPSCNNSpatialNormalizationWithCoder
+// Deprecated: Use [NewMPSCNNSpatialNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalizationWithCoder(aDecoder)
+}
 
 // Initializes a spatial normalization kernel.
 //
@@ -170,8 +178,12 @@ func NewMPSCNNSpatialNormalizationWithCoderDevice(aDecoder foundation.INSCoder, 
 	return MPSCNNSpatialNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalizationWithCoderDevice instead.
-var NewCNNSpatialNormalizationWithCoderDevice = NewMPSCNNSpatialNormalizationWithCoderDevice
+// Deprecated: Use [NewMPSCNNSpatialNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalizationWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNSpatialNormalizationWithDevice(device metal.MTLDevice) MPSCNNSpatialNormalization {
@@ -180,8 +192,12 @@ func NewMPSCNNSpatialNormalizationWithDevice(device metal.MTLDevice) MPSCNNSpati
 	return MPSCNNSpatialNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalizationWithDevice instead.
-var NewCNNSpatialNormalizationWithDevice = NewMPSCNNSpatialNormalizationWithDevice
+// Deprecated: Use [NewMPSCNNSpatialNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationWithDevice(device metal.MTLDevice) MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalizationWithDevice(device)
+}
 
 // Initializes a spatial normalization kernel.
 //
@@ -204,8 +220,12 @@ func NewMPSCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight(device metal
 	return MPSCNNSpatialNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight instead.
-var NewCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight = NewMPSCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight
+// Deprecated: Use [NewMPSCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
 
 // Initializes a spatial normalization kernel.
 //

@@ -86,8 +86,12 @@ func NewMPSImageReduceColumnMax() MPSImageReduceColumnMax {
 	return rv
 }
 
-// Deprecated: use NewMPSImageReduceColumnMax instead.
-var NewImageReduceColumnMax = NewMPSImageReduceColumnMax
+// Deprecated: Use [NewMPSImageReduceColumnMax] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMax() MPSImageReduceColumnMax {
+	return NewMPSImageReduceColumnMax()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMax {
@@ -96,8 +100,12 @@ func NewMPSImageReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSImageR
 	return MPSImageReduceColumnMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSImageReduceColumnMaxWithCoder instead.
-var NewImageReduceColumnMaxWithCoder = NewMPSImageReduceColumnMaxWithCoder
+// Deprecated: Use [NewMPSImageReduceColumnMaxWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMax {
+	return NewMPSImageReduceColumnMaxWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMax {
@@ -106,8 +114,12 @@ func NewMPSImageReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSImageReduceColumnMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSImageReduceColumnMaxWithCoderDevice instead.
-var NewImageReduceColumnMaxWithCoderDevice = NewMPSImageReduceColumnMaxWithCoderDevice
+// Deprecated: Use [NewMPSImageReduceColumnMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMax {
+	return NewMPSImageReduceColumnMaxWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceColumnMax/init(device:)
 func NewMPSImageReduceColumnMaxWithDevice(device metal.MTLDevice) MPSImageReduceColumnMax {
@@ -116,5 +128,9 @@ func NewMPSImageReduceColumnMaxWithDevice(device metal.MTLDevice) MPSImageReduce
 	return MPSImageReduceColumnMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSImageReduceColumnMaxWithDevice instead.
-var NewImageReduceColumnMaxWithDevice = NewMPSImageReduceColumnMaxWithDevice
+// Deprecated: Use [NewMPSImageReduceColumnMaxWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMaxWithDevice(device metal.MTLDevice) MPSImageReduceColumnMax {
+	return NewMPSImageReduceColumnMaxWithDevice(device)
+}

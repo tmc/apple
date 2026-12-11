@@ -237,17 +237,16 @@ func IOBSDNameMatching(mainPort uint32, options uint32, bsdName string) corefoun
 	return result
 }
 
-var _iOCFSerializeSymbol uintptr
+var _iOCFSerialize func(object corefoundation.CFTypeRef, options uint) corefoundation.CFDataRef
 var _iOCFSerializeErr error
 
 // TryIOCFSerialize is like [IOCFSerialize] but returns an error
 // instead of panicking if IOCFSerialize is unavailable at run time.
 func TryIOCFSerialize(object corefoundation.CFTypeRef, options uint) (corefoundation.CFDataRef, error) {
-	if _iOCFSerializeSymbol == 0 {
+	if _iOCFSerialize == nil {
 		return *new(corefoundation.CFDataRef), symbolCallError("IOCFSerialize", "10.0", _iOCFSerializeErr)
 	}
-	_r1 := appleffi.Call2(_iOCFSerializeSymbol, uintptr(object), uintptr(options))
-	return corefoundation.CFDataRef(_r1), nil
+	return _iOCFSerialize(object, options), nil
 }
 
 // IOCFSerialize.
@@ -407,12 +406,12 @@ func IOCatalogueGetData(mainPort uint32, flag uint32, buffer **byte, size *uint3
 	return result
 }
 
-var _iOCatalogueModuleLoaded func(mainPort uint32, name string) int32
+var _iOCatalogueModuleLoaded func(mainPort uint32, name unsafe.Pointer) int32
 var _iOCatalogueModuleLoadedErr error
 
 // TryIOCatalogueModuleLoaded is like [IOCatalogueModuleLoaded] but returns an error
 // instead of panicking if IOCatalogueModuleLoaded is unavailable at run time.
-func TryIOCatalogueModuleLoaded(mainPort uint32, name string) (int32, error) {
+func TryIOCatalogueModuleLoaded(mainPort uint32, name unsafe.Pointer) (int32, error) {
 	if _iOCatalogueModuleLoaded == nil {
 		return 0, symbolCallError("IOCatalogueModuleLoaded", "10.0", _iOCatalogueModuleLoadedErr)
 	}
@@ -427,7 +426,7 @@ func TryIOCatalogueModuleLoaded(mainPort uint32, name string) (int32, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514886-iocataloguemoduleloaded
-func IOCatalogueModuleLoaded(mainPort uint32, name string) int32 {
+func IOCatalogueModuleLoaded(mainPort uint32, name unsafe.Pointer) int32 {
 	result, callErr := TryIOCatalogueModuleLoaded(mainPort, name)
 	if callErr != nil {
 		panic(callErr)
@@ -464,16 +463,17 @@ func IOCatalogueReset(mainPort uint32, flag uint32) int32 {
 	return result
 }
 
-var _iOCatalogueSendData func(mainPort uint32, flag uint32, buffer string, size uint32) int32
+var _iOCatalogueSendDataSymbol uintptr
 var _iOCatalogueSendDataErr error
 
 // TryIOCatalogueSendData is like [IOCatalogueSendData] but returns an error
 // instead of panicking if IOCatalogueSendData is unavailable at run time.
-func TryIOCatalogueSendData(mainPort uint32, flag uint32, buffer string, size uint32) (int32, error) {
-	if _iOCatalogueSendData == nil {
+func TryIOCatalogueSendData(mainPort uint32, flag uint32, buffer *byte, size uint32) (int32, error) {
+	if _iOCatalogueSendDataSymbol == 0 {
 		return 0, symbolCallError("IOCatalogueSendData", "10.0", _iOCatalogueSendDataErr)
 	}
-	return _iOCatalogueSendData(mainPort, flag, buffer, size), nil
+	_r1 := appleffi.Call4(_iOCatalogueSendDataSymbol, uintptr(mainPort), uintptr(flag), uintptr(unsafe.Pointer(buffer)), uintptr(size))
+	return int32(_r1), nil
 }
 
 // IOCatalogueSendData.
@@ -484,7 +484,7 @@ func TryIOCatalogueSendData(mainPort uint32, flag uint32, buffer string, size ui
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514405-iocataloguesenddata
-func IOCatalogueSendData(mainPort uint32, flag uint32, buffer string, size uint32) int32 {
+func IOCatalogueSendData(mainPort uint32, flag uint32, buffer *byte, size uint32) int32 {
 	result, callErr := TryIOCatalogueSendData(mainPort, flag, buffer, size)
 	if callErr != nil {
 		panic(callErr)
@@ -492,12 +492,12 @@ func IOCatalogueSendData(mainPort uint32, flag uint32, buffer string, size uint3
 	return result
 }
 
-var _iOCatalogueTerminate func(mainPort uint32, flag uint32, description string) int32
+var _iOCatalogueTerminate func(mainPort uint32, flag uint32, description unsafe.Pointer) int32
 var _iOCatalogueTerminateErr error
 
 // TryIOCatalogueTerminate is like [IOCatalogueTerminate] but returns an error
 // instead of panicking if IOCatalogueTerminate is unavailable at run time.
-func TryIOCatalogueTerminate(mainPort uint32, flag uint32, description string) (int32, error) {
+func TryIOCatalogueTerminate(mainPort uint32, flag uint32, description unsafe.Pointer) (int32, error) {
 	if _iOCatalogueTerminate == nil {
 		return 0, symbolCallError("IOCatalogueTerminate", "10.0", _iOCatalogueTerminateErr)
 	}
@@ -512,7 +512,7 @@ func TryIOCatalogueTerminate(mainPort uint32, flag uint32, description string) (
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514665-iocatalogueterminate
-func IOCatalogueTerminate(mainPort uint32, flag uint32, description string) int32 {
+func IOCatalogueTerminate(mainPort uint32, flag uint32, description unsafe.Pointer) int32 {
 	result, callErr := TryIOCatalogueTerminate(mainPort, flag, description)
 	if callErr != nil {
 		panic(callErr)
@@ -583,7 +583,7 @@ var _iOConnectCallAsyncMethodErr error
 
 // TryIOConnectCallAsyncMethod is like [IOConnectCallAsyncMethod] but returns an error
 // instead of panicking if IOConnectCallAsyncMethod is unavailable at run time.
-func TryIOConnectCallAsyncMethod(connection uint32, selector uint32, wake_port uint32, reference *uint64, referenceCnt uint32, input *uint64, inputCnt uint32, inputStruct unsafe.Pointer, inputStructCnt unsafe.Pointer, output *uint64, outputCnt *uint32, outputStruct unsafe.Pointer, outputStructCnt unsafe.Pointer) (int32, error) {
+func TryIOConnectCallAsyncMethod(connection uint32, selector uint32, wake_port uint32, reference *uint64, referenceCnt uint32, input *uint64, inputCnt uint32, inputStruct unsafe.Pointer, inputStructCnt uintptr, output *uint64, outputCnt *uint32, outputStruct unsafe.Pointer, outputStructCnt *uintptr) (int32, error) {
 	if _iOConnectCallAsyncMethodSymbol == 0 {
 		return 0, symbolCallError("IOConnectCallAsyncMethod", "10.5", _iOConnectCallAsyncMethodErr)
 	}
@@ -598,9 +598,6 @@ func TryIOConnectCallAsyncMethod(connection uint32, selector uint32, wake_port u
 	}
 	if inputStruct != nil {
 		_pinner.Pin(inputStruct)
-	}
-	if inputStructCnt != nil {
-		_pinner.Pin(inputStructCnt)
 	}
 	if output != nil {
 		_pinner.Pin(output)
@@ -622,11 +619,11 @@ func TryIOConnectCallAsyncMethod(connection uint32, selector uint32, wake_port u
 	_args[5] = uintptr(unsafe.Pointer(input))
 	_args[6] = uintptr(inputCnt)
 	_args[7] = uintptr(inputStruct)
-	_args[8] = uintptr(inputStructCnt)
+	_args[8] = inputStructCnt
 	_args[9] = uintptr(unsafe.Pointer(output))
 	_args[10] = uintptr(unsafe.Pointer(outputCnt))
 	_args[11] = uintptr(outputStruct)
-	_args[12] = uintptr(outputStructCnt)
+	_args[12] = uintptr(unsafe.Pointer(outputStructCnt))
 	_r1, _, _ := appleffi.Call(_iOConnectCallAsyncMethodSymbol, 13, &_args, 0)
 	return int32(_r1), nil
 }
@@ -639,7 +636,7 @@ func TryIOConnectCallAsyncMethod(connection uint32, selector uint32, wake_port u
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1514418-ioconnectcallasyncmethod
-func IOConnectCallAsyncMethod(connection uint32, selector uint32, wake_port uint32, reference *uint64, referenceCnt uint32, input *uint64, inputCnt uint32, inputStruct unsafe.Pointer, inputStructCnt unsafe.Pointer, output *uint64, outputCnt *uint32, outputStruct unsafe.Pointer, outputStructCnt unsafe.Pointer) int32 {
+func IOConnectCallAsyncMethod(connection uint32, selector uint32, wake_port uint32, reference *uint64, referenceCnt uint32, input *uint64, inputCnt uint32, inputStruct unsafe.Pointer, inputStructCnt uintptr, output *uint64, outputCnt *uint32, outputStruct unsafe.Pointer, outputStructCnt *uintptr) int32 {
 	result, callErr := TryIOConnectCallAsyncMethod(connection, selector, wake_port, reference, referenceCnt, input, inputCnt, inputStruct, inputStructCnt, output, outputCnt, outputStruct, outputStructCnt)
 	if callErr != nil {
 		panic(callErr)
@@ -705,7 +702,7 @@ var _iOConnectCallAsyncStructMethodErr error
 
 // TryIOConnectCallAsyncStructMethod is like [IOConnectCallAsyncStructMethod] but returns an error
 // instead of panicking if IOConnectCallAsyncStructMethod is unavailable at run time.
-func TryIOConnectCallAsyncStructMethod(connection uint32, selector uint32, wake_port uint32, reference *uint64, referenceCnt uint32, inputStruct unsafe.Pointer, inputStructCnt unsafe.Pointer, outputStruct unsafe.Pointer, outputStructCnt unsafe.Pointer) (int32, error) {
+func TryIOConnectCallAsyncStructMethod(connection uint32, selector uint32, wake_port uint32, reference *uint64, referenceCnt uint32, inputStruct unsafe.Pointer, inputStructCnt uintptr, outputStruct unsafe.Pointer, outputStructCnt *uintptr) (int32, error) {
 	if _iOConnectCallAsyncStructMethodSymbol == 0 {
 		return 0, symbolCallError("IOConnectCallAsyncStructMethod", "10.5", _iOConnectCallAsyncStructMethodErr)
 	}
@@ -717,9 +714,6 @@ func TryIOConnectCallAsyncStructMethod(connection uint32, selector uint32, wake_
 	}
 	if inputStruct != nil {
 		_pinner.Pin(inputStruct)
-	}
-	if inputStructCnt != nil {
-		_pinner.Pin(inputStructCnt)
 	}
 	if outputStruct != nil {
 		_pinner.Pin(outputStruct)
@@ -733,9 +727,9 @@ func TryIOConnectCallAsyncStructMethod(connection uint32, selector uint32, wake_
 	_args[3] = uintptr(unsafe.Pointer(reference))
 	_args[4] = uintptr(referenceCnt)
 	_args[5] = uintptr(inputStruct)
-	_args[6] = uintptr(inputStructCnt)
+	_args[6] = inputStructCnt
 	_args[7] = uintptr(outputStruct)
-	_args[8] = uintptr(outputStructCnt)
+	_args[8] = uintptr(unsafe.Pointer(outputStructCnt))
 	_r1, _, _ := appleffi.Call(_iOConnectCallAsyncStructMethodSymbol, 9, &_args, 0)
 	return int32(_r1), nil
 }
@@ -748,7 +742,7 @@ func TryIOConnectCallAsyncStructMethod(connection uint32, selector uint32, wake_
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1514403-ioconnectcallasyncstructmethod
-func IOConnectCallAsyncStructMethod(connection uint32, selector uint32, wake_port uint32, reference *uint64, referenceCnt uint32, inputStruct unsafe.Pointer, inputStructCnt unsafe.Pointer, outputStruct unsafe.Pointer, outputStructCnt unsafe.Pointer) int32 {
+func IOConnectCallAsyncStructMethod(connection uint32, selector uint32, wake_port uint32, reference *uint64, referenceCnt uint32, inputStruct unsafe.Pointer, inputStructCnt uintptr, outputStruct unsafe.Pointer, outputStructCnt *uintptr) int32 {
 	result, callErr := TryIOConnectCallAsyncStructMethod(connection, selector, wake_port, reference, referenceCnt, inputStruct, inputStructCnt, outputStruct, outputStructCnt)
 	if callErr != nil {
 		panic(callErr)
@@ -761,7 +755,7 @@ var _iOConnectCallMethodErr error
 
 // TryIOConnectCallMethod is like [IOConnectCallMethod] but returns an error
 // instead of panicking if IOConnectCallMethod is unavailable at run time.
-func TryIOConnectCallMethod(connection uint32, selector uint32, input *uint64, inputCnt uint32, inputStruct unsafe.Pointer, inputStructCnt unsafe.Pointer, output *uint64, outputCnt *uint32, outputStruct unsafe.Pointer, outputStructCnt unsafe.Pointer) (int32, error) {
+func TryIOConnectCallMethod(connection uint32, selector uint32, input *uint64, inputCnt uint32, inputStruct unsafe.Pointer, inputStructCnt uintptr, output *uint64, outputCnt *uint32, outputStruct unsafe.Pointer, outputStructCnt *uintptr) (int32, error) {
 	if _iOConnectCallMethodSymbol == 0 {
 		return 0, symbolCallError("IOConnectCallMethod", "10.5", _iOConnectCallMethodErr)
 	}
@@ -773,9 +767,6 @@ func TryIOConnectCallMethod(connection uint32, selector uint32, input *uint64, i
 	}
 	if inputStruct != nil {
 		_pinner.Pin(inputStruct)
-	}
-	if inputStructCnt != nil {
-		_pinner.Pin(inputStructCnt)
 	}
 	if output != nil {
 		_pinner.Pin(output)
@@ -794,11 +785,11 @@ func TryIOConnectCallMethod(connection uint32, selector uint32, input *uint64, i
 	_args[2] = uintptr(unsafe.Pointer(input))
 	_args[3] = uintptr(inputCnt)
 	_args[4] = uintptr(inputStruct)
-	_args[5] = uintptr(inputStructCnt)
+	_args[5] = inputStructCnt
 	_args[6] = uintptr(unsafe.Pointer(output))
 	_args[7] = uintptr(unsafe.Pointer(outputCnt))
 	_args[8] = uintptr(outputStruct)
-	_args[9] = uintptr(outputStructCnt)
+	_args[9] = uintptr(unsafe.Pointer(outputStructCnt))
 	_r1, _, _ := appleffi.Call(_iOConnectCallMethodSymbol, 10, &_args, 0)
 	return int32(_r1), nil
 }
@@ -811,7 +802,7 @@ func TryIOConnectCallMethod(connection uint32, selector uint32, input *uint64, i
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1514240-ioconnectcallmethod
-func IOConnectCallMethod(connection uint32, selector uint32, input *uint64, inputCnt uint32, inputStruct unsafe.Pointer, inputStructCnt unsafe.Pointer, output *uint64, outputCnt *uint32, outputStruct unsafe.Pointer, outputStructCnt unsafe.Pointer) int32 {
+func IOConnectCallMethod(connection uint32, selector uint32, input *uint64, inputCnt uint32, inputStruct unsafe.Pointer, inputStructCnt uintptr, output *uint64, outputCnt *uint32, outputStruct unsafe.Pointer, outputStructCnt *uintptr) int32 {
 	result, callErr := TryIOConnectCallMethod(connection, selector, input, inputCnt, inputStruct, inputStructCnt, output, outputCnt, outputStruct, outputStructCnt)
 	if callErr != nil {
 		panic(callErr)
@@ -853,11 +844,11 @@ var _iOConnectCallStructMethodErr error
 
 // TryIOConnectCallStructMethod is like [IOConnectCallStructMethod] but returns an error
 // instead of panicking if IOConnectCallStructMethod is unavailable at run time.
-func TryIOConnectCallStructMethod(connection uint32, selector uint32, inputStruct unsafe.Pointer, inputStructCnt unsafe.Pointer, outputStruct unsafe.Pointer, outputStructCnt unsafe.Pointer) (int32, error) {
+func TryIOConnectCallStructMethod(connection uint32, selector uint32, inputStruct unsafe.Pointer, inputStructCnt uintptr, outputStruct unsafe.Pointer, outputStructCnt *uintptr) (int32, error) {
 	if _iOConnectCallStructMethodSymbol == 0 {
 		return 0, symbolCallError("IOConnectCallStructMethod", "10.5", _iOConnectCallStructMethodErr)
 	}
-	_r1 := appleffi.Call6(_iOConnectCallStructMethodSymbol, uintptr(connection), uintptr(selector), uintptr(inputStruct), uintptr(inputStructCnt), uintptr(outputStruct), uintptr(outputStructCnt))
+	_r1 := appleffi.Call6(_iOConnectCallStructMethodSymbol, uintptr(connection), uintptr(selector), uintptr(inputStruct), inputStructCnt, uintptr(outputStruct), uintptr(unsafe.Pointer(outputStructCnt)))
 	return int32(_r1), nil
 }
 
@@ -869,7 +860,7 @@ func TryIOConnectCallStructMethod(connection uint32, selector uint32, inputStruc
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1514274-ioconnectcallstructmethod
-func IOConnectCallStructMethod(connection uint32, selector uint32, inputStruct unsafe.Pointer, inputStructCnt unsafe.Pointer, outputStruct unsafe.Pointer, outputStructCnt unsafe.Pointer) int32 {
+func IOConnectCallStructMethod(connection uint32, selector uint32, inputStruct unsafe.Pointer, inputStructCnt uintptr, outputStruct unsafe.Pointer, outputStructCnt *uintptr) int32 {
 	result, callErr := TryIOConnectCallStructMethod(connection, selector, inputStruct, inputStructCnt, outputStruct, outputStructCnt)
 	if callErr != nil {
 		panic(callErr)
@@ -993,17 +984,16 @@ func IOConnectRelease(connect uint32) int32 {
 	return result
 }
 
-var _iOConnectSetCFPropertiesSymbol uintptr
+var _iOConnectSetCFProperties func(connect uint32, properties corefoundation.CFTypeRef) int32
 var _iOConnectSetCFPropertiesErr error
 
 // TryIOConnectSetCFProperties is like [IOConnectSetCFProperties] but returns an error
 // instead of panicking if IOConnectSetCFProperties is unavailable at run time.
 func TryIOConnectSetCFProperties(connect uint32, properties corefoundation.CFTypeRef) (int32, error) {
-	if _iOConnectSetCFPropertiesSymbol == 0 {
+	if _iOConnectSetCFProperties == nil {
 		return 0, symbolCallError("IOConnectSetCFProperties", "10.0", _iOConnectSetCFPropertiesErr)
 	}
-	_r1 := appleffi.Call2(_iOConnectSetCFPropertiesSymbol, uintptr(connect), uintptr(properties))
-	return int32(_r1), nil
+	return _iOConnectSetCFProperties(connect, properties), nil
 }
 
 // IOConnectSetCFProperties set CF container based properties on a connection.
@@ -1022,17 +1012,16 @@ func IOConnectSetCFProperties(connect uint32, properties corefoundation.CFTypeRe
 	return result
 }
 
-var _iOConnectSetCFPropertySymbol uintptr
+var _iOConnectSetCFProperty func(connect uint32, propertyName corefoundation.CFStringRef, property corefoundation.CFTypeRef) int32
 var _iOConnectSetCFPropertyErr error
 
 // TryIOConnectSetCFProperty is like [IOConnectSetCFProperty] but returns an error
 // instead of panicking if IOConnectSetCFProperty is unavailable at run time.
 func TryIOConnectSetCFProperty(connect uint32, propertyName corefoundation.CFStringRef, property corefoundation.CFTypeRef) (int32, error) {
-	if _iOConnectSetCFPropertySymbol == 0 {
+	if _iOConnectSetCFProperty == nil {
 		return 0, symbolCallError("IOConnectSetCFProperty", "10.0", _iOConnectSetCFPropertyErr)
 	}
-	_r1 := appleffi.Call3(_iOConnectSetCFPropertySymbol, uintptr(connect), uintptr(propertyName), uintptr(property))
-	return int32(_r1), nil
+	return _iOConnectSetCFProperty(connect, propertyName, property), nil
 }
 
 // IOConnectSetCFProperty set a CF container based property on a connection.
@@ -1056,11 +1045,11 @@ var _iOConnectSetNotificationPortErr error
 
 // TryIOConnectSetNotificationPort is like [IOConnectSetNotificationPort] but returns an error
 // instead of panicking if IOConnectSetNotificationPort is unavailable at run time.
-func TryIOConnectSetNotificationPort(connect uint32, type_ uint32, port uint32, reference unsafe.Pointer) (int32, error) {
+func TryIOConnectSetNotificationPort(connect uint32, type_ uint32, port uint32, reference uintptr) (int32, error) {
 	if _iOConnectSetNotificationPortSymbol == 0 {
 		return 0, symbolCallError("IOConnectSetNotificationPort", "10.0", _iOConnectSetNotificationPortErr)
 	}
-	_r1 := appleffi.Call4(_iOConnectSetNotificationPortSymbol, uintptr(connect), uintptr(type_), uintptr(port), uintptr(reference))
+	_r1 := appleffi.Call4(_iOConnectSetNotificationPortSymbol, uintptr(connect), uintptr(type_), uintptr(port), reference)
 	return int32(_r1), nil
 }
 
@@ -1072,7 +1061,7 @@ func TryIOConnectSetNotificationPort(connect uint32, type_ uint32, port uint32, 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514541-ioconnectsetnotificationport
-func IOConnectSetNotificationPort(connect uint32, type_ uint32, port uint32, reference unsafe.Pointer) int32 {
+func IOConnectSetNotificationPort(connect uint32, type_ uint32, port uint32, reference uintptr) int32 {
 	result, callErr := TryIOConnectSetNotificationPort(connect, type_, port, reference)
 	if callErr != nil {
 		panic(callErr)
@@ -1114,11 +1103,11 @@ var _iOConnectTrap1Err error
 
 // TryIOConnectTrap1 is like [IOConnectTrap1] but returns an error
 // instead of panicking if IOConnectTrap1 is unavailable at run time.
-func TryIOConnectTrap1(connect uint32, index uint32, p1 unsafe.Pointer) (int32, error) {
+func TryIOConnectTrap1(connect uint32, index uint32, p1 uintptr) (int32, error) {
 	if _iOConnectTrap1Symbol == 0 {
 		return 0, symbolCallError("IOConnectTrap1", "10.0", _iOConnectTrap1Err)
 	}
-	_r1 := appleffi.Call3(_iOConnectTrap1Symbol, uintptr(connect), uintptr(index), uintptr(p1))
+	_r1 := appleffi.Call3(_iOConnectTrap1Symbol, uintptr(connect), uintptr(index), p1)
 	return int32(_r1), nil
 }
 
@@ -1130,7 +1119,7 @@ func TryIOConnectTrap1(connect uint32, index uint32, p1 unsafe.Pointer) (int32, 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514816-ioconnecttrap1
-func IOConnectTrap1(connect uint32, index uint32, p1 unsafe.Pointer) int32 {
+func IOConnectTrap1(connect uint32, index uint32, p1 uintptr) int32 {
 	result, callErr := TryIOConnectTrap1(connect, index, p1)
 	if callErr != nil {
 		panic(callErr)
@@ -1143,11 +1132,11 @@ var _iOConnectTrap2Err error
 
 // TryIOConnectTrap2 is like [IOConnectTrap2] but returns an error
 // instead of panicking if IOConnectTrap2 is unavailable at run time.
-func TryIOConnectTrap2(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer) (int32, error) {
+func TryIOConnectTrap2(connect uint32, index uint32, p1 uintptr, p2 uintptr) (int32, error) {
 	if _iOConnectTrap2Symbol == 0 {
 		return 0, symbolCallError("IOConnectTrap2", "10.0", _iOConnectTrap2Err)
 	}
-	_r1 := appleffi.Call4(_iOConnectTrap2Symbol, uintptr(connect), uintptr(index), uintptr(p1), uintptr(p2))
+	_r1 := appleffi.Call4(_iOConnectTrap2Symbol, uintptr(connect), uintptr(index), p1, p2)
 	return int32(_r1), nil
 }
 
@@ -1159,7 +1148,7 @@ func TryIOConnectTrap2(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsaf
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514354-ioconnecttrap2
-func IOConnectTrap2(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer) int32 {
+func IOConnectTrap2(connect uint32, index uint32, p1 uintptr, p2 uintptr) int32 {
 	result, callErr := TryIOConnectTrap2(connect, index, p1, p2)
 	if callErr != nil {
 		panic(callErr)
@@ -1172,11 +1161,11 @@ var _iOConnectTrap3Err error
 
 // TryIOConnectTrap3 is like [IOConnectTrap3] but returns an error
 // instead of panicking if IOConnectTrap3 is unavailable at run time.
-func TryIOConnectTrap3(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer, p3 unsafe.Pointer) (int32, error) {
+func TryIOConnectTrap3(connect uint32, index uint32, p1 uintptr, p2 uintptr, p3 uintptr) (int32, error) {
 	if _iOConnectTrap3Symbol == 0 {
 		return 0, symbolCallError("IOConnectTrap3", "10.0", _iOConnectTrap3Err)
 	}
-	_r1 := appleffi.Call5(_iOConnectTrap3Symbol, uintptr(connect), uintptr(index), uintptr(p1), uintptr(p2), uintptr(p3))
+	_r1 := appleffi.Call5(_iOConnectTrap3Symbol, uintptr(connect), uintptr(index), p1, p2, p3)
 	return int32(_r1), nil
 }
 
@@ -1188,7 +1177,7 @@ func TryIOConnectTrap3(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsaf
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514833-ioconnecttrap3
-func IOConnectTrap3(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer, p3 unsafe.Pointer) int32 {
+func IOConnectTrap3(connect uint32, index uint32, p1 uintptr, p2 uintptr, p3 uintptr) int32 {
 	result, callErr := TryIOConnectTrap3(connect, index, p1, p2, p3)
 	if callErr != nil {
 		panic(callErr)
@@ -1201,11 +1190,11 @@ var _iOConnectTrap4Err error
 
 // TryIOConnectTrap4 is like [IOConnectTrap4] but returns an error
 // instead of panicking if IOConnectTrap4 is unavailable at run time.
-func TryIOConnectTrap4(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer, p3 unsafe.Pointer, p4 unsafe.Pointer) (int32, error) {
+func TryIOConnectTrap4(connect uint32, index uint32, p1 uintptr, p2 uintptr, p3 uintptr, p4 uintptr) (int32, error) {
 	if _iOConnectTrap4Symbol == 0 {
 		return 0, symbolCallError("IOConnectTrap4", "10.0", _iOConnectTrap4Err)
 	}
-	_r1 := appleffi.Call6(_iOConnectTrap4Symbol, uintptr(connect), uintptr(index), uintptr(p1), uintptr(p2), uintptr(p3), uintptr(p4))
+	_r1 := appleffi.Call6(_iOConnectTrap4Symbol, uintptr(connect), uintptr(index), p1, p2, p3, p4)
 	return int32(_r1), nil
 }
 
@@ -1217,7 +1206,7 @@ func TryIOConnectTrap4(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsaf
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514410-ioconnecttrap4
-func IOConnectTrap4(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer, p3 unsafe.Pointer, p4 unsafe.Pointer) int32 {
+func IOConnectTrap4(connect uint32, index uint32, p1 uintptr, p2 uintptr, p3 uintptr, p4 uintptr) int32 {
 	result, callErr := TryIOConnectTrap4(connect, index, p1, p2, p3, p4)
 	if callErr != nil {
 		panic(callErr)
@@ -1230,11 +1219,11 @@ var _iOConnectTrap5Err error
 
 // TryIOConnectTrap5 is like [IOConnectTrap5] but returns an error
 // instead of panicking if IOConnectTrap5 is unavailable at run time.
-func TryIOConnectTrap5(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer, p3 unsafe.Pointer, p4 unsafe.Pointer, p5 unsafe.Pointer) (int32, error) {
+func TryIOConnectTrap5(connect uint32, index uint32, p1 uintptr, p2 uintptr, p3 uintptr, p4 uintptr, p5 uintptr) (int32, error) {
 	if _iOConnectTrap5Symbol == 0 {
 		return 0, symbolCallError("IOConnectTrap5", "10.0", _iOConnectTrap5Err)
 	}
-	_r1 := appleffi.Call7(_iOConnectTrap5Symbol, uintptr(connect), uintptr(index), uintptr(p1), uintptr(p2), uintptr(p3), uintptr(p4), uintptr(p5))
+	_r1 := appleffi.Call7(_iOConnectTrap5Symbol, uintptr(connect), uintptr(index), p1, p2, p3, p4, p5)
 	return int32(_r1), nil
 }
 
@@ -1246,7 +1235,7 @@ func TryIOConnectTrap5(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsaf
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514346-ioconnecttrap5
-func IOConnectTrap5(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer, p3 unsafe.Pointer, p4 unsafe.Pointer, p5 unsafe.Pointer) int32 {
+func IOConnectTrap5(connect uint32, index uint32, p1 uintptr, p2 uintptr, p3 uintptr, p4 uintptr, p5 uintptr) int32 {
 	result, callErr := TryIOConnectTrap5(connect, index, p1, p2, p3, p4, p5)
 	if callErr != nil {
 		panic(callErr)
@@ -1259,11 +1248,11 @@ var _iOConnectTrap6Err error
 
 // TryIOConnectTrap6 is like [IOConnectTrap6] but returns an error
 // instead of panicking if IOConnectTrap6 is unavailable at run time.
-func TryIOConnectTrap6(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer, p3 unsafe.Pointer, p4 unsafe.Pointer, p5 unsafe.Pointer, p6 unsafe.Pointer) (int32, error) {
+func TryIOConnectTrap6(connect uint32, index uint32, p1 uintptr, p2 uintptr, p3 uintptr, p4 uintptr, p5 uintptr, p6 uintptr) (int32, error) {
 	if _iOConnectTrap6Symbol == 0 {
 		return 0, symbolCallError("IOConnectTrap6", "10.0", _iOConnectTrap6Err)
 	}
-	_r1 := appleffi.Call8(_iOConnectTrap6Symbol, uintptr(connect), uintptr(index), uintptr(p1), uintptr(p2), uintptr(p3), uintptr(p4), uintptr(p5), uintptr(p6))
+	_r1 := appleffi.Call8(_iOConnectTrap6Symbol, uintptr(connect), uintptr(index), p1, p2, p3, p4, p5, p6)
 	return int32(_r1), nil
 }
 
@@ -1275,7 +1264,7 @@ func TryIOConnectTrap6(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsaf
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514493-ioconnecttrap6
-func IOConnectTrap6(connect uint32, index uint32, p1 unsafe.Pointer, p2 unsafe.Pointer, p3 unsafe.Pointer, p4 unsafe.Pointer, p5 unsafe.Pointer, p6 unsafe.Pointer) int32 {
+func IOConnectTrap6(connect uint32, index uint32, p1 uintptr, p2 uintptr, p3 uintptr, p4 uintptr, p5 uintptr, p6 uintptr) int32 {
 	result, callErr := TryIOConnectTrap6(connect, index, p1, p2, p3, p4, p5, p6)
 	if callErr != nil {
 		panic(callErr)
@@ -1717,11 +1706,11 @@ var _iODispatchCalloutFromMessageErr error
 
 // TryIODispatchCalloutFromMessage is like [IODispatchCalloutFromMessage] but returns an error
 // instead of panicking if IODispatchCalloutFromMessage is unavailable at run time.
-func TryIODispatchCalloutFromMessage(unused unsafe.Pointer, msg unsafe.Pointer, reference unsafe.Pointer) error {
+func TryIODispatchCalloutFromMessage(unused unsafe.Pointer, msg *kernel.MachMsgHeader, reference unsafe.Pointer) error {
 	if _iODispatchCalloutFromMessageSymbol == 0 {
 		return symbolCallError("IODispatchCalloutFromMessage", "10.0", _iODispatchCalloutFromMessageErr)
 	}
-	appleffi.Call3(_iODispatchCalloutFromMessageSymbol, uintptr(unused), uintptr(msg), uintptr(reference))
+	appleffi.Call3(_iODispatchCalloutFromMessageSymbol, uintptr(unused), uintptr(unsafe.Pointer(msg)), uintptr(reference))
 	return nil
 }
 
@@ -1733,7 +1722,7 @@ func TryIODispatchCalloutFromMessage(unused unsafe.Pointer, msg unsafe.Pointer, 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514775-iodispatchcalloutfrommessage
-func IODispatchCalloutFromMessage(unused unsafe.Pointer, msg unsafe.Pointer, reference unsafe.Pointer) {
+func IODispatchCalloutFromMessage(unused unsafe.Pointer, msg *kernel.MachMsgHeader, reference unsafe.Pointer) {
 	if callErr := TryIODispatchCalloutFromMessage(unused, msg, reference); callErr != nil {
 		panic(callErr)
 	}
@@ -2164,6 +2153,34 @@ func IOGetSystemLoadAdvisory() IOSystemLoadAdvisoryLevel {
 	return result
 }
 
+var _iOHIDAccessCheckAuditToken func(requestType IOHIDRequestType, token struct{ Val [8]uint32 }) bool
+var _iOHIDAccessCheckAuditTokenErr error
+
+// TryIOHIDAccessCheckAuditToken is like [IOHIDAccessCheckAuditToken] but returns an error
+// instead of panicking if IOHIDAccessCheckAuditToken is unavailable at run time.
+func TryIOHIDAccessCheckAuditToken(requestType IOHIDRequestType, token struct{ Val [8]uint32 }) (bool, error) {
+	if _iOHIDAccessCheckAuditToken == nil {
+		return false, symbolCallError("IOHIDAccessCheckAuditToken", "10.15", _iOHIDAccessCheckAuditTokenErr)
+	}
+	return _iOHIDAccessCheckAuditToken(requestType, token), nil
+}
+
+// IOHIDAccessCheckAuditToken.
+//
+// It panics if IOHIDAccessCheckAuditToken is unavailable at run time;
+// use [TryIOHIDAccessCheckAuditToken] to get an error instead.
+//
+// Introduced in macOS 10.15.
+//
+// See: https://developer.apple.com/documentation/iokit/4423108-iohidaccesscheckaudittoken
+func IOHIDAccessCheckAuditToken(requestType IOHIDRequestType, token struct{ Val [8]uint32 }) bool {
+	result, callErr := TryIOHIDAccessCheckAuditToken(requestType, token)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _iOHIDCheckAccessSymbol uintptr
 var _iOHIDCheckAccessErr error
 
@@ -2501,16 +2518,16 @@ func IOHIDDeviceGetProperty(device IOHIDDeviceRef, key corefoundation.CFStringRe
 	return result
 }
 
-var _iOHIDDeviceGetReport func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *byte, pReportLength *int) kernel.IOReturn
+var _iOHIDDeviceGetReport func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int) kernel.IOReturn
 var _iOHIDDeviceGetReportErr error
 
 // TryIOHIDDeviceGetReport is like [IOHIDDeviceGetReport] but returns an error
 // instead of panicking if IOHIDDeviceGetReport is unavailable at run time.
-func TryIOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, pReportLength *int) (kernel.IOReturn, error) {
+func TryIOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int) (kernel.IOReturn, error) {
 	if _iOHIDDeviceGetReport == nil {
 		return *new(kernel.IOReturn), symbolCallError("IOHIDDeviceGetReport", "10.5", _iOHIDDeviceGetReportErr)
 	}
-	return _iOHIDDeviceGetReport(device, reportType, reportID, unsafe.SliceData(report), pReportLength), nil
+	return _iOHIDDeviceGetReport(device, reportType, reportID, report, pReportLength), nil
 }
 
 // IOHIDDeviceGetReport obtains a report from the device.
@@ -2521,7 +2538,7 @@ func TryIOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, 
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588659-iohiddevicegetreport
-func IOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, pReportLength *int) kernel.IOReturn {
+func IOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int) kernel.IOReturn {
 	result, callErr := TryIOHIDDeviceGetReport(device, reportType, reportID, report, pReportLength)
 	if callErr != nil {
 		panic(callErr)
@@ -2529,16 +2546,16 @@ func IOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, rep
 	return result
 }
 
-var _iOHIDDeviceGetReportWithCallback func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *byte, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn
+var _iOHIDDeviceGetReportWithCallback func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn
 var _iOHIDDeviceGetReportWithCallbackErr error
 
 // TryIOHIDDeviceGetReportWithCallback is like [IOHIDDeviceGetReportWithCallback] but returns an error
 // instead of panicking if IOHIDDeviceGetReportWithCallback is unavailable at run time.
-func TryIOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) (kernel.IOReturn, error) {
+func TryIOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) (kernel.IOReturn, error) {
 	if _iOHIDDeviceGetReportWithCallback == nil {
 		return *new(kernel.IOReturn), symbolCallError("IOHIDDeviceGetReportWithCallback", "10.5", _iOHIDDeviceGetReportWithCallbackErr)
 	}
-	return _iOHIDDeviceGetReportWithCallback(device, reportType, reportID, unsafe.SliceData(report), pReportLength, timeout, callback, context), nil
+	return _iOHIDDeviceGetReportWithCallback(device, reportType, reportID, report, pReportLength, timeout, callback, context), nil
 }
 
 // IOHIDDeviceGetReportWithCallback obtains a report from the device.
@@ -2549,7 +2566,7 @@ func TryIOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHID
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588662-iohiddevicegetreportwithcallback
-func IOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn {
+func IOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn {
 	result, callErr := TryIOHIDDeviceGetReportWithCallback(device, reportType, reportID, report, pReportLength, timeout, callback, context)
 	if callErr != nil {
 		panic(callErr)
@@ -2726,16 +2743,16 @@ func IOHIDDeviceOpen(device IOHIDDeviceRef, options uint32) kernel.IOReturn {
 	return result
 }
 
-var _iOHIDDeviceRegisterInputReportCallback func(device IOHIDDeviceRef, report *byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer)
+var _iOHIDDeviceRegisterInputReportCallback func(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer)
 var _iOHIDDeviceRegisterInputReportCallbackErr error
 
 // TryIOHIDDeviceRegisterInputReportCallback is like [IOHIDDeviceRegisterInputReportCallback] but returns an error
 // instead of panicking if IOHIDDeviceRegisterInputReportCallback is unavailable at run time.
-func TryIOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report []byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) error {
+func TryIOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) error {
 	if _iOHIDDeviceRegisterInputReportCallback == nil {
 		return symbolCallError("IOHIDDeviceRegisterInputReportCallback", "10.5", _iOHIDDeviceRegisterInputReportCallbackErr)
 	}
-	_iOHIDDeviceRegisterInputReportCallback(device, unsafe.SliceData(report), reportLength, callback, context)
+	_iOHIDDeviceRegisterInputReportCallback(device, report, reportLength, callback, context)
 	return nil
 }
 
@@ -2747,22 +2764,22 @@ func TryIOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report []b
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588666-iohiddeviceregisterinputreportca
-func IOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report []byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) {
+func IOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) {
 	if callErr := TryIOHIDDeviceRegisterInputReportCallback(device, report, reportLength, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _iOHIDDeviceRegisterInputReportWithTimeStampCallback func(device IOHIDDeviceRef, report *byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer)
+var _iOHIDDeviceRegisterInputReportWithTimeStampCallback func(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer)
 var _iOHIDDeviceRegisterInputReportWithTimeStampCallbackErr error
 
 // TryIOHIDDeviceRegisterInputReportWithTimeStampCallback is like [IOHIDDeviceRegisterInputReportWithTimeStampCallback] but returns an error
 // instead of panicking if IOHIDDeviceRegisterInputReportWithTimeStampCallback is unavailable at run time.
-func TryIOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRef, report []byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) error {
+func TryIOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) error {
 	if _iOHIDDeviceRegisterInputReportWithTimeStampCallback == nil {
 		return symbolCallError("IOHIDDeviceRegisterInputReportWithTimeStampCallback", "10.10", _iOHIDDeviceRegisterInputReportWithTimeStampCallbackErr)
 	}
-	_iOHIDDeviceRegisterInputReportWithTimeStampCallback(device, unsafe.SliceData(report), reportLength, callback, context)
+	_iOHIDDeviceRegisterInputReportWithTimeStampCallback(device, report, reportLength, callback, context)
 	return nil
 }
 
@@ -2774,7 +2791,7 @@ func TryIOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRe
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/iokit/1588649-iohiddeviceregisterinputreportwi
-func IOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRef, report []byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) {
+func IOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) {
 	if callErr := TryIOHIDDeviceRegisterInputReportWithTimeStampCallback(device, report, reportLength, callback, context); callErr != nil {
 		panic(callErr)
 	}
@@ -2997,16 +3014,16 @@ func IOHIDDeviceSetProperty(device IOHIDDeviceRef, key corefoundation.CFStringRe
 	return result
 }
 
-var _iOHIDDeviceSetReport func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *byte, reportLength corefoundation.CFIndex) kernel.IOReturn
+var _iOHIDDeviceSetReport func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex) kernel.IOReturn
 var _iOHIDDeviceSetReportErr error
 
 // TryIOHIDDeviceSetReport is like [IOHIDDeviceSetReport] but returns an error
 // instead of panicking if IOHIDDeviceSetReport is unavailable at run time.
-func TryIOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, reportLength corefoundation.CFIndex) (kernel.IOReturn, error) {
+func TryIOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex) (kernel.IOReturn, error) {
 	if _iOHIDDeviceSetReport == nil {
 		return *new(kernel.IOReturn), symbolCallError("IOHIDDeviceSetReport", "10.5", _iOHIDDeviceSetReportErr)
 	}
-	return _iOHIDDeviceSetReport(device, reportType, reportID, unsafe.SliceData(report), reportLength), nil
+	return _iOHIDDeviceSetReport(device, reportType, reportID, report, reportLength), nil
 }
 
 // IOHIDDeviceSetReport sends a report to the device.
@@ -3017,7 +3034,7 @@ func TryIOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, 
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588656-iohiddevicesetreport
-func IOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, reportLength corefoundation.CFIndex) kernel.IOReturn {
+func IOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex) kernel.IOReturn {
 	result, callErr := TryIOHIDDeviceSetReport(device, reportType, reportID, report, reportLength)
 	if callErr != nil {
 		panic(callErr)
@@ -3025,16 +3042,16 @@ func IOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, rep
 	return result
 }
 
-var _iOHIDDeviceSetReportWithCallback func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *byte, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn
+var _iOHIDDeviceSetReportWithCallback func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn
 var _iOHIDDeviceSetReportWithCallbackErr error
 
 // TryIOHIDDeviceSetReportWithCallback is like [IOHIDDeviceSetReportWithCallback] but returns an error
 // instead of panicking if IOHIDDeviceSetReportWithCallback is unavailable at run time.
-func TryIOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) (kernel.IOReturn, error) {
+func TryIOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) (kernel.IOReturn, error) {
 	if _iOHIDDeviceSetReportWithCallback == nil {
 		return *new(kernel.IOReturn), symbolCallError("IOHIDDeviceSetReportWithCallback", "10.5", _iOHIDDeviceSetReportWithCallbackErr)
 	}
-	return _iOHIDDeviceSetReportWithCallback(device, reportType, reportID, unsafe.SliceData(report), reportLength, timeout, callback, context), nil
+	return _iOHIDDeviceSetReportWithCallback(device, reportType, reportID, report, reportLength, timeout, callback, context), nil
 }
 
 // IOHIDDeviceSetReportWithCallback sends a report to the device.
@@ -3045,7 +3062,7 @@ func TryIOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHID
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588661-iohiddevicesetreportwithcallback
-func IOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn {
+func IOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn {
 	result, callErr := TryIOHIDDeviceSetReportWithCallback(device, reportType, reportID, report, reportLength, timeout, callback, context)
 	if callErr != nil {
 		panic(callErr)
@@ -5916,17 +5933,16 @@ func IOHIDSetAccelerationWithKey(handle uint32, key corefoundation.CFStringRef, 
 	return result
 }
 
-var _iOHIDSetCFTypeParameterSymbol uintptr
+var _iOHIDSetCFTypeParameter func(handle uint32, key corefoundation.CFStringRef, parameter corefoundation.CFTypeRef) int32
 var _iOHIDSetCFTypeParameterErr error
 
 // TryIOHIDSetCFTypeParameter is like [IOHIDSetCFTypeParameter] but returns an error
 // instead of panicking if IOHIDSetCFTypeParameter is unavailable at run time.
 func TryIOHIDSetCFTypeParameter(handle uint32, key corefoundation.CFStringRef, parameter corefoundation.CFTypeRef) (int32, error) {
-	if _iOHIDSetCFTypeParameterSymbol == 0 {
+	if _iOHIDSetCFTypeParameter == nil {
 		return 0, symbolCallError("IOHIDSetCFTypeParameter", "10.3", _iOHIDSetCFTypeParameterErr)
 	}
-	_r1 := appleffi.Call3(_iOHIDSetCFTypeParameterSymbol, uintptr(handle), uintptr(key), uintptr(parameter))
-	return int32(_r1), nil
+	return _iOHIDSetCFTypeParameter(handle, key, parameter), nil
 }
 
 // IOHIDSetCFTypeParameter.
@@ -7013,16 +7029,16 @@ func IOHIDUserDeviceSetProperty(device IOHIDUserDeviceRef, key corefoundation.CF
 	return result
 }
 
-var _iOHIDValueCreateWithBytes func(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *byte, length corefoundation.CFIndex) IOHIDValueRef
+var _iOHIDValueCreateWithBytes func(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) IOHIDValueRef
 var _iOHIDValueCreateWithBytesErr error
 
 // TryIOHIDValueCreateWithBytes is like [IOHIDValueCreateWithBytes] but returns an error
 // instead of panicking if IOHIDValueCreateWithBytes is unavailable at run time.
-func TryIOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes []byte, length corefoundation.CFIndex) (IOHIDValueRef, error) {
+func TryIOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) (IOHIDValueRef, error) {
 	if _iOHIDValueCreateWithBytes == nil {
 		return *new(IOHIDValueRef), symbolCallError("IOHIDValueCreateWithBytes", "10.5", _iOHIDValueCreateWithBytesErr)
 	}
-	return _iOHIDValueCreateWithBytes(allocator, element, timeStamp, unsafe.SliceData(bytes), length), nil
+	return _iOHIDValueCreateWithBytes(allocator, element, timeStamp, bytes, length), nil
 }
 
 // IOHIDValueCreateWithBytes creates a new element value using byte data.
@@ -7033,7 +7049,7 @@ func TryIOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, eleme
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1433290-iohidvaluecreatewithbytes
-func IOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes []byte, length corefoundation.CFIndex) IOHIDValueRef {
+func IOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) IOHIDValueRef {
 	result, callErr := TryIOHIDValueCreateWithBytes(allocator, element, timeStamp, bytes, length)
 	if callErr != nil {
 		panic(callErr)
@@ -7041,16 +7057,16 @@ func IOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element 
 	return result
 }
 
-var _iOHIDValueCreateWithBytesNoCopy func(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *byte, length corefoundation.CFIndex) IOHIDValueRef
+var _iOHIDValueCreateWithBytesNoCopy func(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) IOHIDValueRef
 var _iOHIDValueCreateWithBytesNoCopyErr error
 
 // TryIOHIDValueCreateWithBytesNoCopy is like [IOHIDValueCreateWithBytesNoCopy] but returns an error
 // instead of panicking if IOHIDValueCreateWithBytesNoCopy is unavailable at run time.
-func TryIOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes []byte, length corefoundation.CFIndex) (IOHIDValueRef, error) {
+func TryIOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) (IOHIDValueRef, error) {
 	if _iOHIDValueCreateWithBytesNoCopy == nil {
 		return *new(IOHIDValueRef), symbolCallError("IOHIDValueCreateWithBytesNoCopy", "10.5", _iOHIDValueCreateWithBytesNoCopyErr)
 	}
-	return _iOHIDValueCreateWithBytesNoCopy(allocator, element, timeStamp, unsafe.SliceData(bytes), length), nil
+	return _iOHIDValueCreateWithBytesNoCopy(allocator, element, timeStamp, bytes, length), nil
 }
 
 // IOHIDValueCreateWithBytesNoCopy creates a new element value using byte data without performing a copy.
@@ -7061,7 +7077,7 @@ func TryIOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef,
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1433287-iohidvaluecreatewithbytesnocopy
-func IOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes []byte, length corefoundation.CFIndex) IOHIDValueRef {
+func IOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) IOHIDValueRef {
 	result, callErr := TryIOHIDValueCreateWithBytesNoCopy(allocator, element, timeStamp, bytes, length)
 	if callErr != nil {
 		panic(callErr)
@@ -7861,17 +7877,16 @@ func IONetworkWriteData(conObj uint32, dataHandle IONDHandle, srcBuf []byte, inS
 	return result
 }
 
-var _iONotificationPortCreateSymbol uintptr
+var _iONotificationPortCreate func(mainPort uint32) IONotificationPortRef
 var _iONotificationPortCreateErr error
 
 // TryIONotificationPortCreate is like [IONotificationPortCreate] but returns an error
 // instead of panicking if IONotificationPortCreate is unavailable at run time.
 func TryIONotificationPortCreate(mainPort uint32) (IONotificationPortRef, error) {
-	if _iONotificationPortCreateSymbol == 0 {
+	if _iONotificationPortCreate == nil {
 		return *new(IONotificationPortRef), symbolCallError("IONotificationPortCreate", "10.0", _iONotificationPortCreateErr)
 	}
-	_r1 := appleffi.Call1(_iONotificationPortCreateSymbol, uintptr(mainPort))
-	return IONotificationPortRef(_r1), nil
+	return _iONotificationPortCreate(mainPort), nil
 }
 
 // IONotificationPortCreate creates and returns a notification object for receiving IOKit notifications of new devices or state changes.
@@ -7890,16 +7905,16 @@ func IONotificationPortCreate(mainPort uint32) IONotificationPortRef {
 	return result
 }
 
-var _iONotificationPortDestroySymbol uintptr
+var _iONotificationPortDestroy func(notify IONotificationPortRef)
 var _iONotificationPortDestroyErr error
 
 // TryIONotificationPortDestroy is like [IONotificationPortDestroy] but returns an error
 // instead of panicking if IONotificationPortDestroy is unavailable at run time.
 func TryIONotificationPortDestroy(notify IONotificationPortRef) error {
-	if _iONotificationPortDestroySymbol == 0 {
+	if _iONotificationPortDestroy == nil {
 		return symbolCallError("IONotificationPortDestroy", "10.0", _iONotificationPortDestroyErr)
 	}
-	appleffi.Call1(_iONotificationPortDestroySymbol, uintptr(notify))
+	_iONotificationPortDestroy(notify)
 	return nil
 }
 
@@ -7917,17 +7932,16 @@ func IONotificationPortDestroy(notify IONotificationPortRef) {
 	}
 }
 
-var _iONotificationPortGetMachPortSymbol uintptr
+var _iONotificationPortGetMachPort func(notify IONotificationPortRef) uint32
 var _iONotificationPortGetMachPortErr error
 
 // TryIONotificationPortGetMachPort is like [IONotificationPortGetMachPort] but returns an error
 // instead of panicking if IONotificationPortGetMachPort is unavailable at run time.
 func TryIONotificationPortGetMachPort(notify IONotificationPortRef) (uint32, error) {
-	if _iONotificationPortGetMachPortSymbol == 0 {
+	if _iONotificationPortGetMachPort == nil {
 		return 0, symbolCallError("IONotificationPortGetMachPort", "10.0", _iONotificationPortGetMachPortErr)
 	}
-	_r1 := appleffi.Call1(_iONotificationPortGetMachPortSymbol, uintptr(notify))
-	return uint32(_r1), nil
+	return _iONotificationPortGetMachPort(notify), nil
 }
 
 // IONotificationPortGetMachPort returns a mach_port to be used to listen for notifications.
@@ -7946,17 +7960,16 @@ func IONotificationPortGetMachPort(notify IONotificationPortRef) uint32 {
 	return result
 }
 
-var _iONotificationPortGetRunLoopSourceSymbol uintptr
+var _iONotificationPortGetRunLoopSource func(notify IONotificationPortRef) corefoundation.CFRunLoopSourceRef
 var _iONotificationPortGetRunLoopSourceErr error
 
 // TryIONotificationPortGetRunLoopSource is like [IONotificationPortGetRunLoopSource] but returns an error
 // instead of panicking if IONotificationPortGetRunLoopSource is unavailable at run time.
 func TryIONotificationPortGetRunLoopSource(notify IONotificationPortRef) (corefoundation.CFRunLoopSourceRef, error) {
-	if _iONotificationPortGetRunLoopSourceSymbol == 0 {
+	if _iONotificationPortGetRunLoopSource == nil {
 		return *new(corefoundation.CFRunLoopSourceRef), symbolCallError("IONotificationPortGetRunLoopSource", "10.0", _iONotificationPortGetRunLoopSourceErr)
 	}
-	_r1 := appleffi.Call1(_iONotificationPortGetRunLoopSourceSymbol, uintptr(notify))
-	return corefoundation.CFRunLoopSourceRef(_r1), nil
+	return _iONotificationPortGetRunLoopSource(notify), nil
 }
 
 // IONotificationPortGetRunLoopSource returns a CFRunLoopSource to be used to listen for notifications.
@@ -8002,17 +8015,16 @@ func IONotificationPortSetDispatchQueue(notify IONotificationPortRef, queue disp
 	}
 }
 
-var _iONotificationPortSetImportanceReceiverSymbol uintptr
+var _iONotificationPortSetImportanceReceiver func(notify IONotificationPortRef) int32
 var _iONotificationPortSetImportanceReceiverErr error
 
 // TryIONotificationPortSetImportanceReceiver is like [IONotificationPortSetImportanceReceiver] but returns an error
 // instead of panicking if IONotificationPortSetImportanceReceiver is unavailable at run time.
 func TryIONotificationPortSetImportanceReceiver(notify IONotificationPortRef) (int32, error) {
-	if _iONotificationPortSetImportanceReceiverSymbol == 0 {
+	if _iONotificationPortSetImportanceReceiver == nil {
 		return 0, symbolCallError("IONotificationPortSetImportanceReceiver", "10.13", _iONotificationPortSetImportanceReceiverErr)
 	}
-	_r1 := appleffi.Call1(_iONotificationPortSetImportanceReceiverSymbol, uintptr(notify))
-	return int32(_r1), nil
+	return _iONotificationPortSetImportanceReceiver(notify), nil
 }
 
 // IONotificationPortSetImportanceReceiver.
@@ -8031,12 +8043,12 @@ func IONotificationPortSetImportanceReceiver(notify IONotificationPortRef) int32
 	return result
 }
 
-var _iOObjectConformsTo func(object uint32, className string) int32
+var _iOObjectConformsTo func(object uint32, className unsafe.Pointer) int32
 var _iOObjectConformsToErr error
 
 // TryIOObjectConformsTo is like [IOObjectConformsTo] but returns an error
 // instead of panicking if IOObjectConformsTo is unavailable at run time.
-func TryIOObjectConformsTo(object uint32, className string) (int32, error) {
+func TryIOObjectConformsTo(object uint32, className unsafe.Pointer) (int32, error) {
 	if _iOObjectConformsTo == nil {
 		return 0, symbolCallError("IOObjectConformsTo", "10.0", _iOObjectConformsToErr)
 	}
@@ -8051,7 +8063,7 @@ func TryIOObjectConformsTo(object uint32, className string) (int32, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514505-ioobjectconformsto
-func IOObjectConformsTo(object uint32, className string) int32 {
+func IOObjectConformsTo(object uint32, className unsafe.Pointer) int32 {
 	result, callErr := TryIOObjectConformsTo(object, className)
 	if callErr != nil {
 		panic(callErr)
@@ -8146,12 +8158,12 @@ func IOObjectCopySuperclassForClass(classname corefoundation.CFStringRef) corefo
 	return result
 }
 
-var _iOObjectGetClass func(object uint32, className string) int32
+var _iOObjectGetClass func(object uint32, className unsafe.Pointer) int32
 var _iOObjectGetClassErr error
 
 // TryIOObjectGetClass is like [IOObjectGetClass] but returns an error
 // instead of panicking if IOObjectGetClass is unavailable at run time.
-func TryIOObjectGetClass(object uint32, className string) (int32, error) {
+func TryIOObjectGetClass(object uint32, className unsafe.Pointer) (int32, error) {
 	if _iOObjectGetClass == nil {
 		return 0, symbolCallError("IOObjectGetClass", "10.0", _iOObjectGetClassErr)
 	}
@@ -8166,7 +8178,7 @@ func TryIOObjectGetClass(object uint32, className string) (int32, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514756-ioobjectgetclass
-func IOObjectGetClass(object uint32, className string) int32 {
+func IOObjectGetClass(object uint32, className unsafe.Pointer) int32 {
 	result, callErr := TryIOObjectGetClass(object, className)
 	if callErr != nil {
 		panic(callErr)
@@ -9056,17 +9068,16 @@ func IOPSCopyExternalPowerAdapterDetails() corefoundation.CFDictionaryRef {
 	return result
 }
 
-var _iOPSCopyPowerSourcesInfoSymbol uintptr
+var _iOPSCopyPowerSourcesInfo func() corefoundation.CFTypeRef
 var _iOPSCopyPowerSourcesInfoErr error
 
 // TryIOPSCopyPowerSourcesInfo is like [IOPSCopyPowerSourcesInfo] but returns an error
 // instead of panicking if IOPSCopyPowerSourcesInfo is unavailable at run time.
 func TryIOPSCopyPowerSourcesInfo() (corefoundation.CFTypeRef, error) {
-	if _iOPSCopyPowerSourcesInfoSymbol == 0 {
+	if _iOPSCopyPowerSourcesInfo == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("IOPSCopyPowerSourcesInfo", "10.2", _iOPSCopyPowerSourcesInfoErr)
 	}
-	_r1 := appleffi.Call0(_iOPSCopyPowerSourcesInfoSymbol)
-	return corefoundation.CFTypeRef(_r1), nil
+	return _iOPSCopyPowerSourcesInfo(), nil
 }
 
 // IOPSCopyPowerSourcesInfo returns a blob of Power Source information in an opaque CFTypeRef.
@@ -9085,17 +9096,16 @@ func IOPSCopyPowerSourcesInfo() corefoundation.CFTypeRef {
 	return result
 }
 
-var _iOPSCopyPowerSourcesListSymbol uintptr
+var _iOPSCopyPowerSourcesList func(blob corefoundation.CFTypeRef) corefoundation.CFArrayRef
 var _iOPSCopyPowerSourcesListErr error
 
 // TryIOPSCopyPowerSourcesList is like [IOPSCopyPowerSourcesList] but returns an error
 // instead of panicking if IOPSCopyPowerSourcesList is unavailable at run time.
 func TryIOPSCopyPowerSourcesList(blob corefoundation.CFTypeRef) (corefoundation.CFArrayRef, error) {
-	if _iOPSCopyPowerSourcesListSymbol == 0 {
+	if _iOPSCopyPowerSourcesList == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("IOPSCopyPowerSourcesList", "10.2", _iOPSCopyPowerSourcesListErr)
 	}
-	_r1 := appleffi.Call1(_iOPSCopyPowerSourcesListSymbol, uintptr(blob))
-	return corefoundation.CFArrayRef(_r1), nil
+	return _iOPSCopyPowerSourcesList(blob), nil
 }
 
 // IOPSCopyPowerSourcesList returns a CFArray of Power Source handles, each of type CFTypeRef.
@@ -9172,17 +9182,16 @@ func IOPSGetBatteryWarningLevel() IOPSLowBatteryWarningLevel {
 	return result
 }
 
-var _iOPSGetPowerSourceDescriptionSymbol uintptr
+var _iOPSGetPowerSourceDescription func(blob corefoundation.CFTypeRef, ps corefoundation.CFTypeRef) corefoundation.CFDictionaryRef
 var _iOPSGetPowerSourceDescriptionErr error
 
 // TryIOPSGetPowerSourceDescription is like [IOPSGetPowerSourceDescription] but returns an error
 // instead of panicking if IOPSGetPowerSourceDescription is unavailable at run time.
 func TryIOPSGetPowerSourceDescription(blob corefoundation.CFTypeRef, ps corefoundation.CFTypeRef) (corefoundation.CFDictionaryRef, error) {
-	if _iOPSGetPowerSourceDescriptionSymbol == 0 {
+	if _iOPSGetPowerSourceDescription == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("IOPSGetPowerSourceDescription", "10.2", _iOPSGetPowerSourceDescriptionErr)
 	}
-	_r1 := appleffi.Call2(_iOPSGetPowerSourceDescriptionSymbol, uintptr(blob), uintptr(ps))
-	return corefoundation.CFDictionaryRef(_r1), nil
+	return _iOPSGetPowerSourceDescription(blob, ps), nil
 }
 
 // IOPSGetPowerSourceDescription returns a CFDictionary with readable information about the specific power source.
@@ -9201,17 +9210,16 @@ func IOPSGetPowerSourceDescription(blob corefoundation.CFTypeRef, ps corefoundat
 	return result
 }
 
-var _iOPSGetProvidingPowerSourceTypeSymbol uintptr
+var _iOPSGetProvidingPowerSourceType func(snapshot corefoundation.CFTypeRef) corefoundation.CFStringRef
 var _iOPSGetProvidingPowerSourceTypeErr error
 
 // TryIOPSGetProvidingPowerSourceType is like [IOPSGetProvidingPowerSourceType] but returns an error
 // instead of panicking if IOPSGetProvidingPowerSourceType is unavailable at run time.
 func TryIOPSGetProvidingPowerSourceType(snapshot corefoundation.CFTypeRef) (corefoundation.CFStringRef, error) {
-	if _iOPSGetProvidingPowerSourceTypeSymbol == 0 {
+	if _iOPSGetProvidingPowerSourceType == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("IOPSGetProvidingPowerSourceType", "10.7", _iOPSGetProvidingPowerSourceTypeErr)
 	}
-	_r1 := appleffi.Call1(_iOPSGetProvidingPowerSourceTypeSymbol, uintptr(snapshot))
-	return corefoundation.CFStringRef(_r1), nil
+	return _iOPSGetProvidingPowerSourceType(snapshot), nil
 }
 
 // IOPSGetProvidingPowerSourceType.
@@ -9355,12 +9363,12 @@ func IORegisterForSystemPower(refcon uintptr, thePortRef *IONotificationPortRef,
 	return result
 }
 
-var _iORegistryCreateIterator func(mainPort uint32, plane string, options uint32, iterator *uint32) int32
+var _iORegistryCreateIterator func(mainPort uint32, plane unsafe.Pointer, options uint32, iterator *uint32) int32
 var _iORegistryCreateIteratorErr error
 
 // TryIORegistryCreateIterator is like [IORegistryCreateIterator] but returns an error
 // instead of panicking if IORegistryCreateIterator is unavailable at run time.
-func TryIORegistryCreateIterator(mainPort uint32, plane string, options uint32, iterator *uint32) (int32, error) {
+func TryIORegistryCreateIterator(mainPort uint32, plane unsafe.Pointer, options uint32, iterator *uint32) (int32, error) {
 	if _iORegistryCreateIterator == nil {
 		return 0, symbolCallError("IORegistryCreateIterator", "10.0", _iORegistryCreateIteratorErr)
 	}
@@ -9375,7 +9383,7 @@ func TryIORegistryCreateIterator(mainPort uint32, plane string, options uint32, 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514238-ioregistrycreateiterator
-func IORegistryCreateIterator(mainPort uint32, plane string, options uint32, iterator *uint32) int32 {
+func IORegistryCreateIterator(mainPort uint32, plane unsafe.Pointer, options uint32, iterator *uint32) int32 {
 	result, callErr := TryIORegistryCreateIterator(mainPort, plane, options, iterator)
 	if callErr != nil {
 		panic(callErr)
@@ -9412,12 +9420,12 @@ func IORegistryEntryCopyFromPath(mainPort uint32, path corefoundation.CFStringRe
 	return result
 }
 
-var _iORegistryEntryCopyPath func(entry uint32, plane string) corefoundation.CFStringRef
+var _iORegistryEntryCopyPath func(entry uint32, plane unsafe.Pointer) corefoundation.CFStringRef
 var _iORegistryEntryCopyPathErr error
 
 // TryIORegistryEntryCopyPath is like [IORegistryEntryCopyPath] but returns an error
 // instead of panicking if IORegistryEntryCopyPath is unavailable at run time.
-func TryIORegistryEntryCopyPath(entry uint32, plane string) (corefoundation.CFStringRef, error) {
+func TryIORegistryEntryCopyPath(entry uint32, plane unsafe.Pointer) (corefoundation.CFStringRef, error) {
 	if _iORegistryEntryCopyPath == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("IORegistryEntryCopyPath", "10.11", _iORegistryEntryCopyPathErr)
 	}
@@ -9432,7 +9440,7 @@ func TryIORegistryEntryCopyPath(entry uint32, plane string) (corefoundation.CFSt
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/iokit/1514853-ioregistryentrycopypath
-func IORegistryEntryCopyPath(entry uint32, plane string) corefoundation.CFStringRef {
+func IORegistryEntryCopyPath(entry uint32, plane unsafe.Pointer) corefoundation.CFStringRef {
 	result, callErr := TryIORegistryEntryCopyPath(entry, plane)
 	if callErr != nil {
 		panic(callErr)
@@ -9469,17 +9477,16 @@ func IORegistryEntryCreateCFProperties(entry uint32, properties *corefoundation.
 	return result
 }
 
-var _iORegistryEntryCreateCFPropertySymbol uintptr
+var _iORegistryEntryCreateCFProperty func(entry uint32, key corefoundation.CFStringRef, allocator corefoundation.CFAllocatorRef, options uint32) corefoundation.CFTypeRef
 var _iORegistryEntryCreateCFPropertyErr error
 
 // TryIORegistryEntryCreateCFProperty is like [IORegistryEntryCreateCFProperty] but returns an error
 // instead of panicking if IORegistryEntryCreateCFProperty is unavailable at run time.
 func TryIORegistryEntryCreateCFProperty(entry uint32, key corefoundation.CFStringRef, allocator corefoundation.CFAllocatorRef, options uint32) (corefoundation.CFTypeRef, error) {
-	if _iORegistryEntryCreateCFPropertySymbol == 0 {
+	if _iORegistryEntryCreateCFProperty == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("IORegistryEntryCreateCFProperty", "10.0", _iORegistryEntryCreateCFPropertyErr)
 	}
-	_r1 := appleffi.Call4(_iORegistryEntryCreateCFPropertySymbol, uintptr(entry), uintptr(key), uintptr(allocator), uintptr(options))
-	return corefoundation.CFTypeRef(_r1), nil
+	return _iORegistryEntryCreateCFProperty(entry, key, allocator, options), nil
 }
 
 // IORegistryEntryCreateCFProperty create a CF representation of a registry entry's property.
@@ -9498,12 +9505,12 @@ func IORegistryEntryCreateCFProperty(entry uint32, key corefoundation.CFStringRe
 	return result
 }
 
-var _iORegistryEntryCreateIterator func(entry uint32, plane string, options uint32, iterator *uint32) int32
+var _iORegistryEntryCreateIterator func(entry uint32, plane unsafe.Pointer, options uint32, iterator *uint32) int32
 var _iORegistryEntryCreateIteratorErr error
 
 // TryIORegistryEntryCreateIterator is like [IORegistryEntryCreateIterator] but returns an error
 // instead of panicking if IORegistryEntryCreateIterator is unavailable at run time.
-func TryIORegistryEntryCreateIterator(entry uint32, plane string, options uint32, iterator *uint32) (int32, error) {
+func TryIORegistryEntryCreateIterator(entry uint32, plane unsafe.Pointer, options uint32, iterator *uint32) (int32, error) {
 	if _iORegistryEntryCreateIterator == nil {
 		return 0, symbolCallError("IORegistryEntryCreateIterator", "10.0", _iORegistryEntryCreateIteratorErr)
 	}
@@ -9518,7 +9525,7 @@ func TryIORegistryEntryCreateIterator(entry uint32, plane string, options uint32
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514318-ioregistryentrycreateiterator
-func IORegistryEntryCreateIterator(entry uint32, plane string, options uint32, iterator *uint32) int32 {
+func IORegistryEntryCreateIterator(entry uint32, plane unsafe.Pointer, options uint32, iterator *uint32) int32 {
 	result, callErr := TryIORegistryEntryCreateIterator(entry, plane, options, iterator)
 	if callErr != nil {
 		panic(callErr)
@@ -9526,12 +9533,12 @@ func IORegistryEntryCreateIterator(entry uint32, plane string, options uint32, i
 	return result
 }
 
-var _iORegistryEntryFromPath func(mainPort uint32, path string) uint32
+var _iORegistryEntryFromPath func(mainPort uint32, path unsafe.Pointer) uint32
 var _iORegistryEntryFromPathErr error
 
 // TryIORegistryEntryFromPath is like [IORegistryEntryFromPath] but returns an error
 // instead of panicking if IORegistryEntryFromPath is unavailable at run time.
-func TryIORegistryEntryFromPath(mainPort uint32, path string) (uint32, error) {
+func TryIORegistryEntryFromPath(mainPort uint32, path unsafe.Pointer) (uint32, error) {
 	if _iORegistryEntryFromPath == nil {
 		return 0, symbolCallError("IORegistryEntryFromPath", "10.0", _iORegistryEntryFromPathErr)
 	}
@@ -9546,7 +9553,7 @@ func TryIORegistryEntryFromPath(mainPort uint32, path string) (uint32, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514802-ioregistryentryfrompath
-func IORegistryEntryFromPath(mainPort uint32, path string) uint32 {
+func IORegistryEntryFromPath(mainPort uint32, path unsafe.Pointer) uint32 {
 	result, callErr := TryIORegistryEntryFromPath(mainPort, path)
 	if callErr != nil {
 		panic(callErr)
@@ -9554,12 +9561,12 @@ func IORegistryEntryFromPath(mainPort uint32, path string) uint32 {
 	return result
 }
 
-var _iORegistryEntryGetChildEntry func(entry uint32, plane string, child *uint32) int32
+var _iORegistryEntryGetChildEntry func(entry uint32, plane unsafe.Pointer, child *uint32) int32
 var _iORegistryEntryGetChildEntryErr error
 
 // TryIORegistryEntryGetChildEntry is like [IORegistryEntryGetChildEntry] but returns an error
 // instead of panicking if IORegistryEntryGetChildEntry is unavailable at run time.
-func TryIORegistryEntryGetChildEntry(entry uint32, plane string, child *uint32) (int32, error) {
+func TryIORegistryEntryGetChildEntry(entry uint32, plane unsafe.Pointer, child *uint32) (int32, error) {
 	if _iORegistryEntryGetChildEntry == nil {
 		return 0, symbolCallError("IORegistryEntryGetChildEntry", "10.0", _iORegistryEntryGetChildEntryErr)
 	}
@@ -9574,7 +9581,7 @@ func TryIORegistryEntryGetChildEntry(entry uint32, plane string, child *uint32) 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514496-ioregistryentrygetchildentry
-func IORegistryEntryGetChildEntry(entry uint32, plane string, child *uint32) int32 {
+func IORegistryEntryGetChildEntry(entry uint32, plane unsafe.Pointer, child *uint32) int32 {
 	result, callErr := TryIORegistryEntryGetChildEntry(entry, plane, child)
 	if callErr != nil {
 		panic(callErr)
@@ -9582,12 +9589,12 @@ func IORegistryEntryGetChildEntry(entry uint32, plane string, child *uint32) int
 	return result
 }
 
-var _iORegistryEntryGetChildIterator func(entry uint32, plane string, iterator *uint32) int32
+var _iORegistryEntryGetChildIterator func(entry uint32, plane unsafe.Pointer, iterator *uint32) int32
 var _iORegistryEntryGetChildIteratorErr error
 
 // TryIORegistryEntryGetChildIterator is like [IORegistryEntryGetChildIterator] but returns an error
 // instead of panicking if IORegistryEntryGetChildIterator is unavailable at run time.
-func TryIORegistryEntryGetChildIterator(entry uint32, plane string, iterator *uint32) (int32, error) {
+func TryIORegistryEntryGetChildIterator(entry uint32, plane unsafe.Pointer, iterator *uint32) (int32, error) {
 	if _iORegistryEntryGetChildIterator == nil {
 		return 0, symbolCallError("IORegistryEntryGetChildIterator", "10.0", _iORegistryEntryGetChildIteratorErr)
 	}
@@ -9602,7 +9609,7 @@ func TryIORegistryEntryGetChildIterator(entry uint32, plane string, iterator *ui
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514703-ioregistryentrygetchilditerator
-func IORegistryEntryGetChildIterator(entry uint32, plane string, iterator *uint32) int32 {
+func IORegistryEntryGetChildIterator(entry uint32, plane unsafe.Pointer, iterator *uint32) int32 {
 	result, callErr := TryIORegistryEntryGetChildIterator(entry, plane, iterator)
 	if callErr != nil {
 		panic(callErr)
@@ -9610,12 +9617,12 @@ func IORegistryEntryGetChildIterator(entry uint32, plane string, iterator *uint3
 	return result
 }
 
-var _iORegistryEntryGetLocationInPlane func(entry uint32, plane string, location string) int32
+var _iORegistryEntryGetLocationInPlane func(entry uint32, plane unsafe.Pointer, location unsafe.Pointer) int32
 var _iORegistryEntryGetLocationInPlaneErr error
 
 // TryIORegistryEntryGetLocationInPlane is like [IORegistryEntryGetLocationInPlane] but returns an error
 // instead of panicking if IORegistryEntryGetLocationInPlane is unavailable at run time.
-func TryIORegistryEntryGetLocationInPlane(entry uint32, plane string, location string) (int32, error) {
+func TryIORegistryEntryGetLocationInPlane(entry uint32, plane unsafe.Pointer, location unsafe.Pointer) (int32, error) {
 	if _iORegistryEntryGetLocationInPlane == nil {
 		return 0, symbolCallError("IORegistryEntryGetLocationInPlane", "10.1", _iORegistryEntryGetLocationInPlaneErr)
 	}
@@ -9630,7 +9637,7 @@ func TryIORegistryEntryGetLocationInPlane(entry uint32, plane string, location s
 // Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/iokit/1514340-ioregistryentrygetlocationinplan
-func IORegistryEntryGetLocationInPlane(entry uint32, plane string, location string) int32 {
+func IORegistryEntryGetLocationInPlane(entry uint32, plane unsafe.Pointer, location unsafe.Pointer) int32 {
 	result, callErr := TryIORegistryEntryGetLocationInPlane(entry, plane, location)
 	if callErr != nil {
 		panic(callErr)
@@ -9638,12 +9645,12 @@ func IORegistryEntryGetLocationInPlane(entry uint32, plane string, location stri
 	return result
 }
 
-var _iORegistryEntryGetName func(entry uint32, name string) int32
+var _iORegistryEntryGetName func(entry uint32, name unsafe.Pointer) int32
 var _iORegistryEntryGetNameErr error
 
 // TryIORegistryEntryGetName is like [IORegistryEntryGetName] but returns an error
 // instead of panicking if IORegistryEntryGetName is unavailable at run time.
-func TryIORegistryEntryGetName(entry uint32, name string) (int32, error) {
+func TryIORegistryEntryGetName(entry uint32, name unsafe.Pointer) (int32, error) {
 	if _iORegistryEntryGetName == nil {
 		return 0, symbolCallError("IORegistryEntryGetName", "10.0", _iORegistryEntryGetNameErr)
 	}
@@ -9658,7 +9665,7 @@ func TryIORegistryEntryGetName(entry uint32, name string) (int32, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514323-ioregistryentrygetname
-func IORegistryEntryGetName(entry uint32, name string) int32 {
+func IORegistryEntryGetName(entry uint32, name unsafe.Pointer) int32 {
 	result, callErr := TryIORegistryEntryGetName(entry, name)
 	if callErr != nil {
 		panic(callErr)
@@ -9666,12 +9673,12 @@ func IORegistryEntryGetName(entry uint32, name string) int32 {
 	return result
 }
 
-var _iORegistryEntryGetNameInPlane func(entry uint32, plane string, name string) int32
+var _iORegistryEntryGetNameInPlane func(entry uint32, plane unsafe.Pointer, name unsafe.Pointer) int32
 var _iORegistryEntryGetNameInPlaneErr error
 
 // TryIORegistryEntryGetNameInPlane is like [IORegistryEntryGetNameInPlane] but returns an error
 // instead of panicking if IORegistryEntryGetNameInPlane is unavailable at run time.
-func TryIORegistryEntryGetNameInPlane(entry uint32, plane string, name string) (int32, error) {
+func TryIORegistryEntryGetNameInPlane(entry uint32, plane unsafe.Pointer, name unsafe.Pointer) (int32, error) {
 	if _iORegistryEntryGetNameInPlane == nil {
 		return 0, symbolCallError("IORegistryEntryGetNameInPlane", "10.0", _iORegistryEntryGetNameInPlaneErr)
 	}
@@ -9686,7 +9693,7 @@ func TryIORegistryEntryGetNameInPlane(entry uint32, plane string, name string) (
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514475-ioregistryentrygetnameinplane
-func IORegistryEntryGetNameInPlane(entry uint32, plane string, name string) int32 {
+func IORegistryEntryGetNameInPlane(entry uint32, plane unsafe.Pointer, name unsafe.Pointer) int32 {
 	result, callErr := TryIORegistryEntryGetNameInPlane(entry, plane, name)
 	if callErr != nil {
 		panic(callErr)
@@ -9694,12 +9701,12 @@ func IORegistryEntryGetNameInPlane(entry uint32, plane string, name string) int3
 	return result
 }
 
-var _iORegistryEntryGetParentEntry func(entry uint32, plane string, parent *uint32) int32
+var _iORegistryEntryGetParentEntry func(entry uint32, plane unsafe.Pointer, parent *uint32) int32
 var _iORegistryEntryGetParentEntryErr error
 
 // TryIORegistryEntryGetParentEntry is like [IORegistryEntryGetParentEntry] but returns an error
 // instead of panicking if IORegistryEntryGetParentEntry is unavailable at run time.
-func TryIORegistryEntryGetParentEntry(entry uint32, plane string, parent *uint32) (int32, error) {
+func TryIORegistryEntryGetParentEntry(entry uint32, plane unsafe.Pointer, parent *uint32) (int32, error) {
 	if _iORegistryEntryGetParentEntry == nil {
 		return 0, symbolCallError("IORegistryEntryGetParentEntry", "10.0", _iORegistryEntryGetParentEntryErr)
 	}
@@ -9714,7 +9721,7 @@ func TryIORegistryEntryGetParentEntry(entry uint32, plane string, parent *uint32
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514454-ioregistryentrygetparententry
-func IORegistryEntryGetParentEntry(entry uint32, plane string, parent *uint32) int32 {
+func IORegistryEntryGetParentEntry(entry uint32, plane unsafe.Pointer, parent *uint32) int32 {
 	result, callErr := TryIORegistryEntryGetParentEntry(entry, plane, parent)
 	if callErr != nil {
 		panic(callErr)
@@ -9722,12 +9729,12 @@ func IORegistryEntryGetParentEntry(entry uint32, plane string, parent *uint32) i
 	return result
 }
 
-var _iORegistryEntryGetParentIterator func(entry uint32, plane string, iterator *uint32) int32
+var _iORegistryEntryGetParentIterator func(entry uint32, plane unsafe.Pointer, iterator *uint32) int32
 var _iORegistryEntryGetParentIteratorErr error
 
 // TryIORegistryEntryGetParentIterator is like [IORegistryEntryGetParentIterator] but returns an error
 // instead of panicking if IORegistryEntryGetParentIterator is unavailable at run time.
-func TryIORegistryEntryGetParentIterator(entry uint32, plane string, iterator *uint32) (int32, error) {
+func TryIORegistryEntryGetParentIterator(entry uint32, plane unsafe.Pointer, iterator *uint32) (int32, error) {
 	if _iORegistryEntryGetParentIterator == nil {
 		return 0, symbolCallError("IORegistryEntryGetParentIterator", "10.0", _iORegistryEntryGetParentIteratorErr)
 	}
@@ -9742,7 +9749,7 @@ func TryIORegistryEntryGetParentIterator(entry uint32, plane string, iterator *u
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514366-ioregistryentrygetparentiterator
-func IORegistryEntryGetParentIterator(entry uint32, plane string, iterator *uint32) int32 {
+func IORegistryEntryGetParentIterator(entry uint32, plane unsafe.Pointer, iterator *uint32) int32 {
 	result, callErr := TryIORegistryEntryGetParentIterator(entry, plane, iterator)
 	if callErr != nil {
 		panic(callErr)
@@ -9750,12 +9757,12 @@ func IORegistryEntryGetParentIterator(entry uint32, plane string, iterator *uint
 	return result
 }
 
-var _iORegistryEntryGetPath func(entry uint32, plane string, path string) int32
+var _iORegistryEntryGetPath func(entry uint32, plane unsafe.Pointer, path unsafe.Pointer) int32
 var _iORegistryEntryGetPathErr error
 
 // TryIORegistryEntryGetPath is like [IORegistryEntryGetPath] but returns an error
 // instead of panicking if IORegistryEntryGetPath is unavailable at run time.
-func TryIORegistryEntryGetPath(entry uint32, plane string, path string) (int32, error) {
+func TryIORegistryEntryGetPath(entry uint32, plane unsafe.Pointer, path unsafe.Pointer) (int32, error) {
 	if _iORegistryEntryGetPath == nil {
 		return 0, symbolCallError("IORegistryEntryGetPath", "10.0", _iORegistryEntryGetPathErr)
 	}
@@ -9770,7 +9777,7 @@ func TryIORegistryEntryGetPath(entry uint32, plane string, path string) (int32, 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514229-ioregistryentrygetpath
-func IORegistryEntryGetPath(entry uint32, plane string, path string) int32 {
+func IORegistryEntryGetPath(entry uint32, plane unsafe.Pointer, path unsafe.Pointer) int32 {
 	result, callErr := TryIORegistryEntryGetPath(entry, plane, path)
 	if callErr != nil {
 		panic(callErr)
@@ -9778,12 +9785,12 @@ func IORegistryEntryGetPath(entry uint32, plane string, path string) int32 {
 	return result
 }
 
-var _iORegistryEntryGetProperty func(entry uint32, propertyName string, buffer string, size *uint32) int32
+var _iORegistryEntryGetProperty func(entry uint32, propertyName unsafe.Pointer, buffer unsafe.Pointer, size *uint32) int32
 var _iORegistryEntryGetPropertyErr error
 
 // TryIORegistryEntryGetProperty is like [IORegistryEntryGetProperty] but returns an error
 // instead of panicking if IORegistryEntryGetProperty is unavailable at run time.
-func TryIORegistryEntryGetProperty(entry uint32, propertyName string, buffer string, size *uint32) (int32, error) {
+func TryIORegistryEntryGetProperty(entry uint32, propertyName unsafe.Pointer, buffer unsafe.Pointer, size *uint32) (int32, error) {
 	if _iORegistryEntryGetProperty == nil {
 		return 0, symbolCallError("IORegistryEntryGetProperty", "10.0", _iORegistryEntryGetPropertyErr)
 	}
@@ -9798,7 +9805,7 @@ func TryIORegistryEntryGetProperty(entry uint32, propertyName string, buffer str
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514254-ioregistryentrygetproperty
-func IORegistryEntryGetProperty(entry uint32, propertyName string, buffer string, size *uint32) int32 {
+func IORegistryEntryGetProperty(entry uint32, propertyName unsafe.Pointer, buffer unsafe.Pointer, size *uint32) int32 {
 	result, callErr := TryIORegistryEntryGetProperty(entry, propertyName, buffer, size)
 	if callErr != nil {
 		panic(callErr)
@@ -9864,12 +9871,12 @@ func IORegistryEntryIDMatching(entryID uint64) corefoundation.CFMutableDictionar
 	return result
 }
 
-var _iORegistryEntryInPlane func(entry uint32, plane string) int32
+var _iORegistryEntryInPlane func(entry uint32, plane unsafe.Pointer) int32
 var _iORegistryEntryInPlaneErr error
 
 // TryIORegistryEntryInPlane is like [IORegistryEntryInPlane] but returns an error
 // instead of panicking if IORegistryEntryInPlane is unavailable at run time.
-func TryIORegistryEntryInPlane(entry uint32, plane string) (int32, error) {
+func TryIORegistryEntryInPlane(entry uint32, plane unsafe.Pointer) (int32, error) {
 	if _iORegistryEntryInPlane == nil {
 		return 0, symbolCallError("IORegistryEntryInPlane", "10.0", _iORegistryEntryInPlaneErr)
 	}
@@ -9884,7 +9891,7 @@ func TryIORegistryEntryInPlane(entry uint32, plane string) (int32, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514668-ioregistryentryinplane
-func IORegistryEntryInPlane(entry uint32, plane string) int32 {
+func IORegistryEntryInPlane(entry uint32, plane unsafe.Pointer) int32 {
 	result, callErr := TryIORegistryEntryInPlane(entry, plane)
 	if callErr != nil {
 		panic(callErr)
@@ -9892,12 +9899,12 @@ func IORegistryEntryInPlane(entry uint32, plane string) int32 {
 	return result
 }
 
-var _iORegistryEntrySearchCFProperty func(entry uint32, plane string, key corefoundation.CFStringRef, allocator corefoundation.CFAllocatorRef, options uint32) corefoundation.CFTypeRef
+var _iORegistryEntrySearchCFProperty func(entry uint32, plane unsafe.Pointer, key corefoundation.CFStringRef, allocator corefoundation.CFAllocatorRef, options uint32) corefoundation.CFTypeRef
 var _iORegistryEntrySearchCFPropertyErr error
 
 // TryIORegistryEntrySearchCFProperty is like [IORegistryEntrySearchCFProperty] but returns an error
 // instead of panicking if IORegistryEntrySearchCFProperty is unavailable at run time.
-func TryIORegistryEntrySearchCFProperty(entry uint32, plane string, key corefoundation.CFStringRef, allocator corefoundation.CFAllocatorRef, options uint32) (corefoundation.CFTypeRef, error) {
+func TryIORegistryEntrySearchCFProperty(entry uint32, plane unsafe.Pointer, key corefoundation.CFStringRef, allocator corefoundation.CFAllocatorRef, options uint32) (corefoundation.CFTypeRef, error) {
 	if _iORegistryEntrySearchCFProperty == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("IORegistryEntrySearchCFProperty", "10.1", _iORegistryEntrySearchCFPropertyErr)
 	}
@@ -9912,7 +9919,7 @@ func TryIORegistryEntrySearchCFProperty(entry uint32, plane string, key corefoun
 // Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/iokit/1514537-ioregistryentrysearchcfproperty
-func IORegistryEntrySearchCFProperty(entry uint32, plane string, key corefoundation.CFStringRef, allocator corefoundation.CFAllocatorRef, options uint32) corefoundation.CFTypeRef {
+func IORegistryEntrySearchCFProperty(entry uint32, plane unsafe.Pointer, key corefoundation.CFStringRef, allocator corefoundation.CFAllocatorRef, options uint32) corefoundation.CFTypeRef {
 	result, callErr := TryIORegistryEntrySearchCFProperty(entry, plane, key, allocator, options)
 	if callErr != nil {
 		panic(callErr)
@@ -9920,17 +9927,16 @@ func IORegistryEntrySearchCFProperty(entry uint32, plane string, key corefoundat
 	return result
 }
 
-var _iORegistryEntrySetCFPropertiesSymbol uintptr
+var _iORegistryEntrySetCFProperties func(entry uint32, properties corefoundation.CFTypeRef) int32
 var _iORegistryEntrySetCFPropertiesErr error
 
 // TryIORegistryEntrySetCFProperties is like [IORegistryEntrySetCFProperties] but returns an error
 // instead of panicking if IORegistryEntrySetCFProperties is unavailable at run time.
 func TryIORegistryEntrySetCFProperties(entry uint32, properties corefoundation.CFTypeRef) (int32, error) {
-	if _iORegistryEntrySetCFPropertiesSymbol == 0 {
+	if _iORegistryEntrySetCFProperties == nil {
 		return 0, symbolCallError("IORegistryEntrySetCFProperties", "10.0", _iORegistryEntrySetCFPropertiesErr)
 	}
-	_r1 := appleffi.Call2(_iORegistryEntrySetCFPropertiesSymbol, uintptr(entry), uintptr(properties))
-	return int32(_r1), nil
+	return _iORegistryEntrySetCFProperties(entry, properties), nil
 }
 
 // IORegistryEntrySetCFProperties set CF container based properties in a registry entry.
@@ -9949,17 +9955,16 @@ func IORegistryEntrySetCFProperties(entry uint32, properties corefoundation.CFTy
 	return result
 }
 
-var _iORegistryEntrySetCFPropertySymbol uintptr
+var _iORegistryEntrySetCFProperty func(entry uint32, propertyName corefoundation.CFStringRef, property corefoundation.CFTypeRef) int32
 var _iORegistryEntrySetCFPropertyErr error
 
 // TryIORegistryEntrySetCFProperty is like [IORegistryEntrySetCFProperty] but returns an error
 // instead of panicking if IORegistryEntrySetCFProperty is unavailable at run time.
 func TryIORegistryEntrySetCFProperty(entry uint32, propertyName corefoundation.CFStringRef, property corefoundation.CFTypeRef) (int32, error) {
-	if _iORegistryEntrySetCFPropertySymbol == 0 {
+	if _iORegistryEntrySetCFProperty == nil {
 		return 0, symbolCallError("IORegistryEntrySetCFProperty", "10.0", _iORegistryEntrySetCFPropertyErr)
 	}
-	_r1 := appleffi.Call3(_iORegistryEntrySetCFPropertySymbol, uintptr(entry), uintptr(propertyName), uintptr(property))
-	return int32(_r1), nil
+	return _iORegistryEntrySetCFProperty(entry, propertyName, property), nil
 }
 
 // IORegistryEntrySetCFProperty set a CF container based property in a registry entry.
@@ -10065,12 +10070,12 @@ func IORegistryIteratorExitEntry(iterator uint32) int32 {
 	return result
 }
 
-var _iOServiceAddInterestNotification func(notifyPort IONotificationPortRef, service uint32, interestType string, callback unsafe.Pointer, refCon uintptr, notification *uint32) int32
+var _iOServiceAddInterestNotification func(notifyPort IONotificationPortRef, service uint32, interestType unsafe.Pointer, callback unsafe.Pointer, refCon uintptr, notification *uint32) int32
 var _iOServiceAddInterestNotificationErr error
 
 // TryIOServiceAddInterestNotification is like [IOServiceAddInterestNotification] but returns an error
 // instead of panicking if IOServiceAddInterestNotification is unavailable at run time.
-func TryIOServiceAddInterestNotification(notifyPort IONotificationPortRef, service uint32, interestType string, callback IOServiceInterestCallback, refCon uintptr, notification *uint32) (int32, error) {
+func TryIOServiceAddInterestNotification(notifyPort IONotificationPortRef, service uint32, interestType unsafe.Pointer, callback IOServiceInterestCallback, refCon uintptr, notification *uint32) (int32, error) {
 	if _iOServiceAddInterestNotification == nil {
 		return 0, symbolCallError("IOServiceAddInterestNotification", "10.0", _iOServiceAddInterestNotificationErr)
 	}
@@ -10090,7 +10095,7 @@ func TryIOServiceAddInterestNotification(notifyPort IONotificationPortRef, servi
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514866-ioserviceaddinterestnotification
-func IOServiceAddInterestNotification(notifyPort IONotificationPortRef, service uint32, interestType string, callback IOServiceInterestCallback, refCon uintptr, notification *uint32) int32 {
+func IOServiceAddInterestNotification(notifyPort IONotificationPortRef, service uint32, interestType unsafe.Pointer, callback IOServiceInterestCallback, refCon uintptr, notification *uint32) int32 {
 	result, callErr := TryIOServiceAddInterestNotification(notifyPort, service, interestType, callback, refCon, notification)
 	if callErr != nil {
 		panic(callErr)
@@ -10098,12 +10103,12 @@ func IOServiceAddInterestNotification(notifyPort IONotificationPortRef, service 
 	return result
 }
 
-var _iOServiceAddMatchingNotification func(notifyPort IONotificationPortRef, notificationType string, matching corefoundation.CFDictionaryRef, callback unsafe.Pointer, refCon uintptr, notification *uint32) int32
+var _iOServiceAddMatchingNotification func(notifyPort IONotificationPortRef, notificationType unsafe.Pointer, matching corefoundation.CFDictionaryRef, callback unsafe.Pointer, refCon uintptr, notification *uint32) int32
 var _iOServiceAddMatchingNotificationErr error
 
 // TryIOServiceAddMatchingNotification is like [IOServiceAddMatchingNotification] but returns an error
 // instead of panicking if IOServiceAddMatchingNotification is unavailable at run time.
-func TryIOServiceAddMatchingNotification(notifyPort IONotificationPortRef, notificationType string, matching corefoundation.CFDictionaryRef, callback IOServiceMatchingCallback, refCon uintptr, notification *uint32) (int32, error) {
+func TryIOServiceAddMatchingNotification(notifyPort IONotificationPortRef, notificationType unsafe.Pointer, matching corefoundation.CFDictionaryRef, callback IOServiceMatchingCallback, refCon uintptr, notification *uint32) (int32, error) {
 	if _iOServiceAddMatchingNotification == nil {
 		return 0, symbolCallError("IOServiceAddMatchingNotification", "10.0", _iOServiceAddMatchingNotificationErr)
 	}
@@ -10121,7 +10126,7 @@ func TryIOServiceAddMatchingNotification(notifyPort IONotificationPortRef, notif
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514362-ioserviceaddmatchingnotification
-func IOServiceAddMatchingNotification(notifyPort IONotificationPortRef, notificationType string, matching corefoundation.CFDictionaryRef, callback IOServiceMatchingCallback, refCon uintptr, notification *uint32) int32 {
+func IOServiceAddMatchingNotification(notifyPort IONotificationPortRef, notificationType unsafe.Pointer, matching corefoundation.CFDictionaryRef, callback IOServiceMatchingCallback, refCon uintptr, notification *uint32) int32 {
 	result, callErr := TryIOServiceAddMatchingNotification(notifyPort, notificationType, matching, callback, refCon, notification)
 	if callErr != nil {
 		panic(callErr)
@@ -10129,12 +10134,12 @@ func IOServiceAddMatchingNotification(notifyPort IONotificationPortRef, notifica
 	return result
 }
 
-var _iOServiceAddNotification func(mainPort uint32, notificationType string, matching corefoundation.CFDictionaryRef, wakePort uint32, reference unsafe.Pointer, notification *uint32) int32
+var _iOServiceAddNotification func(mainPort uint32, notificationType unsafe.Pointer, matching corefoundation.CFDictionaryRef, wakePort uint32, reference uintptr, notification *uint32) int32
 var _iOServiceAddNotificationErr error
 
 // TryIOServiceAddNotification is like [IOServiceAddNotification] but returns an error
 // instead of panicking if IOServiceAddNotification is unavailable at run time.
-func TryIOServiceAddNotification(mainPort uint32, notificationType string, matching corefoundation.CFDictionaryRef, wakePort uint32, reference unsafe.Pointer, notification *uint32) (int32, error) {
+func TryIOServiceAddNotification(mainPort uint32, notificationType unsafe.Pointer, matching corefoundation.CFDictionaryRef, wakePort uint32, reference uintptr, notification *uint32) (int32, error) {
 	if _iOServiceAddNotification == nil {
 		return 0, symbolCallError("IOServiceAddNotification", "10.0", _iOServiceAddNotificationErr)
 	}
@@ -10151,7 +10156,7 @@ func TryIOServiceAddNotification(mainPort uint32, notificationType string, match
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/iokit/1514382-ioserviceaddnotification
-func IOServiceAddNotification(mainPort uint32, notificationType string, matching corefoundation.CFDictionaryRef, wakePort uint32, reference unsafe.Pointer, notification *uint32) int32 {
+func IOServiceAddNotification(mainPort uint32, notificationType unsafe.Pointer, matching corefoundation.CFDictionaryRef, wakePort uint32, reference uintptr, notification *uint32) int32 {
 	result, callErr := TryIOServiceAddNotification(mainPort, notificationType, matching, wakePort, reference, notification)
 	if callErr != nil {
 		panic(callErr)
@@ -10389,12 +10394,12 @@ func IOServiceNameMatching(name string) corefoundation.CFMutableDictionary {
 	return result
 }
 
-var _iOServiceOFPathToBSDName func(mainPort uint32, openFirmwarePath string, bsdName string) int32
+var _iOServiceOFPathToBSDName func(mainPort uint32, openFirmwarePath unsafe.Pointer, bsdName unsafe.Pointer) int32
 var _iOServiceOFPathToBSDNameErr error
 
 // TryIOServiceOFPathToBSDName is like [IOServiceOFPathToBSDName] but returns an error
 // instead of panicking if IOServiceOFPathToBSDName is unavailable at run time.
-func TryIOServiceOFPathToBSDName(mainPort uint32, openFirmwarePath string, bsdName string) (int32, error) {
+func TryIOServiceOFPathToBSDName(mainPort uint32, openFirmwarePath unsafe.Pointer, bsdName unsafe.Pointer) (int32, error) {
 	if _iOServiceOFPathToBSDName == nil {
 		return 0, symbolCallError("IOServiceOFPathToBSDName", "10.0", _iOServiceOFPathToBSDNameErr)
 	}
@@ -10411,7 +10416,7 @@ func TryIOServiceOFPathToBSDName(mainPort uint32, openFirmwarePath string, bsdNa
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/iokit/1514661-ioserviceofpathtobsdname
-func IOServiceOFPathToBSDName(mainPort uint32, openFirmwarePath string, bsdName string) int32 {
+func IOServiceOFPathToBSDName(mainPort uint32, openFirmwarePath unsafe.Pointer, bsdName unsafe.Pointer) int32 {
 	result, callErr := TryIOServiceOFPathToBSDName(mainPort, openFirmwarePath, bsdName)
 	if callErr != nil {
 		panic(callErr)
@@ -10564,17 +10569,16 @@ func IOURLCreateDataAndPropertiesFromResource(alloc corefoundation.CFAllocatorRe
 	return result
 }
 
-var _iOURLCreatePropertyFromResourceSymbol uintptr
+var _iOURLCreatePropertyFromResource func(alloc corefoundation.CFAllocatorRef, url corefoundation.CFURLRef, property corefoundation.CFStringRef, errorCode *int32) corefoundation.CFTypeRef
 var _iOURLCreatePropertyFromResourceErr error
 
 // TryIOURLCreatePropertyFromResource is like [IOURLCreatePropertyFromResource] but returns an error
 // instead of panicking if IOURLCreatePropertyFromResource is unavailable at run time.
 func TryIOURLCreatePropertyFromResource(alloc corefoundation.CFAllocatorRef, url corefoundation.CFURLRef, property corefoundation.CFStringRef, errorCode *int32) (corefoundation.CFTypeRef, error) {
-	if _iOURLCreatePropertyFromResourceSymbol == 0 {
+	if _iOURLCreatePropertyFromResource == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("IOURLCreatePropertyFromResource", "10.0", _iOURLCreatePropertyFromResourceErr)
 	}
-	_r1 := appleffi.Call4(_iOURLCreatePropertyFromResourceSymbol, uintptr(alloc), uintptr(url), uintptr(property), uintptr(unsafe.Pointer(errorCode)))
-	return corefoundation.CFTypeRef(_r1), nil
+	return _iOURLCreatePropertyFromResource(alloc, url, property, errorCode), nil
 }
 
 // IOURLCreatePropertyFromResource.
@@ -11144,11 +11148,11 @@ var _oSGetNotificationFromMessageErr error
 
 // TryOSGetNotificationFromMessage is like [OSGetNotificationFromMessage] but returns an error
 // instead of panicking if OSGetNotificationFromMessage is unavailable at run time.
-func TryOSGetNotificationFromMessage(msg unsafe.Pointer, index uint32, type_ *uint32, reference unsafe.Pointer, content unsafe.Pointer, size *uintptr) (int32, error) {
+func TryOSGetNotificationFromMessage(msg *kernel.MachMsgHeader, index uint32, type_ *uint32, reference *uintptr, content unsafe.Pointer, size *uintptr) (int32, error) {
 	if _oSGetNotificationFromMessageSymbol == 0 {
 		return 0, symbolCallError("OSGetNotificationFromMessage", "10.0", _oSGetNotificationFromMessageErr)
 	}
-	_r1 := appleffi.Call6(_oSGetNotificationFromMessageSymbol, uintptr(msg), uintptr(index), uintptr(unsafe.Pointer(type_)), uintptr(reference), uintptr(content), uintptr(unsafe.Pointer(size)))
+	_r1 := appleffi.Call6(_oSGetNotificationFromMessageSymbol, uintptr(unsafe.Pointer(msg)), uintptr(index), uintptr(unsafe.Pointer(type_)), uintptr(unsafe.Pointer(reference)), uintptr(content), uintptr(unsafe.Pointer(size)))
 	return int32(_r1), nil
 }
 
@@ -11160,7 +11164,7 @@ func TryOSGetNotificationFromMessage(msg unsafe.Pointer, index uint32, type_ *ui
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/iokit/1514263-osgetnotificationfrommessage
-func OSGetNotificationFromMessage(msg unsafe.Pointer, index uint32, type_ *uint32, reference unsafe.Pointer, content unsafe.Pointer, size *uintptr) int32 {
+func OSGetNotificationFromMessage(msg *kernel.MachMsgHeader, index uint32, type_ *uint32, reference *uintptr, content unsafe.Pointer, size *uintptr) int32 {
 	result, callErr := TryOSGetNotificationFromMessage(msg, index, type_, reference, content, size)
 	if callErr != nil {
 		panic(callErr)
@@ -11175,7 +11179,7 @@ func init() {
 	registerFunc(&_iOAccelFindAccelerator, &_iOAccelFindAcceleratorErr, frameworkHandle, "IOAccelFindAccelerator", "10.0")
 	registerFunc(&_iOAllowPowerChange, &_iOAllowPowerChangeErr, frameworkHandle, "IOAllowPowerChange", "10.0")
 	registerFunc(&_iOBSDNameMatching, &_iOBSDNameMatchingErr, frameworkHandle, "IOBSDNameMatching", "10.0")
-	registerSymbol(&_iOCFSerializeSymbol, &_iOCFSerializeErr, frameworkHandle, "IOCFSerialize", "10.0")
+	registerFunc(&_iOCFSerialize, &_iOCFSerializeErr, frameworkHandle, "IOCFSerialize", "10.0")
 	registerFunc(&_iOCFUnserialize, &_iOCFUnserializeErr, frameworkHandle, "IOCFUnserialize", "10.0")
 	registerFunc(&_iOCFUnserializeBinary, &_iOCFUnserializeBinaryErr, frameworkHandle, "IOCFUnserializeBinary", "10.10")
 	registerFunc(&_iOCFUnserializeWithSize, &_iOCFUnserializeWithSizeErr, frameworkHandle, "IOCFUnserializeWithSize", "10.10")
@@ -11183,7 +11187,7 @@ func init() {
 	registerSymbol(&_iOCatalogueGetDataSymbol, &_iOCatalogueGetDataErr, frameworkHandle, "IOCatalogueGetData", "10.0")
 	registerFunc(&_iOCatalogueModuleLoaded, &_iOCatalogueModuleLoadedErr, frameworkHandle, "IOCatalogueModuleLoaded", "10.0")
 	registerSymbol(&_iOCatalogueResetSymbol, &_iOCatalogueResetErr, frameworkHandle, "IOCatalogueReset", "10.0")
-	registerFunc(&_iOCatalogueSendData, &_iOCatalogueSendDataErr, frameworkHandle, "IOCatalogueSendData", "10.0")
+	registerSymbol(&_iOCatalogueSendDataSymbol, &_iOCatalogueSendDataErr, frameworkHandle, "IOCatalogueSendData", "10.0")
 	registerFunc(&_iOCatalogueTerminate, &_iOCatalogueTerminateErr, frameworkHandle, "IOCatalogueTerminate", "10.0")
 	registerSymbol(&_iOConnectAddClientSymbol, &_iOConnectAddClientErr, frameworkHandle, "IOConnectAddClient", "10.0")
 	registerSymbol(&_iOConnectAddRefSymbol, &_iOConnectAddRefErr, frameworkHandle, "IOConnectAddRef", "10.0")
@@ -11197,8 +11201,8 @@ func init() {
 	registerSymbol(&_iOConnectMapMemorySymbol, &_iOConnectMapMemoryErr, frameworkHandle, "IOConnectMapMemory", "10.0")
 	registerSymbol(&_iOConnectMapMemory64Symbol, &_iOConnectMapMemory64Err, frameworkHandle, "IOConnectMapMemory64", "10.5")
 	registerSymbol(&_iOConnectReleaseSymbol, &_iOConnectReleaseErr, frameworkHandle, "IOConnectRelease", "10.0")
-	registerSymbol(&_iOConnectSetCFPropertiesSymbol, &_iOConnectSetCFPropertiesErr, frameworkHandle, "IOConnectSetCFProperties", "10.0")
-	registerSymbol(&_iOConnectSetCFPropertySymbol, &_iOConnectSetCFPropertyErr, frameworkHandle, "IOConnectSetCFProperty", "10.0")
+	registerFunc(&_iOConnectSetCFProperties, &_iOConnectSetCFPropertiesErr, frameworkHandle, "IOConnectSetCFProperties", "10.0")
+	registerFunc(&_iOConnectSetCFProperty, &_iOConnectSetCFPropertyErr, frameworkHandle, "IOConnectSetCFProperty", "10.0")
 	registerSymbol(&_iOConnectSetNotificationPortSymbol, &_iOConnectSetNotificationPortErr, frameworkHandle, "IOConnectSetNotificationPort", "10.0")
 	registerSymbol(&_iOConnectTrap0Symbol, &_iOConnectTrap0Err, frameworkHandle, "IOConnectTrap0", "10.0")
 	registerSymbol(&_iOConnectTrap1Symbol, &_iOConnectTrap1Err, frameworkHandle, "IOConnectTrap1", "10.0")
@@ -11238,6 +11242,7 @@ func init() {
 	registerFunc(&_iOFBGetI2CInterfaceCount, &_iOFBGetI2CInterfaceCountErr, frameworkHandle, "IOFBGetI2CInterfaceCount", "10.3")
 	registerSymbol(&_iOFramebufferOpenSymbol, &_iOFramebufferOpenErr, frameworkHandle, "IOFramebufferOpen", "10.0")
 	registerSymbol(&_iOGetSystemLoadAdvisorySymbol, &_iOGetSystemLoadAdvisoryErr, frameworkHandle, "IOGetSystemLoadAdvisory", "10.6")
+	registerFunc(&_iOHIDAccessCheckAuditToken, &_iOHIDAccessCheckAuditTokenErr, frameworkHandle, "IOHIDAccessCheckAuditToken", "10.15")
 	registerSymbol(&_iOHIDCheckAccessSymbol, &_iOHIDCheckAccessErr, frameworkHandle, "IOHIDCheckAccess", "10.15")
 	registerSymbol(&_iOHIDCopyCFTypeParameterSymbol, &_iOHIDCopyCFTypeParameterErr, frameworkHandle, "IOHIDCopyCFTypeParameter", "10.3")
 	registerSymbol(&_iOHIDCreateSharedMemorySymbol, &_iOHIDCreateSharedMemoryErr, frameworkHandle, "IOHIDCreateSharedMemory", "10.0")
@@ -11372,7 +11377,7 @@ func init() {
 	registerSymbol(&_iOHIDServiceClientGetTypeIDSymbol, &_iOHIDServiceClientGetTypeIDErr, frameworkHandle, "IOHIDServiceClientGetTypeID", "10.12")
 	registerFunc(&_iOHIDServiceClientSetProperty, &_iOHIDServiceClientSetPropertyErr, frameworkHandle, "IOHIDServiceClientSetProperty", "10.12")
 	registerSymbol(&_iOHIDSetAccelerationWithKeySymbol, &_iOHIDSetAccelerationWithKeyErr, frameworkHandle, "IOHIDSetAccelerationWithKey", "10.0")
-	registerSymbol(&_iOHIDSetCFTypeParameterSymbol, &_iOHIDSetCFTypeParameterErr, frameworkHandle, "IOHIDSetCFTypeParameter", "10.3")
+	registerFunc(&_iOHIDSetCFTypeParameter, &_iOHIDSetCFTypeParameterErr, frameworkHandle, "IOHIDSetCFTypeParameter", "10.3")
 	registerSymbol(&_iOHIDSetCursorEnableSymbol, &_iOHIDSetCursorEnableErr, frameworkHandle, "IOHIDSetCursorEnable", "10.0")
 	registerSymbol(&_iOHIDSetEventsEnableSymbol, &_iOHIDSetEventsEnableErr, frameworkHandle, "IOHIDSetEventsEnable", "10.0")
 	registerSymbol(&_iOHIDSetModifierLockStateSymbol, &_iOHIDSetModifierLockStateErr, frameworkHandle, "IOHIDSetModifierLockState", "10.6")
@@ -11440,12 +11445,12 @@ func init() {
 	registerFunc(&_iONetworkResetData, &_iONetworkResetDataErr, frameworkHandle, "IONetworkResetData", "10.0")
 	registerFunc(&_iONetworkSetPacketFiltersMask, &_iONetworkSetPacketFiltersMaskErr, frameworkHandle, "IONetworkSetPacketFiltersMask", "10.1")
 	registerFunc(&_iONetworkWriteData, &_iONetworkWriteDataErr, frameworkHandle, "IONetworkWriteData", "10.0")
-	registerSymbol(&_iONotificationPortCreateSymbol, &_iONotificationPortCreateErr, frameworkHandle, "IONotificationPortCreate", "10.0")
-	registerSymbol(&_iONotificationPortDestroySymbol, &_iONotificationPortDestroyErr, frameworkHandle, "IONotificationPortDestroy", "10.0")
-	registerSymbol(&_iONotificationPortGetMachPortSymbol, &_iONotificationPortGetMachPortErr, frameworkHandle, "IONotificationPortGetMachPort", "10.0")
-	registerSymbol(&_iONotificationPortGetRunLoopSourceSymbol, &_iONotificationPortGetRunLoopSourceErr, frameworkHandle, "IONotificationPortGetRunLoopSource", "10.0")
+	registerFunc(&_iONotificationPortCreate, &_iONotificationPortCreateErr, frameworkHandle, "IONotificationPortCreate", "10.0")
+	registerFunc(&_iONotificationPortDestroy, &_iONotificationPortDestroyErr, frameworkHandle, "IONotificationPortDestroy", "10.0")
+	registerFunc(&_iONotificationPortGetMachPort, &_iONotificationPortGetMachPortErr, frameworkHandle, "IONotificationPortGetMachPort", "10.0")
+	registerFunc(&_iONotificationPortGetRunLoopSource, &_iONotificationPortGetRunLoopSourceErr, frameworkHandle, "IONotificationPortGetRunLoopSource", "10.0")
 	registerFunc(&_iONotificationPortSetDispatchQueue, &_iONotificationPortSetDispatchQueueErr, frameworkHandle, "IONotificationPortSetDispatchQueue", "10.6")
-	registerSymbol(&_iONotificationPortSetImportanceReceiverSymbol, &_iONotificationPortSetImportanceReceiverErr, frameworkHandle, "IONotificationPortSetImportanceReceiver", "10.13")
+	registerFunc(&_iONotificationPortSetImportanceReceiver, &_iONotificationPortSetImportanceReceiverErr, frameworkHandle, "IONotificationPortSetImportanceReceiver", "10.13")
 	registerFunc(&_iOObjectConformsTo, &_iOObjectConformsToErr, frameworkHandle, "IOObjectConformsTo", "10.0")
 	registerSymbol(&_iOObjectCopyBundleIdentifierForClassSymbol, &_iOObjectCopyBundleIdentifierForClassErr, frameworkHandle, "IOObjectCopyBundleIdentifierForClass", "10.4")
 	registerSymbol(&_iOObjectCopyClassSymbol, &_iOObjectCopyClassErr, frameworkHandle, "IOObjectCopyClass", "10.4")
@@ -11482,12 +11487,12 @@ func init() {
 	registerSymbol(&_iOPMSleepEnabledSymbol, &_iOPMSleepEnabledErr, frameworkHandle, "IOPMSleepEnabled", "10.0")
 	registerFunc(&_iOPMSleepSystem, &_iOPMSleepSystemErr, frameworkHandle, "IOPMSleepSystem", "10.0")
 	registerSymbol(&_iOPSCopyExternalPowerAdapterDetailsSymbol, &_iOPSCopyExternalPowerAdapterDetailsErr, frameworkHandle, "IOPSCopyExternalPowerAdapterDetails", "10.6")
-	registerSymbol(&_iOPSCopyPowerSourcesInfoSymbol, &_iOPSCopyPowerSourcesInfoErr, frameworkHandle, "IOPSCopyPowerSourcesInfo", "10.2")
-	registerSymbol(&_iOPSCopyPowerSourcesListSymbol, &_iOPSCopyPowerSourcesListErr, frameworkHandle, "IOPSCopyPowerSourcesList", "10.2")
+	registerFunc(&_iOPSCopyPowerSourcesInfo, &_iOPSCopyPowerSourcesInfoErr, frameworkHandle, "IOPSCopyPowerSourcesInfo", "10.2")
+	registerFunc(&_iOPSCopyPowerSourcesList, &_iOPSCopyPowerSourcesListErr, frameworkHandle, "IOPSCopyPowerSourcesList", "10.2")
 	registerSymbol(&_iOPSCreateLimitedPowerNotificationSymbol, &_iOPSCreateLimitedPowerNotificationErr, frameworkHandle, "IOPSCreateLimitedPowerNotification", "10.9")
 	registerSymbol(&_iOPSGetBatteryWarningLevelSymbol, &_iOPSGetBatteryWarningLevelErr, frameworkHandle, "IOPSGetBatteryWarningLevel", "10.6")
-	registerSymbol(&_iOPSGetPowerSourceDescriptionSymbol, &_iOPSGetPowerSourceDescriptionErr, frameworkHandle, "IOPSGetPowerSourceDescription", "10.2")
-	registerSymbol(&_iOPSGetProvidingPowerSourceTypeSymbol, &_iOPSGetProvidingPowerSourceTypeErr, frameworkHandle, "IOPSGetProvidingPowerSourceType", "10.7")
+	registerFunc(&_iOPSGetPowerSourceDescription, &_iOPSGetPowerSourceDescriptionErr, frameworkHandle, "IOPSGetPowerSourceDescription", "10.2")
+	registerFunc(&_iOPSGetProvidingPowerSourceType, &_iOPSGetProvidingPowerSourceTypeErr, frameworkHandle, "IOPSGetProvidingPowerSourceType", "10.7")
 	registerFunc(&_iOPSGetTimeRemainingEstimate, &_iOPSGetTimeRemainingEstimateErr, frameworkHandle, "IOPSGetTimeRemainingEstimate", "10.7")
 	registerSymbol(&_iOPSNotificationCreateRunLoopSourceSymbol, &_iOPSNotificationCreateRunLoopSourceErr, frameworkHandle, "IOPSNotificationCreateRunLoopSource", "10.2")
 	registerFunc(&_iORegisterApp, &_iORegisterAppErr, frameworkHandle, "IORegisterApp", "10.0")
@@ -11496,7 +11501,7 @@ func init() {
 	registerSymbol(&_iORegistryEntryCopyFromPathSymbol, &_iORegistryEntryCopyFromPathErr, frameworkHandle, "IORegistryEntryCopyFromPath", "10.11")
 	registerFunc(&_iORegistryEntryCopyPath, &_iORegistryEntryCopyPathErr, frameworkHandle, "IORegistryEntryCopyPath", "10.11")
 	registerSymbol(&_iORegistryEntryCreateCFPropertiesSymbol, &_iORegistryEntryCreateCFPropertiesErr, frameworkHandle, "IORegistryEntryCreateCFProperties", "10.0")
-	registerSymbol(&_iORegistryEntryCreateCFPropertySymbol, &_iORegistryEntryCreateCFPropertyErr, frameworkHandle, "IORegistryEntryCreateCFProperty", "10.0")
+	registerFunc(&_iORegistryEntryCreateCFProperty, &_iORegistryEntryCreateCFPropertyErr, frameworkHandle, "IORegistryEntryCreateCFProperty", "10.0")
 	registerFunc(&_iORegistryEntryCreateIterator, &_iORegistryEntryCreateIteratorErr, frameworkHandle, "IORegistryEntryCreateIterator", "10.0")
 	registerFunc(&_iORegistryEntryFromPath, &_iORegistryEntryFromPathErr, frameworkHandle, "IORegistryEntryFromPath", "10.0")
 	registerFunc(&_iORegistryEntryGetChildEntry, &_iORegistryEntryGetChildEntryErr, frameworkHandle, "IORegistryEntryGetChildEntry", "10.0")
@@ -11512,8 +11517,8 @@ func init() {
 	registerSymbol(&_iORegistryEntryIDMatchingSymbol, &_iORegistryEntryIDMatchingErr, frameworkHandle, "IORegistryEntryIDMatching", "10.6")
 	registerFunc(&_iORegistryEntryInPlane, &_iORegistryEntryInPlaneErr, frameworkHandle, "IORegistryEntryInPlane", "10.0")
 	registerFunc(&_iORegistryEntrySearchCFProperty, &_iORegistryEntrySearchCFPropertyErr, frameworkHandle, "IORegistryEntrySearchCFProperty", "10.1")
-	registerSymbol(&_iORegistryEntrySetCFPropertiesSymbol, &_iORegistryEntrySetCFPropertiesErr, frameworkHandle, "IORegistryEntrySetCFProperties", "10.0")
-	registerSymbol(&_iORegistryEntrySetCFPropertySymbol, &_iORegistryEntrySetCFPropertyErr, frameworkHandle, "IORegistryEntrySetCFProperty", "10.0")
+	registerFunc(&_iORegistryEntrySetCFProperties, &_iORegistryEntrySetCFPropertiesErr, frameworkHandle, "IORegistryEntrySetCFProperties", "10.0")
+	registerFunc(&_iORegistryEntrySetCFProperty, &_iORegistryEntrySetCFPropertyErr, frameworkHandle, "IORegistryEntrySetCFProperty", "10.0")
 	registerSymbol(&_iORegistryGetRootEntrySymbol, &_iORegistryGetRootEntryErr, frameworkHandle, "IORegistryGetRootEntry", "10.0")
 	registerSymbol(&_iORegistryIteratorEnterEntrySymbol, &_iORegistryIteratorEnterEntryErr, frameworkHandle, "IORegistryIteratorEnterEntry", "10.0")
 	registerSymbol(&_iORegistryIteratorExitEntrySymbol, &_iORegistryIteratorExitEntryErr, frameworkHandle, "IORegistryIteratorExitEntry", "10.0")
@@ -11534,7 +11539,7 @@ func init() {
 	registerSymbol(&_iOServiceRequestProbeSymbol, &_iOServiceRequestProbeErr, frameworkHandle, "IOServiceRequestProbe", "10.0")
 	registerSymbol(&_iOServiceWaitQuietSymbol, &_iOServiceWaitQuietErr, frameworkHandle, "IOServiceWaitQuiet", "10.0")
 	registerSymbol(&_iOURLCreateDataAndPropertiesFromResourceSymbol, &_iOURLCreateDataAndPropertiesFromResourceErr, frameworkHandle, "IOURLCreateDataAndPropertiesFromResource", "10.0")
-	registerSymbol(&_iOURLCreatePropertyFromResourceSymbol, &_iOURLCreatePropertyFromResourceErr, frameworkHandle, "IOURLCreatePropertyFromResource", "10.0")
+	registerFunc(&_iOURLCreatePropertyFromResource, &_iOURLCreatePropertyFromResourceErr, frameworkHandle, "IOURLCreatePropertyFromResource", "10.0")
 	registerSymbol(&_kextManagerCopyLoadedKextInfoSymbol, &_kextManagerCopyLoadedKextInfoErr, frameworkHandle, "KextManagerCopyLoadedKextInfo", "10.7")
 	registerSymbol(&_kextManagerCreateURLForBundleIdentifierSymbol, &_kextManagerCreateURLForBundleIdentifierErr, frameworkHandle, "KextManagerCreateURLForBundleIdentifier", "10.2")
 	registerSymbol(&_kextManagerLoadKextWithIdentifierSymbol, &_kextManagerLoadKextWithIdentifierErr, frameworkHandle, "KextManagerLoadKextWithIdentifier", "10.6")

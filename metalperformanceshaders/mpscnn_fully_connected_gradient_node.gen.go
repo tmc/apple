@@ -80,8 +80,12 @@ func NewMPSCNNFullyConnectedGradientNode() MPSCNNFullyConnectedGradientNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNFullyConnectedGradientNode instead.
-var NewCNNFullyConnectedGradientNode = NewMPSCNNFullyConnectedGradientNode
+// Deprecated: Use [NewMPSCNNFullyConnectedGradientNode] instead.
+//
+//go:fix inline
+func NewCNNFullyConnectedGradientNode() MPSCNNFullyConnectedGradientNode {
+	return NewMPSCNNFullyConnectedGradientNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNFullyConnectedGradientNode/init(sourceGradient:sourceImage:convolutionGradientState:weights:)
 func NewMPSCNNFullyConnectedGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNFullyConnectedGradientNode {
@@ -90,5 +94,9 @@ func NewMPSCNNFullyConnectedGradientNodeWithSourceGradientSourceImageConvolution
 	return MPSCNNFullyConnectedGradientNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNFullyConnectedGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights instead.
-var NewCNNFullyConnectedGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights = NewMPSCNNFullyConnectedGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights
+// Deprecated: Use [NewMPSCNNFullyConnectedGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights] instead.
+//
+//go:fix inline
+func NewCNNFullyConnectedGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNFullyConnectedGradientNode {
+	return NewMPSCNNFullyConnectedGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient, sourceImage, gradientState, weights)
+}

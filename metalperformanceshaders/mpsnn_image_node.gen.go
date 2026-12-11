@@ -144,8 +144,12 @@ func NewMPSNNImageNode() MPSNNImageNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNImageNode instead.
-var NewImageNode = NewMPSNNImageNode
+// Deprecated: Use [NewMPSNNImageNode] instead.
+//
+//go:fix inline
+func NewImageNode() MPSNNImageNode {
+	return NewMPSNNImageNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNImageNode/init(handle:)
 func NewMPSNNImageNodeWithHandle(handle objectivec.NSObject) MPSNNImageNode {
@@ -154,8 +158,12 @@ func NewMPSNNImageNodeWithHandle(handle objectivec.NSObject) MPSNNImageNode {
 	return MPSNNImageNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNImageNodeWithHandle instead.
-var NewImageNodeWithHandle = NewMPSNNImageNodeWithHandle
+// Deprecated: Use [NewMPSNNImageNodeWithHandle] instead.
+//
+//go:fix inline
+func NewImageNodeWithHandle(handle objectivec.NSObject) MPSNNImageNode {
+	return NewMPSNNImageNodeWithHandle(handle)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNImageNode/init(handle:)
 func (i MPSNNImageNode) InitWithHandle(handle objectivec.NSObject) MPSNNImageNode {

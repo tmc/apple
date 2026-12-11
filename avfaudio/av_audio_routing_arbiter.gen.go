@@ -151,7 +151,8 @@ func NewAudioRoutingArbiter() AVAudioRoutingArbiter {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRoutingArbiter/begin(category:completionHandler:)
 func (a AVAudioRoutingArbiter) BeginArbitrationWithCategoryCompletionHandler(category AVAudioRoutingArbitrationCategory, handler BoolErrorHandler) {
-	_block1, _ := NewBoolErrorBlock(handler)
+	_block1, _cleanup1 := NewBoolErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("beginArbitrationWithCategory:completionHandler:"), category, _block1)
 }
 

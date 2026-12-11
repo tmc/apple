@@ -105,8 +105,12 @@ func NewVNRecognizedTextObservation() VNRecognizedTextObservation {
 	return rv
 }
 
-// Deprecated: use NewVNRecognizedTextObservation instead.
-var NewRecognizedTextObservation = NewVNRecognizedTextObservation
+// Deprecated: Use [NewVNRecognizedTextObservation] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservation() VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservation()
+}
 
 // Creates a rectangle observation from its corner points.
 //
@@ -127,8 +131,12 @@ func NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLef
 	return VNRecognizedTextObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight instead.
-var NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight = NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight
+// Deprecated: Use [NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision, topLeft, bottomLeft, bottomRight, topRight)
+}
 
 // Creates a rectangle observation from its corner points.
 //
@@ -149,8 +157,12 @@ func NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLef
 	return VNRecognizedTextObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft instead.
-var NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft = NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft
+// Deprecated: Use [NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision, topLeft, topRight, bottomRight, bottomLeft)
+}
 
 // Creates an observation with a bounding box.
 //
@@ -164,8 +176,12 @@ func NewVNRecognizedTextObservationWithBoundingBox(boundingBox corefoundation.CG
 	return VNRecognizedTextObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizedTextObservationWithBoundingBox instead.
-var NewRecognizedTextObservationWithBoundingBox = NewVNRecognizedTextObservationWithBoundingBox
+// Deprecated: Use [NewVNRecognizedTextObservationWithBoundingBox] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationWithBoundingBox(boundingBox)
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNRecognizedTextObservationWithCoder(coder foundation.INSCoder) VNRecognizedTextObservation {
@@ -174,8 +190,12 @@ func NewVNRecognizedTextObservationWithCoder(coder foundation.INSCoder) VNRecogn
 	return VNRecognizedTextObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizedTextObservationWithCoder instead.
-var NewRecognizedTextObservationWithCoder = NewVNRecognizedTextObservationWithCoder
+// Deprecated: Use [NewVNRecognizedTextObservationWithCoder] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationWithCoder(coder foundation.INSCoder) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationWithCoder(coder)
+}
 
 // Creates an observation with a revision number and bounding box.
 //
@@ -191,8 +211,12 @@ func NewVNRecognizedTextObservationWithRequestRevisionBoundingBox(requestRevisio
 	return VNRecognizedTextObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizedTextObservationWithRequestRevisionBoundingBox instead.
-var NewRecognizedTextObservationWithRequestRevisionBoundingBox = NewVNRecognizedTextObservationWithRequestRevisionBoundingBox
+// Deprecated: Use [NewVNRecognizedTextObservationWithRequestRevisionBoundingBox] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
+}
 
 // Requests the n top candidates for a recognized text string.
 //

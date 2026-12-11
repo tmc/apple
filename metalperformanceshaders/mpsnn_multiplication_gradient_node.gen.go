@@ -85,8 +85,12 @@ func NewMPSNNMultiplicationGradientNode() MPSNNMultiplicationGradientNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNMultiplicationGradientNode instead.
-var NewMultiplicationGradientNode = NewMPSNNMultiplicationGradientNode
+// Deprecated: Use [NewMPSNNMultiplicationGradientNode] instead.
+//
+//go:fix inline
+func NewMultiplicationGradientNode() MPSNNMultiplicationGradientNode {
+	return NewMPSNNMultiplicationGradientNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNArithmeticGradientNode/init(gradientImages:forwardFilter:isSecondarySourceFilter:)
 func NewMPSNNMultiplicationGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNMultiplicationGradientNode {
@@ -95,8 +99,12 @@ func NewMPSNNMultiplicationGradientNodeWithGradientImagesForwardFilterIsSecondar
 	return MPSNNMultiplicationGradientNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNMultiplicationGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter instead.
-var NewMultiplicationGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter = NewMPSNNMultiplicationGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter
+// Deprecated: Use [NewMPSNNMultiplicationGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter] instead.
+//
+//go:fix inline
+func NewMultiplicationGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNMultiplicationGradientNode {
+	return NewMPSNNMultiplicationGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages, filter, isSecondarySourceFilter)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNArithmeticGradientNode/init(sourceGradient:sourceImage:gradientState:isSecondarySourceFilter:)
 func NewMPSNNMultiplicationGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNBinaryGradientStateNode, isSecondarySourceFilter bool) MPSNNMultiplicationGradientNode {
@@ -105,5 +113,9 @@ func NewMPSNNMultiplicationGradientNodeWithSourceGradientSourceImageGradientStat
 	return MPSNNMultiplicationGradientNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNMultiplicationGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter instead.
-var NewMultiplicationGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter = NewMPSNNMultiplicationGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter
+// Deprecated: Use [NewMPSNNMultiplicationGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter] instead.
+//
+//go:fix inline
+func NewMultiplicationGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNBinaryGradientStateNode, isSecondarySourceFilter bool) MPSNNMultiplicationGradientNode {
+	return NewMPSNNMultiplicationGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient, sourceImage, gradientState, isSecondarySourceFilter)
+}

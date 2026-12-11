@@ -84,8 +84,12 @@ func NewMPSCNNPoolingL2NormGradientNode() MPSCNNPoolingL2NormGradientNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNPoolingL2NormGradientNode instead.
-var NewCNNPoolingL2NormGradientNode = NewMPSCNNPoolingL2NormGradientNode
+// Deprecated: Use [NewMPSCNNPoolingL2NormGradientNode] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormGradientNode() MPSCNNPoolingL2NormGradientNode {
+	return NewMPSCNNPoolingL2NormGradientNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradientNode/init(sourceGradient:sourceImage:gradientState:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:paddingPolicy:)
 func NewMPSCNNPoolingL2NormGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint, paddingPolicy MPSNNPadding) MPSCNNPoolingL2NormGradientNode {
@@ -94,5 +98,9 @@ func NewMPSCNNPoolingL2NormGradientNodeWithSourceGradientSourceImageGradientStat
 	return MPSCNNPoolingL2NormGradientNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNPoolingL2NormGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy instead.
-var NewCNNPoolingL2NormGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy = NewMPSCNNPoolingL2NormGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy
+// Deprecated: Use [NewMPSCNNPoolingL2NormGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint, paddingPolicy MPSNNPadding) MPSCNNPoolingL2NormGradientNode {
+	return NewMPSCNNPoolingL2NormGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy(sourceGradient, sourceImage, gradientState, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY, paddingPolicy)
+}

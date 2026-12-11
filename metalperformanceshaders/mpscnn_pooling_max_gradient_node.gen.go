@@ -84,8 +84,12 @@ func NewMPSCNNPoolingMaxGradientNode() MPSCNNPoolingMaxGradientNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNPoolingMaxGradientNode instead.
-var NewCNNPoolingMaxGradientNode = NewMPSCNNPoolingMaxGradientNode
+// Deprecated: Use [NewMPSCNNPoolingMaxGradientNode] instead.
+//
+//go:fix inline
+func NewCNNPoolingMaxGradientNode() MPSCNNPoolingMaxGradientNode {
+	return NewMPSCNNPoolingMaxGradientNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradientNode/init(sourceGradient:sourceImage:gradientState:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:paddingPolicy:)
 func NewMPSCNNPoolingMaxGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint, paddingPolicy MPSNNPadding) MPSCNNPoolingMaxGradientNode {
@@ -94,5 +98,9 @@ func NewMPSCNNPoolingMaxGradientNodeWithSourceGradientSourceImageGradientStateKe
 	return MPSCNNPoolingMaxGradientNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNPoolingMaxGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy instead.
-var NewCNNPoolingMaxGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy = NewMPSCNNPoolingMaxGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy
+// Deprecated: Use [NewMPSCNNPoolingMaxGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy] instead.
+//
+//go:fix inline
+func NewCNNPoolingMaxGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint, paddingPolicy MPSNNPadding) MPSCNNPoolingMaxGradientNode {
+	return NewMPSCNNPoolingMaxGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeightStrideInPixelsXStrideInPixelsYPaddingPolicy(sourceGradient, sourceImage, gradientState, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY, paddingPolicy)
+}

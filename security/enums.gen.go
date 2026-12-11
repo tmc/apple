@@ -6977,6 +6977,19 @@ func (e ErrAuthorization) String() string {
 	}
 }
 
+// Error implements the error interface for [ErrAuthorization].
+func (e ErrAuthorization) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [ErrAuthorizationSuccess], or e as a Go error otherwise.
+func (e ErrAuthorization) Err() error {
+	if e == ErrAuthorizationSuccess {
+		return nil
+	}
+	return e
+}
+
 type ErrSSL int32
 
 const (
@@ -9175,6 +9188,19 @@ func (e ErrSecSuccessConstants) String() string {
 	}
 }
 
+// Error implements the error interface for [ErrSecSuccessConstants].
+func (e ErrSecSuccessConstants) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [ErrSecSuccess], or e as a Go error otherwise.
+func (e ErrSecSuccessConstants) Err() error {
+	if e == ErrSecSuccess {
+		return nil
+	}
+	return e
+}
+
 type ErrSecureDownloadInvalid int32
 
 const (
@@ -9231,6 +9257,19 @@ func (e ErrSession) String() string {
 	default:
 		return fmt.Sprintf("ErrSession(%d)", e)
 	}
+}
+
+// Error implements the error interface for [ErrSession].
+func (e ErrSession) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [ErrSessionSuccess], or e as a Go error otherwise.
+func (e ErrSession) Err() error {
+	if e == ErrSessionSuccess {
+		return nil
+	}
+	return e
 }
 
 type KAuthorizationCallbacks uint32
@@ -9540,22 +9579,6 @@ func (e KSecKey) String() string {
 	}
 }
 
-type KSecNo uint32
-
-const (
-	// KSecNoGuest: Not a valid [SecGuestRef] object.
-	KSecNoGuest KSecNo = 0
-)
-
-func (e KSecNo) String() string {
-	switch e {
-	case KSecNoGuest:
-		return "KSecNoGuest"
-	default:
-		return fmt.Sprintf("KSecNo(%d)", e)
-	}
-}
-
 type KSecRevocation uint
 
 const (
@@ -9776,26 +9799,6 @@ func (e KSecUseOnlyUIDConstants) String() string {
 	}
 }
 
-type NoSecuritySessionConstants uint32
-
-const (
-	// CallerSecuritySession: A value that is a placeholder for the caller’s session.
-	CallerSecuritySession NoSecuritySessionConstants = 4294967295
-	// NoSecuritySession: Not a valid session.
-	NoSecuritySession NoSecuritySessionConstants = 0
-)
-
-func (e NoSecuritySessionConstants) String() string {
-	switch e {
-	case CallerSecuritySession:
-		return "CallerSecuritySession"
-	case NoSecuritySession:
-		return "NoSecuritySession"
-	default:
-		return fmt.Sprintf("NoSecuritySessionConstants(%d)", e)
-	}
-}
-
 // See: https://developer.apple.com/documentation/Security/SSLAuthenticate
 type SSLAuthenticate int32
 
@@ -9820,6 +9823,191 @@ func (e SSLAuthenticate) String() string {
 		return fmt.Sprintf("SSLAuthenticate(%d)", e)
 	}
 }
+
+const (
+	// SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0x11
+	SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA     SSLCipherSuite = 0x13
+	SSL_DHE_DSS_WITH_DES_CBC_SHA          SSLCipherSuite = 0x12
+	// SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0x14
+	SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA     SSLCipherSuite = 0x16
+	SSL_DHE_RSA_WITH_DES_CBC_SHA          SSLCipherSuite = 0x15
+	SSL_DH_DSS_EXPORT_WITH_DES40_CBC_SHA  SSLCipherSuite = 0xb
+	SSL_DH_DSS_WITH_3DES_EDE_CBC_SHA      SSLCipherSuite = 0xd
+	SSL_DH_DSS_WITH_DES_CBC_SHA           SSLCipherSuite = 0xc
+	// SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0xe
+	SSL_DH_RSA_WITH_3DES_EDE_CBC_SHA     SSLCipherSuite = 0x10
+	SSL_DH_RSA_WITH_DES_CBC_SHA          SSLCipherSuite = 0xf
+	// SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0x19
+	// SSL_DH_anon_EXPORT_WITH_RC4_40_MD5: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DH_anon_EXPORT_WITH_RC4_40_MD5     SSLCipherSuite = 0x17
+	SSL_DH_anon_WITH_3DES_EDE_CBC_SHA      SSLCipherSuite = 0x1b
+	SSL_DH_anon_WITH_DES_CBC_SHA           SSLCipherSuite = 0x1a
+	SSL_DH_anon_WITH_RC4_128_MD5           SSLCipherSuite = 0x18
+	SSL_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA SSLCipherSuite = 0x1d
+	SSL_FORTEZZA_DMS_WITH_NULL_SHA         SSLCipherSuite = 0x1c
+	SSL_NO_SUCH_CIPHERSUITE                SSLCipherSuite = 0xffff
+	SSL_NULL_WITH_NULL_NULL                SSLCipherSuite = 0
+	// SSL_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_RSA_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0x8
+	// SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5: Session key size conforms to pre-1998 US export restrictions.
+	SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5 SSLCipherSuite = 0x6
+	// SSL_RSA_EXPORT_WITH_RC4_40_MD5: Session key size conforms to pre-1998 US export restrictions.
+	SSL_RSA_EXPORT_WITH_RC4_40_MD5 SSLCipherSuite = 0x3
+	// SSL_RSA_WITH_3DES_EDE_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
+	SSL_RSA_WITH_3DES_EDE_CBC_MD5 SSLCipherSuite = 0xff83
+	SSL_RSA_WITH_3DES_EDE_CBC_SHA SSLCipherSuite = 0xa
+	// SSL_RSA_WITH_DES_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
+	SSL_RSA_WITH_DES_CBC_MD5 SSLCipherSuite = 0xff82
+	SSL_RSA_WITH_DES_CBC_SHA SSLCipherSuite = 0x9
+	// SSL_RSA_WITH_IDEA_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
+	SSL_RSA_WITH_IDEA_CBC_MD5 SSLCipherSuite = 0xff81
+	SSL_RSA_WITH_IDEA_CBC_SHA SSLCipherSuite = 0x7
+	SSL_RSA_WITH_NULL_MD5     SSLCipherSuite = 0x1
+	SSL_RSA_WITH_NULL_SHA     SSLCipherSuite = 0x2
+	// SSL_RSA_WITH_RC2_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
+	SSL_RSA_WITH_RC2_CBC_MD5                      SSLCipherSuite = 0xff80
+	SSL_RSA_WITH_RC4_128_MD5                      SSLCipherSuite = 0x4
+	SSL_RSA_WITH_RC4_128_SHA                      SSLCipherSuite = 0x5
+	TLS_AES_128_CCM_8_SHA256                      SSLCipherSuite = 0x1305
+	TLS_AES_128_CCM_SHA256                        SSLCipherSuite = 0x1304
+	TLS_AES_128_GCM_SHA256                        SSLCipherSuite = 0x1301
+	TLS_AES_256_GCM_SHA384                        SSLCipherSuite = 0x1302
+	TLS_CHACHA20_POLY1305_SHA256                  SSLCipherSuite = 0x1303
+	TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x13
+	TLS_DHE_DSS_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x32
+	TLS_DHE_DSS_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0x40
+	TLS_DHE_DSS_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0xa2
+	TLS_DHE_DSS_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x38
+	TLS_DHE_DSS_WITH_AES_256_CBC_SHA256           SSLCipherSuite = 0x6a
+	TLS_DHE_DSS_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0xa3
+	TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x8f
+	TLS_DHE_PSK_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x90
+	TLS_DHE_PSK_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0xb2
+	TLS_DHE_PSK_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0xaa
+	TLS_DHE_PSK_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x91
+	TLS_DHE_PSK_WITH_AES_256_CBC_SHA384           SSLCipherSuite = 0xb3
+	TLS_DHE_PSK_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0xab
+	TLS_DHE_PSK_WITH_NULL_SHA                     SSLCipherSuite = 0x2d
+	TLS_DHE_PSK_WITH_NULL_SHA256                  SSLCipherSuite = 0xb4
+	TLS_DHE_PSK_WITH_NULL_SHA384                  SSLCipherSuite = 0xb5
+	TLS_DHE_PSK_WITH_RC4_128_SHA                  SSLCipherSuite = 0x8e
+	TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x16
+	TLS_DHE_RSA_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x33
+	TLS_DHE_RSA_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0x67
+	TLS_DHE_RSA_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0x9e
+	TLS_DHE_RSA_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x39
+	TLS_DHE_RSA_WITH_AES_256_CBC_SHA256           SSLCipherSuite = 0x6b
+	TLS_DHE_RSA_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0x9f
+	TLS_DH_DSS_WITH_3DES_EDE_CBC_SHA              SSLCipherSuite = 0xd
+	TLS_DH_DSS_WITH_AES_128_CBC_SHA               SSLCipherSuite = 0x30
+	TLS_DH_DSS_WITH_AES_128_CBC_SHA256            SSLCipherSuite = 0x3e
+	TLS_DH_DSS_WITH_AES_128_GCM_SHA256            SSLCipherSuite = 0xa4
+	TLS_DH_DSS_WITH_AES_256_CBC_SHA               SSLCipherSuite = 0x36
+	TLS_DH_DSS_WITH_AES_256_CBC_SHA256            SSLCipherSuite = 0x68
+	TLS_DH_DSS_WITH_AES_256_GCM_SHA384            SSLCipherSuite = 0xa5
+	TLS_DH_RSA_WITH_3DES_EDE_CBC_SHA              SSLCipherSuite = 0x10
+	TLS_DH_RSA_WITH_AES_128_CBC_SHA               SSLCipherSuite = 0x31
+	TLS_DH_RSA_WITH_AES_128_CBC_SHA256            SSLCipherSuite = 0x3f
+	TLS_DH_RSA_WITH_AES_128_GCM_SHA256            SSLCipherSuite = 0xa0
+	TLS_DH_RSA_WITH_AES_256_CBC_SHA               SSLCipherSuite = 0x37
+	TLS_DH_RSA_WITH_AES_256_CBC_SHA256            SSLCipherSuite = 0x69
+	TLS_DH_RSA_WITH_AES_256_GCM_SHA384            SSLCipherSuite = 0xa1
+	TLS_DH_anon_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x1b
+	TLS_DH_anon_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x34
+	TLS_DH_anon_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0x6c
+	TLS_DH_anon_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0xa6
+	TLS_DH_anon_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x3a
+	TLS_DH_anon_WITH_AES_256_CBC_SHA256           SSLCipherSuite = 0x6d
+	TLS_DH_anon_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0xa7
+	TLS_DH_anon_WITH_RC4_128_MD5                  SSLCipherSuite = 0x18
+	TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA         SSLCipherSuite = 0xc008
+	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA          SSLCipherSuite = 0xc009
+	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256       SSLCipherSuite = 0xc023
+	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256       SSLCipherSuite = 0xc02b
+	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA          SSLCipherSuite = 0xc00a
+	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384       SSLCipherSuite = 0xc024
+	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384       SSLCipherSuite = 0xc02c
+	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 SSLCipherSuite = 0xcca9
+	TLS_ECDHE_ECDSA_WITH_NULL_SHA                 SSLCipherSuite = 0xc006
+	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA              SSLCipherSuite = 0xc007
+	TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA            SSLCipherSuite = 0xc035
+	TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA            SSLCipherSuite = 0xc036
+	TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256   SSLCipherSuite = 0xccac
+	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA           SSLCipherSuite = 0xc012
+	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA            SSLCipherSuite = 0xc013
+	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256         SSLCipherSuite = 0xc027
+	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256         SSLCipherSuite = 0xc02f
+	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA            SSLCipherSuite = 0xc014
+	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384         SSLCipherSuite = 0xc028
+	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384         SSLCipherSuite = 0xc030
+	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256   SSLCipherSuite = 0xcca8
+	TLS_ECDHE_RSA_WITH_NULL_SHA                   SSLCipherSuite = 0xc010
+	TLS_ECDHE_RSA_WITH_RC4_128_SHA                SSLCipherSuite = 0xc011
+	TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA          SSLCipherSuite = 0xc003
+	TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA           SSLCipherSuite = 0xc004
+	TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256        SSLCipherSuite = 0xc025
+	TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256        SSLCipherSuite = 0xc02d
+	TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA           SSLCipherSuite = 0xc005
+	TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384        SSLCipherSuite = 0xc026
+	TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384        SSLCipherSuite = 0xc02e
+	TLS_ECDH_ECDSA_WITH_NULL_SHA                  SSLCipherSuite = 0xc001
+	TLS_ECDH_ECDSA_WITH_RC4_128_SHA               SSLCipherSuite = 0xc002
+	TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA            SSLCipherSuite = 0xc00d
+	TLS_ECDH_RSA_WITH_AES_128_CBC_SHA             SSLCipherSuite = 0xc00e
+	TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256          SSLCipherSuite = 0xc029
+	TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256          SSLCipherSuite = 0xc031
+	TLS_ECDH_RSA_WITH_AES_256_CBC_SHA             SSLCipherSuite = 0xc00f
+	TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384          SSLCipherSuite = 0xc02a
+	TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384          SSLCipherSuite = 0xc032
+	TLS_ECDH_RSA_WITH_NULL_SHA                    SSLCipherSuite = 0xc00b
+	TLS_ECDH_RSA_WITH_RC4_128_SHA                 SSLCipherSuite = 0xc00c
+	TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA           SSLCipherSuite = 0xc017
+	TLS_ECDH_anon_WITH_AES_128_CBC_SHA            SSLCipherSuite = 0xc018
+	TLS_ECDH_anon_WITH_AES_256_CBC_SHA            SSLCipherSuite = 0xc019
+	TLS_ECDH_anon_WITH_NULL_SHA                   SSLCipherSuite = 0xc015
+	TLS_ECDH_anon_WITH_RC4_128_SHA                SSLCipherSuite = 0xc016
+	TLS_EMPTY_RENEGOTIATION_INFO_SCSV             SSLCipherSuite = 0xff
+	TLS_NULL_WITH_NULL_NULL                       SSLCipherSuite = 0
+	TLS_PSK_WITH_3DES_EDE_CBC_SHA                 SSLCipherSuite = 0x8b
+	TLS_PSK_WITH_AES_128_CBC_SHA                  SSLCipherSuite = 0x8c
+	TLS_PSK_WITH_AES_128_CBC_SHA256               SSLCipherSuite = 0xae
+	TLS_PSK_WITH_AES_128_GCM_SHA256               SSLCipherSuite = 0xa8
+	TLS_PSK_WITH_AES_256_CBC_SHA                  SSLCipherSuite = 0x8d
+	TLS_PSK_WITH_AES_256_CBC_SHA384               SSLCipherSuite = 0xaf
+	TLS_PSK_WITH_AES_256_GCM_SHA384               SSLCipherSuite = 0xa9
+	TLS_PSK_WITH_CHACHA20_POLY1305_SHA256         SSLCipherSuite = 0xccab
+	TLS_PSK_WITH_NULL_SHA                         SSLCipherSuite = 0x2c
+	TLS_PSK_WITH_NULL_SHA256                      SSLCipherSuite = 0xb0
+	TLS_PSK_WITH_NULL_SHA384                      SSLCipherSuite = 0xb1
+	TLS_PSK_WITH_RC4_128_SHA                      SSLCipherSuite = 0x8a
+	TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x93
+	TLS_RSA_PSK_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x94
+	TLS_RSA_PSK_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0xb6
+	TLS_RSA_PSK_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0xac
+	TLS_RSA_PSK_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x95
+	TLS_RSA_PSK_WITH_AES_256_CBC_SHA384           SSLCipherSuite = 0xb7
+	TLS_RSA_PSK_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0xad
+	TLS_RSA_PSK_WITH_NULL_SHA                     SSLCipherSuite = 0x2e
+	TLS_RSA_PSK_WITH_NULL_SHA256                  SSLCipherSuite = 0xb8
+	TLS_RSA_PSK_WITH_NULL_SHA384                  SSLCipherSuite = 0xb9
+	TLS_RSA_PSK_WITH_RC4_128_SHA                  SSLCipherSuite = 0x92
+	TLS_RSA_WITH_3DES_EDE_CBC_SHA                 SSLCipherSuite = 0xa
+	TLS_RSA_WITH_AES_128_CBC_SHA                  SSLCipherSuite = 0x2f
+	TLS_RSA_WITH_AES_128_CBC_SHA256               SSLCipherSuite = 0x3c
+	TLS_RSA_WITH_AES_128_GCM_SHA256               SSLCipherSuite = 0x9c
+	TLS_RSA_WITH_AES_256_CBC_SHA                  SSLCipherSuite = 0x35
+	TLS_RSA_WITH_AES_256_CBC_SHA256               SSLCipherSuite = 0x3d
+	TLS_RSA_WITH_AES_256_GCM_SHA384               SSLCipherSuite = 0x9d
+	TLS_RSA_WITH_NULL_MD5                         SSLCipherSuite = 0x1
+	TLS_RSA_WITH_NULL_SHA                         SSLCipherSuite = 0x2
+	TLS_RSA_WITH_NULL_SHA256                      SSLCipherSuite = 0x3b
+	TLS_RSA_WITH_RC4_128_MD5                      SSLCipherSuite = 0x4
+	TLS_RSA_WITH_RC4_128_SHA                      SSLCipherSuite = 0x5
+)
 
 // See: https://developer.apple.com/documentation/Security/SSLCiphersuiteGroup
 type SSLCiphersuiteGroup int32
@@ -9899,516 +10087,6 @@ func (e SSLConnectionType) String() string {
 		return "KSSLStreamType"
 	default:
 		return fmt.Sprintf("SSLConnectionType(%d)", e)
-	}
-}
-
-type SSLNullWithNullNull uint16
-
-const (
-	// SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0x11
-	SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA     SSLNullWithNullNull = 0x13
-	SSL_DHE_DSS_WITH_DES_CBC_SHA          SSLNullWithNullNull = 0x12
-	// SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0x14
-	SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA     SSLNullWithNullNull = 0x16
-	SSL_DHE_RSA_WITH_DES_CBC_SHA          SSLNullWithNullNull = 0x15
-	SSL_DH_DSS_EXPORT_WITH_DES40_CBC_SHA  SSLNullWithNullNull = 0xb
-	SSL_DH_DSS_WITH_3DES_EDE_CBC_SHA      SSLNullWithNullNull = 0xd
-	SSL_DH_DSS_WITH_DES_CBC_SHA           SSLNullWithNullNull = 0xc
-	// SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0xe
-	SSL_DH_RSA_WITH_3DES_EDE_CBC_SHA     SSLNullWithNullNull = 0x10
-	SSL_DH_RSA_WITH_DES_CBC_SHA          SSLNullWithNullNull = 0xf
-	// SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0x19
-	// SSL_DH_anon_EXPORT_WITH_RC4_40_MD5: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DH_anon_EXPORT_WITH_RC4_40_MD5     SSLNullWithNullNull = 0x17
-	SSL_DH_anon_WITH_3DES_EDE_CBC_SHA      SSLNullWithNullNull = 0x1b
-	SSL_DH_anon_WITH_DES_CBC_SHA           SSLNullWithNullNull = 0x1a
-	SSL_DH_anon_WITH_RC4_128_MD5           SSLNullWithNullNull = 0x18
-	SSL_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA SSLNullWithNullNull = 0x1d
-	SSL_FORTEZZA_DMS_WITH_NULL_SHA         SSLNullWithNullNull = 0x1c
-	SSL_NO_SUCH_CIPHERSUITE                SSLNullWithNullNull = 0xffff
-	SSL_NULL_WITH_NULL_NULL                SSLNullWithNullNull = 0
-	// SSL_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_RSA_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0x8
-	// SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5: Session key size conforms to pre-1998 US export restrictions.
-	SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5 SSLNullWithNullNull = 0x6
-	// SSL_RSA_EXPORT_WITH_RC4_40_MD5: Session key size conforms to pre-1998 US export restrictions.
-	SSL_RSA_EXPORT_WITH_RC4_40_MD5 SSLNullWithNullNull = 0x3
-	// SSL_RSA_WITH_3DES_EDE_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
-	SSL_RSA_WITH_3DES_EDE_CBC_MD5 SSLNullWithNullNull = 0xff83
-	SSL_RSA_WITH_3DES_EDE_CBC_SHA SSLNullWithNullNull = 0xa
-	// SSL_RSA_WITH_DES_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
-	SSL_RSA_WITH_DES_CBC_MD5 SSLNullWithNullNull = 0xff82
-	SSL_RSA_WITH_DES_CBC_SHA SSLNullWithNullNull = 0x9
-	// SSL_RSA_WITH_IDEA_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
-	SSL_RSA_WITH_IDEA_CBC_MD5 SSLNullWithNullNull = 0xff81
-	SSL_RSA_WITH_IDEA_CBC_SHA SSLNullWithNullNull = 0x7
-	SSL_RSA_WITH_NULL_MD5     SSLNullWithNullNull = 0x1
-	SSL_RSA_WITH_NULL_SHA     SSLNullWithNullNull = 0x2
-	// SSL_RSA_WITH_RC2_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
-	SSL_RSA_WITH_RC2_CBC_MD5                      SSLNullWithNullNull = 0xff80
-	SSL_RSA_WITH_RC4_128_MD5                      SSLNullWithNullNull = 0x4
-	SSL_RSA_WITH_RC4_128_SHA                      SSLNullWithNullNull = 0x5
-	TLS_AES_128_CCM_8_SHA256                      SSLNullWithNullNull = 0x1305
-	TLS_AES_128_CCM_SHA256                        SSLNullWithNullNull = 0x1304
-	TLS_AES_128_GCM_SHA256                        SSLNullWithNullNull = 0x1301
-	TLS_AES_256_GCM_SHA384                        SSLNullWithNullNull = 0x1302
-	TLS_CHACHA20_POLY1305_SHA256                  SSLNullWithNullNull = 0x1303
-	TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x13
-	TLS_DHE_DSS_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x32
-	TLS_DHE_DSS_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0x40
-	TLS_DHE_DSS_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0xa2
-	TLS_DHE_DSS_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x38
-	TLS_DHE_DSS_WITH_AES_256_CBC_SHA256           SSLNullWithNullNull = 0x6a
-	TLS_DHE_DSS_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0xa3
-	TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x8f
-	TLS_DHE_PSK_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x90
-	TLS_DHE_PSK_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0xb2
-	TLS_DHE_PSK_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0xaa
-	TLS_DHE_PSK_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x91
-	TLS_DHE_PSK_WITH_AES_256_CBC_SHA384           SSLNullWithNullNull = 0xb3
-	TLS_DHE_PSK_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0xab
-	TLS_DHE_PSK_WITH_NULL_SHA                     SSLNullWithNullNull = 0x2d
-	TLS_DHE_PSK_WITH_NULL_SHA256                  SSLNullWithNullNull = 0xb4
-	TLS_DHE_PSK_WITH_NULL_SHA384                  SSLNullWithNullNull = 0xb5
-	TLS_DHE_PSK_WITH_RC4_128_SHA                  SSLNullWithNullNull = 0x8e
-	TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x16
-	TLS_DHE_RSA_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x33
-	TLS_DHE_RSA_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0x67
-	TLS_DHE_RSA_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0x9e
-	TLS_DHE_RSA_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x39
-	TLS_DHE_RSA_WITH_AES_256_CBC_SHA256           SSLNullWithNullNull = 0x6b
-	TLS_DHE_RSA_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0x9f
-	TLS_DH_DSS_WITH_3DES_EDE_CBC_SHA              SSLNullWithNullNull = 0xd
-	TLS_DH_DSS_WITH_AES_128_CBC_SHA               SSLNullWithNullNull = 0x30
-	TLS_DH_DSS_WITH_AES_128_CBC_SHA256            SSLNullWithNullNull = 0x3e
-	TLS_DH_DSS_WITH_AES_128_GCM_SHA256            SSLNullWithNullNull = 0xa4
-	TLS_DH_DSS_WITH_AES_256_CBC_SHA               SSLNullWithNullNull = 0x36
-	TLS_DH_DSS_WITH_AES_256_CBC_SHA256            SSLNullWithNullNull = 0x68
-	TLS_DH_DSS_WITH_AES_256_GCM_SHA384            SSLNullWithNullNull = 0xa5
-	TLS_DH_RSA_WITH_3DES_EDE_CBC_SHA              SSLNullWithNullNull = 0x10
-	TLS_DH_RSA_WITH_AES_128_CBC_SHA               SSLNullWithNullNull = 0x31
-	TLS_DH_RSA_WITH_AES_128_CBC_SHA256            SSLNullWithNullNull = 0x3f
-	TLS_DH_RSA_WITH_AES_128_GCM_SHA256            SSLNullWithNullNull = 0xa0
-	TLS_DH_RSA_WITH_AES_256_CBC_SHA               SSLNullWithNullNull = 0x37
-	TLS_DH_RSA_WITH_AES_256_CBC_SHA256            SSLNullWithNullNull = 0x69
-	TLS_DH_RSA_WITH_AES_256_GCM_SHA384            SSLNullWithNullNull = 0xa1
-	TLS_DH_anon_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x1b
-	TLS_DH_anon_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x34
-	TLS_DH_anon_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0x6c
-	TLS_DH_anon_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0xa6
-	TLS_DH_anon_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x3a
-	TLS_DH_anon_WITH_AES_256_CBC_SHA256           SSLNullWithNullNull = 0x6d
-	TLS_DH_anon_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0xa7
-	TLS_DH_anon_WITH_RC4_128_MD5                  SSLNullWithNullNull = 0x18
-	TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA         SSLNullWithNullNull = 0xc008
-	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA          SSLNullWithNullNull = 0xc009
-	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256       SSLNullWithNullNull = 0xc023
-	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256       SSLNullWithNullNull = 0xc02b
-	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA          SSLNullWithNullNull = 0xc00a
-	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384       SSLNullWithNullNull = 0xc024
-	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384       SSLNullWithNullNull = 0xc02c
-	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 SSLNullWithNullNull = 0xcca9
-	TLS_ECDHE_ECDSA_WITH_NULL_SHA                 SSLNullWithNullNull = 0xc006
-	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA              SSLNullWithNullNull = 0xc007
-	TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA            SSLNullWithNullNull = 0xc035
-	TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA            SSLNullWithNullNull = 0xc036
-	TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256   SSLNullWithNullNull = 0xccac
-	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA           SSLNullWithNullNull = 0xc012
-	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA            SSLNullWithNullNull = 0xc013
-	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256         SSLNullWithNullNull = 0xc027
-	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256         SSLNullWithNullNull = 0xc02f
-	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA            SSLNullWithNullNull = 0xc014
-	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384         SSLNullWithNullNull = 0xc028
-	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384         SSLNullWithNullNull = 0xc030
-	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256   SSLNullWithNullNull = 0xcca8
-	TLS_ECDHE_RSA_WITH_NULL_SHA                   SSLNullWithNullNull = 0xc010
-	TLS_ECDHE_RSA_WITH_RC4_128_SHA                SSLNullWithNullNull = 0xc011
-	TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA          SSLNullWithNullNull = 0xc003
-	TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA           SSLNullWithNullNull = 0xc004
-	TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256        SSLNullWithNullNull = 0xc025
-	TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256        SSLNullWithNullNull = 0xc02d
-	TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA           SSLNullWithNullNull = 0xc005
-	TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384        SSLNullWithNullNull = 0xc026
-	TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384        SSLNullWithNullNull = 0xc02e
-	TLS_ECDH_ECDSA_WITH_NULL_SHA                  SSLNullWithNullNull = 0xc001
-	TLS_ECDH_ECDSA_WITH_RC4_128_SHA               SSLNullWithNullNull = 0xc002
-	TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA            SSLNullWithNullNull = 0xc00d
-	TLS_ECDH_RSA_WITH_AES_128_CBC_SHA             SSLNullWithNullNull = 0xc00e
-	TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256          SSLNullWithNullNull = 0xc029
-	TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256          SSLNullWithNullNull = 0xc031
-	TLS_ECDH_RSA_WITH_AES_256_CBC_SHA             SSLNullWithNullNull = 0xc00f
-	TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384          SSLNullWithNullNull = 0xc02a
-	TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384          SSLNullWithNullNull = 0xc032
-	TLS_ECDH_RSA_WITH_NULL_SHA                    SSLNullWithNullNull = 0xc00b
-	TLS_ECDH_RSA_WITH_RC4_128_SHA                 SSLNullWithNullNull = 0xc00c
-	TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA           SSLNullWithNullNull = 0xc017
-	TLS_ECDH_anon_WITH_AES_128_CBC_SHA            SSLNullWithNullNull = 0xc018
-	TLS_ECDH_anon_WITH_AES_256_CBC_SHA            SSLNullWithNullNull = 0xc019
-	TLS_ECDH_anon_WITH_NULL_SHA                   SSLNullWithNullNull = 0xc015
-	TLS_ECDH_anon_WITH_RC4_128_SHA                SSLNullWithNullNull = 0xc016
-	TLS_EMPTY_RENEGOTIATION_INFO_SCSV             SSLNullWithNullNull = 0xff
-	TLS_NULL_WITH_NULL_NULL                       SSLNullWithNullNull = 0
-	TLS_PSK_WITH_3DES_EDE_CBC_SHA                 SSLNullWithNullNull = 0x8b
-	TLS_PSK_WITH_AES_128_CBC_SHA                  SSLNullWithNullNull = 0x8c
-	TLS_PSK_WITH_AES_128_CBC_SHA256               SSLNullWithNullNull = 0xae
-	TLS_PSK_WITH_AES_128_GCM_SHA256               SSLNullWithNullNull = 0xa8
-	TLS_PSK_WITH_AES_256_CBC_SHA                  SSLNullWithNullNull = 0x8d
-	TLS_PSK_WITH_AES_256_CBC_SHA384               SSLNullWithNullNull = 0xaf
-	TLS_PSK_WITH_AES_256_GCM_SHA384               SSLNullWithNullNull = 0xa9
-	TLS_PSK_WITH_CHACHA20_POLY1305_SHA256         SSLNullWithNullNull = 0xccab
-	TLS_PSK_WITH_NULL_SHA                         SSLNullWithNullNull = 0x2c
-	TLS_PSK_WITH_NULL_SHA256                      SSLNullWithNullNull = 0xb0
-	TLS_PSK_WITH_NULL_SHA384                      SSLNullWithNullNull = 0xb1
-	TLS_PSK_WITH_RC4_128_SHA                      SSLNullWithNullNull = 0x8a
-	TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x93
-	TLS_RSA_PSK_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x94
-	TLS_RSA_PSK_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0xb6
-	TLS_RSA_PSK_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0xac
-	TLS_RSA_PSK_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x95
-	TLS_RSA_PSK_WITH_AES_256_CBC_SHA384           SSLNullWithNullNull = 0xb7
-	TLS_RSA_PSK_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0xad
-	TLS_RSA_PSK_WITH_NULL_SHA                     SSLNullWithNullNull = 0x2e
-	TLS_RSA_PSK_WITH_NULL_SHA256                  SSLNullWithNullNull = 0xb8
-	TLS_RSA_PSK_WITH_NULL_SHA384                  SSLNullWithNullNull = 0xb9
-	TLS_RSA_PSK_WITH_RC4_128_SHA                  SSLNullWithNullNull = 0x92
-	TLS_RSA_WITH_3DES_EDE_CBC_SHA                 SSLNullWithNullNull = 0xa
-	TLS_RSA_WITH_AES_128_CBC_SHA                  SSLNullWithNullNull = 0x2f
-	TLS_RSA_WITH_AES_128_CBC_SHA256               SSLNullWithNullNull = 0x3c
-	TLS_RSA_WITH_AES_128_GCM_SHA256               SSLNullWithNullNull = 0x9c
-	TLS_RSA_WITH_AES_256_CBC_SHA                  SSLNullWithNullNull = 0x35
-	TLS_RSA_WITH_AES_256_CBC_SHA256               SSLNullWithNullNull = 0x3d
-	TLS_RSA_WITH_AES_256_GCM_SHA384               SSLNullWithNullNull = 0x9d
-	TLS_RSA_WITH_NULL_MD5                         SSLNullWithNullNull = 0x1
-	TLS_RSA_WITH_NULL_SHA                         SSLNullWithNullNull = 0x2
-	TLS_RSA_WITH_NULL_SHA256                      SSLNullWithNullNull = 0x3b
-	TLS_RSA_WITH_RC4_128_MD5                      SSLNullWithNullNull = 0x4
-	TLS_RSA_WITH_RC4_128_SHA                      SSLNullWithNullNull = 0x5
-)
-
-func (e SSLNullWithNullNull) String() string {
-	switch e {
-	case SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DHE_DSS_WITH_DES_CBC_SHA:
-		return "SSL_DHE_DSS_WITH_DES_CBC_SHA"
-	case SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DHE_RSA_WITH_DES_CBC_SHA:
-		return "SSL_DHE_RSA_WITH_DES_CBC_SHA"
-	case SSL_DH_DSS_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DH_DSS_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DH_DSS_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DH_DSS_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DH_DSS_WITH_DES_CBC_SHA:
-		return "SSL_DH_DSS_WITH_DES_CBC_SHA"
-	case SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DH_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DH_RSA_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DH_RSA_WITH_DES_CBC_SHA:
-		return "SSL_DH_RSA_WITH_DES_CBC_SHA"
-	case SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DH_anon_EXPORT_WITH_RC4_40_MD5:
-		return "SSL_DH_anon_EXPORT_WITH_RC4_40_MD5"
-	case SSL_DH_anon_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DH_anon_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DH_anon_WITH_DES_CBC_SHA:
-		return "SSL_DH_anon_WITH_DES_CBC_SHA"
-	case SSL_DH_anon_WITH_RC4_128_MD5:
-		return "SSL_DH_anon_WITH_RC4_128_MD5"
-	case SSL_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA:
-		return "SSL_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA"
-	case SSL_FORTEZZA_DMS_WITH_NULL_SHA:
-		return "SSL_FORTEZZA_DMS_WITH_NULL_SHA"
-	case SSL_NO_SUCH_CIPHERSUITE:
-		return "SSL_NO_SUCH_CIPHERSUITE"
-	case SSL_NULL_WITH_NULL_NULL:
-		return "SSL_NULL_WITH_NULL_NULL"
-	case SSL_RSA_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_RSA_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5:
-		return "SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5"
-	case SSL_RSA_EXPORT_WITH_RC4_40_MD5:
-		return "SSL_RSA_EXPORT_WITH_RC4_40_MD5"
-	case SSL_RSA_WITH_3DES_EDE_CBC_MD5:
-		return "SSL_RSA_WITH_3DES_EDE_CBC_MD5"
-	case SSL_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_RSA_WITH_3DES_EDE_CBC_SHA"
-	case SSL_RSA_WITH_DES_CBC_MD5:
-		return "SSL_RSA_WITH_DES_CBC_MD5"
-	case SSL_RSA_WITH_DES_CBC_SHA:
-		return "SSL_RSA_WITH_DES_CBC_SHA"
-	case SSL_RSA_WITH_IDEA_CBC_MD5:
-		return "SSL_RSA_WITH_IDEA_CBC_MD5"
-	case SSL_RSA_WITH_IDEA_CBC_SHA:
-		return "SSL_RSA_WITH_IDEA_CBC_SHA"
-	case SSL_RSA_WITH_NULL_MD5:
-		return "SSL_RSA_WITH_NULL_MD5"
-	case SSL_RSA_WITH_NULL_SHA:
-		return "SSL_RSA_WITH_NULL_SHA"
-	case SSL_RSA_WITH_RC2_CBC_MD5:
-		return "SSL_RSA_WITH_RC2_CBC_MD5"
-	case SSL_RSA_WITH_RC4_128_MD5:
-		return "SSL_RSA_WITH_RC4_128_MD5"
-	case SSL_RSA_WITH_RC4_128_SHA:
-		return "SSL_RSA_WITH_RC4_128_SHA"
-	case TLS_AES_128_CCM_8_SHA256:
-		return "TLS_AES_128_CCM_8_SHA256"
-	case TLS_AES_128_CCM_SHA256:
-		return "TLS_AES_128_CCM_SHA256"
-	case TLS_AES_128_GCM_SHA256:
-		return "TLS_AES_128_GCM_SHA256"
-	case TLS_AES_256_GCM_SHA384:
-		return "TLS_AES_256_GCM_SHA384"
-	case TLS_CHACHA20_POLY1305_SHA256:
-		return "TLS_CHACHA20_POLY1305_SHA256"
-	case TLS_DHE_DSS_WITH_AES_128_CBC_SHA:
-		return "TLS_DHE_DSS_WITH_AES_128_CBC_SHA"
-	case TLS_DHE_DSS_WITH_AES_128_CBC_SHA256:
-		return "TLS_DHE_DSS_WITH_AES_128_CBC_SHA256"
-	case TLS_DHE_DSS_WITH_AES_128_GCM_SHA256:
-		return "TLS_DHE_DSS_WITH_AES_128_GCM_SHA256"
-	case TLS_DHE_DSS_WITH_AES_256_CBC_SHA:
-		return "TLS_DHE_DSS_WITH_AES_256_CBC_SHA"
-	case TLS_DHE_DSS_WITH_AES_256_CBC_SHA256:
-		return "TLS_DHE_DSS_WITH_AES_256_CBC_SHA256"
-	case TLS_DHE_DSS_WITH_AES_256_GCM_SHA384:
-		return "TLS_DHE_DSS_WITH_AES_256_GCM_SHA384"
-	case TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA"
-	case TLS_DHE_PSK_WITH_AES_128_CBC_SHA:
-		return "TLS_DHE_PSK_WITH_AES_128_CBC_SHA"
-	case TLS_DHE_PSK_WITH_AES_128_CBC_SHA256:
-		return "TLS_DHE_PSK_WITH_AES_128_CBC_SHA256"
-	case TLS_DHE_PSK_WITH_AES_128_GCM_SHA256:
-		return "TLS_DHE_PSK_WITH_AES_128_GCM_SHA256"
-	case TLS_DHE_PSK_WITH_AES_256_CBC_SHA:
-		return "TLS_DHE_PSK_WITH_AES_256_CBC_SHA"
-	case TLS_DHE_PSK_WITH_AES_256_CBC_SHA384:
-		return "TLS_DHE_PSK_WITH_AES_256_CBC_SHA384"
-	case TLS_DHE_PSK_WITH_AES_256_GCM_SHA384:
-		return "TLS_DHE_PSK_WITH_AES_256_GCM_SHA384"
-	case TLS_DHE_PSK_WITH_NULL_SHA:
-		return "TLS_DHE_PSK_WITH_NULL_SHA"
-	case TLS_DHE_PSK_WITH_NULL_SHA256:
-		return "TLS_DHE_PSK_WITH_NULL_SHA256"
-	case TLS_DHE_PSK_WITH_NULL_SHA384:
-		return "TLS_DHE_PSK_WITH_NULL_SHA384"
-	case TLS_DHE_PSK_WITH_RC4_128_SHA:
-		return "TLS_DHE_PSK_WITH_RC4_128_SHA"
-	case TLS_DHE_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_DHE_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_DHE_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_DHE_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_DHE_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_DHE_RSA_WITH_AES_256_CBC_SHA256:
-		return "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256"
-	case TLS_DHE_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_DH_DSS_WITH_AES_128_CBC_SHA:
-		return "TLS_DH_DSS_WITH_AES_128_CBC_SHA"
-	case TLS_DH_DSS_WITH_AES_128_CBC_SHA256:
-		return "TLS_DH_DSS_WITH_AES_128_CBC_SHA256"
-	case TLS_DH_DSS_WITH_AES_128_GCM_SHA256:
-		return "TLS_DH_DSS_WITH_AES_128_GCM_SHA256"
-	case TLS_DH_DSS_WITH_AES_256_CBC_SHA:
-		return "TLS_DH_DSS_WITH_AES_256_CBC_SHA"
-	case TLS_DH_DSS_WITH_AES_256_CBC_SHA256:
-		return "TLS_DH_DSS_WITH_AES_256_CBC_SHA256"
-	case TLS_DH_DSS_WITH_AES_256_GCM_SHA384:
-		return "TLS_DH_DSS_WITH_AES_256_GCM_SHA384"
-	case TLS_DH_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_DH_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_DH_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_DH_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_DH_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_DH_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_DH_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_DH_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_DH_RSA_WITH_AES_256_CBC_SHA256:
-		return "TLS_DH_RSA_WITH_AES_256_CBC_SHA256"
-	case TLS_DH_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_DH_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_DH_anon_WITH_AES_128_CBC_SHA:
-		return "TLS_DH_anon_WITH_AES_128_CBC_SHA"
-	case TLS_DH_anon_WITH_AES_128_CBC_SHA256:
-		return "TLS_DH_anon_WITH_AES_128_CBC_SHA256"
-	case TLS_DH_anon_WITH_AES_128_GCM_SHA256:
-		return "TLS_DH_anon_WITH_AES_128_GCM_SHA256"
-	case TLS_DH_anon_WITH_AES_256_CBC_SHA:
-		return "TLS_DH_anon_WITH_AES_256_CBC_SHA"
-	case TLS_DH_anon_WITH_AES_256_CBC_SHA256:
-		return "TLS_DH_anon_WITH_AES_256_CBC_SHA256"
-	case TLS_DH_anon_WITH_AES_256_GCM_SHA384:
-		return "TLS_DH_anon_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA"
-	case TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256"
-	case TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
-	case TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA"
-	case TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384:
-		return "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384"
-	case TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256:
-		return "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256"
-	case TLS_ECDHE_ECDSA_WITH_NULL_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_NULL_SHA"
-	case TLS_ECDHE_ECDSA_WITH_RC4_128_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA"
-	case TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA"
-	case TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA"
-	case TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256:
-		return "TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256"
-	case TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384:
-		return "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384"
-	case TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256:
-		return "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
-	case TLS_ECDHE_RSA_WITH_NULL_SHA:
-		return "TLS_ECDHE_RSA_WITH_NULL_SHA"
-	case TLS_ECDHE_RSA_WITH_RC4_128_SHA:
-		return "TLS_ECDHE_RSA_WITH_RC4_128_SHA"
-	case TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA"
-	case TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256"
-	case TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256"
-	case TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA"
-	case TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384:
-		return "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384"
-	case TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDH_ECDSA_WITH_NULL_SHA:
-		return "TLS_ECDH_ECDSA_WITH_NULL_SHA"
-	case TLS_ECDH_ECDSA_WITH_RC4_128_SHA:
-		return "TLS_ECDH_ECDSA_WITH_RC4_128_SHA"
-	case TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDH_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_ECDH_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384:
-		return "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384"
-	case TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDH_RSA_WITH_NULL_SHA:
-		return "TLS_ECDH_RSA_WITH_NULL_SHA"
-	case TLS_ECDH_RSA_WITH_RC4_128_SHA:
-		return "TLS_ECDH_RSA_WITH_RC4_128_SHA"
-	case TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDH_anon_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDH_anon_WITH_AES_128_CBC_SHA"
-	case TLS_ECDH_anon_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDH_anon_WITH_AES_256_CBC_SHA"
-	case TLS_ECDH_anon_WITH_NULL_SHA:
-		return "TLS_ECDH_anon_WITH_NULL_SHA"
-	case TLS_ECDH_anon_WITH_RC4_128_SHA:
-		return "TLS_ECDH_anon_WITH_RC4_128_SHA"
-	case TLS_EMPTY_RENEGOTIATION_INFO_SCSV:
-		return "TLS_EMPTY_RENEGOTIATION_INFO_SCSV"
-	case TLS_PSK_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_PSK_WITH_3DES_EDE_CBC_SHA"
-	case TLS_PSK_WITH_AES_128_CBC_SHA:
-		return "TLS_PSK_WITH_AES_128_CBC_SHA"
-	case TLS_PSK_WITH_AES_128_CBC_SHA256:
-		return "TLS_PSK_WITH_AES_128_CBC_SHA256"
-	case TLS_PSK_WITH_AES_128_GCM_SHA256:
-		return "TLS_PSK_WITH_AES_128_GCM_SHA256"
-	case TLS_PSK_WITH_AES_256_CBC_SHA:
-		return "TLS_PSK_WITH_AES_256_CBC_SHA"
-	case TLS_PSK_WITH_AES_256_CBC_SHA384:
-		return "TLS_PSK_WITH_AES_256_CBC_SHA384"
-	case TLS_PSK_WITH_AES_256_GCM_SHA384:
-		return "TLS_PSK_WITH_AES_256_GCM_SHA384"
-	case TLS_PSK_WITH_CHACHA20_POLY1305_SHA256:
-		return "TLS_PSK_WITH_CHACHA20_POLY1305_SHA256"
-	case TLS_PSK_WITH_NULL_SHA:
-		return "TLS_PSK_WITH_NULL_SHA"
-	case TLS_PSK_WITH_NULL_SHA256:
-		return "TLS_PSK_WITH_NULL_SHA256"
-	case TLS_PSK_WITH_NULL_SHA384:
-		return "TLS_PSK_WITH_NULL_SHA384"
-	case TLS_PSK_WITH_RC4_128_SHA:
-		return "TLS_PSK_WITH_RC4_128_SHA"
-	case TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA"
-	case TLS_RSA_PSK_WITH_AES_128_CBC_SHA:
-		return "TLS_RSA_PSK_WITH_AES_128_CBC_SHA"
-	case TLS_RSA_PSK_WITH_AES_128_CBC_SHA256:
-		return "TLS_RSA_PSK_WITH_AES_128_CBC_SHA256"
-	case TLS_RSA_PSK_WITH_AES_128_GCM_SHA256:
-		return "TLS_RSA_PSK_WITH_AES_128_GCM_SHA256"
-	case TLS_RSA_PSK_WITH_AES_256_CBC_SHA:
-		return "TLS_RSA_PSK_WITH_AES_256_CBC_SHA"
-	case TLS_RSA_PSK_WITH_AES_256_CBC_SHA384:
-		return "TLS_RSA_PSK_WITH_AES_256_CBC_SHA384"
-	case TLS_RSA_PSK_WITH_AES_256_GCM_SHA384:
-		return "TLS_RSA_PSK_WITH_AES_256_GCM_SHA384"
-	case TLS_RSA_PSK_WITH_NULL_SHA:
-		return "TLS_RSA_PSK_WITH_NULL_SHA"
-	case TLS_RSA_PSK_WITH_NULL_SHA256:
-		return "TLS_RSA_PSK_WITH_NULL_SHA256"
-	case TLS_RSA_PSK_WITH_NULL_SHA384:
-		return "TLS_RSA_PSK_WITH_NULL_SHA384"
-	case TLS_RSA_PSK_WITH_RC4_128_SHA:
-		return "TLS_RSA_PSK_WITH_RC4_128_SHA"
-	case TLS_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_RSA_WITH_AES_256_CBC_SHA256:
-		return "TLS_RSA_WITH_AES_256_CBC_SHA256"
-	case TLS_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_RSA_WITH_NULL_SHA256:
-		return "TLS_RSA_WITH_NULL_SHA256"
-	default:
-		return fmt.Sprintf("SSLNullWithNullNull(%d)", e)
 	}
 }
 
@@ -10737,8 +10415,6 @@ const (
 	KSecCSStripDisallowedXattrs         SecCSFlags = 16777216
 	KSecCSUseClassicalSignature         SecCSFlags = 4194304
 	KSecCSUsePostQuantumSignature       SecCSFlags = 2097152
-	KSecCSUseSignature1                 SecCSFlags = 4194304
-	KSecCSUseSignature2                 SecCSFlags = 2097152
 )
 
 func (e SecCSFlags) String() string {
@@ -10992,6 +10668,11 @@ func (e SecExternalItemType) String() string {
 		return fmt.Sprintf("SecExternalItemType(%d)", e)
 	}
 }
+
+const (
+	// KSecNoGuest: Not a valid [SecGuestRef] object.
+	KSecNoGuest SecGuestRef = 0
+)
 
 // See: https://developer.apple.com/documentation/Security/SecItemAttr
 type SecItemAttr uint32
@@ -12007,6 +11688,13 @@ func (e SecTrustSettingsResult) String() string {
 		return fmt.Sprintf("SecTrustSettingsResult(%d)", e)
 	}
 }
+
+const (
+	// CallerSecuritySession: A value that is a placeholder for the caller’s session.
+	CallerSecuritySession SecuritySessionId = 4294967295
+	// NoSecuritySession: Not a valid session.
+	NoSecuritySession SecuritySessionId = 0
+)
 
 // See: https://developer.apple.com/documentation/Security/SessionAttributeBits
 type SessionAttributeBits uint32

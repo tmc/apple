@@ -82,8 +82,12 @@ func NewMPSNNMultiaryGradientState() MPSNNMultiaryGradientState {
 	return rv
 }
 
-// Deprecated: use NewMPSNNMultiaryGradientState instead.
-var NewMultiaryGradientState = NewMPSNNMultiaryGradientState
+// Deprecated: Use [NewMPSNNMultiaryGradientState] instead.
+//
+//go:fix inline
+func NewMultiaryGradientState() MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientState()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSNNMultiaryGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNMultiaryGradientState {
@@ -92,8 +96,12 @@ func NewMPSNNMultiaryGradientStateWithDeviceBufferSize(device metal.MTLDevice, b
 	return MPSNNMultiaryGradientStateFromID(rv)
 }
 
-// Deprecated: use NewMPSNNMultiaryGradientStateWithDeviceBufferSize instead.
-var NewMultiaryGradientStateWithDeviceBufferSize = NewMPSNNMultiaryGradientStateWithDeviceBufferSize
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithDeviceBufferSize(device, bufferSize)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSNNMultiaryGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNMultiaryGradientState {
@@ -102,8 +110,12 @@ func NewMPSNNMultiaryGradientStateWithDeviceResourceList(device metal.MTLDevice,
 	return MPSNNMultiaryGradientStateFromID(rv)
 }
 
-// Deprecated: use NewMPSNNMultiaryGradientStateWithDeviceResourceList instead.
-var NewMultiaryGradientStateWithDeviceResourceList = NewMPSNNMultiaryGradientStateWithDeviceResourceList
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithDeviceResourceList(device, resourceList)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSNNMultiaryGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNMultiaryGradientState {
@@ -112,8 +124,12 @@ func NewMPSNNMultiaryGradientStateWithDeviceTextureDescriptor(device metal.MTLDe
 	return MPSNNMultiaryGradientStateFromID(rv)
 }
 
-// Deprecated: use NewMPSNNMultiaryGradientStateWithDeviceTextureDescriptor instead.
-var NewMultiaryGradientStateWithDeviceTextureDescriptor = NewMPSNNMultiaryGradientStateWithDeviceTextureDescriptor
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithDeviceTextureDescriptor(device, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSNNMultiaryGradientStateWithResource(resource metal.MTLResource) MPSNNMultiaryGradientState {
@@ -122,8 +138,12 @@ func NewMPSNNMultiaryGradientStateWithResource(resource metal.MTLResource) MPSNN
 	return MPSNNMultiaryGradientStateFromID(rv)
 }
 
-// Deprecated: use NewMPSNNMultiaryGradientStateWithResource instead.
-var NewMultiaryGradientStateWithResource = NewMPSNNMultiaryGradientStateWithResource
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithResource] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithResource(resource metal.MTLResource) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithResource(resource)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSNNMultiaryGradientStateWithResources(resources []objectivec.IObject) MPSNNMultiaryGradientState {
@@ -132,5 +152,9 @@ func NewMPSNNMultiaryGradientStateWithResources(resources []objectivec.IObject) 
 	return MPSNNMultiaryGradientStateFromID(rv)
 }
 
-// Deprecated: use NewMPSNNMultiaryGradientStateWithResources instead.
-var NewMultiaryGradientStateWithResources = NewMPSNNMultiaryGradientStateWithResources
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithResources] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithResources(resources []objectivec.IObject) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithResources(resources)
+}

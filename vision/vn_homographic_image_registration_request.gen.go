@@ -98,8 +98,12 @@ func NewVNHomographicImageRegistrationRequest() VNHomographicImageRegistrationRe
 	return rv
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequest instead.
-var NewHomographicImageRegistrationRequest = NewVNHomographicImageRegistrationRequest
+// Deprecated: Use [NewVNHomographicImageRegistrationRequest] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequest() VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -120,8 +124,12 @@ func NewVNHomographicImageRegistrationRequestWithCompletionHandler(completionHan
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithCompletionHandler = NewVNHomographicImageRegistrationRequestWithCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithCompletionHandler(completionHandler)
+}
 
 // Creates a new request targeting a Core Graphics image.
 //
@@ -136,8 +144,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptions(cgImage 
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedCGImageOptions = NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCGImageOptions(cgImage coregraphics.CGImageRef, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptions(cgImage, options)
+}
 
 // Creates a new request targeting a Core Graphics image, executing the
 // completion handler when done.
@@ -157,8 +169,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptionsCompletio
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedCGImageOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCGImageOptionsCompletionHandler(cgImage coregraphics.CGImageRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCGImageOptionsCompletionHandler(cgImage, options, completionHandler)
+}
 
 // Creates a new request targeting a Core Graphics image of known orientation.
 //
@@ -179,8 +195,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptio
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptions = NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptions(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptions(cgImage, orientation, options)
+}
 
 // Creates a new request targeting a Core Graphics image of known orientation,
 // executing the completion handler when done.
@@ -206,8 +226,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptio
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptionsCompletionHandler(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCGImageOrientationOptionsCompletionHandler(cgImage, orientation, options, completionHandler)
+}
 
 // Creates a new request targeting a Core Image image.
 //
@@ -224,8 +248,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptions(ciImage 
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedCIImageOptions = NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCIImageOptions(ciImage *coreimage.CIImage, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptions(ciImage, options)
+}
 
 // Creates a new request targeting a Core Image image.
 //
@@ -246,8 +274,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptionsCompletio
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedCIImageOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCIImageOptionsCompletionHandler(ciImage *coreimage.CIImage, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCIImageOptionsCompletionHandler(ciImage, options, completionHandler)
+}
 
 // Creates a new request targeting a Core Image image of known orientation.
 //
@@ -269,8 +301,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptio
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptions = NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptions(ciImage *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptions(ciImage, orientation, options)
+}
 
 // Creates a new request targeting a Core Image image of known orientation,
 // executing the completion handler when done.
@@ -297,8 +333,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptio
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptionsCompletionHandler(ciImage *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCIImageOrientationOptionsCompletionHandler(ciImage, orientation, options, completionHandler)
+}
 
 // Creates a new request that targets an image in a sample buffer.
 //
@@ -315,8 +355,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptions(s
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptions = NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptions(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptions(sampleBuffer, options)
+}
 
 // Creates a new request with a completion handler that targets an image in a
 // sample buffer.
@@ -338,8 +382,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptionsCo
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOptionsCompletionHandler(sampleBuffer, options, completionHandler)
+}
 
 // Creates a new request that targets an image of a known orientation in a
 // sample buffer.
@@ -361,8 +409,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientati
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptions = NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptions(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptions(sampleBuffer, orientation, options)
+}
 
 // Creates a new request with a completion handler that targets an image of a
 // known orientation in a sample buffer.
@@ -388,8 +440,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientati
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(sampleBuffer, orientation, options, completionHandler)
+}
 
 // Creates a new request targeting an image in a pixel buffer.
 //
@@ -404,8 +460,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptions(pi
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptions = NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptions(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptions(pixelBuffer, options)
+}
 
 // Creates a new request targeting an image in a pixel buffer.
 //
@@ -424,8 +484,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptionsCom
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOptionsCompletionHandler(pixelBuffer, options, completionHandler)
+}
 
 // Creates a new request targeting an image in a pixel buffer of known
 // orientation.
@@ -447,8 +511,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientatio
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptions = NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptions(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptions(pixelBuffer, orientation, options)
+}
 
 // Creates a new request targeting an image in a pixel buffer of known
 // orientation.
@@ -474,8 +542,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientatio
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(pixelBuffer, orientation, options, completionHandler)
+}
 
 // Creates a new request targeting an image as raw data.
 //
@@ -490,8 +562,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptions(imageD
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedImageDataOptions = NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedImageDataOptions(imageData foundation.NSData, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptions(imageData, options)
+}
 
 // Creates a new request targeting an image as raw data, executing the
 // completion handler when done.
@@ -511,8 +587,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptionsComplet
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedImageDataOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedImageDataOptionsCompletionHandler(imageData foundation.NSData, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedImageDataOptionsCompletionHandler(imageData, options, completionHandler)
+}
 
 // Creates a new request targeting a raw data image of known orientation.
 //
@@ -533,8 +613,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOpt
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptions = NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptions(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptions(imageData, orientation, options)
+}
 
 // Creates a new request targeting a raw data image of known orientation,
 // executing the completion handler when done.
@@ -560,8 +644,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOpt
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptionsCompletionHandler(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedImageDataOrientationOptionsCompletionHandler(imageData, orientation, options, completionHandler)
+}
 
 // Creates a new request targeting an image at the specified URL.
 //
@@ -576,8 +664,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptions(imageUR
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedImageURLOptions = NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedImageURLOptions(imageURL foundation.NSURL, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptions(imageURL, options)
+}
 
 // Creates a new request targeting an image at the specified URL, executing
 // the completion handler when done.
@@ -597,8 +689,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptionsCompleti
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedImageURLOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedImageURLOptionsCompletionHandler(imageURL foundation.NSURL, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedImageURLOptionsCompletionHandler(imageURL, options, completionHandler)
+}
 
 // Creates a new request targeting an image of known orientation, at the
 // specified URL.
@@ -620,8 +716,12 @@ func NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOpti
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptions instead.
-var NewHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptions = NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptions
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptions] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptions(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptions(imageURL, orientation, options)
+}
 
 // Creates a new request targeting an image of known orientation, at the
 // specified URL, executing the completion handler when done.
@@ -647,5 +747,9 @@ func NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOpti
 	return VNHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptionsCompletionHandler instead.
-var NewHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptionsCompletionHandler = NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptionsCompletionHandler
+// Deprecated: Use [NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptionsCompletionHandler] instead.
+//
+//go:fix inline
+func NewHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptionsCompletionHandler(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNHomographicImageRegistrationRequest {
+	return NewVNHomographicImageRegistrationRequestWithTargetedImageURLOrientationOptionsCompletionHandler(imageURL, orientation, options, completionHandler)
+}

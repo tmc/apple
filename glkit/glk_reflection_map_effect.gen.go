@@ -113,6 +113,19 @@ func NewGLKReflectionMapEffect() GLKReflectionMapEffect {
 	return rv
 }
 
+// Prepares an effect for OpenGL ES rendering.
+//
+// # Discussion
+//
+// An effect binds a compiled shader program to the context and returns. Many
+// effects also bind data to other OpenGL state variables—see the
+// appropriate reference for each effect class.
+//
+// See: https://developer.apple.com/documentation/GLKit/GLKNamedEffect/prepareToDraw()
+func (g GLKReflectionMapEffect) PrepareToDraw() {
+	objc.Send[struct{}](g.ID, objc.Sel("prepareToDraw"))
+}
+
 // The texture map to apply in the reflection stage.
 //
 // # Discussion

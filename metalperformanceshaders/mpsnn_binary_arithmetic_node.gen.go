@@ -187,8 +187,12 @@ func NewMPSNNBinaryArithmeticNode() MPSNNBinaryArithmeticNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNBinaryArithmeticNode instead.
-var NewBinaryArithmeticNode = NewMPSNNBinaryArithmeticNode
+// Deprecated: Use [NewMPSNNBinaryArithmeticNode] instead.
+//
+//go:fix inline
+func NewBinaryArithmeticNode() MPSNNBinaryArithmeticNode {
+	return NewMPSNNBinaryArithmeticNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
 func NewMPSNNBinaryArithmeticNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNBinaryArithmeticNode {
@@ -197,8 +201,12 @@ func NewMPSNNBinaryArithmeticNodeWithLeftSourceRightSource(left IMPSNNImageNode,
 	return MPSNNBinaryArithmeticNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNBinaryArithmeticNodeWithLeftSourceRightSource instead.
-var NewBinaryArithmeticNodeWithLeftSourceRightSource = NewMPSNNBinaryArithmeticNodeWithLeftSourceRightSource
+// Deprecated: Use [NewMPSNNBinaryArithmeticNodeWithLeftSourceRightSource] instead.
+//
+//go:fix inline
+func NewBinaryArithmeticNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNBinaryArithmeticNode {
+	return NewMPSNNBinaryArithmeticNodeWithLeftSourceRightSource(left, right)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
 func NewMPSNNBinaryArithmeticNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNBinaryArithmeticNode {
@@ -207,8 +215,12 @@ func NewMPSNNBinaryArithmeticNodeWithSources(sourceNodes []MPSNNImageNode) MPSNN
 	return MPSNNBinaryArithmeticNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNBinaryArithmeticNodeWithSources instead.
-var NewBinaryArithmeticNodeWithSources = NewMPSNNBinaryArithmeticNodeWithSources
+// Deprecated: Use [NewMPSNNBinaryArithmeticNodeWithSources] instead.
+//
+//go:fix inline
+func NewBinaryArithmeticNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNBinaryArithmeticNode {
+	return NewMPSNNBinaryArithmeticNodeWithSources(sourceNodes)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
 func (b MPSNNBinaryArithmeticNode) InitWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNBinaryArithmeticNode {

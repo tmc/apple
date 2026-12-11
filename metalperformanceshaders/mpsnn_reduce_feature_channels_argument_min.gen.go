@@ -88,8 +88,12 @@ func NewMPSNNReduceFeatureChannelsArgumentMin() MPSNNReduceFeatureChannelsArgume
 	return rv
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsArgumentMin instead.
-var NewReduceFeatureChannelsArgumentMin = NewMPSNNReduceFeatureChannelsArgumentMin
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMin] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMin() MPSNNReduceFeatureChannelsArgumentMin {
+	return NewMPSNNReduceFeatureChannelsArgumentMin()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceFeatureChannelsArgumentMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsArgumentMin {
@@ -98,8 +102,12 @@ func NewMPSNNReduceFeatureChannelsArgumentMinWithCoder(aDecoder foundation.INSCo
 	return MPSNNReduceFeatureChannelsArgumentMinFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsArgumentMinWithCoder instead.
-var NewReduceFeatureChannelsArgumentMinWithCoder = NewMPSNNReduceFeatureChannelsArgumentMinWithCoder
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMinWithCoder] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsArgumentMin {
+	return NewMPSNNReduceFeatureChannelsArgumentMinWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsArgumentMin/init(coder:device:)
 func NewMPSNNReduceFeatureChannelsArgumentMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
@@ -108,8 +116,12 @@ func NewMPSNNReduceFeatureChannelsArgumentMinWithCoderDevice(aDecoder foundation
 	return MPSNNReduceFeatureChannelsArgumentMinFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsArgumentMinWithCoderDevice instead.
-var NewReduceFeatureChannelsArgumentMinWithCoderDevice = NewMPSNNReduceFeatureChannelsArgumentMinWithCoderDevice
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMinWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
+	return NewMPSNNReduceFeatureChannelsArgumentMinWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsArgumentMin/init(device:)
 func NewMPSNNReduceFeatureChannelsArgumentMinWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
@@ -118,5 +130,9 @@ func NewMPSNNReduceFeatureChannelsArgumentMinWithDevice(device metal.MTLDevice) 
 	return MPSNNReduceFeatureChannelsArgumentMinFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsArgumentMinWithDevice instead.
-var NewReduceFeatureChannelsArgumentMinWithDevice = NewMPSNNReduceFeatureChannelsArgumentMinWithDevice
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMinWithDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMinWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
+	return NewMPSNNReduceFeatureChannelsArgumentMinWithDevice(device)
+}

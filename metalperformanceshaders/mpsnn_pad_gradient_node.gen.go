@@ -92,8 +92,12 @@ func NewMPSNNPadGradientNode() MPSNNPadGradientNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNPadGradientNode instead.
-var NewPadGradientNode = NewMPSNNPadGradientNode
+// Deprecated: Use [NewMPSNNPadGradientNode] instead.
+//
+//go:fix inline
+func NewPadGradientNode() MPSNNPadGradientNode {
+	return NewMPSNNPadGradientNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPadGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func NewMPSNNPadGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNPadGradientNode {
@@ -102,8 +106,12 @@ func NewMPSNNPadGradientNodeWithSourceGradientSourceImageGradientState(sourceGra
 	return MPSNNPadGradientNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNPadGradientNodeWithSourceGradientSourceImageGradientState instead.
-var NewPadGradientNodeWithSourceGradientSourceImageGradientState = NewMPSNNPadGradientNodeWithSourceGradientSourceImageGradientState
+// Deprecated: Use [NewMPSNNPadGradientNodeWithSourceGradientSourceImageGradientState] instead.
+//
+//go:fix inline
+func NewPadGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNPadGradientNode {
+	return NewMPSNNPadGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient, sourceImage, gradientState)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPadGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func (p MPSNNPadGradientNode) InitWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNPadGradientNode {

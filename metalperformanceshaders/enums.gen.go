@@ -1019,6 +1019,19 @@ func (e MPSMatrixDecompositionStatus) String() string {
 	}
 }
 
+// Error implements the error interface for [MPSMatrixDecompositionStatus].
+func (e MPSMatrixDecompositionStatus) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [MPSMatrixDecompositionStatusSuccess], or e as a Go error otherwise.
+func (e MPSMatrixDecompositionStatus) Err() error {
+	if e == MPSMatrixDecompositionStatusSuccess {
+		return nil
+	}
+	return e
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomDistribution
 type MPSMatrixRandomDistribution uint
 

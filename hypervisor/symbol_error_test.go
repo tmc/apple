@@ -27,12 +27,15 @@ func TestMissingSymbolReturnsHVUnsupported(t *testing.T) {
 		}
 	})
 
-	t.Run("handwritten_hv_vcpu_set_simd_fp_reg", func(t *testing.T) {
-		origSym := _hVVCPUSetSIMDFPRegSym
+	t.Run("generated_hv_vcpu_set_simd_fp_reg", func(t *testing.T) {
+		origSym := _hVVCPUSetSIMDFPRegSymbol
+		origErr := _hVVCPUSetSIMDFPRegErr
 		t.Cleanup(func() {
-			_hVVCPUSetSIMDFPRegSym = origSym
+			_hVVCPUSetSIMDFPRegSymbol = origSym
+			_hVVCPUSetSIMDFPRegErr = origErr
 		})
-		_hVVCPUSetSIMDFPRegSym = 0
+		_hVVCPUSetSIMDFPRegSymbol = 0
+		_hVVCPUSetSIMDFPRegErr = nil
 
 		var zero [16]byte
 		if ret := HVVCPUSetSIMDFPReg(0, HVSIMDFPRegQ0, zero); ret != HVUnsupported {

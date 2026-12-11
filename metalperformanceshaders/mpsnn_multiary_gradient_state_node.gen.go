@@ -80,5 +80,9 @@ func NewMPSNNMultiaryGradientStateNode() MPSNNMultiaryGradientStateNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNMultiaryGradientStateNode instead.
-var NewMultiaryGradientStateNode = NewMPSNNMultiaryGradientStateNode
+// Deprecated: Use [NewMPSNNMultiaryGradientStateNode] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateNode() MPSNNMultiaryGradientStateNode {
+	return NewMPSNNMultiaryGradientStateNode()
+}

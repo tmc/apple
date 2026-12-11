@@ -121,8 +121,12 @@ func NewMPSImageMedian() MPSImageMedian {
 	return rv
 }
 
-// Deprecated: use NewMPSImageMedian instead.
-var NewImageMedian = NewMPSImageMedian
+// Deprecated: Use [NewMPSImageMedian] instead.
+//
+//go:fix inline
+func NewImageMedian() MPSImageMedian {
+	return NewMPSImageMedian()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageMedianWithCoder(aDecoder foundation.INSCoder) MPSImageMedian {
@@ -131,8 +135,12 @@ func NewMPSImageMedianWithCoder(aDecoder foundation.INSCoder) MPSImageMedian {
 	return MPSImageMedianFromID(rv)
 }
 
-// Deprecated: use NewMPSImageMedianWithCoder instead.
-var NewImageMedianWithCoder = NewMPSImageMedianWithCoder
+// Deprecated: Use [NewMPSImageMedianWithCoder] instead.
+//
+//go:fix inline
+func NewImageMedianWithCoder(aDecoder foundation.INSCoder) MPSImageMedian {
+	return NewMPSImageMedianWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageMedian/init(coder:device:)
 func NewMPSImageMedianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageMedian {
@@ -141,8 +149,12 @@ func NewMPSImageMedianWithCoderDevice(aDecoder foundation.INSCoder, device metal
 	return MPSImageMedianFromID(rv)
 }
 
-// Deprecated: use NewMPSImageMedianWithCoderDevice instead.
-var NewImageMedianWithCoderDevice = NewMPSImageMedianWithCoderDevice
+// Deprecated: Use [NewMPSImageMedianWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageMedianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageMedian {
+	return NewMPSImageMedianWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageMedianWithDevice(device metal.MTLDevice) MPSImageMedian {
@@ -151,8 +163,12 @@ func NewMPSImageMedianWithDevice(device metal.MTLDevice) MPSImageMedian {
 	return MPSImageMedianFromID(rv)
 }
 
-// Deprecated: use NewMPSImageMedianWithDevice instead.
-var NewImageMedianWithDevice = NewMPSImageMedianWithDevice
+// Deprecated: Use [NewMPSImageMedianWithDevice] instead.
+//
+//go:fix inline
+func NewImageMedianWithDevice(device metal.MTLDevice) MPSImageMedian {
+	return NewMPSImageMedianWithDevice(device)
+}
 
 // Initializes a filter for a particular kernel size and device.
 //
@@ -171,8 +187,12 @@ func NewMPSImageMedianWithDeviceKernelDiameter(device metal.MTLDevice, kernelDia
 	return MPSImageMedianFromID(rv)
 }
 
-// Deprecated: use NewMPSImageMedianWithDeviceKernelDiameter instead.
-var NewImageMedianWithDeviceKernelDiameter = NewMPSImageMedianWithDeviceKernelDiameter
+// Deprecated: Use [NewMPSImageMedianWithDeviceKernelDiameter] instead.
+//
+//go:fix inline
+func NewImageMedianWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageMedian {
+	return NewMPSImageMedianWithDeviceKernelDiameter(device, kernelDiameter)
+}
 
 // Initializes a filter for a particular kernel size and device.
 //

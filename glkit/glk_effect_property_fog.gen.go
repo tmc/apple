@@ -115,14 +115,14 @@ type IGLKEffectPropertyFog interface {
 	// Topic: Enabling Fog
 
 	// A Boolean value that indicates whether fog is applied to the fragment color.
-	Enabled() unsafe.Pointer
-	SetEnabled(value unsafe.Pointer)
+	Enabled() uint8
+	SetEnabled(value uint8)
 
 	// Topic: Choosing the Fog Mode
 
 	// The algorithm used to compute the density of the fog applied to the fragment color.
-	Mode() unsafe.Pointer
-	SetMode(value unsafe.Pointer)
+	Mode() int32
+	SetMode(value int32)
 
 	// Topic: Fog Properties
 
@@ -167,11 +167,11 @@ func NewGLKEffectPropertyFog() GLKEffectPropertyFog {
 // `GL_TRUE`.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyFog/enabled
-func (g GLKEffectPropertyFog) Enabled() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("enabled"))
+func (g GLKEffectPropertyFog) Enabled() uint8 {
+	rv := objc.Send[uint8](g.ID, objc.Sel("enabled"))
 	return rv
 }
-func (g GLKEffectPropertyFog) SetEnabled(value unsafe.Pointer) {
+func (g GLKEffectPropertyFog) SetEnabled(value uint8) {
 	objc.Send[struct{}](g.ID, objc.Sel("setEnabled:"), value)
 }
 
@@ -179,11 +179,11 @@ func (g GLKEffectPropertyFog) SetEnabled(value unsafe.Pointer) {
 // fragment color.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKEffectPropertyFog/mode
-func (g GLKEffectPropertyFog) Mode() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("mode"))
+func (g GLKEffectPropertyFog) Mode() int32 {
+	rv := objc.Send[int32](g.ID, objc.Sel("mode"))
 	return rv
 }
-func (g GLKEffectPropertyFog) SetMode(value unsafe.Pointer) {
+func (g GLKEffectPropertyFog) SetMode(value int32) {
 	objc.Send[struct{}](g.ID, objc.Sel("setMode:"), value)
 }
 

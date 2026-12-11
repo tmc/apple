@@ -2639,6 +2639,39 @@ func (e KATSGlyphInfo) String() string {
 	}
 }
 
+type KATSI int32
+
+const (
+	KATSInvalidFontAccess          KATSI = -982
+	KATSInvalidFontContainerAccess KATSI = -985
+	KATSInvalidFontFamilyAccess    KATSI = -981
+	KATSInvalidFontTableAccess     KATSI = -984
+	KATSInvalidGlyphAccess         KATSI = -986
+	KATSIterationCompleted         KATSI = -980
+	KATSIterationScopeModified     KATSI = -983
+)
+
+func (e KATSI) String() string {
+	switch e {
+	case KATSInvalidFontAccess:
+		return "KATSInvalidFontAccess"
+	case KATSInvalidFontContainerAccess:
+		return "KATSInvalidFontContainerAccess"
+	case KATSInvalidFontFamilyAccess:
+		return "KATSInvalidFontFamilyAccess"
+	case KATSInvalidFontTableAccess:
+		return "KATSInvalidFontTableAccess"
+	case KATSInvalidGlyphAccess:
+		return "KATSInvalidGlyphAccess"
+	case KATSIterationCompleted:
+		return "KATSIterationCompleted"
+	case KATSIterationScopeModified:
+		return "KATSIterationScopeModified"
+	default:
+		return fmt.Sprintf("KATSI(%d)", e)
+	}
+}
+
 type KATSItalicQDSkewConstants uint32
 
 const (
@@ -2657,39 +2690,6 @@ func (e KATSItalicQDSkewConstants) String() string {
 		return "KATSRadiansFactor"
 	default:
 		return fmt.Sprintf("KATSItalicQDSkewConstants(%d)", e)
-	}
-}
-
-type KATSIterationCompletedConstants int32
-
-const (
-	KATSInvalidFontAccess          KATSIterationCompletedConstants = -982
-	KATSInvalidFontContainerAccess KATSIterationCompletedConstants = -985
-	KATSInvalidFontFamilyAccess    KATSIterationCompletedConstants = -981
-	KATSInvalidFontTableAccess     KATSIterationCompletedConstants = -984
-	KATSInvalidGlyphAccess         KATSIterationCompletedConstants = -986
-	KATSIterationCompleted         KATSIterationCompletedConstants = -980
-	KATSIterationScopeModified     KATSIterationCompletedConstants = -983
-)
-
-func (e KATSIterationCompletedConstants) String() string {
-	switch e {
-	case KATSInvalidFontAccess:
-		return "KATSInvalidFontAccess"
-	case KATSInvalidFontContainerAccess:
-		return "KATSInvalidFontContainerAccess"
-	case KATSInvalidFontFamilyAccess:
-		return "KATSInvalidFontFamilyAccess"
-	case KATSInvalidFontTableAccess:
-		return "KATSInvalidFontTableAccess"
-	case KATSInvalidGlyphAccess:
-		return "KATSInvalidGlyphAccess"
-	case KATSIterationCompleted:
-		return "KATSIterationCompleted"
-	case KATSIterationScopeModified:
-		return "KATSIterationScopeModified"
-	default:
-		return fmt.Sprintf("KATSIterationCompletedConstants(%d)", e)
 	}
 }
 
@@ -4921,6 +4921,19 @@ func (e KPMNoErrorConstants) String() string {
 	default:
 		return fmt.Sprintf("KPMNoErrorConstants(%d)", e)
 	}
+}
+
+// Error implements the error interface for [KPMNoErrorConstants].
+func (e KPMNoErrorConstants) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KPMNoError], or e as a Go error otherwise.
+func (e KPMNoErrorConstants) Err() error {
+	if e == KPMNoError {
+		return nil
+	}
+	return e
 }
 
 type KPMPaperType uint32

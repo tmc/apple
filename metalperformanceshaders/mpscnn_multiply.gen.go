@@ -86,8 +86,12 @@ func NewMPSCNNMultiply() MPSCNNMultiply {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNMultiply instead.
-var NewCNNMultiply = NewMPSCNNMultiply
+// Deprecated: Use [NewMPSCNNMultiply] instead.
+//
+//go:fix inline
+func NewCNNMultiply() MPSCNNMultiply {
+	return NewMPSCNNMultiply()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNMultiplyWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiply {
@@ -96,8 +100,12 @@ func NewMPSCNNMultiplyWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiply {
 	return MPSCNNMultiplyFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNMultiplyWithCoder instead.
-var NewCNNMultiplyWithCoder = NewMPSCNNMultiplyWithCoder
+// Deprecated: Use [NewMPSCNNMultiplyWithCoder] instead.
+//
+//go:fix inline
+func NewCNNMultiplyWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiply {
+	return NewMPSCNNMultiplyWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
 func NewMPSCNNMultiplyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiply {
@@ -106,8 +114,12 @@ func NewMPSCNNMultiplyWithCoderDevice(aDecoder foundation.INSCoder, device metal
 	return MPSCNNMultiplyFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNMultiplyWithCoderDevice instead.
-var NewCNNMultiplyWithCoderDevice = NewMPSCNNMultiplyWithCoderDevice
+// Deprecated: Use [NewMPSCNNMultiplyWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNMultiplyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiply {
+	return NewMPSCNNMultiplyWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiply/init(device:)
 func NewMPSCNNMultiplyWithDevice(device metal.MTLDevice) MPSCNNMultiply {
@@ -116,5 +128,9 @@ func NewMPSCNNMultiplyWithDevice(device metal.MTLDevice) MPSCNNMultiply {
 	return MPSCNNMultiplyFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNMultiplyWithDevice instead.
-var NewCNNMultiplyWithDevice = NewMPSCNNMultiplyWithDevice
+// Deprecated: Use [NewMPSCNNMultiplyWithDevice] instead.
+//
+//go:fix inline
+func NewCNNMultiplyWithDevice(device metal.MTLDevice) MPSCNNMultiply {
+	return NewMPSCNNMultiplyWithDevice(device)
+}

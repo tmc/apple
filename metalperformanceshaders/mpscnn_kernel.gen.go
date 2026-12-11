@@ -105,6 +105,10 @@ func (mc MPSCNNKernelClass) Alloc() MPSCNNKernel {
 //
 // # Instance Properties
 //
+//   - [MPSCNNKernel.Offset]: The position of the destination image’s clip rectangle origin, relative to the source image.
+//   - [MPSCNNKernel.SetOffset]
+//   - [MPSCNNKernel.ClipRect]: An optional clip rectangle to use when writing data. Only the pixels in the clip rectangle will be overwritten.
+//   - [MPSCNNKernel.SetClipRect]
 //   - [MPSCNNKernel.DestinationFeatureChannelOffset]: The number of channels in the destination image to skip before writing output data.
 //   - [MPSCNNKernel.SetDestinationFeatureChannelOffset]
 //   - [MPSCNNKernel.EdgeMode]: The edge mode to use when texture reads stray off the edge of an image.
@@ -168,6 +172,10 @@ func MPSCNNKernelFromID(id objc.ID) MPSCNNKernel {
 //
 // # Instance Properties
 //
+//   - [IMPSCNNKernel.Offset]: The position of the destination image’s clip rectangle origin, relative to the source image.
+//   - [IMPSCNNKernel.SetOffset]
+//   - [IMPSCNNKernel.ClipRect]: An optional clip rectangle to use when writing data. Only the pixels in the clip rectangle will be overwritten.
+//   - [IMPSCNNKernel.SetClipRect]
 //   - [IMPSCNNKernel.DestinationFeatureChannelOffset]: The number of channels in the destination image to skip before writing output data.
 //   - [IMPSCNNKernel.SetDestinationFeatureChannelOffset]
 //   - [IMPSCNNKernel.EdgeMode]: The edge mode to use when texture reads stray off the edge of an image.
@@ -215,6 +223,12 @@ type IMPSCNNKernel interface {
 
 	// Topic: Instance Properties
 
+	// The position of the destination image’s clip rectangle origin, relative to the source image.
+	Offset() MPSOffset
+	SetOffset(value MPSOffset)
+	// An optional clip rectangle to use when writing data. Only the pixels in the clip rectangle will be overwritten.
+	ClipRect() metal.MTLRegion
+	SetClipRect(value metal.MTLRegion)
 	// The number of channels in the destination image to skip before writing output data.
 	DestinationFeatureChannelOffset() uint
 	SetDestinationFeatureChannelOffset(value uint)
@@ -279,8 +293,12 @@ func NewMPSCNNKernel() MPSCNNKernel {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNKernel instead.
-var NewCNNKernel = NewMPSCNNKernel
+// Deprecated: Use [NewMPSCNNKernel] instead.
+//
+//go:fix inline
+func NewCNNKernel() MPSCNNKernel {
+	return NewMPSCNNKernel()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNKernel {
@@ -289,8 +307,12 @@ func NewMPSCNNKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNKernel {
 	return MPSCNNKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNKernelWithCoder instead.
-var NewCNNKernelWithCoder = NewMPSCNNKernelWithCoder
+// Deprecated: Use [NewMPSCNNKernelWithCoder] instead.
+//
+//go:fix inline
+func NewCNNKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNKernel {
+	return NewMPSCNNKernelWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
 func NewMPSCNNKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNKernel {
@@ -299,8 +321,12 @@ func NewMPSCNNKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.M
 	return MPSCNNKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNKernelWithCoderDevice instead.
-var NewCNNKernelWithCoderDevice = NewMPSCNNKernelWithCoderDevice
+// Deprecated: Use [NewMPSCNNKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNKernel {
+	return NewMPSCNNKernelWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNKernelWithDevice(device metal.MTLDevice) MPSCNNKernel {
@@ -309,8 +335,12 @@ func NewMPSCNNKernelWithDevice(device metal.MTLDevice) MPSCNNKernel {
 	return MPSCNNKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNKernelWithDevice instead.
-var NewCNNKernelWithDevice = NewMPSCNNKernelWithDevice
+// Deprecated: Use [NewMPSCNNKernelWithDevice] instead.
+//
+//go:fix inline
+func NewCNNKernelWithDevice(device metal.MTLDevice) MPSCNNKernel {
+	return NewMPSCNNKernelWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/encode(commandBuffer:sourceImage:)
 func (c MPSCNNKernel) EncodeToCommandBufferSourceImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage) IMPSImage {
@@ -421,6 +451,56 @@ func (c MPSCNNKernel) TemporaryResultStateForCommandBufferSourceImageSourceState
 func (c MPSCNNKernel) TemporaryResultStateBatchForCommandBufferSourceImageSourceStatesDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage MPSImageBatch, sourceStates []foundation.NSArray, destinationImage MPSImageBatch) MPSStateBatch {
 	rv := objc.Send[MPSStateBatch](c.ID, objc.Sel("temporaryResultStateBatchForCommandBuffer:sourceImage:sourceStates:destinationImage:"), commandBuffer, sourceImage, objectivec.IObjectSliceToNSArray(sourceStates), destinationImage)
 	return MPSStateBatch(rv)
+}
+
+// The position of the destination image’s clip rectangle origin, relative
+// to the source image.
+//
+// # Discussion
+//
+// The offset is defined as the position of `clipRect.Origin()` in source
+// image coordinates. The default value is `{0,0,0}`, indicating that the top
+// left corners of the clip rectangle and the source image align.
+//
+// The value of `offset.Z()` is the index of the starting source image in
+// batch processing mode.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/offset
+func (c MPSCNNKernel) Offset() MPSOffset {
+	rv := objc.Send[MPSOffset](c.ID, objc.Sel("offset"))
+	return MPSOffset(rv)
+}
+func (c MPSCNNKernel) SetOffset(value MPSOffset) {
+	objc.Send[struct{}](c.ID, objc.Sel("setOffset:"), value)
+}
+
+// An optional clip rectangle to use when writing data. Only the pixels in the
+// clip rectangle will be overwritten.
+//
+// # Discussion
+//
+// A region that indicates which part of the destination image to overwrite.
+// If the clip rectangle does not lie completely within the destination image,
+// the intersection between the clip rectangle and the destination image
+// bounds is used instead.
+//
+// The default value is [MPSRectNoClip], indicating that the entire
+// destination image will be overwritten.
+//
+// The value of `clipRect.OriginXCUIElementTypeZ()` is the index of the
+// starting destination image in batch processing mode. The value of
+// `clipRect.SizeXCUIElementTypeDepth()` is the number of images to process in
+// batch processing mode.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/clipRect
+//
+// [MPSRectNoClip]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRectNoClip
+func (c MPSCNNKernel) ClipRect() metal.MTLRegion {
+	rv := objc.Send[metal.MTLRegion](c.ID, objc.Sel("clipRect"))
+	return metal.MTLRegion(rv)
+}
+func (c MPSCNNKernel) SetClipRect(value metal.MTLRegion) {
+	objc.Send[struct{}](c.ID, objc.Sel("setClipRect:"), value)
 }
 
 // The number of channels in the destination image to skip before writing

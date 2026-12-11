@@ -523,7 +523,7 @@ type IAUAudioUnit interface {
 	ProfileStateForCableChannel(cable uint8, channel MIDIChannelNumber) coremidi.MIDICIProfileState
 	EnableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error)
 	DisableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error)
-	SetProfileChangedBlock(value ByteByteMIDICIProfileBoolHandler)
+	SetProfileChangedBlock(value Uint8Uint8MIDICIProfileBoolHandler)
 
 	// Topic: Configuring the Device
 
@@ -597,8 +597,12 @@ func NewAUAudioUnit() AUAudioUnit {
 	return rv
 }
 
-// Deprecated: use NewAUAudioUnit instead.
-var NewAudioUnit = NewAUAudioUnit
+// Deprecated: Use [NewAUAudioUnit] instead.
+//
+//go:fix inline
+func NewAudioUnit() AUAudioUnit {
+	return NewAUAudioUnit()
+}
 
 // Synchronously initializes a new audio unit object.
 //
@@ -631,8 +635,12 @@ func NewAUAudioUnitWithComponentDescriptionError(componentDescription AudioCompo
 	return AUAudioUnitFromID(rv), nil
 }
 
-// Deprecated: use NewAUAudioUnitWithComponentDescriptionError instead.
-var NewAudioUnitWithComponentDescriptionError = NewAUAudioUnitWithComponentDescriptionError
+// Deprecated: Use [NewAUAudioUnitWithComponentDescriptionError] instead.
+//
+//go:fix inline
+func NewAudioUnitWithComponentDescriptionError(componentDescription AudioComponentDescription) (AUAudioUnit, error) {
+	return NewAUAudioUnitWithComponentDescriptionError(componentDescription)
+}
 
 // Synchronously initializes a new audio unit object.
 //
@@ -667,8 +675,12 @@ func NewAUAudioUnitWithComponentDescriptionOptionsError(componentDescription Aud
 	return AUAudioUnitFromID(rv), nil
 }
 
-// Deprecated: use NewAUAudioUnitWithComponentDescriptionOptionsError instead.
-var NewAudioUnitWithComponentDescriptionOptionsError = NewAUAudioUnitWithComponentDescriptionOptionsError
+// Deprecated: Use [NewAUAudioUnitWithComponentDescriptionOptionsError] instead.
+//
+//go:fix inline
+func NewAudioUnitWithComponentDescriptionOptionsError(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AUAudioUnit, error) {
+	return NewAUAudioUnitWithComponentDescriptionOptionsError(componentDescription, options)
+}
 
 // Synchronously initializes a new audio unit object.
 //
@@ -973,14 +985,14 @@ func (a AUAudioUnit) MessageChannelFor(channelName string) AUMessageChannel {
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/profileState(forCable:channel:)
 func (a AUAudioUnit) ProfileStateForCableChannel(cable uint8, channel MIDIChannelNumber) coremidi.MIDICIProfileState {
-	rv := objc.Send[coremidi.MIDICIProfileState](a.ID, objc.Sel("profileStateForCable:channel:"), cable, channel)
-	return coremidi.MIDICIProfileState(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("profileStateForCable:channel:"), cable, channel)
+	return coremidi.MIDICIProfileStateFromID(rv)
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/enable(_:cable:onChannel:)
 func (a AUAudioUnit) EnableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("enableProfile:cable:onChannel:error:"), unsafe.Pointer(profile), cable, channel, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](a.ID, objc.Sel("enableProfile:cable:onChannel:error:"), profile.ID, cable, channel, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -995,7 +1007,7 @@ func (a AUAudioUnit) EnableProfileCableOnChannelError(profile *coremidi.MIDICIPr
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/disableProfile(_:cable:onChannel:)
 func (a AUAudioUnit) DisableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("disableProfile:cable:onChannel:error:"), unsafe.Pointer(profile), cable, channel, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](a.ID, objc.Sel("disableProfile:cable:onChannel:error:"), profile.ID, cable, channel, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -1064,8 +1076,8 @@ func (a AUAudioUnit) StopHardware() {
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/supportedViewConfigurations(_:)
 func (a AUAudioUnit) SupportedViewConfigurations(availableViewConfigurations []objectivec.IObject) foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](a.ID, objc.Sel("supportedViewConfigurations:"), objectivec.IObjectSliceToNSArray(availableViewConfigurations))
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("supportedViewConfigurations:"), objectivec.IObjectSliceToNSArray(availableViewConfigurations))
+	return foundation.NSIndexSetFromID(rv)
 }
 
 // viewConfiguration is a [*coreaudiokit.AUAudioUnitViewConfiguration].
@@ -1094,8 +1106,8 @@ func (a AUAudioUnit) SelectViewConfiguration(viewConfiguration objectivec.IObjec
 // version 3 units with a view.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/instantiate(with:options:completionHandler:)
-func (_AUAudioUnitClass AUAudioUnitClass) InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions, completionHandler AudioComponentInstanceErrorHandler) {
-	_block2, _cleanup2 := NewAudioComponentInstanceErrorBlock(completionHandler)
+func (_AUAudioUnitClass AUAudioUnitClass) InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions, completionHandler AUAudioUnitErrorHandler) {
+	_block2, _cleanup2 := NewAUAudioUnitErrorBlock(completionHandler)
 	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_AUAudioUnitClass.class), objc.Sel("instantiateWithComponentDescription:options:completionHandler:"), componentDescription, options, _block2)
 }
@@ -1688,8 +1700,8 @@ func (a AUAudioUnit) SetChannelMap(value []foundation.NSNumber) {
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/profileChangedBlock
-func (a AUAudioUnit) SetProfileChangedBlock(value ByteByteMIDICIProfileBoolHandler) {
-	block, cleanup := NewByteByteMIDICIProfileBoolBlock(value)
+func (a AUAudioUnit) SetProfileChangedBlock(value Uint8Uint8MIDICIProfileBoolHandler) {
+	block, cleanup := NewUint8Uint8MIDICIProfileBoolBlock(value)
 	defer cleanup()
 	objc.Send[struct{}](a.ID, objc.Sel("setProfileChangedBlock:"), block)
 }
@@ -1861,19 +1873,19 @@ func (a AUAudioUnit) OsWorkgroup() os.OSWorkgroup {
 
 // InstantiateWithComponentDescriptionOptions is a synchronous wrapper around [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (ac AUAudioUnitClass) InstantiateWithComponentDescriptionOptions(ctx context.Context, componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AudioComponentInstance, error) {
+func (ac AUAudioUnitClass) InstantiateWithComponentDescriptionOptions(ctx context.Context, componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (*AUAudioUnit, error) {
 	type result struct {
-		val AudioComponentInstance
+		val *AUAudioUnit
 		err error
 	}
 	done := make(chan result, 1)
-	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription, options, func(val AudioComponentInstance, err error) {
+	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription, options, func(val *AUAudioUnit, err error) {
 		done <- result{val, err}
 	})
 	select {
 	case r := <-done:
 		return r.val, r.err
 	case <-ctx.Done():
-		return *new(AudioComponentInstance), ctx.Err()
+		return nil, ctx.Err()
 	}
 }

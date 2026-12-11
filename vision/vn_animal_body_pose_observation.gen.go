@@ -113,8 +113,12 @@ func NewVNAnimalBodyPoseObservation() VNAnimalBodyPoseObservation {
 	return rv
 }
 
-// Deprecated: use NewVNAnimalBodyPoseObservation instead.
-var NewAnimalBodyPoseObservation = NewVNAnimalBodyPoseObservation
+// Deprecated: Use [NewVNAnimalBodyPoseObservation] instead.
+//
+//go:fix inline
+func NewAnimalBodyPoseObservation() VNAnimalBodyPoseObservation {
+	return NewVNAnimalBodyPoseObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNAnimalBodyPoseObservationWithCoder(coder foundation.INSCoder) VNAnimalBodyPoseObservation {
@@ -123,8 +127,12 @@ func NewVNAnimalBodyPoseObservationWithCoder(coder foundation.INSCoder) VNAnimal
 	return VNAnimalBodyPoseObservationFromID(rv)
 }
 
-// Deprecated: use NewVNAnimalBodyPoseObservationWithCoder instead.
-var NewAnimalBodyPoseObservationWithCoder = NewVNAnimalBodyPoseObservationWithCoder
+// Deprecated: Use [NewVNAnimalBodyPoseObservationWithCoder] instead.
+//
+//go:fix inline
+func NewAnimalBodyPoseObservationWithCoder(coder foundation.INSCoder) VNAnimalBodyPoseObservation {
+	return NewVNAnimalBodyPoseObservationWithCoder(coder)
+}
 
 // Returns the point for a joint name the observation recognizes.
 //

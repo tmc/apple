@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -130,8 +131,12 @@ func NewVNGeneratePersonSegmentationRequest() VNGeneratePersonSegmentationReques
 	return rv
 }
 
-// Deprecated: use NewVNGeneratePersonSegmentationRequest instead.
-var NewGeneratePersonSegmentationRequest = NewVNGeneratePersonSegmentationRequest
+// Deprecated: Use [NewVNGeneratePersonSegmentationRequest] instead.
+//
+//go:fix inline
+func NewGeneratePersonSegmentationRequest() VNGeneratePersonSegmentationRequest {
+	return NewVNGeneratePersonSegmentationRequest()
+}
 
 // Creates a generate person segmentation request with a completion handler.
 //
@@ -146,8 +151,41 @@ func NewVNGeneratePersonSegmentationRequestWithCompletionHandler(completionHandl
 	return VNGeneratePersonSegmentationRequestFromID(rv)
 }
 
-// Deprecated: use NewVNGeneratePersonSegmentationRequestWithCompletionHandler instead.
-var NewGeneratePersonSegmentationRequestWithCompletionHandler = NewVNGeneratePersonSegmentationRequestWithCompletionHandler
+// Deprecated: Use [NewVNGeneratePersonSegmentationRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewGeneratePersonSegmentationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGeneratePersonSegmentationRequest {
+	return NewVNGeneratePersonSegmentationRequestWithCompletionHandler(completionHandler)
+}
+
+// Initializes a video-based request.
+//
+// frameAnalysisSpacing: A [CMTime] value that indicates the duration between analysis operations.
+// Increase this value to reduce the number of frames analyzed on slower
+// devices. Set this argument to [zero] to analyze all frames.
+//
+// completionHandler: A closure that’s invoked after the request has completed its processing.
+// The system invokes the completion handler on the same dispatch queue as the
+// request performs its processing.
+//
+// See: https://developer.apple.com/documentation/Vision/VNStatefulRequest/init(frameAnalysisSpacing:completionHandler:)
+//
+// [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func NewVNGeneratePersonSegmentationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNGeneratePersonSegmentationRequest {
+	_block1, _cleanup1 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup1()
+	instance := getVNGeneratePersonSegmentationRequestClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
+	return VNGeneratePersonSegmentationRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNGeneratePersonSegmentationRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewGeneratePersonSegmentationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNGeneratePersonSegmentationRequest {
+	return NewVNGeneratePersonSegmentationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
+}
 
 // Returns a list of output pixel formats that the request supports.
 //

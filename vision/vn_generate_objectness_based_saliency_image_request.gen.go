@@ -91,8 +91,12 @@ func NewVNGenerateObjectnessBasedSaliencyImageRequest() VNGenerateObjectnessBase
 	return rv
 }
 
-// Deprecated: use NewVNGenerateObjectnessBasedSaliencyImageRequest instead.
-var NewGenerateObjectnessBasedSaliencyImageRequest = NewVNGenerateObjectnessBasedSaliencyImageRequest
+// Deprecated: Use [NewVNGenerateObjectnessBasedSaliencyImageRequest] instead.
+//
+//go:fix inline
+func NewGenerateObjectnessBasedSaliencyImageRequest() VNGenerateObjectnessBasedSaliencyImageRequest {
+	return NewVNGenerateObjectnessBasedSaliencyImageRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -113,5 +117,9 @@ func NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler(compl
 	return VNGenerateObjectnessBasedSaliencyImageRequestFromID(rv)
 }
 
-// Deprecated: use NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler instead.
-var NewGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler = NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler
+// Deprecated: Use [NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateObjectnessBasedSaliencyImageRequest {
+	return NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler(completionHandler)
+}

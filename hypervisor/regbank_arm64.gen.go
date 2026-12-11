@@ -5,11 +5,9 @@
 package hypervisor
 
 import (
-	"runtime"
-	"sync"
 	"unsafe"
 
-	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 // FPState holds an arm64 vCPU's floating-point and SIMD register state.
@@ -40,10 +38,6 @@ var (
 	_regbankSetSIMDFPRegErr error
 )
 
-var hvRegbankSyscallPool = sync.Pool{
-	New: func() any { return new([4]uintptr) },
-}
-
 func init() {
 	if frameworkHandle == 0 {
 		return
@@ -52,20 +46,6 @@ func init() {
 	registerSymbol(&_regbankSetRegSym, &_regbankSetRegErr, frameworkHandle, "hv_vcpu_set_reg", "11.0")
 	registerSymbol(&_regbankGetSIMDFPRegSym, &_regbankGetSIMDFPRegErr, frameworkHandle, "hv_vcpu_get_simd_fp_reg", "11.0")
 	registerSymbol(&_regbankSetSIMDFPRegSym, &_regbankSetSIMDFPRegErr, frameworkHandle, "hv_vcpu_set_simd_fp_reg", "11.0")
-}
-
-//go:uintptrescapes
-func hvRegbankSyscall3(buf *[4]uintptr, fn, a1, a2, a3 uintptr) uintptr {
-	buf[0], buf[1], buf[2] = a1, a2, a3
-	r1, _, _ := purego.SyscallN(fn, buf[:3]...)
-	return r1
-}
-
-//go:uintptrescapes
-func hvRegbankSyscall4(buf *[4]uintptr, fn, a1, a2, a3, a4 uintptr) uintptr {
-	buf[0], buf[1], buf[2], buf[3] = a1, a2, a3, a4
-	r1, _, _ := purego.SyscallN(fn, buf[:]...)
-	return r1
 }
 
 // SaveGPRegs reads general-purpose registers X0..X30 of vcpu into regs in a
@@ -78,10 +58,7 @@ func SaveGPRegs(vcpu HVVCPU, regs *[31]uint64) HVReturn {
 	if regs == nil {
 		return HVBadArgument
 	}
-	buf := hvRegbankSyscallPool.Get().(*[4]uintptr)
-	r1 := hvRegbankSyscall3(buf, hvSaveGPRegsTrampolineABI0, _regbankGetRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(regs)))
-	runtime.KeepAlive(regs)
-	hvRegbankSyscallPool.Put(buf)
+	r1 := appleffi.Call3(hvSaveGPRegsTrampolineABI0, _regbankGetRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(regs)))
 	return HVReturn(int32(r1))
 }
 
@@ -95,10 +72,7 @@ func LoadGPRegs(vcpu HVVCPU, regs *[31]uint64) HVReturn {
 	if regs == nil {
 		return HVBadArgument
 	}
-	buf := hvRegbankSyscallPool.Get().(*[4]uintptr)
-	r1 := hvRegbankSyscall3(buf, hvLoadGPRegsTrampolineABI0, _regbankSetRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(regs)))
-	runtime.KeepAlive(regs)
-	hvRegbankSyscallPool.Put(buf)
+	r1 := appleffi.Call3(hvLoadGPRegsTrampolineABI0, _regbankSetRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(regs)))
 	return HVReturn(int32(r1))
 }
 
@@ -112,10 +86,7 @@ func SaveFPRegs(vcpu HVVCPU, state *FPState) HVReturn {
 	if state == nil {
 		return HVBadArgument
 	}
-	buf := hvRegbankSyscallPool.Get().(*[4]uintptr)
-	r1 := hvRegbankSyscall4(buf, hvSaveFPRegsTrampolineABI0, _regbankGetRegSym, _regbankGetSIMDFPRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(state)))
-	runtime.KeepAlive(state)
-	hvRegbankSyscallPool.Put(buf)
+	r1 := appleffi.Call4(hvSaveFPRegsTrampolineABI0, _regbankGetRegSym, _regbankGetSIMDFPRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(state)))
 	return HVReturn(int32(r1))
 }
 
@@ -129,9 +100,6 @@ func LoadFPRegs(vcpu HVVCPU, state *FPState) HVReturn {
 	if state == nil {
 		return HVBadArgument
 	}
-	buf := hvRegbankSyscallPool.Get().(*[4]uintptr)
-	r1 := hvRegbankSyscall4(buf, hvLoadFPRegsTrampolineABI0, _regbankSetRegSym, _regbankSetSIMDFPRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(state)))
-	runtime.KeepAlive(state)
-	hvRegbankSyscallPool.Put(buf)
+	r1 := appleffi.Call4(hvLoadFPRegsTrampolineABI0, _regbankSetRegSym, _regbankSetSIMDFPRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(state)))
 	return HVReturn(int32(r1))
 }

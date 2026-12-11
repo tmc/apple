@@ -86,8 +86,12 @@ func NewMPSCNNBinaryFullyConnectedNode() MPSCNNBinaryFullyConnectedNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNBinaryFullyConnectedNode instead.
-var NewCNNBinaryFullyConnectedNode = NewMPSCNNBinaryFullyConnectedNode
+// Deprecated: Use [NewMPSCNNBinaryFullyConnectedNode] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnectedNode() MPSCNNBinaryFullyConnectedNode {
+	return NewMPSCNNBinaryFullyConnectedNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionNode/init(source:weights:)
 func NewMPSCNNBinaryFullyConnectedNodeWithSourceWeights(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource) MPSCNNBinaryFullyConnectedNode {
@@ -96,8 +100,12 @@ func NewMPSCNNBinaryFullyConnectedNodeWithSourceWeights(sourceNode IMPSNNImageNo
 	return MPSCNNBinaryFullyConnectedNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBinaryFullyConnectedNodeWithSourceWeights instead.
-var NewCNNBinaryFullyConnectedNodeWithSourceWeights = NewMPSCNNBinaryFullyConnectedNodeWithSourceWeights
+// Deprecated: Use [NewMPSCNNBinaryFullyConnectedNodeWithSourceWeights] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnectedNodeWithSourceWeights(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource) MPSCNNBinaryFullyConnectedNode {
+	return NewMPSCNNBinaryFullyConnectedNodeWithSourceWeights(sourceNode, weights)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryFullyConnectedNode/init(source:weights:outputBiasTerms:outputScaleTerms:inputBiasTerms:inputScaleTerms:type:flags:)
 func NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnectedNode {
@@ -106,8 +114,12 @@ func NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsOutputBiasTermsOutputScal
 	return MPSCNNBinaryFullyConnectedNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags instead.
-var NewCNNBinaryFullyConnectedNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags = NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags
+// Deprecated: Use [NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnectedNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnectedNode {
+	return NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(sourceNode, weights, outputBiasTerms, outputScaleTerms, inputBiasTerms, inputScaleTerms, type_, flags)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryFullyConnectedNode/init(source:weights:scaleValue:type:flags:)
 func NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsScaleValueTypeFlags(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnectedNode {
@@ -116,5 +128,9 @@ func NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsScaleValueTypeFlags(sourc
 	return MPSCNNBinaryFullyConnectedNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsScaleValueTypeFlags instead.
-var NewCNNBinaryFullyConnectedNodeWithSourceWeightsScaleValueTypeFlags = NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsScaleValueTypeFlags
+// Deprecated: Use [NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsScaleValueTypeFlags] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnectedNodeWithSourceWeightsScaleValueTypeFlags(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnectedNode {
+	return NewMPSCNNBinaryFullyConnectedNodeWithSourceWeightsScaleValueTypeFlags(sourceNode, weights, scaleValue, type_, flags)
+}

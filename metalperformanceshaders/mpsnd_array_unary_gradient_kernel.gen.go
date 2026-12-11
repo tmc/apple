@@ -97,8 +97,12 @@ func NewMPSNDArrayUnaryGradientKernel() MPSNDArrayUnaryGradientKernel {
 	return rv
 }
 
-// Deprecated: use NewMPSNDArrayUnaryGradientKernel instead.
-var NewNDArrayUnaryGradientKernel = NewMPSNDArrayUnaryGradientKernel
+// Deprecated: Use [NewMPSNDArrayUnaryGradientKernel] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryGradientKernel() MPSNDArrayUnaryGradientKernel {
+	return NewMPSNDArrayUnaryGradientKernel()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayUnaryGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayUnaryGradientKernel {
@@ -107,8 +111,12 @@ func NewMPSNDArrayUnaryGradientKernelWithCoder(aDecoder foundation.INSCoder) MPS
 	return MPSNDArrayUnaryGradientKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayUnaryGradientKernelWithCoder instead.
-var NewNDArrayUnaryGradientKernelWithCoder = NewMPSNDArrayUnaryGradientKernelWithCoder
+// Deprecated: Use [NewMPSNDArrayUnaryGradientKernelWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayUnaryGradientKernel {
+	return NewMPSNDArrayUnaryGradientKernelWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryGradientKernel/init(coder:device:)
 func NewMPSNDArrayUnaryGradientKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayUnaryGradientKernel {
@@ -117,8 +125,12 @@ func NewMPSNDArrayUnaryGradientKernelWithCoderDevice(coder foundation.INSCoder, 
 	return MPSNDArrayUnaryGradientKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayUnaryGradientKernelWithCoderDevice instead.
-var NewNDArrayUnaryGradientKernelWithCoderDevice = NewMPSNDArrayUnaryGradientKernelWithCoderDevice
+// Deprecated: Use [NewMPSNDArrayUnaryGradientKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryGradientKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayUnaryGradientKernel {
+	return NewMPSNDArrayUnaryGradientKernelWithCoderDevice(coder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryGradientKernel/init(device:)
 func NewMPSNDArrayUnaryGradientKernelWithDevice(device metal.MTLDevice) MPSNDArrayUnaryGradientKernel {
@@ -127,8 +139,12 @@ func NewMPSNDArrayUnaryGradientKernelWithDevice(device metal.MTLDevice) MPSNDArr
 	return MPSNDArrayUnaryGradientKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayUnaryGradientKernelWithDevice instead.
-var NewNDArrayUnaryGradientKernelWithDevice = NewMPSNDArrayUnaryGradientKernelWithDevice
+// Deprecated: Use [NewMPSNDArrayUnaryGradientKernelWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryGradientKernelWithDevice(device metal.MTLDevice) MPSNDArrayUnaryGradientKernel {
+	return NewMPSNDArrayUnaryGradientKernelWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryBase/init(device:sourceCount:)
 func NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayUnaryGradientKernel {
@@ -137,8 +153,12 @@ func NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCount(device metal.MTLDevic
 	return MPSNDArrayUnaryGradientKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCount instead.
-var NewNDArrayUnaryGradientKernelWithDeviceSourceCount = NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCount
+// Deprecated: Use [NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryGradientKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayUnaryGradientKernel {
+	return NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCount(device, count)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryGradientKernel/init(device:sourceCount:sourceGradientIndex:)
 func NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayUnaryGradientKernel {
@@ -147,8 +167,12 @@ func NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCountSourceGradientIndex(de
 	return MPSNDArrayUnaryGradientKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCountSourceGradientIndex instead.
-var NewNDArrayUnaryGradientKernelWithDeviceSourceCountSourceGradientIndex = NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCountSourceGradientIndex
+// Deprecated: Use [NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCountSourceGradientIndex] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryGradientKernelWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayUnaryGradientKernel {
+	return NewMPSNDArrayUnaryGradientKernelWithDeviceSourceCountSourceGradientIndex(device, count, sourceGradientIndex)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryGradientKernel/encode(to:sourceArray:sourceGradient:gradientState:)
 func (n MPSNDArrayUnaryGradientKernel) EncodeToCommandBufferSourceArraySourceGradientGradientState(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, gradient IMPSNDArray, state IMPSState) IMPSNDArray {

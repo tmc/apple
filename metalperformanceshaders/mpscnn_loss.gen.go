@@ -154,8 +154,12 @@ func NewMPSCNNLoss() MPSCNNLoss {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNLoss instead.
-var NewCNNLoss = NewMPSCNNLoss
+// Deprecated: Use [NewMPSCNNLoss] instead.
+//
+//go:fix inline
+func NewCNNLoss() MPSCNNLoss {
+	return NewMPSCNNLoss()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNLossWithCoder(aDecoder foundation.INSCoder) MPSCNNLoss {
@@ -164,8 +168,12 @@ func NewMPSCNNLossWithCoder(aDecoder foundation.INSCoder) MPSCNNLoss {
 	return MPSCNNLossFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLossWithCoder instead.
-var NewCNNLossWithCoder = NewMPSCNNLossWithCoder
+// Deprecated: Use [NewMPSCNNLossWithCoder] instead.
+//
+//go:fix inline
+func NewCNNLossWithCoder(aDecoder foundation.INSCoder) MPSCNNLoss {
+	return NewMPSCNNLossWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLoss/init(coder:device:)
 func NewMPSCNNLossWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLoss {
@@ -174,8 +182,12 @@ func NewMPSCNNLossWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTL
 	return MPSCNNLossFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLossWithCoderDevice instead.
-var NewCNNLossWithCoderDevice = NewMPSCNNLossWithCoderDevice
+// Deprecated: Use [NewMPSCNNLossWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNLossWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLoss {
+	return NewMPSCNNLossWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNLossWithDevice(device metal.MTLDevice) MPSCNNLoss {
@@ -184,8 +196,12 @@ func NewMPSCNNLossWithDevice(device metal.MTLDevice) MPSCNNLoss {
 	return MPSCNNLossFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLossWithDevice instead.
-var NewCNNLossWithDevice = NewMPSCNNLossWithDevice
+// Deprecated: Use [NewMPSCNNLossWithDevice] instead.
+//
+//go:fix inline
+func NewCNNLossWithDevice(device metal.MTLDevice) MPSCNNLoss {
+	return NewMPSCNNLossWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLoss/init(device:lossDescriptor:)
 func NewMPSCNNLossWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNLossDescriptor) MPSCNNLoss {
@@ -194,8 +210,12 @@ func NewMPSCNNLossWithDeviceLossDescriptor(device metal.MTLDevice, lossDescripto
 	return MPSCNNLossFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLossWithDeviceLossDescriptor instead.
-var NewCNNLossWithDeviceLossDescriptor = NewMPSCNNLossWithDeviceLossDescriptor
+// Deprecated: Use [NewMPSCNNLossWithDeviceLossDescriptor] instead.
+//
+//go:fix inline
+func NewCNNLossWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNLossDescriptor) MPSCNNLoss {
+	return NewMPSCNNLossWithDeviceLossDescriptor(device, lossDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLoss/init(device:lossDescriptor:)
 func (c MPSCNNLoss) InitWithDeviceLossDescriptor(device metal.MTLDevice, lossDescriptor IMPSCNNLossDescriptor) MPSCNNLoss {

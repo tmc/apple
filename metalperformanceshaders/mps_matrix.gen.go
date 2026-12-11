@@ -186,8 +186,12 @@ func NewMPSMatrix() MPSMatrix {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrix instead.
-var NewMatrix = NewMPSMatrix
+// Deprecated: Use [NewMPSMatrix] instead.
+//
+//go:fix inline
+func NewMatrix() MPSMatrix {
+	return NewMPSMatrix()
+}
 
 // Initializes a matrix with a buffer.
 //
@@ -217,8 +221,12 @@ func NewMPSMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSMat
 	return MPSMatrixFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixWithBufferDescriptor instead.
-var NewMatrixWithBufferDescriptor = NewMPSMatrixWithBufferDescriptor
+// Deprecated: Use [NewMPSMatrixWithBufferDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSMatrixDescriptor) MPSMatrix {
+	return NewMPSMatrixWithBufferDescriptor(buffer, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(buffer:offset:descriptor:)
 func NewMPSMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSMatrix {
@@ -227,8 +235,12 @@ func NewMPSMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint,
 	return MPSMatrixFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixWithBufferOffsetDescriptor instead.
-var NewMatrixWithBufferOffsetDescriptor = NewMPSMatrixWithBufferOffsetDescriptor
+// Deprecated: Use [NewMPSMatrixWithBufferOffsetDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSMatrix {
+	return NewMPSMatrixWithBufferOffsetDescriptor(buffer, offset, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(device:descriptor:)
 func NewMPSMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSMatrix {
@@ -237,8 +249,12 @@ func NewMPSMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMat
 	return MPSMatrixFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixWithDeviceDescriptor instead.
-var NewMatrixWithDeviceDescriptor = NewMPSMatrixWithDeviceDescriptor
+// Deprecated: Use [NewMPSMatrixWithDeviceDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSMatrix {
+	return NewMPSMatrixWithDeviceDescriptor(device, descriptor)
+}
 
 // Initializes a matrix with a buffer.
 //

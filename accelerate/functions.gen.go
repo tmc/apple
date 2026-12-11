@@ -150,9 +150,48 @@ type complex64ABI struct {
 	Real float32
 	Imag float32
 }
+
+var (
+	_ [unsafe.Sizeof(complex64(0)) - unsafe.Sizeof(complex64ABI{})]byte
+	_ [unsafe.Sizeof(complex64ABI{}) - unsafe.Sizeof(complex64(0))]byte
+	_ [unsafe.Alignof(complex64(0)) - unsafe.Alignof(complex64ABI{})]byte
+	_ [unsafe.Alignof(complex64ABI{}) - unsafe.Alignof(complex64(0))]byte
+	_ = func() struct{} {
+		v := complex(float32(1), float32(2))
+		got := *(*complex64ABI)(unsafe.Pointer(&v))
+		if got.Real != 1 || got.Imag != 2 {
+			panic("complex64 ABI layout is not real then imaginary")
+		}
+		return struct{}{}
+	}()
+)
+
+func complex64ABIPointer(p *complex64) *complex64ABI {
+	return (*complex64ABI)(unsafe.Pointer(p))
+}
+
 type complex128ABI struct {
 	Real float64
 	Imag float64
+}
+
+var (
+	_ [unsafe.Sizeof(complex128(0)) - unsafe.Sizeof(complex128ABI{})]byte
+	_ [unsafe.Sizeof(complex128ABI{}) - unsafe.Sizeof(complex128(0))]byte
+	_ [unsafe.Alignof(complex128(0)) - unsafe.Alignof(complex128ABI{})]byte
+	_ [unsafe.Alignof(complex128ABI{}) - unsafe.Alignof(complex128(0))]byte
+	_ = func() struct{} {
+		v := complex(1.0, 2.0)
+		got := *(*complex128ABI)(unsafe.Pointer(&v))
+		if got.Real != 1 || got.Imag != 2 {
+			panic("complex128 ABI layout is not real then imaginary")
+		}
+		return struct{}{}
+	}()
+)
+
+func complex128ABIPointer(p *complex128) *complex128ABI {
+	return (*complex128ABI)(unsafe.Pointer(p))
 }
 
 func ffiBoolToUintptr(b bool) uintptr {
@@ -4253,6 +4292,8 @@ func TrySetBLASParamErrorProc(__ErrorProc BLASParamErrorProc) error {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/SetBLASParamErrorProc
 func SetBLASParamErrorProc(__ErrorProc BLASParamErrorProc) {
 	if callErr := TrySetBLASParamErrorProc(__ErrorProc); callErr != nil {
@@ -4279,6 +4320,8 @@ func TryAppleblas_dgeadd(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS
 // use [TryAppleblas_dgeadd] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/appleblas_dgeadd(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Appleblas_dgeadd(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRANSPOSE, M int, N int, ALPHA float64, A []float64, LDA int, BETA float64, B []float64, LDB int, C []float64, LDC int) {
@@ -4307,6 +4350,8 @@ func TryAppleblas_sgeadd(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/appleblas_sgeadd(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Appleblas_sgeadd(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRANSPOSE, M int, N int, ALPHA float32, A []float32, LDA int, BETA float32, B []float32, LDB int, C []float32, LDC int) {
 	if callErr := TryAppleblas_sgeadd(ORDER, TRANSA, TRANSB, M, N, ALPHA, A, LDA, BETA, B, LDB, C, LDC); callErr != nil {
@@ -4333,6 +4378,8 @@ func TryCatlas_caxpby(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, B
 // use [TryCatlas_caxpby] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/catlas_caxpby(_:_:_:_:_:_:_:)
 func Catlas_caxpby(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
@@ -4361,6 +4408,8 @@ func TryCatlas_cset(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int) err
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/catlas_cset(_:_:_:_:)
 func Catlas_cset(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int) {
 	if callErr := TryCatlas_cset(N, ALPHA, X, INCX); callErr != nil {
@@ -4387,6 +4436,8 @@ func TryCatlas_daxpby(N int, ALPHA float64, X []float64, INCX int, BETA float64,
 // use [TryCatlas_daxpby] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/catlas_daxpby(_:_:_:_:_:_:_:)
 func Catlas_daxpby(N int, ALPHA float64, X []float64, INCX int, BETA float64, Y []float64, INCY int) {
@@ -4415,6 +4466,8 @@ func TryCatlas_dset(N int, ALPHA float64, X []float64, INCX int) error {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/catlas_dset(_:_:_:_:)
 func Catlas_dset(N int, ALPHA float64, X []float64, INCX int) {
 	if callErr := TryCatlas_dset(N, ALPHA, X, INCX); callErr != nil {
@@ -4441,6 +4494,8 @@ func TryCatlas_saxpby(N int, ALPHA float32, X []float32, INCX int, BETA float32,
 // use [TryCatlas_saxpby] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/catlas_saxpby(_:_:_:_:_:_:_:)
 func Catlas_saxpby(N int, ALPHA float32, X []float32, INCX int, BETA float32, Y []float32, INCY int) {
@@ -4469,6 +4524,8 @@ func TryCatlas_sset(N int, ALPHA float32, X []float32, INCX int) error {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/catlas_sset(_:_:_:_:)
 func Catlas_sset(N int, ALPHA float32, X []float32, INCX int) {
 	if callErr := TryCatlas_sset(N, ALPHA, X, INCX); callErr != nil {
@@ -4495,6 +4552,8 @@ func TryCatlas_zaxpby(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, B
 // use [TryCatlas_zaxpby] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/catlas_zaxpby(_:_:_:_:_:_:_:)
 func Catlas_zaxpby(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
@@ -4523,6 +4582,8 @@ func TryCatlas_zset(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int) err
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/catlas_zset(_:_:_:_:)
 func Catlas_zset(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int) {
 	if callErr := TryCatlas_zset(N, ALPHA, X, INCX); callErr != nil {
@@ -4549,6 +4610,8 @@ func TryCblas_caxpy(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y u
 // use [TryCblas_caxpy] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_caxpy(_:_:_:_:_:_:)
 func Cblas_caxpy(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int) {
@@ -4577,6 +4640,8 @@ func TryCblas_ccopy(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY in
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ccopy(_:_:_:_:_:)
 func Cblas_ccopy(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_ccopy(N, X, INCX, Y, INCY); callErr != nil {
@@ -4604,6 +4669,8 @@ func TryCblas_cdotc_sub(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INC
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cdotc_sub(_:_:_:_:_:_:)
 func Cblas_cdotc_sub(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, DOTC unsafe.Pointer) {
 	if callErr := TryCblas_cdotc_sub(N, X, INCX, Y, INCY, DOTC); callErr != nil {
@@ -4630,6 +4697,8 @@ func TryCblas_cdotu_sub(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INC
 // use [TryCblas_cdotu_sub] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cdotu_sub(_:_:_:_:_:_:)
 func Cblas_cdotu_sub(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, DOTU unsafe.Pointer) {
@@ -4690,6 +4759,8 @@ func TryCblas_cgbmv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, KL 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cgbmv(_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_cgbmv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, KL int, KU int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_cgbmv(ORDER, TRANSA, M, N, KL, KU, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -4749,6 +4820,8 @@ func TryCblas_cgemm(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRAN
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cgemm(_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_cgemm(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRANSPOSE, M int, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_cgemm(ORDER, TRANSA, TRANSB, M, N, K, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -4806,6 +4879,8 @@ func TryCblas_cgemv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, ALP
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cgemv(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_cgemv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_cgemv(ORDER, TRANSA, M, N, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -4858,6 +4933,8 @@ func TryCblas_cgerc(ORDER CBLAS_ORDER, M int, N int, ALPHA unsafe.Pointer, X uns
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cgerc(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_cgerc(ORDER CBLAS_ORDER, M int, N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, A unsafe.Pointer, LDA int) {
 	if callErr := TryCblas_cgerc(ORDER, M, N, ALPHA, X, INCX, Y, INCY, A, LDA); callErr != nil {
@@ -4909,6 +4986,8 @@ func TryCblas_cgeru(ORDER CBLAS_ORDER, M int, N int, ALPHA unsafe.Pointer, X uns
 // use [TryCblas_cgeru] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cgeru(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_cgeru(ORDER CBLAS_ORDER, M int, N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, A unsafe.Pointer, LDA int) {
@@ -4966,6 +5045,8 @@ func TryCblas_chbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, K int, ALPHA unsa
 // use [TryCblas_chbmv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_chbmv(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_chbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
@@ -5025,6 +5106,8 @@ func TryCblas_chemm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_chemm(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_chemm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_chemm(ORDER, SIDE, UPLO, M, N, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -5081,6 +5164,8 @@ func TryCblas_chemv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Poin
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_chemv(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_chemv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_chemv(ORDER, UPLO, N, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -5124,6 +5209,8 @@ func TryCblas_cher(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X u
 // use [TryCblas_cher] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cher(_:_:_:_:_:_:_:_:)
 func Cblas_cher(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X unsafe.Pointer, INCX int, A unsafe.Pointer, LDA int) {
@@ -5176,6 +5263,8 @@ func TryCblas_cher2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Poin
 // use [TryCblas_cher2] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cher2(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_cher2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, A unsafe.Pointer, LDA int) {
@@ -5232,6 +5321,8 @@ func TryCblas_cher2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cher2k(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_cher2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA float32, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_cher2k(ORDER, UPLO, TRANS, N, K, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -5278,6 +5369,8 @@ func TryCblas_cherk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N
 // use [TryCblas_cherk] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cherk(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_cherk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA float32, A unsafe.Pointer, LDA int, BETA float32, C unsafe.Pointer, LDC int) {
@@ -5334,6 +5427,8 @@ func TryCblas_chpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Poin
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_chpmv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_chpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer, AP unsafe.Pointer, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_chpmv(ORDER, UPLO, N, ALPHA, AP, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -5376,6 +5471,8 @@ func TryCblas_chpr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X u
 // use [TryCblas_chpr] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_chpr(_:_:_:_:_:_:_:)
 func Cblas_chpr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X unsafe.Pointer, INCX int, A unsafe.Pointer) {
@@ -5428,6 +5525,8 @@ func TryCblas_chpr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Poin
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_chpr2(_:_:_:_:_:_:_:_:_:)
 func Cblas_chpr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, AP unsafe.Pointer) {
 	if callErr := TryCblas_chpr2(ORDER, UPLO, N, ALPHA, X, INCX, Y, INCY, AP); callErr != nil {
@@ -5435,16 +5534,16 @@ func Cblas_chpr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer
 	}
 }
 
-var _cblas_crotg func(A unsafe.Pointer, B unsafe.Pointer, C *float32, S unsafe.Pointer)
+var _cblas_crotgSymbol uintptr
 var _cblas_crotgErr error
 
 // TryCblas_crotg is like [Cblas_crotg] but returns an error
 // instead of panicking if cblas_crotg is unavailable at run time.
-func TryCblas_crotg(A unsafe.Pointer, B unsafe.Pointer, C []float32, S unsafe.Pointer) error {
-	if _cblas_crotg == nil {
+func TryCblas_crotg(A unsafe.Pointer, B unsafe.Pointer, C unsafe.Pointer, S unsafe.Pointer) error {
+	if _cblas_crotgSymbol == 0 {
 		return symbolCallError("cblas_crotg", "13.3", _cblas_crotgErr)
 	}
-	_cblas_crotg(A, B, unsafe.SliceData(C), S)
+	appleffi.Call4(_cblas_crotgSymbol, uintptr(A), uintptr(B), uintptr(C), uintptr(S))
 	return nil
 }
 
@@ -5455,8 +5554,10 @@ func TryCblas_crotg(A unsafe.Pointer, B unsafe.Pointer, C []float32, S unsafe.Po
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_crotg(_:_:_:_:)
-func Cblas_crotg(A unsafe.Pointer, B unsafe.Pointer, C []float32, S unsafe.Pointer) {
+func Cblas_crotg(A unsafe.Pointer, B unsafe.Pointer, C unsafe.Pointer, S unsafe.Pointer) {
 	if callErr := TryCblas_crotg(A, B, C, S); callErr != nil {
 		panic(callErr)
 	}
@@ -5481,6 +5582,8 @@ func TryCblas_cscal(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int) err
 // use [TryCblas_cscal] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cscal(_:_:_:_:)
 func Cblas_cscal(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int) {
@@ -5525,6 +5628,8 @@ func TryCblas_csrot(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY in
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_csrot(_:_:_:_:_:_:_:)
 func Cblas_csrot(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, C float32, S float32) {
 	if callErr := TryCblas_csrot(N, X, INCX, Y, INCY, C, S); callErr != nil {
@@ -5562,6 +5667,8 @@ func TryCblas_csscal(N int, ALPHA float32, X unsafe.Pointer, INCX int) error {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_csscal(_:_:_:_:)
 func Cblas_csscal(N int, ALPHA float32, X unsafe.Pointer, INCX int) {
 	if callErr := TryCblas_csscal(N, ALPHA, X, INCX); callErr != nil {
@@ -5588,6 +5695,8 @@ func TryCblas_cswap(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY in
 // use [TryCblas_cswap] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_cswap(_:_:_:_:_:)
 func Cblas_cswap(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int) {
@@ -5647,6 +5756,8 @@ func TryCblas_csymm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_csymm(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_csymm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_csymm(ORDER, SIDE, UPLO, M, N, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -5705,6 +5816,8 @@ func TryCblas_csyr2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_csyr2k(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_csyr2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_csyr2k(ORDER, UPLO, TRANS, N, K, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -5758,6 +5871,8 @@ func TryCblas_csyrk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_csyrk(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_csyrk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_csyrk(ORDER, UPLO, TRANS, N, K, ALPHA, A, LDA, BETA, C, LDC); callErr != nil {
@@ -5803,6 +5918,8 @@ func TryCblas_ctbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_ctbmv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ctbmv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ctbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, K int, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int) {
@@ -5850,6 +5967,8 @@ func TryCblas_ctbsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ctbsv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ctbsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, K int, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int) {
 	if callErr := TryCblas_ctbsv(ORDER, UPLO, TRANSA, DIAG, N, K, A, LDA, X, INCX); callErr != nil {
@@ -5877,6 +5996,8 @@ func TryCblas_ctpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ctpmv(_:_:_:_:_:_:_:_:)
 func Cblas_ctpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, AP unsafe.Pointer, X unsafe.Pointer, INCX int) {
 	if callErr := TryCblas_ctpmv(ORDER, UPLO, TRANSA, DIAG, N, AP, X, INCX); callErr != nil {
@@ -5903,6 +6024,8 @@ func TryCblas_ctpsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_ctpsv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ctpsv(_:_:_:_:_:_:_:_:)
 func Cblas_ctpsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, AP unsafe.Pointer, X unsafe.Pointer, INCX int) {
@@ -5955,6 +6078,8 @@ func TryCblas_ctrmm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ctrmm(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ctrmm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int) {
 	if callErr := TryCblas_ctrmm(ORDER, SIDE, UPLO, TRANSA, DIAG, M, N, ALPHA, A, LDA, B, LDB); callErr != nil {
@@ -5999,6 +6124,8 @@ func TryCblas_ctrmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_ctrmv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ctrmv(_:_:_:_:_:_:_:_:_:)
 func Cblas_ctrmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int) {
@@ -6051,6 +6178,8 @@ func TryCblas_ctrsm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ctrsm(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ctrsm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int) {
 	if callErr := TryCblas_ctrsm(ORDER, SIDE, UPLO, TRANSA, DIAG, M, N, ALPHA, A, LDA, B, LDB); callErr != nil {
@@ -6096,6 +6225,8 @@ func TryCblas_ctrsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ctrsv(_:_:_:_:_:_:_:_:_:)
 func Cblas_ctrsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int) {
 	if callErr := TryCblas_ctrsv(ORDER, UPLO, TRANSA, DIAG, N, A, LDA, X, INCX); callErr != nil {
@@ -6121,6 +6252,8 @@ func TryCblas_dasum(N int, X []float64, INCX int) (float64, error) {
 // use [TryCblas_dasum] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dasum(_:_:_:)
 func Cblas_dasum(N int, X []float64, INCX int) float64 {
@@ -6151,6 +6284,8 @@ func TryCblas_daxpy(N int, ALPHA float64, X []float64, INCX int, Y []float64, IN
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_daxpy(_:_:_:_:_:_:)
 func Cblas_daxpy(N int, ALPHA float64, X []float64, INCX int, Y []float64, INCY int) {
 	if callErr := TryCblas_daxpy(N, ALPHA, X, INCX, Y, INCY); callErr != nil {
@@ -6178,6 +6313,8 @@ func TryCblas_dcopy(N int, X []float64, INCX int, Y []float64, INCY int) error {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dcopy(_:_:_:_:_:)
 func Cblas_dcopy(N int, X []float64, INCX int, Y []float64, INCY int) {
 	if callErr := TryCblas_dcopy(N, X, INCX, Y, INCY); callErr != nil {
@@ -6203,6 +6340,8 @@ func TryCblas_ddot(N int, X []float64, INCX int, Y []float64, INCY int) (float64
 // use [TryCblas_ddot] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ddot(_:_:_:_:_:)
 func Cblas_ddot(N int, X []float64, INCX int, Y []float64, INCY int) float64 {
@@ -6233,6 +6372,8 @@ func TryCblas_dgbmv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, KL 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dgbmv(_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dgbmv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, KL int, KU int, ALPHA float64, A []float64, LDA int, X []float64, INCX int, BETA float64, Y []float64, INCY int) {
 	if callErr := TryCblas_dgbmv(ORDER, TRANSA, M, N, KL, KU, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -6259,6 +6400,8 @@ func TryCblas_dgemm(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRAN
 // use [TryCblas_dgemm] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dgemm(_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dgemm(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRANSPOSE, M int, N int, K int, ALPHA float64, A []float64, LDA int, B []float64, LDB int, BETA float64, C []float64, LDC int) {
@@ -6287,6 +6430,8 @@ func TryCblas_dgemv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, ALP
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dgemv(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dgemv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, ALPHA float64, A []float64, LDA int, X []float64, INCX int, BETA float64, Y []float64, INCY int) {
 	if callErr := TryCblas_dgemv(ORDER, TRANSA, M, N, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -6314,6 +6459,8 @@ func TryCblas_dger(ORDER CBLAS_ORDER, M int, N int, ALPHA float64, X []float64, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dger(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dger(ORDER CBLAS_ORDER, M int, N int, ALPHA float64, X []float64, INCX int, Y []float64, INCY int, A []float64, LDA int) {
 	if callErr := TryCblas_dger(ORDER, M, N, ALPHA, X, INCX, Y, INCY, A, LDA); callErr != nil {
@@ -6339,6 +6486,8 @@ func TryCblas_dnrm2(N int, X []float64, INCX int) (float64, error) {
 // use [TryCblas_dnrm2] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dnrm2(_:_:_:)
 func Cblas_dnrm2(N int, X []float64, INCX int) float64 {
@@ -6369,6 +6518,8 @@ func TryCblas_drot(N int, X []float64, INCX int, Y []float64, INCY int, C float6
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_drot(_:_:_:_:_:_:_:)
 func Cblas_drot(N int, X []float64, INCX int, Y []float64, INCY int, C float64, S float64) {
 	if callErr := TryCblas_drot(N, X, INCX, Y, INCY, C, S); callErr != nil {
@@ -6395,6 +6546,8 @@ func TryCblas_drotg(A []float64, B []float64, C []float64, S []float64) error {
 // use [TryCblas_drotg] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_drotg(_:_:_:_:)
 func Cblas_drotg(A []float64, B []float64, C []float64, S []float64) {
@@ -6423,6 +6576,8 @@ func TryCblas_drotm(N int, X []float64, INCX int, Y []float64, INCY int, P []flo
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_drotm(_:_:_:_:_:_:)
 func Cblas_drotm(N int, X []float64, INCX int, Y []float64, INCY int, P []float64) {
 	if callErr := TryCblas_drotm(N, X, INCX, Y, INCY, P); callErr != nil {
@@ -6449,6 +6604,8 @@ func TryCblas_drotmg(D1 []float64, D2 []float64, B1 []float64, B2 float64, P []f
 // use [TryCblas_drotmg] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_drotmg(_:_:_:_:_:)
 func Cblas_drotmg(D1 []float64, D2 []float64, B1 []float64, B2 float64, P []float64) {
@@ -6477,6 +6634,8 @@ func TryCblas_dsbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, K int, ALPHA floa
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dsbmv(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dsbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, K int, ALPHA float64, A []float64, LDA int, X []float64, INCX int, BETA float64, Y []float64, INCY int) {
 	if callErr := TryCblas_dsbmv(ORDER, UPLO, N, K, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -6504,6 +6663,8 @@ func TryCblas_dscal(N int, ALPHA float64, X []float64, INCX int) error {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dscal(_:_:_:_:)
 func Cblas_dscal(N int, ALPHA float64, X []float64, INCX int) {
 	if callErr := TryCblas_dscal(N, ALPHA, X, INCX); callErr != nil {
@@ -6529,6 +6690,8 @@ func TryCblas_dsdot(N int, X []float32, INCX int, Y []float32, INCY int) (float6
 // use [TryCblas_dsdot] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dsdot(_:_:_:_:_:)
 func Cblas_dsdot(N int, X []float32, INCX int, Y []float32, INCY int) float64 {
@@ -6559,6 +6722,8 @@ func TryCblas_dspmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, AP
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dspmv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dspmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, AP []float64, X []float64, INCX int, BETA float64, Y []float64, INCY int) {
 	if callErr := TryCblas_dspmv(ORDER, UPLO, N, ALPHA, AP, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -6585,6 +6750,8 @@ func TryCblas_dspr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X [
 // use [TryCblas_dspr] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dspr(_:_:_:_:_:_:_:)
 func Cblas_dspr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X []float64, INCX int, AP []float64) {
@@ -6613,6 +6780,8 @@ func TryCblas_dspr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dspr2(_:_:_:_:_:_:_:_:_:)
 func Cblas_dspr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X []float64, INCX int, Y []float64, INCY int, A []float64) {
 	if callErr := TryCblas_dspr2(ORDER, UPLO, N, ALPHA, X, INCX, Y, INCY, A); callErr != nil {
@@ -6639,6 +6808,8 @@ func TryCblas_dswap(N int, X []float64, INCX int, Y []float64, INCY int) error {
 // use [TryCblas_dswap] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dswap(_:_:_:_:_:)
 func Cblas_dswap(N int, X []float64, INCX int, Y []float64, INCY int) {
@@ -6667,6 +6838,8 @@ func TryCblas_dsymm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dsymm(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dsymm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, N int, ALPHA float64, A []float64, LDA int, B []float64, LDB int, BETA float64, C []float64, LDC int) {
 	if callErr := TryCblas_dsymm(ORDER, SIDE, UPLO, M, N, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -6693,6 +6866,8 @@ func TryCblas_dsymv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, A 
 // use [TryCblas_dsymv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dsymv(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dsymv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, A []float64, LDA int, X []float64, INCX int, BETA float64, Y []float64, INCY int) {
@@ -6721,6 +6896,8 @@ func TryCblas_dsyr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X [
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dsyr(_:_:_:_:_:_:_:_:)
 func Cblas_dsyr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X []float64, INCX int, A []float64, LDA int) {
 	if callErr := TryCblas_dsyr(ORDER, UPLO, N, ALPHA, X, INCX, A, LDA); callErr != nil {
@@ -6747,6 +6924,8 @@ func TryCblas_dsyr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X 
 // use [TryCblas_dsyr2] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dsyr2(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dsyr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X []float64, INCX int, Y []float64, INCY int, A []float64, LDA int) {
@@ -6775,6 +6954,8 @@ func TryCblas_dsyr2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dsyr2k(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dsyr2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA float64, A []float64, LDA int, B []float64, LDB int, BETA float64, C []float64, LDC int) {
 	if callErr := TryCblas_dsyr2k(ORDER, UPLO, TRANS, N, K, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -6801,6 +6982,8 @@ func TryCblas_dsyrk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N
 // use [TryCblas_dsyrk] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dsyrk(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dsyrk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA float64, A []float64, LDA int, BETA float64, C []float64, LDC int) {
@@ -6829,6 +7012,8 @@ func TryCblas_dtbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dtbmv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dtbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, K int, A []float64, LDA int, X []float64, INCX int) {
 	if callErr := TryCblas_dtbmv(ORDER, UPLO, TRANSA, DIAG, N, K, A, LDA, X, INCX); callErr != nil {
@@ -6855,6 +7040,8 @@ func TryCblas_dtbsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_dtbsv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dtbsv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dtbsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, K int, A []float64, LDA int, X []float64, INCX int) {
@@ -6883,6 +7070,8 @@ func TryCblas_dtpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dtpmv(_:_:_:_:_:_:_:_:)
 func Cblas_dtpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, AP []float64, X []float64, INCX int) {
 	if callErr := TryCblas_dtpmv(ORDER, UPLO, TRANSA, DIAG, N, AP, X, INCX); callErr != nil {
@@ -6909,6 +7098,8 @@ func TryCblas_dtpsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_dtpsv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dtpsv(_:_:_:_:_:_:_:_:)
 func Cblas_dtpsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, AP []float64, X []float64, INCX int) {
@@ -6937,6 +7128,8 @@ func TryCblas_dtrmm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dtrmm(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dtrmm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, M int, N int, ALPHA float64, A []float64, LDA int, B []float64, LDB int) {
 	if callErr := TryCblas_dtrmm(ORDER, SIDE, UPLO, TRANSA, DIAG, M, N, ALPHA, A, LDA, B, LDB); callErr != nil {
@@ -6963,6 +7156,8 @@ func TryCblas_dtrmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_dtrmv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dtrmv(_:_:_:_:_:_:_:_:_:)
 func Cblas_dtrmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, A []float64, LDA int, X []float64, INCX int) {
@@ -6991,6 +7186,8 @@ func TryCblas_dtrsm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dtrsm(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_dtrsm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, M int, N int, ALPHA float64, A []float64, LDA int, B []float64, LDB int) {
 	if callErr := TryCblas_dtrsm(ORDER, SIDE, UPLO, TRANSA, DIAG, M, N, ALPHA, A, LDA, B, LDB); callErr != nil {
@@ -7017,6 +7214,8 @@ func TryCblas_dtrsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_dtrsv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dtrsv(_:_:_:_:_:_:_:_:_:)
 func Cblas_dtrsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, A []float64, LDA int, X []float64, INCX int) {
@@ -7053,6 +7252,8 @@ func TryCblas_dzasum(N int, X unsafe.Pointer, INCX int) (float64, error) {
 // use [TryCblas_dzasum] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dzasum(_:_:_:)
 func Cblas_dzasum(N int, X unsafe.Pointer, INCX int) float64 {
@@ -7092,6 +7293,8 @@ func TryCblas_dznrm2(N int, X unsafe.Pointer, INCX int) (float64, error) {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_dznrm2(_:_:_:)
 func Cblas_dznrm2(N int, X unsafe.Pointer, INCX int) float64 {
 	result, callErr := TryCblas_dznrm2(N, X, INCX)
@@ -7106,12 +7309,12 @@ var _cblas_icamaxErr error
 
 // TryCblas_icamax is like [Cblas_icamax] but returns an error
 // instead of panicking if cblas_icamax is unavailable at run time.
-func TryCblas_icamax(N int, X unsafe.Pointer, INCX int) (int32, error) {
+func TryCblas_icamax(N int, X unsafe.Pointer, INCX int) (int, error) {
 	if _cblas_icamaxSymbol == 0 {
 		return 0, symbolCallError("cblas_icamax", "13.3", _cblas_icamaxErr)
 	}
 	_r1 := appleffi.Call3(_cblas_icamaxSymbol, uintptr(N), uintptr(X), uintptr(INCX))
-	return int32(_r1), nil
+	return int(_r1), nil
 }
 
 // Cblas_icamax returns the index of the element with the largest absolute value in a vector (single-precision complex).
@@ -7121,8 +7324,10 @@ func TryCblas_icamax(N int, X unsafe.Pointer, INCX int) (int32, error) {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_icamax(_:_:_:)
-func Cblas_icamax(N int, X unsafe.Pointer, INCX int) int32 {
+func Cblas_icamax(N int, X unsafe.Pointer, INCX int) int {
 	result, callErr := TryCblas_icamax(N, X, INCX)
 	if callErr != nil {
 		panic(callErr)
@@ -7130,12 +7335,12 @@ func Cblas_icamax(N int, X unsafe.Pointer, INCX int) int32 {
 	return result
 }
 
-var _cblas_idamax func(N int, X *float64, INCX int) int32
+var _cblas_idamax func(N int, X *float64, INCX int) int
 var _cblas_idamaxErr error
 
 // TryCblas_idamax is like [Cblas_idamax] but returns an error
 // instead of panicking if cblas_idamax is unavailable at run time.
-func TryCblas_idamax(N int, X []float64, INCX int) (int32, error) {
+func TryCblas_idamax(N int, X []float64, INCX int) (int, error) {
 	if _cblas_idamax == nil {
 		return 0, symbolCallError("cblas_idamax", "13.3", _cblas_idamaxErr)
 	}
@@ -7149,8 +7354,10 @@ func TryCblas_idamax(N int, X []float64, INCX int) (int32, error) {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_idamax(_:_:_:)
-func Cblas_idamax(N int, X []float64, INCX int) int32 {
+func Cblas_idamax(N int, X []float64, INCX int) int {
 	result, callErr := TryCblas_idamax(N, X, INCX)
 	if callErr != nil {
 		panic(callErr)
@@ -7158,12 +7365,12 @@ func Cblas_idamax(N int, X []float64, INCX int) int32 {
 	return result
 }
 
-var _cblas_isamax func(N int, X *float32, INCX int) int32
+var _cblas_isamax func(N int, X *float32, INCX int) int
 var _cblas_isamaxErr error
 
 // TryCblas_isamax is like [Cblas_isamax] but returns an error
 // instead of panicking if cblas_isamax is unavailable at run time.
-func TryCblas_isamax(N int, X []float32, INCX int) (int32, error) {
+func TryCblas_isamax(N int, X []float32, INCX int) (int, error) {
 	if _cblas_isamax == nil {
 		return 0, symbolCallError("cblas_isamax", "13.3", _cblas_isamaxErr)
 	}
@@ -7177,8 +7384,10 @@ func TryCblas_isamax(N int, X []float32, INCX int) (int32, error) {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_isamax(_:_:_:)
-func Cblas_isamax(N int, X []float32, INCX int) int32 {
+func Cblas_isamax(N int, X []float32, INCX int) int {
 	result, callErr := TryCblas_isamax(N, X, INCX)
 	if callErr != nil {
 		panic(callErr)
@@ -7191,12 +7400,12 @@ var _cblas_izamaxErr error
 
 // TryCblas_izamax is like [Cblas_izamax] but returns an error
 // instead of panicking if cblas_izamax is unavailable at run time.
-func TryCblas_izamax(N int, X unsafe.Pointer, INCX int) (int32, error) {
+func TryCblas_izamax(N int, X unsafe.Pointer, INCX int) (int, error) {
 	if _cblas_izamaxSymbol == 0 {
 		return 0, symbolCallError("cblas_izamax", "13.3", _cblas_izamaxErr)
 	}
 	_r1 := appleffi.Call3(_cblas_izamaxSymbol, uintptr(N), uintptr(X), uintptr(INCX))
-	return int32(_r1), nil
+	return int(_r1), nil
 }
 
 // Cblas_izamax returns the index of the element with the largest absolute value in a vector (double-precision complex).
@@ -7206,8 +7415,10 @@ func TryCblas_izamax(N int, X unsafe.Pointer, INCX int) (int32, error) {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_izamax(_:_:_:)
-func Cblas_izamax(N int, X unsafe.Pointer, INCX int) int32 {
+func Cblas_izamax(N int, X unsafe.Pointer, INCX int) int {
 	result, callErr := TryCblas_izamax(N, X, INCX)
 	if callErr != nil {
 		panic(callErr)
@@ -7233,6 +7444,8 @@ func TryCblas_sasum(N int, X []float32, INCX int) (float32, error) {
 // use [TryCblas_sasum] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sasum(_:_:_:)
 func Cblas_sasum(N int, X []float32, INCX int) float32 {
@@ -7262,6 +7475,8 @@ func TryCblas_saxpy(N int, ALPHA float32, X []float32, INCX int, Y []float32, IN
 // use [TryCblas_saxpy] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_saxpy(_:_:_:_:_:_:)
 func Cblas_saxpy(N int, ALPHA float32, X []float32, INCX int, Y []float32, INCY int) {
@@ -7298,6 +7513,8 @@ func TryCblas_scasum(N int, X unsafe.Pointer, INCX int) (float32, error) {
 // use [TryCblas_scasum] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_scasum(_:_:_:)
 func Cblas_scasum(N int, X unsafe.Pointer, INCX int) float32 {
@@ -7337,6 +7554,8 @@ func TryCblas_scnrm2(N int, X unsafe.Pointer, INCX int) (float32, error) {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_scnrm2(_:_:_:)
 func Cblas_scnrm2(N int, X unsafe.Pointer, INCX int) float32 {
 	result, callErr := TryCblas_scnrm2(N, X, INCX)
@@ -7366,6 +7585,8 @@ func TryCblas_scopy(N int, X []float32, INCX int, Y []float32, INCY int) error {
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_scopy(_:_:_:_:_:)
 func Cblas_scopy(N int, X []float32, INCX int, Y []float32, INCY int) {
 	if callErr := TryCblas_scopy(N, X, INCX, Y, INCY); callErr != nil {
@@ -7391,6 +7612,8 @@ func TryCblas_sdot(N int, X []float32, INCX int, Y []float32, INCY int) (float32
 // use [TryCblas_sdot] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sdot(_:_:_:_:_:)
 func Cblas_sdot(N int, X []float32, INCX int, Y []float32, INCY int) float32 {
@@ -7419,6 +7642,8 @@ func TryCblas_sdsdot(N int, ALPHA float32, X []float32, INCX int, Y []float32, I
 // use [TryCblas_sdsdot] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sdsdot(_:_:_:_:_:_:)
 func Cblas_sdsdot(N int, ALPHA float32, X []float32, INCX int, Y []float32, INCY int) float32 {
@@ -7449,6 +7674,8 @@ func TryCblas_sgbmv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, KL 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sgbmv(_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_sgbmv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, KL int, KU int, ALPHA float32, A []float32, LDA int, X []float32, INCX int, BETA float32, Y []float32, INCY int) {
 	if callErr := TryCblas_sgbmv(ORDER, TRANSA, M, N, KL, KU, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -7475,6 +7702,8 @@ func TryCblas_sgemm(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRAN
 // use [TryCblas_sgemm] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sgemm(_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_sgemm(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRANSPOSE, M int, N int, K int, ALPHA float32, A []float32, LDA int, B []float32, LDB int, BETA float32, C []float32, LDC int) {
@@ -7503,6 +7732,8 @@ func TryCblas_sgemv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, ALP
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sgemv(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_sgemv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, ALPHA float32, A []float32, LDA int, X []float32, INCX int, BETA float32, Y []float32, INCY int) {
 	if callErr := TryCblas_sgemv(ORDER, TRANSA, M, N, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -7530,6 +7761,8 @@ func TryCblas_sger(ORDER CBLAS_ORDER, M int, N int, ALPHA float32, X []float32, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sger(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_sger(ORDER CBLAS_ORDER, M int, N int, ALPHA float32, X []float32, INCX int, Y []float32, INCY int, A []float32, LDA int) {
 	if callErr := TryCblas_sger(ORDER, M, N, ALPHA, X, INCX, Y, INCY, A, LDA); callErr != nil {
@@ -7555,6 +7788,8 @@ func TryCblas_snrm2(N int, X []float32, INCX int) (float32, error) {
 // use [TryCblas_snrm2] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_snrm2(_:_:_:)
 func Cblas_snrm2(N int, X []float32, INCX int) float32 {
@@ -7585,6 +7820,8 @@ func TryCblas_srot(N int, X []float32, INCX int, Y []float32, INCY int, C float3
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_srot(_:_:_:_:_:_:_:)
 func Cblas_srot(N int, X []float32, INCX int, Y []float32, INCY int, C float32, S float32) {
 	if callErr := TryCblas_srot(N, X, INCX, Y, INCY, C, S); callErr != nil {
@@ -7611,6 +7848,8 @@ func TryCblas_srotg(A []float32, B []float32, C []float32, S []float32) error {
 // use [TryCblas_srotg] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_srotg(_:_:_:_:)
 func Cblas_srotg(A []float32, B []float32, C []float32, S []float32) {
@@ -7639,6 +7878,8 @@ func TryCblas_srotm(N int, X []float32, INCX int, Y []float32, INCY int, P []flo
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_srotm(_:_:_:_:_:_:)
 func Cblas_srotm(N int, X []float32, INCX int, Y []float32, INCY int, P []float32) {
 	if callErr := TryCblas_srotm(N, X, INCX, Y, INCY, P); callErr != nil {
@@ -7665,6 +7906,8 @@ func TryCblas_srotmg(D1 []float32, D2 []float32, B1 []float32, B2 float32, P []f
 // use [TryCblas_srotmg] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_srotmg(_:_:_:_:_:)
 func Cblas_srotmg(D1 []float32, D2 []float32, B1 []float32, B2 float32, P []float32) {
@@ -7693,6 +7936,8 @@ func TryCblas_ssbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, K int, ALPHA floa
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ssbmv(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ssbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, K int, ALPHA float32, A []float32, LDA int, X []float32, INCX int, BETA float32, Y []float32, INCY int) {
 	if callErr := TryCblas_ssbmv(ORDER, UPLO, N, K, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -7719,6 +7964,8 @@ func TryCblas_sscal(N int, ALPHA float32, X []float32, INCX int) error {
 // use [TryCblas_sscal] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sscal(_:_:_:_:)
 func Cblas_sscal(N int, ALPHA float32, X []float32, INCX int) {
@@ -7747,6 +7994,8 @@ func TryCblas_sspmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, AP
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sspmv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_sspmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, AP []float32, X []float32, INCX int, BETA float32, Y []float32, INCY int) {
 	if callErr := TryCblas_sspmv(ORDER, UPLO, N, ALPHA, AP, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -7773,6 +8022,8 @@ func TryCblas_sspr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X [
 // use [TryCblas_sspr] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sspr(_:_:_:_:_:_:_:)
 func Cblas_sspr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X []float32, INCX int, AP []float32) {
@@ -7801,6 +8052,8 @@ func TryCblas_sspr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sspr2(_:_:_:_:_:_:_:_:_:)
 func Cblas_sspr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X []float32, INCX int, Y []float32, INCY int, A []float32) {
 	if callErr := TryCblas_sspr2(ORDER, UPLO, N, ALPHA, X, INCX, Y, INCY, A); callErr != nil {
@@ -7827,6 +8080,8 @@ func TryCblas_sswap(N int, X []float32, INCX int, Y []float32, INCY int) error {
 // use [TryCblas_sswap] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_sswap(_:_:_:_:_:)
 func Cblas_sswap(N int, X []float32, INCX int, Y []float32, INCY int) {
@@ -7855,6 +8110,8 @@ func TryCblas_ssymm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ssymm(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ssymm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, N int, ALPHA float32, A []float32, LDA int, B []float32, LDB int, BETA float32, C []float32, LDC int) {
 	if callErr := TryCblas_ssymm(ORDER, SIDE, UPLO, M, N, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -7881,6 +8138,8 @@ func TryCblas_ssymv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, A 
 // use [TryCblas_ssymv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ssymv(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ssymv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, A []float32, LDA int, X []float32, INCX int, BETA float32, Y []float32, INCY int) {
@@ -7909,6 +8168,8 @@ func TryCblas_ssyr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X [
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ssyr(_:_:_:_:_:_:_:_:)
 func Cblas_ssyr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X []float32, INCX int, A []float32, LDA int) {
 	if callErr := TryCblas_ssyr(ORDER, UPLO, N, ALPHA, X, INCX, A, LDA); callErr != nil {
@@ -7935,6 +8196,8 @@ func TryCblas_ssyr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X 
 // use [TryCblas_ssyr2] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ssyr2(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ssyr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float32, X []float32, INCX int, Y []float32, INCY int, A []float32, LDA int) {
@@ -7963,6 +8226,8 @@ func TryCblas_ssyr2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ssyr2k(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ssyr2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA float32, A []float32, LDA int, B []float32, LDB int, BETA float32, C []float32, LDC int) {
 	if callErr := TryCblas_ssyr2k(ORDER, UPLO, TRANS, N, K, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -7989,6 +8254,8 @@ func TryCblas_ssyrk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N
 // use [TryCblas_ssyrk] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ssyrk(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ssyrk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA float32, A []float32, LDA int, BETA float32, C []float32, LDC int) {
@@ -8017,6 +8284,8 @@ func TryCblas_stbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_stbmv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_stbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, K int, A []float32, LDA int, X []float32, INCX int) {
 	if callErr := TryCblas_stbmv(ORDER, UPLO, TRANSA, DIAG, N, K, A, LDA, X, INCX); callErr != nil {
@@ -8043,6 +8312,8 @@ func TryCblas_stbsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_stbsv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_stbsv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_stbsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, K int, A []float32, LDA int, X []float32, INCX int) {
@@ -8071,6 +8342,8 @@ func TryCblas_stpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_stpmv(_:_:_:_:_:_:_:_:)
 func Cblas_stpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, AP []float32, X []float32, INCX int) {
 	if callErr := TryCblas_stpmv(ORDER, UPLO, TRANSA, DIAG, N, AP, X, INCX); callErr != nil {
@@ -8097,6 +8370,8 @@ func TryCblas_stpsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_stpsv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_stpsv(_:_:_:_:_:_:_:_:)
 func Cblas_stpsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, AP []float32, X []float32, INCX int) {
@@ -8125,6 +8400,8 @@ func TryCblas_strmm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_strmm(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_strmm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, M int, N int, ALPHA float32, A []float32, LDA int, B []float32, LDB int) {
 	if callErr := TryCblas_strmm(ORDER, SIDE, UPLO, TRANSA, DIAG, M, N, ALPHA, A, LDA, B, LDB); callErr != nil {
@@ -8151,6 +8428,8 @@ func TryCblas_strmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_strmv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_strmv(_:_:_:_:_:_:_:_:_:)
 func Cblas_strmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, A []float32, LDA int, X []float32, INCX int) {
@@ -8179,6 +8458,8 @@ func TryCblas_strsm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_strsm(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_strsm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, M int, N int, ALPHA float32, A []float32, LDA int, B []float32, LDB int) {
 	if callErr := TryCblas_strsm(ORDER, SIDE, UPLO, TRANSA, DIAG, M, N, ALPHA, A, LDA, B, LDB); callErr != nil {
@@ -8205,6 +8486,8 @@ func TryCblas_strsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_strsv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_strsv(_:_:_:_:_:_:_:_:_:)
 func Cblas_strsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, A []float32, LDA int, X []float32, INCX int) {
@@ -8233,6 +8516,8 @@ func TryCblas_zaxpy(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y u
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zaxpy(_:_:_:_:_:_:)
 func Cblas_zaxpy(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_zaxpy(N, ALPHA, X, INCX, Y, INCY); callErr != nil {
@@ -8259,6 +8544,8 @@ func TryCblas_zcopy(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY in
 // use [TryCblas_zcopy] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zcopy(_:_:_:_:_:)
 func Cblas_zcopy(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int) {
@@ -8287,6 +8574,8 @@ func TryCblas_zdotc_sub(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INC
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zdotc_sub(_:_:_:_:_:_:)
 func Cblas_zdotc_sub(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, DOTC unsafe.Pointer) {
 	if callErr := TryCblas_zdotc_sub(N, X, INCX, Y, INCY, DOTC); callErr != nil {
@@ -8313,6 +8602,8 @@ func TryCblas_zdotu_sub(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INC
 // use [TryCblas_zdotu_sub] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zdotu_sub(_:_:_:_:_:_:)
 func Cblas_zdotu_sub(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, DOTU unsafe.Pointer) {
@@ -8357,6 +8648,8 @@ func TryCblas_zdrot(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY in
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zdrot(_:_:_:_:_:_:_:)
 func Cblas_zdrot(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, C float64, S float64) {
 	if callErr := TryCblas_zdrot(N, X, INCX, Y, INCY, C, S); callErr != nil {
@@ -8393,6 +8686,8 @@ func TryCblas_zdscal(N int, ALPHA float64, X unsafe.Pointer, INCX int) error {
 // use [TryCblas_zdscal] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zdscal(_:_:_:_:)
 func Cblas_zdscal(N int, ALPHA float64, X unsafe.Pointer, INCX int) {
@@ -8453,6 +8748,8 @@ func TryCblas_zgbmv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, KL 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zgbmv(_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zgbmv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, KL int, KU int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_zgbmv(ORDER, TRANSA, M, N, KL, KU, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -8512,6 +8809,8 @@ func TryCblas_zgemm(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRAN
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zgemm(_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zgemm(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, TRANSB CBLAS_TRANSPOSE, M int, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_zgemm(ORDER, TRANSA, TRANSB, M, N, K, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -8569,6 +8868,8 @@ func TryCblas_zgemv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, ALP
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zgemv(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zgemv(ORDER CBLAS_ORDER, TRANSA CBLAS_TRANSPOSE, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_zgemv(ORDER, TRANSA, M, N, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -8621,6 +8922,8 @@ func TryCblas_zgerc(ORDER CBLAS_ORDER, M int, N int, ALPHA unsafe.Pointer, X uns
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zgerc(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zgerc(ORDER CBLAS_ORDER, M int, N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, A unsafe.Pointer, LDA int) {
 	if callErr := TryCblas_zgerc(ORDER, M, N, ALPHA, X, INCX, Y, INCY, A, LDA); callErr != nil {
@@ -8672,6 +8975,8 @@ func TryCblas_zgeru(ORDER CBLAS_ORDER, M int, N int, ALPHA unsafe.Pointer, X uns
 // use [TryCblas_zgeru] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zgeru(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zgeru(ORDER CBLAS_ORDER, M int, N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, A unsafe.Pointer, LDA int) {
@@ -8729,6 +9034,8 @@ func TryCblas_zhbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, K int, ALPHA unsa
 // use [TryCblas_zhbmv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zhbmv(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zhbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
@@ -8788,6 +9095,8 @@ func TryCblas_zhemm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zhemm(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zhemm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_zhemm(ORDER, SIDE, UPLO, M, N, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -8844,6 +9153,8 @@ func TryCblas_zhemv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Poin
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zhemv(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zhemv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_zhemv(ORDER, UPLO, N, ALPHA, A, LDA, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -8887,6 +9198,8 @@ func TryCblas_zher(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X u
 // use [TryCblas_zher] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zher(_:_:_:_:_:_:_:_:)
 func Cblas_zher(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X unsafe.Pointer, INCX int, A unsafe.Pointer, LDA int) {
@@ -8939,6 +9252,8 @@ func TryCblas_zher2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Poin
 // use [TryCblas_zher2] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zher2(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zher2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, A unsafe.Pointer, LDA int) {
@@ -8995,6 +9310,8 @@ func TryCblas_zher2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zher2k(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zher2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA float64, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_zher2k(ORDER, UPLO, TRANS, N, K, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -9041,6 +9358,8 @@ func TryCblas_zherk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N
 // use [TryCblas_zherk] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zherk(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zherk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA float64, A unsafe.Pointer, LDA int, BETA float64, C unsafe.Pointer, LDC int) {
@@ -9097,6 +9416,8 @@ func TryCblas_zhpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Poin
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zhpmv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zhpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer, AP unsafe.Pointer, X unsafe.Pointer, INCX int, BETA unsafe.Pointer, Y unsafe.Pointer, INCY int) {
 	if callErr := TryCblas_zhpmv(ORDER, UPLO, N, ALPHA, AP, X, INCX, BETA, Y, INCY); callErr != nil {
@@ -9139,6 +9460,8 @@ func TryCblas_zhpr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X u
 // use [TryCblas_zhpr] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zhpr(_:_:_:_:_:_:_:)
 func Cblas_zhpr(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA float64, X unsafe.Pointer, INCX int, A unsafe.Pointer) {
@@ -9191,6 +9514,8 @@ func TryCblas_zhpr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Poin
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zhpr2(_:_:_:_:_:_:_:_:_:)
 func Cblas_zhpr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int, AP unsafe.Pointer) {
 	if callErr := TryCblas_zhpr2(ORDER, UPLO, N, ALPHA, X, INCX, Y, INCY, AP); callErr != nil {
@@ -9198,16 +9523,16 @@ func Cblas_zhpr2(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, N int, ALPHA unsafe.Pointer
 	}
 }
 
-var _cblas_zrotg func(A unsafe.Pointer, B unsafe.Pointer, C *float64, S unsafe.Pointer)
+var _cblas_zrotgSymbol uintptr
 var _cblas_zrotgErr error
 
 // TryCblas_zrotg is like [Cblas_zrotg] but returns an error
 // instead of panicking if cblas_zrotg is unavailable at run time.
-func TryCblas_zrotg(A unsafe.Pointer, B unsafe.Pointer, C []float64, S unsafe.Pointer) error {
-	if _cblas_zrotg == nil {
+func TryCblas_zrotg(A unsafe.Pointer, B unsafe.Pointer, C unsafe.Pointer, S unsafe.Pointer) error {
+	if _cblas_zrotgSymbol == 0 {
 		return symbolCallError("cblas_zrotg", "13.3", _cblas_zrotgErr)
 	}
-	_cblas_zrotg(A, B, unsafe.SliceData(C), S)
+	appleffi.Call4(_cblas_zrotgSymbol, uintptr(A), uintptr(B), uintptr(C), uintptr(S))
 	return nil
 }
 
@@ -9218,8 +9543,10 @@ func TryCblas_zrotg(A unsafe.Pointer, B unsafe.Pointer, C []float64, S unsafe.Po
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zrotg(_:_:_:_:)
-func Cblas_zrotg(A unsafe.Pointer, B unsafe.Pointer, C []float64, S unsafe.Pointer) {
+func Cblas_zrotg(A unsafe.Pointer, B unsafe.Pointer, C unsafe.Pointer, S unsafe.Pointer) {
 	if callErr := TryCblas_zrotg(A, B, C, S); callErr != nil {
 		panic(callErr)
 	}
@@ -9244,6 +9571,8 @@ func TryCblas_zscal(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int) err
 // use [TryCblas_zscal] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zscal(_:_:_:_:)
 func Cblas_zscal(N int, ALPHA unsafe.Pointer, X unsafe.Pointer, INCX int) {
@@ -9271,6 +9600,8 @@ func TryCblas_zswap(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY in
 // use [TryCblas_zswap] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zswap(_:_:_:_:_:)
 func Cblas_zswap(N int, X unsafe.Pointer, INCX int, Y unsafe.Pointer, INCY int) {
@@ -9330,6 +9661,8 @@ func TryCblas_zsymm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zsymm(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zsymm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_zsymm(ORDER, SIDE, UPLO, M, N, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -9388,6 +9721,8 @@ func TryCblas_zsyr2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zsyr2k(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zsyr2k(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_zsyr2k(ORDER, UPLO, TRANS, N, K, ALPHA, A, LDA, B, LDB, BETA, C, LDC); callErr != nil {
@@ -9441,6 +9776,8 @@ func TryCblas_zsyrk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_zsyrk(_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_zsyrk(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANS CBLAS_TRANSPOSE, N int, K int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, BETA unsafe.Pointer, C unsafe.Pointer, LDC int) {
 	if callErr := TryCblas_zsyrk(ORDER, UPLO, TRANS, N, K, ALPHA, A, LDA, BETA, C, LDC); callErr != nil {
@@ -9486,6 +9823,8 @@ func TryCblas_ztbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_ztbmv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ztbmv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ztbmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, K int, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int) {
@@ -9533,6 +9872,8 @@ func TryCblas_ztbsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ztbsv(_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ztbsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, K int, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int) {
 	if callErr := TryCblas_ztbsv(ORDER, UPLO, TRANSA, DIAG, N, K, A, LDA, X, INCX); callErr != nil {
@@ -9560,6 +9901,8 @@ func TryCblas_ztpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ztpmv(_:_:_:_:_:_:_:_:)
 func Cblas_ztpmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, AP unsafe.Pointer, X unsafe.Pointer, INCX int) {
 	if callErr := TryCblas_ztpmv(ORDER, UPLO, TRANSA, DIAG, N, AP, X, INCX); callErr != nil {
@@ -9586,6 +9929,8 @@ func TryCblas_ztpsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_ztpsv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ztpsv(_:_:_:_:_:_:_:_:)
 func Cblas_ztpsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, AP unsafe.Pointer, X unsafe.Pointer, INCX int) {
@@ -9638,6 +9983,8 @@ func TryCblas_ztrmm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ztrmm(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ztrmm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int) {
 	if callErr := TryCblas_ztrmm(ORDER, SIDE, UPLO, TRANSA, DIAG, M, N, ALPHA, A, LDA, B, LDB); callErr != nil {
@@ -9682,6 +10029,8 @@ func TryCblas_ztrmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_ztrmv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ztrmv(_:_:_:_:_:_:_:_:_:)
 func Cblas_ztrmv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int) {
@@ -9734,6 +10083,8 @@ func TryCblas_ztrsm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA 
 //
 // Introduced in macOS 13.3.
 //
+// Deprecated: Deprecated since macOS 13.3.
+//
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ztrsm(_:_:_:_:_:_:_:_:_:_:_:_:)
 func Cblas_ztrsm(ORDER CBLAS_ORDER, SIDE CBLAS_SIDE, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, M int, N int, ALPHA unsafe.Pointer, A unsafe.Pointer, LDA int, B unsafe.Pointer, LDB int) {
 	if callErr := TryCblas_ztrsm(ORDER, SIDE, UPLO, TRANSA, DIAG, M, N, ALPHA, A, LDA, B, LDB); callErr != nil {
@@ -9778,6 +10129,8 @@ func TryCblas_ztrsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, 
 // use [TryCblas_ztrsv] to get an error instead.
 //
 // Introduced in macOS 13.3.
+//
+// Deprecated: Deprecated since macOS 13.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/cblas_ztrsv(_:_:_:_:_:_:_:_:_:)
 func Cblas_ztrsv(ORDER CBLAS_ORDER, UPLO CBLAS_UPLO, TRANSA CBLAS_TRANSPOSE, DIAG CBLAS_DIAG, N int, A unsafe.Pointer, LDA int, X unsafe.Pointer, INCX int) {
@@ -11228,17 +11581,16 @@ func Sparse_elementwise_norm_float_complex(A Sparse_matrix_float_complex, norm S
 	return result
 }
 
-var _sparse_extract_block_doubleSymbol uintptr
+var _sparse_extract_block_double func(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *float64) Sparse_status
 var _sparse_extract_block_doubleErr error
 
 // TrySparse_extract_block_double is like [Sparse_extract_block_double] but returns an error
 // instead of panicking if sparse_extract_block_double is unavailable at run time.
-func TrySparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float64) (Sparse_status, error) {
-	if _sparse_extract_block_doubleSymbol == 0 {
+func TrySparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val []float64) (Sparse_status, error) {
+	if _sparse_extract_block_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_double", "10.11", _sparse_extract_block_doubleErr)
 	}
-	_r1 := appleffi.Call6(_sparse_extract_block_doubleSymbol, uintptr(A), uintptr(bi), uintptr(bj), uintptr(row_stride), uintptr(col_stride), uintptr(unsafe.Pointer(val)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_block_double(A, bi, bj, row_stride, col_stride, unsafe.SliceData(val)), nil
 }
 
 // Sparse_extract_block_double extracts values from a specified block of a double-precision matrix.
@@ -11249,7 +11601,7 @@ func TrySparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj 
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_block_double(_:_:_:_:_:_:)
-func Sparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float64) Sparse_status {
+func Sparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val []float64) Sparse_status {
 	result, callErr := TrySparse_extract_block_double(A, bi, bj, row_stride, col_stride, val)
 	if callErr != nil {
 		panic(callErr)
@@ -11257,17 +11609,16 @@ func Sparse_extract_block_double(A Sparse_matrix_double, bi Sparse_index, bj Spa
 	return result
 }
 
-var _sparse_extract_block_double_complexSymbol uintptr
+var _sparse_extract_block_double_complex func(A Sparse_matrix_double_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *complex128ABI) Sparse_status
 var _sparse_extract_block_double_complexErr error
 
 // TrySparse_extract_block_double_complex is like [Sparse_extract_block_double_complex] but returns an error
 // instead of panicking if sparse_extract_block_double_complex is unavailable at run time.
-func TrySparse_extract_block_double_complex(A Sparse_matrix_double_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **complex128) (Sparse_status, error) {
-	if _sparse_extract_block_double_complexSymbol == 0 {
+func TrySparse_extract_block_double_complex(A Sparse_matrix_double_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *complex128) (Sparse_status, error) {
+	if _sparse_extract_block_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_double_complex", "15.5", _sparse_extract_block_double_complexErr)
 	}
-	_r1 := appleffi.Call6(_sparse_extract_block_double_complexSymbol, uintptr(A), uintptr(bi), uintptr(bj), uintptr(row_stride), uintptr(col_stride), uintptr(unsafe.Pointer(val)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_block_double_complex(A, bi, bj, row_stride, col_stride, complex128ABIPointer(val)), nil
 }
 
 // Sparse_extract_block_double_complex.
@@ -11278,7 +11629,7 @@ func TrySparse_extract_block_double_complex(A Sparse_matrix_double_complex, bi S
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_block_double_complex(_:_:_:_:_:_:)
-func Sparse_extract_block_double_complex(A Sparse_matrix_double_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **complex128) Sparse_status {
+func Sparse_extract_block_double_complex(A Sparse_matrix_double_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *complex128) Sparse_status {
 	result, callErr := TrySparse_extract_block_double_complex(A, bi, bj, row_stride, col_stride, val)
 	if callErr != nil {
 		panic(callErr)
@@ -11286,17 +11637,16 @@ func Sparse_extract_block_double_complex(A Sparse_matrix_double_complex, bi Spar
 	return result
 }
 
-var _sparse_extract_block_floatSymbol uintptr
+var _sparse_extract_block_float func(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *float32) Sparse_status
 var _sparse_extract_block_floatErr error
 
 // TrySparse_extract_block_float is like [Sparse_extract_block_float] but returns an error
 // instead of panicking if sparse_extract_block_float is unavailable at run time.
-func TrySparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float32) (Sparse_status, error) {
-	if _sparse_extract_block_floatSymbol == 0 {
+func TrySparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val []float32) (Sparse_status, error) {
+	if _sparse_extract_block_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_float", "10.11", _sparse_extract_block_floatErr)
 	}
-	_r1 := appleffi.Call6(_sparse_extract_block_floatSymbol, uintptr(A), uintptr(bi), uintptr(bj), uintptr(row_stride), uintptr(col_stride), uintptr(unsafe.Pointer(val)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_block_float(A, bi, bj, row_stride, col_stride, unsafe.SliceData(val)), nil
 }
 
 // Sparse_extract_block_float extracts values from a specified block of a single-precision matrix.
@@ -11307,7 +11657,7 @@ func TrySparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sp
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_block_float(_:_:_:_:_:_:)
-func Sparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **float32) Sparse_status {
+func Sparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val []float32) Sparse_status {
 	result, callErr := TrySparse_extract_block_float(A, bi, bj, row_stride, col_stride, val)
 	if callErr != nil {
 		panic(callErr)
@@ -11315,17 +11665,16 @@ func Sparse_extract_block_float(A Sparse_matrix_float, bi Sparse_index, bj Spars
 	return result
 }
 
-var _sparse_extract_block_float_complexSymbol uintptr
+var _sparse_extract_block_float_complex func(A Sparse_matrix_float_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *complex64ABI) Sparse_status
 var _sparse_extract_block_float_complexErr error
 
 // TrySparse_extract_block_float_complex is like [Sparse_extract_block_float_complex] but returns an error
 // instead of panicking if sparse_extract_block_float_complex is unavailable at run time.
-func TrySparse_extract_block_float_complex(A Sparse_matrix_float_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **complex64) (Sparse_status, error) {
-	if _sparse_extract_block_float_complexSymbol == 0 {
+func TrySparse_extract_block_float_complex(A Sparse_matrix_float_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *complex64) (Sparse_status, error) {
+	if _sparse_extract_block_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_block_float_complex", "15.5", _sparse_extract_block_float_complexErr)
 	}
-	_r1 := appleffi.Call6(_sparse_extract_block_float_complexSymbol, uintptr(A), uintptr(bi), uintptr(bj), uintptr(row_stride), uintptr(col_stride), uintptr(unsafe.Pointer(val)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_block_float_complex(A, bi, bj, row_stride, col_stride, complex64ABIPointer(val)), nil
 }
 
 // Sparse_extract_block_float_complex.
@@ -11336,7 +11685,7 @@ func TrySparse_extract_block_float_complex(A Sparse_matrix_float_complex, bi Spa
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_block_float_complex(_:_:_:_:_:_:)
-func Sparse_extract_block_float_complex(A Sparse_matrix_float_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val **complex64) Sparse_status {
+func Sparse_extract_block_float_complex(A Sparse_matrix_float_complex, bi Sparse_index, bj Sparse_index, row_stride Sparse_dimension, col_stride Sparse_dimension, val *complex64) Sparse_status {
 	result, callErr := TrySparse_extract_block_float_complex(A, bi, bj, row_stride, col_stride, val)
 	if callErr != nil {
 		panic(callErr)
@@ -11344,17 +11693,16 @@ func Sparse_extract_block_float_complex(A Sparse_matrix_float_complex, bi Sparse
 	return result
 }
 
-var _sparse_extract_sparse_column_doubleSymbol uintptr
+var _sparse_extract_sparse_column_double func(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *float64, indx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_column_doubleErr error
 
 // TrySparse_extract_sparse_column_double is like [Sparse_extract_sparse_column_double] but returns an error
 // instead of panicking if sparse_extract_sparse_column_double is unavailable at run time.
-func TrySparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_column_doubleSymbol == 0 {
+func TrySparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val []float64, indx *Sparse_index) (Sparse_status, error) {
+	if _sparse_extract_sparse_column_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_double", "10.11", _sparse_extract_sparse_column_doubleErr)
 	}
-	_r1 := appleffi.Call7(_sparse_extract_sparse_column_doubleSymbol, uintptr(A), uintptr(column), uintptr(row_start), uintptr(unsafe.Pointer(row_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_sparse_column_double(A, column, row_start, row_end, nz, unsafe.SliceData(val), indx), nil
 }
 
 // Sparse_extract_sparse_column_double extracts values from a specified column of a double-precision sparse matrix.
@@ -11365,7 +11713,7 @@ func TrySparse_extract_sparse_column_double(A Sparse_matrix_double, column Spars
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_column_double(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val []float64, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_column_double(A, column, row_start, row_end, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -11373,17 +11721,16 @@ func Sparse_extract_sparse_column_double(A Sparse_matrix_double, column Sparse_i
 	return result
 }
 
-var _sparse_extract_sparse_column_double_complexSymbol uintptr
+var _sparse_extract_sparse_column_double_complex func(A Sparse_matrix_double_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *complex128ABI, indx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_column_double_complexErr error
 
 // TrySparse_extract_sparse_column_double_complex is like [Sparse_extract_sparse_column_double_complex] but returns an error
 // instead of panicking if sparse_extract_sparse_column_double_complex is unavailable at run time.
-func TrySparse_extract_sparse_column_double_complex(A Sparse_matrix_double_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **complex128, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_column_double_complexSymbol == 0 {
+func TrySparse_extract_sparse_column_double_complex(A Sparse_matrix_double_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *complex128, indx *Sparse_index) (Sparse_status, error) {
+	if _sparse_extract_sparse_column_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_double_complex", "15.5", _sparse_extract_sparse_column_double_complexErr)
 	}
-	_r1 := appleffi.Call7(_sparse_extract_sparse_column_double_complexSymbol, uintptr(A), uintptr(column), uintptr(row_start), uintptr(unsafe.Pointer(row_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_sparse_column_double_complex(A, column, row_start, row_end, nz, complex128ABIPointer(val), indx), nil
 }
 
 // Sparse_extract_sparse_column_double_complex.
@@ -11394,7 +11741,7 @@ func TrySparse_extract_sparse_column_double_complex(A Sparse_matrix_double_compl
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_column_double_complex(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_column_double_complex(A Sparse_matrix_double_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **complex128, indx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_column_double_complex(A Sparse_matrix_double_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *complex128, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_column_double_complex(A, column, row_start, row_end, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -11402,17 +11749,16 @@ func Sparse_extract_sparse_column_double_complex(A Sparse_matrix_double_complex,
 	return result
 }
 
-var _sparse_extract_sparse_column_floatSymbol uintptr
+var _sparse_extract_sparse_column_float func(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *float32, indx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_column_floatErr error
 
 // TrySparse_extract_sparse_column_float is like [Sparse_extract_sparse_column_float] but returns an error
 // instead of panicking if sparse_extract_sparse_column_float is unavailable at run time.
-func TrySparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_column_floatSymbol == 0 {
+func TrySparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val []float32, indx *Sparse_index) (Sparse_status, error) {
+	if _sparse_extract_sparse_column_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_float", "10.11", _sparse_extract_sparse_column_floatErr)
 	}
-	_r1 := appleffi.Call7(_sparse_extract_sparse_column_floatSymbol, uintptr(A), uintptr(column), uintptr(row_start), uintptr(unsafe.Pointer(row_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_sparse_column_float(A, column, row_start, row_end, nz, unsafe.SliceData(val), indx), nil
 }
 
 // Sparse_extract_sparse_column_float extracts values from a specified column of a single-precision sparse matrix.
@@ -11423,7 +11769,7 @@ func TrySparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_column_float(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val []float32, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_column_float(A, column, row_start, row_end, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -11431,17 +11777,16 @@ func Sparse_extract_sparse_column_float(A Sparse_matrix_float, column Sparse_ind
 	return result
 }
 
-var _sparse_extract_sparse_column_float_complexSymbol uintptr
+var _sparse_extract_sparse_column_float_complex func(A Sparse_matrix_float_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *complex64ABI, indx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_column_float_complexErr error
 
 // TrySparse_extract_sparse_column_float_complex is like [Sparse_extract_sparse_column_float_complex] but returns an error
 // instead of panicking if sparse_extract_sparse_column_float_complex is unavailable at run time.
-func TrySparse_extract_sparse_column_float_complex(A Sparse_matrix_float_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **complex64, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_column_float_complexSymbol == 0 {
+func TrySparse_extract_sparse_column_float_complex(A Sparse_matrix_float_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *complex64, indx *Sparse_index) (Sparse_status, error) {
+	if _sparse_extract_sparse_column_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_column_float_complex", "15.5", _sparse_extract_sparse_column_float_complexErr)
 	}
-	_r1 := appleffi.Call7(_sparse_extract_sparse_column_float_complexSymbol, uintptr(A), uintptr(column), uintptr(row_start), uintptr(unsafe.Pointer(row_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_sparse_column_float_complex(A, column, row_start, row_end, nz, complex64ABIPointer(val), indx), nil
 }
 
 // Sparse_extract_sparse_column_float_complex.
@@ -11452,7 +11797,7 @@ func TrySparse_extract_sparse_column_float_complex(A Sparse_matrix_float_complex
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_column_float_complex(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_column_float_complex(A Sparse_matrix_float_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val **complex64, indx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_column_float_complex(A Sparse_matrix_float_complex, column Sparse_index, row_start Sparse_index, row_end *Sparse_index, nz Sparse_dimension, val *complex64, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_column_float_complex(A, column, row_start, row_end, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -11460,17 +11805,16 @@ func Sparse_extract_sparse_column_float_complex(A Sparse_matrix_float_complex, c
 	return result
 }
 
-var _sparse_extract_sparse_row_doubleSymbol uintptr
+var _sparse_extract_sparse_row_double func(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *float64, jndx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_row_doubleErr error
 
 // TrySparse_extract_sparse_row_double is like [Sparse_extract_sparse_row_double] but returns an error
 // instead of panicking if sparse_extract_sparse_row_double is unavailable at run time.
-func TrySparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_row_doubleSymbol == 0 {
+func TrySparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val []float64, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_extract_sparse_row_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_double", "10.11", _sparse_extract_sparse_row_doubleErr)
 	}
-	_r1 := appleffi.Call7(_sparse_extract_sparse_row_doubleSymbol, uintptr(A), uintptr(row), uintptr(column_start), uintptr(unsafe.Pointer(column_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_sparse_row_double(A, row, column_start, column_end, nz, unsafe.SliceData(val), jndx), nil
 }
 
 // Sparse_extract_sparse_row_double extracts values from a specified row of a double-precision sparse matrix.
@@ -11481,7 +11825,7 @@ func TrySparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_inde
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_row_double(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val []float64, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_row_double(A, row, column_start, column_end, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -11489,17 +11833,16 @@ func Sparse_extract_sparse_row_double(A Sparse_matrix_double, row Sparse_index, 
 	return result
 }
 
-var _sparse_extract_sparse_row_double_complexSymbol uintptr
+var _sparse_extract_sparse_row_double_complex func(A Sparse_matrix_double_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *complex128ABI, jndx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_row_double_complexErr error
 
 // TrySparse_extract_sparse_row_double_complex is like [Sparse_extract_sparse_row_double_complex] but returns an error
 // instead of panicking if sparse_extract_sparse_row_double_complex is unavailable at run time.
-func TrySparse_extract_sparse_row_double_complex(A Sparse_matrix_double_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **complex128, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_row_double_complexSymbol == 0 {
+func TrySparse_extract_sparse_row_double_complex(A Sparse_matrix_double_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *complex128, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_extract_sparse_row_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_double_complex", "15.5", _sparse_extract_sparse_row_double_complexErr)
 	}
-	_r1 := appleffi.Call7(_sparse_extract_sparse_row_double_complexSymbol, uintptr(A), uintptr(row), uintptr(column_start), uintptr(unsafe.Pointer(column_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_sparse_row_double_complex(A, row, column_start, column_end, nz, complex128ABIPointer(val), jndx), nil
 }
 
 // Sparse_extract_sparse_row_double_complex.
@@ -11510,7 +11853,7 @@ func TrySparse_extract_sparse_row_double_complex(A Sparse_matrix_double_complex,
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_row_double_complex(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_row_double_complex(A Sparse_matrix_double_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **complex128, jndx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_row_double_complex(A Sparse_matrix_double_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *complex128, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_row_double_complex(A, row, column_start, column_end, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -11518,17 +11861,16 @@ func Sparse_extract_sparse_row_double_complex(A Sparse_matrix_double_complex, ro
 	return result
 }
 
-var _sparse_extract_sparse_row_floatSymbol uintptr
+var _sparse_extract_sparse_row_float func(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *float32, jndx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_row_floatErr error
 
 // TrySparse_extract_sparse_row_float is like [Sparse_extract_sparse_row_float] but returns an error
 // instead of panicking if sparse_extract_sparse_row_float is unavailable at run time.
-func TrySparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_row_floatSymbol == 0 {
+func TrySparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val []float32, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_extract_sparse_row_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_float", "10.11", _sparse_extract_sparse_row_floatErr)
 	}
-	_r1 := appleffi.Call7(_sparse_extract_sparse_row_floatSymbol, uintptr(A), uintptr(row), uintptr(column_start), uintptr(unsafe.Pointer(column_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_sparse_row_float(A, row, column_start, column_end, nz, unsafe.SliceData(val), jndx), nil
 }
 
 // Sparse_extract_sparse_row_float extracts values from a specified row of a single-precision sparse matrix.
@@ -11539,7 +11881,7 @@ func TrySparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index,
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_row_float(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val []float32, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_row_float(A, row, column_start, column_end, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -11547,17 +11889,16 @@ func Sparse_extract_sparse_row_float(A Sparse_matrix_float, row Sparse_index, co
 	return result
 }
 
-var _sparse_extract_sparse_row_float_complexSymbol uintptr
+var _sparse_extract_sparse_row_float_complex func(A Sparse_matrix_float_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *complex64ABI, jndx *Sparse_index) Sparse_status
 var _sparse_extract_sparse_row_float_complexErr error
 
 // TrySparse_extract_sparse_row_float_complex is like [Sparse_extract_sparse_row_float_complex] but returns an error
 // instead of panicking if sparse_extract_sparse_row_float_complex is unavailable at run time.
-func TrySparse_extract_sparse_row_float_complex(A Sparse_matrix_float_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **complex64, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_extract_sparse_row_float_complexSymbol == 0 {
+func TrySparse_extract_sparse_row_float_complex(A Sparse_matrix_float_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *complex64, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_extract_sparse_row_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_extract_sparse_row_float_complex", "15.5", _sparse_extract_sparse_row_float_complexErr)
 	}
-	_r1 := appleffi.Call7(_sparse_extract_sparse_row_float_complexSymbol, uintptr(A), uintptr(row), uintptr(column_start), uintptr(unsafe.Pointer(column_end)), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_extract_sparse_row_float_complex(A, row, column_start, column_end, nz, complex64ABIPointer(val), jndx), nil
 }
 
 // Sparse_extract_sparse_row_float_complex.
@@ -11568,7 +11909,7 @@ func TrySparse_extract_sparse_row_float_complex(A Sparse_matrix_float_complex, r
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_extract_sparse_row_float_complex(_:_:_:_:_:_:_:)
-func Sparse_extract_sparse_row_float_complex(A Sparse_matrix_float_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val **complex64, jndx *Sparse_index) Sparse_status {
+func Sparse_extract_sparse_row_float_complex(A Sparse_matrix_float_complex, row Sparse_index, column_start Sparse_index, column_end *Sparse_index, nz Sparse_dimension, val *complex64, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_extract_sparse_row_float_complex(A, row, column_start, column_end, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -11808,17 +12149,16 @@ func Sparse_get_matrix_property(A unsafe.Pointer, pname Sparse_matrix_property) 
 	return result
 }
 
-var _sparse_get_vector_nonzero_count_doubleSymbol uintptr
+var _sparse_get_vector_nonzero_count_double func(N Sparse_dimension, x *float64, incx Sparse_stride) int
 var _sparse_get_vector_nonzero_count_doubleErr error
 
 // TrySparse_get_vector_nonzero_count_double is like [Sparse_get_vector_nonzero_count_double] but returns an error
 // instead of panicking if sparse_get_vector_nonzero_count_double is unavailable at run time.
-func TrySparse_get_vector_nonzero_count_double(N Sparse_dimension, x **float64, incx Sparse_stride) (int, error) {
-	if _sparse_get_vector_nonzero_count_doubleSymbol == 0 {
+func TrySparse_get_vector_nonzero_count_double(N Sparse_dimension, x []float64, incx Sparse_stride) (int, error) {
+	if _sparse_get_vector_nonzero_count_double == nil {
 		return 0, symbolCallError("sparse_get_vector_nonzero_count_double", "10.11", _sparse_get_vector_nonzero_count_doubleErr)
 	}
-	_r1 := appleffi.Call3(_sparse_get_vector_nonzero_count_doubleSymbol, uintptr(N), uintptr(unsafe.Pointer(x)), uintptr(incx))
-	return int(_r1), nil
+	return _sparse_get_vector_nonzero_count_double(N, unsafe.SliceData(x), incx), nil
 }
 
 // Sparse_get_vector_nonzero_count_double returns the number of nonzero values in the double-precision dense vector x.
@@ -11829,7 +12169,7 @@ func TrySparse_get_vector_nonzero_count_double(N Sparse_dimension, x **float64, 
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_get_vector_nonzero_count_double(_:_:_:)
-func Sparse_get_vector_nonzero_count_double(N Sparse_dimension, x **float64, incx Sparse_stride) int {
+func Sparse_get_vector_nonzero_count_double(N Sparse_dimension, x []float64, incx Sparse_stride) int {
 	result, callErr := TrySparse_get_vector_nonzero_count_double(N, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -11837,17 +12177,16 @@ func Sparse_get_vector_nonzero_count_double(N Sparse_dimension, x **float64, inc
 	return result
 }
 
-var _sparse_get_vector_nonzero_count_double_complexSymbol uintptr
+var _sparse_get_vector_nonzero_count_double_complex func(N Sparse_dimension, x *complex128ABI, incx Sparse_stride) int
 var _sparse_get_vector_nonzero_count_double_complexErr error
 
 // TrySparse_get_vector_nonzero_count_double_complex is like [Sparse_get_vector_nonzero_count_double_complex] but returns an error
 // instead of panicking if sparse_get_vector_nonzero_count_double_complex is unavailable at run time.
-func TrySparse_get_vector_nonzero_count_double_complex(N Sparse_dimension, x **complex128, incx Sparse_stride) (int, error) {
-	if _sparse_get_vector_nonzero_count_double_complexSymbol == 0 {
+func TrySparse_get_vector_nonzero_count_double_complex(N Sparse_dimension, x *complex128, incx Sparse_stride) (int, error) {
+	if _sparse_get_vector_nonzero_count_double_complex == nil {
 		return 0, symbolCallError("sparse_get_vector_nonzero_count_double_complex", "15.5", _sparse_get_vector_nonzero_count_double_complexErr)
 	}
-	_r1 := appleffi.Call3(_sparse_get_vector_nonzero_count_double_complexSymbol, uintptr(N), uintptr(unsafe.Pointer(x)), uintptr(incx))
-	return int(_r1), nil
+	return _sparse_get_vector_nonzero_count_double_complex(N, complex128ABIPointer(x), incx), nil
 }
 
 // Sparse_get_vector_nonzero_count_double_complex.
@@ -11858,7 +12197,7 @@ func TrySparse_get_vector_nonzero_count_double_complex(N Sparse_dimension, x **c
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_get_vector_nonzero_count_double_complex(_:_:_:)
-func Sparse_get_vector_nonzero_count_double_complex(N Sparse_dimension, x **complex128, incx Sparse_stride) int {
+func Sparse_get_vector_nonzero_count_double_complex(N Sparse_dimension, x *complex128, incx Sparse_stride) int {
 	result, callErr := TrySparse_get_vector_nonzero_count_double_complex(N, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -11866,17 +12205,16 @@ func Sparse_get_vector_nonzero_count_double_complex(N Sparse_dimension, x **comp
 	return result
 }
 
-var _sparse_get_vector_nonzero_count_floatSymbol uintptr
+var _sparse_get_vector_nonzero_count_float func(N Sparse_dimension, x *float32, incx Sparse_stride) int
 var _sparse_get_vector_nonzero_count_floatErr error
 
 // TrySparse_get_vector_nonzero_count_float is like [Sparse_get_vector_nonzero_count_float] but returns an error
 // instead of panicking if sparse_get_vector_nonzero_count_float is unavailable at run time.
-func TrySparse_get_vector_nonzero_count_float(N Sparse_dimension, x **float32, incx Sparse_stride) (int, error) {
-	if _sparse_get_vector_nonzero_count_floatSymbol == 0 {
+func TrySparse_get_vector_nonzero_count_float(N Sparse_dimension, x []float32, incx Sparse_stride) (int, error) {
+	if _sparse_get_vector_nonzero_count_float == nil {
 		return 0, symbolCallError("sparse_get_vector_nonzero_count_float", "10.11", _sparse_get_vector_nonzero_count_floatErr)
 	}
-	_r1 := appleffi.Call3(_sparse_get_vector_nonzero_count_floatSymbol, uintptr(N), uintptr(unsafe.Pointer(x)), uintptr(incx))
-	return int(_r1), nil
+	return _sparse_get_vector_nonzero_count_float(N, unsafe.SliceData(x), incx), nil
 }
 
 // Sparse_get_vector_nonzero_count_float returns the number of nonzero values in the single-precision dense vector x.
@@ -11887,7 +12225,7 @@ func TrySparse_get_vector_nonzero_count_float(N Sparse_dimension, x **float32, i
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_get_vector_nonzero_count_float(_:_:_:)
-func Sparse_get_vector_nonzero_count_float(N Sparse_dimension, x **float32, incx Sparse_stride) int {
+func Sparse_get_vector_nonzero_count_float(N Sparse_dimension, x []float32, incx Sparse_stride) int {
 	result, callErr := TrySparse_get_vector_nonzero_count_float(N, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -11895,17 +12233,16 @@ func Sparse_get_vector_nonzero_count_float(N Sparse_dimension, x **float32, incx
 	return result
 }
 
-var _sparse_get_vector_nonzero_count_float_complexSymbol uintptr
+var _sparse_get_vector_nonzero_count_float_complex func(N Sparse_dimension, x *complex64ABI, incx Sparse_stride) int
 var _sparse_get_vector_nonzero_count_float_complexErr error
 
 // TrySparse_get_vector_nonzero_count_float_complex is like [Sparse_get_vector_nonzero_count_float_complex] but returns an error
 // instead of panicking if sparse_get_vector_nonzero_count_float_complex is unavailable at run time.
-func TrySparse_get_vector_nonzero_count_float_complex(N Sparse_dimension, x **complex64, incx Sparse_stride) (int, error) {
-	if _sparse_get_vector_nonzero_count_float_complexSymbol == 0 {
+func TrySparse_get_vector_nonzero_count_float_complex(N Sparse_dimension, x *complex64, incx Sparse_stride) (int, error) {
+	if _sparse_get_vector_nonzero_count_float_complex == nil {
 		return 0, symbolCallError("sparse_get_vector_nonzero_count_float_complex", "15.5", _sparse_get_vector_nonzero_count_float_complexErr)
 	}
-	_r1 := appleffi.Call3(_sparse_get_vector_nonzero_count_float_complexSymbol, uintptr(N), uintptr(unsafe.Pointer(x)), uintptr(incx))
-	return int(_r1), nil
+	return _sparse_get_vector_nonzero_count_float_complex(N, complex64ABIPointer(x), incx), nil
 }
 
 // Sparse_get_vector_nonzero_count_float_complex.
@@ -11916,7 +12253,7 @@ func TrySparse_get_vector_nonzero_count_float_complex(N Sparse_dimension, x **co
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_get_vector_nonzero_count_float_complex(_:_:_:)
-func Sparse_get_vector_nonzero_count_float_complex(N Sparse_dimension, x **complex64, incx Sparse_stride) int {
+func Sparse_get_vector_nonzero_count_float_complex(N Sparse_dimension, x *complex64, incx Sparse_stride) int {
 	result, callErr := TrySparse_get_vector_nonzero_count_float_complex(N, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -11924,34 +12261,16 @@ func Sparse_get_vector_nonzero_count_float_complex(N Sparse_dimension, x **compl
 	return result
 }
 
-var _sparse_inner_product_dense_doubleSymbol uintptr
+var _sparse_inner_product_dense_double func(nz Sparse_dimension, x *float64, indx *Sparse_index, y *float64, incy Sparse_stride) float64
 var _sparse_inner_product_dense_doubleErr error
 
 // TrySparse_inner_product_dense_double is like [Sparse_inner_product_dense_double] but returns an error
 // instead of panicking if sparse_inner_product_dense_double is unavailable at run time.
-func TrySparse_inner_product_dense_double(nz Sparse_dimension, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) (float64, error) {
-	if _sparse_inner_product_dense_doubleSymbol == 0 {
+func TrySparse_inner_product_dense_double(nz Sparse_dimension, x []float64, indx *Sparse_index, y []float64, incy Sparse_stride) (float64, error) {
+	if _sparse_inner_product_dense_double == nil {
 		return 0.0, symbolCallError("sparse_inner_product_dense_double", "10.11", _sparse_inner_product_dense_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	_args[0] = uintptr(nz)
-	_args[1] = uintptr(unsafe.Pointer(x))
-	_args[2] = uintptr(unsafe.Pointer(indx))
-	_args[3] = uintptr(unsafe.Pointer(y))
-	_args[4] = uintptr(incy)
-	_, _rf1 := appleffi.CallFloat(_sparse_inner_product_dense_doubleSymbol, 5, &_args, 0)
-	return math.Float64frombits(uint64(_rf1)), nil
+	return _sparse_inner_product_dense_double(nz, unsafe.SliceData(x), indx, unsafe.SliceData(y), incy), nil
 }
 
 // Sparse_inner_product_dense_double computes the inner product of sparse vector x with double-precision y, with both vectors containing double-precision values.
@@ -11962,7 +12281,7 @@ func TrySparse_inner_product_dense_double(nz Sparse_dimension, x **float64, indx
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_dense_double(_:_:_:_:_:)
-func Sparse_inner_product_dense_double(nz Sparse_dimension, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) float64 {
+func Sparse_inner_product_dense_double(nz Sparse_dimension, x []float64, indx *Sparse_index, y []float64, incy Sparse_stride) float64 {
 	result, callErr := TrySparse_inner_product_dense_double(nz, x, indx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -11970,17 +12289,17 @@ func Sparse_inner_product_dense_double(nz Sparse_dimension, x **float64, indx *S
 	return result
 }
 
-var _sparse_inner_product_dense_double_complex func(nz Sparse_dimension, x **complex128, indx *Sparse_index, y **complex128, incy Sparse_stride) complex128ABI
+var _sparse_inner_product_dense_double_complex func(nz Sparse_dimension, x *complex128ABI, indx *Sparse_index, y *complex128ABI, incy Sparse_stride) complex128ABI
 var _sparse_inner_product_dense_double_complexErr error
 
 // TrySparse_inner_product_dense_double_complex is like [Sparse_inner_product_dense_double_complex] but returns an error
 // instead of panicking if sparse_inner_product_dense_double_complex is unavailable at run time.
-func TrySparse_inner_product_dense_double_complex(nz Sparse_dimension, x **complex128, indx *Sparse_index, y **complex128, incy Sparse_stride) (complex128, error) {
+func TrySparse_inner_product_dense_double_complex(nz Sparse_dimension, x *complex128, indx *Sparse_index, y *complex128, incy Sparse_stride) (complex128, error) {
 	if _sparse_inner_product_dense_double_complex == nil {
 		return *new(complex128), symbolCallError("sparse_inner_product_dense_double_complex", "15.5", _sparse_inner_product_dense_double_complexErr)
 	}
 
-	result := _sparse_inner_product_dense_double_complex(nz, x, indx, y, incy)
+	result := _sparse_inner_product_dense_double_complex(nz, complex128ABIPointer(x), indx, complex128ABIPointer(y), incy)
 	return complex(result.Real, result.Imag), nil
 }
 
@@ -11992,7 +12311,7 @@ func TrySparse_inner_product_dense_double_complex(nz Sparse_dimension, x **compl
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_dense_double_complex
-func Sparse_inner_product_dense_double_complex(nz Sparse_dimension, x **complex128, indx *Sparse_index, y **complex128, incy Sparse_stride) complex128 {
+func Sparse_inner_product_dense_double_complex(nz Sparse_dimension, x *complex128, indx *Sparse_index, y *complex128, incy Sparse_stride) complex128 {
 	result, callErr := TrySparse_inner_product_dense_double_complex(nz, x, indx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -12000,34 +12319,16 @@ func Sparse_inner_product_dense_double_complex(nz Sparse_dimension, x **complex1
 	return result
 }
 
-var _sparse_inner_product_dense_floatSymbol uintptr
+var _sparse_inner_product_dense_float func(nz Sparse_dimension, x *float32, indx *Sparse_index, y *float32, incy Sparse_stride) float32
 var _sparse_inner_product_dense_floatErr error
 
 // TrySparse_inner_product_dense_float is like [Sparse_inner_product_dense_float] but returns an error
 // instead of panicking if sparse_inner_product_dense_float is unavailable at run time.
-func TrySparse_inner_product_dense_float(nz Sparse_dimension, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) (float32, error) {
-	if _sparse_inner_product_dense_floatSymbol == 0 {
+func TrySparse_inner_product_dense_float(nz Sparse_dimension, x []float32, indx *Sparse_index, y []float32, incy Sparse_stride) (float32, error) {
+	if _sparse_inner_product_dense_float == nil {
 		return 0.0, symbolCallError("sparse_inner_product_dense_float", "10.11", _sparse_inner_product_dense_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	_args[0] = uintptr(nz)
-	_args[1] = uintptr(unsafe.Pointer(x))
-	_args[2] = uintptr(unsafe.Pointer(indx))
-	_args[3] = uintptr(unsafe.Pointer(y))
-	_args[4] = uintptr(incy)
-	_, _rf1 := appleffi.CallFloat(_sparse_inner_product_dense_floatSymbol, 5, &_args, 0)
-	return math.Float32frombits(uint32(_rf1)), nil
+	return _sparse_inner_product_dense_float(nz, unsafe.SliceData(x), indx, unsafe.SliceData(y), incy), nil
 }
 
 // Sparse_inner_product_dense_float computes the inner product of sparse vector x with dense vector y, with both vectors containing single-precision values.
@@ -12038,7 +12339,7 @@ func TrySparse_inner_product_dense_float(nz Sparse_dimension, x **float32, indx 
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_dense_float(_:_:_:_:_:)
-func Sparse_inner_product_dense_float(nz Sparse_dimension, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) float32 {
+func Sparse_inner_product_dense_float(nz Sparse_dimension, x []float32, indx *Sparse_index, y []float32, incy Sparse_stride) float32 {
 	result, callErr := TrySparse_inner_product_dense_float(nz, x, indx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -12046,17 +12347,17 @@ func Sparse_inner_product_dense_float(nz Sparse_dimension, x **float32, indx *Sp
 	return result
 }
 
-var _sparse_inner_product_dense_float_complex func(nz Sparse_dimension, x **complex64, indx *Sparse_index, y **complex64, incy Sparse_stride) complex64ABI
+var _sparse_inner_product_dense_float_complex func(nz Sparse_dimension, x *complex64ABI, indx *Sparse_index, y *complex64ABI, incy Sparse_stride) complex64ABI
 var _sparse_inner_product_dense_float_complexErr error
 
 // TrySparse_inner_product_dense_float_complex is like [Sparse_inner_product_dense_float_complex] but returns an error
 // instead of panicking if sparse_inner_product_dense_float_complex is unavailable at run time.
-func TrySparse_inner_product_dense_float_complex(nz Sparse_dimension, x **complex64, indx *Sparse_index, y **complex64, incy Sparse_stride) (complex64, error) {
+func TrySparse_inner_product_dense_float_complex(nz Sparse_dimension, x *complex64, indx *Sparse_index, y *complex64, incy Sparse_stride) (complex64, error) {
 	if _sparse_inner_product_dense_float_complex == nil {
 		return *new(complex64), symbolCallError("sparse_inner_product_dense_float_complex", "15.5", _sparse_inner_product_dense_float_complexErr)
 	}
 
-	result := _sparse_inner_product_dense_float_complex(nz, x, indx, y, incy)
+	result := _sparse_inner_product_dense_float_complex(nz, complex64ABIPointer(x), indx, complex64ABIPointer(y), incy)
 	return complex(result.Real, result.Imag), nil
 }
 
@@ -12068,7 +12369,7 @@ func TrySparse_inner_product_dense_float_complex(nz Sparse_dimension, x **comple
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_dense_float_complex
-func Sparse_inner_product_dense_float_complex(nz Sparse_dimension, x **complex64, indx *Sparse_index, y **complex64, incy Sparse_stride) complex64 {
+func Sparse_inner_product_dense_float_complex(nz Sparse_dimension, x *complex64, indx *Sparse_index, y *complex64, incy Sparse_stride) complex64 {
 	result, callErr := TrySparse_inner_product_dense_float_complex(nz, x, indx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -12076,38 +12377,16 @@ func Sparse_inner_product_dense_float_complex(nz Sparse_dimension, x **complex64
 	return result
 }
 
-var _sparse_inner_product_sparse_doubleSymbol uintptr
+var _sparse_inner_product_sparse_double func(nzx Sparse_dimension, nzy Sparse_dimension, x *float64, indx *Sparse_index, y *float64, indy *Sparse_index) float64
 var _sparse_inner_product_sparse_doubleErr error
 
 // TrySparse_inner_product_sparse_double is like [Sparse_inner_product_sparse_double] but returns an error
 // instead of panicking if sparse_inner_product_sparse_double is unavailable at run time.
-func TrySparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dimension, x **float64, indx *Sparse_index, y **float64, indy *Sparse_index) (float64, error) {
-	if _sparse_inner_product_sparse_doubleSymbol == 0 {
+func TrySparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dimension, x []float64, indx *Sparse_index, y []float64, indy *Sparse_index) (float64, error) {
+	if _sparse_inner_product_sparse_double == nil {
 		return 0.0, symbolCallError("sparse_inner_product_sparse_double", "10.11", _sparse_inner_product_sparse_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	if indy != nil {
-		_pinner.Pin(indy)
-	}
-	_args[0] = uintptr(nzx)
-	_args[1] = uintptr(nzy)
-	_args[2] = uintptr(unsafe.Pointer(x))
-	_args[3] = uintptr(unsafe.Pointer(indx))
-	_args[4] = uintptr(unsafe.Pointer(y))
-	_args[5] = uintptr(unsafe.Pointer(indy))
-	_, _rf1 := appleffi.CallFloat(_sparse_inner_product_sparse_doubleSymbol, 6, &_args, 0)
-	return math.Float64frombits(uint64(_rf1)), nil
+	return _sparse_inner_product_sparse_double(nzx, nzy, unsafe.SliceData(x), indx, unsafe.SliceData(y), indy), nil
 }
 
 // Sparse_inner_product_sparse_double computes the inner product of sparse vector x with sparse vector y, with both vectors containing double-precision values.
@@ -12118,7 +12397,7 @@ func TrySparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dime
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_sparse_double(_:_:_:_:_:_:)
-func Sparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dimension, x **float64, indx *Sparse_index, y **float64, indy *Sparse_index) float64 {
+func Sparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dimension, x []float64, indx *Sparse_index, y []float64, indy *Sparse_index) float64 {
 	result, callErr := TrySparse_inner_product_sparse_double(nzx, nzy, x, indx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -12126,17 +12405,17 @@ func Sparse_inner_product_sparse_double(nzx Sparse_dimension, nzy Sparse_dimensi
 	return result
 }
 
-var _sparse_inner_product_sparse_double_complex func(nzx Sparse_dimension, nzy Sparse_dimension, x **complex128, indx *Sparse_index, y **complex128, indy *Sparse_index) complex128ABI
+var _sparse_inner_product_sparse_double_complex func(nzx Sparse_dimension, nzy Sparse_dimension, x *complex128ABI, indx *Sparse_index, y *complex128ABI, indy *Sparse_index) complex128ABI
 var _sparse_inner_product_sparse_double_complexErr error
 
 // TrySparse_inner_product_sparse_double_complex is like [Sparse_inner_product_sparse_double_complex] but returns an error
 // instead of panicking if sparse_inner_product_sparse_double_complex is unavailable at run time.
-func TrySparse_inner_product_sparse_double_complex(nzx Sparse_dimension, nzy Sparse_dimension, x **complex128, indx *Sparse_index, y **complex128, indy *Sparse_index) (complex128, error) {
+func TrySparse_inner_product_sparse_double_complex(nzx Sparse_dimension, nzy Sparse_dimension, x *complex128, indx *Sparse_index, y *complex128, indy *Sparse_index) (complex128, error) {
 	if _sparse_inner_product_sparse_double_complex == nil {
 		return *new(complex128), symbolCallError("sparse_inner_product_sparse_double_complex", "15.5", _sparse_inner_product_sparse_double_complexErr)
 	}
 
-	result := _sparse_inner_product_sparse_double_complex(nzx, nzy, x, indx, y, indy)
+	result := _sparse_inner_product_sparse_double_complex(nzx, nzy, complex128ABIPointer(x), indx, complex128ABIPointer(y), indy)
 	return complex(result.Real, result.Imag), nil
 }
 
@@ -12148,7 +12427,7 @@ func TrySparse_inner_product_sparse_double_complex(nzx Sparse_dimension, nzy Spa
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_sparse_double_complex
-func Sparse_inner_product_sparse_double_complex(nzx Sparse_dimension, nzy Sparse_dimension, x **complex128, indx *Sparse_index, y **complex128, indy *Sparse_index) complex128 {
+func Sparse_inner_product_sparse_double_complex(nzx Sparse_dimension, nzy Sparse_dimension, x *complex128, indx *Sparse_index, y *complex128, indy *Sparse_index) complex128 {
 	result, callErr := TrySparse_inner_product_sparse_double_complex(nzx, nzy, x, indx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -12156,38 +12435,16 @@ func Sparse_inner_product_sparse_double_complex(nzx Sparse_dimension, nzy Sparse
 	return result
 }
 
-var _sparse_inner_product_sparse_floatSymbol uintptr
+var _sparse_inner_product_sparse_float func(nzx Sparse_dimension, nzy Sparse_dimension, x *float32, indx *Sparse_index, y *float32, indy *Sparse_index) float32
 var _sparse_inner_product_sparse_floatErr error
 
 // TrySparse_inner_product_sparse_float is like [Sparse_inner_product_sparse_float] but returns an error
 // instead of panicking if sparse_inner_product_sparse_float is unavailable at run time.
-func TrySparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimension, x **float32, indx *Sparse_index, y **float32, indy *Sparse_index) (float32, error) {
-	if _sparse_inner_product_sparse_floatSymbol == 0 {
+func TrySparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimension, x []float32, indx *Sparse_index, y []float32, indy *Sparse_index) (float32, error) {
+	if _sparse_inner_product_sparse_float == nil {
 		return 0.0, symbolCallError("sparse_inner_product_sparse_float", "10.11", _sparse_inner_product_sparse_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	if indy != nil {
-		_pinner.Pin(indy)
-	}
-	_args[0] = uintptr(nzx)
-	_args[1] = uintptr(nzy)
-	_args[2] = uintptr(unsafe.Pointer(x))
-	_args[3] = uintptr(unsafe.Pointer(indx))
-	_args[4] = uintptr(unsafe.Pointer(y))
-	_args[5] = uintptr(unsafe.Pointer(indy))
-	_, _rf1 := appleffi.CallFloat(_sparse_inner_product_sparse_floatSymbol, 6, &_args, 0)
-	return math.Float32frombits(uint32(_rf1)), nil
+	return _sparse_inner_product_sparse_float(nzx, nzy, unsafe.SliceData(x), indx, unsafe.SliceData(y), indy), nil
 }
 
 // Sparse_inner_product_sparse_float computes the inner product of sparse vector x with sparse vector y, with both vectors containing single-precision values.
@@ -12198,7 +12455,7 @@ func TrySparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimen
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_sparse_float(_:_:_:_:_:_:)
-func Sparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimension, x **float32, indx *Sparse_index, y **float32, indy *Sparse_index) float32 {
+func Sparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimension, x []float32, indx *Sparse_index, y []float32, indy *Sparse_index) float32 {
 	result, callErr := TrySparse_inner_product_sparse_float(nzx, nzy, x, indx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -12206,17 +12463,17 @@ func Sparse_inner_product_sparse_float(nzx Sparse_dimension, nzy Sparse_dimensio
 	return result
 }
 
-var _sparse_inner_product_sparse_float_complex func(nzx Sparse_dimension, nzy Sparse_dimension, x **complex64, indx *Sparse_index, y **complex64, indy *Sparse_index) complex64ABI
+var _sparse_inner_product_sparse_float_complex func(nzx Sparse_dimension, nzy Sparse_dimension, x *complex64ABI, indx *Sparse_index, y *complex64ABI, indy *Sparse_index) complex64ABI
 var _sparse_inner_product_sparse_float_complexErr error
 
 // TrySparse_inner_product_sparse_float_complex is like [Sparse_inner_product_sparse_float_complex] but returns an error
 // instead of panicking if sparse_inner_product_sparse_float_complex is unavailable at run time.
-func TrySparse_inner_product_sparse_float_complex(nzx Sparse_dimension, nzy Sparse_dimension, x **complex64, indx *Sparse_index, y **complex64, indy *Sparse_index) (complex64, error) {
+func TrySparse_inner_product_sparse_float_complex(nzx Sparse_dimension, nzy Sparse_dimension, x *complex64, indx *Sparse_index, y *complex64, indy *Sparse_index) (complex64, error) {
 	if _sparse_inner_product_sparse_float_complex == nil {
 		return *new(complex64), symbolCallError("sparse_inner_product_sparse_float_complex", "15.5", _sparse_inner_product_sparse_float_complexErr)
 	}
 
-	result := _sparse_inner_product_sparse_float_complex(nzx, nzy, x, indx, y, indy)
+	result := _sparse_inner_product_sparse_float_complex(nzx, nzy, complex64ABIPointer(x), indx, complex64ABIPointer(y), indy)
 	return complex(result.Real, result.Imag), nil
 }
 
@@ -12228,7 +12485,7 @@ func TrySparse_inner_product_sparse_float_complex(nzx Sparse_dimension, nzy Spar
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_inner_product_sparse_float_complex
-func Sparse_inner_product_sparse_float_complex(nzx Sparse_dimension, nzy Sparse_dimension, x **complex64, indx *Sparse_index, y **complex64, indy *Sparse_index) complex64 {
+func Sparse_inner_product_sparse_float_complex(nzx Sparse_dimension, nzy Sparse_dimension, x *complex64, indx *Sparse_index, y *complex64, indy *Sparse_index) complex64 {
 	result, callErr := TrySparse_inner_product_sparse_float_complex(nzx, nzy, x, indx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -12236,17 +12493,16 @@ func Sparse_inner_product_sparse_float_complex(nzx Sparse_dimension, nzy Sparse_
 	return result
 }
 
-var _sparse_insert_block_doubleSymbol uintptr
+var _sparse_insert_block_double func(A Sparse_matrix_double, val *float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
 var _sparse_insert_block_doubleErr error
 
 // TrySparse_insert_block_double is like [Sparse_insert_block_double] but returns an error
 // instead of panicking if sparse_insert_block_double is unavailable at run time.
-func TrySparse_insert_block_double(A Sparse_matrix_double, val **float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_block_doubleSymbol == 0 {
+func TrySparse_insert_block_double(A Sparse_matrix_double, val []float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_block_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_double", "10.11", _sparse_insert_block_doubleErr)
 	}
-	_r1 := appleffi.Call6(_sparse_insert_block_doubleSymbol, uintptr(A), uintptr(unsafe.Pointer(val)), uintptr(row_stride), uintptr(col_stride), uintptr(bi), uintptr(bj))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_block_double(A, unsafe.SliceData(val), row_stride, col_stride, bi, bj), nil
 }
 
 // Sparse_insert_block_double inserts a dense block of entries into a double-precision matrix.
@@ -12257,7 +12513,7 @@ func TrySparse_insert_block_double(A Sparse_matrix_double, val **float64, row_st
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_block_double(_:_:_:_:_:_:)
-func Sparse_insert_block_double(A Sparse_matrix_double, val **float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
+func Sparse_insert_block_double(A Sparse_matrix_double, val []float64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_block_double(A, val, row_stride, col_stride, bi, bj)
 	if callErr != nil {
 		panic(callErr)
@@ -12265,17 +12521,16 @@ func Sparse_insert_block_double(A Sparse_matrix_double, val **float64, row_strid
 	return result
 }
 
-var _sparse_insert_block_double_complexSymbol uintptr
+var _sparse_insert_block_double_complex func(A Sparse_matrix_double_complex, val *complex128ABI, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
 var _sparse_insert_block_double_complexErr error
 
 // TrySparse_insert_block_double_complex is like [Sparse_insert_block_double_complex] but returns an error
 // instead of panicking if sparse_insert_block_double_complex is unavailable at run time.
-func TrySparse_insert_block_double_complex(A Sparse_matrix_double_complex, val **complex128, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_block_double_complexSymbol == 0 {
+func TrySparse_insert_block_double_complex(A Sparse_matrix_double_complex, val *complex128, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_block_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_double_complex", "15.5", _sparse_insert_block_double_complexErr)
 	}
-	_r1 := appleffi.Call6(_sparse_insert_block_double_complexSymbol, uintptr(A), uintptr(unsafe.Pointer(val)), uintptr(row_stride), uintptr(col_stride), uintptr(bi), uintptr(bj))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_block_double_complex(A, complex128ABIPointer(val), row_stride, col_stride, bi, bj), nil
 }
 
 // Sparse_insert_block_double_complex.
@@ -12286,7 +12541,7 @@ func TrySparse_insert_block_double_complex(A Sparse_matrix_double_complex, val *
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_block_double_complex(_:_:_:_:_:_:)
-func Sparse_insert_block_double_complex(A Sparse_matrix_double_complex, val **complex128, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
+func Sparse_insert_block_double_complex(A Sparse_matrix_double_complex, val *complex128, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_block_double_complex(A, val, row_stride, col_stride, bi, bj)
 	if callErr != nil {
 		panic(callErr)
@@ -12294,17 +12549,16 @@ func Sparse_insert_block_double_complex(A Sparse_matrix_double_complex, val **co
 	return result
 }
 
-var _sparse_insert_block_floatSymbol uintptr
+var _sparse_insert_block_float func(A Sparse_matrix_float, val *float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
 var _sparse_insert_block_floatErr error
 
 // TrySparse_insert_block_float is like [Sparse_insert_block_float] but returns an error
 // instead of panicking if sparse_insert_block_float is unavailable at run time.
-func TrySparse_insert_block_float(A Sparse_matrix_float, val **float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_block_floatSymbol == 0 {
+func TrySparse_insert_block_float(A Sparse_matrix_float, val []float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_block_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_float", "10.11", _sparse_insert_block_floatErr)
 	}
-	_r1 := appleffi.Call6(_sparse_insert_block_floatSymbol, uintptr(A), uintptr(unsafe.Pointer(val)), uintptr(row_stride), uintptr(col_stride), uintptr(bi), uintptr(bj))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_block_float(A, unsafe.SliceData(val), row_stride, col_stride, bi, bj), nil
 }
 
 // Sparse_insert_block_float inserts a dense block of entries into a single-precision matrix.
@@ -12315,7 +12569,7 @@ func TrySparse_insert_block_float(A Sparse_matrix_float, val **float32, row_stri
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_block_float(_:_:_:_:_:_:)
-func Sparse_insert_block_float(A Sparse_matrix_float, val **float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
+func Sparse_insert_block_float(A Sparse_matrix_float, val []float32, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_block_float(A, val, row_stride, col_stride, bi, bj)
 	if callErr != nil {
 		panic(callErr)
@@ -12323,17 +12577,16 @@ func Sparse_insert_block_float(A Sparse_matrix_float, val **float32, row_stride 
 	return result
 }
 
-var _sparse_insert_block_float_complexSymbol uintptr
+var _sparse_insert_block_float_complex func(A Sparse_matrix_float_complex, val *complex64ABI, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status
 var _sparse_insert_block_float_complexErr error
 
 // TrySparse_insert_block_float_complex is like [Sparse_insert_block_float_complex] but returns an error
 // instead of panicking if sparse_insert_block_float_complex is unavailable at run time.
-func TrySparse_insert_block_float_complex(A Sparse_matrix_float_complex, val **complex64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_block_float_complexSymbol == 0 {
+func TrySparse_insert_block_float_complex(A Sparse_matrix_float_complex, val *complex64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_block_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_block_float_complex", "15.5", _sparse_insert_block_float_complexErr)
 	}
-	_r1 := appleffi.Call6(_sparse_insert_block_float_complexSymbol, uintptr(A), uintptr(unsafe.Pointer(val)), uintptr(row_stride), uintptr(col_stride), uintptr(bi), uintptr(bj))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_block_float_complex(A, complex64ABIPointer(val), row_stride, col_stride, bi, bj), nil
 }
 
 // Sparse_insert_block_float_complex.
@@ -12344,7 +12597,7 @@ func TrySparse_insert_block_float_complex(A Sparse_matrix_float_complex, val **c
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_block_float_complex(_:_:_:_:_:_:)
-func Sparse_insert_block_float_complex(A Sparse_matrix_float_complex, val **complex64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
+func Sparse_insert_block_float_complex(A Sparse_matrix_float_complex, val *complex64, row_stride Sparse_dimension, col_stride Sparse_dimension, bi Sparse_index, bj Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_block_float_complex(A, val, row_stride, col_stride, bi, bj)
 	if callErr != nil {
 		panic(callErr)
@@ -12352,17 +12605,16 @@ func Sparse_insert_block_float_complex(A Sparse_matrix_float_complex, val **comp
 	return result
 }
 
-var _sparse_insert_col_doubleSymbol uintptr
+var _sparse_insert_col_double func(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val *float64, indx *Sparse_index) Sparse_status
 var _sparse_insert_col_doubleErr error
 
 // TrySparse_insert_col_double is like [Sparse_insert_col_double] but returns an error
 // instead of panicking if sparse_insert_col_double is unavailable at run time.
-func TrySparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_col_doubleSymbol == 0 {
+func TrySparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val []float64, indx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_col_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_double", "10.11", _sparse_insert_col_doubleErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_col_doubleSymbol, uintptr(A), uintptr(j), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_col_double(A, j, nz, unsafe.SliceData(val), indx), nil
 }
 
 // Sparse_insert_col_double inserts a list of scalar entries into a single column of a double-precision sparse matrix.
@@ -12373,7 +12625,7 @@ func TrySparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Spar
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_col_double(_:_:_:_:_:)
-func Sparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val **float64, indx *Sparse_index) Sparse_status {
+func Sparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_dimension, val []float64, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_col_double(A, j, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -12381,17 +12633,16 @@ func Sparse_insert_col_double(A Sparse_matrix_double, j Sparse_index, nz Sparse_
 	return result
 }
 
-var _sparse_insert_col_double_complexSymbol uintptr
+var _sparse_insert_col_double_complex func(A Sparse_matrix_double_complex, j Sparse_index, nz Sparse_dimension, val *complex128ABI, indx *Sparse_index) Sparse_status
 var _sparse_insert_col_double_complexErr error
 
 // TrySparse_insert_col_double_complex is like [Sparse_insert_col_double_complex] but returns an error
 // instead of panicking if sparse_insert_col_double_complex is unavailable at run time.
-func TrySparse_insert_col_double_complex(A Sparse_matrix_double_complex, j Sparse_index, nz Sparse_dimension, val **complex128, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_col_double_complexSymbol == 0 {
+func TrySparse_insert_col_double_complex(A Sparse_matrix_double_complex, j Sparse_index, nz Sparse_dimension, val *complex128, indx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_col_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_double_complex", "15.5", _sparse_insert_col_double_complexErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_col_double_complexSymbol, uintptr(A), uintptr(j), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_col_double_complex(A, j, nz, complex128ABIPointer(val), indx), nil
 }
 
 // Sparse_insert_col_double_complex.
@@ -12402,7 +12653,7 @@ func TrySparse_insert_col_double_complex(A Sparse_matrix_double_complex, j Spars
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_col_double_complex(_:_:_:_:_:)
-func Sparse_insert_col_double_complex(A Sparse_matrix_double_complex, j Sparse_index, nz Sparse_dimension, val **complex128, indx *Sparse_index) Sparse_status {
+func Sparse_insert_col_double_complex(A Sparse_matrix_double_complex, j Sparse_index, nz Sparse_dimension, val *complex128, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_col_double_complex(A, j, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -12410,17 +12661,16 @@ func Sparse_insert_col_double_complex(A Sparse_matrix_double_complex, j Sparse_i
 	return result
 }
 
-var _sparse_insert_col_floatSymbol uintptr
+var _sparse_insert_col_float func(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val *float32, indx *Sparse_index) Sparse_status
 var _sparse_insert_col_floatErr error
 
 // TrySparse_insert_col_float is like [Sparse_insert_col_float] but returns an error
 // instead of panicking if sparse_insert_col_float is unavailable at run time.
-func TrySparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_col_floatSymbol == 0 {
+func TrySparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val []float32, indx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_col_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_float", "10.11", _sparse_insert_col_floatErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_col_floatSymbol, uintptr(A), uintptr(j), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_col_float(A, j, nz, unsafe.SliceData(val), indx), nil
 }
 
 // Sparse_insert_col_float inserts a list of scalar entries into a single column of a single-precision sparse matrix.
@@ -12431,7 +12681,7 @@ func TrySparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_col_float(_:_:_:_:_:)
-func Sparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val **float32, indx *Sparse_index) Sparse_status {
+func Sparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_dimension, val []float32, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_col_float(A, j, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -12439,17 +12689,16 @@ func Sparse_insert_col_float(A Sparse_matrix_float, j Sparse_index, nz Sparse_di
 	return result
 }
 
-var _sparse_insert_col_float_complexSymbol uintptr
+var _sparse_insert_col_float_complex func(A Sparse_matrix_float_complex, j Sparse_index, nz Sparse_dimension, val *complex64ABI, indx *Sparse_index) Sparse_status
 var _sparse_insert_col_float_complexErr error
 
 // TrySparse_insert_col_float_complex is like [Sparse_insert_col_float_complex] but returns an error
 // instead of panicking if sparse_insert_col_float_complex is unavailable at run time.
-func TrySparse_insert_col_float_complex(A Sparse_matrix_float_complex, j Sparse_index, nz Sparse_dimension, val **complex64, indx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_col_float_complexSymbol == 0 {
+func TrySparse_insert_col_float_complex(A Sparse_matrix_float_complex, j Sparse_index, nz Sparse_dimension, val *complex64, indx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_col_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_col_float_complex", "15.5", _sparse_insert_col_float_complexErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_col_float_complexSymbol, uintptr(A), uintptr(j), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_col_float_complex(A, j, nz, complex64ABIPointer(val), indx), nil
 }
 
 // Sparse_insert_col_float_complex.
@@ -12460,7 +12709,7 @@ func TrySparse_insert_col_float_complex(A Sparse_matrix_float_complex, j Sparse_
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_col_float_complex(_:_:_:_:_:)
-func Sparse_insert_col_float_complex(A Sparse_matrix_float_complex, j Sparse_index, nz Sparse_dimension, val **complex64, indx *Sparse_index) Sparse_status {
+func Sparse_insert_col_float_complex(A Sparse_matrix_float_complex, j Sparse_index, nz Sparse_dimension, val *complex64, indx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_col_float_complex(A, j, nz, val, indx)
 	if callErr != nil {
 		panic(callErr)
@@ -12468,17 +12717,16 @@ func Sparse_insert_col_float_complex(A Sparse_matrix_float_complex, j Sparse_ind
 	return result
 }
 
-var _sparse_insert_entries_doubleSymbol uintptr
+var _sparse_insert_entries_double func(A Sparse_matrix_double, N Sparse_dimension, val *float64, indx *Sparse_index, jndx *Sparse_index) Sparse_status
 var _sparse_insert_entries_doubleErr error
 
 // TrySparse_insert_entries_double is like [Sparse_insert_entries_double] but returns an error
 // instead of panicking if sparse_insert_entries_double is unavailable at run time.
-func TrySparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, val **float64, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entries_doubleSymbol == 0 {
+func TrySparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, val []float64, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_entries_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_double", "10.11", _sparse_insert_entries_doubleErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_entries_doubleSymbol, uintptr(A), uintptr(N), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_entries_double(A, N, unsafe.SliceData(val), indx, jndx), nil
 }
 
 // Sparse_insert_entries_double inserts a list of scalar entries into a double-precision sparse matrix.
@@ -12489,7 +12737,7 @@ func TrySparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension,
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_entries_double(_:_:_:_:_:)
-func Sparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, val **float64, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, val []float64, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_entries_double(A, N, val, indx, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12497,17 +12745,16 @@ func Sparse_insert_entries_double(A Sparse_matrix_double, N Sparse_dimension, va
 	return result
 }
 
-var _sparse_insert_entries_double_complexSymbol uintptr
+var _sparse_insert_entries_double_complex func(A Sparse_matrix_double_complex, N Sparse_dimension, val *complex128ABI, indx *Sparse_index, jndx *Sparse_index) Sparse_status
 var _sparse_insert_entries_double_complexErr error
 
 // TrySparse_insert_entries_double_complex is like [Sparse_insert_entries_double_complex] but returns an error
 // instead of panicking if sparse_insert_entries_double_complex is unavailable at run time.
-func TrySparse_insert_entries_double_complex(A Sparse_matrix_double_complex, N Sparse_dimension, val **complex128, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entries_double_complexSymbol == 0 {
+func TrySparse_insert_entries_double_complex(A Sparse_matrix_double_complex, N Sparse_dimension, val *complex128, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_entries_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_double_complex", "15.5", _sparse_insert_entries_double_complexErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_entries_double_complexSymbol, uintptr(A), uintptr(N), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_entries_double_complex(A, N, complex128ABIPointer(val), indx, jndx), nil
 }
 
 // Sparse_insert_entries_double_complex.
@@ -12518,7 +12765,7 @@ func TrySparse_insert_entries_double_complex(A Sparse_matrix_double_complex, N S
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_entries_double_complex(_:_:_:_:_:)
-func Sparse_insert_entries_double_complex(A Sparse_matrix_double_complex, N Sparse_dimension, val **complex128, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_entries_double_complex(A Sparse_matrix_double_complex, N Sparse_dimension, val *complex128, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_entries_double_complex(A, N, val, indx, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12526,17 +12773,16 @@ func Sparse_insert_entries_double_complex(A Sparse_matrix_double_complex, N Spar
 	return result
 }
 
-var _sparse_insert_entries_floatSymbol uintptr
+var _sparse_insert_entries_float func(A Sparse_matrix_float, N Sparse_dimension, val *float32, indx *Sparse_index, jndx *Sparse_index) Sparse_status
 var _sparse_insert_entries_floatErr error
 
 // TrySparse_insert_entries_float is like [Sparse_insert_entries_float] but returns an error
 // instead of panicking if sparse_insert_entries_float is unavailable at run time.
-func TrySparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val **float32, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entries_floatSymbol == 0 {
+func TrySparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val []float32, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_entries_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_float", "10.11", _sparse_insert_entries_floatErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_entries_floatSymbol, uintptr(A), uintptr(N), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_entries_float(A, N, unsafe.SliceData(val), indx, jndx), nil
 }
 
 // Sparse_insert_entries_float inserts a list of scalar entries into a single-precision sparse matrix.
@@ -12547,7 +12793,7 @@ func TrySparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, v
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_entries_float(_:_:_:_:_:)
-func Sparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val **float32, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val []float32, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_entries_float(A, N, val, indx, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12555,17 +12801,16 @@ func Sparse_insert_entries_float(A Sparse_matrix_float, N Sparse_dimension, val 
 	return result
 }
 
-var _sparse_insert_entries_float_complexSymbol uintptr
+var _sparse_insert_entries_float_complex func(A Sparse_matrix_float_complex, N Sparse_dimension, val *complex64ABI, indx *Sparse_index, jndx *Sparse_index) Sparse_status
 var _sparse_insert_entries_float_complexErr error
 
 // TrySparse_insert_entries_float_complex is like [Sparse_insert_entries_float_complex] but returns an error
 // instead of panicking if sparse_insert_entries_float_complex is unavailable at run time.
-func TrySparse_insert_entries_float_complex(A Sparse_matrix_float_complex, N Sparse_dimension, val **complex64, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_entries_float_complexSymbol == 0 {
+func TrySparse_insert_entries_float_complex(A Sparse_matrix_float_complex, N Sparse_dimension, val *complex64, indx *Sparse_index, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_entries_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_entries_float_complex", "15.5", _sparse_insert_entries_float_complexErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_entries_float_complexSymbol, uintptr(A), uintptr(N), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_entries_float_complex(A, N, complex64ABIPointer(val), indx, jndx), nil
 }
 
 // Sparse_insert_entries_float_complex.
@@ -12576,7 +12821,7 @@ func TrySparse_insert_entries_float_complex(A Sparse_matrix_float_complex, N Spa
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_entries_float_complex(_:_:_:_:_:)
-func Sparse_insert_entries_float_complex(A Sparse_matrix_float_complex, N Sparse_dimension, val **complex64, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_entries_float_complex(A Sparse_matrix_float_complex, N Sparse_dimension, val *complex64, indx *Sparse_index, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_entries_float_complex(A, N, val, indx, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12708,17 +12953,16 @@ func Sparse_insert_entry_float_complex(A Sparse_matrix_float_complex, val comple
 	return result
 }
 
-var _sparse_insert_row_doubleSymbol uintptr
+var _sparse_insert_row_double func(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val *float64, jndx *Sparse_index) Sparse_status
 var _sparse_insert_row_doubleErr error
 
 // TrySparse_insert_row_double is like [Sparse_insert_row_double] but returns an error
 // instead of panicking if sparse_insert_row_double is unavailable at run time.
-func TrySparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_row_doubleSymbol == 0 {
+func TrySparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val []float64, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_row_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_double", "10.11", _sparse_insert_row_doubleErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_row_doubleSymbol, uintptr(A), uintptr(i), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_row_double(A, i, nz, unsafe.SliceData(val), jndx), nil
 }
 
 // Sparse_insert_row_double inserts a list of scalar entries into a single row of a double-precision sparse matrix.
@@ -12729,7 +12973,7 @@ func TrySparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Spar
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_row_double(_:_:_:_:_:)
-func Sparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val **float64, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_dimension, val []float64, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_row_double(A, i, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12737,17 +12981,16 @@ func Sparse_insert_row_double(A Sparse_matrix_double, i Sparse_index, nz Sparse_
 	return result
 }
 
-var _sparse_insert_row_double_complexSymbol uintptr
+var _sparse_insert_row_double_complex func(A Sparse_matrix_double_complex, i Sparse_index, nz Sparse_dimension, val *complex128ABI, jndx *Sparse_index) Sparse_status
 var _sparse_insert_row_double_complexErr error
 
 // TrySparse_insert_row_double_complex is like [Sparse_insert_row_double_complex] but returns an error
 // instead of panicking if sparse_insert_row_double_complex is unavailable at run time.
-func TrySparse_insert_row_double_complex(A Sparse_matrix_double_complex, i Sparse_index, nz Sparse_dimension, val **complex128, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_row_double_complexSymbol == 0 {
+func TrySparse_insert_row_double_complex(A Sparse_matrix_double_complex, i Sparse_index, nz Sparse_dimension, val *complex128, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_row_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_double_complex", "15.5", _sparse_insert_row_double_complexErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_row_double_complexSymbol, uintptr(A), uintptr(i), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_row_double_complex(A, i, nz, complex128ABIPointer(val), jndx), nil
 }
 
 // Sparse_insert_row_double_complex.
@@ -12758,7 +13001,7 @@ func TrySparse_insert_row_double_complex(A Sparse_matrix_double_complex, i Spars
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_row_double_complex(_:_:_:_:_:)
-func Sparse_insert_row_double_complex(A Sparse_matrix_double_complex, i Sparse_index, nz Sparse_dimension, val **complex128, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_row_double_complex(A Sparse_matrix_double_complex, i Sparse_index, nz Sparse_dimension, val *complex128, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_row_double_complex(A, i, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12766,17 +13009,16 @@ func Sparse_insert_row_double_complex(A Sparse_matrix_double_complex, i Sparse_i
 	return result
 }
 
-var _sparse_insert_row_floatSymbol uintptr
+var _sparse_insert_row_float func(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val *float32, jndx *Sparse_index) Sparse_status
 var _sparse_insert_row_floatErr error
 
 // TrySparse_insert_row_float is like [Sparse_insert_row_float] but returns an error
 // instead of panicking if sparse_insert_row_float is unavailable at run time.
-func TrySparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_row_floatSymbol == 0 {
+func TrySparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val []float32, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_row_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_float", "10.11", _sparse_insert_row_floatErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_row_floatSymbol, uintptr(A), uintptr(i), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_row_float(A, i, nz, unsafe.SliceData(val), jndx), nil
 }
 
 // Sparse_insert_row_float inserts a list of scalar entries into a single row of a single-precision sparse matrix.
@@ -12787,7 +13029,7 @@ func TrySparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_row_float(_:_:_:_:_:)
-func Sparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val **float32, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_dimension, val []float32, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_row_float(A, i, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -12795,17 +13037,16 @@ func Sparse_insert_row_float(A Sparse_matrix_float, i Sparse_index, nz Sparse_di
 	return result
 }
 
-var _sparse_insert_row_float_complexSymbol uintptr
+var _sparse_insert_row_float_complex func(A Sparse_matrix_float_complex, i Sparse_index, nz Sparse_dimension, val *complex64ABI, jndx *Sparse_index) Sparse_status
 var _sparse_insert_row_float_complexErr error
 
 // TrySparse_insert_row_float_complex is like [Sparse_insert_row_float_complex] but returns an error
 // instead of panicking if sparse_insert_row_float_complex is unavailable at run time.
-func TrySparse_insert_row_float_complex(A Sparse_matrix_float_complex, i Sparse_index, nz Sparse_dimension, val **complex64, jndx *Sparse_index) (Sparse_status, error) {
-	if _sparse_insert_row_float_complexSymbol == 0 {
+func TrySparse_insert_row_float_complex(A Sparse_matrix_float_complex, i Sparse_index, nz Sparse_dimension, val *complex64, jndx *Sparse_index) (Sparse_status, error) {
+	if _sparse_insert_row_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_insert_row_float_complex", "15.5", _sparse_insert_row_float_complexErr)
 	}
-	_r1 := appleffi.Call5(_sparse_insert_row_float_complexSymbol, uintptr(A), uintptr(i), uintptr(nz), uintptr(unsafe.Pointer(val)), uintptr(unsafe.Pointer(jndx)))
-	return Sparse_status(_r1), nil
+	return _sparse_insert_row_float_complex(A, i, nz, complex64ABIPointer(val), jndx), nil
 }
 
 // Sparse_insert_row_float_complex.
@@ -12816,7 +13057,7 @@ func TrySparse_insert_row_float_complex(A Sparse_matrix_float_complex, i Sparse_
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_insert_row_float_complex(_:_:_:_:_:)
-func Sparse_insert_row_float_complex(A Sparse_matrix_float_complex, i Sparse_index, nz Sparse_dimension, val **complex64, jndx *Sparse_index) Sparse_status {
+func Sparse_insert_row_float_complex(A Sparse_matrix_float_complex, i Sparse_index, nz Sparse_dimension, val *complex64, jndx *Sparse_index) Sparse_status {
 	result, callErr := TrySparse_insert_row_float_complex(A, i, nz, val, jndx)
 	if callErr != nil {
 		panic(callErr)
@@ -13085,35 +13326,16 @@ func Sparse_matrix_destroy(A unsafe.Pointer) Sparse_status {
 	return result
 }
 
-var _sparse_matrix_product_dense_doubleSymbol uintptr
+var _sparse_matrix_product_dense_double func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B *float64, ldb Sparse_dimension, C *float64, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_dense_doubleErr error
 
 // TrySparse_matrix_product_dense_double is like [Sparse_matrix_product_dense_double] but returns an error
 // instead of panicking if sparse_matrix_product_dense_double is unavailable at run time.
-func TrySparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B **float64, ldb Sparse_dimension, C **float64, ldc Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_product_dense_doubleSymbol == 0 {
+func TrySparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B []float64, ldb Sparse_dimension, C []float64, ldc Sparse_dimension) (Sparse_status, error) {
+	if _sparse_matrix_product_dense_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_dense_double", "10.11", _sparse_matrix_product_dense_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if B != nil {
-		_pinner.Pin(B)
-	}
-	if C != nil {
-		_pinner.Pin(C)
-	}
-	_args[0] = uintptr(order)
-	_args[1] = uintptr(transa)
-	_args[2] = uintptr(n)
-	_args[3] = uintptr(math.Float64bits(alpha))
-	_args[4] = uintptr(A)
-	_args[5] = uintptr(unsafe.Pointer(B))
-	_args[6] = uintptr(ldb)
-	_args[7] = uintptr(unsafe.Pointer(C))
-	_args[8] = uintptr(ldc)
-	_r1, _, _ := appleffi.Call(_sparse_matrix_product_dense_doubleSymbol, 9, &_args, 0x8)
-	return Sparse_status(_r1), nil
+	return _sparse_matrix_product_dense_double(order, transa, n, alpha, A, unsafe.SliceData(B), ldb, unsafe.SliceData(C), ldc), nil
 }
 
 // Sparse_matrix_product_dense_double multiplies the dense matrix B by the sparse matrix A and adds the result to the dense matrix C, all with double-precision values.
@@ -13124,7 +13346,7 @@ func TrySparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANS
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_dense_double(_:_:_:_:_:_:_:_:_:)
-func Sparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B **float64, ldb Sparse_dimension, C **float64, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float64, A Sparse_matrix_double, B []float64, ldb Sparse_dimension, C []float64, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_dense_double(order, transa, n, alpha, A, B, ldb, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13132,16 +13354,16 @@ func Sparse_matrix_product_dense_double(order CBLAS_ORDER, transa CBLAS_TRANSPOS
 	return result
 }
 
-var _sparse_matrix_product_dense_double_complex func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex128ABI, A Sparse_matrix_double_complex, B **complex128, ldb Sparse_dimension, C **complex128, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_dense_double_complex func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex128ABI, A Sparse_matrix_double_complex, B *complex128ABI, ldb Sparse_dimension, C *complex128ABI, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_dense_double_complexErr error
 
 // TrySparse_matrix_product_dense_double_complex is like [Sparse_matrix_product_dense_double_complex] but returns an error
 // instead of panicking if sparse_matrix_product_dense_double_complex is unavailable at run time.
-func TrySparse_matrix_product_dense_double_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex128, A Sparse_matrix_double_complex, B **complex128, ldb Sparse_dimension, C **complex128, ldc Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_product_dense_double_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex128, A Sparse_matrix_double_complex, B *complex128, ldb Sparse_dimension, C *complex128, ldc Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_product_dense_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_dense_double_complex", "15.5", _sparse_matrix_product_dense_double_complexErr)
 	}
-	return _sparse_matrix_product_dense_double_complex(order, transa, n, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, A, B, ldb, C, ldc), nil
+	return _sparse_matrix_product_dense_double_complex(order, transa, n, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, A, complex128ABIPointer(B), ldb, complex128ABIPointer(C), ldc), nil
 }
 
 // Sparse_matrix_product_dense_double_complex.
@@ -13152,7 +13374,7 @@ func TrySparse_matrix_product_dense_double_complex(order CBLAS_ORDER, transa CBL
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_dense_double_complex
-func Sparse_matrix_product_dense_double_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex128, A Sparse_matrix_double_complex, B **complex128, ldb Sparse_dimension, C **complex128, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_dense_double_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex128, A Sparse_matrix_double_complex, B *complex128, ldb Sparse_dimension, C *complex128, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_dense_double_complex(order, transa, n, alpha, A, B, ldb, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13160,35 +13382,16 @@ func Sparse_matrix_product_dense_double_complex(order CBLAS_ORDER, transa CBLAS_
 	return result
 }
 
-var _sparse_matrix_product_dense_floatSymbol uintptr
+var _sparse_matrix_product_dense_float func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B *float32, ldb Sparse_dimension, C *float32, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_dense_floatErr error
 
 // TrySparse_matrix_product_dense_float is like [Sparse_matrix_product_dense_float] but returns an error
 // instead of panicking if sparse_matrix_product_dense_float is unavailable at run time.
-func TrySparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B **float32, ldb Sparse_dimension, C **float32, ldc Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_product_dense_floatSymbol == 0 {
+func TrySparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B []float32, ldb Sparse_dimension, C []float32, ldc Sparse_dimension) (Sparse_status, error) {
+	if _sparse_matrix_product_dense_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_dense_float", "10.11", _sparse_matrix_product_dense_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if B != nil {
-		_pinner.Pin(B)
-	}
-	if C != nil {
-		_pinner.Pin(C)
-	}
-	_args[0] = uintptr(order)
-	_args[1] = uintptr(transa)
-	_args[2] = uintptr(n)
-	_args[3] = uintptr(math.Float32bits(alpha))
-	_args[4] = uintptr(A)
-	_args[5] = uintptr(unsafe.Pointer(B))
-	_args[6] = uintptr(ldb)
-	_args[7] = uintptr(unsafe.Pointer(C))
-	_args[8] = uintptr(ldc)
-	_r1, _, _ := appleffi.Call(_sparse_matrix_product_dense_floatSymbol, 9, &_args, 0x8)
-	return Sparse_status(_r1), nil
+	return _sparse_matrix_product_dense_float(order, transa, n, alpha, A, unsafe.SliceData(B), ldb, unsafe.SliceData(C), ldc), nil
 }
 
 // Sparse_matrix_product_dense_float multiplies the dense matrix B by the sparse matrix A and adds the result to the dense matrix C, all with single-precision values.
@@ -13199,7 +13402,7 @@ func TrySparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSP
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_dense_float(_:_:_:_:_:_:_:_:_:)
-func Sparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B **float32, ldb Sparse_dimension, C **float32, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha float32, A Sparse_matrix_float, B []float32, ldb Sparse_dimension, C []float32, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_dense_float(order, transa, n, alpha, A, B, ldb, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13207,16 +13410,16 @@ func Sparse_matrix_product_dense_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE
 	return result
 }
 
-var _sparse_matrix_product_dense_float_complex func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex64ABI, A Sparse_matrix_float_complex, B **complex64, ldb Sparse_dimension, C **complex64, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_dense_float_complex func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex64ABI, A Sparse_matrix_float_complex, B *complex64ABI, ldb Sparse_dimension, C *complex64ABI, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_dense_float_complexErr error
 
 // TrySparse_matrix_product_dense_float_complex is like [Sparse_matrix_product_dense_float_complex] but returns an error
 // instead of panicking if sparse_matrix_product_dense_float_complex is unavailable at run time.
-func TrySparse_matrix_product_dense_float_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex64, A Sparse_matrix_float_complex, B **complex64, ldb Sparse_dimension, C **complex64, ldc Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_product_dense_float_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex64, A Sparse_matrix_float_complex, B *complex64, ldb Sparse_dimension, C *complex64, ldc Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_product_dense_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_dense_float_complex", "15.5", _sparse_matrix_product_dense_float_complexErr)
 	}
-	return _sparse_matrix_product_dense_float_complex(order, transa, n, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, A, B, ldb, C, ldc), nil
+	return _sparse_matrix_product_dense_float_complex(order, transa, n, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, A, complex64ABIPointer(B), ldb, complex64ABIPointer(C), ldc), nil
 }
 
 // Sparse_matrix_product_dense_float_complex.
@@ -13227,7 +13430,7 @@ func TrySparse_matrix_product_dense_float_complex(order CBLAS_ORDER, transa CBLA
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_dense_float_complex
-func Sparse_matrix_product_dense_float_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex64, A Sparse_matrix_float_complex, B **complex64, ldb Sparse_dimension, C **complex64, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_dense_float_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, n Sparse_dimension, alpha complex64, A Sparse_matrix_float_complex, B *complex64, ldb Sparse_dimension, C *complex64, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_dense_float_complex(order, transa, n, alpha, A, B, ldb, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13235,30 +13438,16 @@ func Sparse_matrix_product_dense_float_complex(order CBLAS_ORDER, transa CBLAS_T
 	return result
 }
 
-var _sparse_matrix_product_sparse_doubleSymbol uintptr
+var _sparse_matrix_product_sparse_double func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C *float64, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_sparse_doubleErr error
 
 // TrySparse_matrix_product_sparse_double is like [Sparse_matrix_product_sparse_double] but returns an error
 // instead of panicking if sparse_matrix_product_sparse_double is unavailable at run time.
-func TrySparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C **float64, ldc Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_product_sparse_doubleSymbol == 0 {
+func TrySparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C []float64, ldc Sparse_dimension) (Sparse_status, error) {
+	if _sparse_matrix_product_sparse_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_sparse_double", "10.11", _sparse_matrix_product_sparse_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if C != nil {
-		_pinner.Pin(C)
-	}
-	_args[0] = uintptr(order)
-	_args[1] = uintptr(transa)
-	_args[2] = uintptr(math.Float64bits(alpha))
-	_args[3] = uintptr(A)
-	_args[4] = uintptr(B)
-	_args[5] = uintptr(unsafe.Pointer(C))
-	_args[6] = uintptr(ldc)
-	_r1, _, _ := appleffi.Call(_sparse_matrix_product_sparse_doubleSymbol, 7, &_args, 0x4)
-	return Sparse_status(_r1), nil
+	return _sparse_matrix_product_sparse_double(order, transa, alpha, A, B, unsafe.SliceData(C), ldc), nil
 }
 
 // Sparse_matrix_product_sparse_double multiplies the sparse matrix B by the sparse matrix A and adds the result to the dense matrix C, all with double-precision values.
@@ -13269,7 +13458,7 @@ func TrySparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRAN
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_sparse_double(_:_:_:_:_:_:_:)
-func Sparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C **float64, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, B Sparse_matrix_double, C []float64, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_sparse_double(order, transa, alpha, A, B, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13277,16 +13466,16 @@ func Sparse_matrix_product_sparse_double(order CBLAS_ORDER, transa CBLAS_TRANSPO
 	return result
 }
 
-var _sparse_matrix_product_sparse_double_complex func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex128ABI, A Sparse_matrix_double_complex, B Sparse_matrix_double_complex, C **complex128, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_sparse_double_complex func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex128ABI, A Sparse_matrix_double_complex, B Sparse_matrix_double_complex, C *complex128ABI, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_sparse_double_complexErr error
 
 // TrySparse_matrix_product_sparse_double_complex is like [Sparse_matrix_product_sparse_double_complex] but returns an error
 // instead of panicking if sparse_matrix_product_sparse_double_complex is unavailable at run time.
-func TrySparse_matrix_product_sparse_double_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex128, A Sparse_matrix_double_complex, B Sparse_matrix_double_complex, C **complex128, ldc Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_product_sparse_double_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex128, A Sparse_matrix_double_complex, B Sparse_matrix_double_complex, C *complex128, ldc Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_product_sparse_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_sparse_double_complex", "15.5", _sparse_matrix_product_sparse_double_complexErr)
 	}
-	return _sparse_matrix_product_sparse_double_complex(order, transa, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, A, B, C, ldc), nil
+	return _sparse_matrix_product_sparse_double_complex(order, transa, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, A, B, complex128ABIPointer(C), ldc), nil
 }
 
 // Sparse_matrix_product_sparse_double_complex.
@@ -13297,7 +13486,7 @@ func TrySparse_matrix_product_sparse_double_complex(order CBLAS_ORDER, transa CB
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_sparse_double_complex
-func Sparse_matrix_product_sparse_double_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex128, A Sparse_matrix_double_complex, B Sparse_matrix_double_complex, C **complex128, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_sparse_double_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex128, A Sparse_matrix_double_complex, B Sparse_matrix_double_complex, C *complex128, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_sparse_double_complex(order, transa, alpha, A, B, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13305,30 +13494,16 @@ func Sparse_matrix_product_sparse_double_complex(order CBLAS_ORDER, transa CBLAS
 	return result
 }
 
-var _sparse_matrix_product_sparse_floatSymbol uintptr
+var _sparse_matrix_product_sparse_float func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C *float32, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_sparse_floatErr error
 
 // TrySparse_matrix_product_sparse_float is like [Sparse_matrix_product_sparse_float] but returns an error
 // instead of panicking if sparse_matrix_product_sparse_float is unavailable at run time.
-func TrySparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C **float32, ldc Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_product_sparse_floatSymbol == 0 {
+func TrySparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C []float32, ldc Sparse_dimension) (Sparse_status, error) {
+	if _sparse_matrix_product_sparse_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_sparse_float", "10.11", _sparse_matrix_product_sparse_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if C != nil {
-		_pinner.Pin(C)
-	}
-	_args[0] = uintptr(order)
-	_args[1] = uintptr(transa)
-	_args[2] = uintptr(math.Float32bits(alpha))
-	_args[3] = uintptr(A)
-	_args[4] = uintptr(B)
-	_args[5] = uintptr(unsafe.Pointer(C))
-	_args[6] = uintptr(ldc)
-	_r1, _, _ := appleffi.Call(_sparse_matrix_product_sparse_floatSymbol, 7, &_args, 0x4)
-	return Sparse_status(_r1), nil
+	return _sparse_matrix_product_sparse_float(order, transa, alpha, A, B, unsafe.SliceData(C), ldc), nil
 }
 
 // Sparse_matrix_product_sparse_float multiplies the sparse matrix B by the sparse matrix A and adds the result to the dense matrix C, all with single-precision values.
@@ -13339,7 +13514,7 @@ func TrySparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANS
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_sparse_float(_:_:_:_:_:_:_:)
-func Sparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C **float32, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, B Sparse_matrix_float, C []float32, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_sparse_float(order, transa, alpha, A, B, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13347,16 +13522,16 @@ func Sparse_matrix_product_sparse_float(order CBLAS_ORDER, transa CBLAS_TRANSPOS
 	return result
 }
 
-var _sparse_matrix_product_sparse_float_complex func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex64ABI, A Sparse_matrix_float_complex, B Sparse_matrix_float_complex, C **complex64, ldc Sparse_dimension) Sparse_status
+var _sparse_matrix_product_sparse_float_complex func(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex64ABI, A Sparse_matrix_float_complex, B Sparse_matrix_float_complex, C *complex64ABI, ldc Sparse_dimension) Sparse_status
 var _sparse_matrix_product_sparse_float_complexErr error
 
 // TrySparse_matrix_product_sparse_float_complex is like [Sparse_matrix_product_sparse_float_complex] but returns an error
 // instead of panicking if sparse_matrix_product_sparse_float_complex is unavailable at run time.
-func TrySparse_matrix_product_sparse_float_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex64, A Sparse_matrix_float_complex, B Sparse_matrix_float_complex, C **complex64, ldc Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_product_sparse_float_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex64, A Sparse_matrix_float_complex, B Sparse_matrix_float_complex, C *complex64, ldc Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_product_sparse_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_product_sparse_float_complex", "15.5", _sparse_matrix_product_sparse_float_complexErr)
 	}
-	return _sparse_matrix_product_sparse_float_complex(order, transa, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, A, B, C, ldc), nil
+	return _sparse_matrix_product_sparse_float_complex(order, transa, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, A, B, complex64ABIPointer(C), ldc), nil
 }
 
 // Sparse_matrix_product_sparse_float_complex.
@@ -13367,7 +13542,7 @@ func TrySparse_matrix_product_sparse_float_complex(order CBLAS_ORDER, transa CBL
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_product_sparse_float_complex
-func Sparse_matrix_product_sparse_float_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex64, A Sparse_matrix_float_complex, B Sparse_matrix_float_complex, C **complex64, ldc Sparse_dimension) Sparse_status {
+func Sparse_matrix_product_sparse_float_complex(order CBLAS_ORDER, transa CBLAS_TRANSPOSE, alpha complex64, A Sparse_matrix_float_complex, B Sparse_matrix_float_complex, C *complex64, ldc Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_product_sparse_float_complex(order, transa, alpha, A, B, C, ldc)
 	if callErr != nil {
 		panic(callErr)
@@ -13499,30 +13674,16 @@ func Sparse_matrix_trace_float_complex(A Sparse_matrix_float_complex, offset Spa
 	return result
 }
 
-var _sparse_matrix_triangular_solve_dense_doubleSymbol uintptr
+var _sparse_matrix_triangular_solve_dense_double func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B *float64, ldb Sparse_dimension) Sparse_status
 var _sparse_matrix_triangular_solve_dense_doubleErr error
 
 // TrySparse_matrix_triangular_solve_dense_double is like [Sparse_matrix_triangular_solve_dense_double] but returns an error
 // instead of panicking if sparse_matrix_triangular_solve_dense_double is unavailable at run time.
-func TrySparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B **float64, ldb Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_triangular_solve_dense_doubleSymbol == 0 {
+func TrySparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B []float64, ldb Sparse_dimension) (Sparse_status, error) {
+	if _sparse_matrix_triangular_solve_dense_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_triangular_solve_dense_double", "10.11", _sparse_matrix_triangular_solve_dense_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if B != nil {
-		_pinner.Pin(B)
-	}
-	_args[0] = uintptr(order)
-	_args[1] = uintptr(transt)
-	_args[2] = uintptr(nrhs)
-	_args[3] = uintptr(math.Float64bits(alpha))
-	_args[4] = uintptr(T)
-	_args[5] = uintptr(unsafe.Pointer(B))
-	_args[6] = uintptr(ldb)
-	_r1, _, _ := appleffi.Call(_sparse_matrix_triangular_solve_dense_doubleSymbol, 7, &_args, 0x8)
-	return Sparse_status(_r1), nil
+	return _sparse_matrix_triangular_solve_dense_double(order, transt, nrhs, alpha, T, unsafe.SliceData(B), ldb), nil
 }
 
 // Sparse_matrix_triangular_solve_dense_double solves the system of equations B = alpha * T⁻¹ * B for B where B is a dense matrix and T is a triangular sparse matrix, both with double-precision values.
@@ -13533,7 +13694,7 @@ func TrySparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CB
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_triangular_solve_dense_double(_:_:_:_:_:_:_:)
-func Sparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B **float64, ldb Sparse_dimension) Sparse_status {
+func Sparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float64, T Sparse_matrix_double, B []float64, ldb Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_triangular_solve_dense_double(order, transt, nrhs, alpha, T, B, ldb)
 	if callErr != nil {
 		panic(callErr)
@@ -13541,16 +13702,16 @@ func Sparse_matrix_triangular_solve_dense_double(order CBLAS_ORDER, transt CBLAS
 	return result
 }
 
-var _sparse_matrix_triangular_solve_dense_double_complex func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex128ABI, T Sparse_matrix_double_complex, B **complex128, ldb Sparse_dimension) Sparse_status
+var _sparse_matrix_triangular_solve_dense_double_complex func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex128ABI, T Sparse_matrix_double_complex, B *complex128ABI, ldb Sparse_dimension) Sparse_status
 var _sparse_matrix_triangular_solve_dense_double_complexErr error
 
 // TrySparse_matrix_triangular_solve_dense_double_complex is like [Sparse_matrix_triangular_solve_dense_double_complex] but returns an error
 // instead of panicking if sparse_matrix_triangular_solve_dense_double_complex is unavailable at run time.
-func TrySparse_matrix_triangular_solve_dense_double_complex(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex128, T Sparse_matrix_double_complex, B **complex128, ldb Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_triangular_solve_dense_double_complex(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex128, T Sparse_matrix_double_complex, B *complex128, ldb Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_triangular_solve_dense_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_triangular_solve_dense_double_complex", "15.5", _sparse_matrix_triangular_solve_dense_double_complexErr)
 	}
-	return _sparse_matrix_triangular_solve_dense_double_complex(order, transt, nrhs, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, T, B, ldb), nil
+	return _sparse_matrix_triangular_solve_dense_double_complex(order, transt, nrhs, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, T, complex128ABIPointer(B), ldb), nil
 }
 
 // Sparse_matrix_triangular_solve_dense_double_complex.
@@ -13561,7 +13722,7 @@ func TrySparse_matrix_triangular_solve_dense_double_complex(order CBLAS_ORDER, t
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_triangular_solve_dense_double_complex
-func Sparse_matrix_triangular_solve_dense_double_complex(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex128, T Sparse_matrix_double_complex, B **complex128, ldb Sparse_dimension) Sparse_status {
+func Sparse_matrix_triangular_solve_dense_double_complex(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex128, T Sparse_matrix_double_complex, B *complex128, ldb Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_triangular_solve_dense_double_complex(order, transt, nrhs, alpha, T, B, ldb)
 	if callErr != nil {
 		panic(callErr)
@@ -13569,30 +13730,16 @@ func Sparse_matrix_triangular_solve_dense_double_complex(order CBLAS_ORDER, tran
 	return result
 }
 
-var _sparse_matrix_triangular_solve_dense_floatSymbol uintptr
+var _sparse_matrix_triangular_solve_dense_float func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B *float32, ldb Sparse_dimension) Sparse_status
 var _sparse_matrix_triangular_solve_dense_floatErr error
 
 // TrySparse_matrix_triangular_solve_dense_float is like [Sparse_matrix_triangular_solve_dense_float] but returns an error
 // instead of panicking if sparse_matrix_triangular_solve_dense_float is unavailable at run time.
-func TrySparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B **float32, ldb Sparse_dimension) (Sparse_status, error) {
-	if _sparse_matrix_triangular_solve_dense_floatSymbol == 0 {
+func TrySparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B []float32, ldb Sparse_dimension) (Sparse_status, error) {
+	if _sparse_matrix_triangular_solve_dense_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_triangular_solve_dense_float", "10.11", _sparse_matrix_triangular_solve_dense_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if B != nil {
-		_pinner.Pin(B)
-	}
-	_args[0] = uintptr(order)
-	_args[1] = uintptr(transt)
-	_args[2] = uintptr(nrhs)
-	_args[3] = uintptr(math.Float32bits(alpha))
-	_args[4] = uintptr(T)
-	_args[5] = uintptr(unsafe.Pointer(B))
-	_args[6] = uintptr(ldb)
-	_r1, _, _ := appleffi.Call(_sparse_matrix_triangular_solve_dense_floatSymbol, 7, &_args, 0x8)
-	return Sparse_status(_r1), nil
+	return _sparse_matrix_triangular_solve_dense_float(order, transt, nrhs, alpha, T, unsafe.SliceData(B), ldb), nil
 }
 
 // Sparse_matrix_triangular_solve_dense_float solves the system of equations B = alpha * T⁻¹ * B for B where B is a dense matrix and T is a triangular sparse matrix, both with double-precision values.
@@ -13603,7 +13750,7 @@ func TrySparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBL
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_triangular_solve_dense_float(_:_:_:_:_:_:_:)
-func Sparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B **float32, ldb Sparse_dimension) Sparse_status {
+func Sparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha float32, T Sparse_matrix_float, B []float32, ldb Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_triangular_solve_dense_float(order, transt, nrhs, alpha, T, B, ldb)
 	if callErr != nil {
 		panic(callErr)
@@ -13611,16 +13758,16 @@ func Sparse_matrix_triangular_solve_dense_float(order CBLAS_ORDER, transt CBLAS_
 	return result
 }
 
-var _sparse_matrix_triangular_solve_dense_float_complex func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex64ABI, T Sparse_matrix_float_complex, B **complex64, ldb Sparse_dimension) Sparse_status
+var _sparse_matrix_triangular_solve_dense_float_complex func(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex64ABI, T Sparse_matrix_float_complex, B *complex64ABI, ldb Sparse_dimension) Sparse_status
 var _sparse_matrix_triangular_solve_dense_float_complexErr error
 
 // TrySparse_matrix_triangular_solve_dense_float_complex is like [Sparse_matrix_triangular_solve_dense_float_complex] but returns an error
 // instead of panicking if sparse_matrix_triangular_solve_dense_float_complex is unavailable at run time.
-func TrySparse_matrix_triangular_solve_dense_float_complex(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex64, T Sparse_matrix_float_complex, B **complex64, ldb Sparse_dimension) (Sparse_status, error) {
+func TrySparse_matrix_triangular_solve_dense_float_complex(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex64, T Sparse_matrix_float_complex, B *complex64, ldb Sparse_dimension) (Sparse_status, error) {
 	if _sparse_matrix_triangular_solve_dense_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_triangular_solve_dense_float_complex", "15.5", _sparse_matrix_triangular_solve_dense_float_complexErr)
 	}
-	return _sparse_matrix_triangular_solve_dense_float_complex(order, transt, nrhs, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, T, B, ldb), nil
+	return _sparse_matrix_triangular_solve_dense_float_complex(order, transt, nrhs, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, T, complex64ABIPointer(B), ldb), nil
 }
 
 // Sparse_matrix_triangular_solve_dense_float_complex.
@@ -13631,7 +13778,7 @@ func TrySparse_matrix_triangular_solve_dense_float_complex(order CBLAS_ORDER, tr
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_triangular_solve_dense_float_complex
-func Sparse_matrix_triangular_solve_dense_float_complex(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex64, T Sparse_matrix_float_complex, B **complex64, ldb Sparse_dimension) Sparse_status {
+func Sparse_matrix_triangular_solve_dense_float_complex(order CBLAS_ORDER, transt CBLAS_TRANSPOSE, nrhs Sparse_dimension, alpha complex64, T Sparse_matrix_float_complex, B *complex64, ldb Sparse_dimension) Sparse_status {
 	result, callErr := TrySparse_matrix_triangular_solve_dense_float_complex(order, transt, nrhs, alpha, T, B, ldb)
 	if callErr != nil {
 		panic(callErr)
@@ -13755,33 +13902,16 @@ func Sparse_matrix_variable_block_create_float_complex(Mb Sparse_dimension, Nb S
 	return result
 }
 
-var _sparse_matrix_vector_product_dense_doubleSymbol uintptr
+var _sparse_matrix_vector_product_dense_double func(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x *float64, incx Sparse_stride, y *float64, incy Sparse_stride) Sparse_status
 var _sparse_matrix_vector_product_dense_doubleErr error
 
 // TrySparse_matrix_vector_product_dense_double is like [Sparse_matrix_vector_product_dense_double] but returns an error
 // instead of panicking if sparse_matrix_vector_product_dense_double is unavailable at run time.
-func TrySparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x **float64, incx Sparse_stride, y **float64, incy Sparse_stride) (Sparse_status, error) {
-	if _sparse_matrix_vector_product_dense_doubleSymbol == 0 {
+func TrySparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x []float64, incx Sparse_stride, y []float64, incy Sparse_stride) (Sparse_status, error) {
+	if _sparse_matrix_vector_product_dense_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_vector_product_dense_double", "10.11", _sparse_matrix_vector_product_dense_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	_args[0] = uintptr(transa)
-	_args[1] = uintptr(math.Float64bits(alpha))
-	_args[2] = uintptr(A)
-	_args[3] = uintptr(unsafe.Pointer(x))
-	_args[4] = uintptr(incx)
-	_args[5] = uintptr(unsafe.Pointer(y))
-	_args[6] = uintptr(incy)
-	_r1, _, _ := appleffi.Call(_sparse_matrix_vector_product_dense_doubleSymbol, 7, &_args, 0x2)
-	return Sparse_status(_r1), nil
+	return _sparse_matrix_vector_product_dense_double(transa, alpha, A, unsafe.SliceData(x), incx, unsafe.SliceData(y), incy), nil
 }
 
 // Sparse_matrix_vector_product_dense_double multiplies the dense vector x by the sparse matrix A and adds the result to the dense vector y, with all operands containing double-precision values.
@@ -13792,7 +13922,7 @@ func TrySparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha 
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_vector_product_dense_double(_:_:_:_:_:_:_:)
-func Sparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x **float64, incx Sparse_stride, y **float64, incy Sparse_stride) Sparse_status {
+func Sparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha float64, A Sparse_matrix_double, x []float64, incx Sparse_stride, y []float64, incy Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_matrix_vector_product_dense_double(transa, alpha, A, x, incx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -13800,16 +13930,16 @@ func Sparse_matrix_vector_product_dense_double(transa CBLAS_TRANSPOSE, alpha flo
 	return result
 }
 
-var _sparse_matrix_vector_product_dense_double_complex func(transa CBLAS_TRANSPOSE, alpha complex128ABI, A Sparse_matrix_double_complex, x **complex128, incx Sparse_stride, y **complex128, incy Sparse_stride) Sparse_status
+var _sparse_matrix_vector_product_dense_double_complex func(transa CBLAS_TRANSPOSE, alpha complex128ABI, A Sparse_matrix_double_complex, x *complex128ABI, incx Sparse_stride, y *complex128ABI, incy Sparse_stride) Sparse_status
 var _sparse_matrix_vector_product_dense_double_complexErr error
 
 // TrySparse_matrix_vector_product_dense_double_complex is like [Sparse_matrix_vector_product_dense_double_complex] but returns an error
 // instead of panicking if sparse_matrix_vector_product_dense_double_complex is unavailable at run time.
-func TrySparse_matrix_vector_product_dense_double_complex(transa CBLAS_TRANSPOSE, alpha complex128, A Sparse_matrix_double_complex, x **complex128, incx Sparse_stride, y **complex128, incy Sparse_stride) (Sparse_status, error) {
+func TrySparse_matrix_vector_product_dense_double_complex(transa CBLAS_TRANSPOSE, alpha complex128, A Sparse_matrix_double_complex, x *complex128, incx Sparse_stride, y *complex128, incy Sparse_stride) (Sparse_status, error) {
 	if _sparse_matrix_vector_product_dense_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_vector_product_dense_double_complex", "15.5", _sparse_matrix_vector_product_dense_double_complexErr)
 	}
-	return _sparse_matrix_vector_product_dense_double_complex(transa, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, A, x, incx, y, incy), nil
+	return _sparse_matrix_vector_product_dense_double_complex(transa, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, A, complex128ABIPointer(x), incx, complex128ABIPointer(y), incy), nil
 }
 
 // Sparse_matrix_vector_product_dense_double_complex.
@@ -13820,7 +13950,7 @@ func TrySparse_matrix_vector_product_dense_double_complex(transa CBLAS_TRANSPOSE
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_vector_product_dense_double_complex
-func Sparse_matrix_vector_product_dense_double_complex(transa CBLAS_TRANSPOSE, alpha complex128, A Sparse_matrix_double_complex, x **complex128, incx Sparse_stride, y **complex128, incy Sparse_stride) Sparse_status {
+func Sparse_matrix_vector_product_dense_double_complex(transa CBLAS_TRANSPOSE, alpha complex128, A Sparse_matrix_double_complex, x *complex128, incx Sparse_stride, y *complex128, incy Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_matrix_vector_product_dense_double_complex(transa, alpha, A, x, incx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -13828,33 +13958,16 @@ func Sparse_matrix_vector_product_dense_double_complex(transa CBLAS_TRANSPOSE, a
 	return result
 }
 
-var _sparse_matrix_vector_product_dense_floatSymbol uintptr
+var _sparse_matrix_vector_product_dense_float func(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x *float32, incx Sparse_stride, y *float32, incy Sparse_stride) Sparse_status
 var _sparse_matrix_vector_product_dense_floatErr error
 
 // TrySparse_matrix_vector_product_dense_float is like [Sparse_matrix_vector_product_dense_float] but returns an error
 // instead of panicking if sparse_matrix_vector_product_dense_float is unavailable at run time.
-func TrySparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x **float32, incx Sparse_stride, y **float32, incy Sparse_stride) (Sparse_status, error) {
-	if _sparse_matrix_vector_product_dense_floatSymbol == 0 {
+func TrySparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x []float32, incx Sparse_stride, y []float32, incy Sparse_stride) (Sparse_status, error) {
+	if _sparse_matrix_vector_product_dense_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_vector_product_dense_float", "10.11", _sparse_matrix_vector_product_dense_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	_args[0] = uintptr(transa)
-	_args[1] = uintptr(math.Float32bits(alpha))
-	_args[2] = uintptr(A)
-	_args[3] = uintptr(unsafe.Pointer(x))
-	_args[4] = uintptr(incx)
-	_args[5] = uintptr(unsafe.Pointer(y))
-	_args[6] = uintptr(incy)
-	_r1, _, _ := appleffi.Call(_sparse_matrix_vector_product_dense_floatSymbol, 7, &_args, 0x2)
-	return Sparse_status(_r1), nil
+	return _sparse_matrix_vector_product_dense_float(transa, alpha, A, unsafe.SliceData(x), incx, unsafe.SliceData(y), incy), nil
 }
 
 // Sparse_matrix_vector_product_dense_float multiplies the dense vector x by the sparse matrix A and adds the result to the dense vector y, with all operands containing single-precision values.
@@ -13865,7 +13978,7 @@ func TrySparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha f
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_vector_product_dense_float(_:_:_:_:_:_:_:)
-func Sparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x **float32, incx Sparse_stride, y **float32, incy Sparse_stride) Sparse_status {
+func Sparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha float32, A Sparse_matrix_float, x []float32, incx Sparse_stride, y []float32, incy Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_matrix_vector_product_dense_float(transa, alpha, A, x, incx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -13873,16 +13986,16 @@ func Sparse_matrix_vector_product_dense_float(transa CBLAS_TRANSPOSE, alpha floa
 	return result
 }
 
-var _sparse_matrix_vector_product_dense_float_complex func(transa CBLAS_TRANSPOSE, alpha complex64ABI, A Sparse_matrix_float_complex, x **complex64, incx Sparse_stride, y **complex64, incy Sparse_stride) Sparse_status
+var _sparse_matrix_vector_product_dense_float_complex func(transa CBLAS_TRANSPOSE, alpha complex64ABI, A Sparse_matrix_float_complex, x *complex64ABI, incx Sparse_stride, y *complex64ABI, incy Sparse_stride) Sparse_status
 var _sparse_matrix_vector_product_dense_float_complexErr error
 
 // TrySparse_matrix_vector_product_dense_float_complex is like [Sparse_matrix_vector_product_dense_float_complex] but returns an error
 // instead of panicking if sparse_matrix_vector_product_dense_float_complex is unavailable at run time.
-func TrySparse_matrix_vector_product_dense_float_complex(transa CBLAS_TRANSPOSE, alpha complex64, A Sparse_matrix_float_complex, x **complex64, incx Sparse_stride, y **complex64, incy Sparse_stride) (Sparse_status, error) {
+func TrySparse_matrix_vector_product_dense_float_complex(transa CBLAS_TRANSPOSE, alpha complex64, A Sparse_matrix_float_complex, x *complex64, incx Sparse_stride, y *complex64, incy Sparse_stride) (Sparse_status, error) {
 	if _sparse_matrix_vector_product_dense_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_matrix_vector_product_dense_float_complex", "15.5", _sparse_matrix_vector_product_dense_float_complexErr)
 	}
-	return _sparse_matrix_vector_product_dense_float_complex(transa, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, A, x, incx, y, incy), nil
+	return _sparse_matrix_vector_product_dense_float_complex(transa, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, A, complex64ABIPointer(x), incx, complex64ABIPointer(y), incy), nil
 }
 
 // Sparse_matrix_vector_product_dense_float_complex.
@@ -13893,7 +14006,7 @@ func TrySparse_matrix_vector_product_dense_float_complex(transa CBLAS_TRANSPOSE,
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_matrix_vector_product_dense_float_complex
-func Sparse_matrix_vector_product_dense_float_complex(transa CBLAS_TRANSPOSE, alpha complex64, A Sparse_matrix_float_complex, x **complex64, incx Sparse_stride, y **complex64, incy Sparse_stride) Sparse_status {
+func Sparse_matrix_vector_product_dense_float_complex(transa CBLAS_TRANSPOSE, alpha complex64, A Sparse_matrix_float_complex, x *complex64, incx Sparse_stride, y *complex64, incy Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_matrix_vector_product_dense_float_complex(transa, alpha, A, x, incx, y, incy)
 	if callErr != nil {
 		panic(callErr)
@@ -13901,41 +14014,16 @@ func Sparse_matrix_vector_product_dense_float_complex(transa CBLAS_TRANSPOSE, al
 	return result
 }
 
-var _sparse_outer_product_dense_doubleSymbol uintptr
+var _sparse_outer_product_dense_double func(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float64, x *float64, incx Sparse_stride, y *float64, indy *Sparse_index, C *Sparse_matrix_double) Sparse_status
 var _sparse_outer_product_dense_doubleErr error
 
 // TrySparse_outer_product_dense_double is like [Sparse_outer_product_dense_double] but returns an error
 // instead of panicking if sparse_outer_product_dense_double is unavailable at run time.
-func TrySparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float64, x **float64, incx Sparse_stride, y **float64, indy *Sparse_index, C *Sparse_matrix_double) (Sparse_status, error) {
-	if _sparse_outer_product_dense_doubleSymbol == 0 {
+func TrySparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float64, x []float64, incx Sparse_stride, y []float64, indy *Sparse_index, C *Sparse_matrix_double) (Sparse_status, error) {
+	if _sparse_outer_product_dense_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_outer_product_dense_double", "10.11", _sparse_outer_product_dense_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	if indy != nil {
-		_pinner.Pin(indy)
-	}
-	if C != nil {
-		_pinner.Pin(C)
-	}
-	_args[0] = uintptr(M)
-	_args[1] = uintptr(N)
-	_args[2] = uintptr(nz)
-	_args[3] = uintptr(math.Float64bits(alpha))
-	_args[4] = uintptr(unsafe.Pointer(x))
-	_args[5] = uintptr(incx)
-	_args[6] = uintptr(unsafe.Pointer(y))
-	_args[7] = uintptr(unsafe.Pointer(indy))
-	_args[8] = uintptr(unsafe.Pointer(C))
-	_r1, _, _ := appleffi.Call(_sparse_outer_product_dense_doubleSymbol, 9, &_args, 0x8)
-	return Sparse_status(_r1), nil
+	return _sparse_outer_product_dense_double(M, N, nz, alpha, unsafe.SliceData(x), incx, unsafe.SliceData(y), indy, C), nil
 }
 
 // Sparse_outer_product_dense_double computes the outer product of the dense vector x and the sparse vector y, with both operands containing double-precision values.
@@ -13946,7 +14034,7 @@ func TrySparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_outer_product_dense_double(_:_:_:_:_:_:_:_:_:)
-func Sparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float64, x **float64, incx Sparse_stride, y **float64, indy *Sparse_index, C *Sparse_matrix_double) Sparse_status {
+func Sparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float64, x []float64, incx Sparse_stride, y []float64, indy *Sparse_index, C *Sparse_matrix_double) Sparse_status {
 	result, callErr := TrySparse_outer_product_dense_double(M, N, nz, alpha, x, incx, y, indy, C)
 	if callErr != nil {
 		panic(callErr)
@@ -13954,16 +14042,16 @@ func Sparse_outer_product_dense_double(M Sparse_dimension, N Sparse_dimension, n
 	return result
 }
 
-var _sparse_outer_product_dense_double_complex func(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex128ABI, x **complex128, incx Sparse_stride, y **complex128, indy *Sparse_index, C *Sparse_matrix_double_complex) Sparse_status
+var _sparse_outer_product_dense_double_complex func(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex128ABI, x *complex128ABI, incx Sparse_stride, y *complex128ABI, indy *Sparse_index, C *Sparse_matrix_double_complex) Sparse_status
 var _sparse_outer_product_dense_double_complexErr error
 
 // TrySparse_outer_product_dense_double_complex is like [Sparse_outer_product_dense_double_complex] but returns an error
 // instead of panicking if sparse_outer_product_dense_double_complex is unavailable at run time.
-func TrySparse_outer_product_dense_double_complex(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex128, x **complex128, incx Sparse_stride, y **complex128, indy *Sparse_index, C *Sparse_matrix_double_complex) (Sparse_status, error) {
+func TrySparse_outer_product_dense_double_complex(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex128, x *complex128, incx Sparse_stride, y *complex128, indy *Sparse_index, C *Sparse_matrix_double_complex) (Sparse_status, error) {
 	if _sparse_outer_product_dense_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_outer_product_dense_double_complex", "15.5", _sparse_outer_product_dense_double_complexErr)
 	}
-	return _sparse_outer_product_dense_double_complex(M, N, nz, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, x, incx, y, indy, C), nil
+	return _sparse_outer_product_dense_double_complex(M, N, nz, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, complex128ABIPointer(x), incx, complex128ABIPointer(y), indy, C), nil
 }
 
 // Sparse_outer_product_dense_double_complex.
@@ -13974,7 +14062,7 @@ func TrySparse_outer_product_dense_double_complex(M Sparse_dimension, N Sparse_d
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_outer_product_dense_double_complex
-func Sparse_outer_product_dense_double_complex(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex128, x **complex128, incx Sparse_stride, y **complex128, indy *Sparse_index, C *Sparse_matrix_double_complex) Sparse_status {
+func Sparse_outer_product_dense_double_complex(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex128, x *complex128, incx Sparse_stride, y *complex128, indy *Sparse_index, C *Sparse_matrix_double_complex) Sparse_status {
 	result, callErr := TrySparse_outer_product_dense_double_complex(M, N, nz, alpha, x, incx, y, indy, C)
 	if callErr != nil {
 		panic(callErr)
@@ -13982,41 +14070,16 @@ func Sparse_outer_product_dense_double_complex(M Sparse_dimension, N Sparse_dime
 	return result
 }
 
-var _sparse_outer_product_dense_floatSymbol uintptr
+var _sparse_outer_product_dense_float func(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float32, x *float32, incx Sparse_stride, y *float32, indy *Sparse_index, C *Sparse_matrix_float) Sparse_status
 var _sparse_outer_product_dense_floatErr error
 
 // TrySparse_outer_product_dense_float is like [Sparse_outer_product_dense_float] but returns an error
 // instead of panicking if sparse_outer_product_dense_float is unavailable at run time.
-func TrySparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float32, x **float32, incx Sparse_stride, y **float32, indy *Sparse_index, C *Sparse_matrix_float) (Sparse_status, error) {
-	if _sparse_outer_product_dense_floatSymbol == 0 {
+func TrySparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float32, x []float32, incx Sparse_stride, y []float32, indy *Sparse_index, C *Sparse_matrix_float) (Sparse_status, error) {
+	if _sparse_outer_product_dense_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_outer_product_dense_float", "10.11", _sparse_outer_product_dense_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	if indy != nil {
-		_pinner.Pin(indy)
-	}
-	if C != nil {
-		_pinner.Pin(C)
-	}
-	_args[0] = uintptr(M)
-	_args[1] = uintptr(N)
-	_args[2] = uintptr(nz)
-	_args[3] = uintptr(math.Float32bits(alpha))
-	_args[4] = uintptr(unsafe.Pointer(x))
-	_args[5] = uintptr(incx)
-	_args[6] = uintptr(unsafe.Pointer(y))
-	_args[7] = uintptr(unsafe.Pointer(indy))
-	_args[8] = uintptr(unsafe.Pointer(C))
-	_r1, _, _ := appleffi.Call(_sparse_outer_product_dense_floatSymbol, 9, &_args, 0x8)
-	return Sparse_status(_r1), nil
+	return _sparse_outer_product_dense_float(M, N, nz, alpha, unsafe.SliceData(x), incx, unsafe.SliceData(y), indy, C), nil
 }
 
 // Sparse_outer_product_dense_float computes the outer product of the dense vector x and the sparse vector y, with both operands containing single-precision values.
@@ -14027,7 +14090,7 @@ func TrySparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension,
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_outer_product_dense_float(_:_:_:_:_:_:_:_:_:)
-func Sparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float32, x **float32, incx Sparse_stride, y **float32, indy *Sparse_index, C *Sparse_matrix_float) Sparse_status {
+func Sparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha float32, x []float32, incx Sparse_stride, y []float32, indy *Sparse_index, C *Sparse_matrix_float) Sparse_status {
 	result, callErr := TrySparse_outer_product_dense_float(M, N, nz, alpha, x, incx, y, indy, C)
 	if callErr != nil {
 		panic(callErr)
@@ -14035,16 +14098,16 @@ func Sparse_outer_product_dense_float(M Sparse_dimension, N Sparse_dimension, nz
 	return result
 }
 
-var _sparse_outer_product_dense_float_complex func(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex64ABI, x **complex64, incx Sparse_stride, y **complex64, indy *Sparse_index, C *Sparse_matrix_float_complex) Sparse_status
+var _sparse_outer_product_dense_float_complex func(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex64ABI, x *complex64ABI, incx Sparse_stride, y *complex64ABI, indy *Sparse_index, C *Sparse_matrix_float_complex) Sparse_status
 var _sparse_outer_product_dense_float_complexErr error
 
 // TrySparse_outer_product_dense_float_complex is like [Sparse_outer_product_dense_float_complex] but returns an error
 // instead of panicking if sparse_outer_product_dense_float_complex is unavailable at run time.
-func TrySparse_outer_product_dense_float_complex(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex64, x **complex64, incx Sparse_stride, y **complex64, indy *Sparse_index, C *Sparse_matrix_float_complex) (Sparse_status, error) {
+func TrySparse_outer_product_dense_float_complex(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex64, x *complex64, incx Sparse_stride, y *complex64, indy *Sparse_index, C *Sparse_matrix_float_complex) (Sparse_status, error) {
 	if _sparse_outer_product_dense_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_outer_product_dense_float_complex", "15.5", _sparse_outer_product_dense_float_complexErr)
 	}
-	return _sparse_outer_product_dense_float_complex(M, N, nz, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, x, incx, y, indy, C), nil
+	return _sparse_outer_product_dense_float_complex(M, N, nz, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, complex64ABIPointer(x), incx, complex64ABIPointer(y), indy, C), nil
 }
 
 // Sparse_outer_product_dense_float_complex.
@@ -14055,7 +14118,7 @@ func TrySparse_outer_product_dense_float_complex(M Sparse_dimension, N Sparse_di
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_outer_product_dense_float_complex
-func Sparse_outer_product_dense_float_complex(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex64, x **complex64, incx Sparse_stride, y **complex64, indy *Sparse_index, C *Sparse_matrix_float_complex) Sparse_status {
+func Sparse_outer_product_dense_float_complex(M Sparse_dimension, N Sparse_dimension, nz Sparse_dimension, alpha complex64, x *complex64, incx Sparse_stride, y *complex64, indy *Sparse_index, C *Sparse_matrix_float_complex) Sparse_status {
 	result, callErr := TrySparse_outer_product_dense_float_complex(M, N, nz, alpha, x, incx, y, indy, C)
 	if callErr != nil {
 		panic(callErr)
@@ -14063,17 +14126,16 @@ func Sparse_outer_product_dense_float_complex(M Sparse_dimension, N Sparse_dimen
 	return result
 }
 
-var _sparse_pack_vector_doubleSymbol uintptr
+var _sparse_pack_vector_double func(N Sparse_dimension, nz Sparse_dimension, x *float64, incx Sparse_stride, y *float64, indy *Sparse_index) int
 var _sparse_pack_vector_doubleErr error
 
 // TrySparse_pack_vector_double is like [Sparse_pack_vector_double] but returns an error
 // instead of panicking if sparse_pack_vector_double is unavailable at run time.
-func TrySparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x **float64, incx Sparse_stride, y **float64, indy *Sparse_index) (int, error) {
-	if _sparse_pack_vector_doubleSymbol == 0 {
+func TrySparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x []float64, incx Sparse_stride, y []float64, indy *Sparse_index) (int, error) {
+	if _sparse_pack_vector_double == nil {
 		return 0, symbolCallError("sparse_pack_vector_double", "10.11", _sparse_pack_vector_doubleErr)
 	}
-	_r1 := appleffi.Call6(_sparse_pack_vector_doubleSymbol, uintptr(N), uintptr(nz), uintptr(unsafe.Pointer(x)), uintptr(incx), uintptr(unsafe.Pointer(y)), uintptr(unsafe.Pointer(indy)))
-	return int(_r1), nil
+	return _sparse_pack_vector_double(N, nz, unsafe.SliceData(x), incx, unsafe.SliceData(y), indy), nil
 }
 
 // Sparse_pack_vector_double packs nonzero values from a double-precision dense vector to a destination array.
@@ -14084,7 +14146,7 @@ func TrySparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x **f
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_pack_vector_double(_:_:_:_:_:_:)
-func Sparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x **float64, incx Sparse_stride, y **float64, indy *Sparse_index) int {
+func Sparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x []float64, incx Sparse_stride, y []float64, indy *Sparse_index) int {
 	result, callErr := TrySparse_pack_vector_double(N, nz, x, incx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -14092,17 +14154,16 @@ func Sparse_pack_vector_double(N Sparse_dimension, nz Sparse_dimension, x **floa
 	return result
 }
 
-var _sparse_pack_vector_double_complexSymbol uintptr
+var _sparse_pack_vector_double_complex func(N Sparse_dimension, nz Sparse_dimension, x *complex128ABI, incx Sparse_stride, y *complex128ABI, indy *Sparse_index) int
 var _sparse_pack_vector_double_complexErr error
 
 // TrySparse_pack_vector_double_complex is like [Sparse_pack_vector_double_complex] but returns an error
 // instead of panicking if sparse_pack_vector_double_complex is unavailable at run time.
-func TrySparse_pack_vector_double_complex(N Sparse_dimension, nz Sparse_dimension, x **complex128, incx Sparse_stride, y **complex128, indy *Sparse_index) (int, error) {
-	if _sparse_pack_vector_double_complexSymbol == 0 {
+func TrySparse_pack_vector_double_complex(N Sparse_dimension, nz Sparse_dimension, x *complex128, incx Sparse_stride, y *complex128, indy *Sparse_index) (int, error) {
+	if _sparse_pack_vector_double_complex == nil {
 		return 0, symbolCallError("sparse_pack_vector_double_complex", "15.5", _sparse_pack_vector_double_complexErr)
 	}
-	_r1 := appleffi.Call6(_sparse_pack_vector_double_complexSymbol, uintptr(N), uintptr(nz), uintptr(unsafe.Pointer(x)), uintptr(incx), uintptr(unsafe.Pointer(y)), uintptr(unsafe.Pointer(indy)))
-	return int(_r1), nil
+	return _sparse_pack_vector_double_complex(N, nz, complex128ABIPointer(x), incx, complex128ABIPointer(y), indy), nil
 }
 
 // Sparse_pack_vector_double_complex.
@@ -14113,7 +14174,7 @@ func TrySparse_pack_vector_double_complex(N Sparse_dimension, nz Sparse_dimensio
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_pack_vector_double_complex(_:_:_:_:_:_:)
-func Sparse_pack_vector_double_complex(N Sparse_dimension, nz Sparse_dimension, x **complex128, incx Sparse_stride, y **complex128, indy *Sparse_index) int {
+func Sparse_pack_vector_double_complex(N Sparse_dimension, nz Sparse_dimension, x *complex128, incx Sparse_stride, y *complex128, indy *Sparse_index) int {
 	result, callErr := TrySparse_pack_vector_double_complex(N, nz, x, incx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -14121,17 +14182,16 @@ func Sparse_pack_vector_double_complex(N Sparse_dimension, nz Sparse_dimension, 
 	return result
 }
 
-var _sparse_pack_vector_floatSymbol uintptr
+var _sparse_pack_vector_float func(N Sparse_dimension, nz Sparse_dimension, x *float32, incx Sparse_stride, y *float32, indy *Sparse_index) int
 var _sparse_pack_vector_floatErr error
 
 // TrySparse_pack_vector_float is like [Sparse_pack_vector_float] but returns an error
 // instead of panicking if sparse_pack_vector_float is unavailable at run time.
-func TrySparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x **float32, incx Sparse_stride, y **float32, indy *Sparse_index) (int, error) {
-	if _sparse_pack_vector_floatSymbol == 0 {
+func TrySparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x []float32, incx Sparse_stride, y []float32, indy *Sparse_index) (int, error) {
+	if _sparse_pack_vector_float == nil {
 		return 0, symbolCallError("sparse_pack_vector_float", "10.11", _sparse_pack_vector_floatErr)
 	}
-	_r1 := appleffi.Call6(_sparse_pack_vector_floatSymbol, uintptr(N), uintptr(nz), uintptr(unsafe.Pointer(x)), uintptr(incx), uintptr(unsafe.Pointer(y)), uintptr(unsafe.Pointer(indy)))
-	return int(_r1), nil
+	return _sparse_pack_vector_float(N, nz, unsafe.SliceData(x), incx, unsafe.SliceData(y), indy), nil
 }
 
 // Sparse_pack_vector_float packs nonzero values from a single-precision dense vector to a destination array.
@@ -14142,7 +14202,7 @@ func TrySparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x **fl
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_pack_vector_float(_:_:_:_:_:_:)
-func Sparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x **float32, incx Sparse_stride, y **float32, indy *Sparse_index) int {
+func Sparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x []float32, incx Sparse_stride, y []float32, indy *Sparse_index) int {
 	result, callErr := TrySparse_pack_vector_float(N, nz, x, incx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -14150,17 +14210,16 @@ func Sparse_pack_vector_float(N Sparse_dimension, nz Sparse_dimension, x **float
 	return result
 }
 
-var _sparse_pack_vector_float_complexSymbol uintptr
+var _sparse_pack_vector_float_complex func(N Sparse_dimension, nz Sparse_dimension, x *complex64ABI, incx Sparse_stride, y *complex64ABI, indy *Sparse_index) int
 var _sparse_pack_vector_float_complexErr error
 
 // TrySparse_pack_vector_float_complex is like [Sparse_pack_vector_float_complex] but returns an error
 // instead of panicking if sparse_pack_vector_float_complex is unavailable at run time.
-func TrySparse_pack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension, x **complex64, incx Sparse_stride, y **complex64, indy *Sparse_index) (int, error) {
-	if _sparse_pack_vector_float_complexSymbol == 0 {
+func TrySparse_pack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension, x *complex64, incx Sparse_stride, y *complex64, indy *Sparse_index) (int, error) {
+	if _sparse_pack_vector_float_complex == nil {
 		return 0, symbolCallError("sparse_pack_vector_float_complex", "15.5", _sparse_pack_vector_float_complexErr)
 	}
-	_r1 := appleffi.Call6(_sparse_pack_vector_float_complexSymbol, uintptr(N), uintptr(nz), uintptr(unsafe.Pointer(x)), uintptr(incx), uintptr(unsafe.Pointer(y)), uintptr(unsafe.Pointer(indy)))
-	return int(_r1), nil
+	return _sparse_pack_vector_float_complex(N, nz, complex64ABIPointer(x), incx, complex64ABIPointer(y), indy), nil
 }
 
 // Sparse_pack_vector_float_complex.
@@ -14171,7 +14230,7 @@ func TrySparse_pack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_pack_vector_float_complex(_:_:_:_:_:_:)
-func Sparse_pack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension, x **complex64, incx Sparse_stride, y **complex64, indy *Sparse_index) int {
+func Sparse_pack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension, x *complex64, incx Sparse_stride, y *complex64, indy *Sparse_index) int {
 	result, callErr := TrySparse_pack_vector_float_complex(N, nz, x, incx, y, indy)
 	if callErr != nil {
 		panic(callErr)
@@ -14440,16 +14499,16 @@ func Sparse_set_matrix_property(A unsafe.Pointer, pname Sparse_matrix_property) 
 	return result
 }
 
-var _sparse_unpack_vector_doubleSymbol uintptr
+var _sparse_unpack_vector_double func(N Sparse_dimension, nz Sparse_dimension, zero bool, x *float64, indx *Sparse_index, y *float64, incy Sparse_stride)
 var _sparse_unpack_vector_doubleErr error
 
 // TrySparse_unpack_vector_double is like [Sparse_unpack_vector_double] but returns an error
 // instead of panicking if sparse_unpack_vector_double is unavailable at run time.
-func TrySparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zero bool, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) error {
-	if _sparse_unpack_vector_doubleSymbol == 0 {
+func TrySparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zero bool, x []float64, indx *Sparse_index, y []float64, incy Sparse_stride) error {
+	if _sparse_unpack_vector_double == nil {
 		return symbolCallError("sparse_unpack_vector_double", "10.11", _sparse_unpack_vector_doubleErr)
 	}
-	appleffi.Call7(_sparse_unpack_vector_doubleSymbol, uintptr(N), uintptr(nz), ffiBoolToUintptr(zero), uintptr(unsafe.Pointer(x)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(y)), uintptr(incy))
+	_sparse_unpack_vector_double(N, nz, zero, unsafe.SliceData(x), indx, unsafe.SliceData(y), incy)
 	return nil
 }
 
@@ -14461,22 +14520,22 @@ func TrySparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zer
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_unpack_vector_double(_:_:_:_:_:_:_:)
-func Sparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zero bool, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) {
+func Sparse_unpack_vector_double(N Sparse_dimension, nz Sparse_dimension, zero bool, x []float64, indx *Sparse_index, y []float64, incy Sparse_stride) {
 	if callErr := TrySparse_unpack_vector_double(N, nz, zero, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _sparse_unpack_vector_double_complexSymbol uintptr
+var _sparse_unpack_vector_double_complex func(N Sparse_dimension, nz Sparse_dimension, zero bool, x *complex128ABI, indx *Sparse_index, y *complex128ABI, incy Sparse_stride)
 var _sparse_unpack_vector_double_complexErr error
 
 // TrySparse_unpack_vector_double_complex is like [Sparse_unpack_vector_double_complex] but returns an error
 // instead of panicking if sparse_unpack_vector_double_complex is unavailable at run time.
-func TrySparse_unpack_vector_double_complex(N Sparse_dimension, nz Sparse_dimension, zero bool, x **complex128, indx *Sparse_index, y **complex128, incy Sparse_stride) error {
-	if _sparse_unpack_vector_double_complexSymbol == 0 {
+func TrySparse_unpack_vector_double_complex(N Sparse_dimension, nz Sparse_dimension, zero bool, x *complex128, indx *Sparse_index, y *complex128, incy Sparse_stride) error {
+	if _sparse_unpack_vector_double_complex == nil {
 		return symbolCallError("sparse_unpack_vector_double_complex", "15.5", _sparse_unpack_vector_double_complexErr)
 	}
-	appleffi.Call7(_sparse_unpack_vector_double_complexSymbol, uintptr(N), uintptr(nz), ffiBoolToUintptr(zero), uintptr(unsafe.Pointer(x)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(y)), uintptr(incy))
+	_sparse_unpack_vector_double_complex(N, nz, zero, complex128ABIPointer(x), indx, complex128ABIPointer(y), incy)
 	return nil
 }
 
@@ -14488,22 +14547,22 @@ func TrySparse_unpack_vector_double_complex(N Sparse_dimension, nz Sparse_dimens
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_unpack_vector_double_complex(_:_:_:_:_:_:_:)
-func Sparse_unpack_vector_double_complex(N Sparse_dimension, nz Sparse_dimension, zero bool, x **complex128, indx *Sparse_index, y **complex128, incy Sparse_stride) {
+func Sparse_unpack_vector_double_complex(N Sparse_dimension, nz Sparse_dimension, zero bool, x *complex128, indx *Sparse_index, y *complex128, incy Sparse_stride) {
 	if callErr := TrySparse_unpack_vector_double_complex(N, nz, zero, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _sparse_unpack_vector_floatSymbol uintptr
+var _sparse_unpack_vector_float func(N Sparse_dimension, nz Sparse_dimension, zero bool, x *float32, indx *Sparse_index, y *float32, incy Sparse_stride)
 var _sparse_unpack_vector_floatErr error
 
 // TrySparse_unpack_vector_float is like [Sparse_unpack_vector_float] but returns an error
 // instead of panicking if sparse_unpack_vector_float is unavailable at run time.
-func TrySparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero bool, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) error {
-	if _sparse_unpack_vector_floatSymbol == 0 {
+func TrySparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero bool, x []float32, indx *Sparse_index, y []float32, incy Sparse_stride) error {
+	if _sparse_unpack_vector_float == nil {
 		return symbolCallError("sparse_unpack_vector_float", "10.11", _sparse_unpack_vector_floatErr)
 	}
-	appleffi.Call7(_sparse_unpack_vector_floatSymbol, uintptr(N), uintptr(nz), ffiBoolToUintptr(zero), uintptr(unsafe.Pointer(x)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(y)), uintptr(incy))
+	_sparse_unpack_vector_float(N, nz, zero, unsafe.SliceData(x), indx, unsafe.SliceData(y), incy)
 	return nil
 }
 
@@ -14515,22 +14574,22 @@ func TrySparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_unpack_vector_float(_:_:_:_:_:_:_:)
-func Sparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero bool, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) {
+func Sparse_unpack_vector_float(N Sparse_dimension, nz Sparse_dimension, zero bool, x []float32, indx *Sparse_index, y []float32, incy Sparse_stride) {
 	if callErr := TrySparse_unpack_vector_float(N, nz, zero, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _sparse_unpack_vector_float_complexSymbol uintptr
+var _sparse_unpack_vector_float_complex func(N Sparse_dimension, nz Sparse_dimension, zero bool, x *complex64ABI, indx *Sparse_index, y *complex64ABI, incy Sparse_stride)
 var _sparse_unpack_vector_float_complexErr error
 
 // TrySparse_unpack_vector_float_complex is like [Sparse_unpack_vector_float_complex] but returns an error
 // instead of panicking if sparse_unpack_vector_float_complex is unavailable at run time.
-func TrySparse_unpack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension, zero bool, x **complex64, indx *Sparse_index, y **complex64, incy Sparse_stride) error {
-	if _sparse_unpack_vector_float_complexSymbol == 0 {
+func TrySparse_unpack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension, zero bool, x *complex64, indx *Sparse_index, y *complex64, incy Sparse_stride) error {
+	if _sparse_unpack_vector_float_complex == nil {
 		return symbolCallError("sparse_unpack_vector_float_complex", "15.5", _sparse_unpack_vector_float_complexErr)
 	}
-	appleffi.Call7(_sparse_unpack_vector_float_complexSymbol, uintptr(N), uintptr(nz), ffiBoolToUintptr(zero), uintptr(unsafe.Pointer(x)), uintptr(unsafe.Pointer(indx)), uintptr(unsafe.Pointer(y)), uintptr(incy))
+	_sparse_unpack_vector_float_complex(N, nz, zero, complex64ABIPointer(x), indx, complex64ABIPointer(y), incy)
 	return nil
 }
 
@@ -14542,40 +14601,22 @@ func TrySparse_unpack_vector_float_complex(N Sparse_dimension, nz Sparse_dimensi
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_unpack_vector_float_complex(_:_:_:_:_:_:_:)
-func Sparse_unpack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension, zero bool, x **complex64, indx *Sparse_index, y **complex64, incy Sparse_stride) {
+func Sparse_unpack_vector_float_complex(N Sparse_dimension, nz Sparse_dimension, zero bool, x *complex64, indx *Sparse_index, y *complex64, incy Sparse_stride) {
 	if callErr := TrySparse_unpack_vector_float_complex(N, nz, zero, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _sparse_vector_add_with_scale_dense_doubleSymbol uintptr
+var _sparse_vector_add_with_scale_dense_double func(nz Sparse_dimension, alpha float64, x *float64, indx *Sparse_index, y *float64, incy Sparse_stride)
 var _sparse_vector_add_with_scale_dense_doubleErr error
 
 // TrySparse_vector_add_with_scale_dense_double is like [Sparse_vector_add_with_scale_dense_double] but returns an error
 // instead of panicking if sparse_vector_add_with_scale_dense_double is unavailable at run time.
-func TrySparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha float64, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) error {
-	if _sparse_vector_add_with_scale_dense_doubleSymbol == 0 {
+func TrySparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha float64, x []float64, indx *Sparse_index, y []float64, incy Sparse_stride) error {
+	if _sparse_vector_add_with_scale_dense_double == nil {
 		return symbolCallError("sparse_vector_add_with_scale_dense_double", "10.11", _sparse_vector_add_with_scale_dense_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	_args[0] = uintptr(nz)
-	_args[1] = uintptr(math.Float64bits(alpha))
-	_args[2] = uintptr(unsafe.Pointer(x))
-	_args[3] = uintptr(unsafe.Pointer(indx))
-	_args[4] = uintptr(unsafe.Pointer(y))
-	_args[5] = uintptr(incy)
-	appleffi.Call(_sparse_vector_add_with_scale_dense_doubleSymbol, 6, &_args, 0x2)
+	_sparse_vector_add_with_scale_dense_double(nz, alpha, unsafe.SliceData(x), indx, unsafe.SliceData(y), incy)
 	return nil
 }
 
@@ -14587,22 +14628,22 @@ func TrySparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha flo
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_add_with_scale_dense_double(_:_:_:_:_:_:)
-func Sparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha float64, x **float64, indx *Sparse_index, y **float64, incy Sparse_stride) {
+func Sparse_vector_add_with_scale_dense_double(nz Sparse_dimension, alpha float64, x []float64, indx *Sparse_index, y []float64, incy Sparse_stride) {
 	if callErr := TrySparse_vector_add_with_scale_dense_double(nz, alpha, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _sparse_vector_add_with_scale_dense_double_complex func(nz Sparse_dimension, alpha complex128ABI, x **complex128, indx *Sparse_index, y **complex128, incy Sparse_stride)
+var _sparse_vector_add_with_scale_dense_double_complex func(nz Sparse_dimension, alpha complex128ABI, x *complex128ABI, indx *Sparse_index, y *complex128ABI, incy Sparse_stride)
 var _sparse_vector_add_with_scale_dense_double_complexErr error
 
 // TrySparse_vector_add_with_scale_dense_double_complex is like [Sparse_vector_add_with_scale_dense_double_complex] but returns an error
 // instead of panicking if sparse_vector_add_with_scale_dense_double_complex is unavailable at run time.
-func TrySparse_vector_add_with_scale_dense_double_complex(nz Sparse_dimension, alpha complex128, x **complex128, indx *Sparse_index, y **complex128, incy Sparse_stride) error {
+func TrySparse_vector_add_with_scale_dense_double_complex(nz Sparse_dimension, alpha complex128, x *complex128, indx *Sparse_index, y *complex128, incy Sparse_stride) error {
 	if _sparse_vector_add_with_scale_dense_double_complex == nil {
 		return symbolCallError("sparse_vector_add_with_scale_dense_double_complex", "15.5", _sparse_vector_add_with_scale_dense_double_complexErr)
 	}
-	_sparse_vector_add_with_scale_dense_double_complex(nz, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, x, indx, y, incy)
+	_sparse_vector_add_with_scale_dense_double_complex(nz, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, complex128ABIPointer(x), indx, complex128ABIPointer(y), incy)
 	return nil
 }
 
@@ -14614,40 +14655,22 @@ func TrySparse_vector_add_with_scale_dense_double_complex(nz Sparse_dimension, a
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_add_with_scale_dense_double_complex
-func Sparse_vector_add_with_scale_dense_double_complex(nz Sparse_dimension, alpha complex128, x **complex128, indx *Sparse_index, y **complex128, incy Sparse_stride) {
+func Sparse_vector_add_with_scale_dense_double_complex(nz Sparse_dimension, alpha complex128, x *complex128, indx *Sparse_index, y *complex128, incy Sparse_stride) {
 	if callErr := TrySparse_vector_add_with_scale_dense_double_complex(nz, alpha, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _sparse_vector_add_with_scale_dense_floatSymbol uintptr
+var _sparse_vector_add_with_scale_dense_float func(nz Sparse_dimension, alpha float32, x *float32, indx *Sparse_index, y *float32, incy Sparse_stride)
 var _sparse_vector_add_with_scale_dense_floatErr error
 
 // TrySparse_vector_add_with_scale_dense_float is like [Sparse_vector_add_with_scale_dense_float] but returns an error
 // instead of panicking if sparse_vector_add_with_scale_dense_float is unavailable at run time.
-func TrySparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha float32, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) error {
-	if _sparse_vector_add_with_scale_dense_floatSymbol == 0 {
+func TrySparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha float32, x []float32, indx *Sparse_index, y []float32, incy Sparse_stride) error {
+	if _sparse_vector_add_with_scale_dense_float == nil {
 		return symbolCallError("sparse_vector_add_with_scale_dense_float", "10.11", _sparse_vector_add_with_scale_dense_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	if y != nil {
-		_pinner.Pin(y)
-	}
-	_args[0] = uintptr(nz)
-	_args[1] = uintptr(math.Float32bits(alpha))
-	_args[2] = uintptr(unsafe.Pointer(x))
-	_args[3] = uintptr(unsafe.Pointer(indx))
-	_args[4] = uintptr(unsafe.Pointer(y))
-	_args[5] = uintptr(incy)
-	appleffi.Call(_sparse_vector_add_with_scale_dense_floatSymbol, 6, &_args, 0x2)
+	_sparse_vector_add_with_scale_dense_float(nz, alpha, unsafe.SliceData(x), indx, unsafe.SliceData(y), incy)
 	return nil
 }
 
@@ -14659,22 +14682,22 @@ func TrySparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha floa
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_add_with_scale_dense_float(_:_:_:_:_:_:)
-func Sparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha float32, x **float32, indx *Sparse_index, y **float32, incy Sparse_stride) {
+func Sparse_vector_add_with_scale_dense_float(nz Sparse_dimension, alpha float32, x []float32, indx *Sparse_index, y []float32, incy Sparse_stride) {
 	if callErr := TrySparse_vector_add_with_scale_dense_float(nz, alpha, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _sparse_vector_add_with_scale_dense_float_complex func(nz Sparse_dimension, alpha complex64ABI, x **complex64, indx *Sparse_index, y **complex64, incy Sparse_stride)
+var _sparse_vector_add_with_scale_dense_float_complex func(nz Sparse_dimension, alpha complex64ABI, x *complex64ABI, indx *Sparse_index, y *complex64ABI, incy Sparse_stride)
 var _sparse_vector_add_with_scale_dense_float_complexErr error
 
 // TrySparse_vector_add_with_scale_dense_float_complex is like [Sparse_vector_add_with_scale_dense_float_complex] but returns an error
 // instead of panicking if sparse_vector_add_with_scale_dense_float_complex is unavailable at run time.
-func TrySparse_vector_add_with_scale_dense_float_complex(nz Sparse_dimension, alpha complex64, x **complex64, indx *Sparse_index, y **complex64, incy Sparse_stride) error {
+func TrySparse_vector_add_with_scale_dense_float_complex(nz Sparse_dimension, alpha complex64, x *complex64, indx *Sparse_index, y *complex64, incy Sparse_stride) error {
 	if _sparse_vector_add_with_scale_dense_float_complex == nil {
 		return symbolCallError("sparse_vector_add_with_scale_dense_float_complex", "15.5", _sparse_vector_add_with_scale_dense_float_complexErr)
 	}
-	_sparse_vector_add_with_scale_dense_float_complex(nz, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, x, indx, y, incy)
+	_sparse_vector_add_with_scale_dense_float_complex(nz, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, complex64ABIPointer(x), indx, complex64ABIPointer(y), incy)
 	return nil
 }
 
@@ -14686,36 +14709,22 @@ func TrySparse_vector_add_with_scale_dense_float_complex(nz Sparse_dimension, al
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_add_with_scale_dense_float_complex
-func Sparse_vector_add_with_scale_dense_float_complex(nz Sparse_dimension, alpha complex64, x **complex64, indx *Sparse_index, y **complex64, incy Sparse_stride) {
+func Sparse_vector_add_with_scale_dense_float_complex(nz Sparse_dimension, alpha complex64, x *complex64, indx *Sparse_index, y *complex64, incy Sparse_stride) {
 	if callErr := TrySparse_vector_add_with_scale_dense_float_complex(nz, alpha, x, indx, y, incy); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _sparse_vector_norm_doubleSymbol uintptr
+var _sparse_vector_norm_double func(nz Sparse_dimension, x *float64, indx *Sparse_index, norm Sparse_norm) float64
 var _sparse_vector_norm_doubleErr error
 
 // TrySparse_vector_norm_double is like [Sparse_vector_norm_double] but returns an error
 // instead of panicking if sparse_vector_norm_double is unavailable at run time.
-func TrySparse_vector_norm_double(nz Sparse_dimension, x **float64, indx *Sparse_index, norm Sparse_norm) (float64, error) {
-	if _sparse_vector_norm_doubleSymbol == 0 {
+func TrySparse_vector_norm_double(nz Sparse_dimension, x []float64, indx *Sparse_index, norm Sparse_norm) (float64, error) {
+	if _sparse_vector_norm_double == nil {
 		return 0.0, symbolCallError("sparse_vector_norm_double", "10.11", _sparse_vector_norm_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	_args[0] = uintptr(nz)
-	_args[1] = uintptr(unsafe.Pointer(x))
-	_args[2] = uintptr(unsafe.Pointer(indx))
-	_args[3] = uintptr(norm)
-	_, _rf1 := appleffi.CallFloat(_sparse_vector_norm_doubleSymbol, 4, &_args, 0)
-	return math.Float64frombits(uint64(_rf1)), nil
+	return _sparse_vector_norm_double(nz, unsafe.SliceData(x), indx, norm), nil
 }
 
 // Sparse_vector_norm_double computes the specified norm of the double-precision sparse vector x.
@@ -14726,7 +14735,7 @@ func TrySparse_vector_norm_double(nz Sparse_dimension, x **float64, indx *Sparse
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_norm_double(_:_:_:_:)
-func Sparse_vector_norm_double(nz Sparse_dimension, x **float64, indx *Sparse_index, norm Sparse_norm) float64 {
+func Sparse_vector_norm_double(nz Sparse_dimension, x []float64, indx *Sparse_index, norm Sparse_norm) float64 {
 	result, callErr := TrySparse_vector_norm_double(nz, x, indx, norm)
 	if callErr != nil {
 		panic(callErr)
@@ -14734,30 +14743,16 @@ func Sparse_vector_norm_double(nz Sparse_dimension, x **float64, indx *Sparse_in
 	return result
 }
 
-var _sparse_vector_norm_double_complexSymbol uintptr
+var _sparse_vector_norm_double_complex func(nz Sparse_dimension, x *complex128ABI, indx *Sparse_index, norm Sparse_norm) float64
 var _sparse_vector_norm_double_complexErr error
 
 // TrySparse_vector_norm_double_complex is like [Sparse_vector_norm_double_complex] but returns an error
 // instead of panicking if sparse_vector_norm_double_complex is unavailable at run time.
-func TrySparse_vector_norm_double_complex(nz Sparse_dimension, x **complex128, indx *Sparse_index, norm Sparse_norm) (float64, error) {
-	if _sparse_vector_norm_double_complexSymbol == 0 {
+func TrySparse_vector_norm_double_complex(nz Sparse_dimension, x *complex128, indx *Sparse_index, norm Sparse_norm) (float64, error) {
+	if _sparse_vector_norm_double_complex == nil {
 		return 0.0, symbolCallError("sparse_vector_norm_double_complex", "15.5", _sparse_vector_norm_double_complexErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	_args[0] = uintptr(nz)
-	_args[1] = uintptr(unsafe.Pointer(x))
-	_args[2] = uintptr(unsafe.Pointer(indx))
-	_args[3] = uintptr(norm)
-	_, _rf1 := appleffi.CallFloat(_sparse_vector_norm_double_complexSymbol, 4, &_args, 0)
-	return math.Float64frombits(uint64(_rf1)), nil
+	return _sparse_vector_norm_double_complex(nz, complex128ABIPointer(x), indx, norm), nil
 }
 
 // Sparse_vector_norm_double_complex.
@@ -14768,7 +14763,7 @@ func TrySparse_vector_norm_double_complex(nz Sparse_dimension, x **complex128, i
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_norm_double_complex(_:_:_:_:)
-func Sparse_vector_norm_double_complex(nz Sparse_dimension, x **complex128, indx *Sparse_index, norm Sparse_norm) float64 {
+func Sparse_vector_norm_double_complex(nz Sparse_dimension, x *complex128, indx *Sparse_index, norm Sparse_norm) float64 {
 	result, callErr := TrySparse_vector_norm_double_complex(nz, x, indx, norm)
 	if callErr != nil {
 		panic(callErr)
@@ -14776,30 +14771,16 @@ func Sparse_vector_norm_double_complex(nz Sparse_dimension, x **complex128, indx
 	return result
 }
 
-var _sparse_vector_norm_floatSymbol uintptr
+var _sparse_vector_norm_float func(nz Sparse_dimension, x *float32, indx *Sparse_index, norm Sparse_norm) float32
 var _sparse_vector_norm_floatErr error
 
 // TrySparse_vector_norm_float is like [Sparse_vector_norm_float] but returns an error
 // instead of panicking if sparse_vector_norm_float is unavailable at run time.
-func TrySparse_vector_norm_float(nz Sparse_dimension, x **float32, indx *Sparse_index, norm Sparse_norm) (float32, error) {
-	if _sparse_vector_norm_floatSymbol == 0 {
+func TrySparse_vector_norm_float(nz Sparse_dimension, x []float32, indx *Sparse_index, norm Sparse_norm) (float32, error) {
+	if _sparse_vector_norm_float == nil {
 		return 0.0, symbolCallError("sparse_vector_norm_float", "10.11", _sparse_vector_norm_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	_args[0] = uintptr(nz)
-	_args[1] = uintptr(unsafe.Pointer(x))
-	_args[2] = uintptr(unsafe.Pointer(indx))
-	_args[3] = uintptr(norm)
-	_, _rf1 := appleffi.CallFloat(_sparse_vector_norm_floatSymbol, 4, &_args, 0)
-	return math.Float32frombits(uint32(_rf1)), nil
+	return _sparse_vector_norm_float(nz, unsafe.SliceData(x), indx, norm), nil
 }
 
 // Sparse_vector_norm_float computes the specified norm of the single-precision sparse vector x.
@@ -14810,7 +14791,7 @@ func TrySparse_vector_norm_float(nz Sparse_dimension, x **float32, indx *Sparse_
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_norm_float(_:_:_:_:)
-func Sparse_vector_norm_float(nz Sparse_dimension, x **float32, indx *Sparse_index, norm Sparse_norm) float32 {
+func Sparse_vector_norm_float(nz Sparse_dimension, x []float32, indx *Sparse_index, norm Sparse_norm) float32 {
 	result, callErr := TrySparse_vector_norm_float(nz, x, indx, norm)
 	if callErr != nil {
 		panic(callErr)
@@ -14818,30 +14799,16 @@ func Sparse_vector_norm_float(nz Sparse_dimension, x **float32, indx *Sparse_ind
 	return result
 }
 
-var _sparse_vector_norm_float_complexSymbol uintptr
+var _sparse_vector_norm_float_complex func(nz Sparse_dimension, x *complex64ABI, indx *Sparse_index, norm Sparse_norm) float32
 var _sparse_vector_norm_float_complexErr error
 
 // TrySparse_vector_norm_float_complex is like [Sparse_vector_norm_float_complex] but returns an error
 // instead of panicking if sparse_vector_norm_float_complex is unavailable at run time.
-func TrySparse_vector_norm_float_complex(nz Sparse_dimension, x **complex64, indx *Sparse_index, norm Sparse_norm) (float32, error) {
-	if _sparse_vector_norm_float_complexSymbol == 0 {
+func TrySparse_vector_norm_float_complex(nz Sparse_dimension, x *complex64, indx *Sparse_index, norm Sparse_norm) (float32, error) {
+	if _sparse_vector_norm_float_complex == nil {
 		return 0.0, symbolCallError("sparse_vector_norm_float_complex", "15.5", _sparse_vector_norm_float_complexErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	if indx != nil {
-		_pinner.Pin(indx)
-	}
-	_args[0] = uintptr(nz)
-	_args[1] = uintptr(unsafe.Pointer(x))
-	_args[2] = uintptr(unsafe.Pointer(indx))
-	_args[3] = uintptr(norm)
-	_, _rf1 := appleffi.CallFloat(_sparse_vector_norm_float_complexSymbol, 4, &_args, 0)
-	return math.Float32frombits(uint32(_rf1)), nil
+	return _sparse_vector_norm_float_complex(nz, complex64ABIPointer(x), indx, norm), nil
 }
 
 // Sparse_vector_norm_float_complex.
@@ -14852,7 +14819,7 @@ func TrySparse_vector_norm_float_complex(nz Sparse_dimension, x **complex64, ind
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_norm_float_complex(_:_:_:_:)
-func Sparse_vector_norm_float_complex(nz Sparse_dimension, x **complex64, indx *Sparse_index, norm Sparse_norm) float32 {
+func Sparse_vector_norm_float_complex(nz Sparse_dimension, x *complex64, indx *Sparse_index, norm Sparse_norm) float32 {
 	result, callErr := TrySparse_vector_norm_float_complex(nz, x, indx, norm)
 	if callErr != nil {
 		panic(callErr)
@@ -14860,28 +14827,16 @@ func Sparse_vector_norm_float_complex(nz Sparse_dimension, x **complex64, indx *
 	return result
 }
 
-var _sparse_vector_triangular_solve_dense_doubleSymbol uintptr
+var _sparse_vector_triangular_solve_dense_double func(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x *float64, incx Sparse_stride) Sparse_status
 var _sparse_vector_triangular_solve_dense_doubleErr error
 
 // TrySparse_vector_triangular_solve_dense_double is like [Sparse_vector_triangular_solve_dense_double] but returns an error
 // instead of panicking if sparse_vector_triangular_solve_dense_double is unavailable at run time.
-func TrySparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x **float64, incx Sparse_stride) (Sparse_status, error) {
-	if _sparse_vector_triangular_solve_dense_doubleSymbol == 0 {
+func TrySparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x []float64, incx Sparse_stride) (Sparse_status, error) {
+	if _sparse_vector_triangular_solve_dense_double == nil {
 		return *new(Sparse_status), symbolCallError("sparse_vector_triangular_solve_dense_double", "10.11", _sparse_vector_triangular_solve_dense_doubleErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	_args[0] = uintptr(transt)
-	_args[1] = uintptr(math.Float64bits(alpha))
-	_args[2] = uintptr(T)
-	_args[3] = uintptr(unsafe.Pointer(x))
-	_args[4] = uintptr(incx)
-	_r1, _, _ := appleffi.Call(_sparse_vector_triangular_solve_dense_doubleSymbol, 5, &_args, 0x2)
-	return Sparse_status(_r1), nil
+	return _sparse_vector_triangular_solve_dense_double(transt, alpha, T, unsafe.SliceData(x), incx), nil
 }
 
 // Sparse_vector_triangular_solve_dense_double solves the system of equations x = alpha * T⁻¹ * x for x where x is a dense vector and T is a triangular sparse matrix, with all operands containing double-precision values.
@@ -14892,7 +14847,7 @@ func TrySparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alph
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_triangular_solve_dense_double(_:_:_:_:_:)
-func Sparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x **float64, incx Sparse_stride) Sparse_status {
+func Sparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha float64, T Sparse_matrix_double, x []float64, incx Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_vector_triangular_solve_dense_double(transt, alpha, T, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -14900,16 +14855,16 @@ func Sparse_vector_triangular_solve_dense_double(transt CBLAS_TRANSPOSE, alpha f
 	return result
 }
 
-var _sparse_vector_triangular_solve_dense_double_complex func(transt CBLAS_TRANSPOSE, alpha complex128ABI, T Sparse_matrix_double_complex, x **complex128, incx Sparse_stride) Sparse_status
+var _sparse_vector_triangular_solve_dense_double_complex func(transt CBLAS_TRANSPOSE, alpha complex128ABI, T Sparse_matrix_double_complex, x *complex128ABI, incx Sparse_stride) Sparse_status
 var _sparse_vector_triangular_solve_dense_double_complexErr error
 
 // TrySparse_vector_triangular_solve_dense_double_complex is like [Sparse_vector_triangular_solve_dense_double_complex] but returns an error
 // instead of panicking if sparse_vector_triangular_solve_dense_double_complex is unavailable at run time.
-func TrySparse_vector_triangular_solve_dense_double_complex(transt CBLAS_TRANSPOSE, alpha complex128, T Sparse_matrix_double_complex, x **complex128, incx Sparse_stride) (Sparse_status, error) {
+func TrySparse_vector_triangular_solve_dense_double_complex(transt CBLAS_TRANSPOSE, alpha complex128, T Sparse_matrix_double_complex, x *complex128, incx Sparse_stride) (Sparse_status, error) {
 	if _sparse_vector_triangular_solve_dense_double_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_vector_triangular_solve_dense_double_complex", "15.5", _sparse_vector_triangular_solve_dense_double_complexErr)
 	}
-	return _sparse_vector_triangular_solve_dense_double_complex(transt, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, T, x, incx), nil
+	return _sparse_vector_triangular_solve_dense_double_complex(transt, complex128ABI{Real: real(alpha), Imag: imag(alpha)}, T, complex128ABIPointer(x), incx), nil
 }
 
 // Sparse_vector_triangular_solve_dense_double_complex.
@@ -14920,7 +14875,7 @@ func TrySparse_vector_triangular_solve_dense_double_complex(transt CBLAS_TRANSPO
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_triangular_solve_dense_double_complex
-func Sparse_vector_triangular_solve_dense_double_complex(transt CBLAS_TRANSPOSE, alpha complex128, T Sparse_matrix_double_complex, x **complex128, incx Sparse_stride) Sparse_status {
+func Sparse_vector_triangular_solve_dense_double_complex(transt CBLAS_TRANSPOSE, alpha complex128, T Sparse_matrix_double_complex, x *complex128, incx Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_vector_triangular_solve_dense_double_complex(transt, alpha, T, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -14928,28 +14883,16 @@ func Sparse_vector_triangular_solve_dense_double_complex(transt CBLAS_TRANSPOSE,
 	return result
 }
 
-var _sparse_vector_triangular_solve_dense_floatSymbol uintptr
+var _sparse_vector_triangular_solve_dense_float func(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x *float32, incx Sparse_stride) Sparse_status
 var _sparse_vector_triangular_solve_dense_floatErr error
 
 // TrySparse_vector_triangular_solve_dense_float is like [Sparse_vector_triangular_solve_dense_float] but returns an error
 // instead of panicking if sparse_vector_triangular_solve_dense_float is unavailable at run time.
-func TrySparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x **float32, incx Sparse_stride) (Sparse_status, error) {
-	if _sparse_vector_triangular_solve_dense_floatSymbol == 0 {
+func TrySparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x []float32, incx Sparse_stride) (Sparse_status, error) {
+	if _sparse_vector_triangular_solve_dense_float == nil {
 		return *new(Sparse_status), symbolCallError("sparse_vector_triangular_solve_dense_float", "10.11", _sparse_vector_triangular_solve_dense_floatErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if x != nil {
-		_pinner.Pin(x)
-	}
-	_args[0] = uintptr(transt)
-	_args[1] = uintptr(math.Float32bits(alpha))
-	_args[2] = uintptr(T)
-	_args[3] = uintptr(unsafe.Pointer(x))
-	_args[4] = uintptr(incx)
-	_r1, _, _ := appleffi.Call(_sparse_vector_triangular_solve_dense_floatSymbol, 5, &_args, 0x2)
-	return Sparse_status(_r1), nil
+	return _sparse_vector_triangular_solve_dense_float(transt, alpha, T, unsafe.SliceData(x), incx), nil
 }
 
 // Sparse_vector_triangular_solve_dense_float solves the system of equations x = alpha * T⁻¹ * x for x where x is a dense vector and T is a triangular sparse matrix, with all operands containing single-precision values.
@@ -14960,7 +14903,7 @@ func TrySparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_triangular_solve_dense_float(_:_:_:_:_:)
-func Sparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x **float32, incx Sparse_stride) Sparse_status {
+func Sparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha float32, T Sparse_matrix_float, x []float32, incx Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_vector_triangular_solve_dense_float(transt, alpha, T, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -14968,16 +14911,16 @@ func Sparse_vector_triangular_solve_dense_float(transt CBLAS_TRANSPOSE, alpha fl
 	return result
 }
 
-var _sparse_vector_triangular_solve_dense_float_complex func(transt CBLAS_TRANSPOSE, alpha complex64ABI, T Sparse_matrix_float_complex, x **complex64, incx Sparse_stride) Sparse_status
+var _sparse_vector_triangular_solve_dense_float_complex func(transt CBLAS_TRANSPOSE, alpha complex64ABI, T Sparse_matrix_float_complex, x *complex64ABI, incx Sparse_stride) Sparse_status
 var _sparse_vector_triangular_solve_dense_float_complexErr error
 
 // TrySparse_vector_triangular_solve_dense_float_complex is like [Sparse_vector_triangular_solve_dense_float_complex] but returns an error
 // instead of panicking if sparse_vector_triangular_solve_dense_float_complex is unavailable at run time.
-func TrySparse_vector_triangular_solve_dense_float_complex(transt CBLAS_TRANSPOSE, alpha complex64, T Sparse_matrix_float_complex, x **complex64, incx Sparse_stride) (Sparse_status, error) {
+func TrySparse_vector_triangular_solve_dense_float_complex(transt CBLAS_TRANSPOSE, alpha complex64, T Sparse_matrix_float_complex, x *complex64, incx Sparse_stride) (Sparse_status, error) {
 	if _sparse_vector_triangular_solve_dense_float_complex == nil {
 		return *new(Sparse_status), symbolCallError("sparse_vector_triangular_solve_dense_float_complex", "15.5", _sparse_vector_triangular_solve_dense_float_complexErr)
 	}
-	return _sparse_vector_triangular_solve_dense_float_complex(transt, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, T, x, incx), nil
+	return _sparse_vector_triangular_solve_dense_float_complex(transt, complex64ABI{Real: real(alpha), Imag: imag(alpha)}, T, complex64ABIPointer(x), incx), nil
 }
 
 // Sparse_vector_triangular_solve_dense_float_complex.
@@ -14988,7 +14931,7 @@ func TrySparse_vector_triangular_solve_dense_float_complex(transt CBLAS_TRANSPOS
 // Introduced in macOS 15.5.
 //
 // See: https://developer.apple.com/documentation/Accelerate/sparse_vector_triangular_solve_dense_float_complex
-func Sparse_vector_triangular_solve_dense_float_complex(transt CBLAS_TRANSPOSE, alpha complex64, T Sparse_matrix_float_complex, x **complex64, incx Sparse_stride) Sparse_status {
+func Sparse_vector_triangular_solve_dense_float_complex(transt CBLAS_TRANSPOSE, alpha complex64, T Sparse_matrix_float_complex, x *complex64, incx Sparse_stride) Sparse_status {
 	result, callErr := TrySparse_vector_triangular_solve_dense_float_complex(transt, alpha, T, x, incx)
 	if callErr != nil {
 		panic(callErr)
@@ -15106,12 +15049,12 @@ func VDSP_DCT_CreateSetup(__Previous VDSP_DFT_Setup, __Length VDSP_Length, __Typ
 	return result
 }
 
-var _vDSP_DCT_Execute func(__Setup unsafe.Pointer, __Input *float32, __Output *float32)
+var _vDSP_DCT_Execute func(__Setup uintptr, __Input *float32, __Output *float32)
 var _vDSP_DCT_ExecuteErr error
 
 // TryVDSP_DCT_Execute is like [VDSP_DCT_Execute] but returns an error
 // instead of panicking if vDSP_DCT_Execute is unavailable at run time.
-func TryVDSP_DCT_Execute(__Setup unsafe.Pointer, __Input []float32, __Output []float32) error {
+func TryVDSP_DCT_Execute(__Setup uintptr, __Input []float32, __Output []float32) error {
 	if _vDSP_DCT_Execute == nil {
 		return symbolCallError("vDSP_DCT_Execute", "10.9", _vDSP_DCT_ExecuteErr)
 	}
@@ -15127,7 +15070,7 @@ func TryVDSP_DCT_Execute(__Setup unsafe.Pointer, __Input []float32, __Output []f
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_DCT_Execute
-func VDSP_DCT_Execute(__Setup unsafe.Pointer, __Input []float32, __Output []float32) {
+func VDSP_DCT_Execute(__Setup uintptr, __Input []float32, __Output []float32) {
 	if callErr := TryVDSP_DCT_Execute(__Setup, __Input, __Output); callErr != nil {
 		panic(callErr)
 	}
@@ -15216,12 +15159,12 @@ func VDSP_DFT_DestroySetupD(__Setup VDSP_DFT_SetupD) {
 	}
 }
 
-var _vDSP_DFT_Execute func(__Setup unsafe.Pointer, __Ir *float32, __Ii *float32, __Or *float32, __Oi *float32)
+var _vDSP_DFT_Execute func(__Setup uintptr, __Ir *float32, __Ii *float32, __Or *float32, __Oi *float32)
 var _vDSP_DFT_ExecuteErr error
 
 // TryVDSP_DFT_Execute is like [VDSP_DFT_Execute] but returns an error
 // instead of panicking if vDSP_DFT_Execute is unavailable at run time.
-func TryVDSP_DFT_Execute(__Setup unsafe.Pointer, __Ir []float32, __Ii []float32, __Or []float32, __Oi []float32) error {
+func TryVDSP_DFT_Execute(__Setup uintptr, __Ir []float32, __Ii []float32, __Or []float32, __Oi []float32) error {
 	if _vDSP_DFT_Execute == nil {
 		return symbolCallError("vDSP_DFT_Execute", "10.7", _vDSP_DFT_ExecuteErr)
 	}
@@ -15237,18 +15180,18 @@ func TryVDSP_DFT_Execute(__Setup unsafe.Pointer, __Ir []float32, __Ii []float32,
 // Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_DFT_Execute
-func VDSP_DFT_Execute(__Setup unsafe.Pointer, __Ir []float32, __Ii []float32, __Or []float32, __Oi []float32) {
+func VDSP_DFT_Execute(__Setup uintptr, __Ir []float32, __Ii []float32, __Or []float32, __Oi []float32) {
 	if callErr := TryVDSP_DFT_Execute(__Setup, __Ir, __Ii, __Or, __Oi); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_DFT_ExecuteD func(__Setup unsafe.Pointer, __Ir *float64, __Ii *float64, __Or *float64, __Oi *float64)
+var _vDSP_DFT_ExecuteD func(__Setup uintptr, __Ir *float64, __Ii *float64, __Or *float64, __Oi *float64)
 var _vDSP_DFT_ExecuteDErr error
 
 // TryVDSP_DFT_ExecuteD is like [VDSP_DFT_ExecuteD] but returns an error
 // instead of panicking if vDSP_DFT_ExecuteD is unavailable at run time.
-func TryVDSP_DFT_ExecuteD(__Setup unsafe.Pointer, __Ir []float64, __Ii []float64, __Or []float64, __Oi []float64) error {
+func TryVDSP_DFT_ExecuteD(__Setup uintptr, __Ir []float64, __Ii []float64, __Or []float64, __Oi []float64) error {
 	if _vDSP_DFT_ExecuteD == nil {
 		return symbolCallError("vDSP_DFT_ExecuteD", "10.9", _vDSP_DFT_ExecuteDErr)
 	}
@@ -15264,7 +15207,7 @@ func TryVDSP_DFT_ExecuteD(__Setup unsafe.Pointer, __Ir []float64, __Ii []float64
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_DFT_ExecuteD
-func VDSP_DFT_ExecuteD(__Setup unsafe.Pointer, __Ir []float64, __Ii []float64, __Or []float64, __Oi []float64) {
+func VDSP_DFT_ExecuteD(__Setup uintptr, __Ir []float64, __Ii []float64, __Or []float64, __Oi []float64) {
 	if callErr := TryVDSP_DFT_ExecuteD(__Setup, __Ir, __Ii, __Or, __Oi); callErr != nil {
 		panic(callErr)
 	}
@@ -15436,12 +15379,12 @@ func VDSP_DFT_Interleaved_ExecuteD(Setup VDSP_DFT_Interleaved_SetupD, Iri *DSPDo
 	}
 }
 
-var _vDSP_DFT_zop func(__Setup unsafe.Pointer, __Ir *float32, __Ii *float32, __Is VDSP_Stride, __Or *float32, __Oi *float32, __Os VDSP_Stride, __Direction VDSP_DFT_Direction)
+var _vDSP_DFT_zop func(__Setup uintptr, __Ir *float32, __Ii *float32, __Is VDSP_Stride, __Or *float32, __Oi *float32, __Os VDSP_Stride, __Direction VDSP_DFT_Direction)
 var _vDSP_DFT_zopErr error
 
 // TryVDSP_DFT_zop is like [VDSP_DFT_zop] but returns an error
 // instead of panicking if vDSP_DFT_zop is unavailable at run time.
-func TryVDSP_DFT_zop(__Setup unsafe.Pointer, __Ir []float32, __Ii []float32, __Is VDSP_Stride, __Or []float32, __Oi []float32, __Os VDSP_Stride, __Direction VDSP_DFT_Direction) error {
+func TryVDSP_DFT_zop(__Setup uintptr, __Ir []float32, __Ii []float32, __Is VDSP_Stride, __Or []float32, __Oi []float32, __Os VDSP_Stride, __Direction VDSP_DFT_Direction) error {
 	if _vDSP_DFT_zop == nil {
 		return symbolCallError("vDSP_DFT_zop", "10.6", _vDSP_DFT_zopErr)
 	}
@@ -15457,7 +15400,7 @@ func TryVDSP_DFT_zop(__Setup unsafe.Pointer, __Ir []float32, __Ii []float32, __I
 // Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_DFT_zop
-func VDSP_DFT_zop(__Setup unsafe.Pointer, __Ir []float32, __Ii []float32, __Is VDSP_Stride, __Or []float32, __Oi []float32, __Os VDSP_Stride, __Direction VDSP_DFT_Direction) {
+func VDSP_DFT_zop(__Setup uintptr, __Ir []float32, __Ii []float32, __Is VDSP_Stride, __Or []float32, __Oi []float32, __Os VDSP_Stride, __Direction VDSP_DFT_Direction) {
 	if callErr := TryVDSP_DFT_zop(__Setup, __Ir, __Ii, __Is, __Or, __Oi, __Os, __Direction); callErr != nil {
 		panic(callErr)
 	}
@@ -15687,12 +15630,12 @@ func VDSP_FFT32_zopv(__Or []float32, __Oi []float32, __Ir []float32, __Ii []floa
 	}
 }
 
-var _vDSP_biquad func(__Setup unsafe.Pointer, __Delay *float32, __X *float32, __IX VDSP_Stride, __Y *float32, __IY VDSP_Stride, __N VDSP_Length)
+var _vDSP_biquad func(__Setup uintptr, __Delay *float32, __X *float32, __IX VDSP_Stride, __Y *float32, __IY VDSP_Stride, __N VDSP_Length)
 var _vDSP_biquadErr error
 
 // TryVDSP_biquad is like [VDSP_biquad] but returns an error
 // instead of panicking if vDSP_biquad is unavailable at run time.
-func TryVDSP_biquad(__Setup unsafe.Pointer, __Delay []float32, __X []float32, __IX VDSP_Stride, __Y []float32, __IY VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_biquad(__Setup uintptr, __Delay []float32, __X []float32, __IX VDSP_Stride, __Y []float32, __IY VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_biquad == nil {
 		return symbolCallError("vDSP_biquad", "10.9", _vDSP_biquadErr)
 	}
@@ -15708,18 +15651,18 @@ func TryVDSP_biquad(__Setup unsafe.Pointer, __Delay []float32, __X []float32, __
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_biquad
-func VDSP_biquad(__Setup unsafe.Pointer, __Delay []float32, __X []float32, __IX VDSP_Stride, __Y []float32, __IY VDSP_Stride, __N VDSP_Length) {
+func VDSP_biquad(__Setup uintptr, __Delay []float32, __X []float32, __IX VDSP_Stride, __Y []float32, __IY VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_biquad(__Setup, __Delay, __X, __IX, __Y, __IY, __N); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_biquadD func(__Setup unsafe.Pointer, __Delay *float64, __X *float64, __IX VDSP_Stride, __Y *float64, __IY VDSP_Stride, __N VDSP_Length)
+var _vDSP_biquadD func(__Setup uintptr, __Delay *float64, __X *float64, __IX VDSP_Stride, __Y *float64, __IY VDSP_Stride, __N VDSP_Length)
 var _vDSP_biquadDErr error
 
 // TryVDSP_biquadD is like [VDSP_biquadD] but returns an error
 // instead of panicking if vDSP_biquadD is unavailable at run time.
-func TryVDSP_biquadD(__Setup unsafe.Pointer, __Delay []float64, __X []float64, __IX VDSP_Stride, __Y []float64, __IY VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_biquadD(__Setup uintptr, __Delay []float64, __X []float64, __IX VDSP_Stride, __Y []float64, __IY VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_biquadD == nil {
 		return symbolCallError("vDSP_biquadD", "10.9", _vDSP_biquadDErr)
 	}
@@ -15735,7 +15678,7 @@ func TryVDSP_biquadD(__Setup unsafe.Pointer, __Delay []float64, __X []float64, _
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_biquadD
-func VDSP_biquadD(__Setup unsafe.Pointer, __Delay []float64, __X []float64, __IX VDSP_Stride, __Y []float64, __IY VDSP_Stride, __N VDSP_Length) {
+func VDSP_biquadD(__Setup uintptr, __Delay []float64, __X []float64, __IX VDSP_Stride, __Y []float64, __IY VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_biquadD(__Setup, __Delay, __X, __IX, __Y, __IY, __N); callErr != nil {
 		panic(callErr)
 	}
@@ -15964,11 +15907,11 @@ var _vDSP_biquadm_CopyStateErr error
 
 // TryVDSP_biquadm_CopyState is like [VDSP_biquadm_CopyState] but returns an error
 // instead of panicking if vDSP_biquadm_CopyState is unavailable at run time.
-func TryVDSP_biquadm_CopyState(__dest VDSP_biquadm_Setup, __src unsafe.Pointer) error {
+func TryVDSP_biquadm_CopyState(__dest VDSP_biquadm_Setup, __src uintptr) error {
 	if _vDSP_biquadm_CopyStateSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_CopyState", "10.9", _vDSP_biquadm_CopyStateErr)
 	}
-	appleffi.Call2(_vDSP_biquadm_CopyStateSymbol, uintptr(__dest), uintptr(__src))
+	appleffi.Call2(_vDSP_biquadm_CopyStateSymbol, uintptr(__dest), __src)
 	return nil
 }
 
@@ -15980,7 +15923,7 @@ func TryVDSP_biquadm_CopyState(__dest VDSP_biquadm_Setup, __src unsafe.Pointer) 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_biquadm_CopyState
-func VDSP_biquadm_CopyState(__dest VDSP_biquadm_Setup, __src unsafe.Pointer) {
+func VDSP_biquadm_CopyState(__dest VDSP_biquadm_Setup, __src uintptr) {
 	if callErr := TryVDSP_biquadm_CopyState(__dest, __src); callErr != nil {
 		panic(callErr)
 	}
@@ -15991,11 +15934,11 @@ var _vDSP_biquadm_CopyStateDErr error
 
 // TryVDSP_biquadm_CopyStateD is like [VDSP_biquadm_CopyStateD] but returns an error
 // instead of panicking if vDSP_biquadm_CopyStateD is unavailable at run time.
-func TryVDSP_biquadm_CopyStateD(__dest VDSP_biquadm_SetupD, __src unsafe.Pointer) error {
+func TryVDSP_biquadm_CopyStateD(__dest VDSP_biquadm_SetupD, __src uintptr) error {
 	if _vDSP_biquadm_CopyStateDSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_CopyStateD", "10.10", _vDSP_biquadm_CopyStateDErr)
 	}
-	appleffi.Call2(_vDSP_biquadm_CopyStateDSymbol, uintptr(__dest), uintptr(__src))
+	appleffi.Call2(_vDSP_biquadm_CopyStateDSymbol, uintptr(__dest), __src)
 	return nil
 }
 
@@ -16007,7 +15950,7 @@ func TryVDSP_biquadm_CopyStateD(__dest VDSP_biquadm_SetupD, __src unsafe.Pointer
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_biquadm_CopyStateD
-func VDSP_biquadm_CopyStateD(__dest VDSP_biquadm_SetupD, __src unsafe.Pointer) {
+func VDSP_biquadm_CopyStateD(__dest VDSP_biquadm_SetupD, __src uintptr) {
 	if callErr := TryVDSP_biquadm_CopyStateD(__dest, __src); callErr != nil {
 		panic(callErr)
 	}
@@ -16182,11 +16125,11 @@ var _vDSP_biquadm_SetActiveFiltersErr error
 
 // TryVDSP_biquadm_SetActiveFilters is like [VDSP_biquadm_SetActiveFilters] but returns an error
 // instead of panicking if vDSP_biquadm_SetActiveFilters is unavailable at run time.
-func TryVDSP_biquadm_SetActiveFilters(__setup VDSP_biquadm_Setup, __filter_states bool) error {
+func TryVDSP_biquadm_SetActiveFilters(__setup VDSP_biquadm_Setup, __filter_states *bool) error {
 	if _vDSP_biquadm_SetActiveFiltersSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_SetActiveFilters", "10.11", _vDSP_biquadm_SetActiveFiltersErr)
 	}
-	appleffi.Call2(_vDSP_biquadm_SetActiveFiltersSymbol, uintptr(__setup), ffiBoolToUintptr(__filter_states))
+	appleffi.Call2(_vDSP_biquadm_SetActiveFiltersSymbol, uintptr(__setup), uintptr(unsafe.Pointer(__filter_states)))
 	return nil
 }
 
@@ -16198,7 +16141,7 @@ func TryVDSP_biquadm_SetActiveFilters(__setup VDSP_biquadm_Setup, __filter_state
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_biquadm_SetActiveFilters
-func VDSP_biquadm_SetActiveFilters(__setup VDSP_biquadm_Setup, __filter_states bool) {
+func VDSP_biquadm_SetActiveFilters(__setup VDSP_biquadm_Setup, __filter_states *bool) {
 	if callErr := TryVDSP_biquadm_SetActiveFilters(__setup, __filter_states); callErr != nil {
 		panic(callErr)
 	}
@@ -16209,11 +16152,11 @@ var _vDSP_biquadm_SetActiveFiltersDErr error
 
 // TryVDSP_biquadm_SetActiveFiltersD is like [VDSP_biquadm_SetActiveFiltersD] but returns an error
 // instead of panicking if vDSP_biquadm_SetActiveFiltersD is unavailable at run time.
-func TryVDSP_biquadm_SetActiveFiltersD(__setup VDSP_biquadm_SetupD, __filter_states bool) error {
+func TryVDSP_biquadm_SetActiveFiltersD(__setup VDSP_biquadm_SetupD, __filter_states *bool) error {
 	if _vDSP_biquadm_SetActiveFiltersDSymbol == 0 {
 		return symbolCallError("vDSP_biquadm_SetActiveFiltersD", "13.0", _vDSP_biquadm_SetActiveFiltersDErr)
 	}
-	appleffi.Call2(_vDSP_biquadm_SetActiveFiltersDSymbol, uintptr(__setup), ffiBoolToUintptr(__filter_states))
+	appleffi.Call2(_vDSP_biquadm_SetActiveFiltersDSymbol, uintptr(__setup), uintptr(unsafe.Pointer(__filter_states)))
 	return nil
 }
 
@@ -16225,7 +16168,7 @@ func TryVDSP_biquadm_SetActiveFiltersD(__setup VDSP_biquadm_SetupD, __filter_sta
 // Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_biquadm_SetActiveFiltersD
-func VDSP_biquadm_SetActiveFiltersD(__setup VDSP_biquadm_SetupD, __filter_states bool) {
+func VDSP_biquadm_SetActiveFiltersD(__setup VDSP_biquadm_SetupD, __filter_states *bool) {
 	if callErr := TryVDSP_biquadm_SetActiveFiltersD(__setup, __filter_states); callErr != nil {
 		panic(callErr)
 	}
@@ -21749,16 +21692,16 @@ func VDSP_vfixru32D(__A []float64, __IA VDSP_Stride, __C *uint32, __IC VDSP_Stri
 	}
 }
 
-var _vDSP_vfixru8 func(__A *float32, __IA VDSP_Stride, __C *byte, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfixru8 func(__A *float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfixru8Err error
 
 // TryVDSP_vfixru8 is like [VDSP_vfixru8] but returns an error
 // instead of panicking if vDSP_vfixru8 is unavailable at run time.
-func TryVDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfixru8 == nil {
 		return symbolCallError("vDSP_vfixru8", "10.4", _vDSP_vfixru8Err)
 	}
-	_vDSP_vfixru8(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
+	_vDSP_vfixru8(unsafe.SliceData(__A), __IA, __C, __IC, __N)
 	return nil
 }
 
@@ -21770,22 +21713,22 @@ func TryVDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Stri
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfixru8
-func VDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfixru8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfixru8(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_vfixru8D func(__A *float64, __IA VDSP_Stride, __C *byte, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfixru8D func(__A *float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfixru8DErr error
 
 // TryVDSP_vfixru8D is like [VDSP_vfixru8D] but returns an error
 // instead of panicking if vDSP_vfixru8D is unavailable at run time.
-func TryVDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfixru8D == nil {
 		return symbolCallError("vDSP_vfixru8D", "10.4", _vDSP_vfixru8DErr)
 	}
-	_vDSP_vfixru8D(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
+	_vDSP_vfixru8D(unsafe.SliceData(__A), __IA, __C, __IC, __N)
 	return nil
 }
 
@@ -21797,7 +21740,7 @@ func TryVDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Str
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfixru8D
-func VDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfixru8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfixru8D(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
@@ -21911,16 +21854,16 @@ func VDSP_vfixu32D(__A []float64, __IA VDSP_Stride, __C *uint32, __IC VDSP_Strid
 	}
 }
 
-var _vDSP_vfixu8 func(__A *float32, __IA VDSP_Stride, __C *byte, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfixu8 func(__A *float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfixu8Err error
 
 // TryVDSP_vfixu8 is like [VDSP_vfixu8] but returns an error
 // instead of panicking if vDSP_vfixu8 is unavailable at run time.
-func TryVDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfixu8 == nil {
 		return symbolCallError("vDSP_vfixu8", "10.4", _vDSP_vfixu8Err)
 	}
-	_vDSP_vfixu8(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
+	_vDSP_vfixu8(unsafe.SliceData(__A), __IA, __C, __IC, __N)
 	return nil
 }
 
@@ -21932,22 +21875,22 @@ func TryVDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Strid
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfixu8
-func VDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfixu8(__A []float32, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfixu8(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_vfixu8D func(__A *float64, __IA VDSP_Stride, __C *byte, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfixu8D func(__A *float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfixu8DErr error
 
 // TryVDSP_vfixu8D is like [VDSP_vfixu8D] but returns an error
 // instead of panicking if vDSP_vfixu8D is unavailable at run time.
-func TryVDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfixu8D == nil {
 		return symbolCallError("vDSP_vfixu8D", "10.4", _vDSP_vfixu8DErr)
 	}
-	_vDSP_vfixu8D(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
+	_vDSP_vfixu8D(unsafe.SliceData(__A), __IA, __C, __IC, __N)
 	return nil
 }
 
@@ -21959,7 +21902,7 @@ func TryVDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Stri
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfixu8D
-func VDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C []byte, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfixu8D(__A []float64, __IA VDSP_Stride, __C string, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfixu8D(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
@@ -22343,16 +22286,16 @@ func VDSP_vfltu32D(__A *uint32, __IA VDSP_Stride, __C []float64, __IC VDSP_Strid
 	}
 }
 
-var _vDSP_vfltu8 func(__A *byte, __IA VDSP_Stride, __C *float32, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfltu8 func(__A string, __IA VDSP_Stride, __C *float32, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfltu8Err error
 
 // TryVDSP_vfltu8 is like [VDSP_vfltu8] but returns an error
 // instead of panicking if vDSP_vfltu8 is unavailable at run time.
-func TryVDSP_vfltu8(__A []byte, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfltu8(__A string, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfltu8 == nil {
 		return symbolCallError("vDSP_vfltu8", "10.4", _vDSP_vfltu8Err)
 	}
-	_vDSP_vfltu8(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
+	_vDSP_vfltu8(__A, __IA, unsafe.SliceData(__C), __IC, __N)
 	return nil
 }
 
@@ -22364,22 +22307,22 @@ func TryVDSP_vfltu8(__A []byte, __IA VDSP_Stride, __C []float32, __IC VDSP_Strid
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfltu8
-func VDSP_vfltu8(__A []byte, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfltu8(__A string, __IA VDSP_Stride, __C []float32, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfltu8(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vDSP_vfltu8D func(__A *byte, __IA VDSP_Stride, __C *float64, __IC VDSP_Stride, __N VDSP_Length)
+var _vDSP_vfltu8D func(__A string, __IA VDSP_Stride, __C *float64, __IC VDSP_Stride, __N VDSP_Length)
 var _vDSP_vfltu8DErr error
 
 // TryVDSP_vfltu8D is like [VDSP_vfltu8D] but returns an error
 // instead of panicking if vDSP_vfltu8D is unavailable at run time.
-func TryVDSP_vfltu8D(__A []byte, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) error {
+func TryVDSP_vfltu8D(__A string, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) error {
 	if _vDSP_vfltu8D == nil {
 		return symbolCallError("vDSP_vfltu8D", "10.4", _vDSP_vfltu8DErr)
 	}
-	_vDSP_vfltu8D(unsafe.SliceData(__A), __IA, unsafe.SliceData(__C), __IC, __N)
+	_vDSP_vfltu8D(__A, __IA, unsafe.SliceData(__C), __IC, __N)
 	return nil
 }
 
@@ -22391,7 +22334,7 @@ func TryVDSP_vfltu8D(__A []byte, __IA VDSP_Stride, __C []float64, __IC VDSP_Stri
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vDSP_vfltu8D
-func VDSP_vfltu8D(__A []byte, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) {
+func VDSP_vfltu8D(__A string, __IA VDSP_Stride, __C []float64, __IC VDSP_Stride, __N VDSP_Length) {
 	if callErr := TryVDSP_vfltu8D(__A, __IA, __C, __IC, __N); callErr != nil {
 		panic(callErr)
 	}
@@ -29612,16 +29555,25 @@ func VImageBuffer_CopyToCVPixelBuffer(buffer *VImage_Buffer, bufferFormat *VImag
 	return result
 }
 
-var _vImageBuffer_GetSize func(buf *VImage_Buffer) corefoundation.CGSize
+var _vImageBuffer_GetSizeSymbol uintptr
 var _vImageBuffer_GetSizeErr error
 
 // TryVImageBuffer_GetSize is like [VImageBuffer_GetSize] but returns an error
 // instead of panicking if vImageBuffer_GetSize is unavailable at run time.
 func TryVImageBuffer_GetSize(buf *VImage_Buffer) (corefoundation.CGSize, error) {
-	if _vImageBuffer_GetSize == nil {
+	if _vImageBuffer_GetSizeSymbol == 0 {
 		return corefoundation.CGSize{}, symbolCallError("vImageBuffer_GetSize", "10.9", _vImageBuffer_GetSizeErr)
 	}
-	return _vImageBuffer_GetSize(buf), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if buf != nil {
+		_pinner.Pin(buf)
+	}
+	_args[0] = uintptr(unsafe.Pointer(buf))
+	_f1, _f2, _, _ := appleffi.CallFloat4(_vImageBuffer_GetSizeSymbol, 1, &_args, 0)
+	_ret := [2]float64{math.Float64frombits(uint64(_f1)), math.Float64frombits(uint64(_f2))}
+	return *(*corefoundation.CGSize)(unsafe.Pointer(&_ret)), nil
 }
 
 // VImageBuffer_GetSize returns the size, in pixels, of a vImage buffer.
@@ -30419,12 +30371,12 @@ func VImageCVImageFormat_SetColorSpace(format VImageCVImageFormatRef, colorspace
 	return result
 }
 
-var _vImageCVImageFormat_SetUserData func(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(VImageCVImageFormatRef, unsafe.Pointer)) VImage_Error
+var _vImageCVImageFormat_SetUserData func(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(unsafe.Pointer, unsafe.Pointer)) VImage_Error
 var _vImageCVImageFormat_SetUserDataErr error
 
 // TryVImageCVImageFormat_SetUserData is like [VImageCVImageFormat_SetUserData] but returns an error
 // instead of panicking if vImageCVImageFormat_SetUserData is unavailable at run time.
-func TryVImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(VImageCVImageFormatRef, unsafe.Pointer)) (VImage_Error, error) {
+func TryVImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(unsafe.Pointer, unsafe.Pointer)) (VImage_Error, error) {
 	if _vImageCVImageFormat_SetUserData == nil {
 		return *new(VImage_Error), symbolCallError("vImageCVImageFormat_SetUserData", "10.10", _vImageCVImageFormat_SetUserDataErr)
 	}
@@ -30439,7 +30391,7 @@ func TryVImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData 
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageCVImageFormat_SetUserData(_:_:_:)
-func VImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(VImageCVImageFormatRef, unsafe.Pointer)) VImage_Error {
+func VImageCVImageFormat_SetUserData(format VImageCVImageFormatRef, userData unsafe.Pointer, userDataReleaseCallback func(unsafe.Pointer, unsafe.Pointer)) VImage_Error {
 	result, callErr := TryVImageCVImageFormat_SetUserData(format, userData, userDataReleaseCallback)
 	if callErr != nil {
 		panic(callErr)
@@ -31223,16 +31175,16 @@ func VImageConvert_16Uto16Q12(src *VImage_Buffer, dest *VImage_Buffer, flags VIm
 	return result
 }
 
-var _vImageConvert_420Yp8_Cb8_Cr8ToARGB8888 func(srcYp *VImage_Buffer, srcCb *VImage_Buffer, srcCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha uint8, flags VImage_Flags) VImage_Error
+var _vImageConvert_420Yp8_Cb8_Cr8ToARGB8888 func(srcYp *VImage_Buffer, srcCb *VImage_Buffer, srcCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_420Yp8_Cb8_Cr8ToARGB8888Err error
 
 // TryVImageConvert_420Yp8_Cb8_Cr8ToARGB8888 is like [VImageConvert_420Yp8_Cb8_Cr8ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_420Yp8_Cb8_Cr8ToARGB8888 is unavailable at run time.
-func TryVImageConvert_420Yp8_Cb8_Cr8ToARGB8888(srcYp *VImage_Buffer, srcCb *VImage_Buffer, srcCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_420Yp8_Cb8_Cr8ToARGB8888(srcYp *VImage_Buffer, srcCb *VImage_Buffer, srcCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_420Yp8_Cb8_Cr8ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_420Yp8_Cb8_Cr8ToARGB8888", "10.10", _vImageConvert_420Yp8_Cb8_Cr8ToARGB8888Err)
 	}
-	return _vImageConvert_420Yp8_Cb8_Cr8ToARGB8888(srcYp, srcCb, srcCr, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_420Yp8_Cb8_Cr8ToARGB8888(srcYp, srcCb, srcCr, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_420Yp8_Cb8_Cr8ToARGB8888 converts planar Yp, Cb, and Cr buffers to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31243,7 +31195,7 @@ func TryVImageConvert_420Yp8_Cb8_Cr8ToARGB8888(srcYp *VImage_Buffer, srcCb *VIma
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_420Yp8_Cb8_Cr8ToARGB8888(_:_:_:_:_:_:_:_:)
-func VImageConvert_420Yp8_Cb8_Cr8ToARGB8888(srcYp *VImage_Buffer, srcCb *VImage_Buffer, srcCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) VImage_Error {
+func VImageConvert_420Yp8_Cb8_Cr8ToARGB8888(srcYp *VImage_Buffer, srcCb *VImage_Buffer, srcCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_420Yp8_Cb8_Cr8ToARGB8888(srcYp, srcCb, srcCr, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31251,16 +31203,16 @@ func VImageConvert_420Yp8_Cb8_Cr8ToARGB8888(srcYp *VImage_Buffer, srcCb *VImage_
 	return result
 }
 
-var _vImageConvert_420Yp8_CbCr8ToARGB8888 func(srcYp *VImage_Buffer, srcCbCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha uint8, flags VImage_Flags) VImage_Error
+var _vImageConvert_420Yp8_CbCr8ToARGB8888 func(srcYp *VImage_Buffer, srcCbCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_420Yp8_CbCr8ToARGB8888Err error
 
 // TryVImageConvert_420Yp8_CbCr8ToARGB8888 is like [VImageConvert_420Yp8_CbCr8ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_420Yp8_CbCr8ToARGB8888 is unavailable at run time.
-func TryVImageConvert_420Yp8_CbCr8ToARGB8888(srcYp *VImage_Buffer, srcCbCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_420Yp8_CbCr8ToARGB8888(srcYp *VImage_Buffer, srcCbCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_420Yp8_CbCr8ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_420Yp8_CbCr8ToARGB8888", "10.10", _vImageConvert_420Yp8_CbCr8ToARGB8888Err)
 	}
-	return _vImageConvert_420Yp8_CbCr8ToARGB8888(srcYp, srcCbCr, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_420Yp8_CbCr8ToARGB8888(srcYp, srcCbCr, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_420Yp8_CbCr8ToARGB8888 converts a planar Yp buffer and a 2-channel CbCr buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31271,7 +31223,7 @@ func TryVImageConvert_420Yp8_CbCr8ToARGB8888(srcYp *VImage_Buffer, srcCbCr *VIma
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_420Yp8_CbCr8ToARGB8888(_:_:_:_:_:_:_:)
-func VImageConvert_420Yp8_CbCr8ToARGB8888(srcYp *VImage_Buffer, srcCbCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) VImage_Error {
+func VImageConvert_420Yp8_CbCr8ToARGB8888(srcYp *VImage_Buffer, srcCbCr *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_420Yp8_CbCr8ToARGB8888(srcYp, srcCbCr, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31279,16 +31231,16 @@ func VImageConvert_420Yp8_CbCr8ToARGB8888(srcYp *VImage_Buffer, srcCbCr *VImage_
 	return result
 }
 
-var _vImageConvert_422CbYpCrYp16ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha uint16, flags VImage_Flags) VImage_Error
+var _vImageConvert_422CbYpCrYp16ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint16, flags VImage_Flags) VImage_Error
 var _vImageConvert_422CbYpCrYp16ToARGB16UErr error
 
 // TryVImageConvert_422CbYpCrYp16ToARGB16U is like [VImageConvert_422CbYpCrYp16ToARGB16U] but returns an error
 // instead of panicking if vImageConvert_422CbYpCrYp16ToARGB16U is unavailable at run time.
-func TryVImageConvert_422CbYpCrYp16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint16, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_422CbYpCrYp16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint16, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_422CbYpCrYp16ToARGB16U == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_422CbYpCrYp16ToARGB16U", "10.10", _vImageConvert_422CbYpCrYp16ToARGB16UErr)
 	}
-	return _vImageConvert_422CbYpCrYp16ToARGB16U(src, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_422CbYpCrYp16ToARGB16U(src, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_422CbYpCrYp16ToARGB16U converts a 16-bit-per-channel 4:2:2 CbYpCrYp buffer to an unsigned 16-bit-per-channel, 4-channel ARGB buffer.
@@ -31299,7 +31251,7 @@ func TryVImageConvert_422CbYpCrYp16ToARGB16U(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_422CbYpCrYp16ToARGB16U(_:_:_:_:_:_:)
-func VImageConvert_422CbYpCrYp16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint16, flags VImage_Flags) VImage_Error {
+func VImageConvert_422CbYpCrYp16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint16, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_422CbYpCrYp16ToARGB16U(src, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31307,16 +31259,16 @@ func VImageConvert_422CbYpCrYp16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_422CbYpCrYp16ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha uint8, flags VImage_Flags) VImage_Error
+var _vImageConvert_422CbYpCrYp16ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_422CbYpCrYp16ToARGB8888Err error
 
 // TryVImageConvert_422CbYpCrYp16ToARGB8888 is like [VImageConvert_422CbYpCrYp16ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_422CbYpCrYp16ToARGB8888 is unavailable at run time.
-func TryVImageConvert_422CbYpCrYp16ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_422CbYpCrYp16ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_422CbYpCrYp16ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_422CbYpCrYp16ToARGB8888", "10.10", _vImageConvert_422CbYpCrYp16ToARGB8888Err)
 	}
-	return _vImageConvert_422CbYpCrYp16ToARGB8888(src, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_422CbYpCrYp16ToARGB8888(src, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_422CbYpCrYp16ToARGB8888 converts a 16-bit-per-channel 4:2:2 CbYpCrYp buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31327,7 +31279,7 @@ func TryVImageConvert_422CbYpCrYp16ToARGB8888(src *VImage_Buffer, dest *VImage_B
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_422CbYpCrYp16ToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_422CbYpCrYp16ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) VImage_Error {
+func VImageConvert_422CbYpCrYp16ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_422CbYpCrYp16ToARGB8888(src, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31335,16 +31287,16 @@ func VImageConvert_422CbYpCrYp16ToARGB8888(src *VImage_Buffer, dest *VImage_Buff
 	return result
 }
 
-var _vImageConvert_422CbYpCrYp8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha uint8, flags VImage_Flags) VImage_Error
+var _vImageConvert_422CbYpCrYp8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_422CbYpCrYp8ToARGB8888Err error
 
 // TryVImageConvert_422CbYpCrYp8ToARGB8888 is like [VImageConvert_422CbYpCrYp8ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_422CbYpCrYp8ToARGB8888 is unavailable at run time.
-func TryVImageConvert_422CbYpCrYp8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_422CbYpCrYp8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_422CbYpCrYp8ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_422CbYpCrYp8ToARGB8888", "10.10", _vImageConvert_422CbYpCrYp8ToARGB8888Err)
 	}
-	return _vImageConvert_422CbYpCrYp8ToARGB8888(src, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_422CbYpCrYp8ToARGB8888(src, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_422CbYpCrYp8ToARGB8888 converts an 8-bit-per-channel 4:2:2 CbYpCrYp buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31355,7 +31307,7 @@ func TryVImageConvert_422CbYpCrYp8ToARGB8888(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_422CbYpCrYp8ToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_422CbYpCrYp8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) VImage_Error {
+func VImageConvert_422CbYpCrYp8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_422CbYpCrYp8ToARGB8888(src, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31363,16 +31315,16 @@ func VImageConvert_422CbYpCrYp8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_422CbYpCrYp8_AA8ToARGB8888 func(src *VImage_Buffer, srcA *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_422CbYpCrYp8_AA8ToARGB8888 func(src *VImage_Buffer, srcA *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_422CbYpCrYp8_AA8ToARGB8888Err error
 
 // TryVImageConvert_422CbYpCrYp8_AA8ToARGB8888 is like [VImageConvert_422CbYpCrYp8_AA8ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_422CbYpCrYp8_AA8ToARGB8888 is unavailable at run time.
-func TryVImageConvert_422CbYpCrYp8_AA8ToARGB8888(src *VImage_Buffer, srcA *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_422CbYpCrYp8_AA8ToARGB8888(src *VImage_Buffer, srcA *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_422CbYpCrYp8_AA8ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_422CbYpCrYp8_AA8ToARGB8888", "10.10", _vImageConvert_422CbYpCrYp8_AA8ToARGB8888Err)
 	}
-	return _vImageConvert_422CbYpCrYp8_AA8ToARGB8888(src, srcA, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_422CbYpCrYp8_AA8ToARGB8888(src, srcA, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_422CbYpCrYp8_AA8ToARGB8888 converts an 8-bit-per-channel 4:2:2 CbYpCrYp buffer and an 8-bit alpha buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31383,7 +31335,7 @@ func TryVImageConvert_422CbYpCrYp8_AA8ToARGB8888(src *VImage_Buffer, srcA *VImag
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_422CbYpCrYp8_AA8ToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_422CbYpCrYp8_AA8ToARGB8888(src *VImage_Buffer, srcA *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_422CbYpCrYp8_AA8ToARGB8888(src *VImage_Buffer, srcA *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_422CbYpCrYp8_AA8ToARGB8888(src, srcA, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31391,16 +31343,16 @@ func VImageConvert_422CbYpCrYp8_AA8ToARGB8888(src *VImage_Buffer, srcA *VImage_B
 	return result
 }
 
-var _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha Pixel_16Q12, flags VImage_Flags) VImage_Error
+var _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha Pixel_16Q12, flags VImage_Flags) VImage_Error
 var _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12Err error
 
 // TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12 is like [VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12] but returns an error
 // instead of panicking if vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12 is unavailable at run time.
-func TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha Pixel_16Q12, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha Pixel_16Q12, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12", "10.10", _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12Err)
 	}
-	return _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(src, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(src, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12 converts a 10-bit-per-channel 4:2:2 CrYpCbYpCbYpCbYpCrYpCrYp buffer to a fixed-point 16-bit-per-channel, 4-channel ARGB buffer.
@@ -31411,7 +31363,7 @@ func TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(src *VImage_Buffe
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(_:_:_:_:_:_:)
-func VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha Pixel_16Q12, flags VImage_Flags) VImage_Error {
+func VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha Pixel_16Q12, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(src, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31419,16 +31371,16 @@ func VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB16Q12(src *VImage_Buffer, 
 	return result
 }
 
-var _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha uint8, flags VImage_Flags) VImage_Error
+var _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888Err error
 
 // TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888 is like [VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888 is unavailable at run time.
-func TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888", "10.10", _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888Err)
 	}
-	return _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(src, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(src, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888 converts a 10-bit-per-channel 4:2:2 CrYpCbYpCbYpCbYpCrYpCrYp buffer to a 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31439,7 +31391,7 @@ func TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(src *VImage_Buffer
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) VImage_Error {
+func VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(src, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31447,16 +31399,16 @@ func VImageConvert_422CrYpCbYpCbYpCbYpCrYpCrYp10ToARGB8888(src *VImage_Buffer, d
 	return result
 }
 
-var _vImageConvert_422YpCbYpCr8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha uint8, flags VImage_Flags) VImage_Error
+var _vImageConvert_422YpCbYpCr8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_422YpCbYpCr8ToARGB8888Err error
 
 // TryVImageConvert_422YpCbYpCr8ToARGB8888 is like [VImageConvert_422YpCbYpCr8ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_422YpCbYpCr8ToARGB8888 is unavailable at run time.
-func TryVImageConvert_422YpCbYpCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_422YpCbYpCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_422YpCbYpCr8ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_422YpCbYpCr8ToARGB8888", "10.10", _vImageConvert_422YpCbYpCr8ToARGB8888Err)
 	}
-	return _vImageConvert_422YpCbYpCr8ToARGB8888(src, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_422YpCbYpCr8ToARGB8888(src, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_422YpCbYpCr8ToARGB8888 converts an 8-bit-per-channel 4:2:2 YpCbYpCr buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31467,7 +31419,7 @@ func TryVImageConvert_422YpCbYpCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_422YpCbYpCr8ToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_422YpCbYpCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) VImage_Error {
+func VImageConvert_422YpCbYpCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_422YpCbYpCr8ToARGB8888(src, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31475,16 +31427,16 @@ func VImageConvert_422YpCbYpCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_444AYpCbCr16ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_444AYpCbCr16ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_444AYpCbCr16ToARGB16UErr error
 
 // TryVImageConvert_444AYpCbCr16ToARGB16U is like [VImageConvert_444AYpCbCr16ToARGB16U] but returns an error
 // instead of panicking if vImageConvert_444AYpCbCr16ToARGB16U is unavailable at run time.
-func TryVImageConvert_444AYpCbCr16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_444AYpCbCr16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_444AYpCbCr16ToARGB16U == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_444AYpCbCr16ToARGB16U", "10.10", _vImageConvert_444AYpCbCr16ToARGB16UErr)
 	}
-	return _vImageConvert_444AYpCbCr16ToARGB16U(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_444AYpCbCr16ToARGB16U(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_444AYpCbCr16ToARGB16U converts an 10-bit-per-channel 4:4:4 CrYpCb buffer to an unsigned 16-bit-per-channel, 4-channel ARGB buffer.
@@ -31495,7 +31447,7 @@ func TryVImageConvert_444AYpCbCr16ToARGB16U(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_444AYpCbCr16ToARGB16U(_:_:_:_:_:)
-func VImageConvert_444AYpCbCr16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_444AYpCbCr16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_444AYpCbCr16ToARGB16U(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31503,16 +31455,16 @@ func VImageConvert_444AYpCbCr16ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_444AYpCbCr16ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_444AYpCbCr16ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_444AYpCbCr16ToARGB8888Err error
 
 // TryVImageConvert_444AYpCbCr16ToARGB8888 is like [VImageConvert_444AYpCbCr16ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_444AYpCbCr16ToARGB8888 is unavailable at run time.
-func TryVImageConvert_444AYpCbCr16ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_444AYpCbCr16ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_444AYpCbCr16ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_444AYpCbCr16ToARGB8888", "10.10", _vImageConvert_444AYpCbCr16ToARGB8888Err)
 	}
-	return _vImageConvert_444AYpCbCr16ToARGB8888(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_444AYpCbCr16ToARGB8888(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_444AYpCbCr16ToARGB8888 converts an 16-bit-per-channel 4:4:4 YpCbCr buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31523,7 +31475,7 @@ func TryVImageConvert_444AYpCbCr16ToARGB8888(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_444AYpCbCr16ToARGB8888(_:_:_:_:_:)
-func VImageConvert_444AYpCbCr16ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_444AYpCbCr16ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_444AYpCbCr16ToARGB8888(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31531,16 +31483,16 @@ func VImageConvert_444AYpCbCr16ToARGB8888(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_444AYpCbCr8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_444AYpCbCr8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_444AYpCbCr8ToARGB8888Err error
 
 // TryVImageConvert_444AYpCbCr8ToARGB8888 is like [VImageConvert_444AYpCbCr8ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_444AYpCbCr8ToARGB8888 is unavailable at run time.
-func TryVImageConvert_444AYpCbCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_444AYpCbCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_444AYpCbCr8ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_444AYpCbCr8ToARGB8888", "10.10", _vImageConvert_444AYpCbCr8ToARGB8888Err)
 	}
-	return _vImageConvert_444AYpCbCr8ToARGB8888(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_444AYpCbCr8ToARGB8888(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_444AYpCbCr8ToARGB8888 converts an 8-bit-per-channel 4:4:4 YpCbCr buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31551,7 +31503,7 @@ func TryVImageConvert_444AYpCbCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_444AYpCbCr8ToARGB8888(_:_:_:_:_:)
-func VImageConvert_444AYpCbCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_444AYpCbCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_444AYpCbCr8ToARGB8888(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31559,16 +31511,16 @@ func VImageConvert_444AYpCbCr8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_444CbYpCrA8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_444CbYpCrA8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_444CbYpCrA8ToARGB8888Err error
 
 // TryVImageConvert_444CbYpCrA8ToARGB8888 is like [VImageConvert_444CbYpCrA8ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_444CbYpCrA8ToARGB8888 is unavailable at run time.
-func TryVImageConvert_444CbYpCrA8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_444CbYpCrA8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_444CbYpCrA8ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_444CbYpCrA8ToARGB8888", "10.10", _vImageConvert_444CbYpCrA8ToARGB8888Err)
 	}
-	return _vImageConvert_444CbYpCrA8ToARGB8888(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_444CbYpCrA8ToARGB8888(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_444CbYpCrA8ToARGB8888 converts an 8-bit-per-channel 4:4:4 CbYpCrA buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31579,7 +31531,7 @@ func TryVImageConvert_444CbYpCrA8ToARGB8888(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_444CbYpCrA8ToARGB8888(_:_:_:_:_:)
-func VImageConvert_444CbYpCrA8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_444CbYpCrA8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_444CbYpCrA8ToARGB8888(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31587,16 +31539,16 @@ func VImageConvert_444CbYpCrA8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_444CrYpCb10ToARGB16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha Pixel_16Q12, flags VImage_Flags) VImage_Error
+var _vImageConvert_444CrYpCb10ToARGB16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha Pixel_16Q12, flags VImage_Flags) VImage_Error
 var _vImageConvert_444CrYpCb10ToARGB16Q12Err error
 
 // TryVImageConvert_444CrYpCb10ToARGB16Q12 is like [VImageConvert_444CrYpCb10ToARGB16Q12] but returns an error
 // instead of panicking if vImageConvert_444CrYpCb10ToARGB16Q12 is unavailable at run time.
-func TryVImageConvert_444CrYpCb10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha Pixel_16Q12, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_444CrYpCb10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha Pixel_16Q12, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_444CrYpCb10ToARGB16Q12 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_444CrYpCb10ToARGB16Q12", "10.10", _vImageConvert_444CrYpCb10ToARGB16Q12Err)
 	}
-	return _vImageConvert_444CrYpCb10ToARGB16Q12(src, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_444CrYpCb10ToARGB16Q12(src, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_444CrYpCb10ToARGB16Q12 converts an 10-bit-per-channel 4:4:4 CrYpCb buffer to a fixed-point 16-bit-per-channel, 4-channel ARGB buffer.
@@ -31607,7 +31559,7 @@ func TryVImageConvert_444CrYpCb10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_444CrYpCb10ToARGB16Q12(_:_:_:_:_:_:)
-func VImageConvert_444CrYpCb10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha Pixel_16Q12, flags VImage_Flags) VImage_Error {
+func VImageConvert_444CrYpCb10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha Pixel_16Q12, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_444CrYpCb10ToARGB16Q12(src, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31615,16 +31567,16 @@ func VImageConvert_444CrYpCb10ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_444CrYpCb10ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha uint8, flags VImage_Flags) VImage_Error
+var _vImageConvert_444CrYpCb10ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_444CrYpCb10ToARGB8888Err error
 
 // TryVImageConvert_444CrYpCb10ToARGB8888 is like [VImageConvert_444CrYpCb10ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_444CrYpCb10ToARGB8888 is unavailable at run time.
-func TryVImageConvert_444CrYpCb10ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_444CrYpCb10ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_444CrYpCb10ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_444CrYpCb10ToARGB8888", "10.10", _vImageConvert_444CrYpCb10ToARGB8888Err)
 	}
-	return _vImageConvert_444CrYpCb10ToARGB8888(src, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_444CrYpCb10ToARGB8888(src, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_444CrYpCb10ToARGB8888 converts an 10-bit-per-channel 4:4:4 CrYpCb buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31635,7 +31587,7 @@ func TryVImageConvert_444CrYpCb10ToARGB8888(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_444CrYpCb10ToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_444CrYpCb10ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) VImage_Error {
+func VImageConvert_444CrYpCb10ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_444CrYpCb10ToARGB8888(src, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31643,16 +31595,16 @@ func VImageConvert_444CrYpCb10ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_444CrYpCb8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *byte, alpha uint8, flags VImage_Flags) VImage_Error
+var _vImageConvert_444CrYpCb8ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_444CrYpCb8ToARGB8888Err error
 
 // TryVImageConvert_444CrYpCb8ToARGB8888 is like [VImageConvert_444CrYpCb8ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_444CrYpCb8ToARGB8888 is unavailable at run time.
-func TryVImageConvert_444CrYpCb8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_444CrYpCb8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_444CrYpCb8ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_444CrYpCb8ToARGB8888", "10.10", _vImageConvert_444CrYpCb8ToARGB8888Err)
 	}
-	return _vImageConvert_444CrYpCb8ToARGB8888(src, dest, info, unsafe.SliceData(permuteMap), alpha, flags), nil
+	return _vImageConvert_444CrYpCb8ToARGB8888(src, dest, info, permuteMap, alpha, flags), nil
 }
 
 // VImageConvert_444CrYpCb8ToARGB8888 converts an 8-bit-per-channel 4:4:4 CrYpCb buffer to an 8-bit-per-channel, 4-channel ARGB buffer.
@@ -31663,7 +31615,7 @@ func TryVImageConvert_444CrYpCb8ToARGB8888(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_444CrYpCb8ToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_444CrYpCb8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap []byte, alpha uint8, flags VImage_Flags) VImage_Error {
+func VImageConvert_444CrYpCb8ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_YpCbCrToARGB, permuteMap *[4]uint8, alpha uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_444CrYpCb8ToARGB8888(src, dest, info, permuteMap, alpha, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31787,16 +31739,16 @@ func VImageConvert_ARGB1555toRGB565(src *VImage_Buffer, dest *VImage_Buffer, fla
 	return result
 }
 
-var _vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10Err error
 
 // TryVImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10 is like [VImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10] but returns an error
 // instead of panicking if vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10 is unavailable at run time.
-func TryVImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10", "10.10", _vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10Err)
 	}
-	return _vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10 converts a fixed-point 16-bit-per-channel, 4-channel ARGB buffer to a 10-bit-per-channel 4:2:2 CrYpCbYpCbYpCbYpCrYpCrYp buffer.
@@ -31807,7 +31759,7 @@ func TryVImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffe
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(_:_:_:_:_:)
-func VImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31815,16 +31767,16 @@ func VImageConvert_ARGB16Q12To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, 
 	return result
 }
 
-var _vImageConvert_ARGB16Q12To444CrYpCb10 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16Q12To444CrYpCb10 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16Q12To444CrYpCb10Err error
 
 // TryVImageConvert_ARGB16Q12To444CrYpCb10 is like [VImageConvert_ARGB16Q12To444CrYpCb10] but returns an error
 // instead of panicking if vImageConvert_ARGB16Q12To444CrYpCb10 is unavailable at run time.
-func TryVImageConvert_ARGB16Q12To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16Q12To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16Q12To444CrYpCb10 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16Q12To444CrYpCb10", "10.10", _vImageConvert_ARGB16Q12To444CrYpCb10Err)
 	}
-	return _vImageConvert_ARGB16Q12To444CrYpCb10(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16Q12To444CrYpCb10(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16Q12To444CrYpCb10 converts a fixed-point 16-bit-per-channel, 4-channel ARGB buffer to an 10-bit-per-channel 4:4:4 CrYpCb buffer.
@@ -31835,7 +31787,7 @@ func TryVImageConvert_ARGB16Q12To444CrYpCb10(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16Q12To444CrYpCb10(_:_:_:_:_:)
-func VImageConvert_ARGB16Q12To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16Q12To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16Q12To444CrYpCb10(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31843,16 +31795,16 @@ func VImageConvert_ARGB16Q12To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB16Q12ToARGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16Q12ToARGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16Q12ToARGB2101010Err error
 
 // TryVImageConvert_ARGB16Q12ToARGB2101010 is like [VImageConvert_ARGB16Q12ToARGB2101010] but returns an error
 // instead of panicking if vImageConvert_ARGB16Q12ToARGB2101010 is unavailable at run time.
-func TryVImageConvert_ARGB16Q12ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16Q12ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16Q12ToARGB2101010 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16Q12ToARGB2101010", "10.12", _vImageConvert_ARGB16Q12ToARGB2101010Err)
 	}
-	return _vImageConvert_ARGB16Q12ToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, RGB101010Min, RGB101010Max, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16Q12ToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, RGB101010Min, RGB101010Max, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16Q12ToARGB2101010 converts a fixed-point 16-bit-per-channel, 4-channel interleaved buffer to an ARGB2101010 32-bit, 4-channel buffer with permutation.
@@ -31863,7 +31815,7 @@ func TryVImageConvert_ARGB16Q12ToARGB2101010(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16Q12ToARGB2101010(_:_:_:_:_:_:_:_:)
-func VImageConvert_ARGB16Q12ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16Q12ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16Q12ToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, RGB101010Min, RGB101010Max, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31871,16 +31823,16 @@ func VImageConvert_ARGB16Q12ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB16Q12ToRGBA1010102 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16Q12ToRGBA1010102 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16Q12ToRGBA1010102Err error
 
 // TryVImageConvert_ARGB16Q12ToRGBA1010102 is like [VImageConvert_ARGB16Q12ToRGBA1010102] but returns an error
 // instead of panicking if vImageConvert_ARGB16Q12ToRGBA1010102 is unavailable at run time.
-func TryVImageConvert_ARGB16Q12ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16Q12ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16Q12ToRGBA1010102 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16Q12ToRGBA1010102", "10.10", _vImageConvert_ARGB16Q12ToRGBA1010102Err)
 	}
-	return _vImageConvert_ARGB16Q12ToRGBA1010102(src, dest, RGB101010RangeMin, RGB101010RangeMax, RGB101010Min, RGB101010Max, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16Q12ToRGBA1010102(src, dest, RGB101010RangeMin, RGB101010RangeMax, RGB101010Min, RGB101010Max, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16Q12ToRGBA1010102 converts a fixed-point 16-bit-per-channel, 4-channel interleaved buffer to an RGBA1010102 32-bit, 4-channel buffer with permutation.
@@ -31891,7 +31843,7 @@ func TryVImageConvert_ARGB16Q12ToRGBA1010102(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16Q12ToRGBA1010102(_:_:_:_:_:_:_:_:)
-func VImageConvert_ARGB16Q12ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16Q12ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16Q12ToRGBA1010102(src, dest, RGB101010RangeMin, RGB101010RangeMax, RGB101010Min, RGB101010Max, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31899,16 +31851,16 @@ func VImageConvert_ARGB16Q12ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB16Q12ToXRGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16Q12ToXRGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16Q12ToXRGB2101010Err error
 
 // TryVImageConvert_ARGB16Q12ToXRGB2101010 is like [VImageConvert_ARGB16Q12ToXRGB2101010] but returns an error
 // instead of panicking if vImageConvert_ARGB16Q12ToXRGB2101010 is unavailable at run time.
-func TryVImageConvert_ARGB16Q12ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16Q12ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16Q12ToXRGB2101010 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16Q12ToXRGB2101010", "10.12", _vImageConvert_ARGB16Q12ToXRGB2101010Err)
 	}
-	return _vImageConvert_ARGB16Q12ToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, RGB101010Min, RGB101010Max, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16Q12ToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, RGB101010Min, RGB101010Max, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16Q12ToXRGB2101010 converts a fixed-point 16-bit-per-channel, 4-channel interleaved buffer to an XRGB2101010 32-bit, 4-channel buffer with permutation.
@@ -31919,7 +31871,7 @@ func TryVImageConvert_ARGB16Q12ToXRGB2101010(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16Q12ToXRGB2101010(_:_:_:_:_:_:_:_:)
-func VImageConvert_ARGB16Q12ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16Q12ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, RGB101010Min int32, RGB101010Max int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16Q12ToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, RGB101010Min, RGB101010Max, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31927,16 +31879,16 @@ func VImageConvert_ARGB16Q12ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB16UTo422CbYpCrYp16 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16UTo422CbYpCrYp16 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16UTo422CbYpCrYp16Err error
 
 // TryVImageConvert_ARGB16UTo422CbYpCrYp16 is like [VImageConvert_ARGB16UTo422CbYpCrYp16] but returns an error
 // instead of panicking if vImageConvert_ARGB16UTo422CbYpCrYp16 is unavailable at run time.
-func TryVImageConvert_ARGB16UTo422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16UTo422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16UTo422CbYpCrYp16 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16UTo422CbYpCrYp16", "10.10", _vImageConvert_ARGB16UTo422CbYpCrYp16Err)
 	}
-	return _vImageConvert_ARGB16UTo422CbYpCrYp16(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16UTo422CbYpCrYp16(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16UTo422CbYpCrYp16 converts an unsigned 16-bit-per-channel, 4-channel ARGB buffer to a 16-bit-per-channel 4:2:2 CbYpCrYp buffer.
@@ -31947,7 +31899,7 @@ func TryVImageConvert_ARGB16UTo422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16UTo422CbYpCrYp16(_:_:_:_:_:)
-func VImageConvert_ARGB16UTo422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16UTo422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16UTo422CbYpCrYp16(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31955,16 +31907,16 @@ func VImageConvert_ARGB16UTo422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB16UTo444AYpCbCr16 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16UTo444AYpCbCr16 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16UTo444AYpCbCr16Err error
 
 // TryVImageConvert_ARGB16UTo444AYpCbCr16 is like [VImageConvert_ARGB16UTo444AYpCbCr16] but returns an error
 // instead of panicking if vImageConvert_ARGB16UTo444AYpCbCr16 is unavailable at run time.
-func TryVImageConvert_ARGB16UTo444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16UTo444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16UTo444AYpCbCr16 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16UTo444AYpCbCr16", "10.10", _vImageConvert_ARGB16UTo444AYpCbCr16Err)
 	}
-	return _vImageConvert_ARGB16UTo444AYpCbCr16(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16UTo444AYpCbCr16(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16UTo444AYpCbCr16 converts an unsigned 16-bit-per-channel, 4-channel ARGB buffer to an 16-bit-per-channel 4:4:4 AYpCbCr buffer.
@@ -31975,7 +31927,7 @@ func TryVImageConvert_ARGB16UTo444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16UTo444AYpCbCr16(_:_:_:_:_:)
-func VImageConvert_ARGB16UTo444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16UTo444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16UTo444AYpCbCr16(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -31983,16 +31935,16 @@ func VImageConvert_ARGB16UTo444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGB16UToARGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16UToARGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16UToARGB2101010Err error
 
 // TryVImageConvert_ARGB16UToARGB2101010 is like [VImageConvert_ARGB16UToARGB2101010] but returns an error
 // instead of panicking if vImageConvert_ARGB16UToARGB2101010 is unavailable at run time.
-func TryVImageConvert_ARGB16UToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16UToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16UToARGB2101010 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16UToARGB2101010", "10.12", _vImageConvert_ARGB16UToARGB2101010Err)
 	}
-	return _vImageConvert_ARGB16UToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16UToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16UToARGB2101010 converts an unsigned 16-bit-per-channel, 4-channel interleaved buffer to an ARGB2101010 32-bit, 4-channel buffer with permutation.
@@ -32003,7 +31955,7 @@ func TryVImageConvert_ARGB16UToARGB2101010(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16UToARGB2101010(_:_:_:_:_:_:)
-func VImageConvert_ARGB16UToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16UToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16UToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32011,16 +31963,16 @@ func VImageConvert_ARGB16UToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageConvert_ARGB16UToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, copyMask uint8, backgroundColor *Pixel_8888, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16UToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor *Pixel_8888, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16UToARGB8888Err error
 
 // TryVImageConvert_ARGB16UToARGB8888 is like [VImageConvert_ARGB16UToARGB8888] but returns an error
 // instead of panicking if vImageConvert_ARGB16UToARGB8888 is unavailable at run time.
-func TryVImageConvert_ARGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16UToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16UToARGB8888", "10.9", _vImageConvert_ARGB16UToARGB8888Err)
 	}
-	return _vImageConvert_ARGB16UToARGB8888(src, dest, unsafe.SliceData(permuteMap), copyMask, &backgroundColor, flags), nil
+	return _vImageConvert_ARGB16UToARGB8888(src, dest, permuteMap, copyMask, &backgroundColor, flags), nil
 }
 
 // VImageConvert_ARGB16UToARGB8888 converts an unsigned 16-bit-per-channel, 4-channel interleaved buffer to an 8-bit-per-channel, 4-channel interleaved buffer.
@@ -32031,7 +31983,7 @@ func TryVImageConvert_ARGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16UToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_ARGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16UToARGB8888(src, dest, permuteMap, copyMask, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32039,16 +31991,16 @@ func VImageConvert_ARGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, pe
 	return result
 }
 
-var _vImageConvert_ARGB16UToRGBA1010102 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16UToRGBA1010102 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16UToRGBA1010102Err error
 
 // TryVImageConvert_ARGB16UToRGBA1010102 is like [VImageConvert_ARGB16UToRGBA1010102] but returns an error
 // instead of panicking if vImageConvert_ARGB16UToRGBA1010102 is unavailable at run time.
-func TryVImageConvert_ARGB16UToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16UToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16UToRGBA1010102 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16UToRGBA1010102", "10.10", _vImageConvert_ARGB16UToRGBA1010102Err)
 	}
-	return _vImageConvert_ARGB16UToRGBA1010102(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16UToRGBA1010102(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16UToRGBA1010102 converts an unsigned 16-bit-per-channel, 4-channel interleaved buffer to an RGBA1010102 32-bit, 4-channel buffer with permutation.
@@ -32059,7 +32011,7 @@ func TryVImageConvert_ARGB16UToRGBA1010102(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16UToRGBA1010102(_:_:_:_:_:_:)
-func VImageConvert_ARGB16UToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16UToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16UToRGBA1010102(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32067,16 +32019,16 @@ func VImageConvert_ARGB16UToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageConvert_ARGB16UToXRGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16UToXRGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16UToXRGB2101010Err error
 
 // TryVImageConvert_ARGB16UToXRGB2101010 is like [VImageConvert_ARGB16UToXRGB2101010] but returns an error
 // instead of panicking if vImageConvert_ARGB16UToXRGB2101010 is unavailable at run time.
-func TryVImageConvert_ARGB16UToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16UToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16UToXRGB2101010 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16UToXRGB2101010", "10.12", _vImageConvert_ARGB16UToXRGB2101010Err)
 	}
-	return _vImageConvert_ARGB16UToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16UToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16UToXRGB2101010 converts an unsigned 16-bit-per-channel, 4-channel interleaved buffer to an XRGB2101010 32-bit, 4-channel buffer with permutation.
@@ -32087,7 +32039,7 @@ func TryVImageConvert_ARGB16UToXRGB2101010(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16UToXRGB2101010(_:_:_:_:_:_:)
-func VImageConvert_ARGB16UToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16UToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16UToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32095,16 +32047,16 @@ func VImageConvert_ARGB16UToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageConvert_ARGB16UtoARGB8888_dithered func(src *VImage_Buffer, dest *VImage_Buffer, dither int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB16UtoARGB8888_dithered func(src *VImage_Buffer, dest *VImage_Buffer, dither int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB16UtoARGB8888_ditheredErr error
 
 // TryVImageConvert_ARGB16UtoARGB8888_dithered is like [VImageConvert_ARGB16UtoARGB8888_dithered] but returns an error
 // instead of panicking if vImageConvert_ARGB16UtoARGB8888_dithered is unavailable at run time.
-func TryVImageConvert_ARGB16UtoARGB8888_dithered(src *VImage_Buffer, dest *VImage_Buffer, dither int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB16UtoARGB8888_dithered(src *VImage_Buffer, dest *VImage_Buffer, dither int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB16UtoARGB8888_dithered == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB16UtoARGB8888_dithered", "10.12", _vImageConvert_ARGB16UtoARGB8888_ditheredErr)
 	}
-	return _vImageConvert_ARGB16UtoARGB8888_dithered(src, dest, dither, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB16UtoARGB8888_dithered(src, dest, dither, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB16UtoARGB8888_dithered converts an unsigned 16-bit-per-channel, 4-channel interleaved buffer to an 8-bit-per-channel, 4-channel interleaved buffer using the specified dithering algorithm.
@@ -32115,7 +32067,7 @@ func TryVImageConvert_ARGB16UtoARGB8888_dithered(src *VImage_Buffer, dest *VImag
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB16UtoARGB8888_dithered(_:_:_:_:_:)
-func VImageConvert_ARGB16UtoARGB8888_dithered(src *VImage_Buffer, dest *VImage_Buffer, dither int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB16UtoARGB8888_dithered(src *VImage_Buffer, dest *VImage_Buffer, dither int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB16UtoARGB8888_dithered(src, dest, dither, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32181,16 +32133,16 @@ func VImageConvert_ARGB16UtoRGB16U(argbSrc *VImage_Buffer, rgbDest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB2101010ToARGB16F func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB2101010ToARGB16F func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB2101010ToARGB16FErr error
 
 // TryVImageConvert_ARGB2101010ToARGB16F is like [VImageConvert_ARGB2101010ToARGB16F] but returns an error
 // instead of panicking if vImageConvert_ARGB2101010ToARGB16F is unavailable at run time.
-func TryVImageConvert_ARGB2101010ToARGB16F(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB2101010ToARGB16F(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB2101010ToARGB16F == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB2101010ToARGB16F", "10.12", _vImageConvert_ARGB2101010ToARGB16FErr)
 	}
-	return _vImageConvert_ARGB2101010ToARGB16F(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB2101010ToARGB16F(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB2101010ToARGB16F converts an ARGB2101010 32-bit, 4-channel interleaved buffer to a floating-point 16-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -32201,7 +32153,7 @@ func TryVImageConvert_ARGB2101010ToARGB16F(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB2101010ToARGB16F(_:_:_:_:_:_:)
-func VImageConvert_ARGB2101010ToARGB16F(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB2101010ToARGB16F(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB2101010ToARGB16F(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32209,16 +32161,16 @@ func VImageConvert_ARGB2101010ToARGB16F(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageConvert_ARGB2101010ToARGB16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB2101010ToARGB16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB2101010ToARGB16Q12Err error
 
 // TryVImageConvert_ARGB2101010ToARGB16Q12 is like [VImageConvert_ARGB2101010ToARGB16Q12] but returns an error
 // instead of panicking if vImageConvert_ARGB2101010ToARGB16Q12 is unavailable at run time.
-func TryVImageConvert_ARGB2101010ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB2101010ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB2101010ToARGB16Q12 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB2101010ToARGB16Q12", "10.12", _vImageConvert_ARGB2101010ToARGB16Q12Err)
 	}
-	return _vImageConvert_ARGB2101010ToARGB16Q12(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB2101010ToARGB16Q12(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB2101010ToARGB16Q12 converts an ARGB2101010 32-bit, 4-channel interleaved buffer to a fixed-point 16-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -32229,7 +32181,7 @@ func TryVImageConvert_ARGB2101010ToARGB16Q12(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB2101010ToARGB16Q12(_:_:_:_:_:_:)
-func VImageConvert_ARGB2101010ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB2101010ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB2101010ToARGB16Q12(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32237,16 +32189,16 @@ func VImageConvert_ARGB2101010ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB2101010ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB2101010ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB2101010ToARGB16UErr error
 
 // TryVImageConvert_ARGB2101010ToARGB16U is like [VImageConvert_ARGB2101010ToARGB16U] but returns an error
 // instead of panicking if vImageConvert_ARGB2101010ToARGB16U is unavailable at run time.
-func TryVImageConvert_ARGB2101010ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB2101010ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB2101010ToARGB16U == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB2101010ToARGB16U", "10.12", _vImageConvert_ARGB2101010ToARGB16UErr)
 	}
-	return _vImageConvert_ARGB2101010ToARGB16U(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB2101010ToARGB16U(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB2101010ToARGB16U converts an ARGB2101010 32-bit, 4-channel interleaved buffer to an unsigned 16-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -32257,7 +32209,7 @@ func TryVImageConvert_ARGB2101010ToARGB16U(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB2101010ToARGB16U(_:_:_:_:_:_:)
-func VImageConvert_ARGB2101010ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB2101010ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB2101010ToARGB16U(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32265,16 +32217,16 @@ func VImageConvert_ARGB2101010ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageConvert_ARGB2101010ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB2101010ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB2101010ToARGB8888Err error
 
 // TryVImageConvert_ARGB2101010ToARGB8888 is like [VImageConvert_ARGB2101010ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_ARGB2101010ToARGB8888 is unavailable at run time.
-func TryVImageConvert_ARGB2101010ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB2101010ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB2101010ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB2101010ToARGB8888", "10.12", _vImageConvert_ARGB2101010ToARGB8888Err)
 	}
-	return _vImageConvert_ARGB2101010ToARGB8888(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB2101010ToARGB8888(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB2101010ToARGB8888 converts an ARGB2101010 32-bit, 4-channel interleaved buffer to an 8-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -32285,7 +32237,7 @@ func TryVImageConvert_ARGB2101010ToARGB8888(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB2101010ToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_ARGB2101010ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB2101010ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB2101010ToARGB8888(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32293,16 +32245,16 @@ func VImageConvert_ARGB2101010ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGB2101010ToARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB2101010ToARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB2101010ToARGBFFFFErr error
 
 // TryVImageConvert_ARGB2101010ToARGBFFFF is like [VImageConvert_ARGB2101010ToARGBFFFF] but returns an error
 // instead of panicking if vImageConvert_ARGB2101010ToARGBFFFF is unavailable at run time.
-func TryVImageConvert_ARGB2101010ToARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB2101010ToARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB2101010ToARGBFFFF == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB2101010ToARGBFFFF", "10.12", _vImageConvert_ARGB2101010ToARGBFFFFErr)
 	}
-	return _vImageConvert_ARGB2101010ToARGBFFFF(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB2101010ToARGBFFFF(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB2101010ToARGBFFFF converts an ARGB2101010 32-bit, 4-channel interleaved buffer to a floating-point 32-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -32313,7 +32265,7 @@ func TryVImageConvert_ARGB2101010ToARGBFFFF(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB2101010ToARGBFFFF(_:_:_:_:_:_:)
-func VImageConvert_ARGB2101010ToARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB2101010ToARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB2101010ToARGBFFFF(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32321,16 +32273,16 @@ func VImageConvert_ARGB2101010ToARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGB8888To420Yp8_Cb8_Cr8 func(src *VImage_Buffer, destYp *VImage_Buffer, destCb *VImage_Buffer, destCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To420Yp8_Cb8_Cr8 func(src *VImage_Buffer, destYp *VImage_Buffer, destCb *VImage_Buffer, destCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To420Yp8_Cb8_Cr8Err error
 
 // TryVImageConvert_ARGB8888To420Yp8_Cb8_Cr8 is like [VImageConvert_ARGB8888To420Yp8_Cb8_Cr8] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To420Yp8_Cb8_Cr8 is unavailable at run time.
-func TryVImageConvert_ARGB8888To420Yp8_Cb8_Cr8(src *VImage_Buffer, destYp *VImage_Buffer, destCb *VImage_Buffer, destCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To420Yp8_Cb8_Cr8(src *VImage_Buffer, destYp *VImage_Buffer, destCb *VImage_Buffer, destCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To420Yp8_Cb8_Cr8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To420Yp8_Cb8_Cr8", "10.10", _vImageConvert_ARGB8888To420Yp8_Cb8_Cr8Err)
 	}
-	return _vImageConvert_ARGB8888To420Yp8_Cb8_Cr8(src, destYp, destCb, destCr, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To420Yp8_Cb8_Cr8(src, destYp, destCb, destCr, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To420Yp8_Cb8_Cr8 converts an 8-bit-per-channel, 4-channel ARGB buffer to planar Yp, Cb, and Cr buffers.
@@ -32341,7 +32293,7 @@ func TryVImageConvert_ARGB8888To420Yp8_Cb8_Cr8(src *VImage_Buffer, destYp *VImag
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To420Yp8_Cb8_Cr8(_:_:_:_:_:_:_:)
-func VImageConvert_ARGB8888To420Yp8_Cb8_Cr8(src *VImage_Buffer, destYp *VImage_Buffer, destCb *VImage_Buffer, destCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To420Yp8_Cb8_Cr8(src *VImage_Buffer, destYp *VImage_Buffer, destCb *VImage_Buffer, destCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To420Yp8_Cb8_Cr8(src, destYp, destCb, destCr, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32349,16 +32301,16 @@ func VImageConvert_ARGB8888To420Yp8_Cb8_Cr8(src *VImage_Buffer, destYp *VImage_B
 	return result
 }
 
-var _vImageConvert_ARGB8888To420Yp8_CbCr8 func(src *VImage_Buffer, destYp *VImage_Buffer, destCbCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To420Yp8_CbCr8 func(src *VImage_Buffer, destYp *VImage_Buffer, destCbCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To420Yp8_CbCr8Err error
 
 // TryVImageConvert_ARGB8888To420Yp8_CbCr8 is like [VImageConvert_ARGB8888To420Yp8_CbCr8] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To420Yp8_CbCr8 is unavailable at run time.
-func TryVImageConvert_ARGB8888To420Yp8_CbCr8(src *VImage_Buffer, destYp *VImage_Buffer, destCbCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To420Yp8_CbCr8(src *VImage_Buffer, destYp *VImage_Buffer, destCbCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To420Yp8_CbCr8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To420Yp8_CbCr8", "10.10", _vImageConvert_ARGB8888To420Yp8_CbCr8Err)
 	}
-	return _vImageConvert_ARGB8888To420Yp8_CbCr8(src, destYp, destCbCr, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To420Yp8_CbCr8(src, destYp, destCbCr, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To420Yp8_CbCr8 converts an 8-bit-per-channel, 4-channel ARGB buffer to a planar Yp buffer and a 2-channel CbCr buffer.
@@ -32369,7 +32321,7 @@ func TryVImageConvert_ARGB8888To420Yp8_CbCr8(src *VImage_Buffer, destYp *VImage_
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To420Yp8_CbCr8(_:_:_:_:_:_:)
-func VImageConvert_ARGB8888To420Yp8_CbCr8(src *VImage_Buffer, destYp *VImage_Buffer, destCbCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To420Yp8_CbCr8(src *VImage_Buffer, destYp *VImage_Buffer, destCbCr *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To420Yp8_CbCr8(src, destYp, destCbCr, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32377,16 +32329,16 @@ func VImageConvert_ARGB8888To420Yp8_CbCr8(src *VImage_Buffer, destYp *VImage_Buf
 	return result
 }
 
-var _vImageConvert_ARGB8888To422CbYpCrYp16 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To422CbYpCrYp16 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To422CbYpCrYp16Err error
 
 // TryVImageConvert_ARGB8888To422CbYpCrYp16 is like [VImageConvert_ARGB8888To422CbYpCrYp16] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To422CbYpCrYp16 is unavailable at run time.
-func TryVImageConvert_ARGB8888To422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To422CbYpCrYp16 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To422CbYpCrYp16", "10.10", _vImageConvert_ARGB8888To422CbYpCrYp16Err)
 	}
-	return _vImageConvert_ARGB8888To422CbYpCrYp16(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To422CbYpCrYp16(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To422CbYpCrYp16 converts an 8-bit-per-channel, 4-channel ARGB buffer to a 16-bit-per-channel 4:2:2 CbYpCrYp buffer.
@@ -32397,7 +32349,7 @@ func TryVImageConvert_ARGB8888To422CbYpCrYp16(src *VImage_Buffer, dest *VImage_B
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To422CbYpCrYp16(_:_:_:_:_:)
-func VImageConvert_ARGB8888To422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To422CbYpCrYp16(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32405,16 +32357,16 @@ func VImageConvert_ARGB8888To422CbYpCrYp16(src *VImage_Buffer, dest *VImage_Buff
 	return result
 }
 
-var _vImageConvert_ARGB8888To422CbYpCrYp8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To422CbYpCrYp8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To422CbYpCrYp8Err error
 
 // TryVImageConvert_ARGB8888To422CbYpCrYp8 is like [VImageConvert_ARGB8888To422CbYpCrYp8] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To422CbYpCrYp8 is unavailable at run time.
-func TryVImageConvert_ARGB8888To422CbYpCrYp8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To422CbYpCrYp8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To422CbYpCrYp8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To422CbYpCrYp8", "10.10", _vImageConvert_ARGB8888To422CbYpCrYp8Err)
 	}
-	return _vImageConvert_ARGB8888To422CbYpCrYp8(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To422CbYpCrYp8(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To422CbYpCrYp8 converts an 8-bit-per-channel, 4-channel ARGB buffer to an 8-bit-per-channel 4:2:2 CbCrYp buffer.
@@ -32425,7 +32377,7 @@ func TryVImageConvert_ARGB8888To422CbYpCrYp8(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To422CbYpCrYp8(_:_:_:_:_:)
-func VImageConvert_ARGB8888To422CbYpCrYp8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To422CbYpCrYp8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To422CbYpCrYp8(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32433,16 +32385,16 @@ func VImageConvert_ARGB8888To422CbYpCrYp8(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB8888To422CbYpCrYp8_AA8 func(src *VImage_Buffer, dest *VImage_Buffer, destA *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To422CbYpCrYp8_AA8 func(src *VImage_Buffer, dest *VImage_Buffer, destA *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To422CbYpCrYp8_AA8Err error
 
 // TryVImageConvert_ARGB8888To422CbYpCrYp8_AA8 is like [VImageConvert_ARGB8888To422CbYpCrYp8_AA8] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To422CbYpCrYp8_AA8 is unavailable at run time.
-func TryVImageConvert_ARGB8888To422CbYpCrYp8_AA8(src *VImage_Buffer, dest *VImage_Buffer, destA *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To422CbYpCrYp8_AA8(src *VImage_Buffer, dest *VImage_Buffer, destA *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To422CbYpCrYp8_AA8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To422CbYpCrYp8_AA8", "10.10", _vImageConvert_ARGB8888To422CbYpCrYp8_AA8Err)
 	}
-	return _vImageConvert_ARGB8888To422CbYpCrYp8_AA8(src, dest, destA, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To422CbYpCrYp8_AA8(src, dest, destA, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To422CbYpCrYp8_AA8 converts an 8-bit-per-channel, 4-channel ARGB buffer to an 8-bit-per-channel 4:2:2 CbYpCrYp buffer and an 8-bit alpha buffer.
@@ -32453,7 +32405,7 @@ func TryVImageConvert_ARGB8888To422CbYpCrYp8_AA8(src *VImage_Buffer, dest *VImag
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To422CbYpCrYp8_AA8(_:_:_:_:_:_:)
-func VImageConvert_ARGB8888To422CbYpCrYp8_AA8(src *VImage_Buffer, dest *VImage_Buffer, destA *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To422CbYpCrYp8_AA8(src *VImage_Buffer, dest *VImage_Buffer, destA *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To422CbYpCrYp8_AA8(src, dest, destA, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32461,16 +32413,16 @@ func VImageConvert_ARGB8888To422CbYpCrYp8_AA8(src *VImage_Buffer, dest *VImage_B
 	return result
 }
 
-var _vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10Err error
 
 // TryVImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10 is like [VImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10 is unavailable at run time.
-func TryVImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10", "10.10", _vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10Err)
 	}
-	return _vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10 converts an 8-bit-per-channel, 4-channel ARGB buffer to a 10-bit-per-channel 4:2:2 CrYpCbYpCbYpCbYpCrYpCrYp buffer.
@@ -32481,7 +32433,7 @@ func TryVImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(_:_:_:_:_:)
-func VImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32489,16 +32441,16 @@ func VImageConvert_ARGB8888To422CrYpCbYpCbYpCbYpCrYpCrYp10(src *VImage_Buffer, d
 	return result
 }
 
-var _vImageConvert_ARGB8888To422YpCbYpCr8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To422YpCbYpCr8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To422YpCbYpCr8Err error
 
 // TryVImageConvert_ARGB8888To422YpCbYpCr8 is like [VImageConvert_ARGB8888To422YpCbYpCr8] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To422YpCbYpCr8 is unavailable at run time.
-func TryVImageConvert_ARGB8888To422YpCbYpCr8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To422YpCbYpCr8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To422YpCbYpCr8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To422YpCbYpCr8", "10.10", _vImageConvert_ARGB8888To422YpCbYpCr8Err)
 	}
-	return _vImageConvert_ARGB8888To422YpCbYpCr8(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To422YpCbYpCr8(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To422YpCbYpCr8 converts an 8-bit-per-channel, 4-channel ARGB buffer to an 8-bit-per-channel 4:2:2 YpCbYpCr buffer.
@@ -32509,7 +32461,7 @@ func TryVImageConvert_ARGB8888To422YpCbYpCr8(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To422YpCbYpCr8(_:_:_:_:_:)
-func VImageConvert_ARGB8888To422YpCbYpCr8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To422YpCbYpCr8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To422YpCbYpCr8(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32517,16 +32469,16 @@ func VImageConvert_ARGB8888To422YpCbYpCr8(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB8888To444AYpCbCr16 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To444AYpCbCr16 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To444AYpCbCr16Err error
 
 // TryVImageConvert_ARGB8888To444AYpCbCr16 is like [VImageConvert_ARGB8888To444AYpCbCr16] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To444AYpCbCr16 is unavailable at run time.
-func TryVImageConvert_ARGB8888To444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To444AYpCbCr16 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To444AYpCbCr16", "10.10", _vImageConvert_ARGB8888To444AYpCbCr16Err)
 	}
-	return _vImageConvert_ARGB8888To444AYpCbCr16(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To444AYpCbCr16(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To444AYpCbCr16 converts an 8-bit-per-channel, 4-channel ARGB buffer to an 16-bit-per-channel 4:4:4 YpCbCr buffer.
@@ -32537,7 +32489,7 @@ func TryVImageConvert_ARGB8888To444AYpCbCr16(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To444AYpCbCr16(_:_:_:_:_:)
-func VImageConvert_ARGB8888To444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To444AYpCbCr16(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32545,16 +32497,16 @@ func VImageConvert_ARGB8888To444AYpCbCr16(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_ARGB8888To444AYpCbCr8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To444AYpCbCr8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To444AYpCbCr8Err error
 
 // TryVImageConvert_ARGB8888To444AYpCbCr8 is like [VImageConvert_ARGB8888To444AYpCbCr8] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To444AYpCbCr8 is unavailable at run time.
-func TryVImageConvert_ARGB8888To444AYpCbCr8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To444AYpCbCr8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To444AYpCbCr8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To444AYpCbCr8", "10.10", _vImageConvert_ARGB8888To444AYpCbCr8Err)
 	}
-	return _vImageConvert_ARGB8888To444AYpCbCr8(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To444AYpCbCr8(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To444AYpCbCr8 converts an 8-bit-per-channel, 4-channel ARGB buffer to an 8-bit-per-channel 4:4:4 YpCbCr buffer.
@@ -32565,7 +32517,7 @@ func TryVImageConvert_ARGB8888To444AYpCbCr8(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To444AYpCbCr8(_:_:_:_:_:)
-func VImageConvert_ARGB8888To444AYpCbCr8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To444AYpCbCr8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To444AYpCbCr8(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32573,16 +32525,16 @@ func VImageConvert_ARGB8888To444AYpCbCr8(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGB8888To444CbYpCrA8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To444CbYpCrA8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To444CbYpCrA8Err error
 
 // TryVImageConvert_ARGB8888To444CbYpCrA8 is like [VImageConvert_ARGB8888To444CbYpCrA8] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To444CbYpCrA8 is unavailable at run time.
-func TryVImageConvert_ARGB8888To444CbYpCrA8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To444CbYpCrA8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To444CbYpCrA8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To444CbYpCrA8", "10.10", _vImageConvert_ARGB8888To444CbYpCrA8Err)
 	}
-	return _vImageConvert_ARGB8888To444CbYpCrA8(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To444CbYpCrA8(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To444CbYpCrA8 converts an 8-bit-per-channel, 4-channel ARGB buffer to an 8-bit-per-channel 4:4:4 CrYpCbA buffer.
@@ -32593,7 +32545,7 @@ func TryVImageConvert_ARGB8888To444CbYpCrA8(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To444CbYpCrA8(_:_:_:_:_:)
-func VImageConvert_ARGB8888To444CbYpCrA8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To444CbYpCrA8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To444CbYpCrA8(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32601,16 +32553,16 @@ func VImageConvert_ARGB8888To444CbYpCrA8(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGB8888To444CrYpCb10 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To444CrYpCb10 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To444CrYpCb10Err error
 
 // TryVImageConvert_ARGB8888To444CrYpCb10 is like [VImageConvert_ARGB8888To444CrYpCb10] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To444CrYpCb10 is unavailable at run time.
-func TryVImageConvert_ARGB8888To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To444CrYpCb10 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To444CrYpCb10", "10.10", _vImageConvert_ARGB8888To444CrYpCb10Err)
 	}
-	return _vImageConvert_ARGB8888To444CrYpCb10(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To444CrYpCb10(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To444CrYpCb10 converts an 8-bit-per-channel, 4-channel ARGB buffer to an 10-bit-per-channel 4:4:4 CrYpCb buffer.
@@ -32621,7 +32573,7 @@ func TryVImageConvert_ARGB8888To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To444CrYpCb10(_:_:_:_:_:)
-func VImageConvert_ARGB8888To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To444CrYpCb10(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32629,16 +32581,16 @@ func VImageConvert_ARGB8888To444CrYpCb10(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGB8888To444CrYpCb8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888To444CrYpCb8 func(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888To444CrYpCb8Err error
 
 // TryVImageConvert_ARGB8888To444CrYpCb8 is like [VImageConvert_ARGB8888To444CrYpCb8] but returns an error
 // instead of panicking if vImageConvert_ARGB8888To444CrYpCb8 is unavailable at run time.
-func TryVImageConvert_ARGB8888To444CrYpCb8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888To444CrYpCb8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888To444CrYpCb8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888To444CrYpCb8", "10.10", _vImageConvert_ARGB8888To444CrYpCb8Err)
 	}
-	return _vImageConvert_ARGB8888To444CrYpCb8(src, dest, info, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888To444CrYpCb8(src, dest, info, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888To444CrYpCb8 converts an 8-bit-per-channel, 4-channel ARGB buffer to an 8-bit-per-channel 4:4:4 CrYpCb buffer.
@@ -32649,7 +32601,7 @@ func TryVImageConvert_ARGB8888To444CrYpCb8(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888To444CrYpCb8(_:_:_:_:_:)
-func VImageConvert_ARGB8888To444CrYpCb8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888To444CrYpCb8(src *VImage_Buffer, dest *VImage_Buffer, info *VImage_ARGBToYpCbCr, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888To444CrYpCb8(src, dest, info, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32657,16 +32609,16 @@ func VImageConvert_ARGB8888To444CrYpCb8(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageConvert_ARGB8888ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, copyMask uint8, backgroundColor *Pixel_ARGB_16U, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor *Pixel_ARGB_16U, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888ToARGB16UErr error
 
 // TryVImageConvert_ARGB8888ToARGB16U is like [VImageConvert_ARGB8888ToARGB16U] but returns an error
 // instead of panicking if vImageConvert_ARGB8888ToARGB16U is unavailable at run time.
-func TryVImageConvert_ARGB8888ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_ARGB_16U, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_ARGB_16U, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888ToARGB16U == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888ToARGB16U", "10.9", _vImageConvert_ARGB8888ToARGB16UErr)
 	}
-	return _vImageConvert_ARGB8888ToARGB16U(src, dest, unsafe.SliceData(permuteMap), copyMask, &backgroundColor, flags), nil
+	return _vImageConvert_ARGB8888ToARGB16U(src, dest, permuteMap, copyMask, &backgroundColor, flags), nil
 }
 
 // VImageConvert_ARGB8888ToARGB16U converts an 8-bit-per-channel, 4-channel interleaved buffer to an unsigned 16-bit-per-channel, 4-channel buffer with permutation.
@@ -32677,7 +32629,7 @@ func TryVImageConvert_ARGB8888ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888ToARGB16U(_:_:_:_:_:_:)
-func VImageConvert_ARGB8888ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_ARGB_16U, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_ARGB_16U, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888ToARGB16U(src, dest, permuteMap, copyMask, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32685,16 +32637,16 @@ func VImageConvert_ARGB8888ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, pe
 	return result
 }
 
-var _vImageConvert_ARGB8888ToARGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888ToARGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888ToARGB2101010Err error
 
 // TryVImageConvert_ARGB8888ToARGB2101010 is like [VImageConvert_ARGB8888ToARGB2101010] but returns an error
 // instead of panicking if vImageConvert_ARGB8888ToARGB2101010 is unavailable at run time.
-func TryVImageConvert_ARGB8888ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888ToARGB2101010 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888ToARGB2101010", "10.12", _vImageConvert_ARGB8888ToARGB2101010Err)
 	}
-	return _vImageConvert_ARGB8888ToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888ToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888ToARGB2101010 converts an 8-bit-per-channel, 4-channel interleaved buffer to an ARGB2101010 32-bit, 4-channel buffer with permutation.
@@ -32705,7 +32657,7 @@ func TryVImageConvert_ARGB8888ToARGB2101010(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888ToARGB2101010(_:_:_:_:_:_:)
-func VImageConvert_ARGB8888ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888ToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32713,16 +32665,16 @@ func VImageConvert_ARGB8888ToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGB8888ToRGB16U func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, copyMask uint8, backgroundColor *Pixel_16U, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888ToRGB16U func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[3]uint8, copyMask uint8, backgroundColor *[3]Pixel_16U, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888ToRGB16UErr error
 
 // TryVImageConvert_ARGB8888ToRGB16U is like [VImageConvert_ARGB8888ToRGB16U] but returns an error
 // instead of panicking if vImageConvert_ARGB8888ToRGB16U is unavailable at run time.
-func TryVImageConvert_ARGB8888ToRGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor *Pixel_16U, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888ToRGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[3]uint8, copyMask uint8, backgroundColor *[3]Pixel_16U, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888ToRGB16U == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888ToRGB16U", "10.9", _vImageConvert_ARGB8888ToRGB16UErr)
 	}
-	return _vImageConvert_ARGB8888ToRGB16U(src, dest, unsafe.SliceData(permuteMap), copyMask, backgroundColor, flags), nil
+	return _vImageConvert_ARGB8888ToRGB16U(src, dest, permuteMap, copyMask, backgroundColor, flags), nil
 }
 
 // VImageConvert_ARGB8888ToRGB16U removes the alpha channel from an 8-bit-per-channel ARGB buffer to produce an unsigned 16-bit-per-channel RGB result.
@@ -32733,7 +32685,7 @@ func TryVImageConvert_ARGB8888ToRGB16U(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888ToRGB16U(_:_:_:_:_:_:)
-func VImageConvert_ARGB8888ToRGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor *Pixel_16U, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888ToRGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[3]uint8, copyMask uint8, backgroundColor *[3]Pixel_16U, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888ToRGB16U(src, dest, permuteMap, copyMask, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32741,16 +32693,16 @@ func VImageConvert_ARGB8888ToRGB16U(src *VImage_Buffer, dest *VImage_Buffer, per
 	return result
 }
 
-var _vImageConvert_ARGB8888ToRGBA1010102 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888ToRGBA1010102 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888ToRGBA1010102Err error
 
 // TryVImageConvert_ARGB8888ToRGBA1010102 is like [VImageConvert_ARGB8888ToRGBA1010102] but returns an error
 // instead of panicking if vImageConvert_ARGB8888ToRGBA1010102 is unavailable at run time.
-func TryVImageConvert_ARGB8888ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888ToRGBA1010102 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888ToRGBA1010102", "10.10", _vImageConvert_ARGB8888ToRGBA1010102Err)
 	}
-	return _vImageConvert_ARGB8888ToRGBA1010102(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888ToRGBA1010102(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888ToRGBA1010102 converts an 8-bit-per-channel, 4-channel interleaved buffer to an RGBA1010102 32-bit, 4-channel buffer with permutation.
@@ -32761,7 +32713,7 @@ func TryVImageConvert_ARGB8888ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888ToRGBA1010102(_:_:_:_:_:_:)
-func VImageConvert_ARGB8888ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888ToRGBA1010102(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32769,16 +32721,16 @@ func VImageConvert_ARGB8888ToRGBA1010102(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGB8888ToXRGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGB8888ToXRGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGB8888ToXRGB2101010Err error
 
 // TryVImageConvert_ARGB8888ToXRGB2101010 is like [VImageConvert_ARGB8888ToXRGB2101010] but returns an error
 // instead of panicking if vImageConvert_ARGB8888ToXRGB2101010 is unavailable at run time.
-func TryVImageConvert_ARGB8888ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888ToXRGB2101010 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888ToXRGB2101010", "10.12", _vImageConvert_ARGB8888ToXRGB2101010Err)
 	}
-	return _vImageConvert_ARGB8888ToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGB8888ToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGB8888ToXRGB2101010 converts an 8-bit-per-channel, 4-channel interleaved buffer to an ARGB2101010 32-bit, 4-channel buffer with permutation.
@@ -32789,7 +32741,7 @@ func TryVImageConvert_ARGB8888ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888ToXRGB2101010(_:_:_:_:_:_:)
-func VImageConvert_ARGB8888ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888ToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888ToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32831,7 +32783,7 @@ var _vImageConvert_ARGB8888toARGB1555_ditheredErr error
 
 // TryVImageConvert_ARGB8888toARGB1555_dithered is like [VImageConvert_ARGB8888toARGB1555_dithered] but returns an error
 // instead of panicking if vImageConvert_ARGB8888toARGB1555_dithered is unavailable at run time.
-func TryVImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888toARGB1555_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888toARGB1555_dithered", "10.9", _vImageConvert_ARGB8888toARGB1555_ditheredErr)
 	}
@@ -32847,7 +32799,7 @@ func TryVImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VIma
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888toARGB1555_dithered(_:_:_:_:_:)
-func VImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888toARGB1555_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888toARGB1555_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -32975,7 +32927,7 @@ var _vImageConvert_ARGB8888toRGB565_ditheredErr error
 
 // TryVImageConvert_ARGB8888toRGB565_dithered is like [VImageConvert_ARGB8888toRGB565_dithered] but returns an error
 // instead of panicking if vImageConvert_ARGB8888toRGB565_dithered is unavailable at run time.
-func TryVImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
 	if _vImageConvert_ARGB8888toRGB565_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGB8888toRGB565_dithered", "10.9", _vImageConvert_ARGB8888toRGB565_ditheredErr)
 	}
@@ -32991,7 +32943,7 @@ func TryVImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGB8888toRGB565_dithered(_:_:_:_:_:)
-func VImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGB8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_ARGB8888toRGB565_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33028,16 +32980,16 @@ func VImageConvert_ARGB8888toRGB888(arg0 *VImage_Buffer, arg1 *VImage_Buffer, ar
 	return result
 }
 
-var _vImageConvert_ARGBFFFFToARGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGBFFFFToARGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGBFFFFToARGB2101010Err error
 
 // TryVImageConvert_ARGBFFFFToARGB2101010 is like [VImageConvert_ARGBFFFFToARGB2101010] but returns an error
 // instead of panicking if vImageConvert_ARGBFFFFToARGB2101010 is unavailable at run time.
-func TryVImageConvert_ARGBFFFFToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGBFFFFToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGBFFFFToARGB2101010 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGBFFFFToARGB2101010", "10.12", _vImageConvert_ARGBFFFFToARGB2101010Err)
 	}
-	return _vImageConvert_ARGBFFFFToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGBFFFFToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGBFFFFToARGB2101010 converts a floating-point 32-bit-per-channel, 4-channel interleaved buffer to an ARGB2101010 32-bit, 4-channel buffer with permutation.
@@ -33048,7 +33000,7 @@ func TryVImageConvert_ARGBFFFFToARGB2101010(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGBFFFFToARGB2101010(_:_:_:_:_:_:)
-func VImageConvert_ARGBFFFFToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGBFFFFToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGBFFFFToARGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33056,16 +33008,16 @@ func VImageConvert_ARGBFFFFToARGB2101010(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGBFFFFToXRGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGBFFFFToXRGB2101010 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGBFFFFToXRGB2101010Err error
 
 // TryVImageConvert_ARGBFFFFToXRGB2101010 is like [VImageConvert_ARGBFFFFToXRGB2101010] but returns an error
 // instead of panicking if vImageConvert_ARGBFFFFToXRGB2101010 is unavailable at run time.
-func TryVImageConvert_ARGBFFFFToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGBFFFFToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGBFFFFToXRGB2101010 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGBFFFFToXRGB2101010", "10.12", _vImageConvert_ARGBFFFFToXRGB2101010Err)
 	}
-	return _vImageConvert_ARGBFFFFToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGBFFFFToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGBFFFFToXRGB2101010 converts a floating-point 32-bit-per-channel, 4-channel interleaved buffer to an XRGB2101010 32-bit, 4-channel buffer with permutation.
@@ -33076,7 +33028,7 @@ func TryVImageConvert_ARGBFFFFToXRGB2101010(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGBFFFFToXRGB2101010(_:_:_:_:_:_:)
-func VImageConvert_ARGBFFFFToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGBFFFFToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGBFFFFToXRGB2101010(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33084,16 +33036,16 @@ func VImageConvert_ARGBFFFFToXRGB2101010(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_ARGBFFFFtoARGB8888_dithered func(src *VImage_Buffer, dest *VImage_Buffer, maxFloat *Pixel_FFFF, minFloat *Pixel_FFFF, dither int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_ARGBFFFFtoARGB8888_dithered func(src *VImage_Buffer, dest *VImage_Buffer, maxFloat *Pixel_FFFF, minFloat *Pixel_FFFF, dither int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_ARGBFFFFtoARGB8888_ditheredErr error
 
 // TryVImageConvert_ARGBFFFFtoARGB8888_dithered is like [VImageConvert_ARGBFFFFtoARGB8888_dithered] but returns an error
 // instead of panicking if vImageConvert_ARGBFFFFtoARGB8888_dithered is unavailable at run time.
-func TryVImageConvert_ARGBFFFFtoARGB8888_dithered(src *VImage_Buffer, dest *VImage_Buffer, maxFloat Pixel_FFFF, minFloat Pixel_FFFF, dither int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_ARGBFFFFtoARGB8888_dithered(src *VImage_Buffer, dest *VImage_Buffer, maxFloat Pixel_FFFF, minFloat Pixel_FFFF, dither int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_ARGBFFFFtoARGB8888_dithered == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_ARGBFFFFtoARGB8888_dithered", "10.10", _vImageConvert_ARGBFFFFtoARGB8888_ditheredErr)
 	}
-	return _vImageConvert_ARGBFFFFtoARGB8888_dithered(src, dest, &maxFloat, &minFloat, dither, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_ARGBFFFFtoARGB8888_dithered(src, dest, &maxFloat, &minFloat, dither, permuteMap, flags), nil
 }
 
 // VImageConvert_ARGBFFFFtoARGB8888_dithered converts a floating-point 32-bit-per-channel, 4-channel buffer to an 8-bit-per-channel, 4-channel buffer using the specified dithering algorithm.
@@ -33104,7 +33056,7 @@ func TryVImageConvert_ARGBFFFFtoARGB8888_dithered(src *VImage_Buffer, dest *VIma
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_ARGBFFFFtoARGB8888_dithered(_:_:_:_:_:_:_:)
-func VImageConvert_ARGBFFFFtoARGB8888_dithered(src *VImage_Buffer, dest *VImage_Buffer, maxFloat Pixel_FFFF, minFloat Pixel_FFFF, dither int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_ARGBFFFFtoARGB8888_dithered(src *VImage_Buffer, dest *VImage_Buffer, maxFloat Pixel_FFFF, minFloat Pixel_FFFF, dither int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_ARGBFFFFtoARGB8888_dithered(src, dest, maxFloat, minFloat, dither, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33319,7 +33271,7 @@ var _vImageConvert_BGRA8888toRGB565_ditheredErr error
 
 // TryVImageConvert_BGRA8888toRGB565_dithered is like [VImageConvert_BGRA8888toRGB565_dithered] but returns an error
 // instead of panicking if vImageConvert_BGRA8888toRGB565_dithered is unavailable at run time.
-func TryVImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
 	if _vImageConvert_BGRA8888toRGB565_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_BGRA8888toRGB565_dithered", "10.9", _vImageConvert_BGRA8888toRGB565_ditheredErr)
 	}
@@ -33335,7 +33287,7 @@ func TryVImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_BGRA8888toRGB565_dithered(_:_:_:_:_:)
-func VImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_BGRA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_BGRA8888toRGB565_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33632,17 +33584,16 @@ func VImageConvert_Fto16Q12(src *VImage_Buffer, dest *VImage_Buffer, flags VImag
 	return result
 }
 
-var _vImageConvert_Indexed1toPlanar8Symbol uintptr
+var _vImageConvert_Indexed1toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, colors *[2]Pixel_8, flags uint) VImage_Error
 var _vImageConvert_Indexed1toPlanar8Err error
 
 // TryVImageConvert_Indexed1toPlanar8 is like [VImageConvert_Indexed1toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Indexed1toPlanar8 is unavailable at run time.
-func TryVImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *Pixel_8, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvert_Indexed1toPlanar8Symbol == 0 {
+func TryVImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[2]Pixel_8, flags uint) (VImage_Error, error) {
+	if _vImageConvert_Indexed1toPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Indexed1toPlanar8", "10.9", _vImageConvert_Indexed1toPlanar8Err)
 	}
-	_r1 := appleffi.Call4(_vImageConvert_Indexed1toPlanar8Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(colors)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageConvert_Indexed1toPlanar8(src, dest, colors, flags), nil
 }
 
 // VImageConvert_Indexed1toPlanar8 converts an indexed 1-bit planar buffer to an 8-bit planar buffer.
@@ -33653,7 +33604,7 @@ func TryVImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Indexed1toPlanar8(_:_:_:_:)
-func VImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *Pixel_8, flags VImage_Flags) VImage_Error {
+func VImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[2]Pixel_8, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Indexed1toPlanar8(src, dest, colors, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33661,17 +33612,16 @@ func VImageConvert_Indexed1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, co
 	return result
 }
 
-var _vImageConvert_Indexed2toPlanar8Symbol uintptr
+var _vImageConvert_Indexed2toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, colors *[4]Pixel_8, flags uint) VImage_Error
 var _vImageConvert_Indexed2toPlanar8Err error
 
 // TryVImageConvert_Indexed2toPlanar8 is like [VImageConvert_Indexed2toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Indexed2toPlanar8 is unavailable at run time.
-func TryVImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *Pixel_8, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvert_Indexed2toPlanar8Symbol == 0 {
+func TryVImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[4]Pixel_8, flags uint) (VImage_Error, error) {
+	if _vImageConvert_Indexed2toPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Indexed2toPlanar8", "10.9", _vImageConvert_Indexed2toPlanar8Err)
 	}
-	_r1 := appleffi.Call4(_vImageConvert_Indexed2toPlanar8Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(colors)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageConvert_Indexed2toPlanar8(src, dest, colors, flags), nil
 }
 
 // VImageConvert_Indexed2toPlanar8 converts an indexed 2-bit planar buffer to an 8-bit planar buffer.
@@ -33682,7 +33632,7 @@ func TryVImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Indexed2toPlanar8(_:_:_:_:)
-func VImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *Pixel_8, flags VImage_Flags) VImage_Error {
+func VImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[4]Pixel_8, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Indexed2toPlanar8(src, dest, colors, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33690,17 +33640,16 @@ func VImageConvert_Indexed2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, co
 	return result
 }
 
-var _vImageConvert_Indexed4toPlanar8Symbol uintptr
+var _vImageConvert_Indexed4toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, colors *[16]Pixel_8, flags uint) VImage_Error
 var _vImageConvert_Indexed4toPlanar8Err error
 
 // TryVImageConvert_Indexed4toPlanar8 is like [VImageConvert_Indexed4toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Indexed4toPlanar8 is unavailable at run time.
-func TryVImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *Pixel_8, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvert_Indexed4toPlanar8Symbol == 0 {
+func TryVImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[16]Pixel_8, flags uint) (VImage_Error, error) {
+	if _vImageConvert_Indexed4toPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Indexed4toPlanar8", "10.9", _vImageConvert_Indexed4toPlanar8Err)
 	}
-	_r1 := appleffi.Call4(_vImageConvert_Indexed4toPlanar8Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(colors)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageConvert_Indexed4toPlanar8(src, dest, colors, flags), nil
 }
 
 // VImageConvert_Indexed4toPlanar8 converts an indexed 4-bit planar buffer to an 8-bit planar buffer.
@@ -33711,7 +33660,7 @@ func TryVImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Indexed4toPlanar8(_:_:_:_:)
-func VImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *Pixel_8, flags VImage_Flags) VImage_Error {
+func VImageConvert_Indexed4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, colors *[16]Pixel_8, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Indexed4toPlanar8(src, dest, colors, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -33985,7 +33934,7 @@ var _vImageConvert_Planar1toPlanar8Err error
 
 // TryVImageConvert_Planar1toPlanar8 is like [VImageConvert_Planar1toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Planar1toPlanar8 is unavailable at run time.
-func TryVImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) (VImage_Error, error) {
 	if _vImageConvert_Planar1toPlanar8Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar1toPlanar8", "10.9", _vImageConvert_Planar1toPlanar8Err)
 	}
@@ -34001,7 +33950,7 @@ func TryVImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar1toPlanar8(_:_:_:)
-func VImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) VImage_Error {
+func VImageConvert_Planar1toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Planar1toPlanar8(src, dest, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34014,7 +33963,7 @@ var _vImageConvert_Planar2toPlanar8Err error
 
 // TryVImageConvert_Planar2toPlanar8 is like [VImageConvert_Planar2toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Planar2toPlanar8 is unavailable at run time.
-func TryVImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) (VImage_Error, error) {
 	if _vImageConvert_Planar2toPlanar8Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar2toPlanar8", "10.9", _vImageConvert_Planar2toPlanar8Err)
 	}
@@ -34030,7 +33979,7 @@ func TryVImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar2toPlanar8(_:_:_:)
-func VImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) VImage_Error {
+func VImageConvert_Planar2toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Planar2toPlanar8(src, dest, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34043,7 +33992,7 @@ var _vImageConvert_Planar4toPlanar8Err error
 
 // TryVImageConvert_Planar4toPlanar8 is like [VImageConvert_Planar4toPlanar8] but returns an error
 // instead of panicking if vImageConvert_Planar4toPlanar8 is unavailable at run time.
-func TryVImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) (VImage_Error, error) {
 	if _vImageConvert_Planar4toPlanar8Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar4toPlanar8", "10.9", _vImageConvert_Planar4toPlanar8Err)
 	}
@@ -34059,7 +34008,7 @@ func TryVImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar4toPlanar8(_:_:_:)
-func VImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags VImage_Flags) VImage_Error {
+func VImageConvert_Planar4toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Planar4toPlanar8(src, dest, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34296,17 +34245,16 @@ func VImageConvert_Planar8toARGB8888(srcA *VImage_Buffer, srcR *VImage_Buffer, s
 	return result
 }
 
-var _vImageConvert_Planar8toIndexed1Symbol uintptr
+var _vImageConvert_Planar8toIndexed1 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[2]Pixel_8, dither int32, flags uint) VImage_Error
 var _vImageConvert_Planar8toIndexed1Err error
 
 // TryVImageConvert_Planar8toIndexed1 is like [VImageConvert_Planar8toIndexed1] but returns an error
 // instead of panicking if vImageConvert_Planar8toIndexed1 is unavailable at run time.
-func TryVImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *Pixel_8, dither int32, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvert_Planar8toIndexed1Symbol == 0 {
+func TryVImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[2]Pixel_8, dither int32, flags uint) (VImage_Error, error) {
+	if _vImageConvert_Planar8toIndexed1 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toIndexed1", "10.9", _vImageConvert_Planar8toIndexed1Err)
 	}
-	_r1 := appleffi.Call6(_vImageConvert_Planar8toIndexed1Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(tempBuffer), uintptr(unsafe.Pointer(colors)), uintptr(dither), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageConvert_Planar8toIndexed1(src, dest, tempBuffer, colors, dither, flags), nil
 }
 
 // VImageConvert_Planar8toIndexed1 converts an 8-bit planar buffer to an indexed 1-bit planar buffer.
@@ -34317,7 +34265,7 @@ func TryVImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toIndexed1(_:_:_:_:_:_:)
-func VImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *Pixel_8, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[2]Pixel_8, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toIndexed1(src, dest, tempBuffer, colors, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34325,17 +34273,16 @@ func VImageConvert_Planar8toIndexed1(src *VImage_Buffer, dest *VImage_Buffer, te
 	return result
 }
 
-var _vImageConvert_Planar8toIndexed2Symbol uintptr
+var _vImageConvert_Planar8toIndexed2 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[4]Pixel_8, dither int32, flags uint) VImage_Error
 var _vImageConvert_Planar8toIndexed2Err error
 
 // TryVImageConvert_Planar8toIndexed2 is like [VImageConvert_Planar8toIndexed2] but returns an error
 // instead of panicking if vImageConvert_Planar8toIndexed2 is unavailable at run time.
-func TryVImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *Pixel_8, dither int32, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvert_Planar8toIndexed2Symbol == 0 {
+func TryVImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[4]Pixel_8, dither int32, flags uint) (VImage_Error, error) {
+	if _vImageConvert_Planar8toIndexed2 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toIndexed2", "10.9", _vImageConvert_Planar8toIndexed2Err)
 	}
-	_r1 := appleffi.Call6(_vImageConvert_Planar8toIndexed2Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(tempBuffer), uintptr(unsafe.Pointer(colors)), uintptr(dither), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageConvert_Planar8toIndexed2(src, dest, tempBuffer, colors, dither, flags), nil
 }
 
 // VImageConvert_Planar8toIndexed2 converts an 8-bit planar buffer to an indexed 2-bit planar buffer.
@@ -34346,7 +34293,7 @@ func TryVImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toIndexed2(_:_:_:_:_:_:)
-func VImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *Pixel_8, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[4]Pixel_8, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toIndexed2(src, dest, tempBuffer, colors, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34354,17 +34301,16 @@ func VImageConvert_Planar8toIndexed2(src *VImage_Buffer, dest *VImage_Buffer, te
 	return result
 }
 
-var _vImageConvert_Planar8toIndexed4Symbol uintptr
+var _vImageConvert_Planar8toIndexed4 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[16]Pixel_8, dither int32, flags uint) VImage_Error
 var _vImageConvert_Planar8toIndexed4Err error
 
 // TryVImageConvert_Planar8toIndexed4 is like [VImageConvert_Planar8toIndexed4] but returns an error
 // instead of panicking if vImageConvert_Planar8toIndexed4 is unavailable at run time.
-func TryVImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *Pixel_8, dither int32, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvert_Planar8toIndexed4Symbol == 0 {
+func TryVImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[16]Pixel_8, dither int32, flags uint) (VImage_Error, error) {
+	if _vImageConvert_Planar8toIndexed4 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toIndexed4", "10.9", _vImageConvert_Planar8toIndexed4Err)
 	}
-	_r1 := appleffi.Call6(_vImageConvert_Planar8toIndexed4Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(tempBuffer), uintptr(unsafe.Pointer(colors)), uintptr(dither), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageConvert_Planar8toIndexed4(src, dest, tempBuffer, colors, dither, flags), nil
 }
 
 // VImageConvert_Planar8toIndexed4 converts an 8-bit planar buffer to an indexed 4-bit planar buffer.
@@ -34375,7 +34321,7 @@ func TryVImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toIndexed4(_:_:_:_:_:_:)
-func VImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *Pixel_8, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_Planar8toIndexed4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, colors *[16]Pixel_8, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toIndexed4(src, dest, tempBuffer, colors, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34388,7 +34334,7 @@ var _vImageConvert_Planar8toPlanar1Err error
 
 // TryVImageConvert_Planar8toPlanar1 is like [VImageConvert_Planar8toPlanar1] but returns an error
 // instead of panicking if vImageConvert_Planar8toPlanar1 is unavailable at run time.
-func TryVImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
 	if _vImageConvert_Planar8toPlanar1Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toPlanar1", "10.9", _vImageConvert_Planar8toPlanar1Err)
 	}
@@ -34404,7 +34350,7 @@ func TryVImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toPlanar1(_:_:_:_:_:)
-func VImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_Planar8toPlanar1(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toPlanar1(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34446,7 +34392,7 @@ var _vImageConvert_Planar8toPlanar2Err error
 
 // TryVImageConvert_Planar8toPlanar2 is like [VImageConvert_Planar8toPlanar2] but returns an error
 // instead of panicking if vImageConvert_Planar8toPlanar2 is unavailable at run time.
-func TryVImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
 	if _vImageConvert_Planar8toPlanar2Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toPlanar2", "10.9", _vImageConvert_Planar8toPlanar2Err)
 	}
@@ -34462,7 +34408,7 @@ func TryVImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toPlanar2(_:_:_:_:_:)
-func VImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_Planar8toPlanar2(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toPlanar2(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -34475,7 +34421,7 @@ var _vImageConvert_Planar8toPlanar4Err error
 
 // TryVImageConvert_Planar8toPlanar4 is like [VImageConvert_Planar8toPlanar4] but returns an error
 // instead of panicking if vImageConvert_Planar8toPlanar4 is unavailable at run time.
-func TryVImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
 	if _vImageConvert_Planar8toPlanar4Symbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_Planar8toPlanar4", "10.9", _vImageConvert_Planar8toPlanar4Err)
 	}
@@ -34491,7 +34437,7 @@ func TryVImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_Planar8toPlanar4(_:_:_:_:_:)
-func VImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_Planar8toPlanar4(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_Planar8toPlanar4(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35016,16 +34962,16 @@ func VImageConvert_PlanarToChunkyF(srcPlanarBuffers **VImage_Buffer, destChannel
 	return result
 }
 
-var _vImageConvert_RGB16UToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, copyMask uint8, backgroundColor *Pixel_8888, flags VImage_Flags) VImage_Error
+var _vImageConvert_RGB16UToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor *Pixel_8888, flags VImage_Flags) VImage_Error
 var _vImageConvert_RGB16UToARGB8888Err error
 
 // TryVImageConvert_RGB16UToARGB8888 is like [VImageConvert_RGB16UToARGB8888] but returns an error
 // instead of panicking if vImageConvert_RGB16UToARGB8888 is unavailable at run time.
-func TryVImageConvert_RGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_RGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_RGB16UToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGB16UToARGB8888", "10.9", _vImageConvert_RGB16UToARGB8888Err)
 	}
-	return _vImageConvert_RGB16UToARGB8888(src, dest, unsafe.SliceData(permuteMap), copyMask, &backgroundColor, flags), nil
+	return _vImageConvert_RGB16UToARGB8888(src, dest, permuteMap, copyMask, &backgroundColor, flags), nil
 }
 
 // VImageConvert_RGB16UToARGB8888 converts an unsigned 16-bit-per-channel, 3-channel interleaved buffer to an 8-bit-per-channel, 4-channel interleaved buffer using permutation.
@@ -35036,7 +34982,7 @@ func TryVImageConvert_RGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGB16UToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_RGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) VImage_Error {
+func VImageConvert_RGB16UToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_RGB16UToARGB8888(src, dest, permuteMap, copyMask, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35513,7 +35459,7 @@ var _vImageConvert_RGB888toRGB565_ditheredErr error
 
 // TryVImageConvert_RGB888toRGB565_dithered is like [VImageConvert_RGB888toRGB565_dithered] but returns an error
 // instead of panicking if vImageConvert_RGB888toRGB565_dithered is unavailable at run time.
-func TryVImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
 	if _vImageConvert_RGB888toRGB565_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGB888toRGB565_dithered", "10.9", _vImageConvert_RGB888toRGB565_ditheredErr)
 	}
@@ -35529,7 +35475,7 @@ func TryVImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_B
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGB888toRGB565_dithered(_:_:_:_:_:)
-func VImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_RGB888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_RGB888toRGB565_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35566,16 +35512,16 @@ func VImageConvert_RGB888toRGBA8888(arg0 *VImage_Buffer, arg1 *VImage_Buffer, ar
 	return result
 }
 
-var _vImageConvert_RGBA1010102ToARGB16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_RGBA1010102ToARGB16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_RGBA1010102ToARGB16Q12Err error
 
 // TryVImageConvert_RGBA1010102ToARGB16Q12 is like [VImageConvert_RGBA1010102ToARGB16Q12] but returns an error
 // instead of panicking if vImageConvert_RGBA1010102ToARGB16Q12 is unavailable at run time.
-func TryVImageConvert_RGBA1010102ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_RGBA1010102ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_RGBA1010102ToARGB16Q12 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGBA1010102ToARGB16Q12", "10.10", _vImageConvert_RGBA1010102ToARGB16Q12Err)
 	}
-	return _vImageConvert_RGBA1010102ToARGB16Q12(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_RGBA1010102ToARGB16Q12(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_RGBA1010102ToARGB16Q12 converts an RGBA1010102 32-bit, 4-channel interleaved buffer to a fixed-point 16-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -35586,7 +35532,7 @@ func TryVImageConvert_RGBA1010102ToARGB16Q12(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGBA1010102ToARGB16Q12(_:_:_:_:_:_:)
-func VImageConvert_RGBA1010102ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_RGBA1010102ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_RGBA1010102ToARGB16Q12(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35594,16 +35540,16 @@ func VImageConvert_RGBA1010102ToARGB16Q12(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageConvert_RGBA1010102ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_RGBA1010102ToARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_RGBA1010102ToARGB16UErr error
 
 // TryVImageConvert_RGBA1010102ToARGB16U is like [VImageConvert_RGBA1010102ToARGB16U] but returns an error
 // instead of panicking if vImageConvert_RGBA1010102ToARGB16U is unavailable at run time.
-func TryVImageConvert_RGBA1010102ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_RGBA1010102ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_RGBA1010102ToARGB16U == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGBA1010102ToARGB16U", "10.10", _vImageConvert_RGBA1010102ToARGB16UErr)
 	}
-	return _vImageConvert_RGBA1010102ToARGB16U(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_RGBA1010102ToARGB16U(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_RGBA1010102ToARGB16U converts an RGBA1010102 32-bit, 4-channel interleaved buffer to an unsigned 16-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -35614,7 +35560,7 @@ func TryVImageConvert_RGBA1010102ToARGB16U(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGBA1010102ToARGB16U(_:_:_:_:_:_:)
-func VImageConvert_RGBA1010102ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_RGBA1010102ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_RGBA1010102ToARGB16U(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35622,16 +35568,16 @@ func VImageConvert_RGBA1010102ToARGB16U(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageConvert_RGBA1010102ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_RGBA1010102ToARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_RGBA1010102ToARGB8888Err error
 
 // TryVImageConvert_RGBA1010102ToARGB8888 is like [VImageConvert_RGBA1010102ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_RGBA1010102ToARGB8888 is unavailable at run time.
-func TryVImageConvert_RGBA1010102ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_RGBA1010102ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_RGBA1010102ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGBA1010102ToARGB8888", "10.10", _vImageConvert_RGBA1010102ToARGB8888Err)
 	}
-	return _vImageConvert_RGBA1010102ToARGB8888(src, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_RGBA1010102ToARGB8888(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_RGBA1010102ToARGB8888 converts an RGBA1010102 32-bit, 4-channel interleaved buffer to an 8-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -35642,7 +35588,7 @@ func TryVImageConvert_RGBA1010102ToARGB8888(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGBA1010102ToARGB8888(_:_:_:_:_:_:)
-func VImageConvert_RGBA1010102ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_RGBA1010102ToARGB8888(src *VImage_Buffer, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_RGBA1010102ToARGB8888(src, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35771,7 +35717,7 @@ var _vImageConvert_RGBA8888toRGB565_ditheredErr error
 
 // TryVImageConvert_RGBA8888toRGB565_dithered is like [VImageConvert_RGBA8888toRGB565_dithered] but returns an error
 // instead of panicking if vImageConvert_RGBA8888toRGB565_dithered is unavailable at run time.
-func TryVImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
 	if _vImageConvert_RGBA8888toRGB565_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGBA8888toRGB565_dithered", "10.9", _vImageConvert_RGBA8888toRGB565_ditheredErr)
 	}
@@ -35787,7 +35733,7 @@ func TryVImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGBA8888toRGB565_dithered(_:_:_:_:_:)
-func VImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_RGBA8888toRGB565_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_RGBA8888toRGB565_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -35858,7 +35804,7 @@ var _vImageConvert_RGBA8888toRGBA5551_ditheredErr error
 
 // TryVImageConvert_RGBA8888toRGBA5551_dithered is like [VImageConvert_RGBA8888toRGBA5551_dithered] but returns an error
 // instead of panicking if vImageConvert_RGBA8888toRGBA5551_dithered is unavailable at run time.
-func TryVImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) (VImage_Error, error) {
 	if _vImageConvert_RGBA8888toRGBA5551_ditheredSymbol == 0 {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGBA8888toRGBA5551_dithered", "10.9", _vImageConvert_RGBA8888toRGBA5551_ditheredErr)
 	}
@@ -35874,7 +35820,7 @@ func TryVImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VIma
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGBA8888toRGBA5551_dithered(_:_:_:_:_:)
-func VImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_RGBA8888toRGBA5551_dithered(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, dither int32, flags uint) VImage_Error {
 	result, callErr := TryVImageConvert_RGBA8888toRGBA5551_dithered(src, dest, tempBuffer, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -36034,17 +35980,16 @@ func VImageConvert_RGBFFFtoPlanarF(rgbSrc *VImage_Buffer, redDest *VImage_Buffer
 	return result
 }
 
-var _vImageConvert_RGBFFFtoRGB888_ditheredSymbol uintptr
+var _vImageConvert_RGBFFFtoRGB888_dithered func(src *VImage_Buffer, dest *VImage_Buffer, maxFloat *[3]Pixel_F, minFloat *[3]Pixel_F, dither int32, flags VImage_Flags) VImage_Error
 var _vImageConvert_RGBFFFtoRGB888_ditheredErr error
 
 // TryVImageConvert_RGBFFFtoRGB888_dithered is like [VImageConvert_RGBFFFtoRGB888_dithered] but returns an error
 // instead of panicking if vImageConvert_RGBFFFtoRGB888_dithered is unavailable at run time.
-func TryVImageConvert_RGBFFFtoRGB888_dithered(src *VImage_Buffer, dest *VImage_Buffer, maxFloat *Pixel_F, minFloat *Pixel_F, dither int32, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvert_RGBFFFtoRGB888_ditheredSymbol == 0 {
+func TryVImageConvert_RGBFFFtoRGB888_dithered(src *VImage_Buffer, dest *VImage_Buffer, maxFloat *[3]Pixel_F, minFloat *[3]Pixel_F, dither int32, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageConvert_RGBFFFtoRGB888_dithered == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_RGBFFFtoRGB888_dithered", "10.10", _vImageConvert_RGBFFFtoRGB888_ditheredErr)
 	}
-	_r1 := appleffi.Call6(_vImageConvert_RGBFFFtoRGB888_ditheredSymbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(maxFloat)), uintptr(unsafe.Pointer(minFloat)), uintptr(dither), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageConvert_RGBFFFtoRGB888_dithered(src, dest, maxFloat, minFloat, dither, flags), nil
 }
 
 // VImageConvert_RGBFFFtoRGB888_dithered converts a floating-point 32-bit-per-channel, 3-channel buffer to an 8-bit-per-channel, 3-channel buffer using the specified dithering algorithm.
@@ -36055,7 +36000,7 @@ func TryVImageConvert_RGBFFFtoRGB888_dithered(src *VImage_Buffer, dest *VImage_B
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_RGBFFFtoRGB888_dithered(_:_:_:_:_:_:)
-func VImageConvert_RGBFFFtoRGB888_dithered(src *VImage_Buffer, dest *VImage_Buffer, maxFloat *Pixel_F, minFloat *Pixel_F, dither int32, flags VImage_Flags) VImage_Error {
+func VImageConvert_RGBFFFtoRGB888_dithered(src *VImage_Buffer, dest *VImage_Buffer, maxFloat *[3]Pixel_F, minFloat *[3]Pixel_F, dither int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_RGBFFFtoRGB888_dithered(src, dest, maxFloat, minFloat, dither, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -36110,16 +36055,16 @@ func VImageConvert_RGBFFFtoRGBAFFFF(arg0 *VImage_Buffer, arg1 *VImage_Buffer, ar
 	return result
 }
 
-var _vImageConvert_XRGB2101010ToARGB16F func(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_XRGB2101010ToARGB16F func(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_XRGB2101010ToARGB16FErr error
 
 // TryVImageConvert_XRGB2101010ToARGB16F is like [VImageConvert_XRGB2101010ToARGB16F] but returns an error
 // instead of panicking if vImageConvert_XRGB2101010ToARGB16F is unavailable at run time.
-func TryVImageConvert_XRGB2101010ToARGB16F(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_XRGB2101010ToARGB16F(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_XRGB2101010ToARGB16F == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_XRGB2101010ToARGB16F", "10.12", _vImageConvert_XRGB2101010ToARGB16FErr)
 	}
-	return _vImageConvert_XRGB2101010ToARGB16F(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_XRGB2101010ToARGB16F(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_XRGB2101010ToARGB16F converts an XRGB2101010 32-bit, 4-channel interleaved buffer to a floating-point 16-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -36130,7 +36075,7 @@ func TryVImageConvert_XRGB2101010ToARGB16F(src *VImage_Buffer, alpha Pixel_F, de
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_XRGB2101010ToARGB16F(_:_:_:_:_:_:_:)
-func VImageConvert_XRGB2101010ToARGB16F(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_XRGB2101010ToARGB16F(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_XRGB2101010ToARGB16F(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -36138,16 +36083,16 @@ func VImageConvert_XRGB2101010ToARGB16F(src *VImage_Buffer, alpha Pixel_F, dest 
 	return result
 }
 
-var _vImageConvert_XRGB2101010ToARGB16Q12 func(src *VImage_Buffer, alpha Pixel_16Q12, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_XRGB2101010ToARGB16Q12 func(src *VImage_Buffer, alpha Pixel_16Q12, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_XRGB2101010ToARGB16Q12Err error
 
 // TryVImageConvert_XRGB2101010ToARGB16Q12 is like [VImageConvert_XRGB2101010ToARGB16Q12] but returns an error
 // instead of panicking if vImageConvert_XRGB2101010ToARGB16Q12 is unavailable at run time.
-func TryVImageConvert_XRGB2101010ToARGB16Q12(src *VImage_Buffer, alpha Pixel_16Q12, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_XRGB2101010ToARGB16Q12(src *VImage_Buffer, alpha Pixel_16Q12, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_XRGB2101010ToARGB16Q12 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_XRGB2101010ToARGB16Q12", "10.12", _vImageConvert_XRGB2101010ToARGB16Q12Err)
 	}
-	return _vImageConvert_XRGB2101010ToARGB16Q12(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_XRGB2101010ToARGB16Q12(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_XRGB2101010ToARGB16Q12 converts an XRGB2101010 32-bit, 4-channel interleaved buffer to a fixed-point 16-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -36158,7 +36103,7 @@ func TryVImageConvert_XRGB2101010ToARGB16Q12(src *VImage_Buffer, alpha Pixel_16Q
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_XRGB2101010ToARGB16Q12(_:_:_:_:_:_:_:)
-func VImageConvert_XRGB2101010ToARGB16Q12(src *VImage_Buffer, alpha Pixel_16Q12, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_XRGB2101010ToARGB16Q12(src *VImage_Buffer, alpha Pixel_16Q12, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_XRGB2101010ToARGB16Q12(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -36166,16 +36111,16 @@ func VImageConvert_XRGB2101010ToARGB16Q12(src *VImage_Buffer, alpha Pixel_16Q12,
 	return result
 }
 
-var _vImageConvert_XRGB2101010ToARGB16U func(src *VImage_Buffer, alpha uint16, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_XRGB2101010ToARGB16U func(src *VImage_Buffer, alpha uint16, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_XRGB2101010ToARGB16UErr error
 
 // TryVImageConvert_XRGB2101010ToARGB16U is like [VImageConvert_XRGB2101010ToARGB16U] but returns an error
 // instead of panicking if vImageConvert_XRGB2101010ToARGB16U is unavailable at run time.
-func TryVImageConvert_XRGB2101010ToARGB16U(src *VImage_Buffer, alpha uint16, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_XRGB2101010ToARGB16U(src *VImage_Buffer, alpha uint16, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_XRGB2101010ToARGB16U == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_XRGB2101010ToARGB16U", "10.12", _vImageConvert_XRGB2101010ToARGB16UErr)
 	}
-	return _vImageConvert_XRGB2101010ToARGB16U(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_XRGB2101010ToARGB16U(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_XRGB2101010ToARGB16U converts an XRGB2101010 32-bit, 4-channel interleaved buffer to an unsigned 16-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -36186,7 +36131,7 @@ func TryVImageConvert_XRGB2101010ToARGB16U(src *VImage_Buffer, alpha uint16, des
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_XRGB2101010ToARGB16U(_:_:_:_:_:_:_:)
-func VImageConvert_XRGB2101010ToARGB16U(src *VImage_Buffer, alpha uint16, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_XRGB2101010ToARGB16U(src *VImage_Buffer, alpha uint16, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_XRGB2101010ToARGB16U(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -36194,16 +36139,16 @@ func VImageConvert_XRGB2101010ToARGB16U(src *VImage_Buffer, alpha uint16, dest *
 	return result
 }
 
-var _vImageConvert_XRGB2101010ToARGB8888 func(src *VImage_Buffer, alpha Pixel_8, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_XRGB2101010ToARGB8888 func(src *VImage_Buffer, alpha Pixel_8, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_XRGB2101010ToARGB8888Err error
 
 // TryVImageConvert_XRGB2101010ToARGB8888 is like [VImageConvert_XRGB2101010ToARGB8888] but returns an error
 // instead of panicking if vImageConvert_XRGB2101010ToARGB8888 is unavailable at run time.
-func TryVImageConvert_XRGB2101010ToARGB8888(src *VImage_Buffer, alpha Pixel_8, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_XRGB2101010ToARGB8888(src *VImage_Buffer, alpha Pixel_8, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_XRGB2101010ToARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_XRGB2101010ToARGB8888", "10.12", _vImageConvert_XRGB2101010ToARGB8888Err)
 	}
-	return _vImageConvert_XRGB2101010ToARGB8888(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_XRGB2101010ToARGB8888(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_XRGB2101010ToARGB8888 converts an XRGB2101010 32-bit, 4-channel interleaved buffer to an 8-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -36214,7 +36159,7 @@ func TryVImageConvert_XRGB2101010ToARGB8888(src *VImage_Buffer, alpha Pixel_8, d
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_XRGB2101010ToARGB8888(_:_:_:_:_:_:_:)
-func VImageConvert_XRGB2101010ToARGB8888(src *VImage_Buffer, alpha Pixel_8, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_XRGB2101010ToARGB8888(src *VImage_Buffer, alpha Pixel_8, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_XRGB2101010ToARGB8888(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -36222,16 +36167,16 @@ func VImageConvert_XRGB2101010ToARGB8888(src *VImage_Buffer, alpha Pixel_8, dest
 	return result
 }
 
-var _vImageConvert_XRGB2101010ToARGBFFFF func(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImageConvert_XRGB2101010ToARGBFFFF func(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImageConvert_XRGB2101010ToARGBFFFFErr error
 
 // TryVImageConvert_XRGB2101010ToARGBFFFF is like [VImageConvert_XRGB2101010ToARGBFFFF] but returns an error
 // instead of panicking if vImageConvert_XRGB2101010ToARGBFFFF is unavailable at run time.
-func TryVImageConvert_XRGB2101010ToARGBFFFF(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvert_XRGB2101010ToARGBFFFF(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvert_XRGB2101010ToARGBFFFF == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvert_XRGB2101010ToARGBFFFF", "10.12", _vImageConvert_XRGB2101010ToARGBFFFFErr)
 	}
-	return _vImageConvert_XRGB2101010ToARGBFFFF(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, unsafe.SliceData(permuteMap), flags), nil
+	return _vImageConvert_XRGB2101010ToARGBFFFF(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags), nil
 }
 
 // VImageConvert_XRGB2101010ToARGBFFFF converts an XRGB2101010 32-bit, 4-channel interleaved buffer to a floating-point 32-bit-per-channel, 4-channel interleaved buffer with permutation.
@@ -36242,7 +36187,7 @@ func TryVImageConvert_XRGB2101010ToARGBFFFF(src *VImage_Buffer, alpha Pixel_F, d
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvert_XRGB2101010ToARGBFFFF(_:_:_:_:_:_:_:)
-func VImageConvert_XRGB2101010ToARGBFFFF(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImageConvert_XRGB2101010ToARGBFFFF(src *VImage_Buffer, alpha Pixel_F, dest *VImage_Buffer, RGB101010RangeMin int32, RGB101010RangeMax int32, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvert_XRGB2101010ToARGBFFFF(src, alpha, dest, RGB101010RangeMin, RGB101010RangeMax, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -36453,17 +36398,16 @@ func VImageConverter_CreateWithCGImageFormat(srcFormat *VImage_CGImageFormat, de
 	return result
 }
 
-var _vImageConverter_CreateWithColorSyncCodeFragmentSymbol uintptr
+var _vImageConverter_CreateWithColorSyncCodeFragment func(codeFragment corefoundation.CFTypeRef, srcFormat *VImage_CGImageFormat, destFormat *VImage_CGImageFormat, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) VImageConverterRef
 var _vImageConverter_CreateWithColorSyncCodeFragmentErr error
 
 // TryVImageConverter_CreateWithColorSyncCodeFragment is like [VImageConverter_CreateWithColorSyncCodeFragment] but returns an error
 // instead of panicking if vImageConverter_CreateWithColorSyncCodeFragment is unavailable at run time.
 func TryVImageConverter_CreateWithColorSyncCodeFragment(codeFragment corefoundation.CFTypeRef, srcFormat *VImage_CGImageFormat, destFormat *VImage_CGImageFormat, backgroundColor *float64, flags VImage_Flags, err *VImage_Error) (VImageConverterRef, error) {
-	if _vImageConverter_CreateWithColorSyncCodeFragmentSymbol == 0 {
+	if _vImageConverter_CreateWithColorSyncCodeFragment == nil {
 		return *new(VImageConverterRef), symbolCallError("vImageConverter_CreateWithColorSyncCodeFragment", "10.9", _vImageConverter_CreateWithColorSyncCodeFragmentErr)
 	}
-	_r1 := appleffi.Call6(_vImageConverter_CreateWithColorSyncCodeFragmentSymbol, uintptr(codeFragment), uintptr(unsafe.Pointer(srcFormat)), uintptr(unsafe.Pointer(destFormat)), uintptr(unsafe.Pointer(backgroundColor)), uintptr(flags), uintptr(unsafe.Pointer(err)))
-	return VImageConverterRef(_r1), nil
+	return _vImageConverter_CreateWithColorSyncCodeFragment(codeFragment, srcFormat, destFormat, backgroundColor, flags, err), nil
 }
 
 // VImageConverter_CreateWithColorSyncCodeFragment creates a vImage converter to convert from one vImage Core Graphics image format to another, using custom ColorSync transform.
@@ -36703,62 +36647,6 @@ func TryVImageConvolveFloatKernel_ARGB8888(src *VImage_Buffer, dest *VImage_Buff
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvolveFloatKernel_ARGB8888(_:_:_:_:_:_:_:_:_:_:_:)
 func VImageConvolveFloatKernel_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernel []float32, kernelHeight uint32, kernelWidth uint32, bias float32, backgroundColor Pixel_8888, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvolveFloatKernel_ARGB8888(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernel, kernelHeight, kernelWidth, bias, backgroundColor, flags)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _vImageConvolveMultiKernel_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels **int16, kernel_height uint32, kernel_width uint32, divisors *int32, biases *int32, backgroundColor *Pixel_8888, flags VImage_Flags) VImage_Error
-var _vImageConvolveMultiKernel_ARGB8888Err error
-
-// TryVImageConvolveMultiKernel_ARGB8888 is like [VImageConvolveMultiKernel_ARGB8888] but returns an error
-// instead of panicking if vImageConvolveMultiKernel_ARGB8888 is unavailable at run time.
-func TryVImageConvolveMultiKernel_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels **int16, kernel_height uint32, kernel_width uint32, divisors *int32, biases *int32, backgroundColor Pixel_8888, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvolveMultiKernel_ARGB8888 == nil {
-		return *new(VImage_Error), symbolCallError("vImageConvolveMultiKernel_ARGB8888", "10.4", _vImageConvolveMultiKernel_ARGB8888Err)
-	}
-	return _vImageConvolveMultiKernel_ARGB8888(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, divisors, biases, &backgroundColor, flags), nil
-}
-
-// VImageConvolveMultiKernel_ARGB8888 convolves each channel of an 8-bit-per-channel, 4-channel interleaved image by one of the four 2D kernels.
-//
-// It panics if vImageConvolveMultiKernel_ARGB8888 is unavailable at run time;
-// use [TryVImageConvolveMultiKernel_ARGB8888] to get an error instead.
-//
-// Introduced in macOS 10.4.
-//
-// See: https://developer.apple.com/documentation/Accelerate/vImageConvolveMultiKernel_ARGB8888(_:_:_:_:_:_:_:_:_:_:_:_:)
-func VImageConvolveMultiKernel_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels **int16, kernel_height uint32, kernel_width uint32, divisors *int32, biases *int32, backgroundColor Pixel_8888, flags VImage_Flags) VImage_Error {
-	result, callErr := TryVImageConvolveMultiKernel_ARGB8888(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, divisors, biases, backgroundColor, flags)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _vImageConvolveMultiKernel_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels **float32, kernel_height uint32, kernel_width uint32, biases *float32, backgroundColor *Pixel_FFFF, flags VImage_Flags) VImage_Error
-var _vImageConvolveMultiKernel_ARGBFFFFErr error
-
-// TryVImageConvolveMultiKernel_ARGBFFFF is like [VImageConvolveMultiKernel_ARGBFFFF] but returns an error
-// instead of panicking if vImageConvolveMultiKernel_ARGBFFFF is unavailable at run time.
-func TryVImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels **float32, kernel_height uint32, kernel_width uint32, biases []float32, backgroundColor Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageConvolveMultiKernel_ARGBFFFF == nil {
-		return *new(VImage_Error), symbolCallError("vImageConvolveMultiKernel_ARGBFFFF", "10.4", _vImageConvolveMultiKernel_ARGBFFFFErr)
-	}
-	return _vImageConvolveMultiKernel_ARGBFFFF(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, unsafe.SliceData(biases), &backgroundColor, flags), nil
-}
-
-// VImageConvolveMultiKernel_ARGBFFFF convolves each channel of a floating-point 32-bit-per-channel, 4-channel interleaved image by one of the four 2D kernels.
-//
-// It panics if vImageConvolveMultiKernel_ARGBFFFF is unavailable at run time;
-// use [TryVImageConvolveMultiKernel_ARGBFFFF] to get an error instead.
-//
-// Introduced in macOS 10.4.
-//
-// See: https://developer.apple.com/documentation/Accelerate/vImageConvolveMultiKernel_ARGBFFFF(_:_:_:_:_:_:_:_:_:_:_:)
-func VImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels **float32, kernel_height uint32, kernel_width uint32, biases []float32, backgroundColor Pixel_FFFF, flags VImage_Flags) VImage_Error {
-	result, callErr := TryVImageConvolveMultiKernel_ARGBFFFF(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, biases, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -37465,17 +37353,16 @@ func VImageDilate_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, srcOffsetToRO
 	return result
 }
 
-var _vImageEndsInContrastStretch_ARGB8888Symbol uintptr
+var _vImageEndsInContrastStretch_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, percent_low *[4]uint32, percent_high *[4]uint32, flags VImage_Flags) VImage_Error
 var _vImageEndsInContrastStretch_ARGB8888Err error
 
 // TryVImageEndsInContrastStretch_ARGB8888 is like [VImageEndsInContrastStretch_ARGB8888] but returns an error
 // instead of panicking if vImageEndsInContrastStretch_ARGB8888 is unavailable at run time.
-func TryVImageEndsInContrastStretch_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, percent_low *uint32, percent_high *uint32, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageEndsInContrastStretch_ARGB8888Symbol == 0 {
+func TryVImageEndsInContrastStretch_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, percent_low *[4]uint32, percent_high *[4]uint32, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageEndsInContrastStretch_ARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageEndsInContrastStretch_ARGB8888", "10.3", _vImageEndsInContrastStretch_ARGB8888Err)
 	}
-	_r1 := appleffi.Call5(_vImageEndsInContrastStretch_ARGB8888Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(percent_low)), uintptr(unsafe.Pointer(percent_high)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageEndsInContrastStretch_ARGB8888(src, dest, percent_low, percent_high, flags), nil
 }
 
 // VImageEndsInContrastStretch_ARGB8888 performs ends-in contrast stretching on an 8-bit-per-channel, 4-channel interleaved buffer.
@@ -37486,7 +37373,7 @@ func TryVImageEndsInContrastStretch_ARGB8888(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageEndsInContrastStretch_ARGB8888(_:_:_:_:_:)
-func VImageEndsInContrastStretch_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, percent_low *uint32, percent_high *uint32, flags VImage_Flags) VImage_Error {
+func VImageEndsInContrastStretch_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, percent_low *[4]uint32, percent_high *[4]uint32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageEndsInContrastStretch_ARGB8888(src, dest, percent_low, percent_high, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -37494,44 +37381,16 @@ func VImageEndsInContrastStretch_ARGB8888(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageEndsInContrastStretch_ARGBFFFFSymbol uintptr
+var _vImageEndsInContrastStretch_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, percent_low *[4]uint32, percent_high *[4]uint32, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error
 var _vImageEndsInContrastStretch_ARGBFFFFErr error
 
 // TryVImageEndsInContrastStretch_ARGBFFFF is like [VImageEndsInContrastStretch_ARGBFFFF] but returns an error
 // instead of panicking if vImageEndsInContrastStretch_ARGBFFFF is unavailable at run time.
-func TryVImageEndsInContrastStretch_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, percent_low *uint32, percent_high *uint32, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageEndsInContrastStretch_ARGBFFFFSymbol == 0 {
+func TryVImageEndsInContrastStretch_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, percent_low *[4]uint32, percent_high *[4]uint32, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageEndsInContrastStretch_ARGBFFFF == nil {
 		return *new(VImage_Error), symbolCallError("vImageEndsInContrastStretch_ARGBFFFF", "10.3", _vImageEndsInContrastStretch_ARGBFFFFErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if src != nil {
-		_pinner.Pin(src)
-	}
-	if dest != nil {
-		_pinner.Pin(dest)
-	}
-	if tempBuffer != nil {
-		_pinner.Pin(tempBuffer)
-	}
-	if percent_low != nil {
-		_pinner.Pin(percent_low)
-	}
-	if percent_high != nil {
-		_pinner.Pin(percent_high)
-	}
-	_args[0] = uintptr(unsafe.Pointer(src))
-	_args[1] = uintptr(unsafe.Pointer(dest))
-	_args[2] = uintptr(tempBuffer)
-	_args[3] = uintptr(unsafe.Pointer(percent_low))
-	_args[4] = uintptr(unsafe.Pointer(percent_high))
-	_args[5] = uintptr(histogram_entries)
-	_args[6] = uintptr(math.Float32bits(float32(minVal)))
-	_args[7] = uintptr(math.Float32bits(float32(maxVal)))
-	_args[8] = uintptr(flags)
-	_r1, _, _ := appleffi.Call(_vImageEndsInContrastStretch_ARGBFFFFSymbol, 9, &_args, 0xc0)
-	return VImage_Error(_r1), nil
+	return _vImageEndsInContrastStretch_ARGBFFFF(src, dest, tempBuffer, percent_low, percent_high, histogram_entries, minVal, maxVal, flags), nil
 }
 
 // VImageEndsInContrastStretch_ARGBFFFF performs ends-in contrast stretching on a 32-bit-per-channel, 4-channel interleaved buffer.
@@ -37542,7 +37401,7 @@ func TryVImageEndsInContrastStretch_ARGBFFFF(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageEndsInContrastStretch_ARGBFFFF(_:_:_:_:_:_:_:_:_:)
-func VImageEndsInContrastStretch_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, percent_low *uint32, percent_high *uint32, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error {
+func VImageEndsInContrastStretch_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, percent_low *[4]uint32, percent_high *[4]uint32, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageEndsInContrastStretch_ARGBFFFF(src, dest, tempBuffer, percent_low, percent_high, histogram_entries, minVal, maxVal, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -38572,35 +38431,6 @@ func VImageGamma_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, gamma
 	return result
 }
 
-var _vImageGetPerspectiveWarpSymbol uintptr
-var _vImageGetPerspectiveWarpErr error
-
-// TryVImageGetPerspectiveWarp is like [VImageGetPerspectiveWarp] but returns an error
-// instead of panicking if vImageGetPerspectiveWarp is unavailable at run time.
-func TryVImageGetPerspectiveWarp(srcPoints unsafe.Pointer, destPoints unsafe.Pointer, transform *VImage_PerpsectiveTransform, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageGetPerspectiveWarpSymbol == 0 {
-		return *new(VImage_Error), symbolCallError("vImageGetPerspectiveWarp", "13.0", _vImageGetPerspectiveWarpErr)
-	}
-	_r1 := appleffi.Call4(_vImageGetPerspectiveWarpSymbol, uintptr(srcPoints), uintptr(destPoints), uintptr(unsafe.Pointer(transform)), uintptr(flags))
-	return VImage_Error(_r1), nil
-}
-
-// VImageGetPerspectiveWarp returns a projective-transformation structure that defines the mapping between a source quadrilateral and a destination quadrilateral.
-//
-// It panics if vImageGetPerspectiveWarp is unavailable at run time;
-// use [TryVImageGetPerspectiveWarp] to get an error instead.
-//
-// Introduced in macOS 13.0.
-//
-// See: https://developer.apple.com/documentation/Accelerate/vImageGetPerspectiveWarp(_:_:_:_:)
-func VImageGetPerspectiveWarp(srcPoints unsafe.Pointer, destPoints unsafe.Pointer, transform *VImage_PerpsectiveTransform, flags VImage_Flags) VImage_Error {
-	result, callErr := TryVImageGetPerspectiveWarp(srcPoints, destPoints, transform, flags)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _vImageGetResamplingFilterExtent func(filter ResamplingFilter, flags VImage_Flags) VImagePixelCount
 var _vImageGetResamplingFilterExtentErr error
 
@@ -38651,79 +38481,6 @@ func TryVImageGetResamplingFilterSize(scale float32, kernelFunc func([]float32, 
 // See: https://developer.apple.com/documentation/Accelerate/vImageGetResamplingFilterSize(_:_:_:_:)
 func VImageGetResamplingFilterSize(scale float32, kernelFunc func([]float32, []float32, uint, unsafe.Pointer), kernelWidth float32, flags VImage_Flags) uintptr {
 	result, callErr := TryVImageGetResamplingFilterSize(scale, kernelFunc, kernelWidth, flags)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _vImageHistogramCalculation_ARGB8888Symbol uintptr
-var _vImageHistogramCalculation_ARGB8888Err error
-
-// TryVImageHistogramCalculation_ARGB8888 is like [VImageHistogramCalculation_ARGB8888] but returns an error
-// instead of panicking if vImageHistogramCalculation_ARGB8888 is unavailable at run time.
-func TryVImageHistogramCalculation_ARGB8888(src *VImage_Buffer, histogram **VImagePixelCount, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageHistogramCalculation_ARGB8888Symbol == 0 {
-		return *new(VImage_Error), symbolCallError("vImageHistogramCalculation_ARGB8888", "10.3", _vImageHistogramCalculation_ARGB8888Err)
-	}
-	_r1 := appleffi.Call3(_vImageHistogramCalculation_ARGB8888Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(histogram)), uintptr(flags))
-	return VImage_Error(_r1), nil
-}
-
-// VImageHistogramCalculation_ARGB8888 calculates the histogram of an 8-bit-per-channel, 4-channel interleaved buffer.
-//
-// It panics if vImageHistogramCalculation_ARGB8888 is unavailable at run time;
-// use [TryVImageHistogramCalculation_ARGB8888] to get an error instead.
-//
-// Introduced in macOS 10.3.
-//
-// See: https://developer.apple.com/documentation/Accelerate/vImageHistogramCalculation_ARGB8888(_:_:_:)
-func VImageHistogramCalculation_ARGB8888(src *VImage_Buffer, histogram **VImagePixelCount, flags VImage_Flags) VImage_Error {
-	result, callErr := TryVImageHistogramCalculation_ARGB8888(src, histogram, flags)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _vImageHistogramCalculation_ARGBFFFFSymbol uintptr
-var _vImageHistogramCalculation_ARGBFFFFErr error
-
-// TryVImageHistogramCalculation_ARGBFFFF is like [VImageHistogramCalculation_ARGBFFFF] but returns an error
-// instead of panicking if vImageHistogramCalculation_ARGBFFFF is unavailable at run time.
-func TryVImageHistogramCalculation_ARGBFFFF(src *VImage_Buffer, histogram **VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageHistogramCalculation_ARGBFFFFSymbol == 0 {
-		return *new(VImage_Error), symbolCallError("vImageHistogramCalculation_ARGBFFFF", "10.3", _vImageHistogramCalculation_ARGBFFFFErr)
-	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if src != nil {
-		_pinner.Pin(src)
-	}
-	if histogram != nil {
-		_pinner.Pin(histogram)
-	}
-	_args[0] = uintptr(unsafe.Pointer(src))
-	_args[1] = uintptr(unsafe.Pointer(histogram))
-	_args[2] = uintptr(histogram_entries)
-	_args[3] = uintptr(math.Float32bits(float32(minVal)))
-	_args[4] = uintptr(math.Float32bits(float32(maxVal)))
-	_args[5] = uintptr(flags)
-	_r1, _, _ := appleffi.Call(_vImageHistogramCalculation_ARGBFFFFSymbol, 6, &_args, 0x18)
-	return VImage_Error(_r1), nil
-}
-
-// VImageHistogramCalculation_ARGBFFFF calculates the histogram of a 32-bit-per-channel, 4-channel interleaved buffer.
-//
-// It panics if vImageHistogramCalculation_ARGBFFFF is unavailable at run time;
-// use [TryVImageHistogramCalculation_ARGBFFFF] to get an error instead.
-//
-// Introduced in macOS 10.3.
-//
-// See: https://developer.apple.com/documentation/Accelerate/vImageHistogramCalculation_ARGBFFFF(_:_:_:_:_:_:)
-func VImageHistogramCalculation_ARGBFFFF(src *VImage_Buffer, histogram **VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error {
-	result, callErr := TryVImageHistogramCalculation_ARGBFFFF(src, histogram, histogram_entries, minVal, maxVal, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -38797,87 +38554,6 @@ func TryVImageHistogramCalculation_PlanarF(src *VImage_Buffer, histogram *VImage
 // See: https://developer.apple.com/documentation/Accelerate/vImageHistogramCalculation_PlanarF(_:_:_:_:_:_:)
 func VImageHistogramCalculation_PlanarF(src *VImage_Buffer, histogram *VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageHistogramCalculation_PlanarF(src, histogram, histogram_entries, minVal, maxVal, flags)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _vImageHistogramSpecification_ARGB8888Symbol uintptr
-var _vImageHistogramSpecification_ARGB8888Err error
-
-// TryVImageHistogramSpecification_ARGB8888 is like [VImageHistogramSpecification_ARGB8888] but returns an error
-// instead of panicking if vImageHistogramSpecification_ARGB8888 is unavailable at run time.
-func TryVImageHistogramSpecification_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, desired_histogram **VImagePixelCount, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageHistogramSpecification_ARGB8888Symbol == 0 {
-		return *new(VImage_Error), symbolCallError("vImageHistogramSpecification_ARGB8888", "10.3", _vImageHistogramSpecification_ARGB8888Err)
-	}
-	_r1 := appleffi.Call4(_vImageHistogramSpecification_ARGB8888Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(desired_histogram)), uintptr(flags))
-	return VImage_Error(_r1), nil
-}
-
-// VImageHistogramSpecification_ARGB8888 specifies the histogram of an 8-bit-per-channel, 4-channel interleaved buffer.
-//
-// It panics if vImageHistogramSpecification_ARGB8888 is unavailable at run time;
-// use [TryVImageHistogramSpecification_ARGB8888] to get an error instead.
-//
-// Introduced in macOS 10.3.
-//
-// See: https://developer.apple.com/documentation/Accelerate/vImageHistogramSpecification_ARGB8888(_:_:_:_:)
-func VImageHistogramSpecification_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, desired_histogram **VImagePixelCount, flags VImage_Flags) VImage_Error {
-	result, callErr := TryVImageHistogramSpecification_ARGB8888(src, dest, desired_histogram, flags)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _vImageHistogramSpecification_ARGBFFFFSymbol uintptr
-var _vImageHistogramSpecification_ARGBFFFFErr error
-
-// TryVImageHistogramSpecification_ARGBFFFF is like [VImageHistogramSpecification_ARGBFFFF] but returns an error
-// instead of panicking if vImageHistogramSpecification_ARGBFFFF is unavailable at run time.
-func TryVImageHistogramSpecification_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, desired_histogram **VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageHistogramSpecification_ARGBFFFFSymbol == 0 {
-		return *new(VImage_Error), symbolCallError("vImageHistogramSpecification_ARGBFFFF", "10.3", _vImageHistogramSpecification_ARGBFFFFErr)
-	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if src != nil {
-		_pinner.Pin(src)
-	}
-	if dest != nil {
-		_pinner.Pin(dest)
-	}
-	if tempBuffer != nil {
-		_pinner.Pin(tempBuffer)
-	}
-	if desired_histogram != nil {
-		_pinner.Pin(desired_histogram)
-	}
-	_args[0] = uintptr(unsafe.Pointer(src))
-	_args[1] = uintptr(unsafe.Pointer(dest))
-	_args[2] = uintptr(tempBuffer)
-	_args[3] = uintptr(unsafe.Pointer(desired_histogram))
-	_args[4] = uintptr(histogram_entries)
-	_args[5] = uintptr(math.Float32bits(float32(minVal)))
-	_args[6] = uintptr(math.Float32bits(float32(maxVal)))
-	_args[7] = uintptr(flags)
-	_r1, _, _ := appleffi.Call(_vImageHistogramSpecification_ARGBFFFFSymbol, 8, &_args, 0x60)
-	return VImage_Error(_r1), nil
-}
-
-// VImageHistogramSpecification_ARGBFFFF specifes the histogram of a 32-bit-per-channel, 4-channel interleaved buffer.
-//
-// It panics if vImageHistogramSpecification_ARGBFFFF is unavailable at run time;
-// use [TryVImageHistogramSpecification_ARGBFFFF] to get an error instead.
-//
-// Introduced in macOS 10.3.
-//
-// See: https://developer.apple.com/documentation/Accelerate/vImageHistogramSpecification_ARGBFFFF(_:_:_:_:_:_:_:_:)
-func VImageHistogramSpecification_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, desired_histogram **VImagePixelCount, histogram_entries uint32, minVal Pixel_F, maxVal Pixel_F, flags VImage_Flags) VImage_Error {
-	result, callErr := TryVImageHistogramSpecification_ARGBFFFF(src, dest, tempBuffer, desired_histogram, histogram_entries, minVal, maxVal, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -40031,17 +39707,16 @@ func VImageInterpolatedLookupTable_PlanarF(src *VImage_Buffer, dest *VImage_Buff
 	return result
 }
 
-var _vImageLookupTable_8to64USymbol uintptr
+var _vImageLookupTable_8to64U func(src *VImage_Buffer, dest *VImage_Buffer, LUT *[256]uint64, flags VImage_Flags) VImage_Error
 var _vImageLookupTable_8to64UErr error
 
 // TryVImageLookupTable_8to64U is like [VImageLookupTable_8to64U] but returns an error
 // instead of panicking if vImageLookupTable_8to64U is unavailable at run time.
-func TryVImageLookupTable_8to64U(src *VImage_Buffer, dest *VImage_Buffer, LUT *uint64, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageLookupTable_8to64USymbol == 0 {
+func TryVImageLookupTable_8to64U(src *VImage_Buffer, dest *VImage_Buffer, LUT *[256]uint64, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageLookupTable_8to64U == nil {
 		return *new(VImage_Error), symbolCallError("vImageLookupTable_8to64U", "10.9", _vImageLookupTable_8to64UErr)
 	}
-	_r1 := appleffi.Call4(_vImageLookupTable_8to64USymbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(LUT)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageLookupTable_8to64U(src, dest, LUT, flags), nil
 }
 
 // VImageLookupTable_8to64U uses a lookup table to transform an 8-bit planar image to a 64-bit planar image.
@@ -40052,7 +39727,7 @@ func TryVImageLookupTable_8to64U(src *VImage_Buffer, dest *VImage_Buffer, LUT *u
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageLookupTable_8to64U(_:_:_:_:)
-func VImageLookupTable_8to64U(src *VImage_Buffer, dest *VImage_Buffer, LUT *uint64, flags VImage_Flags) VImage_Error {
+func VImageLookupTable_8to64U(src *VImage_Buffer, dest *VImage_Buffer, LUT *[256]uint64, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageLookupTable_8to64U(src, dest, LUT, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40060,17 +39735,16 @@ func VImageLookupTable_8to64U(src *VImage_Buffer, dest *VImage_Buffer, LUT *uint
 	return result
 }
 
-var _vImageLookupTable_Planar16Symbol uintptr
+var _vImageLookupTable_Planar16 func(src *VImage_Buffer, dest *VImage_Buffer, table *[65536]Pixel_16U, flags VImage_Flags) VImage_Error
 var _vImageLookupTable_Planar16Err error
 
 // TryVImageLookupTable_Planar16 is like [VImageLookupTable_Planar16] but returns an error
 // instead of panicking if vImageLookupTable_Planar16 is unavailable at run time.
-func TryVImageLookupTable_Planar16(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_16U, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageLookupTable_Planar16Symbol == 0 {
+func TryVImageLookupTable_Planar16(src *VImage_Buffer, dest *VImage_Buffer, table *[65536]Pixel_16U, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageLookupTable_Planar16 == nil {
 		return *new(VImage_Error), symbolCallError("vImageLookupTable_Planar16", "10.9", _vImageLookupTable_Planar16Err)
 	}
-	_r1 := appleffi.Call4(_vImageLookupTable_Planar16Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(table)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageLookupTable_Planar16(src, dest, table, flags), nil
 }
 
 // VImageLookupTable_Planar16 uses a lookup table to transform a 16-bit planar image.
@@ -40081,7 +39755,7 @@ func TryVImageLookupTable_Planar16(src *VImage_Buffer, dest *VImage_Buffer, tabl
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageLookupTable_Planar16(_:_:_:_:)
-func VImageLookupTable_Planar16(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_16U, flags VImage_Flags) VImage_Error {
+func VImageLookupTable_Planar16(src *VImage_Buffer, dest *VImage_Buffer, table *[65536]Pixel_16U, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageLookupTable_Planar16(src, dest, table, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40089,17 +39763,16 @@ func VImageLookupTable_Planar16(src *VImage_Buffer, dest *VImage_Buffer, table *
 	return result
 }
 
-var _vImageLookupTable_Planar8toPlanar128Symbol uintptr
+var _vImageLookupTable_Planar8toPlanar128 func(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_FFFF, flags VImage_Flags) VImage_Error
 var _vImageLookupTable_Planar8toPlanar128Err error
 
 // TryVImageLookupTable_Planar8toPlanar128 is like [VImageLookupTable_Planar8toPlanar128] but returns an error
 // instead of panicking if vImageLookupTable_Planar8toPlanar128 is unavailable at run time.
-func TryVImageLookupTable_Planar8toPlanar128(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageLookupTable_Planar8toPlanar128Symbol == 0 {
+func TryVImageLookupTable_Planar8toPlanar128(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageLookupTable_Planar8toPlanar128 == nil {
 		return *new(VImage_Error), symbolCallError("vImageLookupTable_Planar8toPlanar128", "10.9", _vImageLookupTable_Planar8toPlanar128Err)
 	}
-	_r1 := appleffi.Call4(_vImageLookupTable_Planar8toPlanar128Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(table)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageLookupTable_Planar8toPlanar128(src, dest, table, flags), nil
 }
 
 // VImageLookupTable_Planar8toPlanar128 uses a lookup table to transform an 8-bit planar image to a 32-bit-per-channel, four-channel interleaved image.
@@ -40110,7 +39783,7 @@ func TryVImageLookupTable_Planar8toPlanar128(src *VImage_Buffer, dest *VImage_Bu
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageLookupTable_Planar8toPlanar128(_:_:_:_:)
-func VImageLookupTable_Planar8toPlanar128(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_FFFF, flags VImage_Flags) VImage_Error {
+func VImageLookupTable_Planar8toPlanar128(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_FFFF, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageLookupTable_Planar8toPlanar128(src, dest, table, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40118,17 +39791,16 @@ func VImageLookupTable_Planar8toPlanar128(src *VImage_Buffer, dest *VImage_Buffe
 	return result
 }
 
-var _vImageLookupTable_Planar8toPlanar16Symbol uintptr
+var _vImageLookupTable_Planar8toPlanar16 func(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_16U, flags VImage_Flags) VImage_Error
 var _vImageLookupTable_Planar8toPlanar16Err error
 
 // TryVImageLookupTable_Planar8toPlanar16 is like [VImageLookupTable_Planar8toPlanar16] but returns an error
 // instead of panicking if vImageLookupTable_Planar8toPlanar16 is unavailable at run time.
-func TryVImageLookupTable_Planar8toPlanar16(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_16U, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageLookupTable_Planar8toPlanar16Symbol == 0 {
+func TryVImageLookupTable_Planar8toPlanar16(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_16U, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageLookupTable_Planar8toPlanar16 == nil {
 		return *new(VImage_Error), symbolCallError("vImageLookupTable_Planar8toPlanar16", "10.9", _vImageLookupTable_Planar8toPlanar16Err)
 	}
-	_r1 := appleffi.Call4(_vImageLookupTable_Planar8toPlanar16Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(table)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageLookupTable_Planar8toPlanar16(src, dest, table, flags), nil
 }
 
 // VImageLookupTable_Planar8toPlanar16 uses a lookup table to transform an 8-bit planar image to an unsigned 16-bit planar image.
@@ -40139,7 +39811,7 @@ func TryVImageLookupTable_Planar8toPlanar16(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageLookupTable_Planar8toPlanar16(_:_:_:_:)
-func VImageLookupTable_Planar8toPlanar16(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_16U, flags VImage_Flags) VImage_Error {
+func VImageLookupTable_Planar8toPlanar16(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_16U, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageLookupTable_Planar8toPlanar16(src, dest, table, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40147,17 +39819,16 @@ func VImageLookupTable_Planar8toPlanar16(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageLookupTable_Planar8toPlanar24Symbol uintptr
+var _vImageLookupTable_Planar8toPlanar24 func(src *VImage_Buffer, dest *VImage_Buffer, table *[256]uint32, flags VImage_Flags) VImage_Error
 var _vImageLookupTable_Planar8toPlanar24Err error
 
 // TryVImageLookupTable_Planar8toPlanar24 is like [VImageLookupTable_Planar8toPlanar24] but returns an error
 // instead of panicking if vImageLookupTable_Planar8toPlanar24 is unavailable at run time.
-func TryVImageLookupTable_Planar8toPlanar24(src *VImage_Buffer, dest *VImage_Buffer, table *uint32, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageLookupTable_Planar8toPlanar24Symbol == 0 {
+func TryVImageLookupTable_Planar8toPlanar24(src *VImage_Buffer, dest *VImage_Buffer, table *[256]uint32, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageLookupTable_Planar8toPlanar24 == nil {
 		return *new(VImage_Error), symbolCallError("vImageLookupTable_Planar8toPlanar24", "10.9", _vImageLookupTable_Planar8toPlanar24Err)
 	}
-	_r1 := appleffi.Call4(_vImageLookupTable_Planar8toPlanar24Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(table)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageLookupTable_Planar8toPlanar24(src, dest, table, flags), nil
 }
 
 // VImageLookupTable_Planar8toPlanar24 uses a lookup table to transform an 8-bit planar image to an 8-bit-per-channel, three-channel interleaved image.
@@ -40168,7 +39839,7 @@ func TryVImageLookupTable_Planar8toPlanar24(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageLookupTable_Planar8toPlanar24(_:_:_:_:)
-func VImageLookupTable_Planar8toPlanar24(src *VImage_Buffer, dest *VImage_Buffer, table *uint32, flags VImage_Flags) VImage_Error {
+func VImageLookupTable_Planar8toPlanar24(src *VImage_Buffer, dest *VImage_Buffer, table *[256]uint32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageLookupTable_Planar8toPlanar24(src, dest, table, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40176,17 +39847,16 @@ func VImageLookupTable_Planar8toPlanar24(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageLookupTable_Planar8toPlanar48Symbol uintptr
+var _vImageLookupTable_Planar8toPlanar48 func(src *VImage_Buffer, dest *VImage_Buffer, table *[256]uint64, flags VImage_Flags) VImage_Error
 var _vImageLookupTable_Planar8toPlanar48Err error
 
 // TryVImageLookupTable_Planar8toPlanar48 is like [VImageLookupTable_Planar8toPlanar48] but returns an error
 // instead of panicking if vImageLookupTable_Planar8toPlanar48 is unavailable at run time.
-func TryVImageLookupTable_Planar8toPlanar48(src *VImage_Buffer, dest *VImage_Buffer, table *uint64, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageLookupTable_Planar8toPlanar48Symbol == 0 {
+func TryVImageLookupTable_Planar8toPlanar48(src *VImage_Buffer, dest *VImage_Buffer, table *[256]uint64, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageLookupTable_Planar8toPlanar48 == nil {
 		return *new(VImage_Error), symbolCallError("vImageLookupTable_Planar8toPlanar48", "10.9", _vImageLookupTable_Planar8toPlanar48Err)
 	}
-	_r1 := appleffi.Call4(_vImageLookupTable_Planar8toPlanar48Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(table)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageLookupTable_Planar8toPlanar48(src, dest, table, flags), nil
 }
 
 // VImageLookupTable_Planar8toPlanar48 uses a lookup table to transform an 8-bit planar image to a 16-bit-per-channel, three-channel interleaved image.
@@ -40197,7 +39867,7 @@ func TryVImageLookupTable_Planar8toPlanar48(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageLookupTable_Planar8toPlanar48(_:_:_:_:)
-func VImageLookupTable_Planar8toPlanar48(src *VImage_Buffer, dest *VImage_Buffer, table *uint64, flags VImage_Flags) VImage_Error {
+func VImageLookupTable_Planar8toPlanar48(src *VImage_Buffer, dest *VImage_Buffer, table *[256]uint64, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageLookupTable_Planar8toPlanar48(src, dest, table, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40205,17 +39875,16 @@ func VImageLookupTable_Planar8toPlanar48(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageLookupTable_Planar8toPlanar96Symbol uintptr
+var _vImageLookupTable_Planar8toPlanar96 func(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_FFFF, flags VImage_Flags) VImage_Error
 var _vImageLookupTable_Planar8toPlanar96Err error
 
 // TryVImageLookupTable_Planar8toPlanar96 is like [VImageLookupTable_Planar8toPlanar96] but returns an error
 // instead of panicking if vImageLookupTable_Planar8toPlanar96 is unavailable at run time.
-func TryVImageLookupTable_Planar8toPlanar96(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageLookupTable_Planar8toPlanar96Symbol == 0 {
+func TryVImageLookupTable_Planar8toPlanar96(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageLookupTable_Planar8toPlanar96 == nil {
 		return *new(VImage_Error), symbolCallError("vImageLookupTable_Planar8toPlanar96", "10.9", _vImageLookupTable_Planar8toPlanar96Err)
 	}
-	_r1 := appleffi.Call4(_vImageLookupTable_Planar8toPlanar96Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(table)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageLookupTable_Planar8toPlanar96(src, dest, table, flags), nil
 }
 
 // VImageLookupTable_Planar8toPlanar96 uses a lookup table to transform an 8-bit planar image to a 32-bit-per-channel, three-channel interleaved image.
@@ -40226,7 +39895,7 @@ func TryVImageLookupTable_Planar8toPlanar96(src *VImage_Buffer, dest *VImage_Buf
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageLookupTable_Planar8toPlanar96(_:_:_:_:)
-func VImageLookupTable_Planar8toPlanar96(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_FFFF, flags VImage_Flags) VImage_Error {
+func VImageLookupTable_Planar8toPlanar96(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_FFFF, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageLookupTable_Planar8toPlanar96(src, dest, table, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40234,17 +39903,16 @@ func VImageLookupTable_Planar8toPlanar96(src *VImage_Buffer, dest *VImage_Buffer
 	return result
 }
 
-var _vImageLookupTable_Planar8toPlanarFSymbol uintptr
+var _vImageLookupTable_Planar8toPlanarF func(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_F, flags VImage_Flags) VImage_Error
 var _vImageLookupTable_Planar8toPlanarFErr error
 
 // TryVImageLookupTable_Planar8toPlanarF is like [VImageLookupTable_Planar8toPlanarF] but returns an error
 // instead of panicking if vImageLookupTable_Planar8toPlanarF is unavailable at run time.
-func TryVImageLookupTable_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_F, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageLookupTable_Planar8toPlanarFSymbol == 0 {
+func TryVImageLookupTable_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_F, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageLookupTable_Planar8toPlanarF == nil {
 		return *new(VImage_Error), symbolCallError("vImageLookupTable_Planar8toPlanarF", "10.4", _vImageLookupTable_Planar8toPlanarFErr)
 	}
-	_r1 := appleffi.Call4(_vImageLookupTable_Planar8toPlanarFSymbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(table)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageLookupTable_Planar8toPlanarF(src, dest, table, flags), nil
 }
 
 // VImageLookupTable_Planar8toPlanarF uses a lookup table to transform an 8-bit planar image to a 32-bit planar image.
@@ -40255,7 +39923,7 @@ func TryVImageLookupTable_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageLookupTable_Planar8toPlanarF(_:_:_:_:)
-func VImageLookupTable_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_F, flags VImage_Flags) VImage_Error {
+func VImageLookupTable_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_F, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageLookupTable_Planar8toPlanarF(src, dest, table, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40263,17 +39931,16 @@ func VImageLookupTable_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageLookupTable_PlanarFtoPlanar8Symbol uintptr
+var _vImageLookupTable_PlanarFtoPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, table *[4096]Pixel_8, flags VImage_Flags) VImage_Error
 var _vImageLookupTable_PlanarFtoPlanar8Err error
 
 // TryVImageLookupTable_PlanarFtoPlanar8 is like [VImageLookupTable_PlanarFtoPlanar8] but returns an error
 // instead of panicking if vImageLookupTable_PlanarFtoPlanar8 is unavailable at run time.
-func TryVImageLookupTable_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_8, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageLookupTable_PlanarFtoPlanar8Symbol == 0 {
+func TryVImageLookupTable_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, table *[4096]Pixel_8, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageLookupTable_PlanarFtoPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageLookupTable_PlanarFtoPlanar8", "10.4", _vImageLookupTable_PlanarFtoPlanar8Err)
 	}
-	_r1 := appleffi.Call4(_vImageLookupTable_PlanarFtoPlanar8Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(table)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageLookupTable_PlanarFtoPlanar8(src, dest, table, flags), nil
 }
 
 // VImageLookupTable_PlanarFtoPlanar8 uses a lookup table to transform a 32-bit planar image to an 8-bit planar image.
@@ -40284,7 +39951,7 @@ func TryVImageLookupTable_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageLookupTable_PlanarFtoPlanar8(_:_:_:_:)
-func VImageLookupTable_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_8, flags VImage_Flags) VImage_Error {
+func VImageLookupTable_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, table *[4096]Pixel_8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageLookupTable_PlanarFtoPlanar8(src, dest, table, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40292,17 +39959,16 @@ func VImageLookupTable_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageMatrixMultiply_ARGB8888Symbol uintptr
+var _vImageMatrixMultiply_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, matrix *[16]int16, divisor int32, pre_bias *int16, post_bias *int32, flags VImage_Flags) VImage_Error
 var _vImageMatrixMultiply_ARGB8888Err error
 
 // TryVImageMatrixMultiply_ARGB8888 is like [VImageMatrixMultiply_ARGB8888] but returns an error
 // instead of panicking if vImageMatrixMultiply_ARGB8888 is unavailable at run time.
-func TryVImageMatrixMultiply_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, matrix *int16, divisor int32, pre_bias *int16, post_bias *int32, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageMatrixMultiply_ARGB8888Symbol == 0 {
+func TryVImageMatrixMultiply_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, matrix *[16]int16, divisor int32, pre_bias *int16, post_bias *int32, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageMatrixMultiply_ARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageMatrixMultiply_ARGB8888", "10.4", _vImageMatrixMultiply_ARGB8888Err)
 	}
-	_r1 := appleffi.Call7(_vImageMatrixMultiply_ARGB8888Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(matrix)), uintptr(divisor), uintptr(unsafe.Pointer(pre_bias)), uintptr(unsafe.Pointer(post_bias)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageMatrixMultiply_ARGB8888(src, dest, matrix, divisor, pre_bias, post_bias, flags), nil
 }
 
 // VImageMatrixMultiply_ARGB8888 multiplies each pixel in an interleaved four-channel, 8-bit source image by a matrix to produce an interleaved four-channel, 8-bit destination image.
@@ -40313,7 +39979,7 @@ func TryVImageMatrixMultiply_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, m
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageMatrixMultiply_ARGB8888(_:_:_:_:_:_:_:)
-func VImageMatrixMultiply_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, matrix *int16, divisor int32, pre_bias *int16, post_bias *int32, flags VImage_Flags) VImage_Error {
+func VImageMatrixMultiply_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, matrix *[16]int16, divisor int32, pre_bias *int16, post_bias *int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageMatrixMultiply_ARGB8888(src, dest, matrix, divisor, pre_bias, post_bias, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40321,17 +39987,16 @@ func VImageMatrixMultiply_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, matr
 	return result
 }
 
-var _vImageMatrixMultiply_ARGB8888ToPlanar8Symbol uintptr
+var _vImageMatrixMultiply_ARGB8888ToPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, matrix *[4]int16, divisor int32, pre_bias *[4]int16, post_bias int32, flags VImage_Flags) VImage_Error
 var _vImageMatrixMultiply_ARGB8888ToPlanar8Err error
 
 // TryVImageMatrixMultiply_ARGB8888ToPlanar8 is like [VImageMatrixMultiply_ARGB8888ToPlanar8] but returns an error
 // instead of panicking if vImageMatrixMultiply_ARGB8888ToPlanar8 is unavailable at run time.
-func TryVImageMatrixMultiply_ARGB8888ToPlanar8(src *VImage_Buffer, dest *VImage_Buffer, matrix *int16, divisor int32, pre_bias *int16, post_bias int32, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageMatrixMultiply_ARGB8888ToPlanar8Symbol == 0 {
+func TryVImageMatrixMultiply_ARGB8888ToPlanar8(src *VImage_Buffer, dest *VImage_Buffer, matrix *[4]int16, divisor int32, pre_bias *[4]int16, post_bias int32, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageMatrixMultiply_ARGB8888ToPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageMatrixMultiply_ARGB8888ToPlanar8", "10.11", _vImageMatrixMultiply_ARGB8888ToPlanar8Err)
 	}
-	_r1 := appleffi.Call7(_vImageMatrixMultiply_ARGB8888ToPlanar8Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(matrix)), uintptr(divisor), uintptr(unsafe.Pointer(pre_bias)), uintptr(post_bias), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageMatrixMultiply_ARGB8888ToPlanar8(src, dest, matrix, divisor, pre_bias, post_bias, flags), nil
 }
 
 // VImageMatrixMultiply_ARGB8888ToPlanar8 multiplies each pixel in an interleaved four-channel, 8-bit source image by a matrix to produce a planar 8-bit destination image.
@@ -40342,7 +40007,7 @@ func TryVImageMatrixMultiply_ARGB8888ToPlanar8(src *VImage_Buffer, dest *VImage_
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageMatrixMultiply_ARGB8888ToPlanar8(_:_:_:_:_:_:_:)
-func VImageMatrixMultiply_ARGB8888ToPlanar8(src *VImage_Buffer, dest *VImage_Buffer, matrix *int16, divisor int32, pre_bias *int16, post_bias int32, flags VImage_Flags) VImage_Error {
+func VImageMatrixMultiply_ARGB8888ToPlanar8(src *VImage_Buffer, dest *VImage_Buffer, matrix *[4]int16, divisor int32, pre_bias *[4]int16, post_bias int32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageMatrixMultiply_ARGB8888ToPlanar8(src, dest, matrix, divisor, pre_bias, post_bias, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40350,16 +40015,16 @@ func VImageMatrixMultiply_ARGB8888ToPlanar8(src *VImage_Buffer, dest *VImage_Buf
 	return result
 }
 
-var _vImageMatrixMultiply_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, matrix *float32, pre_bias *float32, post_bias *float32, flags VImage_Flags) VImage_Error
+var _vImageMatrixMultiply_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, matrix *[16]float32, pre_bias *float32, post_bias *float32, flags VImage_Flags) VImage_Error
 var _vImageMatrixMultiply_ARGBFFFFErr error
 
 // TryVImageMatrixMultiply_ARGBFFFF is like [VImageMatrixMultiply_ARGBFFFF] but returns an error
 // instead of panicking if vImageMatrixMultiply_ARGBFFFF is unavailable at run time.
-func TryVImageMatrixMultiply_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, matrix []float32, pre_bias []float32, post_bias []float32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageMatrixMultiply_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, matrix *[16]float32, pre_bias []float32, post_bias []float32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageMatrixMultiply_ARGBFFFF == nil {
 		return *new(VImage_Error), symbolCallError("vImageMatrixMultiply_ARGBFFFF", "10.4", _vImageMatrixMultiply_ARGBFFFFErr)
 	}
-	return _vImageMatrixMultiply_ARGBFFFF(src, dest, unsafe.SliceData(matrix), unsafe.SliceData(pre_bias), unsafe.SliceData(post_bias), flags), nil
+	return _vImageMatrixMultiply_ARGBFFFF(src, dest, matrix, unsafe.SliceData(pre_bias), unsafe.SliceData(post_bias), flags), nil
 }
 
 // VImageMatrixMultiply_ARGBFFFF multiplies each pixel in an interleaved four-channel, 32-bit source image by a matrix to produce an interleaved four-channel, 32-bit destination image.
@@ -40370,7 +40035,7 @@ func TryVImageMatrixMultiply_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, m
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageMatrixMultiply_ARGBFFFF(_:_:_:_:_:_:)
-func VImageMatrixMultiply_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, matrix []float32, pre_bias []float32, post_bias []float32, flags VImage_Flags) VImage_Error {
+func VImageMatrixMultiply_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, matrix *[16]float32, pre_bias []float32, post_bias []float32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageMatrixMultiply_ARGBFFFF(src, dest, matrix, pre_bias, post_bias, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -40378,16 +40043,16 @@ func VImageMatrixMultiply_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, matr
 	return result
 }
 
-var _vImageMatrixMultiply_ARGBFFFFToPlanarF func(src *VImage_Buffer, dest *VImage_Buffer, matrix *float32, pre_bias *float32, post_bias float32, flags VImage_Flags) VImage_Error
+var _vImageMatrixMultiply_ARGBFFFFToPlanarF func(src *VImage_Buffer, dest *VImage_Buffer, matrix *[4]float32, pre_bias *[4]float32, post_bias float32, flags VImage_Flags) VImage_Error
 var _vImageMatrixMultiply_ARGBFFFFToPlanarFErr error
 
 // TryVImageMatrixMultiply_ARGBFFFFToPlanarF is like [VImageMatrixMultiply_ARGBFFFFToPlanarF] but returns an error
 // instead of panicking if vImageMatrixMultiply_ARGBFFFFToPlanarF is unavailable at run time.
-func TryVImageMatrixMultiply_ARGBFFFFToPlanarF(src *VImage_Buffer, dest *VImage_Buffer, matrix []float32, pre_bias []float32, post_bias float32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageMatrixMultiply_ARGBFFFFToPlanarF(src *VImage_Buffer, dest *VImage_Buffer, matrix *[4]float32, pre_bias *[4]float32, post_bias float32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageMatrixMultiply_ARGBFFFFToPlanarF == nil {
 		return *new(VImage_Error), symbolCallError("vImageMatrixMultiply_ARGBFFFFToPlanarF", "10.11", _vImageMatrixMultiply_ARGBFFFFToPlanarFErr)
 	}
-	return _vImageMatrixMultiply_ARGBFFFFToPlanarF(src, dest, unsafe.SliceData(matrix), unsafe.SliceData(pre_bias), post_bias, flags), nil
+	return _vImageMatrixMultiply_ARGBFFFFToPlanarF(src, dest, matrix, pre_bias, post_bias, flags), nil
 }
 
 // VImageMatrixMultiply_ARGBFFFFToPlanarF multiplies each pixel in an interleaved four-channel, 32-bit source image by a matrix to produce a planar 32-bit destination image.
@@ -40398,7 +40063,7 @@ func TryVImageMatrixMultiply_ARGBFFFFToPlanarF(src *VImage_Buffer, dest *VImage_
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageMatrixMultiply_ARGBFFFFToPlanarF(_:_:_:_:_:_:)
-func VImageMatrixMultiply_ARGBFFFFToPlanarF(src *VImage_Buffer, dest *VImage_Buffer, matrix []float32, pre_bias []float32, post_bias float32, flags VImage_Flags) VImage_Error {
+func VImageMatrixMultiply_ARGBFFFFToPlanarF(src *VImage_Buffer, dest *VImage_Buffer, matrix *[4]float32, pre_bias *[4]float32, post_bias float32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageMatrixMultiply_ARGBFFFFToPlanarF(src, dest, matrix, pre_bias, post_bias, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41375,16 +41040,16 @@ func VImagePNGDecompressionFilter(buffer *VImage_Buffer, startScanline VImagePix
 	return result
 }
 
-var _vImagePermuteChannelsWithMaskedInsert_ARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, copyMask uint8, backgroundColor *Pixel_ARGB_16U, flags VImage_Flags) VImage_Error
+var _vImagePermuteChannelsWithMaskedInsert_ARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor *Pixel_ARGB_16U, flags VImage_Flags) VImage_Error
 var _vImagePermuteChannelsWithMaskedInsert_ARGB16UErr error
 
 // TryVImagePermuteChannelsWithMaskedInsert_ARGB16U is like [VImagePermuteChannelsWithMaskedInsert_ARGB16U] but returns an error
 // instead of panicking if vImagePermuteChannelsWithMaskedInsert_ARGB16U is unavailable at run time.
-func TryVImagePermuteChannelsWithMaskedInsert_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_ARGB_16U, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePermuteChannelsWithMaskedInsert_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_ARGB_16U, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePermuteChannelsWithMaskedInsert_ARGB16U == nil {
 		return *new(VImage_Error), symbolCallError("vImagePermuteChannelsWithMaskedInsert_ARGB16U", "10.9", _vImagePermuteChannelsWithMaskedInsert_ARGB16UErr)
 	}
-	return _vImagePermuteChannelsWithMaskedInsert_ARGB16U(src, dest, unsafe.SliceData(permuteMap), copyMask, &backgroundColor, flags), nil
+	return _vImagePermuteChannelsWithMaskedInsert_ARGB16U(src, dest, permuteMap, copyMask, &backgroundColor, flags), nil
 }
 
 // VImagePermuteChannelsWithMaskedInsert_ARGB16U permutes and overwrites the channels of an unsigned 16-bit-per-channel, 4-channel interleaved buffer.
@@ -41395,7 +41060,7 @@ func TryVImagePermuteChannelsWithMaskedInsert_ARGB16U(src *VImage_Buffer, dest *
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePermuteChannelsWithMaskedInsert_ARGB16U(_:_:_:_:_:_:)
-func VImagePermuteChannelsWithMaskedInsert_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_ARGB_16U, flags VImage_Flags) VImage_Error {
+func VImagePermuteChannelsWithMaskedInsert_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_ARGB_16U, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePermuteChannelsWithMaskedInsert_ARGB16U(src, dest, permuteMap, copyMask, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41403,16 +41068,16 @@ func VImagePermuteChannelsWithMaskedInsert_ARGB16U(src *VImage_Buffer, dest *VIm
 	return result
 }
 
-var _vImagePermuteChannelsWithMaskedInsert_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, copyMask uint8, backgroundColor *Pixel_8888, flags VImage_Flags) VImage_Error
+var _vImagePermuteChannelsWithMaskedInsert_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor *Pixel_8888, flags VImage_Flags) VImage_Error
 var _vImagePermuteChannelsWithMaskedInsert_ARGB8888Err error
 
 // TryVImagePermuteChannelsWithMaskedInsert_ARGB8888 is like [VImagePermuteChannelsWithMaskedInsert_ARGB8888] but returns an error
 // instead of panicking if vImagePermuteChannelsWithMaskedInsert_ARGB8888 is unavailable at run time.
-func TryVImagePermuteChannelsWithMaskedInsert_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePermuteChannelsWithMaskedInsert_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePermuteChannelsWithMaskedInsert_ARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePermuteChannelsWithMaskedInsert_ARGB8888", "10.9", _vImagePermuteChannelsWithMaskedInsert_ARGB8888Err)
 	}
-	return _vImagePermuteChannelsWithMaskedInsert_ARGB8888(src, dest, unsafe.SliceData(permuteMap), copyMask, &backgroundColor, flags), nil
+	return _vImagePermuteChannelsWithMaskedInsert_ARGB8888(src, dest, permuteMap, copyMask, &backgroundColor, flags), nil
 }
 
 // VImagePermuteChannelsWithMaskedInsert_ARGB8888 permutes and overwrites the channels of an 8-bit-per-channel, 4-channel interleaved buffer.
@@ -41423,7 +41088,7 @@ func TryVImagePermuteChannelsWithMaskedInsert_ARGB8888(src *VImage_Buffer, dest 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePermuteChannelsWithMaskedInsert_ARGB8888(_:_:_:_:_:_:)
-func VImagePermuteChannelsWithMaskedInsert_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) VImage_Error {
+func VImagePermuteChannelsWithMaskedInsert_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_8888, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePermuteChannelsWithMaskedInsert_ARGB8888(src, dest, permuteMap, copyMask, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41431,16 +41096,16 @@ func VImagePermuteChannelsWithMaskedInsert_ARGB8888(src *VImage_Buffer, dest *VI
 	return result
 }
 
-var _vImagePermuteChannelsWithMaskedInsert_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, copyMask uint8, backgroundColor *Pixel_FFFF, flags VImage_Flags) VImage_Error
+var _vImagePermuteChannelsWithMaskedInsert_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor *Pixel_FFFF, flags VImage_Flags) VImage_Error
 var _vImagePermuteChannelsWithMaskedInsert_ARGBFFFFErr error
 
 // TryVImagePermuteChannelsWithMaskedInsert_ARGBFFFF is like [VImagePermuteChannelsWithMaskedInsert_ARGBFFFF] but returns an error
 // instead of panicking if vImagePermuteChannelsWithMaskedInsert_ARGBFFFF is unavailable at run time.
-func TryVImagePermuteChannelsWithMaskedInsert_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePermuteChannelsWithMaskedInsert_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePermuteChannelsWithMaskedInsert_ARGBFFFF == nil {
 		return *new(VImage_Error), symbolCallError("vImagePermuteChannelsWithMaskedInsert_ARGBFFFF", "10.9", _vImagePermuteChannelsWithMaskedInsert_ARGBFFFFErr)
 	}
-	return _vImagePermuteChannelsWithMaskedInsert_ARGBFFFF(src, dest, unsafe.SliceData(permuteMap), copyMask, &backgroundColor, flags), nil
+	return _vImagePermuteChannelsWithMaskedInsert_ARGBFFFF(src, dest, permuteMap, copyMask, &backgroundColor, flags), nil
 }
 
 // VImagePermuteChannelsWithMaskedInsert_ARGBFFFF permutes and overwrites the channels of a floating-point 32-bit-per-channel, 4-channel interleaved buffer.
@@ -41451,7 +41116,7 @@ func TryVImagePermuteChannelsWithMaskedInsert_ARGBFFFF(src *VImage_Buffer, dest 
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePermuteChannelsWithMaskedInsert_ARGBFFFF(_:_:_:_:_:_:)
-func VImagePermuteChannelsWithMaskedInsert_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, copyMask uint8, backgroundColor Pixel_FFFF, flags VImage_Flags) VImage_Error {
+func VImagePermuteChannelsWithMaskedInsert_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, copyMask uint8, backgroundColor Pixel_FFFF, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePermuteChannelsWithMaskedInsert_ARGBFFFF(src, dest, permuteMap, copyMask, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41459,16 +41124,16 @@ func VImagePermuteChannelsWithMaskedInsert_ARGBFFFF(src *VImage_Buffer, dest *VI
 	return result
 }
 
-var _vImagePermuteChannels_ARGB16F func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImagePermuteChannels_ARGB16F func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImagePermuteChannels_ARGB16FErr error
 
 // TryVImagePermuteChannels_ARGB16F is like [VImagePermuteChannels_ARGB16F] but returns an error
 // instead of panicking if vImagePermuteChannels_ARGB16F is unavailable at run time.
-func TryVImagePermuteChannels_ARGB16F(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePermuteChannels_ARGB16F(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePermuteChannels_ARGB16F == nil {
 		return *new(VImage_Error), symbolCallError("vImagePermuteChannels_ARGB16F", "13.0", _vImagePermuteChannels_ARGB16FErr)
 	}
-	return _vImagePermuteChannels_ARGB16F(src, dest, unsafe.SliceData(permuteMap), flags), nil
+	return _vImagePermuteChannels_ARGB16F(src, dest, permuteMap, flags), nil
 }
 
 // VImagePermuteChannels_ARGB16F permutes the channels of a floating-point 16-bit-per-channel, 4-channel interleaved buffer.
@@ -41479,7 +41144,7 @@ func TryVImagePermuteChannels_ARGB16F(src *VImage_Buffer, dest *VImage_Buffer, p
 // Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePermuteChannels_ARGB16F(_:_:_:_:)
-func VImagePermuteChannels_ARGB16F(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImagePermuteChannels_ARGB16F(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePermuteChannels_ARGB16F(src, dest, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41487,16 +41152,16 @@ func VImagePermuteChannels_ARGB16F(src *VImage_Buffer, dest *VImage_Buffer, perm
 	return result
 }
 
-var _vImagePermuteChannels_ARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImagePermuteChannels_ARGB16U func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImagePermuteChannels_ARGB16UErr error
 
 // TryVImagePermuteChannels_ARGB16U is like [VImagePermuteChannels_ARGB16U] but returns an error
 // instead of panicking if vImagePermuteChannels_ARGB16U is unavailable at run time.
-func TryVImagePermuteChannels_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePermuteChannels_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePermuteChannels_ARGB16U == nil {
 		return *new(VImage_Error), symbolCallError("vImagePermuteChannels_ARGB16U", "10.9", _vImagePermuteChannels_ARGB16UErr)
 	}
-	return _vImagePermuteChannels_ARGB16U(src, dest, unsafe.SliceData(permuteMap), flags), nil
+	return _vImagePermuteChannels_ARGB16U(src, dest, permuteMap, flags), nil
 }
 
 // VImagePermuteChannels_ARGB16U permutes the channels of an unsigned 16-bit-per-channel, 4-channel interleaved buffer.
@@ -41507,7 +41172,7 @@ func TryVImagePermuteChannels_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, p
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePermuteChannels_ARGB16U(_:_:_:_:)
-func VImagePermuteChannels_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImagePermuteChannels_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePermuteChannels_ARGB16U(src, dest, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41515,16 +41180,16 @@ func VImagePermuteChannels_ARGB16U(src *VImage_Buffer, dest *VImage_Buffer, perm
 	return result
 }
 
-var _vImagePermuteChannels_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImagePermuteChannels_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImagePermuteChannels_ARGB8888Err error
 
 // TryVImagePermuteChannels_ARGB8888 is like [VImagePermuteChannels_ARGB8888] but returns an error
 // instead of panicking if vImagePermuteChannels_ARGB8888 is unavailable at run time.
-func TryVImagePermuteChannels_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePermuteChannels_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePermuteChannels_ARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePermuteChannels_ARGB8888", "10.4", _vImagePermuteChannels_ARGB8888Err)
 	}
-	return _vImagePermuteChannels_ARGB8888(src, dest, unsafe.SliceData(permuteMap), flags), nil
+	return _vImagePermuteChannels_ARGB8888(src, dest, permuteMap, flags), nil
 }
 
 // VImagePermuteChannels_ARGB8888 permutes the channels of an 8-bit-per-channel, 4-channel interleaved buffer.
@@ -41535,7 +41200,7 @@ func TryVImagePermuteChannels_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePermuteChannels_ARGB8888(_:_:_:_:)
-func VImagePermuteChannels_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImagePermuteChannels_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePermuteChannels_ARGB8888(src, dest, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41543,16 +41208,16 @@ func VImagePermuteChannels_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, per
 	return result
 }
 
-var _vImagePermuteChannels_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImagePermuteChannels_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error
 var _vImagePermuteChannels_ARGBFFFFErr error
 
 // TryVImagePermuteChannels_ARGBFFFF is like [VImagePermuteChannels_ARGBFFFF] but returns an error
 // instead of panicking if vImagePermuteChannels_ARGBFFFF is unavailable at run time.
-func TryVImagePermuteChannels_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePermuteChannels_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePermuteChannels_ARGBFFFF == nil {
 		return *new(VImage_Error), symbolCallError("vImagePermuteChannels_ARGBFFFF", "10.4", _vImagePermuteChannels_ARGBFFFFErr)
 	}
-	return _vImagePermuteChannels_ARGBFFFF(src, dest, unsafe.SliceData(permuteMap), flags), nil
+	return _vImagePermuteChannels_ARGBFFFF(src, dest, permuteMap, flags), nil
 }
 
 // VImagePermuteChannels_ARGBFFFF permutes the channels of a floating-point 32-bit-per-channel, 4-channel interleaved buffer.
@@ -41563,7 +41228,7 @@ func TryVImagePermuteChannels_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, 
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePermuteChannels_ARGBFFFF(_:_:_:_:)
-func VImagePermuteChannels_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImagePermuteChannels_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePermuteChannels_ARGBFFFF(src, dest, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41571,16 +41236,16 @@ func VImagePermuteChannels_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, per
 	return result
 }
 
-var _vImagePermuteChannels_RGB888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, flags VImage_Flags) VImage_Error
+var _vImagePermuteChannels_RGB888 func(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[3]uint8, flags VImage_Flags) VImage_Error
 var _vImagePermuteChannels_RGB888Err error
 
 // TryVImagePermuteChannels_RGB888 is like [VImagePermuteChannels_RGB888] but returns an error
 // instead of panicking if vImagePermuteChannels_RGB888 is unavailable at run time.
-func TryVImagePermuteChannels_RGB888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePermuteChannels_RGB888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[3]uint8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePermuteChannels_RGB888 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePermuteChannels_RGB888", "10.10", _vImagePermuteChannels_RGB888Err)
 	}
-	return _vImagePermuteChannels_RGB888(src, dest, unsafe.SliceData(permuteMap), flags), nil
+	return _vImagePermuteChannels_RGB888(src, dest, permuteMap, flags), nil
 }
 
 // VImagePermuteChannels_RGB888 permutes the channels of an 8-bit-per-channel, 3-channel interleaved buffer.
@@ -41591,7 +41256,7 @@ func TryVImagePermuteChannels_RGB888(src *VImage_Buffer, dest *VImage_Buffer, pe
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePermuteChannels_RGB888(_:_:_:_:)
-func VImagePermuteChannels_RGB888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, flags VImage_Flags) VImage_Error {
+func VImagePermuteChannels_RGB888(src *VImage_Buffer, dest *VImage_Buffer, permuteMap *[3]uint8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePermuteChannels_RGB888(src, dest, permuteMap, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41770,16 +41435,16 @@ func VImagePerspectiveWarp_Planar8(src *VImage_Buffer, dest *VImage_Buffer, temp
 	return result
 }
 
-var _vImagePiecewiseGamma_Planar16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *float32, gamma float32, linearCoeffs *float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error
+var _vImagePiecewiseGamma_Planar16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error
 var _vImagePiecewiseGamma_Planar16Q12Err error
 
 // TryVImagePiecewiseGamma_Planar16Q12 is like [VImagePiecewiseGamma_Planar16Q12] but returns an error
 // instead of panicking if vImagePiecewiseGamma_Planar16Q12 is unavailable at run time.
-func TryVImagePiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_16S, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_16S, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewiseGamma_Planar16Q12 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewiseGamma_Planar16Q12", "10.9", _vImagePiecewiseGamma_Planar16Q12Err)
 	}
-	return _vImagePiecewiseGamma_Planar16Q12(src, dest, unsafe.SliceData(exponentialCoeffs), gamma, unsafe.SliceData(linearCoeffs), boundary, flags), nil
+	return _vImagePiecewiseGamma_Planar16Q12(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags), nil
 }
 
 // VImagePiecewiseGamma_Planar16Q12 applies a piecewise gamma function to transform a 16Q12 planar image.
@@ -41790,7 +41455,7 @@ func TryVImagePiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewiseGamma_Planar16Q12(_:_:_:_:_:_:_:)
-func VImagePiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error {
+func VImagePiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewiseGamma_Planar16Q12(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41798,16 +41463,16 @@ func VImagePiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer, e
 	return result
 }
 
-var _vImagePiecewiseGamma_Planar16Q12toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *float32, gamma float32, linearCoeffs *float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error
+var _vImagePiecewiseGamma_Planar16Q12toPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error
 var _vImagePiecewiseGamma_Planar16Q12toPlanar8Err error
 
 // TryVImagePiecewiseGamma_Planar16Q12toPlanar8 is like [VImagePiecewiseGamma_Planar16Q12toPlanar8] but returns an error
 // instead of panicking if vImagePiecewiseGamma_Planar16Q12toPlanar8 is unavailable at run time.
-func TryVImagePiecewiseGamma_Planar16Q12toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_16S, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewiseGamma_Planar16Q12toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_16S, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewiseGamma_Planar16Q12toPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewiseGamma_Planar16Q12toPlanar8", "10.9", _vImagePiecewiseGamma_Planar16Q12toPlanar8Err)
 	}
-	return _vImagePiecewiseGamma_Planar16Q12toPlanar8(src, dest, unsafe.SliceData(exponentialCoeffs), gamma, unsafe.SliceData(linearCoeffs), boundary, flags), nil
+	return _vImagePiecewiseGamma_Planar16Q12toPlanar8(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags), nil
 }
 
 // VImagePiecewiseGamma_Planar16Q12toPlanar8 applies a piecewise gamma function to transform a 16Q12 planar image to an 8-bit planar image.
@@ -41818,7 +41483,7 @@ func TryVImagePiecewiseGamma_Planar16Q12toPlanar8(src *VImage_Buffer, dest *VIma
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewiseGamma_Planar16Q12toPlanar8(_:_:_:_:_:_:_:)
-func VImagePiecewiseGamma_Planar16Q12toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error {
+func VImagePiecewiseGamma_Planar16Q12toPlanar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewiseGamma_Planar16Q12toPlanar8(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41826,16 +41491,16 @@ func VImagePiecewiseGamma_Planar16Q12toPlanar8(src *VImage_Buffer, dest *VImage_
 	return result
 }
 
-var _vImagePiecewiseGamma_Planar8 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *float32, gamma float32, linearCoeffs *float32, boundary Pixel_8, flags VImage_Flags) VImage_Error
+var _vImagePiecewiseGamma_Planar8 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_8, flags VImage_Flags) VImage_Error
 var _vImagePiecewiseGamma_Planar8Err error
 
 // TryVImagePiecewiseGamma_Planar8 is like [VImagePiecewiseGamma_Planar8] but returns an error
 // instead of panicking if vImagePiecewiseGamma_Planar8 is unavailable at run time.
-func TryVImagePiecewiseGamma_Planar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewiseGamma_Planar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewiseGamma_Planar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewiseGamma_Planar8", "10.9", _vImagePiecewiseGamma_Planar8Err)
 	}
-	return _vImagePiecewiseGamma_Planar8(src, dest, unsafe.SliceData(exponentialCoeffs), gamma, unsafe.SliceData(linearCoeffs), boundary, flags), nil
+	return _vImagePiecewiseGamma_Planar8(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags), nil
 }
 
 // VImagePiecewiseGamma_Planar8 applies a piecewise gamma function to transform an 8-bit planar image.
@@ -41846,7 +41511,7 @@ func TryVImagePiecewiseGamma_Planar8(src *VImage_Buffer, dest *VImage_Buffer, ex
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewiseGamma_Planar8(_:_:_:_:_:_:_:)
-func VImagePiecewiseGamma_Planar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_8, flags VImage_Flags) VImage_Error {
+func VImagePiecewiseGamma_Planar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewiseGamma_Planar8(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41854,16 +41519,16 @@ func VImagePiecewiseGamma_Planar8(src *VImage_Buffer, dest *VImage_Buffer, expon
 	return result
 }
 
-var _vImagePiecewiseGamma_Planar8toPlanar16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *float32, gamma float32, linearCoeffs *float32, boundary Pixel_8, flags VImage_Flags) VImage_Error
+var _vImagePiecewiseGamma_Planar8toPlanar16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_8, flags VImage_Flags) VImage_Error
 var _vImagePiecewiseGamma_Planar8toPlanar16Q12Err error
 
 // TryVImagePiecewiseGamma_Planar8toPlanar16Q12 is like [VImagePiecewiseGamma_Planar8toPlanar16Q12] but returns an error
 // instead of panicking if vImagePiecewiseGamma_Planar8toPlanar16Q12 is unavailable at run time.
-func TryVImagePiecewiseGamma_Planar8toPlanar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewiseGamma_Planar8toPlanar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewiseGamma_Planar8toPlanar16Q12 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewiseGamma_Planar8toPlanar16Q12", "10.9", _vImagePiecewiseGamma_Planar8toPlanar16Q12Err)
 	}
-	return _vImagePiecewiseGamma_Planar8toPlanar16Q12(src, dest, unsafe.SliceData(exponentialCoeffs), gamma, unsafe.SliceData(linearCoeffs), boundary, flags), nil
+	return _vImagePiecewiseGamma_Planar8toPlanar16Q12(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags), nil
 }
 
 // VImagePiecewiseGamma_Planar8toPlanar16Q12 applies a piecewise gamma function to transform an 8-bit planar image to a 16Q12 planar image.
@@ -41874,7 +41539,7 @@ func TryVImagePiecewiseGamma_Planar8toPlanar16Q12(src *VImage_Buffer, dest *VIma
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewiseGamma_Planar8toPlanar16Q12(_:_:_:_:_:_:_:)
-func VImagePiecewiseGamma_Planar8toPlanar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_8, flags VImage_Flags) VImage_Error {
+func VImagePiecewiseGamma_Planar8toPlanar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewiseGamma_Planar8toPlanar16Q12(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41882,16 +41547,16 @@ func VImagePiecewiseGamma_Planar8toPlanar16Q12(src *VImage_Buffer, dest *VImage_
 	return result
 }
 
-var _vImagePiecewiseGamma_Planar8toPlanarF func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *float32, gamma float32, linearCoeffs *float32, boundary Pixel_8, flags VImage_Flags) VImage_Error
+var _vImagePiecewiseGamma_Planar8toPlanarF func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_8, flags VImage_Flags) VImage_Error
 var _vImagePiecewiseGamma_Planar8toPlanarFErr error
 
 // TryVImagePiecewiseGamma_Planar8toPlanarF is like [VImagePiecewiseGamma_Planar8toPlanarF] but returns an error
 // instead of panicking if vImagePiecewiseGamma_Planar8toPlanarF is unavailable at run time.
-func TryVImagePiecewiseGamma_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_8, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewiseGamma_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_8, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewiseGamma_Planar8toPlanarF == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewiseGamma_Planar8toPlanarF", "10.9", _vImagePiecewiseGamma_Planar8toPlanarFErr)
 	}
-	return _vImagePiecewiseGamma_Planar8toPlanarF(src, dest, unsafe.SliceData(exponentialCoeffs), gamma, unsafe.SliceData(linearCoeffs), boundary, flags), nil
+	return _vImagePiecewiseGamma_Planar8toPlanarF(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags), nil
 }
 
 // VImagePiecewiseGamma_Planar8toPlanarF applies a piecewise gamma function to transform an 8-bit planar image to a 32-bit planar image.
@@ -41902,7 +41567,7 @@ func TryVImagePiecewiseGamma_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_B
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewiseGamma_Planar8toPlanarF(_:_:_:_:_:_:_:)
-func VImagePiecewiseGamma_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_8, flags VImage_Flags) VImage_Error {
+func VImagePiecewiseGamma_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewiseGamma_Planar8toPlanarF(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41910,16 +41575,16 @@ func VImagePiecewiseGamma_Planar8toPlanarF(src *VImage_Buffer, dest *VImage_Buff
 	return result
 }
 
-var _vImagePiecewiseGamma_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *float32, gamma float32, linearCoeffs *float32, boundary float32, flags VImage_Flags) VImage_Error
+var _vImagePiecewiseGamma_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary float32, flags VImage_Flags) VImage_Error
 var _vImagePiecewiseGamma_PlanarFErr error
 
 // TryVImagePiecewiseGamma_PlanarF is like [VImagePiecewiseGamma_PlanarF] but returns an error
 // instead of panicking if vImagePiecewiseGamma_PlanarF is unavailable at run time.
-func TryVImagePiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary float32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary float32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewiseGamma_PlanarF == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewiseGamma_PlanarF", "10.9", _vImagePiecewiseGamma_PlanarFErr)
 	}
-	return _vImagePiecewiseGamma_PlanarF(src, dest, unsafe.SliceData(exponentialCoeffs), gamma, unsafe.SliceData(linearCoeffs), boundary, flags), nil
+	return _vImagePiecewiseGamma_PlanarF(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags), nil
 }
 
 // VImagePiecewiseGamma_PlanarF applies a piecewise gamma function to transform a 32-bit planar image.
@@ -41930,7 +41595,7 @@ func TryVImagePiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, ex
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewiseGamma_PlanarF(_:_:_:_:_:_:_:)
-func VImagePiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary float32, flags VImage_Flags) VImage_Error {
+func VImagePiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary float32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewiseGamma_PlanarF(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -41938,16 +41603,16 @@ func VImagePiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, expon
 	return result
 }
 
-var _vImagePiecewiseGamma_PlanarFtoPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *float32, gamma float32, linearCoeffs *float32, boundary float32, flags VImage_Flags) VImage_Error
+var _vImagePiecewiseGamma_PlanarFtoPlanar8 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary float32, flags VImage_Flags) VImage_Error
 var _vImagePiecewiseGamma_PlanarFtoPlanar8Err error
 
 // TryVImagePiecewiseGamma_PlanarFtoPlanar8 is like [VImagePiecewiseGamma_PlanarFtoPlanar8] but returns an error
 // instead of panicking if vImagePiecewiseGamma_PlanarFtoPlanar8 is unavailable at run time.
-func TryVImagePiecewiseGamma_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary float32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePiecewiseGamma_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary float32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePiecewiseGamma_PlanarFtoPlanar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePiecewiseGamma_PlanarFtoPlanar8", "10.9", _vImagePiecewiseGamma_PlanarFtoPlanar8Err)
 	}
-	return _vImagePiecewiseGamma_PlanarFtoPlanar8(src, dest, unsafe.SliceData(exponentialCoeffs), gamma, unsafe.SliceData(linearCoeffs), boundary, flags), nil
+	return _vImagePiecewiseGamma_PlanarFtoPlanar8(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags), nil
 }
 
 // VImagePiecewiseGamma_PlanarFtoPlanar8 applies a piecewise gamma function to transform a 32-bit planar image to an 8-bit planar image.
@@ -41958,7 +41623,7 @@ func TryVImagePiecewiseGamma_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_B
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePiecewiseGamma_PlanarFtoPlanar8(_:_:_:_:_:_:_:)
-func VImagePiecewiseGamma_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary float32, flags VImage_Flags) VImage_Error {
+func VImagePiecewiseGamma_PlanarFtoPlanar8(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary float32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePiecewiseGamma_PlanarFtoPlanar8(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -42194,16 +41859,16 @@ func VImagePremultipliedAlphaBlendScreen_RGBA8888(srcTop *VImage_Buffer, srcBott
 	return result
 }
 
-var _vImagePremultipliedAlphaBlendWithPermute_ARGB8888 func(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, makeDestAlphaOpaque bool, flags VImage_Flags) VImage_Error
+var _vImagePremultipliedAlphaBlendWithPermute_ARGB8888 func(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, makeDestAlphaOpaque bool, flags VImage_Flags) VImage_Error
 var _vImagePremultipliedAlphaBlendWithPermute_ARGB8888Err error
 
 // TryVImagePremultipliedAlphaBlendWithPermute_ARGB8888 is like [VImagePremultipliedAlphaBlendWithPermute_ARGB8888] but returns an error
 // instead of panicking if vImagePremultipliedAlphaBlendWithPermute_ARGB8888 is unavailable at run time.
-func TryVImagePremultipliedAlphaBlendWithPermute_ARGB8888(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, makeDestAlphaOpaque bool, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePremultipliedAlphaBlendWithPermute_ARGB8888(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, makeDestAlphaOpaque bool, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePremultipliedAlphaBlendWithPermute_ARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePremultipliedAlphaBlendWithPermute_ARGB8888", "10.9", _vImagePremultipliedAlphaBlendWithPermute_ARGB8888Err)
 	}
-	return _vImagePremultipliedAlphaBlendWithPermute_ARGB8888(srcTop, srcBottom, dest, unsafe.SliceData(permuteMap), makeDestAlphaOpaque, flags), nil
+	return _vImagePremultipliedAlphaBlendWithPermute_ARGB8888(srcTop, srcBottom, dest, permuteMap, makeDestAlphaOpaque, flags), nil
 }
 
 // VImagePremultipliedAlphaBlendWithPermute_ARGB8888 permutes the top 8-bit, 4-channel premultiplied buffer, and composites with the bottom buffer.
@@ -42214,7 +41879,7 @@ func TryVImagePremultipliedAlphaBlendWithPermute_ARGB8888(srcTop *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePremultipliedAlphaBlendWithPermute_ARGB8888(_:_:_:_:_:_:)
-func VImagePremultipliedAlphaBlendWithPermute_ARGB8888(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, makeDestAlphaOpaque bool, flags VImage_Flags) VImage_Error {
+func VImagePremultipliedAlphaBlendWithPermute_ARGB8888(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, makeDestAlphaOpaque bool, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePremultipliedAlphaBlendWithPermute_ARGB8888(srcTop, srcBottom, dest, permuteMap, makeDestAlphaOpaque, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -42222,16 +41887,16 @@ func VImagePremultipliedAlphaBlendWithPermute_ARGB8888(srcTop *VImage_Buffer, sr
 	return result
 }
 
-var _vImagePremultipliedAlphaBlendWithPermute_RGBA8888 func(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap *byte, makeDestAlphaOpaque bool, flags VImage_Flags) VImage_Error
+var _vImagePremultipliedAlphaBlendWithPermute_RGBA8888 func(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, makeDestAlphaOpaque bool, flags VImage_Flags) VImage_Error
 var _vImagePremultipliedAlphaBlendWithPermute_RGBA8888Err error
 
 // TryVImagePremultipliedAlphaBlendWithPermute_RGBA8888 is like [VImagePremultipliedAlphaBlendWithPermute_RGBA8888] but returns an error
 // instead of panicking if vImagePremultipliedAlphaBlendWithPermute_RGBA8888 is unavailable at run time.
-func TryVImagePremultipliedAlphaBlendWithPermute_RGBA8888(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, makeDestAlphaOpaque bool, flags VImage_Flags) (VImage_Error, error) {
+func TryVImagePremultipliedAlphaBlendWithPermute_RGBA8888(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, makeDestAlphaOpaque bool, flags VImage_Flags) (VImage_Error, error) {
 	if _vImagePremultipliedAlphaBlendWithPermute_RGBA8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImagePremultipliedAlphaBlendWithPermute_RGBA8888", "10.9", _vImagePremultipliedAlphaBlendWithPermute_RGBA8888Err)
 	}
-	return _vImagePremultipliedAlphaBlendWithPermute_RGBA8888(srcTop, srcBottom, dest, unsafe.SliceData(permuteMap), makeDestAlphaOpaque, flags), nil
+	return _vImagePremultipliedAlphaBlendWithPermute_RGBA8888(srcTop, srcBottom, dest, permuteMap, makeDestAlphaOpaque, flags), nil
 }
 
 // VImagePremultipliedAlphaBlendWithPermute_RGBA8888 permutes the top 8-bit, 4-channel premultiplied buffer, and composites with the bottom buffer.
@@ -42242,7 +41907,7 @@ func TryVImagePremultipliedAlphaBlendWithPermute_RGBA8888(srcTop *VImage_Buffer,
 // Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImagePremultipliedAlphaBlendWithPermute_RGBA8888(_:_:_:_:_:_:)
-func VImagePremultipliedAlphaBlendWithPermute_RGBA8888(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap []byte, makeDestAlphaOpaque bool, flags VImage_Flags) VImage_Error {
+func VImagePremultipliedAlphaBlendWithPermute_RGBA8888(srcTop *VImage_Buffer, srcBottom *VImage_Buffer, dest *VImage_Buffer, permuteMap *[4]uint8, makeDestAlphaOpaque bool, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImagePremultipliedAlphaBlendWithPermute_RGBA8888(srcTop, srcBottom, dest, permuteMap, makeDestAlphaOpaque, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -44283,16 +43948,16 @@ func VImageSepConvolve_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, tempBuff
 	return result
 }
 
-var _vImageSymmetricPiecewiseGamma_Planar16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *float32, gamma float32, linearCoeffs *float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error
+var _vImageSymmetricPiecewiseGamma_Planar16Q12 func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error
 var _vImageSymmetricPiecewiseGamma_Planar16Q12Err error
 
 // TryVImageSymmetricPiecewiseGamma_Planar16Q12 is like [VImageSymmetricPiecewiseGamma_Planar16Q12] but returns an error
 // instead of panicking if vImageSymmetricPiecewiseGamma_Planar16Q12 is unavailable at run time.
-func TryVImageSymmetricPiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_16S, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageSymmetricPiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_16S, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageSymmetricPiecewiseGamma_Planar16Q12 == nil {
 		return *new(VImage_Error), symbolCallError("vImageSymmetricPiecewiseGamma_Planar16Q12", "10.12", _vImageSymmetricPiecewiseGamma_Planar16Q12Err)
 	}
-	return _vImageSymmetricPiecewiseGamma_Planar16Q12(src, dest, unsafe.SliceData(exponentialCoeffs), gamma, unsafe.SliceData(linearCoeffs), boundary, flags), nil
+	return _vImageSymmetricPiecewiseGamma_Planar16Q12(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags), nil
 }
 
 // VImageSymmetricPiecewiseGamma_Planar16Q12 applies a symmetric piecewise gamma function to transform a 16Q12 planar image to an 8-bit planar image.
@@ -44303,7 +43968,7 @@ func TryVImageSymmetricPiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VIma
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageSymmetricPiecewiseGamma_Planar16Q12(_:_:_:_:_:_:_:)
-func VImageSymmetricPiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error {
+func VImageSymmetricPiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary Pixel_16S, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageSymmetricPiecewiseGamma_Planar16Q12(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -44311,16 +43976,16 @@ func VImageSymmetricPiecewiseGamma_Planar16Q12(src *VImage_Buffer, dest *VImage_
 	return result
 }
 
-var _vImageSymmetricPiecewiseGamma_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *float32, gamma float32, linearCoeffs *float32, boundary float32, flags VImage_Flags) VImage_Error
+var _vImageSymmetricPiecewiseGamma_PlanarF func(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary float32, flags VImage_Flags) VImage_Error
 var _vImageSymmetricPiecewiseGamma_PlanarFErr error
 
 // TryVImageSymmetricPiecewiseGamma_PlanarF is like [VImageSymmetricPiecewiseGamma_PlanarF] but returns an error
 // instead of panicking if vImageSymmetricPiecewiseGamma_PlanarF is unavailable at run time.
-func TryVImageSymmetricPiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary float32, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageSymmetricPiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary float32, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageSymmetricPiecewiseGamma_PlanarF == nil {
 		return *new(VImage_Error), symbolCallError("vImageSymmetricPiecewiseGamma_PlanarF", "10.12", _vImageSymmetricPiecewiseGamma_PlanarFErr)
 	}
-	return _vImageSymmetricPiecewiseGamma_PlanarF(src, dest, unsafe.SliceData(exponentialCoeffs), gamma, unsafe.SliceData(linearCoeffs), boundary, flags), nil
+	return _vImageSymmetricPiecewiseGamma_PlanarF(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags), nil
 }
 
 // VImageSymmetricPiecewiseGamma_PlanarF applies a symmetric piecewise gamma function to transform a 32-bit planar image.
@@ -44331,7 +43996,7 @@ func TryVImageSymmetricPiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_B
 // Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageSymmetricPiecewiseGamma_PlanarF(_:_:_:_:_:_:_:)
-func VImageSymmetricPiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs []float32, gamma float32, linearCoeffs []float32, boundary float32, flags VImage_Flags) VImage_Error {
+func VImageSymmetricPiecewiseGamma_PlanarF(src *VImage_Buffer, dest *VImage_Buffer, exponentialCoeffs *[3]float32, gamma float32, linearCoeffs *[2]float32, boundary float32, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageSymmetricPiecewiseGamma_PlanarF(src, dest, exponentialCoeffs, gamma, linearCoeffs, boundary, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -44367,17 +44032,16 @@ func VImageSymmetricPiecewisePolynomial_PlanarF(src *VImage_Buffer, dest *VImage
 	return result
 }
 
-var _vImageTableLookUp_ARGB8888Symbol uintptr
+var _vImageTableLookUp_ARGB8888 func(src *VImage_Buffer, dest *VImage_Buffer, alphaTable *[256]Pixel_8, redTable *[256]Pixel_8, greenTable *[256]Pixel_8, blueTable *[256]Pixel_8, flags VImage_Flags) VImage_Error
 var _vImageTableLookUp_ARGB8888Err error
 
 // TryVImageTableLookUp_ARGB8888 is like [VImageTableLookUp_ARGB8888] but returns an error
 // instead of panicking if vImageTableLookUp_ARGB8888 is unavailable at run time.
-func TryVImageTableLookUp_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, alphaTable *Pixel_8, redTable *Pixel_8, greenTable *Pixel_8, blueTable *Pixel_8, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageTableLookUp_ARGB8888Symbol == 0 {
+func TryVImageTableLookUp_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, alphaTable *[256]Pixel_8, redTable *[256]Pixel_8, greenTable *[256]Pixel_8, blueTable *[256]Pixel_8, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageTableLookUp_ARGB8888 == nil {
 		return *new(VImage_Error), symbolCallError("vImageTableLookUp_ARGB8888", "10.3", _vImageTableLookUp_ARGB8888Err)
 	}
-	_r1 := appleffi.Call7(_vImageTableLookUp_ARGB8888Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(alphaTable)), uintptr(unsafe.Pointer(redTable)), uintptr(unsafe.Pointer(greenTable)), uintptr(unsafe.Pointer(blueTable)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageTableLookUp_ARGB8888(src, dest, alphaTable, redTable, greenTable, blueTable, flags), nil
 }
 
 // VImageTableLookUp_ARGB8888 uses a lookup table to transform an interleaved, four-channel 8-bit planar image to an interleaved, four-channel 8-bit planar image.
@@ -44388,7 +44052,7 @@ func TryVImageTableLookUp_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, alph
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageTableLookUp_ARGB8888(_:_:_:_:_:_:_:)
-func VImageTableLookUp_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, alphaTable *Pixel_8, redTable *Pixel_8, greenTable *Pixel_8, blueTable *Pixel_8, flags VImage_Flags) VImage_Error {
+func VImageTableLookUp_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, alphaTable *[256]Pixel_8, redTable *[256]Pixel_8, greenTable *[256]Pixel_8, blueTable *[256]Pixel_8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageTableLookUp_ARGB8888(src, dest, alphaTable, redTable, greenTable, blueTable, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -44396,17 +44060,16 @@ func VImageTableLookUp_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer, alphaTa
 	return result
 }
 
-var _vImageTableLookUp_Planar8Symbol uintptr
+var _vImageTableLookUp_Planar8 func(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_8, flags VImage_Flags) VImage_Error
 var _vImageTableLookUp_Planar8Err error
 
 // TryVImageTableLookUp_Planar8 is like [VImageTableLookUp_Planar8] but returns an error
 // instead of panicking if vImageTableLookUp_Planar8 is unavailable at run time.
-func TryVImageTableLookUp_Planar8(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_8, flags VImage_Flags) (VImage_Error, error) {
-	if _vImageTableLookUp_Planar8Symbol == 0 {
+func TryVImageTableLookUp_Planar8(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_8, flags VImage_Flags) (VImage_Error, error) {
+	if _vImageTableLookUp_Planar8 == nil {
 		return *new(VImage_Error), symbolCallError("vImageTableLookUp_Planar8", "10.3", _vImageTableLookUp_Planar8Err)
 	}
-	_r1 := appleffi.Call4(_vImageTableLookUp_Planar8Symbol, uintptr(unsafe.Pointer(src)), uintptr(unsafe.Pointer(dest)), uintptr(unsafe.Pointer(table)), uintptr(flags))
-	return VImage_Error(_r1), nil
+	return _vImageTableLookUp_Planar8(src, dest, table, flags), nil
 }
 
 // VImageTableLookUp_Planar8 uses a lookup table to transform an 8-bit planar image to an 8-bit planar image.
@@ -44417,7 +44080,7 @@ func TryVImageTableLookUp_Planar8(src *VImage_Buffer, dest *VImage_Buffer, table
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageTableLookUp_Planar8(_:_:_:_:)
-func VImageTableLookUp_Planar8(src *VImage_Buffer, dest *VImage_Buffer, table *Pixel_8, flags VImage_Flags) VImage_Error {
+func VImageTableLookUp_Planar8(src *VImage_Buffer, dest *VImage_Buffer, table *[256]Pixel_8, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageTableLookUp_Planar8(src, dest, table, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -45845,7 +45508,7 @@ var _vIsamaxErr error
 
 // TryVIsamax is like [VIsamax] but returns an error
 // instead of panicking if vIsamax is unavailable at run time.
-func TryVIsamax(count int32, x *VFloat) (int32, error) {
+func TryVIsamax(count int32, x *[4]float32) (int32, error) {
 	if _vIsamaxSymbol == 0 {
 		return 0, symbolCallError("vIsamax", "10.0", _vIsamaxErr)
 	}
@@ -45863,7 +45526,7 @@ func TryVIsamax(count int32, x *VFloat) (int32, error) {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_isamax or vDSP_maxmgvi instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vIsamax(_:_:)
-func VIsamax(count int32, x *VFloat) int32 {
+func VIsamax(count int32, x *[4]float32) int32 {
 	result, callErr := TryVIsamax(count, x)
 	if callErr != nil {
 		panic(callErr)
@@ -45876,7 +45539,7 @@ var _vIsaminErr error
 
 // TryVIsamin is like [VIsamin] but returns an error
 // instead of panicking if vIsamin is unavailable at run time.
-func TryVIsamin(count int32, x *VFloat) (int32, error) {
+func TryVIsamin(count int32, x *[4]float32) (int32, error) {
 	if _vIsaminSymbol == 0 {
 		return 0, symbolCallError("vIsamin", "10.0", _vIsaminErr)
 	}
@@ -45894,7 +45557,7 @@ func TryVIsamin(count int32, x *VFloat) (int32, error) {
 // Deprecated: Deprecated since macOS 10.14. Use vDSP_minmgvi instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vIsamin(_:_:)
-func VIsamin(count int32, x *VFloat) int32 {
+func VIsamin(count int32, x *[4]float32) int32 {
 	result, callErr := TryVIsamin(count, x)
 	if callErr != nil {
 		panic(callErr)
@@ -45907,7 +45570,7 @@ var _vIsmaxErr error
 
 // TryVIsmax is like [VIsmax] but returns an error
 // instead of panicking if vIsmax is unavailable at run time.
-func TryVIsmax(count int32, x *VFloat) (int32, error) {
+func TryVIsmax(count int32, x *[4]float32) (int32, error) {
 	if _vIsmaxSymbol == 0 {
 		return 0, symbolCallError("vIsmax", "10.0", _vIsmaxErr)
 	}
@@ -45925,7 +45588,7 @@ func TryVIsmax(count int32, x *VFloat) (int32, error) {
 // Deprecated: Deprecated since macOS 10.14. Use vDSP_maxvi instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vIsmax(_:_:)
-func VIsmax(count int32, x *VFloat) int32 {
+func VIsmax(count int32, x *[4]float32) int32 {
 	result, callErr := TryVIsmax(count, x)
 	if callErr != nil {
 		panic(callErr)
@@ -45938,7 +45601,7 @@ var _vIsminErr error
 
 // TryVIsmin is like [VIsmin] but returns an error
 // instead of panicking if vIsmin is unavailable at run time.
-func TryVIsmin(count int32, x *VFloat) (int32, error) {
+func TryVIsmin(count int32, x *[4]float32) (int32, error) {
 	if _vIsminSymbol == 0 {
 		return 0, symbolCallError("vIsmin", "10.0", _vIsminErr)
 	}
@@ -45956,7 +45619,7 @@ func TryVIsmin(count int32, x *VFloat) (int32, error) {
 // Deprecated: Deprecated since macOS 10.14. Use vDSP_minvi instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vIsmin(_:_:)
-func VIsmin(count int32, x *VFloat) int32 {
+func VIsmin(count int32, x *[4]float32) int32 {
 	result, callErr := TryVIsmin(count, x)
 	if callErr != nil {
 		panic(callErr)
@@ -47022,7 +46685,7 @@ var _vSasumErr error
 
 // TryVSasum is like [VSasum] but returns an error
 // instead of panicking if vSasum is unavailable at run time.
-func TryVSasum(count int32, x *VFloat) (float32, error) {
+func TryVSasum(count int32, x *[4]float32) (float32, error) {
 	if _vSasumSymbol == 0 {
 		return 0.0, symbolCallError("vSasum", "10.0", _vSasumErr)
 	}
@@ -47048,7 +46711,7 @@ func TryVSasum(count int32, x *VFloat) (float32, error) {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sasum or vDSP_svemg instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSasum(_:_:)
-func VSasum(count int32, x *VFloat) float32 {
+func VSasum(count int32, x *[4]float32) float32 {
 	result, callErr := TryVSasum(count, x)
 	if callErr != nil {
 		panic(callErr)
@@ -47061,7 +46724,7 @@ var _vSaxpyErr error
 
 // TryVSaxpy is like [VSaxpy] but returns an error
 // instead of panicking if vSaxpy is unavailable at run time.
-func TryVSaxpy(n int32, alpha float32, x *VFloat, y *VFloat) error {
+func TryVSaxpy(n int32, alpha float32, x *[4]float32, y *[4]float32) error {
 	if _vSaxpySymbol == 0 {
 		return symbolCallError("vSaxpy", "10.0", _vSaxpyErr)
 	}
@@ -47092,7 +46755,7 @@ func TryVSaxpy(n int32, alpha float32, x *VFloat, y *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_saxpy instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSaxpy(_:_:_:_:)
-func VSaxpy(n int32, alpha float32, x *VFloat, y *VFloat) {
+func VSaxpy(n int32, alpha float32, x *[4]float32, y *[4]float32) {
 	if callErr := TryVSaxpy(n, alpha, x, y); callErr != nil {
 		panic(callErr)
 	}
@@ -47103,7 +46766,7 @@ var _vScopyErr error
 
 // TryVScopy is like [VScopy] but returns an error
 // instead of panicking if vScopy is unavailable at run time.
-func TryVScopy(n int32, x *VFloat, y *VFloat) error {
+func TryVScopy(n int32, x *[4]float32, y *[4]float32) error {
 	if _vScopySymbol == 0 {
 		return symbolCallError("vScopy", "10.0", _vScopyErr)
 	}
@@ -47121,7 +46784,7 @@ func TryVScopy(n int32, x *VFloat, y *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_scopy or memcpy instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vScopy(_:_:_:)
-func VScopy(n int32, x *VFloat, y *VFloat) {
+func VScopy(n int32, x *[4]float32, y *[4]float32) {
 	if callErr := TryVScopy(n, x, y); callErr != nil {
 		panic(callErr)
 	}
@@ -47132,7 +46795,7 @@ var _vSdotErr error
 
 // TryVSdot is like [VSdot] but returns an error
 // instead of panicking if vSdot is unavailable at run time.
-func TryVSdot(n int32, x *VFloat, y *VFloat) (float32, error) {
+func TryVSdot(n int32, x *[4]float32, y *[4]float32) (float32, error) {
 	if _vSdotSymbol == 0 {
 		return 0.0, symbolCallError("vSdot", "10.0", _vSdotErr)
 	}
@@ -47162,7 +46825,7 @@ func TryVSdot(n int32, x *VFloat, y *VFloat) (float32, error) {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sdot or vDSP_dotpr instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSdot(_:_:_:)
-func VSdot(n int32, x *VFloat, y *VFloat) float32 {
+func VSdot(n int32, x *[4]float32, y *[4]float32) float32 {
 	result, callErr := TryVSdot(n, x, y)
 	if callErr != nil {
 		panic(callErr)
@@ -47175,7 +46838,7 @@ var _vSgeaddErr error
 
 // TryVSgeadd is like [VSgeadd] but returns an error
 // instead of panicking if vSgeadd is unavailable at run time.
-func TryVSgeadd(height int32, width int32, a *VFloat, forma int8, b *VFloat, formb int8, c *VFloat) error {
+func TryVSgeadd(height int32, width int32, a *[4]float32, forma int8, b *[4]float32, formb int8, c *[4]float32) error {
 	if _vSgeaddSymbol == 0 {
 		return symbolCallError("vSgeadd", "10.0", _vSgeaddErr)
 	}
@@ -47193,7 +46856,7 @@ func TryVSgeadd(height int32, width int32, a *VFloat, forma int8, b *VFloat, for
 // Deprecated: Deprecated since macOS 10.14. Use appleblas_sgeadd instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgeadd(_:_:_:_:_:_:_:)
-func VSgeadd(height int32, width int32, a *VFloat, forma int8, b *VFloat, formb int8, c *VFloat) {
+func VSgeadd(height int32, width int32, a *[4]float32, forma int8, b *[4]float32, formb int8, c *[4]float32) {
 	if callErr := TryVSgeadd(height, width, a, forma, b, formb, c); callErr != nil {
 		panic(callErr)
 	}
@@ -47204,7 +46867,7 @@ var _vSgemmErr error
 
 // TryVSgemm is like [VSgemm] but returns an error
 // instead of panicking if vSgemm is unavailable at run time.
-func TryVSgemm(l int32, m int32, n int32, a *VFloat, forma int8, b *VFloat, formb int8, c *VFloat, alpha float32, beta float32, matrix *VFloat) error {
+func TryVSgemm(l int32, m int32, n int32, a *[4]float32, forma int8, b *[4]float32, formb int8, c *[4]float32, alpha float32, beta float32, matrix *[4]float32) error {
 	if _vSgemmSymbol == 0 {
 		return symbolCallError("vSgemm", "10.0", _vSgemmErr)
 	}
@@ -47248,7 +46911,7 @@ func TryVSgemm(l int32, m int32, n int32, a *VFloat, forma int8, b *VFloat, form
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sgemm instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgemm(_:_:_:_:_:_:_:_:_:_:_:)
-func VSgemm(l int32, m int32, n int32, a *VFloat, forma int8, b *VFloat, formb int8, c *VFloat, alpha float32, beta float32, matrix *VFloat) {
+func VSgemm(l int32, m int32, n int32, a *[4]float32, forma int8, b *[4]float32, formb int8, c *[4]float32, alpha float32, beta float32, matrix *[4]float32) {
 	if callErr := TryVSgemm(l, m, n, a, forma, b, formb, c, alpha, beta, matrix); callErr != nil {
 		panic(callErr)
 	}
@@ -47259,7 +46922,7 @@ var _vSgemtxErr error
 
 // TryVSgemtx is like [VSgemtx] but returns an error
 // instead of panicking if vSgemtx is unavailable at run time.
-func TryVSgemtx(m int32, n int32, alpha float32, a *VFloat, x *VFloat, y *VFloat) error {
+func TryVSgemtx(m int32, n int32, alpha float32, a *[4]float32, x *[4]float32, y *[4]float32) error {
 	if _vSgemtxSymbol == 0 {
 		return symbolCallError("vSgemtx", "10.0", _vSgemtxErr)
 	}
@@ -47295,7 +46958,7 @@ func TryVSgemtx(m int32, n int32, alpha float32, a *VFloat, x *VFloat, y *VFloat
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sgemv instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgemtx(_:_:_:_:_:_:)
-func VSgemtx(m int32, n int32, alpha float32, a *VFloat, x *VFloat, y *VFloat) {
+func VSgemtx(m int32, n int32, alpha float32, a *[4]float32, x *[4]float32, y *[4]float32) {
 	if callErr := TryVSgemtx(m, n, alpha, a, x, y); callErr != nil {
 		panic(callErr)
 	}
@@ -47306,7 +46969,7 @@ var _vSgemulErr error
 
 // TryVSgemul is like [VSgemul] but returns an error
 // instead of panicking if vSgemul is unavailable at run time.
-func TryVSgemul(l int32, m int32, n int32, a *VFloat, forma int8, b *VFloat, formb int8, matrix *VFloat) error {
+func TryVSgemul(l int32, m int32, n int32, a *[4]float32, forma int8, b *[4]float32, formb int8, matrix *[4]float32) error {
 	if _vSgemulSymbol == 0 {
 		return symbolCallError("vSgemul", "10.0", _vSgemulErr)
 	}
@@ -47324,7 +46987,7 @@ func TryVSgemul(l int32, m int32, n int32, a *VFloat, forma int8, b *VFloat, for
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sgemm instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgemul(_:_:_:_:_:_:_:_:)
-func VSgemul(l int32, m int32, n int32, a *VFloat, forma int8, b *VFloat, formb int8, matrix *VFloat) {
+func VSgemul(l int32, m int32, n int32, a *[4]float32, forma int8, b *[4]float32, formb int8, matrix *[4]float32) {
 	if callErr := TryVSgemul(l, m, n, a, forma, b, formb, matrix); callErr != nil {
 		panic(callErr)
 	}
@@ -47335,7 +46998,7 @@ var _vSgemvErr error
 
 // TryVSgemv is like [VSgemv] but returns an error
 // instead of panicking if vSgemv is unavailable at run time.
-func TryVSgemv(forma int8, m int32, n int32, alpha float32, a *VFloat, x *VFloat, beta float32, y *VFloat) error {
+func TryVSgemv(forma int8, m int32, n int32, alpha float32, a *[4]float32, x *[4]float32, beta float32, y *[4]float32) error {
 	if _vSgemvSymbol == 0 {
 		return symbolCallError("vSgemv", "10.0", _vSgemvErr)
 	}
@@ -47373,7 +47036,7 @@ func TryVSgemv(forma int8, m int32, n int32, alpha float32, a *VFloat, x *VFloat
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sgemv instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgemv(_:_:_:_:_:_:_:_:)
-func VSgemv(forma int8, m int32, n int32, alpha float32, a *VFloat, x *VFloat, beta float32, y *VFloat) {
+func VSgemv(forma int8, m int32, n int32, alpha float32, a *[4]float32, x *[4]float32, beta float32, y *[4]float32) {
 	if callErr := TryVSgemv(forma, m, n, alpha, a, x, beta, y); callErr != nil {
 		panic(callErr)
 	}
@@ -47384,7 +47047,7 @@ var _vSgemxErr error
 
 // TryVSgemx is like [VSgemx] but returns an error
 // instead of panicking if vSgemx is unavailable at run time.
-func TryVSgemx(m int32, n int32, alpha float32, a *VFloat, x *VFloat, y *VFloat) error {
+func TryVSgemx(m int32, n int32, alpha float32, a *[4]float32, x *[4]float32, y *[4]float32) error {
 	if _vSgemxSymbol == 0 {
 		return symbolCallError("vSgemx", "10.0", _vSgemxErr)
 	}
@@ -47420,7 +47083,7 @@ func TryVSgemx(m int32, n int32, alpha float32, a *VFloat, x *VFloat, y *VFloat)
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sgemv instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgemx(_:_:_:_:_:_:)
-func VSgemx(m int32, n int32, alpha float32, a *VFloat, x *VFloat, y *VFloat) {
+func VSgemx(m int32, n int32, alpha float32, a *[4]float32, x *[4]float32, y *[4]float32) {
 	if callErr := TryVSgemx(m, n, alpha, a, x, y); callErr != nil {
 		panic(callErr)
 	}
@@ -47431,7 +47094,7 @@ var _vSgesubErr error
 
 // TryVSgesub is like [VSgesub] but returns an error
 // instead of panicking if vSgesub is unavailable at run time.
-func TryVSgesub(height int32, width int32, a *VFloat, forma int8, b *VFloat, formb int8, c *VFloat) error {
+func TryVSgesub(height int32, width int32, a *[4]float32, forma int8, b *[4]float32, formb int8, c *[4]float32) error {
 	if _vSgesubSymbol == 0 {
 		return symbolCallError("vSgesub", "10.0", _vSgesubErr)
 	}
@@ -47449,7 +47112,7 @@ func TryVSgesub(height int32, width int32, a *VFloat, forma int8, b *VFloat, for
 // Deprecated: Deprecated since macOS 10.14. Use appleblas_sgeadd instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgesub(_:_:_:_:_:_:_:)
-func VSgesub(height int32, width int32, a *VFloat, forma int8, b *VFloat, formb int8, c *VFloat) {
+func VSgesub(height int32, width int32, a *[4]float32, forma int8, b *[4]float32, formb int8, c *[4]float32) {
 	if callErr := TryVSgesub(height, width, a, forma, b, formb, c); callErr != nil {
 		panic(callErr)
 	}
@@ -47460,7 +47123,7 @@ var _vSgetmiErr error
 
 // TryVSgetmi is like [VSgetmi] but returns an error
 // instead of panicking if vSgetmi is unavailable at run time.
-func TryVSgetmi(size int32, x *VFloat) error {
+func TryVSgetmi(size int32, x *[4]float32) error {
 	if _vSgetmiSymbol == 0 {
 		return symbolCallError("vSgetmi", "10.0", _vSgetmiErr)
 	}
@@ -47478,7 +47141,7 @@ func TryVSgetmi(size int32, x *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use appleblas_sgeadd instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgetmi(_:_:)
-func VSgetmi(size int32, x *VFloat) {
+func VSgetmi(size int32, x *[4]float32) {
 	if callErr := TryVSgetmi(size, x); callErr != nil {
 		panic(callErr)
 	}
@@ -47489,7 +47152,7 @@ var _vSgetmoErr error
 
 // TryVSgetmo is like [VSgetmo] but returns an error
 // instead of panicking if vSgetmo is unavailable at run time.
-func TryVSgetmo(height int32, width int32, x *VFloat, y *VFloat) error {
+func TryVSgetmo(height int32, width int32, x *[4]float32, y *[4]float32) error {
 	if _vSgetmoSymbol == 0 {
 		return symbolCallError("vSgetmo", "10.0", _vSgetmoErr)
 	}
@@ -47507,7 +47170,7 @@ func TryVSgetmo(height int32, width int32, x *VFloat, y *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use appleblas_sgeadd instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgetmo(_:_:_:_:)
-func VSgetmo(height int32, width int32, x *VFloat, y *VFloat) {
+func VSgetmo(height int32, width int32, x *[4]float32, y *[4]float32) {
 	if callErr := TryVSgetmo(height, width, x, y); callErr != nil {
 		panic(callErr)
 	}
@@ -47518,7 +47181,7 @@ var _vSgevvErr error
 
 // TryVSgevv is like [VSgevv] but returns an error
 // instead of panicking if vSgevv is unavailable at run time.
-func TryVSgevv(l int32, n int32, A *VFloat, B *VFloat, M *VFloat) error {
+func TryVSgevv(l int32, n int32, A *[4]float32, B *[4]float32, M *[4]float32) error {
 	if _vSgevvSymbol == 0 {
 		return symbolCallError("vSgevv", "10.0", _vSgevvErr)
 	}
@@ -47536,7 +47199,7 @@ func TryVSgevv(l int32, n int32, A *VFloat, B *VFloat, M *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sger on a zero matrix instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSgevv(_:_:_:_:_:)
-func VSgevv(l int32, n int32, A *VFloat, B *VFloat, M *VFloat) {
+func VSgevv(l int32, n int32, A *[4]float32, B *[4]float32, M *[4]float32) {
 	if callErr := TryVSgevv(l, n, A, B, M); callErr != nil {
 		panic(callErr)
 	}
@@ -47547,7 +47210,7 @@ var _vSnaxpyErr error
 
 // TryVSnaxpy is like [VSnaxpy] but returns an error
 // instead of panicking if vSnaxpy is unavailable at run time.
-func TryVSnaxpy(n int32, m int32, a *VFloat, x *VFloat, y *VFloat) error {
+func TryVSnaxpy(n int32, m int32, a *[4]float32, x *[4]float32, y *[4]float32) error {
 	if _vSnaxpySymbol == 0 {
 		return symbolCallError("vSnaxpy", "10.0", _vSnaxpyErr)
 	}
@@ -47565,18 +47228,18 @@ func TryVSnaxpy(n int32, m int32, a *VFloat, x *VFloat, y *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_saxpy in a loop instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSnaxpy(_:_:_:_:_:)
-func VSnaxpy(n int32, m int32, a *VFloat, x *VFloat, y *VFloat) {
+func VSnaxpy(n int32, m int32, a *[4]float32, x *[4]float32, y *[4]float32) {
 	if callErr := TryVSnaxpy(n, m, a, x, y); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vSndot func(n int32, m int32, s *float32, isw int32, x *VFloat, y *VFloat)
+var _vSndot func(n int32, m int32, s *float32, isw int32, x *[4]float32, y *[4]float32)
 var _vSndotErr error
 
 // TryVSndot is like [VSndot] but returns an error
 // instead of panicking if vSndot is unavailable at run time.
-func TryVSndot(n int32, m int32, s []float32, isw int32, x *VFloat, y *VFloat) error {
+func TryVSndot(n int32, m int32, s []float32, isw int32, x *[4]float32, y *[4]float32) error {
 	if _vSndot == nil {
 		return symbolCallError("vSndot", "10.0", _vSndotErr)
 	}
@@ -47594,7 +47257,7 @@ func TryVSndot(n int32, m int32, s []float32, isw int32, x *VFloat, y *VFloat) e
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sdot or vDSP_dotpr in a loop instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSndot(_:_:_:_:_:_:)
-func VSndot(n int32, m int32, s []float32, isw int32, x *VFloat, y *VFloat) {
+func VSndot(n int32, m int32, s []float32, isw int32, x *[4]float32, y *[4]float32) {
 	if callErr := TryVSndot(n, m, s, isw, x, y); callErr != nil {
 		panic(callErr)
 	}
@@ -47605,7 +47268,7 @@ var _vSnorm2Err error
 
 // TryVSnorm2 is like [VSnorm2] but returns an error
 // instead of panicking if vSnorm2 is unavailable at run time.
-func TryVSnorm2(count int32, x *VFloat) (float32, error) {
+func TryVSnorm2(count int32, x *[4]float32) (float32, error) {
 	if _vSnorm2Symbol == 0 {
 		return 0.0, symbolCallError("vSnorm2", "10.0", _vSnorm2Err)
 	}
@@ -47631,7 +47294,7 @@ func TryVSnorm2(count int32, x *VFloat) (float32, error) {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_snrm2 instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSnorm2(_:_:)
-func VSnorm2(count int32, x *VFloat) float32 {
+func VSnorm2(count int32, x *[4]float32) float32 {
 	result, callErr := TryVSnorm2(count, x)
 	if callErr != nil {
 		panic(callErr)
@@ -47644,7 +47307,7 @@ var _vSnrm2Err error
 
 // TryVSnrm2 is like [VSnrm2] but returns an error
 // instead of panicking if vSnrm2 is unavailable at run time.
-func TryVSnrm2(count int32, x *VFloat) (float32, error) {
+func TryVSnrm2(count int32, x *[4]float32) (float32, error) {
 	if _vSnrm2Symbol == 0 {
 		return 0.0, symbolCallError("vSnrm2", "10.0", _vSnrm2Err)
 	}
@@ -47670,7 +47333,7 @@ func TryVSnrm2(count int32, x *VFloat) (float32, error) {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_snrm2 instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSnrm2(_:_:)
-func VSnrm2(count int32, x *VFloat) float32 {
+func VSnrm2(count int32, x *[4]float32) float32 {
 	result, callErr := TryVSnrm2(count, x)
 	if callErr != nil {
 		panic(callErr)
@@ -47683,7 +47346,7 @@ var _vSrotErr error
 
 // TryVSrot is like [VSrot] but returns an error
 // instead of panicking if vSrot is unavailable at run time.
-func TryVSrot(n int32, x *VFloat, y *VFloat, c float32, s float32) error {
+func TryVSrot(n int32, x *[4]float32, y *[4]float32, c float32, s float32) error {
 	if _vSrotSymbol == 0 {
 		return symbolCallError("vSrot", "10.0", _vSrotErr)
 	}
@@ -47715,7 +47378,7 @@ func TryVSrot(n int32, x *VFloat, y *VFloat, c float32, s float32) error {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_srot instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSrot(_:_:_:_:_:)
-func VSrot(n int32, x *VFloat, y *VFloat, c float32, s float32) {
+func VSrot(n int32, x *[4]float32, y *[4]float32, c float32, s float32) {
 	if callErr := TryVSrot(n, x, y, c, s); callErr != nil {
 		panic(callErr)
 	}
@@ -47726,7 +47389,7 @@ var _vSscalErr error
 
 // TryVSscal is like [VSscal] but returns an error
 // instead of panicking if vSscal is unavailable at run time.
-func TryVSscal(n int32, alpha float32, x *VFloat) error {
+func TryVSscal(n int32, alpha float32, x *[4]float32) error {
 	if _vSscalSymbol == 0 {
 		return symbolCallError("vSscal", "10.0", _vSscalErr)
 	}
@@ -47753,7 +47416,7 @@ func TryVSscal(n int32, alpha float32, x *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sscal instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSscal(_:_:_:)
-func VSscal(n int32, alpha float32, x *VFloat) {
+func VSscal(n int32, alpha float32, x *[4]float32) {
 	if callErr := TryVSscal(n, alpha, x); callErr != nil {
 		panic(callErr)
 	}
@@ -47764,7 +47427,7 @@ var _vSsumErr error
 
 // TryVSsum is like [VSsum] but returns an error
 // instead of panicking if vSsum is unavailable at run time.
-func TryVSsum(count int32, x *VFloat) (float32, error) {
+func TryVSsum(count int32, x *[4]float32) (float32, error) {
 	if _vSsumSymbol == 0 {
 		return 0.0, symbolCallError("vSsum", "10.0", _vSsumErr)
 	}
@@ -47790,7 +47453,7 @@ func TryVSsum(count int32, x *VFloat) (float32, error) {
 // Deprecated: Deprecated since macOS 10.14. Use vDSP_sve instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSsum(_:_:)
-func VSsum(count int32, x *VFloat) float32 {
+func VSsum(count int32, x *[4]float32) float32 {
 	result, callErr := TryVSsum(count, x)
 	if callErr != nil {
 		panic(callErr)
@@ -47803,7 +47466,7 @@ var _vSswapErr error
 
 // TryVSswap is like [VSswap] but returns an error
 // instead of panicking if vSswap is unavailable at run time.
-func TryVSswap(n int32, x *VFloat, y *VFloat) error {
+func TryVSswap(n int32, x *[4]float32, y *[4]float32) error {
 	if _vSswapSymbol == 0 {
 		return symbolCallError("vSswap", "10.0", _vSswapErr)
 	}
@@ -47821,7 +47484,7 @@ func TryVSswap(n int32, x *VFloat, y *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use cblas_sswap instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSswap(_:_:_:)
-func VSswap(n int32, x *VFloat, y *VFloat) {
+func VSswap(n int32, x *[4]float32, y *[4]float32) {
 	if callErr := TryVSswap(n, x, y); callErr != nil {
 		panic(callErr)
 	}
@@ -47832,7 +47495,7 @@ var _vSyaxErr error
 
 // TryVSyax is like [VSyax] but returns an error
 // instead of panicking if vSyax is unavailable at run time.
-func TryVSyax(n int32, alpha float32, x *VFloat, y *VFloat) error {
+func TryVSyax(n int32, alpha float32, x *[4]float32, y *[4]float32) error {
 	if _vSyaxSymbol == 0 {
 		return symbolCallError("vSyax", "10.0", _vSyaxErr)
 	}
@@ -47863,7 +47526,7 @@ func TryVSyax(n int32, alpha float32, x *VFloat, y *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use vDSP_vsmul instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSyax(_:_:_:_:)
-func VSyax(n int32, alpha float32, x *VFloat, y *VFloat) {
+func VSyax(n int32, alpha float32, x *[4]float32, y *[4]float32) {
 	if callErr := TryVSyax(n, alpha, x, y); callErr != nil {
 		panic(callErr)
 	}
@@ -47874,7 +47537,7 @@ var _vSzaxpyErr error
 
 // TryVSzaxpy is like [VSzaxpy] but returns an error
 // instead of panicking if vSzaxpy is unavailable at run time.
-func TryVSzaxpy(n int32, alpha float32, x *VFloat, y *VFloat, z *VFloat) error {
+func TryVSzaxpy(n int32, alpha float32, x *[4]float32, y *[4]float32, z *[4]float32) error {
 	if _vSzaxpySymbol == 0 {
 		return symbolCallError("vSzaxpy", "10.0", _vSzaxpyErr)
 	}
@@ -47909,7 +47572,7 @@ func TryVSzaxpy(n int32, alpha float32, x *VFloat, y *VFloat, z *VFloat) error {
 // Deprecated: Deprecated since macOS 10.14. Use vDSP_vsma instead
 //
 // See: https://developer.apple.com/documentation/Accelerate/vSzaxpy(_:_:_:_:_:)
-func VSzaxpy(n int32, alpha float32, x *VFloat, y *VFloat, z *VFloat) {
+func VSzaxpy(n int32, alpha float32, x *[4]float32, y *[4]float32, z *[4]float32) {
 	if callErr := TryVSzaxpy(n, alpha, x, y, z); callErr != nil {
 		panic(callErr)
 	}
@@ -51077,7 +50740,7 @@ func init() {
 	registerSymbol(&_cblas_chpmvSymbol, &_cblas_chpmvErr, frameworkHandle, "cblas_chpmv", "13.3")
 	registerSymbol(&_cblas_chprSymbol, &_cblas_chprErr, frameworkHandle, "cblas_chpr", "13.3")
 	registerSymbol(&_cblas_chpr2Symbol, &_cblas_chpr2Err, frameworkHandle, "cblas_chpr2", "13.3")
-	registerFunc(&_cblas_crotg, &_cblas_crotgErr, frameworkHandle, "cblas_crotg", "13.3")
+	registerSymbol(&_cblas_crotgSymbol, &_cblas_crotgErr, frameworkHandle, "cblas_crotg", "13.3")
 	registerSymbol(&_cblas_cscalSymbol, &_cblas_cscalErr, frameworkHandle, "cblas_cscal", "13.3")
 	registerSymbol(&_cblas_csrotSymbol, &_cblas_csrotErr, frameworkHandle, "cblas_csrot", "13.3")
 	registerSymbol(&_cblas_csscalSymbol, &_cblas_csscalErr, frameworkHandle, "cblas_csscal", "13.3")
@@ -51190,7 +50853,7 @@ func init() {
 	registerSymbol(&_cblas_zhpmvSymbol, &_cblas_zhpmvErr, frameworkHandle, "cblas_zhpmv", "13.3")
 	registerSymbol(&_cblas_zhprSymbol, &_cblas_zhprErr, frameworkHandle, "cblas_zhpr", "13.3")
 	registerSymbol(&_cblas_zhpr2Symbol, &_cblas_zhpr2Err, frameworkHandle, "cblas_zhpr2", "13.3")
-	registerFunc(&_cblas_zrotg, &_cblas_zrotgErr, frameworkHandle, "cblas_zrotg", "13.3")
+	registerSymbol(&_cblas_zrotgSymbol, &_cblas_zrotgErr, frameworkHandle, "cblas_zrotg", "13.3")
 	registerSymbol(&_cblas_zscalSymbol, &_cblas_zscalErr, frameworkHandle, "cblas_zscal", "13.3")
 	registerSymbol(&_cblas_zswapSymbol, &_cblas_zswapErr, frameworkHandle, "cblas_zswap", "13.3")
 	registerSymbol(&_cblas_zsymmSymbol, &_cblas_zsymmErr, frameworkHandle, "cblas_zsymm", "13.3")
@@ -51252,18 +50915,18 @@ func init() {
 	registerSymbol(&_sparse_elementwise_norm_double_complexSymbol, &_sparse_elementwise_norm_double_complexErr, frameworkHandle, "sparse_elementwise_norm_double_complex", "15.5")
 	registerSymbol(&_sparse_elementwise_norm_floatSymbol, &_sparse_elementwise_norm_floatErr, frameworkHandle, "sparse_elementwise_norm_float", "10.11")
 	registerSymbol(&_sparse_elementwise_norm_float_complexSymbol, &_sparse_elementwise_norm_float_complexErr, frameworkHandle, "sparse_elementwise_norm_float_complex", "15.5")
-	registerSymbol(&_sparse_extract_block_doubleSymbol, &_sparse_extract_block_doubleErr, frameworkHandle, "sparse_extract_block_double", "10.11")
-	registerSymbol(&_sparse_extract_block_double_complexSymbol, &_sparse_extract_block_double_complexErr, frameworkHandle, "sparse_extract_block_double_complex", "15.5")
-	registerSymbol(&_sparse_extract_block_floatSymbol, &_sparse_extract_block_floatErr, frameworkHandle, "sparse_extract_block_float", "10.11")
-	registerSymbol(&_sparse_extract_block_float_complexSymbol, &_sparse_extract_block_float_complexErr, frameworkHandle, "sparse_extract_block_float_complex", "15.5")
-	registerSymbol(&_sparse_extract_sparse_column_doubleSymbol, &_sparse_extract_sparse_column_doubleErr, frameworkHandle, "sparse_extract_sparse_column_double", "10.11")
-	registerSymbol(&_sparse_extract_sparse_column_double_complexSymbol, &_sparse_extract_sparse_column_double_complexErr, frameworkHandle, "sparse_extract_sparse_column_double_complex", "15.5")
-	registerSymbol(&_sparse_extract_sparse_column_floatSymbol, &_sparse_extract_sparse_column_floatErr, frameworkHandle, "sparse_extract_sparse_column_float", "10.11")
-	registerSymbol(&_sparse_extract_sparse_column_float_complexSymbol, &_sparse_extract_sparse_column_float_complexErr, frameworkHandle, "sparse_extract_sparse_column_float_complex", "15.5")
-	registerSymbol(&_sparse_extract_sparse_row_doubleSymbol, &_sparse_extract_sparse_row_doubleErr, frameworkHandle, "sparse_extract_sparse_row_double", "10.11")
-	registerSymbol(&_sparse_extract_sparse_row_double_complexSymbol, &_sparse_extract_sparse_row_double_complexErr, frameworkHandle, "sparse_extract_sparse_row_double_complex", "15.5")
-	registerSymbol(&_sparse_extract_sparse_row_floatSymbol, &_sparse_extract_sparse_row_floatErr, frameworkHandle, "sparse_extract_sparse_row_float", "10.11")
-	registerSymbol(&_sparse_extract_sparse_row_float_complexSymbol, &_sparse_extract_sparse_row_float_complexErr, frameworkHandle, "sparse_extract_sparse_row_float_complex", "15.5")
+	registerFunc(&_sparse_extract_block_double, &_sparse_extract_block_doubleErr, frameworkHandle, "sparse_extract_block_double", "10.11")
+	registerFunc(&_sparse_extract_block_double_complex, &_sparse_extract_block_double_complexErr, frameworkHandle, "sparse_extract_block_double_complex", "15.5")
+	registerFunc(&_sparse_extract_block_float, &_sparse_extract_block_floatErr, frameworkHandle, "sparse_extract_block_float", "10.11")
+	registerFunc(&_sparse_extract_block_float_complex, &_sparse_extract_block_float_complexErr, frameworkHandle, "sparse_extract_block_float_complex", "15.5")
+	registerFunc(&_sparse_extract_sparse_column_double, &_sparse_extract_sparse_column_doubleErr, frameworkHandle, "sparse_extract_sparse_column_double", "10.11")
+	registerFunc(&_sparse_extract_sparse_column_double_complex, &_sparse_extract_sparse_column_double_complexErr, frameworkHandle, "sparse_extract_sparse_column_double_complex", "15.5")
+	registerFunc(&_sparse_extract_sparse_column_float, &_sparse_extract_sparse_column_floatErr, frameworkHandle, "sparse_extract_sparse_column_float", "10.11")
+	registerFunc(&_sparse_extract_sparse_column_float_complex, &_sparse_extract_sparse_column_float_complexErr, frameworkHandle, "sparse_extract_sparse_column_float_complex", "15.5")
+	registerFunc(&_sparse_extract_sparse_row_double, &_sparse_extract_sparse_row_doubleErr, frameworkHandle, "sparse_extract_sparse_row_double", "10.11")
+	registerFunc(&_sparse_extract_sparse_row_double_complex, &_sparse_extract_sparse_row_double_complexErr, frameworkHandle, "sparse_extract_sparse_row_double_complex", "15.5")
+	registerFunc(&_sparse_extract_sparse_row_float, &_sparse_extract_sparse_row_floatErr, frameworkHandle, "sparse_extract_sparse_row_float", "10.11")
+	registerFunc(&_sparse_extract_sparse_row_float_complex, &_sparse_extract_sparse_row_float_complexErr, frameworkHandle, "sparse_extract_sparse_row_float_complex", "15.5")
 	registerSymbol(&_sparse_get_block_dimension_for_colSymbol, &_sparse_get_block_dimension_for_colErr, frameworkHandle, "sparse_get_block_dimension_for_col", "10.11")
 	registerSymbol(&_sparse_get_block_dimension_for_rowSymbol, &_sparse_get_block_dimension_for_rowErr, frameworkHandle, "sparse_get_block_dimension_for_row", "10.11")
 	registerSymbol(&_sparse_get_matrix_nonzero_countSymbol, &_sparse_get_matrix_nonzero_countErr, frameworkHandle, "sparse_get_matrix_nonzero_count", "10.11")
@@ -51272,38 +50935,38 @@ func init() {
 	registerSymbol(&_sparse_get_matrix_number_of_columnsSymbol, &_sparse_get_matrix_number_of_columnsErr, frameworkHandle, "sparse_get_matrix_number_of_columns", "10.11")
 	registerSymbol(&_sparse_get_matrix_number_of_rowsSymbol, &_sparse_get_matrix_number_of_rowsErr, frameworkHandle, "sparse_get_matrix_number_of_rows", "10.11")
 	registerSymbol(&_sparse_get_matrix_propertySymbol, &_sparse_get_matrix_propertyErr, frameworkHandle, "sparse_get_matrix_property", "10.11")
-	registerSymbol(&_sparse_get_vector_nonzero_count_doubleSymbol, &_sparse_get_vector_nonzero_count_doubleErr, frameworkHandle, "sparse_get_vector_nonzero_count_double", "10.11")
-	registerSymbol(&_sparse_get_vector_nonzero_count_double_complexSymbol, &_sparse_get_vector_nonzero_count_double_complexErr, frameworkHandle, "sparse_get_vector_nonzero_count_double_complex", "15.5")
-	registerSymbol(&_sparse_get_vector_nonzero_count_floatSymbol, &_sparse_get_vector_nonzero_count_floatErr, frameworkHandle, "sparse_get_vector_nonzero_count_float", "10.11")
-	registerSymbol(&_sparse_get_vector_nonzero_count_float_complexSymbol, &_sparse_get_vector_nonzero_count_float_complexErr, frameworkHandle, "sparse_get_vector_nonzero_count_float_complex", "15.5")
-	registerSymbol(&_sparse_inner_product_dense_doubleSymbol, &_sparse_inner_product_dense_doubleErr, frameworkHandle, "sparse_inner_product_dense_double", "10.11")
+	registerFunc(&_sparse_get_vector_nonzero_count_double, &_sparse_get_vector_nonzero_count_doubleErr, frameworkHandle, "sparse_get_vector_nonzero_count_double", "10.11")
+	registerFunc(&_sparse_get_vector_nonzero_count_double_complex, &_sparse_get_vector_nonzero_count_double_complexErr, frameworkHandle, "sparse_get_vector_nonzero_count_double_complex", "15.5")
+	registerFunc(&_sparse_get_vector_nonzero_count_float, &_sparse_get_vector_nonzero_count_floatErr, frameworkHandle, "sparse_get_vector_nonzero_count_float", "10.11")
+	registerFunc(&_sparse_get_vector_nonzero_count_float_complex, &_sparse_get_vector_nonzero_count_float_complexErr, frameworkHandle, "sparse_get_vector_nonzero_count_float_complex", "15.5")
+	registerFunc(&_sparse_inner_product_dense_double, &_sparse_inner_product_dense_doubleErr, frameworkHandle, "sparse_inner_product_dense_double", "10.11")
 	registerFunc(&_sparse_inner_product_dense_double_complex, &_sparse_inner_product_dense_double_complexErr, frameworkHandle, "sparse_inner_product_dense_double_complex", "15.5")
-	registerSymbol(&_sparse_inner_product_dense_floatSymbol, &_sparse_inner_product_dense_floatErr, frameworkHandle, "sparse_inner_product_dense_float", "10.11")
+	registerFunc(&_sparse_inner_product_dense_float, &_sparse_inner_product_dense_floatErr, frameworkHandle, "sparse_inner_product_dense_float", "10.11")
 	registerFunc(&_sparse_inner_product_dense_float_complex, &_sparse_inner_product_dense_float_complexErr, frameworkHandle, "sparse_inner_product_dense_float_complex", "15.5")
-	registerSymbol(&_sparse_inner_product_sparse_doubleSymbol, &_sparse_inner_product_sparse_doubleErr, frameworkHandle, "sparse_inner_product_sparse_double", "10.11")
+	registerFunc(&_sparse_inner_product_sparse_double, &_sparse_inner_product_sparse_doubleErr, frameworkHandle, "sparse_inner_product_sparse_double", "10.11")
 	registerFunc(&_sparse_inner_product_sparse_double_complex, &_sparse_inner_product_sparse_double_complexErr, frameworkHandle, "sparse_inner_product_sparse_double_complex", "15.5")
-	registerSymbol(&_sparse_inner_product_sparse_floatSymbol, &_sparse_inner_product_sparse_floatErr, frameworkHandle, "sparse_inner_product_sparse_float", "10.11")
+	registerFunc(&_sparse_inner_product_sparse_float, &_sparse_inner_product_sparse_floatErr, frameworkHandle, "sparse_inner_product_sparse_float", "10.11")
 	registerFunc(&_sparse_inner_product_sparse_float_complex, &_sparse_inner_product_sparse_float_complexErr, frameworkHandle, "sparse_inner_product_sparse_float_complex", "15.5")
-	registerSymbol(&_sparse_insert_block_doubleSymbol, &_sparse_insert_block_doubleErr, frameworkHandle, "sparse_insert_block_double", "10.11")
-	registerSymbol(&_sparse_insert_block_double_complexSymbol, &_sparse_insert_block_double_complexErr, frameworkHandle, "sparse_insert_block_double_complex", "15.5")
-	registerSymbol(&_sparse_insert_block_floatSymbol, &_sparse_insert_block_floatErr, frameworkHandle, "sparse_insert_block_float", "10.11")
-	registerSymbol(&_sparse_insert_block_float_complexSymbol, &_sparse_insert_block_float_complexErr, frameworkHandle, "sparse_insert_block_float_complex", "15.5")
-	registerSymbol(&_sparse_insert_col_doubleSymbol, &_sparse_insert_col_doubleErr, frameworkHandle, "sparse_insert_col_double", "10.11")
-	registerSymbol(&_sparse_insert_col_double_complexSymbol, &_sparse_insert_col_double_complexErr, frameworkHandle, "sparse_insert_col_double_complex", "15.5")
-	registerSymbol(&_sparse_insert_col_floatSymbol, &_sparse_insert_col_floatErr, frameworkHandle, "sparse_insert_col_float", "10.11")
-	registerSymbol(&_sparse_insert_col_float_complexSymbol, &_sparse_insert_col_float_complexErr, frameworkHandle, "sparse_insert_col_float_complex", "15.5")
-	registerSymbol(&_sparse_insert_entries_doubleSymbol, &_sparse_insert_entries_doubleErr, frameworkHandle, "sparse_insert_entries_double", "10.11")
-	registerSymbol(&_sparse_insert_entries_double_complexSymbol, &_sparse_insert_entries_double_complexErr, frameworkHandle, "sparse_insert_entries_double_complex", "15.5")
-	registerSymbol(&_sparse_insert_entries_floatSymbol, &_sparse_insert_entries_floatErr, frameworkHandle, "sparse_insert_entries_float", "10.11")
-	registerSymbol(&_sparse_insert_entries_float_complexSymbol, &_sparse_insert_entries_float_complexErr, frameworkHandle, "sparse_insert_entries_float_complex", "15.5")
+	registerFunc(&_sparse_insert_block_double, &_sparse_insert_block_doubleErr, frameworkHandle, "sparse_insert_block_double", "10.11")
+	registerFunc(&_sparse_insert_block_double_complex, &_sparse_insert_block_double_complexErr, frameworkHandle, "sparse_insert_block_double_complex", "15.5")
+	registerFunc(&_sparse_insert_block_float, &_sparse_insert_block_floatErr, frameworkHandle, "sparse_insert_block_float", "10.11")
+	registerFunc(&_sparse_insert_block_float_complex, &_sparse_insert_block_float_complexErr, frameworkHandle, "sparse_insert_block_float_complex", "15.5")
+	registerFunc(&_sparse_insert_col_double, &_sparse_insert_col_doubleErr, frameworkHandle, "sparse_insert_col_double", "10.11")
+	registerFunc(&_sparse_insert_col_double_complex, &_sparse_insert_col_double_complexErr, frameworkHandle, "sparse_insert_col_double_complex", "15.5")
+	registerFunc(&_sparse_insert_col_float, &_sparse_insert_col_floatErr, frameworkHandle, "sparse_insert_col_float", "10.11")
+	registerFunc(&_sparse_insert_col_float_complex, &_sparse_insert_col_float_complexErr, frameworkHandle, "sparse_insert_col_float_complex", "15.5")
+	registerFunc(&_sparse_insert_entries_double, &_sparse_insert_entries_doubleErr, frameworkHandle, "sparse_insert_entries_double", "10.11")
+	registerFunc(&_sparse_insert_entries_double_complex, &_sparse_insert_entries_double_complexErr, frameworkHandle, "sparse_insert_entries_double_complex", "15.5")
+	registerFunc(&_sparse_insert_entries_float, &_sparse_insert_entries_floatErr, frameworkHandle, "sparse_insert_entries_float", "10.11")
+	registerFunc(&_sparse_insert_entries_float_complex, &_sparse_insert_entries_float_complexErr, frameworkHandle, "sparse_insert_entries_float_complex", "15.5")
 	registerSymbol(&_sparse_insert_entry_doubleSymbol, &_sparse_insert_entry_doubleErr, frameworkHandle, "sparse_insert_entry_double", "10.11")
 	registerFunc(&_sparse_insert_entry_double_complex, &_sparse_insert_entry_double_complexErr, frameworkHandle, "sparse_insert_entry_double_complex", "15.5")
 	registerSymbol(&_sparse_insert_entry_floatSymbol, &_sparse_insert_entry_floatErr, frameworkHandle, "sparse_insert_entry_float", "10.11")
 	registerFunc(&_sparse_insert_entry_float_complex, &_sparse_insert_entry_float_complexErr, frameworkHandle, "sparse_insert_entry_float_complex", "15.5")
-	registerSymbol(&_sparse_insert_row_doubleSymbol, &_sparse_insert_row_doubleErr, frameworkHandle, "sparse_insert_row_double", "10.11")
-	registerSymbol(&_sparse_insert_row_double_complexSymbol, &_sparse_insert_row_double_complexErr, frameworkHandle, "sparse_insert_row_double_complex", "15.5")
-	registerSymbol(&_sparse_insert_row_floatSymbol, &_sparse_insert_row_floatErr, frameworkHandle, "sparse_insert_row_float", "10.11")
-	registerSymbol(&_sparse_insert_row_float_complexSymbol, &_sparse_insert_row_float_complexErr, frameworkHandle, "sparse_insert_row_float_complex", "15.5")
+	registerFunc(&_sparse_insert_row_double, &_sparse_insert_row_doubleErr, frameworkHandle, "sparse_insert_row_double", "10.11")
+	registerFunc(&_sparse_insert_row_double_complex, &_sparse_insert_row_double_complexErr, frameworkHandle, "sparse_insert_row_double_complex", "15.5")
+	registerFunc(&_sparse_insert_row_float, &_sparse_insert_row_floatErr, frameworkHandle, "sparse_insert_row_float", "10.11")
+	registerFunc(&_sparse_insert_row_float_complex, &_sparse_insert_row_float_complexErr, frameworkHandle, "sparse_insert_row_float_complex", "15.5")
 	registerSymbol(&_sparse_matrix_block_create_doubleSymbol, &_sparse_matrix_block_create_doubleErr, frameworkHandle, "sparse_matrix_block_create_double", "10.11")
 	registerSymbol(&_sparse_matrix_block_create_double_complexSymbol, &_sparse_matrix_block_create_double_complexErr, frameworkHandle, "sparse_matrix_block_create_double_complex", "15.5")
 	registerSymbol(&_sparse_matrix_block_create_floatSymbol, &_sparse_matrix_block_create_floatErr, frameworkHandle, "sparse_matrix_block_create_float", "10.11")
@@ -51313,38 +50976,38 @@ func init() {
 	registerSymbol(&_sparse_matrix_create_floatSymbol, &_sparse_matrix_create_floatErr, frameworkHandle, "sparse_matrix_create_float", "10.11")
 	registerSymbol(&_sparse_matrix_create_float_complexSymbol, &_sparse_matrix_create_float_complexErr, frameworkHandle, "sparse_matrix_create_float_complex", "15.5")
 	registerSymbol(&_sparse_matrix_destroySymbol, &_sparse_matrix_destroyErr, frameworkHandle, "sparse_matrix_destroy", "10.11")
-	registerSymbol(&_sparse_matrix_product_dense_doubleSymbol, &_sparse_matrix_product_dense_doubleErr, frameworkHandle, "sparse_matrix_product_dense_double", "10.11")
+	registerFunc(&_sparse_matrix_product_dense_double, &_sparse_matrix_product_dense_doubleErr, frameworkHandle, "sparse_matrix_product_dense_double", "10.11")
 	registerFunc(&_sparse_matrix_product_dense_double_complex, &_sparse_matrix_product_dense_double_complexErr, frameworkHandle, "sparse_matrix_product_dense_double_complex", "15.5")
-	registerSymbol(&_sparse_matrix_product_dense_floatSymbol, &_sparse_matrix_product_dense_floatErr, frameworkHandle, "sparse_matrix_product_dense_float", "10.11")
+	registerFunc(&_sparse_matrix_product_dense_float, &_sparse_matrix_product_dense_floatErr, frameworkHandle, "sparse_matrix_product_dense_float", "10.11")
 	registerFunc(&_sparse_matrix_product_dense_float_complex, &_sparse_matrix_product_dense_float_complexErr, frameworkHandle, "sparse_matrix_product_dense_float_complex", "15.5")
-	registerSymbol(&_sparse_matrix_product_sparse_doubleSymbol, &_sparse_matrix_product_sparse_doubleErr, frameworkHandle, "sparse_matrix_product_sparse_double", "10.11")
+	registerFunc(&_sparse_matrix_product_sparse_double, &_sparse_matrix_product_sparse_doubleErr, frameworkHandle, "sparse_matrix_product_sparse_double", "10.11")
 	registerFunc(&_sparse_matrix_product_sparse_double_complex, &_sparse_matrix_product_sparse_double_complexErr, frameworkHandle, "sparse_matrix_product_sparse_double_complex", "15.5")
-	registerSymbol(&_sparse_matrix_product_sparse_floatSymbol, &_sparse_matrix_product_sparse_floatErr, frameworkHandle, "sparse_matrix_product_sparse_float", "10.11")
+	registerFunc(&_sparse_matrix_product_sparse_float, &_sparse_matrix_product_sparse_floatErr, frameworkHandle, "sparse_matrix_product_sparse_float", "10.11")
 	registerFunc(&_sparse_matrix_product_sparse_float_complex, &_sparse_matrix_product_sparse_float_complexErr, frameworkHandle, "sparse_matrix_product_sparse_float_complex", "15.5")
 	registerSymbol(&_sparse_matrix_trace_doubleSymbol, &_sparse_matrix_trace_doubleErr, frameworkHandle, "sparse_matrix_trace_double", "10.11")
 	registerFunc(&_sparse_matrix_trace_double_complex, &_sparse_matrix_trace_double_complexErr, frameworkHandle, "sparse_matrix_trace_double_complex", "15.5")
 	registerSymbol(&_sparse_matrix_trace_floatSymbol, &_sparse_matrix_trace_floatErr, frameworkHandle, "sparse_matrix_trace_float", "10.11")
 	registerFunc(&_sparse_matrix_trace_float_complex, &_sparse_matrix_trace_float_complexErr, frameworkHandle, "sparse_matrix_trace_float_complex", "15.5")
-	registerSymbol(&_sparse_matrix_triangular_solve_dense_doubleSymbol, &_sparse_matrix_triangular_solve_dense_doubleErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_double", "10.11")
+	registerFunc(&_sparse_matrix_triangular_solve_dense_double, &_sparse_matrix_triangular_solve_dense_doubleErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_double", "10.11")
 	registerFunc(&_sparse_matrix_triangular_solve_dense_double_complex, &_sparse_matrix_triangular_solve_dense_double_complexErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_double_complex", "15.5")
-	registerSymbol(&_sparse_matrix_triangular_solve_dense_floatSymbol, &_sparse_matrix_triangular_solve_dense_floatErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_float", "10.11")
+	registerFunc(&_sparse_matrix_triangular_solve_dense_float, &_sparse_matrix_triangular_solve_dense_floatErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_float", "10.11")
 	registerFunc(&_sparse_matrix_triangular_solve_dense_float_complex, &_sparse_matrix_triangular_solve_dense_float_complexErr, frameworkHandle, "sparse_matrix_triangular_solve_dense_float_complex", "15.5")
 	registerSymbol(&_sparse_matrix_variable_block_create_doubleSymbol, &_sparse_matrix_variable_block_create_doubleErr, frameworkHandle, "sparse_matrix_variable_block_create_double", "10.11")
 	registerSymbol(&_sparse_matrix_variable_block_create_double_complexSymbol, &_sparse_matrix_variable_block_create_double_complexErr, frameworkHandle, "sparse_matrix_variable_block_create_double_complex", "15.5")
 	registerSymbol(&_sparse_matrix_variable_block_create_floatSymbol, &_sparse_matrix_variable_block_create_floatErr, frameworkHandle, "sparse_matrix_variable_block_create_float", "10.11")
 	registerSymbol(&_sparse_matrix_variable_block_create_float_complexSymbol, &_sparse_matrix_variable_block_create_float_complexErr, frameworkHandle, "sparse_matrix_variable_block_create_float_complex", "15.5")
-	registerSymbol(&_sparse_matrix_vector_product_dense_doubleSymbol, &_sparse_matrix_vector_product_dense_doubleErr, frameworkHandle, "sparse_matrix_vector_product_dense_double", "10.11")
+	registerFunc(&_sparse_matrix_vector_product_dense_double, &_sparse_matrix_vector_product_dense_doubleErr, frameworkHandle, "sparse_matrix_vector_product_dense_double", "10.11")
 	registerFunc(&_sparse_matrix_vector_product_dense_double_complex, &_sparse_matrix_vector_product_dense_double_complexErr, frameworkHandle, "sparse_matrix_vector_product_dense_double_complex", "15.5")
-	registerSymbol(&_sparse_matrix_vector_product_dense_floatSymbol, &_sparse_matrix_vector_product_dense_floatErr, frameworkHandle, "sparse_matrix_vector_product_dense_float", "10.11")
+	registerFunc(&_sparse_matrix_vector_product_dense_float, &_sparse_matrix_vector_product_dense_floatErr, frameworkHandle, "sparse_matrix_vector_product_dense_float", "10.11")
 	registerFunc(&_sparse_matrix_vector_product_dense_float_complex, &_sparse_matrix_vector_product_dense_float_complexErr, frameworkHandle, "sparse_matrix_vector_product_dense_float_complex", "15.5")
-	registerSymbol(&_sparse_outer_product_dense_doubleSymbol, &_sparse_outer_product_dense_doubleErr, frameworkHandle, "sparse_outer_product_dense_double", "10.11")
+	registerFunc(&_sparse_outer_product_dense_double, &_sparse_outer_product_dense_doubleErr, frameworkHandle, "sparse_outer_product_dense_double", "10.11")
 	registerFunc(&_sparse_outer_product_dense_double_complex, &_sparse_outer_product_dense_double_complexErr, frameworkHandle, "sparse_outer_product_dense_double_complex", "15.5")
-	registerSymbol(&_sparse_outer_product_dense_floatSymbol, &_sparse_outer_product_dense_floatErr, frameworkHandle, "sparse_outer_product_dense_float", "10.11")
+	registerFunc(&_sparse_outer_product_dense_float, &_sparse_outer_product_dense_floatErr, frameworkHandle, "sparse_outer_product_dense_float", "10.11")
 	registerFunc(&_sparse_outer_product_dense_float_complex, &_sparse_outer_product_dense_float_complexErr, frameworkHandle, "sparse_outer_product_dense_float_complex", "15.5")
-	registerSymbol(&_sparse_pack_vector_doubleSymbol, &_sparse_pack_vector_doubleErr, frameworkHandle, "sparse_pack_vector_double", "10.11")
-	registerSymbol(&_sparse_pack_vector_double_complexSymbol, &_sparse_pack_vector_double_complexErr, frameworkHandle, "sparse_pack_vector_double_complex", "15.5")
-	registerSymbol(&_sparse_pack_vector_floatSymbol, &_sparse_pack_vector_floatErr, frameworkHandle, "sparse_pack_vector_float", "10.11")
-	registerSymbol(&_sparse_pack_vector_float_complexSymbol, &_sparse_pack_vector_float_complexErr, frameworkHandle, "sparse_pack_vector_float_complex", "15.5")
+	registerFunc(&_sparse_pack_vector_double, &_sparse_pack_vector_doubleErr, frameworkHandle, "sparse_pack_vector_double", "10.11")
+	registerFunc(&_sparse_pack_vector_double_complex, &_sparse_pack_vector_double_complexErr, frameworkHandle, "sparse_pack_vector_double_complex", "15.5")
+	registerFunc(&_sparse_pack_vector_float, &_sparse_pack_vector_floatErr, frameworkHandle, "sparse_pack_vector_float", "10.11")
+	registerFunc(&_sparse_pack_vector_float_complex, &_sparse_pack_vector_float_complexErr, frameworkHandle, "sparse_pack_vector_float_complex", "15.5")
 	registerSymbol(&_sparse_permute_cols_doubleSymbol, &_sparse_permute_cols_doubleErr, frameworkHandle, "sparse_permute_cols_double", "10.11")
 	registerSymbol(&_sparse_permute_cols_double_complexSymbol, &_sparse_permute_cols_double_complexErr, frameworkHandle, "sparse_permute_cols_double_complex", "15.5")
 	registerSymbol(&_sparse_permute_cols_floatSymbol, &_sparse_permute_cols_floatErr, frameworkHandle, "sparse_permute_cols_float", "10.11")
@@ -51354,21 +51017,21 @@ func init() {
 	registerSymbol(&_sparse_permute_rows_floatSymbol, &_sparse_permute_rows_floatErr, frameworkHandle, "sparse_permute_rows_float", "10.11")
 	registerSymbol(&_sparse_permute_rows_float_complexSymbol, &_sparse_permute_rows_float_complexErr, frameworkHandle, "sparse_permute_rows_float_complex", "15.5")
 	registerSymbol(&_sparse_set_matrix_propertySymbol, &_sparse_set_matrix_propertyErr, frameworkHandle, "sparse_set_matrix_property", "10.11")
-	registerSymbol(&_sparse_unpack_vector_doubleSymbol, &_sparse_unpack_vector_doubleErr, frameworkHandle, "sparse_unpack_vector_double", "10.11")
-	registerSymbol(&_sparse_unpack_vector_double_complexSymbol, &_sparse_unpack_vector_double_complexErr, frameworkHandle, "sparse_unpack_vector_double_complex", "15.5")
-	registerSymbol(&_sparse_unpack_vector_floatSymbol, &_sparse_unpack_vector_floatErr, frameworkHandle, "sparse_unpack_vector_float", "10.11")
-	registerSymbol(&_sparse_unpack_vector_float_complexSymbol, &_sparse_unpack_vector_float_complexErr, frameworkHandle, "sparse_unpack_vector_float_complex", "15.5")
-	registerSymbol(&_sparse_vector_add_with_scale_dense_doubleSymbol, &_sparse_vector_add_with_scale_dense_doubleErr, frameworkHandle, "sparse_vector_add_with_scale_dense_double", "10.11")
+	registerFunc(&_sparse_unpack_vector_double, &_sparse_unpack_vector_doubleErr, frameworkHandle, "sparse_unpack_vector_double", "10.11")
+	registerFunc(&_sparse_unpack_vector_double_complex, &_sparse_unpack_vector_double_complexErr, frameworkHandle, "sparse_unpack_vector_double_complex", "15.5")
+	registerFunc(&_sparse_unpack_vector_float, &_sparse_unpack_vector_floatErr, frameworkHandle, "sparse_unpack_vector_float", "10.11")
+	registerFunc(&_sparse_unpack_vector_float_complex, &_sparse_unpack_vector_float_complexErr, frameworkHandle, "sparse_unpack_vector_float_complex", "15.5")
+	registerFunc(&_sparse_vector_add_with_scale_dense_double, &_sparse_vector_add_with_scale_dense_doubleErr, frameworkHandle, "sparse_vector_add_with_scale_dense_double", "10.11")
 	registerFunc(&_sparse_vector_add_with_scale_dense_double_complex, &_sparse_vector_add_with_scale_dense_double_complexErr, frameworkHandle, "sparse_vector_add_with_scale_dense_double_complex", "15.5")
-	registerSymbol(&_sparse_vector_add_with_scale_dense_floatSymbol, &_sparse_vector_add_with_scale_dense_floatErr, frameworkHandle, "sparse_vector_add_with_scale_dense_float", "10.11")
+	registerFunc(&_sparse_vector_add_with_scale_dense_float, &_sparse_vector_add_with_scale_dense_floatErr, frameworkHandle, "sparse_vector_add_with_scale_dense_float", "10.11")
 	registerFunc(&_sparse_vector_add_with_scale_dense_float_complex, &_sparse_vector_add_with_scale_dense_float_complexErr, frameworkHandle, "sparse_vector_add_with_scale_dense_float_complex", "15.5")
-	registerSymbol(&_sparse_vector_norm_doubleSymbol, &_sparse_vector_norm_doubleErr, frameworkHandle, "sparse_vector_norm_double", "10.11")
-	registerSymbol(&_sparse_vector_norm_double_complexSymbol, &_sparse_vector_norm_double_complexErr, frameworkHandle, "sparse_vector_norm_double_complex", "15.5")
-	registerSymbol(&_sparse_vector_norm_floatSymbol, &_sparse_vector_norm_floatErr, frameworkHandle, "sparse_vector_norm_float", "10.11")
-	registerSymbol(&_sparse_vector_norm_float_complexSymbol, &_sparse_vector_norm_float_complexErr, frameworkHandle, "sparse_vector_norm_float_complex", "15.5")
-	registerSymbol(&_sparse_vector_triangular_solve_dense_doubleSymbol, &_sparse_vector_triangular_solve_dense_doubleErr, frameworkHandle, "sparse_vector_triangular_solve_dense_double", "10.11")
+	registerFunc(&_sparse_vector_norm_double, &_sparse_vector_norm_doubleErr, frameworkHandle, "sparse_vector_norm_double", "10.11")
+	registerFunc(&_sparse_vector_norm_double_complex, &_sparse_vector_norm_double_complexErr, frameworkHandle, "sparse_vector_norm_double_complex", "15.5")
+	registerFunc(&_sparse_vector_norm_float, &_sparse_vector_norm_floatErr, frameworkHandle, "sparse_vector_norm_float", "10.11")
+	registerFunc(&_sparse_vector_norm_float_complex, &_sparse_vector_norm_float_complexErr, frameworkHandle, "sparse_vector_norm_float_complex", "15.5")
+	registerFunc(&_sparse_vector_triangular_solve_dense_double, &_sparse_vector_triangular_solve_dense_doubleErr, frameworkHandle, "sparse_vector_triangular_solve_dense_double", "10.11")
 	registerFunc(&_sparse_vector_triangular_solve_dense_double_complex, &_sparse_vector_triangular_solve_dense_double_complexErr, frameworkHandle, "sparse_vector_triangular_solve_dense_double_complex", "15.5")
-	registerSymbol(&_sparse_vector_triangular_solve_dense_floatSymbol, &_sparse_vector_triangular_solve_dense_floatErr, frameworkHandle, "sparse_vector_triangular_solve_dense_float", "10.11")
+	registerFunc(&_sparse_vector_triangular_solve_dense_float, &_sparse_vector_triangular_solve_dense_floatErr, frameworkHandle, "sparse_vector_triangular_solve_dense_float", "10.11")
 	registerFunc(&_sparse_vector_triangular_solve_dense_float_complex, &_sparse_vector_triangular_solve_dense_float_complexErr, frameworkHandle, "sparse_vector_triangular_solve_dense_float_complex", "15.5")
 	registerSymbol(&_vA1024ShiftSymbol, &_vA1024ShiftErr, frameworkHandle, "vA1024Shift", "10.0")
 	registerSymbol(&_vA256ShiftSymbol, &_vA256ShiftErr, frameworkHandle, "vA256Shift", "10.0")
@@ -51885,7 +51548,7 @@ func init() {
 	registerFunc(&_vImageBufferFill_CbCr16U, &_vImageBufferFill_CbCr16UErr, frameworkHandle, "vImageBufferFill_CbCr16U", "10.12")
 	registerFunc(&_vImageBufferFill_CbCr8, &_vImageBufferFill_CbCr8Err, frameworkHandle, "vImageBufferFill_CbCr8", "10.12")
 	registerSymbol(&_vImageBuffer_CopyToCVPixelBufferSymbol, &_vImageBuffer_CopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_CopyToCVPixelBuffer", "10.10")
-	registerFunc(&_vImageBuffer_GetSize, &_vImageBuffer_GetSizeErr, frameworkHandle, "vImageBuffer_GetSize", "10.9")
+	registerSymbol(&_vImageBuffer_GetSizeSymbol, &_vImageBuffer_GetSizeErr, frameworkHandle, "vImageBuffer_GetSize", "10.9")
 	registerSymbol(&_vImageBuffer_InitSymbol, &_vImageBuffer_InitErr, frameworkHandle, "vImageBuffer_Init", "10.9")
 	registerSymbol(&_vImageBuffer_InitForCopyFromCVPixelBufferSymbol, &_vImageBuffer_InitForCopyFromCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyFromCVPixelBuffer", "10.10")
 	registerSymbol(&_vImageBuffer_InitForCopyToCVPixelBufferSymbol, &_vImageBuffer_InitForCopyToCVPixelBufferErr, frameworkHandle, "vImageBuffer_InitForCopyToCVPixelBuffer", "10.10")
@@ -52022,9 +51685,9 @@ func init() {
 	registerSymbol(&_vImageConvert_FTo16SSymbol, &_vImageConvert_FTo16SErr, frameworkHandle, "vImageConvert_FTo16S", "10.3")
 	registerSymbol(&_vImageConvert_FTo16USymbol, &_vImageConvert_FTo16UErr, frameworkHandle, "vImageConvert_FTo16U", "10.3")
 	registerSymbol(&_vImageConvert_Fto16Q12Symbol, &_vImageConvert_Fto16Q12Err, frameworkHandle, "vImageConvert_Fto16Q12", "10.9")
-	registerSymbol(&_vImageConvert_Indexed1toPlanar8Symbol, &_vImageConvert_Indexed1toPlanar8Err, frameworkHandle, "vImageConvert_Indexed1toPlanar8", "10.9")
-	registerSymbol(&_vImageConvert_Indexed2toPlanar8Symbol, &_vImageConvert_Indexed2toPlanar8Err, frameworkHandle, "vImageConvert_Indexed2toPlanar8", "10.9")
-	registerSymbol(&_vImageConvert_Indexed4toPlanar8Symbol, &_vImageConvert_Indexed4toPlanar8Err, frameworkHandle, "vImageConvert_Indexed4toPlanar8", "10.9")
+	registerFunc(&_vImageConvert_Indexed1toPlanar8, &_vImageConvert_Indexed1toPlanar8Err, frameworkHandle, "vImageConvert_Indexed1toPlanar8", "10.9")
+	registerFunc(&_vImageConvert_Indexed2toPlanar8, &_vImageConvert_Indexed2toPlanar8Err, frameworkHandle, "vImageConvert_Indexed2toPlanar8", "10.9")
+	registerFunc(&_vImageConvert_Indexed4toPlanar8, &_vImageConvert_Indexed4toPlanar8Err, frameworkHandle, "vImageConvert_Indexed4toPlanar8", "10.9")
 	registerSymbol(&_vImageConvert_Planar16FtoPlanar8Symbol, &_vImageConvert_Planar16FtoPlanar8Err, frameworkHandle, "vImageConvert_Planar16FtoPlanar8", "10.9")
 	registerSymbol(&_vImageConvert_Planar16FtoPlanarFSymbol, &_vImageConvert_Planar16FtoPlanarFErr, frameworkHandle, "vImageConvert_Planar16FtoPlanarF", "10.4")
 	registerSymbol(&_vImageConvert_Planar16Q12toARGB16FSymbol, &_vImageConvert_Planar16Q12toARGB16FErr, frameworkHandle, "vImageConvert_Planar16Q12toARGB16F", "10.12")
@@ -52045,9 +51708,9 @@ func init() {
 	registerFunc(&_vImageConvert_Planar8ToXRGBFFFF, &_vImageConvert_Planar8ToXRGBFFFFErr, frameworkHandle, "vImageConvert_Planar8ToXRGBFFFF", "10.6")
 	registerSymbol(&_vImageConvert_Planar8toARGB1555Symbol, &_vImageConvert_Planar8toARGB1555Err, frameworkHandle, "vImageConvert_Planar8toARGB1555", "10.4")
 	registerSymbol(&_vImageConvert_Planar8toARGB8888Symbol, &_vImageConvert_Planar8toARGB8888Err, frameworkHandle, "vImageConvert_Planar8toARGB8888", "10.3")
-	registerSymbol(&_vImageConvert_Planar8toIndexed1Symbol, &_vImageConvert_Planar8toIndexed1Err, frameworkHandle, "vImageConvert_Planar8toIndexed1", "10.9")
-	registerSymbol(&_vImageConvert_Planar8toIndexed2Symbol, &_vImageConvert_Planar8toIndexed2Err, frameworkHandle, "vImageConvert_Planar8toIndexed2", "10.9")
-	registerSymbol(&_vImageConvert_Planar8toIndexed4Symbol, &_vImageConvert_Planar8toIndexed4Err, frameworkHandle, "vImageConvert_Planar8toIndexed4", "10.9")
+	registerFunc(&_vImageConvert_Planar8toIndexed1, &_vImageConvert_Planar8toIndexed1Err, frameworkHandle, "vImageConvert_Planar8toIndexed1", "10.9")
+	registerFunc(&_vImageConvert_Planar8toIndexed2, &_vImageConvert_Planar8toIndexed2Err, frameworkHandle, "vImageConvert_Planar8toIndexed2", "10.9")
+	registerFunc(&_vImageConvert_Planar8toIndexed4, &_vImageConvert_Planar8toIndexed4Err, frameworkHandle, "vImageConvert_Planar8toIndexed4", "10.9")
 	registerSymbol(&_vImageConvert_Planar8toPlanar1Symbol, &_vImageConvert_Planar8toPlanar1Err, frameworkHandle, "vImageConvert_Planar8toPlanar1", "10.9")
 	registerSymbol(&_vImageConvert_Planar8toPlanar16FSymbol, &_vImageConvert_Planar8toPlanar16FErr, frameworkHandle, "vImageConvert_Planar8toPlanar16F", "10.9")
 	registerSymbol(&_vImageConvert_Planar8toPlanar2Symbol, &_vImageConvert_Planar8toPlanar2Err, frameworkHandle, "vImageConvert_Planar8toPlanar2", "10.9")
@@ -52101,7 +51764,7 @@ func init() {
 	registerSymbol(&_vImageConvert_RGBFFFtoARGBFFFFSymbol, &_vImageConvert_RGBFFFtoARGBFFFFErr, frameworkHandle, "vImageConvert_RGBFFFtoARGBFFFF", "10.9")
 	registerSymbol(&_vImageConvert_RGBFFFtoBGRAFFFFSymbol, &_vImageConvert_RGBFFFtoBGRAFFFFErr, frameworkHandle, "vImageConvert_RGBFFFtoBGRAFFFF", "10.9")
 	registerSymbol(&_vImageConvert_RGBFFFtoPlanarFSymbol, &_vImageConvert_RGBFFFtoPlanarFErr, frameworkHandle, "vImageConvert_RGBFFFtoPlanarF", "10.4")
-	registerSymbol(&_vImageConvert_RGBFFFtoRGB888_ditheredSymbol, &_vImageConvert_RGBFFFtoRGB888_ditheredErr, frameworkHandle, "vImageConvert_RGBFFFtoRGB888_dithered", "10.10")
+	registerFunc(&_vImageConvert_RGBFFFtoRGB888_dithered, &_vImageConvert_RGBFFFtoRGB888_ditheredErr, frameworkHandle, "vImageConvert_RGBFFFtoRGB888_dithered", "10.10")
 	registerSymbol(&_vImageConvert_RGBFFFtoRGBAFFFFSymbol, &_vImageConvert_RGBFFFtoRGBAFFFFErr, frameworkHandle, "vImageConvert_RGBFFFtoRGBAFFFF", "10.9")
 	registerFunc(&_vImageConvert_XRGB2101010ToARGB16F, &_vImageConvert_XRGB2101010ToARGB16FErr, frameworkHandle, "vImageConvert_XRGB2101010ToARGB16F", "10.12")
 	registerFunc(&_vImageConvert_XRGB2101010ToARGB16Q12, &_vImageConvert_XRGB2101010ToARGB16Q12Err, frameworkHandle, "vImageConvert_XRGB2101010ToARGB16Q12", "10.12")
@@ -52115,7 +51778,7 @@ func init() {
 	registerSymbol(&_vImageConverter_CreateForCVToCGImageFormatSymbol, &_vImageConverter_CreateForCVToCGImageFormatErr, frameworkHandle, "vImageConverter_CreateForCVToCGImageFormat", "10.10")
 	registerSymbol(&_vImageConverter_CreateWithCGColorConversionInfoSymbol, &_vImageConverter_CreateWithCGColorConversionInfoErr, frameworkHandle, "vImageConverter_CreateWithCGColorConversionInfo", "11.0")
 	registerSymbol(&_vImageConverter_CreateWithCGImageFormatSymbol, &_vImageConverter_CreateWithCGImageFormatErr, frameworkHandle, "vImageConverter_CreateWithCGImageFormat", "10.9")
-	registerSymbol(&_vImageConverter_CreateWithColorSyncCodeFragmentSymbol, &_vImageConverter_CreateWithColorSyncCodeFragmentErr, frameworkHandle, "vImageConverter_CreateWithColorSyncCodeFragment", "10.9")
+	registerFunc(&_vImageConverter_CreateWithColorSyncCodeFragment, &_vImageConverter_CreateWithColorSyncCodeFragmentErr, frameworkHandle, "vImageConverter_CreateWithColorSyncCodeFragment", "10.9")
 	registerSymbol(&_vImageConverter_GetDestinationBufferOrderSymbol, &_vImageConverter_GetDestinationBufferOrderErr, frameworkHandle, "vImageConverter_GetDestinationBufferOrder", "10.10")
 	registerSymbol(&_vImageConverter_GetNumberOfDestinationBuffersSymbol, &_vImageConverter_GetNumberOfDestinationBuffersErr, frameworkHandle, "vImageConverter_GetNumberOfDestinationBuffers", "10.10")
 	registerSymbol(&_vImageConverter_GetNumberOfSourceBuffersSymbol, &_vImageConverter_GetNumberOfSourceBuffersErr, frameworkHandle, "vImageConverter_GetNumberOfSourceBuffers", "10.10")
@@ -52124,8 +51787,6 @@ func init() {
 	registerSymbol(&_vImageConverter_ReleaseSymbol, &_vImageConverter_ReleaseErr, frameworkHandle, "vImageConverter_Release", "10.9")
 	registerSymbol(&_vImageConverter_RetainSymbol, &_vImageConverter_RetainErr, frameworkHandle, "vImageConverter_Retain", "10.9")
 	registerFunc(&_vImageConvolveFloatKernel_ARGB8888, &_vImageConvolveFloatKernel_ARGB8888Err, frameworkHandle, "vImageConvolveFloatKernel_ARGB8888", "14.0")
-	registerFunc(&_vImageConvolveMultiKernel_ARGB8888, &_vImageConvolveMultiKernel_ARGB8888Err, frameworkHandle, "vImageConvolveMultiKernel_ARGB8888", "10.4")
-	registerFunc(&_vImageConvolveMultiKernel_ARGBFFFF, &_vImageConvolveMultiKernel_ARGBFFFFErr, frameworkHandle, "vImageConvolveMultiKernel_ARGBFFFF", "10.4")
 	registerFunc(&_vImageConvolveWithBias_ARGB16F, &_vImageConvolveWithBias_ARGB16FErr, frameworkHandle, "vImageConvolveWithBias_ARGB16F", "13.0")
 	registerFunc(&_vImageConvolveWithBias_ARGB8888, &_vImageConvolveWithBias_ARGB8888Err, frameworkHandle, "vImageConvolveWithBias_ARGB8888", "10.4")
 	registerFunc(&_vImageConvolveWithBias_ARGBFFFF, &_vImageConvolveWithBias_ARGBFFFFErr, frameworkHandle, "vImageConvolveWithBias_ARGBFFFF", "10.4")
@@ -52149,8 +51810,8 @@ func init() {
 	registerFunc(&_vImageDilate_ARGBFFFF, &_vImageDilate_ARGBFFFFErr, frameworkHandle, "vImageDilate_ARGBFFFF", "10.3")
 	registerFunc(&_vImageDilate_Planar8, &_vImageDilate_Planar8Err, frameworkHandle, "vImageDilate_Planar8", "10.3")
 	registerFunc(&_vImageDilate_PlanarF, &_vImageDilate_PlanarFErr, frameworkHandle, "vImageDilate_PlanarF", "10.3")
-	registerSymbol(&_vImageEndsInContrastStretch_ARGB8888Symbol, &_vImageEndsInContrastStretch_ARGB8888Err, frameworkHandle, "vImageEndsInContrastStretch_ARGB8888", "10.3")
-	registerSymbol(&_vImageEndsInContrastStretch_ARGBFFFFSymbol, &_vImageEndsInContrastStretch_ARGBFFFFErr, frameworkHandle, "vImageEndsInContrastStretch_ARGBFFFF", "10.3")
+	registerFunc(&_vImageEndsInContrastStretch_ARGB8888, &_vImageEndsInContrastStretch_ARGB8888Err, frameworkHandle, "vImageEndsInContrastStretch_ARGB8888", "10.3")
+	registerFunc(&_vImageEndsInContrastStretch_ARGBFFFF, &_vImageEndsInContrastStretch_ARGBFFFFErr, frameworkHandle, "vImageEndsInContrastStretch_ARGBFFFF", "10.3")
 	registerSymbol(&_vImageEndsInContrastStretch_Planar8Symbol, &_vImageEndsInContrastStretch_Planar8Err, frameworkHandle, "vImageEndsInContrastStretch_Planar8", "10.3")
 	registerSymbol(&_vImageEndsInContrastStretch_PlanarFSymbol, &_vImageEndsInContrastStretch_PlanarFErr, frameworkHandle, "vImageEndsInContrastStretch_PlanarF", "10.3")
 	registerSymbol(&_vImageEqualization_ARGB8888Symbol, &_vImageEqualization_ARGB8888Err, frameworkHandle, "vImageEqualization_ARGB8888", "10.3")
@@ -52185,15 +51846,10 @@ func init() {
 	registerFunc(&_vImageGamma_Planar8toPlanarF, &_vImageGamma_Planar8toPlanarFErr, frameworkHandle, "vImageGamma_Planar8toPlanarF", "10.4")
 	registerFunc(&_vImageGamma_PlanarF, &_vImageGamma_PlanarFErr, frameworkHandle, "vImageGamma_PlanarF", "10.4")
 	registerFunc(&_vImageGamma_PlanarFtoPlanar8, &_vImageGamma_PlanarFtoPlanar8Err, frameworkHandle, "vImageGamma_PlanarFtoPlanar8", "10.4")
-	registerSymbol(&_vImageGetPerspectiveWarpSymbol, &_vImageGetPerspectiveWarpErr, frameworkHandle, "vImageGetPerspectiveWarp", "13.0")
 	registerFunc(&_vImageGetResamplingFilterExtent, &_vImageGetResamplingFilterExtentErr, frameworkHandle, "vImageGetResamplingFilterExtent", "10.9")
 	registerFunc(&_vImageGetResamplingFilterSize, &_vImageGetResamplingFilterSizeErr, frameworkHandle, "vImageGetResamplingFilterSize", "10.3")
-	registerSymbol(&_vImageHistogramCalculation_ARGB8888Symbol, &_vImageHistogramCalculation_ARGB8888Err, frameworkHandle, "vImageHistogramCalculation_ARGB8888", "10.3")
-	registerSymbol(&_vImageHistogramCalculation_ARGBFFFFSymbol, &_vImageHistogramCalculation_ARGBFFFFErr, frameworkHandle, "vImageHistogramCalculation_ARGBFFFF", "10.3")
 	registerSymbol(&_vImageHistogramCalculation_Planar8Symbol, &_vImageHistogramCalculation_Planar8Err, frameworkHandle, "vImageHistogramCalculation_Planar8", "10.3")
 	registerSymbol(&_vImageHistogramCalculation_PlanarFSymbol, &_vImageHistogramCalculation_PlanarFErr, frameworkHandle, "vImageHistogramCalculation_PlanarF", "10.3")
-	registerSymbol(&_vImageHistogramSpecification_ARGB8888Symbol, &_vImageHistogramSpecification_ARGB8888Err, frameworkHandle, "vImageHistogramSpecification_ARGB8888", "10.3")
-	registerSymbol(&_vImageHistogramSpecification_ARGBFFFFSymbol, &_vImageHistogramSpecification_ARGBFFFFErr, frameworkHandle, "vImageHistogramSpecification_ARGBFFFF", "10.3")
 	registerSymbol(&_vImageHistogramSpecification_Planar8Symbol, &_vImageHistogramSpecification_Planar8Err, frameworkHandle, "vImageHistogramSpecification_Planar8", "10.3")
 	registerSymbol(&_vImageHistogramSpecification_PlanarFSymbol, &_vImageHistogramSpecification_PlanarFErr, frameworkHandle, "vImageHistogramSpecification_PlanarF", "10.3")
 	registerSymbol(&_vImageHorizontalReflect_ARGB16FSymbol, &_vImageHorizontalReflect_ARGB16FErr, frameworkHandle, "vImageHorizontalReflect_ARGB16F", "13.0")
@@ -52233,17 +51889,17 @@ func init() {
 	registerFunc(&_vImageHorizontalShear_PlanarF, &_vImageHorizontalShear_PlanarFErr, frameworkHandle, "vImageHorizontalShear_PlanarF", "10.3")
 	registerFunc(&_vImageHorizontalShear_XRGB2101010W, &_vImageHorizontalShear_XRGB2101010WErr, frameworkHandle, "vImageHorizontalShear_XRGB2101010W", "10.12")
 	registerSymbol(&_vImageInterpolatedLookupTable_PlanarFSymbol, &_vImageInterpolatedLookupTable_PlanarFErr, frameworkHandle, "vImageInterpolatedLookupTable_PlanarF", "10.4")
-	registerSymbol(&_vImageLookupTable_8to64USymbol, &_vImageLookupTable_8to64UErr, frameworkHandle, "vImageLookupTable_8to64U", "10.9")
-	registerSymbol(&_vImageLookupTable_Planar16Symbol, &_vImageLookupTable_Planar16Err, frameworkHandle, "vImageLookupTable_Planar16", "10.9")
-	registerSymbol(&_vImageLookupTable_Planar8toPlanar128Symbol, &_vImageLookupTable_Planar8toPlanar128Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar128", "10.9")
-	registerSymbol(&_vImageLookupTable_Planar8toPlanar16Symbol, &_vImageLookupTable_Planar8toPlanar16Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar16", "10.9")
-	registerSymbol(&_vImageLookupTable_Planar8toPlanar24Symbol, &_vImageLookupTable_Planar8toPlanar24Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar24", "10.9")
-	registerSymbol(&_vImageLookupTable_Planar8toPlanar48Symbol, &_vImageLookupTable_Planar8toPlanar48Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar48", "10.9")
-	registerSymbol(&_vImageLookupTable_Planar8toPlanar96Symbol, &_vImageLookupTable_Planar8toPlanar96Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar96", "10.9")
-	registerSymbol(&_vImageLookupTable_Planar8toPlanarFSymbol, &_vImageLookupTable_Planar8toPlanarFErr, frameworkHandle, "vImageLookupTable_Planar8toPlanarF", "10.4")
-	registerSymbol(&_vImageLookupTable_PlanarFtoPlanar8Symbol, &_vImageLookupTable_PlanarFtoPlanar8Err, frameworkHandle, "vImageLookupTable_PlanarFtoPlanar8", "10.4")
-	registerSymbol(&_vImageMatrixMultiply_ARGB8888Symbol, &_vImageMatrixMultiply_ARGB8888Err, frameworkHandle, "vImageMatrixMultiply_ARGB8888", "10.4")
-	registerSymbol(&_vImageMatrixMultiply_ARGB8888ToPlanar8Symbol, &_vImageMatrixMultiply_ARGB8888ToPlanar8Err, frameworkHandle, "vImageMatrixMultiply_ARGB8888ToPlanar8", "10.11")
+	registerFunc(&_vImageLookupTable_8to64U, &_vImageLookupTable_8to64UErr, frameworkHandle, "vImageLookupTable_8to64U", "10.9")
+	registerFunc(&_vImageLookupTable_Planar16, &_vImageLookupTable_Planar16Err, frameworkHandle, "vImageLookupTable_Planar16", "10.9")
+	registerFunc(&_vImageLookupTable_Planar8toPlanar128, &_vImageLookupTable_Planar8toPlanar128Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar128", "10.9")
+	registerFunc(&_vImageLookupTable_Planar8toPlanar16, &_vImageLookupTable_Planar8toPlanar16Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar16", "10.9")
+	registerFunc(&_vImageLookupTable_Planar8toPlanar24, &_vImageLookupTable_Planar8toPlanar24Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar24", "10.9")
+	registerFunc(&_vImageLookupTable_Planar8toPlanar48, &_vImageLookupTable_Planar8toPlanar48Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar48", "10.9")
+	registerFunc(&_vImageLookupTable_Planar8toPlanar96, &_vImageLookupTable_Planar8toPlanar96Err, frameworkHandle, "vImageLookupTable_Planar8toPlanar96", "10.9")
+	registerFunc(&_vImageLookupTable_Planar8toPlanarF, &_vImageLookupTable_Planar8toPlanarFErr, frameworkHandle, "vImageLookupTable_Planar8toPlanarF", "10.4")
+	registerFunc(&_vImageLookupTable_PlanarFtoPlanar8, &_vImageLookupTable_PlanarFtoPlanar8Err, frameworkHandle, "vImageLookupTable_PlanarFtoPlanar8", "10.4")
+	registerFunc(&_vImageMatrixMultiply_ARGB8888, &_vImageMatrixMultiply_ARGB8888Err, frameworkHandle, "vImageMatrixMultiply_ARGB8888", "10.4")
+	registerFunc(&_vImageMatrixMultiply_ARGB8888ToPlanar8, &_vImageMatrixMultiply_ARGB8888ToPlanar8Err, frameworkHandle, "vImageMatrixMultiply_ARGB8888ToPlanar8", "10.11")
 	registerFunc(&_vImageMatrixMultiply_ARGBFFFF, &_vImageMatrixMultiply_ARGBFFFFErr, frameworkHandle, "vImageMatrixMultiply_ARGBFFFF", "10.4")
 	registerFunc(&_vImageMatrixMultiply_ARGBFFFFToPlanarF, &_vImageMatrixMultiply_ARGBFFFFToPlanarFErr, frameworkHandle, "vImageMatrixMultiply_ARGBFFFFToPlanarF", "10.11")
 	registerSymbol(&_vImageMatrixMultiply_Planar16SSymbol, &_vImageMatrixMultiply_Planar16SErr, frameworkHandle, "vImageMatrixMultiply_Planar16S", "10.9")
@@ -52377,8 +52033,8 @@ func init() {
 	registerFunc(&_vImageSymmetricPiecewiseGamma_Planar16Q12, &_vImageSymmetricPiecewiseGamma_Planar16Q12Err, frameworkHandle, "vImageSymmetricPiecewiseGamma_Planar16Q12", "10.12")
 	registerFunc(&_vImageSymmetricPiecewiseGamma_PlanarF, &_vImageSymmetricPiecewiseGamma_PlanarFErr, frameworkHandle, "vImageSymmetricPiecewiseGamma_PlanarF", "10.12")
 	registerFunc(&_vImageSymmetricPiecewisePolynomial_PlanarF, &_vImageSymmetricPiecewisePolynomial_PlanarFErr, frameworkHandle, "vImageSymmetricPiecewisePolynomial_PlanarF", "10.11")
-	registerSymbol(&_vImageTableLookUp_ARGB8888Symbol, &_vImageTableLookUp_ARGB8888Err, frameworkHandle, "vImageTableLookUp_ARGB8888", "10.3")
-	registerSymbol(&_vImageTableLookUp_Planar8Symbol, &_vImageTableLookUp_Planar8Err, frameworkHandle, "vImageTableLookUp_Planar8", "10.3")
+	registerFunc(&_vImageTableLookUp_ARGB8888, &_vImageTableLookUp_ARGB8888Err, frameworkHandle, "vImageTableLookUp_ARGB8888", "10.3")
+	registerFunc(&_vImageTableLookUp_Planar8, &_vImageTableLookUp_Planar8Err, frameworkHandle, "vImageTableLookUp_Planar8", "10.3")
 	registerFunc(&_vImageTentConvolve_ARGB8888, &_vImageTentConvolve_ARGB8888Err, frameworkHandle, "vImageTentConvolve_ARGB8888", "10.4")
 	registerSymbol(&_vImageTentConvolve_Planar8Symbol, &_vImageTentConvolve_Planar8Err, frameworkHandle, "vImageTentConvolve_Planar8", "10.4")
 	registerSymbol(&_vImageUnpremultiplyData_ARGB16Q12Symbol, &_vImageUnpremultiplyData_ARGB16Q12Err, frameworkHandle, "vImageUnpremultiplyData_ARGB16Q12", "10.9")

@@ -45,9 +45,14 @@ func (mc MPSCNNDropoutGradientClass) Alloc() MPSCNNDropoutGradient {
 
 // A gradient dropout filter.
 //
+// # Initializers
+//
+//   - [MPSCNNDropoutGradient.InitWithDeviceKeepProbabilitySeedMaskStrideInPixels]
+//
 // # Instance Properties
 //
 //   - [MPSCNNDropoutGradient.KeepProbability]
+//   - [MPSCNNDropoutGradient.MaskStrideInPixels]
 //   - [MPSCNNDropoutGradient.Seed]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient
@@ -67,18 +72,28 @@ func MPSCNNDropoutGradientFromID(id objc.ID) MPSCNNDropoutGradient {
 
 // An interface definition for the [MPSCNNDropoutGradient] class.
 //
+// # Initializers
+//
+//   - [IMPSCNNDropoutGradient.InitWithDeviceKeepProbabilitySeedMaskStrideInPixels]
+//
 // # Instance Properties
 //
 //   - [IMPSCNNDropoutGradient.KeepProbability]
+//   - [IMPSCNNDropoutGradient.MaskStrideInPixels]
 //   - [IMPSCNNDropoutGradient.Seed]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient
 type IMPSCNNDropoutGradient interface {
 	IMPSCNNGradientKernel
 
+	// Topic: Initializers
+
+	InitWithDeviceKeepProbabilitySeedMaskStrideInPixels(device metal.MTLDevice, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradient
+
 	// Topic: Instance Properties
 
 	KeepProbability() float32
+	MaskStrideInPixels() metal.MTLSize
 	Seed() uint
 }
 
@@ -101,8 +116,12 @@ func NewMPSCNNDropoutGradient() MPSCNNDropoutGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNDropoutGradient instead.
-var NewCNNDropoutGradient = NewMPSCNNDropoutGradient
+// Deprecated: Use [NewMPSCNNDropoutGradient] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradient() MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNDropoutGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNDropoutGradient {
@@ -111,8 +130,12 @@ func NewMPSCNNDropoutGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNDropo
 	return MPSCNNDropoutGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNDropoutGradientWithCoder instead.
-var NewCNNDropoutGradientWithCoder = NewMPSCNNDropoutGradientWithCoder
+// Deprecated: Use [NewMPSCNNDropoutGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient/init(coder:device:)
 func NewMPSCNNDropoutGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDropoutGradient {
@@ -121,8 +144,12 @@ func NewMPSCNNDropoutGradientWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSCNNDropoutGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNDropoutGradientWithCoderDevice instead.
-var NewCNNDropoutGradientWithCoderDevice = NewMPSCNNDropoutGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNDropoutGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNDropoutGradientWithDevice(device metal.MTLDevice) MPSCNNDropoutGradient {
@@ -131,13 +158,43 @@ func NewMPSCNNDropoutGradientWithDevice(device metal.MTLDevice) MPSCNNDropoutGra
 	return MPSCNNDropoutGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNDropoutGradientWithDevice instead.
-var NewCNNDropoutGradientWithDevice = NewMPSCNNDropoutGradientWithDevice
+// Deprecated: Use [NewMPSCNNDropoutGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientWithDevice(device metal.MTLDevice) MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradientWithDevice(device)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient/init(device:keepProbability:seed:maskStrideInPixels:)
+func NewMPSCNNDropoutGradientWithDeviceKeepProbabilitySeedMaskStrideInPixels(device metal.MTLDevice, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradient {
+	instance := getMPSCNNDropoutGradientClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:keepProbability:seed:maskStrideInPixels:"), device, keepProbability, seed, maskStrideInPixels)
+	return MPSCNNDropoutGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNDropoutGradientWithDeviceKeepProbabilitySeedMaskStrideInPixels] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientWithDeviceKeepProbabilitySeedMaskStrideInPixels(device metal.MTLDevice, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradientWithDeviceKeepProbabilitySeedMaskStrideInPixels(device, keepProbability, seed, maskStrideInPixels)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient/init(device:keepProbability:seed:maskStrideInPixels:)
+func (c MPSCNNDropoutGradient) InitWithDeviceKeepProbabilitySeedMaskStrideInPixels(device metal.MTLDevice, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradient {
+	rv := objc.Send[MPSCNNDropoutGradient](c.ID, objc.Sel("initWithDevice:keepProbability:seed:maskStrideInPixels:"), device, keepProbability, seed, maskStrideInPixels)
+	return rv
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient/keepProbability
 func (c MPSCNNDropoutGradient) KeepProbability() float32 {
 	rv := objc.Send[float32](c.ID, objc.Sel("keepProbability"))
 	return rv
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient/maskStrideInPixels
+func (c MPSCNNDropoutGradient) MaskStrideInPixels() metal.MTLSize {
+	rv := objc.Send[metal.MTLSize](c.ID, objc.Sel("maskStrideInPixels"))
+	return metal.MTLSize(rv)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient/seed

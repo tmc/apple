@@ -103,8 +103,12 @@ func NewMPSCNNUpsamplingGradient() MPSCNNUpsamplingGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNUpsamplingGradient instead.
-var NewCNNUpsamplingGradient = NewMPSCNNUpsamplingGradient
+// Deprecated: Use [NewMPSCNNUpsamplingGradient] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingGradient() MPSCNNUpsamplingGradient {
+	return NewMPSCNNUpsamplingGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNUpsamplingGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingGradient {
@@ -113,8 +117,12 @@ func NewMPSCNNUpsamplingGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUp
 	return MPSCNNUpsamplingGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingGradientWithCoder instead.
-var NewCNNUpsamplingGradientWithCoder = NewMPSCNNUpsamplingGradientWithCoder
+// Deprecated: Use [NewMPSCNNUpsamplingGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingGradient {
+	return NewMPSCNNUpsamplingGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
 func NewMPSCNNUpsamplingGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingGradient {
@@ -123,8 +131,12 @@ func NewMPSCNNUpsamplingGradientWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSCNNUpsamplingGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingGradientWithCoderDevice instead.
-var NewCNNUpsamplingGradientWithCoderDevice = NewMPSCNNUpsamplingGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNUpsamplingGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingGradient {
+	return NewMPSCNNUpsamplingGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNUpsamplingGradientWithDevice(device metal.MTLDevice) MPSCNNUpsamplingGradient {
@@ -133,8 +145,12 @@ func NewMPSCNNUpsamplingGradientWithDevice(device metal.MTLDevice) MPSCNNUpsampl
 	return MPSCNNUpsamplingGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingGradientWithDevice instead.
-var NewCNNUpsamplingGradientWithDevice = NewMPSCNNUpsamplingGradientWithDevice
+// Deprecated: Use [NewMPSCNNUpsamplingGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingGradientWithDevice(device metal.MTLDevice) MPSCNNUpsamplingGradient {
+	return NewMPSCNNUpsamplingGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingGradient/scaleFactorX
 func (c MPSCNNUpsamplingGradient) ScaleFactorX() float64 {

@@ -119,8 +119,12 @@ func NewVNDetectFaceLandmarksRequest() VNDetectFaceLandmarksRequest {
 	return rv
 }
 
-// Deprecated: use NewVNDetectFaceLandmarksRequest instead.
-var NewDetectFaceLandmarksRequest = NewVNDetectFaceLandmarksRequest
+// Deprecated: Use [NewVNDetectFaceLandmarksRequest] instead.
+//
+//go:fix inline
+func NewDetectFaceLandmarksRequest() VNDetectFaceLandmarksRequest {
+	return NewVNDetectFaceLandmarksRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -141,8 +145,12 @@ func NewVNDetectFaceLandmarksRequestWithCompletionHandler(completionHandler VNRe
 	return VNDetectFaceLandmarksRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectFaceLandmarksRequestWithCompletionHandler instead.
-var NewDetectFaceLandmarksRequestWithCompletionHandler = NewVNDetectFaceLandmarksRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectFaceLandmarksRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectFaceLandmarksRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectFaceLandmarksRequest {
+	return NewVNDetectFaceLandmarksRequestWithCompletionHandler(completionHandler)
+}
 
 // An array of [VNFaceObservation] objects to process as part of the request.
 //

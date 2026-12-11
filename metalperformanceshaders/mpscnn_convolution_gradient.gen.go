@@ -149,8 +149,12 @@ func NewMPSCNNConvolutionGradient() MPSCNNConvolutionGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNConvolutionGradient instead.
-var NewCNNConvolutionGradient = NewMPSCNNConvolutionGradient
+// Deprecated: Use [NewMPSCNNConvolutionGradient] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradient() MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNConvolutionGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionGradient {
@@ -159,8 +163,12 @@ func NewMPSCNNConvolutionGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNC
 	return MPSCNNConvolutionGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionGradientWithCoder instead.
-var NewCNNConvolutionGradientWithCoder = NewMPSCNNConvolutionGradientWithCoder
+// Deprecated: Use [NewMPSCNNConvolutionGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradient/init(coder:device:)
 func NewMPSCNNConvolutionGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionGradient {
@@ -169,8 +177,12 @@ func NewMPSCNNConvolutionGradientWithCoderDevice(aDecoder foundation.INSCoder, d
 	return MPSCNNConvolutionGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionGradientWithCoderDevice instead.
-var NewCNNConvolutionGradientWithCoderDevice = NewMPSCNNConvolutionGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNConvolutionGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNConvolutionGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionGradient {
@@ -179,8 +191,12 @@ func NewMPSCNNConvolutionGradientWithDevice(device metal.MTLDevice) MPSCNNConvol
 	return MPSCNNConvolutionGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionGradientWithDevice instead.
-var NewCNNConvolutionGradientWithDevice = NewMPSCNNConvolutionGradientWithDevice
+// Deprecated: Use [NewMPSCNNConvolutionGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradient/init(device:weights:)
 func NewMPSCNNConvolutionGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradient {
@@ -189,8 +205,12 @@ func NewMPSCNNConvolutionGradientWithDeviceWeights(device metal.MTLDevice, weigh
 	return MPSCNNConvolutionGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionGradientWithDeviceWeights instead.
-var NewCNNConvolutionGradientWithDeviceWeights = NewMPSCNNConvolutionGradientWithDeviceWeights
+// Deprecated: Use [NewMPSCNNConvolutionGradientWithDeviceWeights] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradientWithDeviceWeights(device, weights)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradient/init(device:weights:)
 func (c MPSCNNConvolutionGradient) InitWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradient {

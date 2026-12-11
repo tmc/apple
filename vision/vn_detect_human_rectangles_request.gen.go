@@ -100,8 +100,12 @@ func NewVNDetectHumanRectanglesRequest() VNDetectHumanRectanglesRequest {
 	return rv
 }
 
-// Deprecated: use NewVNDetectHumanRectanglesRequest instead.
-var NewDetectHumanRectanglesRequest = NewVNDetectHumanRectanglesRequest
+// Deprecated: Use [NewVNDetectHumanRectanglesRequest] instead.
+//
+//go:fix inline
+func NewDetectHumanRectanglesRequest() VNDetectHumanRectanglesRequest {
+	return NewVNDetectHumanRectanglesRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -122,8 +126,12 @@ func NewVNDetectHumanRectanglesRequestWithCompletionHandler(completionHandler VN
 	return VNDetectHumanRectanglesRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectHumanRectanglesRequestWithCompletionHandler instead.
-var NewDetectHumanRectanglesRequestWithCompletionHandler = NewVNDetectHumanRectanglesRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectHumanRectanglesRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectHumanRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanRectanglesRequest {
+	return NewVNDetectHumanRectanglesRequestWithCompletionHandler(completionHandler)
+}
 
 // A Boolean value that indicates whether the request requires detecting a
 // full body or upper body only to produce a result.

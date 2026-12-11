@@ -150,6 +150,13 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
+}
+
 var _aUEventListenerAddEventTypeSymbol uintptr
 var _aUEventListenerAddEventTypeErr error
 
@@ -298,16 +305,17 @@ func AUEventListenerRemoveEventType(inListener AUEventListenerRef, inObject unsa
 	return result
 }
 
-var _aUGraphAddNode func(inGraph AUGraph, inDescription *AudioComponentDescription, outNode *AUNode) int32
+var _aUGraphAddNodeSymbol uintptr
 var _aUGraphAddNodeErr error
 
 // TryAUGraphAddNode is like [AUGraphAddNode] but returns an error
 // instead of panicking if AUGraphAddNode is unavailable at run time.
 func TryAUGraphAddNode(inGraph AUGraph, inDescription *AudioComponentDescription, outNode *AUNode) (int32, error) {
-	if _aUGraphAddNode == nil {
+	if _aUGraphAddNodeSymbol == 0 {
 		return 0, symbolCallError("AUGraphAddNode", "10.5", _aUGraphAddNodeErr)
 	}
-	return _aUGraphAddNode(inGraph, inDescription, outNode), nil
+	_r1 := appleffi.Call3(_aUGraphAddNodeSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(inDescription)), uintptr(unsafe.Pointer(outNode)))
+	return int32(_r1), nil
 }
 
 // AUGraphAddNode adds a node to an audio processing graph.
@@ -358,16 +366,17 @@ func AUGraphAddRenderNotify(inGraph AUGraph, inCallback AURenderCallback, inRefC
 	return result
 }
 
-var _aUGraphClearConnections func(inGraph AUGraph) int32
+var _aUGraphClearConnectionsSymbol uintptr
 var _aUGraphClearConnectionsErr error
 
 // TryAUGraphClearConnections is like [AUGraphClearConnections] but returns an error
 // instead of panicking if AUGraphClearConnections is unavailable at run time.
 func TryAUGraphClearConnections(inGraph AUGraph) (int32, error) {
-	if _aUGraphClearConnections == nil {
+	if _aUGraphClearConnectionsSymbol == 0 {
 		return 0, symbolCallError("AUGraphClearConnections", "10.0", _aUGraphClearConnectionsErr)
 	}
-	return _aUGraphClearConnections(inGraph), nil
+	_r1 := appleffi.Call1(_aUGraphClearConnectionsSymbol, uintptr(inGraph))
+	return int32(_r1), nil
 }
 
 // AUGraphClearConnections clears all of the interactions in an audio unit processing graph.
@@ -388,16 +397,17 @@ func AUGraphClearConnections(inGraph AUGraph) int32 {
 	return result
 }
 
-var _aUGraphClose func(inGraph AUGraph) int32
+var _aUGraphCloseSymbol uintptr
 var _aUGraphCloseErr error
 
 // TryAUGraphClose is like [AUGraphClose] but returns an error
 // instead of panicking if AUGraphClose is unavailable at run time.
 func TryAUGraphClose(inGraph AUGraph) (int32, error) {
-	if _aUGraphClose == nil {
+	if _aUGraphCloseSymbol == 0 {
 		return 0, symbolCallError("AUGraphClose", "10.0", _aUGraphCloseErr)
 	}
-	return _aUGraphClose(inGraph), nil
+	_r1 := appleffi.Call1(_aUGraphCloseSymbol, uintptr(inGraph))
+	return int32(_r1), nil
 }
 
 // AUGraphClose closes an audio unit processing graph.
@@ -418,16 +428,17 @@ func AUGraphClose(inGraph AUGraph) int32 {
 	return result
 }
 
-var _aUGraphConnectNodeInput func(inGraph AUGraph, inSourceNode AUNode, inSourceOutputNumber uint32, inDestNode AUNode, inDestInputNumber uint32) int32
+var _aUGraphConnectNodeInputSymbol uintptr
 var _aUGraphConnectNodeInputErr error
 
 // TryAUGraphConnectNodeInput is like [AUGraphConnectNodeInput] but returns an error
 // instead of panicking if AUGraphConnectNodeInput is unavailable at run time.
 func TryAUGraphConnectNodeInput(inGraph AUGraph, inSourceNode AUNode, inSourceOutputNumber uint32, inDestNode AUNode, inDestInputNumber uint32) (int32, error) {
-	if _aUGraphConnectNodeInput == nil {
+	if _aUGraphConnectNodeInputSymbol == 0 {
 		return 0, symbolCallError("AUGraphConnectNodeInput", "10.0", _aUGraphConnectNodeInputErr)
 	}
-	return _aUGraphConnectNodeInput(inGraph, inSourceNode, inSourceOutputNumber, inDestNode, inDestInputNumber), nil
+	_r1 := appleffi.Call5(_aUGraphConnectNodeInputSymbol, uintptr(inGraph), uintptr(inSourceNode), uintptr(inSourceOutputNumber), uintptr(inDestNode), uintptr(inDestInputNumber))
+	return int32(_r1), nil
 }
 
 // AUGraphConnectNodeInput connects one node’s output to another node’s input.
@@ -448,16 +459,17 @@ func AUGraphConnectNodeInput(inGraph AUGraph, inSourceNode AUNode, inSourceOutpu
 	return result
 }
 
-var _aUGraphCountNodeConnections func(inGraph AUGraph, inNode AUNode, outNumConnections *uint32) int32
+var _aUGraphCountNodeConnectionsSymbol uintptr
 var _aUGraphCountNodeConnectionsErr error
 
 // TryAUGraphCountNodeConnections is like [AUGraphCountNodeConnections] but returns an error
 // instead of panicking if AUGraphCountNodeConnections is unavailable at run time.
 func TryAUGraphCountNodeConnections(inGraph AUGraph, inNode AUNode, outNumConnections *uint32) (int32, error) {
-	if _aUGraphCountNodeConnections == nil {
+	if _aUGraphCountNodeConnectionsSymbol == 0 {
 		return 0, symbolCallError("AUGraphCountNodeConnections", "10.3", _aUGraphCountNodeConnectionsErr)
 	}
-	return _aUGraphCountNodeConnections(inGraph, inNode, outNumConnections), nil
+	_r1 := appleffi.Call3(_aUGraphCountNodeConnectionsSymbol, uintptr(inGraph), uintptr(inNode), uintptr(unsafe.Pointer(outNumConnections)))
+	return int32(_r1), nil
 }
 
 // AUGraphCountNodeConnections deprecated in OS X v10.5.
@@ -478,16 +490,17 @@ func AUGraphCountNodeConnections(inGraph AUGraph, inNode AUNode, outNumConnectio
 	return result
 }
 
-var _aUGraphCountNodeInteractions func(inGraph AUGraph, inNode AUNode, outNumInteractions *uint32) int32
+var _aUGraphCountNodeInteractionsSymbol uintptr
 var _aUGraphCountNodeInteractionsErr error
 
 // TryAUGraphCountNodeInteractions is like [AUGraphCountNodeInteractions] but returns an error
 // instead of panicking if AUGraphCountNodeInteractions is unavailable at run time.
 func TryAUGraphCountNodeInteractions(inGraph AUGraph, inNode AUNode, outNumInteractions *uint32) (int32, error) {
-	if _aUGraphCountNodeInteractions == nil {
+	if _aUGraphCountNodeInteractionsSymbol == 0 {
 		return 0, symbolCallError("AUGraphCountNodeInteractions", "10.5", _aUGraphCountNodeInteractionsErr)
 	}
-	return _aUGraphCountNodeInteractions(inGraph, inNode, outNumInteractions), nil
+	_r1 := appleffi.Call3(_aUGraphCountNodeInteractionsSymbol, uintptr(inGraph), uintptr(inNode), uintptr(unsafe.Pointer(outNumInteractions)))
+	return int32(_r1), nil
 }
 
 // AUGraphCountNodeInteractions retrieves the number of interactions of an audio processing graph’s node.
@@ -508,16 +521,17 @@ func AUGraphCountNodeInteractions(inGraph AUGraph, inNode AUNode, outNumInteract
 	return result
 }
 
-var _aUGraphDisconnectNodeInput func(inGraph AUGraph, inDestNode AUNode, inDestInputNumber uint32) int32
+var _aUGraphDisconnectNodeInputSymbol uintptr
 var _aUGraphDisconnectNodeInputErr error
 
 // TryAUGraphDisconnectNodeInput is like [AUGraphDisconnectNodeInput] but returns an error
 // instead of panicking if AUGraphDisconnectNodeInput is unavailable at run time.
 func TryAUGraphDisconnectNodeInput(inGraph AUGraph, inDestNode AUNode, inDestInputNumber uint32) (int32, error) {
-	if _aUGraphDisconnectNodeInput == nil {
+	if _aUGraphDisconnectNodeInputSymbol == 0 {
 		return 0, symbolCallError("AUGraphDisconnectNodeInput", "10.0", _aUGraphDisconnectNodeInputErr)
 	}
-	return _aUGraphDisconnectNodeInput(inGraph, inDestNode, inDestInputNumber), nil
+	_r1 := appleffi.Call3(_aUGraphDisconnectNodeInputSymbol, uintptr(inGraph), uintptr(inDestNode), uintptr(inDestInputNumber))
+	return int32(_r1), nil
 }
 
 // AUGraphDisconnectNodeInput disconnects a node’s input.
@@ -538,16 +552,17 @@ func AUGraphDisconnectNodeInput(inGraph AUGraph, inDestNode AUNode, inDestInputN
 	return result
 }
 
-var _aUGraphGetCPULoad func(inGraph AUGraph, outAverageCPULoad *float32) int32
+var _aUGraphGetCPULoadSymbol uintptr
 var _aUGraphGetCPULoadErr error
 
 // TryAUGraphGetCPULoad is like [AUGraphGetCPULoad] but returns an error
 // instead of panicking if AUGraphGetCPULoad is unavailable at run time.
 func TryAUGraphGetCPULoad(inGraph AUGraph, outAverageCPULoad *float32) (int32, error) {
-	if _aUGraphGetCPULoad == nil {
+	if _aUGraphGetCPULoadSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetCPULoad", "10.1", _aUGraphGetCPULoadErr)
 	}
-	return _aUGraphGetCPULoad(inGraph, outAverageCPULoad), nil
+	_r1 := appleffi.Call2(_aUGraphGetCPULoadSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outAverageCPULoad)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetCPULoad obtains the short-term running average of the current CPU load of the audio processing graph.
@@ -568,16 +583,17 @@ func AUGraphGetCPULoad(inGraph AUGraph, outAverageCPULoad *float32) int32 {
 	return result
 }
 
-var _aUGraphGetConnectionInfo func(inGraph AUGraph, inConnectionIndex uint32, outSourceNode *AUNode, outSourceOutputNumber *uint32, outDestNode *AUNode, outDestInputNumber *uint32) int32
+var _aUGraphGetConnectionInfoSymbol uintptr
 var _aUGraphGetConnectionInfoErr error
 
 // TryAUGraphGetConnectionInfo is like [AUGraphGetConnectionInfo] but returns an error
 // instead of panicking if AUGraphGetConnectionInfo is unavailable at run time.
 func TryAUGraphGetConnectionInfo(inGraph AUGraph, inConnectionIndex uint32, outSourceNode *AUNode, outSourceOutputNumber *uint32, outDestNode *AUNode, outDestInputNumber *uint32) (int32, error) {
-	if _aUGraphGetConnectionInfo == nil {
+	if _aUGraphGetConnectionInfoSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetConnectionInfo", "10.1", _aUGraphGetConnectionInfoErr)
 	}
-	return _aUGraphGetConnectionInfo(inGraph, inConnectionIndex, outSourceNode, outSourceOutputNumber, outDestNode, outDestInputNumber), nil
+	_r1 := appleffi.Call6(_aUGraphGetConnectionInfoSymbol, uintptr(inGraph), uintptr(inConnectionIndex), uintptr(unsafe.Pointer(outSourceNode)), uintptr(unsafe.Pointer(outSourceOutputNumber)), uintptr(unsafe.Pointer(outDestNode)), uintptr(unsafe.Pointer(outDestInputNumber)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetConnectionInfo deprecated in OS X v10.5.
@@ -598,16 +614,17 @@ func AUGraphGetConnectionInfo(inGraph AUGraph, inConnectionIndex uint32, outSour
 	return result
 }
 
-var _aUGraphGetIndNode func(inGraph AUGraph, inIndex uint32, outNode *AUNode) int32
+var _aUGraphGetIndNodeSymbol uintptr
 var _aUGraphGetIndNodeErr error
 
 // TryAUGraphGetIndNode is like [AUGraphGetIndNode] but returns an error
 // instead of panicking if AUGraphGetIndNode is unavailable at run time.
 func TryAUGraphGetIndNode(inGraph AUGraph, inIndex uint32, outNode *AUNode) (int32, error) {
-	if _aUGraphGetIndNode == nil {
+	if _aUGraphGetIndNodeSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetIndNode", "10.0", _aUGraphGetIndNodeErr)
 	}
-	return _aUGraphGetIndNode(inGraph, inIndex, outNode), nil
+	_r1 := appleffi.Call3(_aUGraphGetIndNodeSymbol, uintptr(inGraph), uintptr(inIndex), uintptr(unsafe.Pointer(outNode)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetIndNode gets the audio processing graph node at a given index.
@@ -628,16 +645,17 @@ func AUGraphGetIndNode(inGraph AUGraph, inIndex uint32, outNode *AUNode) int32 {
 	return result
 }
 
-var _aUGraphGetInteractionInfo func(inGraph AUGraph, inInteractionIndex uint32, outInteraction *AUNodeInteraction) int32
+var _aUGraphGetInteractionInfoSymbol uintptr
 var _aUGraphGetInteractionInfoErr error
 
 // TryAUGraphGetInteractionInfo is like [AUGraphGetInteractionInfo] but returns an error
 // instead of panicking if AUGraphGetInteractionInfo is unavailable at run time.
 func TryAUGraphGetInteractionInfo(inGraph AUGraph, inInteractionIndex uint32, outInteraction *AUNodeInteraction) (int32, error) {
-	if _aUGraphGetInteractionInfo == nil {
+	if _aUGraphGetInteractionInfoSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetInteractionInfo", "10.5", _aUGraphGetInteractionInfoErr)
 	}
-	return _aUGraphGetInteractionInfo(inGraph, inInteractionIndex, outInteraction), nil
+	_r1 := appleffi.Call3(_aUGraphGetInteractionInfoSymbol, uintptr(inGraph), uintptr(inInteractionIndex), uintptr(unsafe.Pointer(outInteraction)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetInteractionInfo retrieves information about a particular interaction in an audio processing graph.
@@ -658,16 +676,17 @@ func AUGraphGetInteractionInfo(inGraph AUGraph, inInteractionIndex uint32, outIn
 	return result
 }
 
-var _aUGraphGetMaxCPULoad func(inGraph AUGraph, outMaxLoad *float32) int32
+var _aUGraphGetMaxCPULoadSymbol uintptr
 var _aUGraphGetMaxCPULoadErr error
 
 // TryAUGraphGetMaxCPULoad is like [AUGraphGetMaxCPULoad] but returns an error
 // instead of panicking if AUGraphGetMaxCPULoad is unavailable at run time.
 func TryAUGraphGetMaxCPULoad(inGraph AUGraph, outMaxLoad *float32) (int32, error) {
-	if _aUGraphGetMaxCPULoad == nil {
+	if _aUGraphGetMaxCPULoadSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetMaxCPULoad", "10.3", _aUGraphGetMaxCPULoadErr)
 	}
-	return _aUGraphGetMaxCPULoad(inGraph, outMaxLoad), nil
+	_r1 := appleffi.Call2(_aUGraphGetMaxCPULoadSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outMaxLoad)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetMaxCPULoad obtains the maximum CPU load of an audio processing graph since this call was last made or since the graph was last started.
@@ -688,16 +707,17 @@ func AUGraphGetMaxCPULoad(inGraph AUGraph, outMaxLoad *float32) int32 {
 	return result
 }
 
-var _aUGraphGetNodeConnections func(inGraph AUGraph, inNode AUNode, outConnections *AudioUnitNodeConnection, ioNumConnections *uint32) int32
+var _aUGraphGetNodeConnectionsSymbol uintptr
 var _aUGraphGetNodeConnectionsErr error
 
 // TryAUGraphGetNodeConnections is like [AUGraphGetNodeConnections] but returns an error
 // instead of panicking if AUGraphGetNodeConnections is unavailable at run time.
 func TryAUGraphGetNodeConnections(inGraph AUGraph, inNode AUNode, outConnections *AudioUnitNodeConnection, ioNumConnections *uint32) (int32, error) {
-	if _aUGraphGetNodeConnections == nil {
+	if _aUGraphGetNodeConnectionsSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetNodeConnections", "10.3", _aUGraphGetNodeConnectionsErr)
 	}
-	return _aUGraphGetNodeConnections(inGraph, inNode, outConnections, ioNumConnections), nil
+	_r1 := appleffi.Call4(_aUGraphGetNodeConnectionsSymbol, uintptr(inGraph), uintptr(inNode), uintptr(unsafe.Pointer(outConnections)), uintptr(unsafe.Pointer(ioNumConnections)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetNodeConnections deprecated in OS X v10.5.
@@ -718,16 +738,17 @@ func AUGraphGetNodeConnections(inGraph AUGraph, inNode AUNode, outConnections *A
 	return result
 }
 
-var _aUGraphGetNodeCount func(inGraph AUGraph, outNumberOfNodes *uint32) int32
+var _aUGraphGetNodeCountSymbol uintptr
 var _aUGraphGetNodeCountErr error
 
 // TryAUGraphGetNodeCount is like [AUGraphGetNodeCount] but returns an error
 // instead of panicking if AUGraphGetNodeCount is unavailable at run time.
 func TryAUGraphGetNodeCount(inGraph AUGraph, outNumberOfNodes *uint32) (int32, error) {
-	if _aUGraphGetNodeCount == nil {
+	if _aUGraphGetNodeCountSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetNodeCount", "10.0", _aUGraphGetNodeCountErr)
 	}
-	return _aUGraphGetNodeCount(inGraph, outNumberOfNodes), nil
+	_r1 := appleffi.Call2(_aUGraphGetNodeCountSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outNumberOfNodes)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetNodeCount the number of nodes in an audio processing graph.
@@ -748,12 +769,12 @@ func AUGraphGetNodeCount(inGraph AUGraph, outNumberOfNodes *uint32) int32 {
 	return result
 }
 
-var _aUGraphGetNodeInfo func(inGraph AUGraph, inNode AUNode, outDescription *coreservices.ComponentDescription, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) int32
+var _aUGraphGetNodeInfo func(inGraph AUGraph, inNode AUNode, outDescription uintptr, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) int32
 var _aUGraphGetNodeInfoErr error
 
 // TryAUGraphGetNodeInfo is like [AUGraphGetNodeInfo] but returns an error
 // instead of panicking if AUGraphGetNodeInfo is unavailable at run time.
-func TryAUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *coreservices.ComponentDescription, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) (int32, error) {
+func TryAUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription uintptr, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) (int32, error) {
 	if _aUGraphGetNodeInfo == nil {
 		return 0, symbolCallError("AUGraphGetNodeInfo", "10.0", _aUGraphGetNodeInfoErr)
 	}
@@ -770,7 +791,7 @@ func TryAUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *cores
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphGetNodeInfo
-func AUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *coreservices.ComponentDescription, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) int32 {
+func AUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription uintptr, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) int32 {
 	result, callErr := TryAUGraphGetNodeInfo(inGraph, inNode, outDescription, outClassDataSize, outClassData, outAudioUnit)
 	if callErr != nil {
 		panic(callErr)
@@ -778,16 +799,17 @@ func AUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *coreserv
 	return result
 }
 
-var _aUGraphGetNodeInfoSubGraph func(inGraph AUGraph, inNode AUNode, outSubGraph *AUGraph) int32
+var _aUGraphGetNodeInfoSubGraphSymbol uintptr
 var _aUGraphGetNodeInfoSubGraphErr error
 
 // TryAUGraphGetNodeInfoSubGraph is like [AUGraphGetNodeInfoSubGraph] but returns an error
 // instead of panicking if AUGraphGetNodeInfoSubGraph is unavailable at run time.
 func TryAUGraphGetNodeInfoSubGraph(inGraph AUGraph, inNode AUNode, outSubGraph *AUGraph) (int32, error) {
-	if _aUGraphGetNodeInfoSubGraph == nil {
+	if _aUGraphGetNodeInfoSubGraphSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetNodeInfoSubGraph", "10.2", _aUGraphGetNodeInfoSubGraphErr)
 	}
-	return _aUGraphGetNodeInfoSubGraph(inGraph, inNode, outSubGraph), nil
+	_r1 := appleffi.Call3(_aUGraphGetNodeInfoSubGraphSymbol, uintptr(inGraph), uintptr(inNode), uintptr(unsafe.Pointer(outSubGraph)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetNodeInfoSubGraph gets the audio processing subgraph object represented by a node.
@@ -808,16 +830,17 @@ func AUGraphGetNodeInfoSubGraph(inGraph AUGraph, inNode AUNode, outSubGraph *AUG
 	return result
 }
 
-var _aUGraphGetNodeInteractions func(inGraph AUGraph, inNode AUNode, ioNumInteractions *uint32, outInteractions *AUNodeInteraction) int32
+var _aUGraphGetNodeInteractionsSymbol uintptr
 var _aUGraphGetNodeInteractionsErr error
 
 // TryAUGraphGetNodeInteractions is like [AUGraphGetNodeInteractions] but returns an error
 // instead of panicking if AUGraphGetNodeInteractions is unavailable at run time.
 func TryAUGraphGetNodeInteractions(inGraph AUGraph, inNode AUNode, ioNumInteractions *uint32, outInteractions *AUNodeInteraction) (int32, error) {
-	if _aUGraphGetNodeInteractions == nil {
+	if _aUGraphGetNodeInteractionsSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetNodeInteractions", "10.5", _aUGraphGetNodeInteractionsErr)
 	}
-	return _aUGraphGetNodeInteractions(inGraph, inNode, ioNumInteractions, outInteractions), nil
+	_r1 := appleffi.Call4(_aUGraphGetNodeInteractionsSymbol, uintptr(inGraph), uintptr(inNode), uintptr(unsafe.Pointer(ioNumInteractions)), uintptr(unsafe.Pointer(outInteractions)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetNodeInteractions retrieves information about the interactions in an audio processing graph for a given node.
@@ -838,16 +861,17 @@ func AUGraphGetNodeInteractions(inGraph AUGraph, inNode AUNode, ioNumInteraction
 	return result
 }
 
-var _aUGraphGetNumberOfConnections func(inGraph AUGraph, outNumConnections *uint32) int32
+var _aUGraphGetNumberOfConnectionsSymbol uintptr
 var _aUGraphGetNumberOfConnectionsErr error
 
 // TryAUGraphGetNumberOfConnections is like [AUGraphGetNumberOfConnections] but returns an error
 // instead of panicking if AUGraphGetNumberOfConnections is unavailable at run time.
 func TryAUGraphGetNumberOfConnections(inGraph AUGraph, outNumConnections *uint32) (int32, error) {
-	if _aUGraphGetNumberOfConnections == nil {
+	if _aUGraphGetNumberOfConnectionsSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetNumberOfConnections", "10.1", _aUGraphGetNumberOfConnectionsErr)
 	}
-	return _aUGraphGetNumberOfConnections(inGraph, outNumConnections), nil
+	_r1 := appleffi.Call2(_aUGraphGetNumberOfConnectionsSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outNumConnections)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetNumberOfConnections deprecated in OS X v10.5.
@@ -868,16 +892,17 @@ func AUGraphGetNumberOfConnections(inGraph AUGraph, outNumConnections *uint32) i
 	return result
 }
 
-var _aUGraphGetNumberOfInteractions func(inGraph AUGraph, outNumInteractions *uint32) int32
+var _aUGraphGetNumberOfInteractionsSymbol uintptr
 var _aUGraphGetNumberOfInteractionsErr error
 
 // TryAUGraphGetNumberOfInteractions is like [AUGraphGetNumberOfInteractions] but returns an error
 // instead of panicking if AUGraphGetNumberOfInteractions is unavailable at run time.
 func TryAUGraphGetNumberOfInteractions(inGraph AUGraph, outNumInteractions *uint32) (int32, error) {
-	if _aUGraphGetNumberOfInteractions == nil {
+	if _aUGraphGetNumberOfInteractionsSymbol == 0 {
 		return 0, symbolCallError("AUGraphGetNumberOfInteractions", "10.5", _aUGraphGetNumberOfInteractionsErr)
 	}
-	return _aUGraphGetNumberOfInteractions(inGraph, outNumInteractions), nil
+	_r1 := appleffi.Call2(_aUGraphGetNumberOfInteractionsSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outNumInteractions)))
+	return int32(_r1), nil
 }
 
 // AUGraphGetNumberOfInteractions retrieves the number of interactions for an audio processing graph.
@@ -898,16 +923,17 @@ func AUGraphGetNumberOfInteractions(inGraph AUGraph, outNumInteractions *uint32)
 	return result
 }
 
-var _aUGraphInitialize func(inGraph AUGraph) int32
+var _aUGraphInitializeSymbol uintptr
 var _aUGraphInitializeErr error
 
 // TryAUGraphInitialize is like [AUGraphInitialize] but returns an error
 // instead of panicking if AUGraphInitialize is unavailable at run time.
 func TryAUGraphInitialize(inGraph AUGraph) (int32, error) {
-	if _aUGraphInitialize == nil {
+	if _aUGraphInitializeSymbol == 0 {
 		return 0, symbolCallError("AUGraphInitialize", "10.0", _aUGraphInitializeErr)
 	}
-	return _aUGraphInitialize(inGraph), nil
+	_r1 := appleffi.Call1(_aUGraphInitializeSymbol, uintptr(inGraph))
+	return int32(_r1), nil
 }
 
 // AUGraphInitialize initializes an audio processing graph.
@@ -928,16 +954,17 @@ func AUGraphInitialize(inGraph AUGraph) int32 {
 	return result
 }
 
-var _aUGraphIsInitialized func(inGraph AUGraph, outIsInitialized *bool) int32
+var _aUGraphIsInitializedSymbol uintptr
 var _aUGraphIsInitializedErr error
 
 // TryAUGraphIsInitialized is like [AUGraphIsInitialized] but returns an error
 // instead of panicking if AUGraphIsInitialized is unavailable at run time.
 func TryAUGraphIsInitialized(inGraph AUGraph, outIsInitialized *bool) (int32, error) {
-	if _aUGraphIsInitialized == nil {
+	if _aUGraphIsInitializedSymbol == 0 {
 		return 0, symbolCallError("AUGraphIsInitialized", "10.0", _aUGraphIsInitializedErr)
 	}
-	return _aUGraphIsInitialized(inGraph, outIsInitialized), nil
+	_r1 := appleffi.Call2(_aUGraphIsInitializedSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outIsInitialized)))
+	return int32(_r1), nil
 }
 
 // AUGraphIsInitialized determines whether an audio processing graph is initialized.
@@ -958,16 +985,17 @@ func AUGraphIsInitialized(inGraph AUGraph, outIsInitialized *bool) int32 {
 	return result
 }
 
-var _aUGraphIsNodeSubGraph func(inGraph AUGraph, inNode AUNode, outFlag *bool) int32
+var _aUGraphIsNodeSubGraphSymbol uintptr
 var _aUGraphIsNodeSubGraphErr error
 
 // TryAUGraphIsNodeSubGraph is like [AUGraphIsNodeSubGraph] but returns an error
 // instead of panicking if AUGraphIsNodeSubGraph is unavailable at run time.
 func TryAUGraphIsNodeSubGraph(inGraph AUGraph, inNode AUNode, outFlag *bool) (int32, error) {
-	if _aUGraphIsNodeSubGraph == nil {
+	if _aUGraphIsNodeSubGraphSymbol == 0 {
 		return 0, symbolCallError("AUGraphIsNodeSubGraph", "10.2", _aUGraphIsNodeSubGraphErr)
 	}
-	return _aUGraphIsNodeSubGraph(inGraph, inNode, outFlag), nil
+	_r1 := appleffi.Call3(_aUGraphIsNodeSubGraphSymbol, uintptr(inGraph), uintptr(inNode), uintptr(unsafe.Pointer(outFlag)))
+	return int32(_r1), nil
 }
 
 // AUGraphIsNodeSubGraph determines whether a node object represent an audio processing graph or an audio unit.
@@ -988,16 +1016,17 @@ func AUGraphIsNodeSubGraph(inGraph AUGraph, inNode AUNode, outFlag *bool) int32 
 	return result
 }
 
-var _aUGraphIsOpen func(inGraph AUGraph, outIsOpen *bool) int32
+var _aUGraphIsOpenSymbol uintptr
 var _aUGraphIsOpenErr error
 
 // TryAUGraphIsOpen is like [AUGraphIsOpen] but returns an error
 // instead of panicking if AUGraphIsOpen is unavailable at run time.
 func TryAUGraphIsOpen(inGraph AUGraph, outIsOpen *bool) (int32, error) {
-	if _aUGraphIsOpen == nil {
+	if _aUGraphIsOpenSymbol == 0 {
 		return 0, symbolCallError("AUGraphIsOpen", "10.0", _aUGraphIsOpenErr)
 	}
-	return _aUGraphIsOpen(inGraph, outIsOpen), nil
+	_r1 := appleffi.Call2(_aUGraphIsOpenSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outIsOpen)))
+	return int32(_r1), nil
 }
 
 // AUGraphIsOpen determines whether an audio processing graph is open.
@@ -1018,16 +1047,17 @@ func AUGraphIsOpen(inGraph AUGraph, outIsOpen *bool) int32 {
 	return result
 }
 
-var _aUGraphIsRunning func(inGraph AUGraph, outIsRunning *bool) int32
+var _aUGraphIsRunningSymbol uintptr
 var _aUGraphIsRunningErr error
 
 // TryAUGraphIsRunning is like [AUGraphIsRunning] but returns an error
 // instead of panicking if AUGraphIsRunning is unavailable at run time.
 func TryAUGraphIsRunning(inGraph AUGraph, outIsRunning *bool) (int32, error) {
-	if _aUGraphIsRunning == nil {
+	if _aUGraphIsRunningSymbol == 0 {
 		return 0, symbolCallError("AUGraphIsRunning", "10.0", _aUGraphIsRunningErr)
 	}
-	return _aUGraphIsRunning(inGraph, outIsRunning), nil
+	_r1 := appleffi.Call2(_aUGraphIsRunningSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outIsRunning)))
+	return int32(_r1), nil
 }
 
 // AUGraphIsRunning determines whether an audio processing graph running.
@@ -1048,16 +1078,17 @@ func AUGraphIsRunning(inGraph AUGraph, outIsRunning *bool) int32 {
 	return result
 }
 
-var _aUGraphNewNode func(inGraph AUGraph, inDescription *coreservices.ComponentDescription, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) int32
+var _aUGraphNewNodeSymbol uintptr
 var _aUGraphNewNodeErr error
 
 // TryAUGraphNewNode is like [AUGraphNewNode] but returns an error
 // instead of panicking if AUGraphNewNode is unavailable at run time.
-func TryAUGraphNewNode(inGraph AUGraph, inDescription *coreservices.ComponentDescription, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) (int32, error) {
-	if _aUGraphNewNode == nil {
+func TryAUGraphNewNode(inGraph AUGraph, inDescription uintptr, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) (int32, error) {
+	if _aUGraphNewNodeSymbol == 0 {
 		return 0, symbolCallError("AUGraphNewNode", "10.0", _aUGraphNewNodeErr)
 	}
-	return _aUGraphNewNode(inGraph, inDescription, inClassDataSize, inClassData, outNode), nil
+	_r1 := appleffi.Call5(_aUGraphNewNodeSymbol, uintptr(inGraph), inDescription, uintptr(inClassDataSize), uintptr(inClassData), uintptr(unsafe.Pointer(outNode)))
+	return int32(_r1), nil
 }
 
 // AUGraphNewNode deprecated in OS X v10.5.
@@ -1070,7 +1101,7 @@ func TryAUGraphNewNode(inGraph AUGraph, inDescription *coreservices.ComponentDes
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphNewNode
-func AUGraphNewNode(inGraph AUGraph, inDescription *coreservices.ComponentDescription, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) int32 {
+func AUGraphNewNode(inGraph AUGraph, inDescription uintptr, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) int32 {
 	result, callErr := TryAUGraphNewNode(inGraph, inDescription, inClassDataSize, inClassData, outNode)
 	if callErr != nil {
 		panic(callErr)
@@ -1078,16 +1109,17 @@ func AUGraphNewNode(inGraph AUGraph, inDescription *coreservices.ComponentDescri
 	return result
 }
 
-var _aUGraphNewNodeSubGraph func(inGraph AUGraph, outNode *AUNode) int32
+var _aUGraphNewNodeSubGraphSymbol uintptr
 var _aUGraphNewNodeSubGraphErr error
 
 // TryAUGraphNewNodeSubGraph is like [AUGraphNewNodeSubGraph] but returns an error
 // instead of panicking if AUGraphNewNodeSubGraph is unavailable at run time.
 func TryAUGraphNewNodeSubGraph(inGraph AUGraph, outNode *AUNode) (int32, error) {
-	if _aUGraphNewNodeSubGraph == nil {
+	if _aUGraphNewNodeSubGraphSymbol == 0 {
 		return 0, symbolCallError("AUGraphNewNodeSubGraph", "10.2", _aUGraphNewNodeSubGraphErr)
 	}
-	return _aUGraphNewNodeSubGraph(inGraph, outNode), nil
+	_r1 := appleffi.Call2(_aUGraphNewNodeSubGraphSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outNode)))
+	return int32(_r1), nil
 }
 
 // AUGraphNewNodeSubGraph creates a node object to represent a subgraph.
@@ -1138,16 +1170,17 @@ func AUGraphNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *AudioCompon
 	return result
 }
 
-var _aUGraphOpen func(inGraph AUGraph) int32
+var _aUGraphOpenSymbol uintptr
 var _aUGraphOpenErr error
 
 // TryAUGraphOpen is like [AUGraphOpen] but returns an error
 // instead of panicking if AUGraphOpen is unavailable at run time.
 func TryAUGraphOpen(inGraph AUGraph) (int32, error) {
-	if _aUGraphOpen == nil {
+	if _aUGraphOpenSymbol == 0 {
 		return 0, symbolCallError("AUGraphOpen", "10.0", _aUGraphOpenErr)
 	}
-	return _aUGraphOpen(inGraph), nil
+	_r1 := appleffi.Call1(_aUGraphOpenSymbol, uintptr(inGraph))
+	return int32(_r1), nil
 }
 
 // AUGraphOpen opens an audio processing graph.
@@ -1168,16 +1201,17 @@ func AUGraphOpen(inGraph AUGraph) int32 {
 	return result
 }
 
-var _aUGraphRemoveNode func(inGraph AUGraph, inNode AUNode) int32
+var _aUGraphRemoveNodeSymbol uintptr
 var _aUGraphRemoveNodeErr error
 
 // TryAUGraphRemoveNode is like [AUGraphRemoveNode] but returns an error
 // instead of panicking if AUGraphRemoveNode is unavailable at run time.
 func TryAUGraphRemoveNode(inGraph AUGraph, inNode AUNode) (int32, error) {
-	if _aUGraphRemoveNode == nil {
+	if _aUGraphRemoveNodeSymbol == 0 {
 		return 0, symbolCallError("AUGraphRemoveNode", "10.0", _aUGraphRemoveNodeErr)
 	}
-	return _aUGraphRemoveNode(inGraph, inNode), nil
+	_r1 := appleffi.Call2(_aUGraphRemoveNodeSymbol, uintptr(inGraph), uintptr(inNode))
+	return int32(_r1), nil
 }
 
 // AUGraphRemoveNode removes a node from an audio processing graph.
@@ -1228,16 +1262,17 @@ func AUGraphRemoveRenderNotify(inGraph AUGraph, inCallback AURenderCallback, inR
 	return result
 }
 
-var _aUGraphSetNodeInputCallback func(inGraph AUGraph, inDestNode AUNode, inDestInputNumber uint32, inInputCallback *AURenderCallbackStruct) int32
+var _aUGraphSetNodeInputCallbackSymbol uintptr
 var _aUGraphSetNodeInputCallbackErr error
 
 // TryAUGraphSetNodeInputCallback is like [AUGraphSetNodeInputCallback] but returns an error
 // instead of panicking if AUGraphSetNodeInputCallback is unavailable at run time.
 func TryAUGraphSetNodeInputCallback(inGraph AUGraph, inDestNode AUNode, inDestInputNumber uint32, inInputCallback *AURenderCallbackStruct) (int32, error) {
-	if _aUGraphSetNodeInputCallback == nil {
+	if _aUGraphSetNodeInputCallbackSymbol == 0 {
 		return 0, symbolCallError("AUGraphSetNodeInputCallback", "10.5", _aUGraphSetNodeInputCallbackErr)
 	}
-	return _aUGraphSetNodeInputCallback(inGraph, inDestNode, inDestInputNumber, inInputCallback), nil
+	_r1 := appleffi.Call4(_aUGraphSetNodeInputCallbackSymbol, uintptr(inGraph), uintptr(inDestNode), uintptr(inDestInputNumber), uintptr(unsafe.Pointer(inInputCallback)))
+	return int32(_r1), nil
 }
 
 // AUGraphSetNodeInputCallback sets an input callback function for a node.
@@ -1258,16 +1293,17 @@ func AUGraphSetNodeInputCallback(inGraph AUGraph, inDestNode AUNode, inDestInput
 	return result
 }
 
-var _aUGraphStart func(inGraph AUGraph) int32
+var _aUGraphStartSymbol uintptr
 var _aUGraphStartErr error
 
 // TryAUGraphStart is like [AUGraphStart] but returns an error
 // instead of panicking if AUGraphStart is unavailable at run time.
 func TryAUGraphStart(inGraph AUGraph) (int32, error) {
-	if _aUGraphStart == nil {
+	if _aUGraphStartSymbol == 0 {
 		return 0, symbolCallError("AUGraphStart", "10.0", _aUGraphStartErr)
 	}
-	return _aUGraphStart(inGraph), nil
+	_r1 := appleffi.Call1(_aUGraphStartSymbol, uintptr(inGraph))
+	return int32(_r1), nil
 }
 
 // AUGraphStart starts an audio processing graph.
@@ -1288,16 +1324,17 @@ func AUGraphStart(inGraph AUGraph) int32 {
 	return result
 }
 
-var _aUGraphStop func(inGraph AUGraph) int32
+var _aUGraphStopSymbol uintptr
 var _aUGraphStopErr error
 
 // TryAUGraphStop is like [AUGraphStop] but returns an error
 // instead of panicking if AUGraphStop is unavailable at run time.
 func TryAUGraphStop(inGraph AUGraph) (int32, error) {
-	if _aUGraphStop == nil {
+	if _aUGraphStopSymbol == 0 {
 		return 0, symbolCallError("AUGraphStop", "10.0", _aUGraphStopErr)
 	}
-	return _aUGraphStop(inGraph), nil
+	_r1 := appleffi.Call1(_aUGraphStopSymbol, uintptr(inGraph))
+	return int32(_r1), nil
 }
 
 // AUGraphStop stops an audio processing graph.
@@ -1318,16 +1355,17 @@ func AUGraphStop(inGraph AUGraph) int32 {
 	return result
 }
 
-var _aUGraphUninitialize func(inGraph AUGraph) int32
+var _aUGraphUninitializeSymbol uintptr
 var _aUGraphUninitializeErr error
 
 // TryAUGraphUninitialize is like [AUGraphUninitialize] but returns an error
 // instead of panicking if AUGraphUninitialize is unavailable at run time.
 func TryAUGraphUninitialize(inGraph AUGraph) (int32, error) {
-	if _aUGraphUninitialize == nil {
+	if _aUGraphUninitializeSymbol == 0 {
 		return 0, symbolCallError("AUGraphUninitialize", "10.0", _aUGraphUninitializeErr)
 	}
-	return _aUGraphUninitialize(inGraph), nil
+	_r1 := appleffi.Call1(_aUGraphUninitializeSymbol, uintptr(inGraph))
+	return int32(_r1), nil
 }
 
 // AUGraphUninitialize uninitializes an audio processing graph.
@@ -1348,16 +1386,17 @@ func AUGraphUninitialize(inGraph AUGraph) int32 {
 	return result
 }
 
-var _aUGraphUpdate func(inGraph AUGraph, outIsUpdated *bool) int32
+var _aUGraphUpdateSymbol uintptr
 var _aUGraphUpdateErr error
 
 // TryAUGraphUpdate is like [AUGraphUpdate] but returns an error
 // instead of panicking if AUGraphUpdate is unavailable at run time.
 func TryAUGraphUpdate(inGraph AUGraph, outIsUpdated *bool) (int32, error) {
-	if _aUGraphUpdate == nil {
+	if _aUGraphUpdateSymbol == 0 {
 		return 0, symbolCallError("AUGraphUpdate", "10.0", _aUGraphUpdateErr)
 	}
-	return _aUGraphUpdate(inGraph, outIsUpdated), nil
+	_r1 := appleffi.Call2(_aUGraphUpdateSymbol, uintptr(inGraph), uintptr(unsafe.Pointer(outIsUpdated)))
+	return int32(_r1), nil
 }
 
 // AUGraphUpdate updates the state of a running audio processing graph.
@@ -1378,16 +1417,17 @@ func AUGraphUpdate(inGraph AUGraph, outIsUpdated *bool) int32 {
 	return result
 }
 
-var _aUListenerAddParameter func(inListener AUParameterListenerRef, inObject unsafe.Pointer, inParameter *AudioUnitParameter) int32
+var _aUListenerAddParameterSymbol uintptr
 var _aUListenerAddParameterErr error
 
 // TryAUListenerAddParameter is like [AUListenerAddParameter] but returns an error
 // instead of panicking if AUListenerAddParameter is unavailable at run time.
 func TryAUListenerAddParameter(inListener AUParameterListenerRef, inObject unsafe.Pointer, inParameter *AudioUnitParameter) (int32, error) {
-	if _aUListenerAddParameter == nil {
+	if _aUListenerAddParameterSymbol == 0 {
 		return 0, symbolCallError("AUListenerAddParameter", "10.2", _aUListenerAddParameterErr)
 	}
-	return _aUListenerAddParameter(inListener, inObject, inParameter), nil
+	_r1 := appleffi.Call3(_aUListenerAddParameterSymbol, uintptr(inListener), uintptr(inObject), uintptr(unsafe.Pointer(inParameter)))
+	return int32(_r1), nil
 }
 
 // AUListenerAddParameter.
@@ -1467,16 +1507,17 @@ func AUListenerCreateWithDispatchQueue(outListener *AUParameterListenerRef, inNo
 	return result
 }
 
-var _aUListenerDispose func(inListener AUParameterListenerRef) int32
+var _aUListenerDisposeSymbol uintptr
 var _aUListenerDisposeErr error
 
 // TryAUListenerDispose is like [AUListenerDispose] but returns an error
 // instead of panicking if AUListenerDispose is unavailable at run time.
 func TryAUListenerDispose(inListener AUParameterListenerRef) (int32, error) {
-	if _aUListenerDispose == nil {
+	if _aUListenerDisposeSymbol == 0 {
 		return 0, symbolCallError("AUListenerDispose", "10.2", _aUListenerDisposeErr)
 	}
-	return _aUListenerDispose(inListener), nil
+	_r1 := appleffi.Call1(_aUListenerDisposeSymbol, uintptr(inListener))
+	return int32(_r1), nil
 }
 
 // AUListenerDispose.
@@ -1495,16 +1536,17 @@ func AUListenerDispose(inListener AUParameterListenerRef) int32 {
 	return result
 }
 
-var _aUListenerRemoveParameter func(inListener AUParameterListenerRef, inObject unsafe.Pointer, inParameter *AudioUnitParameter) int32
+var _aUListenerRemoveParameterSymbol uintptr
 var _aUListenerRemoveParameterErr error
 
 // TryAUListenerRemoveParameter is like [AUListenerRemoveParameter] but returns an error
 // instead of panicking if AUListenerRemoveParameter is unavailable at run time.
 func TryAUListenerRemoveParameter(inListener AUParameterListenerRef, inObject unsafe.Pointer, inParameter *AudioUnitParameter) (int32, error) {
-	if _aUListenerRemoveParameter == nil {
+	if _aUListenerRemoveParameterSymbol == 0 {
 		return 0, symbolCallError("AUListenerRemoveParameter", "10.2", _aUListenerRemoveParameterErr)
 	}
-	return _aUListenerRemoveParameter(inListener, inObject, inParameter), nil
+	_r1 := appleffi.Call3(_aUListenerRemoveParameterSymbol, uintptr(inListener), uintptr(inObject), uintptr(unsafe.Pointer(inParameter)))
+	return int32(_r1), nil
 }
 
 // AUListenerRemoveParameter.
@@ -1565,16 +1607,17 @@ func AUParameterFormatValue(inParameterValue float64, inParameter *AudioUnitPara
 	return result
 }
 
-var _aUParameterListenerNotify func(inSendingListener AUParameterListenerRef, inSendingObject unsafe.Pointer, inParameter *AudioUnitParameter) int32
+var _aUParameterListenerNotifySymbol uintptr
 var _aUParameterListenerNotifyErr error
 
 // TryAUParameterListenerNotify is like [AUParameterListenerNotify] but returns an error
 // instead of panicking if AUParameterListenerNotify is unavailable at run time.
 func TryAUParameterListenerNotify(inSendingListener AUParameterListenerRef, inSendingObject unsafe.Pointer, inParameter *AudioUnitParameter) (int32, error) {
-	if _aUParameterListenerNotify == nil {
+	if _aUParameterListenerNotifySymbol == 0 {
 		return 0, symbolCallError("AUParameterListenerNotify", "10.2", _aUParameterListenerNotifyErr)
 	}
-	return _aUParameterListenerNotify(inSendingListener, inSendingObject, inParameter), nil
+	_r1 := appleffi.Call3(_aUParameterListenerNotifySymbol, uintptr(inSendingListener), uintptr(inSendingObject), uintptr(unsafe.Pointer(inParameter)))
+	return int32(_r1), nil
 }
 
 // AUParameterListenerNotify.
@@ -1593,16 +1636,31 @@ func AUParameterListenerNotify(inSendingListener AUParameterListenerRef, inSendi
 	return result
 }
 
-var _aUParameterSet func(inSendingListener AUParameterListenerRef, inSendingObject unsafe.Pointer, inParameter *AudioUnitParameter, inValue AudioUnitParameterValue, inBufferOffsetInFrames uint32) int32
+var _aUParameterSetSymbol uintptr
 var _aUParameterSetErr error
 
 // TryAUParameterSet is like [AUParameterSet] but returns an error
 // instead of panicking if AUParameterSet is unavailable at run time.
 func TryAUParameterSet(inSendingListener AUParameterListenerRef, inSendingObject unsafe.Pointer, inParameter *AudioUnitParameter, inValue AudioUnitParameterValue, inBufferOffsetInFrames uint32) (int32, error) {
-	if _aUParameterSet == nil {
+	if _aUParameterSetSymbol == 0 {
 		return 0, symbolCallError("AUParameterSet", "10.2", _aUParameterSetErr)
 	}
-	return _aUParameterSet(inSendingListener, inSendingObject, inParameter, inValue, inBufferOffsetInFrames), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inSendingObject != nil {
+		_pinner.Pin(inSendingObject)
+	}
+	if inParameter != nil {
+		_pinner.Pin(inParameter)
+	}
+	_args[0] = uintptr(inSendingListener)
+	_args[1] = uintptr(inSendingObject)
+	_args[2] = uintptr(unsafe.Pointer(inParameter))
+	_args[3] = uintptr(math.Float32bits(float32(inValue)))
+	_args[4] = uintptr(inBufferOffsetInFrames)
+	_r1, _, _ := appleffi.Call(_aUParameterSetSymbol, 5, &_args, 0x8)
+	return int32(_r1), nil
 }
 
 // AUParameterSet.
@@ -1695,16 +1753,17 @@ func AUParameterValueToLinear(inParameterValue AudioUnitParameterValue, inParame
 	return result
 }
 
-var _audioCodecAppendInputBufferList func(inCodec AudioCodec, inBufferList *coreaudiotypes.AudioBufferList, ioNumberPackets *uint32, inPacketDescription *coreaudiotypes.AudioStreamPacketDescription, outBytesConsumed *uint32) int32
+var _audioCodecAppendInputBufferListSymbol uintptr
 var _audioCodecAppendInputBufferListErr error
 
 // TryAudioCodecAppendInputBufferList is like [AudioCodecAppendInputBufferList] but returns an error
 // instead of panicking if AudioCodecAppendInputBufferList is unavailable at run time.
 func TryAudioCodecAppendInputBufferList(inCodec AudioCodec, inBufferList *coreaudiotypes.AudioBufferList, ioNumberPackets *uint32, inPacketDescription *coreaudiotypes.AudioStreamPacketDescription, outBytesConsumed *uint32) (int32, error) {
-	if _audioCodecAppendInputBufferList == nil {
+	if _audioCodecAppendInputBufferListSymbol == 0 {
 		return 0, symbolCallError("AudioCodecAppendInputBufferList", "10.7", _audioCodecAppendInputBufferListErr)
 	}
-	return _audioCodecAppendInputBufferList(inCodec, inBufferList, ioNumberPackets, inPacketDescription, outBytesConsumed), nil
+	_r1 := appleffi.Call5(_audioCodecAppendInputBufferListSymbol, uintptr(inCodec), uintptr(unsafe.Pointer(inBufferList)), uintptr(unsafe.Pointer(ioNumberPackets)), uintptr(unsafe.Pointer(inPacketDescription)), uintptr(unsafe.Pointer(outBytesConsumed)))
+	return int32(_r1), nil
 }
 
 // AudioCodecAppendInputBufferList.
@@ -1723,16 +1782,17 @@ func AudioCodecAppendInputBufferList(inCodec AudioCodec, inBufferList *coreaudio
 	return result
 }
 
-var _audioCodecAppendInputData func(inCodec AudioCodec, inInputData unsafe.Pointer, ioInputDataByteSize *uint32, ioNumberPackets *uint32, inPacketDescription *coreaudiotypes.AudioStreamPacketDescription) int32
+var _audioCodecAppendInputDataSymbol uintptr
 var _audioCodecAppendInputDataErr error
 
 // TryAudioCodecAppendInputData is like [AudioCodecAppendInputData] but returns an error
 // instead of panicking if AudioCodecAppendInputData is unavailable at run time.
 func TryAudioCodecAppendInputData(inCodec AudioCodec, inInputData unsafe.Pointer, ioInputDataByteSize *uint32, ioNumberPackets *uint32, inPacketDescription *coreaudiotypes.AudioStreamPacketDescription) (int32, error) {
-	if _audioCodecAppendInputData == nil {
+	if _audioCodecAppendInputDataSymbol == 0 {
 		return 0, symbolCallError("AudioCodecAppendInputData", "10.2", _audioCodecAppendInputDataErr)
 	}
-	return _audioCodecAppendInputData(inCodec, inInputData, ioInputDataByteSize, ioNumberPackets, inPacketDescription), nil
+	_r1 := appleffi.Call5(_audioCodecAppendInputDataSymbol, uintptr(inCodec), uintptr(inInputData), uintptr(unsafe.Pointer(ioInputDataByteSize)), uintptr(unsafe.Pointer(ioNumberPackets)), uintptr(unsafe.Pointer(inPacketDescription)))
+	return int32(_r1), nil
 }
 
 // AudioCodecAppendInputData appends audio data to the codec’s input buffer.
@@ -1751,16 +1811,17 @@ func AudioCodecAppendInputData(inCodec AudioCodec, inInputData unsafe.Pointer, i
 	return result
 }
 
-var _audioCodecGetProperty func(inCodec AudioCodec, inPropertyID AudioCodecPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioCodecGetPropertySymbol uintptr
 var _audioCodecGetPropertyErr error
 
 // TryAudioCodecGetProperty is like [AudioCodecGetProperty] but returns an error
 // instead of panicking if AudioCodecGetProperty is unavailable at run time.
 func TryAudioCodecGetProperty(inCodec AudioCodec, inPropertyID AudioCodecPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioCodecGetProperty == nil {
+	if _audioCodecGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioCodecGetProperty", "10.2", _audioCodecGetPropertyErr)
 	}
-	return _audioCodecGetProperty(inCodec, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call4(_audioCodecGetPropertySymbol, uintptr(inCodec), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioCodecGetProperty retrieves the value of a codec property.
@@ -1779,16 +1840,17 @@ func AudioCodecGetProperty(inCodec AudioCodec, inPropertyID AudioCodecPropertyID
 	return result
 }
 
-var _audioCodecGetPropertyInfo func(inCodec AudioCodec, inPropertyID AudioCodecPropertyID, outSize *uint32, outWritable *bool) int32
+var _audioCodecGetPropertyInfoSymbol uintptr
 var _audioCodecGetPropertyInfoErr error
 
 // TryAudioCodecGetPropertyInfo is like [AudioCodecGetPropertyInfo] but returns an error
 // instead of panicking if AudioCodecGetPropertyInfo is unavailable at run time.
 func TryAudioCodecGetPropertyInfo(inCodec AudioCodec, inPropertyID AudioCodecPropertyID, outSize *uint32, outWritable *bool) (int32, error) {
-	if _audioCodecGetPropertyInfo == nil {
+	if _audioCodecGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioCodecGetPropertyInfo", "10.2", _audioCodecGetPropertyInfoErr)
 	}
-	return _audioCodecGetPropertyInfo(inCodec, inPropertyID, outSize, outWritable), nil
+	_r1 := appleffi.Call4(_audioCodecGetPropertyInfoSymbol, uintptr(inCodec), uintptr(inPropertyID), uintptr(unsafe.Pointer(outSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioCodecGetPropertyInfo retrieves information about a codec property.
@@ -1807,16 +1869,17 @@ func AudioCodecGetPropertyInfo(inCodec AudioCodec, inPropertyID AudioCodecProper
 	return result
 }
 
-var _audioCodecInitialize func(inCodec AudioCodec, inInputFormat *coreaudiotypes.AudioStreamBasicDescription, inOutputFormat *coreaudiotypes.AudioStreamBasicDescription, inMagicCookie unsafe.Pointer, inMagicCookieByteSize uint32) int32
+var _audioCodecInitializeSymbol uintptr
 var _audioCodecInitializeErr error
 
 // TryAudioCodecInitialize is like [AudioCodecInitialize] but returns an error
 // instead of panicking if AudioCodecInitialize is unavailable at run time.
 func TryAudioCodecInitialize(inCodec AudioCodec, inInputFormat *coreaudiotypes.AudioStreamBasicDescription, inOutputFormat *coreaudiotypes.AudioStreamBasicDescription, inMagicCookie unsafe.Pointer, inMagicCookieByteSize uint32) (int32, error) {
-	if _audioCodecInitialize == nil {
+	if _audioCodecInitializeSymbol == 0 {
 		return 0, symbolCallError("AudioCodecInitialize", "10.2", _audioCodecInitializeErr)
 	}
-	return _audioCodecInitialize(inCodec, inInputFormat, inOutputFormat, inMagicCookie, inMagicCookieByteSize), nil
+	_r1 := appleffi.Call5(_audioCodecInitializeSymbol, uintptr(inCodec), uintptr(unsafe.Pointer(inInputFormat)), uintptr(unsafe.Pointer(inOutputFormat)), uintptr(inMagicCookie), uintptr(inMagicCookieByteSize))
+	return int32(_r1), nil
 }
 
 // AudioCodecInitialize sets up the specified codec to perform a data format translation.
@@ -1835,16 +1898,17 @@ func AudioCodecInitialize(inCodec AudioCodec, inInputFormat *coreaudiotypes.Audi
 	return result
 }
 
-var _audioCodecProduceOutputBufferList func(inCodec AudioCodec, ioBufferList *coreaudiotypes.AudioBufferList, ioNumberPackets *uint32, outPacketDescription *coreaudiotypes.AudioStreamPacketDescription, outStatus *uint32) int32
+var _audioCodecProduceOutputBufferListSymbol uintptr
 var _audioCodecProduceOutputBufferListErr error
 
 // TryAudioCodecProduceOutputBufferList is like [AudioCodecProduceOutputBufferList] but returns an error
 // instead of panicking if AudioCodecProduceOutputBufferList is unavailable at run time.
 func TryAudioCodecProduceOutputBufferList(inCodec AudioCodec, ioBufferList *coreaudiotypes.AudioBufferList, ioNumberPackets *uint32, outPacketDescription *coreaudiotypes.AudioStreamPacketDescription, outStatus *uint32) (int32, error) {
-	if _audioCodecProduceOutputBufferList == nil {
+	if _audioCodecProduceOutputBufferListSymbol == 0 {
 		return 0, symbolCallError("AudioCodecProduceOutputBufferList", "10.7", _audioCodecProduceOutputBufferListErr)
 	}
-	return _audioCodecProduceOutputBufferList(inCodec, ioBufferList, ioNumberPackets, outPacketDescription, outStatus), nil
+	_r1 := appleffi.Call5(_audioCodecProduceOutputBufferListSymbol, uintptr(inCodec), uintptr(unsafe.Pointer(ioBufferList)), uintptr(unsafe.Pointer(ioNumberPackets)), uintptr(unsafe.Pointer(outPacketDescription)), uintptr(unsafe.Pointer(outStatus)))
+	return int32(_r1), nil
 }
 
 // AudioCodecProduceOutputBufferList.
@@ -1863,16 +1927,17 @@ func AudioCodecProduceOutputBufferList(inCodec AudioCodec, ioBufferList *coreaud
 	return result
 }
 
-var _audioCodecProduceOutputPackets func(inCodec AudioCodec, outOutputData unsafe.Pointer, ioOutputDataByteSize *uint32, ioNumberPackets *uint32, outPacketDescription *coreaudiotypes.AudioStreamPacketDescription, outStatus *uint32) int32
+var _audioCodecProduceOutputPacketsSymbol uintptr
 var _audioCodecProduceOutputPacketsErr error
 
 // TryAudioCodecProduceOutputPackets is like [AudioCodecProduceOutputPackets] but returns an error
 // instead of panicking if AudioCodecProduceOutputPackets is unavailable at run time.
 func TryAudioCodecProduceOutputPackets(inCodec AudioCodec, outOutputData unsafe.Pointer, ioOutputDataByteSize *uint32, ioNumberPackets *uint32, outPacketDescription *coreaudiotypes.AudioStreamPacketDescription, outStatus *uint32) (int32, error) {
-	if _audioCodecProduceOutputPackets == nil {
+	if _audioCodecProduceOutputPacketsSymbol == 0 {
 		return 0, symbolCallError("AudioCodecProduceOutputPackets", "10.2", _audioCodecProduceOutputPacketsErr)
 	}
-	return _audioCodecProduceOutputPackets(inCodec, outOutputData, ioOutputDataByteSize, ioNumberPackets, outPacketDescription, outStatus), nil
+	_r1 := appleffi.Call6(_audioCodecProduceOutputPacketsSymbol, uintptr(inCodec), uintptr(outOutputData), uintptr(unsafe.Pointer(ioOutputDataByteSize)), uintptr(unsafe.Pointer(ioNumberPackets)), uintptr(unsafe.Pointer(outPacketDescription)), uintptr(unsafe.Pointer(outStatus)))
+	return int32(_r1), nil
 }
 
 // AudioCodecProduceOutputPackets retrieves output data from a codec.
@@ -1891,16 +1956,17 @@ func AudioCodecProduceOutputPackets(inCodec AudioCodec, outOutputData unsafe.Poi
 	return result
 }
 
-var _audioCodecReset func(inCodec AudioCodec) int32
+var _audioCodecResetSymbol uintptr
 var _audioCodecResetErr error
 
 // TryAudioCodecReset is like [AudioCodecReset] but returns an error
 // instead of panicking if AudioCodecReset is unavailable at run time.
 func TryAudioCodecReset(inCodec AudioCodec) (int32, error) {
-	if _audioCodecReset == nil {
+	if _audioCodecResetSymbol == 0 {
 		return 0, symbolCallError("AudioCodecReset", "10.2", _audioCodecResetErr)
 	}
-	return _audioCodecReset(inCodec), nil
+	_r1 := appleffi.Call1(_audioCodecResetSymbol, uintptr(inCodec))
+	return int32(_r1), nil
 }
 
 // AudioCodecReset flushes all the audio data in the codec and clears the input buffer.
@@ -1919,16 +1985,17 @@ func AudioCodecReset(inCodec AudioCodec) int32 {
 	return result
 }
 
-var _audioCodecSetProperty func(inCodec AudioCodec, inPropertyID AudioCodecPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioCodecSetPropertySymbol uintptr
 var _audioCodecSetPropertyErr error
 
 // TryAudioCodecSetProperty is like [AudioCodecSetProperty] but returns an error
 // instead of panicking if AudioCodecSetProperty is unavailable at run time.
 func TryAudioCodecSetProperty(inCodec AudioCodec, inPropertyID AudioCodecPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioCodecSetProperty == nil {
+	if _audioCodecSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioCodecSetProperty", "10.2", _audioCodecSetPropertyErr)
 	}
-	return _audioCodecSetProperty(inCodec, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call4(_audioCodecSetPropertySymbol, uintptr(inCodec), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioCodecSetProperty sets the value of a codec property.
@@ -1947,16 +2014,17 @@ func AudioCodecSetProperty(inCodec AudioCodec, inPropertyID AudioCodecPropertyID
 	return result
 }
 
-var _audioCodecUninitialize func(inCodec AudioCodec) int32
+var _audioCodecUninitializeSymbol uintptr
 var _audioCodecUninitializeErr error
 
 // TryAudioCodecUninitialize is like [AudioCodecUninitialize] but returns an error
 // instead of panicking if AudioCodecUninitialize is unavailable at run time.
 func TryAudioCodecUninitialize(inCodec AudioCodec) (int32, error) {
-	if _audioCodecUninitialize == nil {
+	if _audioCodecUninitializeSymbol == 0 {
 		return 0, symbolCallError("AudioCodecUninitialize", "10.2", _audioCodecUninitializeErr)
 	}
-	return _audioCodecUninitialize(inCodec), nil
+	_r1 := appleffi.Call1(_audioCodecUninitializeSymbol, uintptr(inCodec))
+	return int32(_r1), nil
 }
 
 // AudioCodecUninitialize moves the codec from the initialized state back to the uninitialized state.
@@ -1975,16 +2043,17 @@ func AudioCodecUninitialize(inCodec AudioCodec) int32 {
 	return result
 }
 
-var _audioComponentCopyConfigurationInfo func(inComponent AudioComponent, outConfigurationInfo *corefoundation.CFDictionaryRef) int32
+var _audioComponentCopyConfigurationInfoSymbol uintptr
 var _audioComponentCopyConfigurationInfoErr error
 
 // TryAudioComponentCopyConfigurationInfo is like [AudioComponentCopyConfigurationInfo] but returns an error
 // instead of panicking if AudioComponentCopyConfigurationInfo is unavailable at run time.
 func TryAudioComponentCopyConfigurationInfo(inComponent AudioComponent, outConfigurationInfo *corefoundation.CFDictionaryRef) (int32, error) {
-	if _audioComponentCopyConfigurationInfo == nil {
+	if _audioComponentCopyConfigurationInfoSymbol == 0 {
 		return 0, symbolCallError("AudioComponentCopyConfigurationInfo", "10.7", _audioComponentCopyConfigurationInfoErr)
 	}
-	return _audioComponentCopyConfigurationInfo(inComponent, outConfigurationInfo), nil
+	_r1 := appleffi.Call2(_audioComponentCopyConfigurationInfoSymbol, uintptr(inComponent), uintptr(unsafe.Pointer(outConfigurationInfo)))
+	return int32(_r1), nil
 }
 
 // AudioComponentCopyConfigurationInfo.
@@ -2003,16 +2072,17 @@ func AudioComponentCopyConfigurationInfo(inComponent AudioComponent, outConfigur
 	return result
 }
 
-var _audioComponentCopyIcon func(comp AudioComponent) *objc.ID
+var _audioComponentCopyIconSymbol uintptr
 var _audioComponentCopyIconErr error
 
 // TryAudioComponentCopyIcon is like [AudioComponentCopyIcon] but returns an error
 // instead of panicking if AudioComponentCopyIcon is unavailable at run time.
 func TryAudioComponentCopyIcon(comp AudioComponent) (*objc.ID, error) {
-	if _audioComponentCopyIcon == nil {
+	if _audioComponentCopyIconSymbol == 0 {
 		return nil, symbolCallError("AudioComponentCopyIcon", "11.0", _audioComponentCopyIconErr)
 	}
-	return _audioComponentCopyIcon(comp), nil
+	_r1 := appleffi.Call1(_audioComponentCopyIconSymbol, uintptr(comp))
+	return *(*(*objc.ID))(unsafe.Pointer(&_r1)), nil
 }
 
 // AudioComponentCopyIcon.
@@ -2031,16 +2101,17 @@ func AudioComponentCopyIcon(comp AudioComponent) *objc.ID {
 	return result
 }
 
-var _audioComponentCopyName func(inComponent AudioComponent, outName *corefoundation.CFStringRef) int32
+var _audioComponentCopyNameSymbol uintptr
 var _audioComponentCopyNameErr error
 
 // TryAudioComponentCopyName is like [AudioComponentCopyName] but returns an error
 // instead of panicking if AudioComponentCopyName is unavailable at run time.
 func TryAudioComponentCopyName(inComponent AudioComponent, outName *corefoundation.CFStringRef) (int32, error) {
-	if _audioComponentCopyName == nil {
+	if _audioComponentCopyNameSymbol == 0 {
 		return 0, symbolCallError("AudioComponentCopyName", "10.6", _audioComponentCopyNameErr)
 	}
-	return _audioComponentCopyName(inComponent, outName), nil
+	_r1 := appleffi.Call2(_audioComponentCopyNameSymbol, uintptr(inComponent), uintptr(unsafe.Pointer(outName)))
+	return int32(_r1), nil
 }
 
 // AudioComponentCopyName returns the generic name of an audio component.
@@ -2088,16 +2159,17 @@ func AudioComponentCount(inDesc *AudioComponentDescription) uint32 {
 	return result
 }
 
-var _audioComponentFindNext func(inComponent AudioComponent, inDesc *AudioComponentDescription) AudioComponent
+var _audioComponentFindNextSymbol uintptr
 var _audioComponentFindNextErr error
 
 // TryAudioComponentFindNext is like [AudioComponentFindNext] but returns an error
 // instead of panicking if AudioComponentFindNext is unavailable at run time.
 func TryAudioComponentFindNext(inComponent AudioComponent, inDesc *AudioComponentDescription) (AudioComponent, error) {
-	if _audioComponentFindNext == nil {
+	if _audioComponentFindNextSymbol == 0 {
 		return *new(AudioComponent), symbolCallError("AudioComponentFindNext", "10.6", _audioComponentFindNextErr)
 	}
-	return _audioComponentFindNext(inComponent, inDesc), nil
+	_r1 := appleffi.Call2(_audioComponentFindNextSymbol, uintptr(inComponent), uintptr(unsafe.Pointer(inDesc)))
+	return AudioComponent(_r1), nil
 }
 
 // AudioComponentFindNext finds the next component that matches a specified [AudioComponentDescription] structure after a specified audio component.
@@ -2116,16 +2188,17 @@ func AudioComponentFindNext(inComponent AudioComponent, inDesc *AudioComponentDe
 	return result
 }
 
-var _audioComponentGetDescription func(inComponent AudioComponent, outDesc *AudioComponentDescription) int32
+var _audioComponentGetDescriptionSymbol uintptr
 var _audioComponentGetDescriptionErr error
 
 // TryAudioComponentGetDescription is like [AudioComponentGetDescription] but returns an error
 // instead of panicking if AudioComponentGetDescription is unavailable at run time.
 func TryAudioComponentGetDescription(inComponent AudioComponent, outDesc *AudioComponentDescription) (int32, error) {
-	if _audioComponentGetDescription == nil {
+	if _audioComponentGetDescriptionSymbol == 0 {
 		return 0, symbolCallError("AudioComponentGetDescription", "10.6", _audioComponentGetDescriptionErr)
 	}
-	return _audioComponentGetDescription(inComponent, outDesc), nil
+	_r1 := appleffi.Call2(_audioComponentGetDescriptionSymbol, uintptr(inComponent), uintptr(unsafe.Pointer(outDesc)))
+	return int32(_r1), nil
 }
 
 // AudioComponentGetDescription gets the class description, as an [AudioComponentDescription] structure, of an audio component.
@@ -2144,16 +2217,17 @@ func AudioComponentGetDescription(inComponent AudioComponent, outDesc *AudioComp
 	return result
 }
 
-var _audioComponentGetIcon func(comp AudioComponent) *objc.ID
+var _audioComponentGetIconSymbol uintptr
 var _audioComponentGetIconErr error
 
 // TryAudioComponentGetIcon is like [AudioComponentGetIcon] but returns an error
 // instead of panicking if AudioComponentGetIcon is unavailable at run time.
 func TryAudioComponentGetIcon(comp AudioComponent) (*objc.ID, error) {
-	if _audioComponentGetIcon == nil {
+	if _audioComponentGetIconSymbol == 0 {
 		return nil, symbolCallError("AudioComponentGetIcon", "10.11", _audioComponentGetIconErr)
 	}
-	return _audioComponentGetIcon(comp), nil
+	_r1 := appleffi.Call1(_audioComponentGetIconSymbol, uintptr(comp))
+	return *(*(*objc.ID))(unsafe.Pointer(&_r1)), nil
 }
 
 // AudioComponentGetIcon the UIImage of the audio component’s icon.
@@ -2174,16 +2248,17 @@ func AudioComponentGetIcon(comp AudioComponent) *objc.ID {
 	return result
 }
 
-var _audioComponentGetVersion func(inComponent AudioComponent, outVersion *uint32) int32
+var _audioComponentGetVersionSymbol uintptr
 var _audioComponentGetVersionErr error
 
 // TryAudioComponentGetVersion is like [AudioComponentGetVersion] but returns an error
 // instead of panicking if AudioComponentGetVersion is unavailable at run time.
 func TryAudioComponentGetVersion(inComponent AudioComponent, outVersion *uint32) (int32, error) {
-	if _audioComponentGetVersion == nil {
+	if _audioComponentGetVersionSymbol == 0 {
 		return 0, symbolCallError("AudioComponentGetVersion", "10.6", _audioComponentGetVersionErr)
 	}
-	return _audioComponentGetVersion(inComponent, outVersion), nil
+	_r1 := appleffi.Call2(_audioComponentGetVersionSymbol, uintptr(inComponent), uintptr(unsafe.Pointer(outVersion)))
+	return int32(_r1), nil
 }
 
 // AudioComponentGetVersion gets the version of an audio component in hexadecimal form as `0xMMMMmmDD` (major, minor, dot).
@@ -2202,16 +2277,17 @@ func AudioComponentGetVersion(inComponent AudioComponent, outVersion *uint32) in
 	return result
 }
 
-var _audioComponentInstanceCanDo func(inInstance AudioComponentInstance, inSelectorID int16) bool
+var _audioComponentInstanceCanDoSymbol uintptr
 var _audioComponentInstanceCanDoErr error
 
 // TryAudioComponentInstanceCanDo is like [AudioComponentInstanceCanDo] but returns an error
 // instead of panicking if AudioComponentInstanceCanDo is unavailable at run time.
 func TryAudioComponentInstanceCanDo(inInstance AudioComponentInstance, inSelectorID int16) (bool, error) {
-	if _audioComponentInstanceCanDo == nil {
+	if _audioComponentInstanceCanDoSymbol == 0 {
 		return false, symbolCallError("AudioComponentInstanceCanDo", "10.6", _audioComponentInstanceCanDoErr)
 	}
-	return _audioComponentInstanceCanDo(inInstance, inSelectorID), nil
+	_r1 := appleffi.Call2(_audioComponentInstanceCanDoSymbol, uintptr(inInstance), uintptr(inSelectorID))
+	return byte(_r1) != 0, nil
 }
 
 // AudioComponentInstanceCanDo determines if an audio component instance implements a particular function.
@@ -2230,16 +2306,17 @@ func AudioComponentInstanceCanDo(inInstance AudioComponentInstance, inSelectorID
 	return result
 }
 
-var _audioComponentInstanceDispose func(inInstance AudioComponentInstance) int32
+var _audioComponentInstanceDisposeSymbol uintptr
 var _audioComponentInstanceDisposeErr error
 
 // TryAudioComponentInstanceDispose is like [AudioComponentInstanceDispose] but returns an error
 // instead of panicking if AudioComponentInstanceDispose is unavailable at run time.
 func TryAudioComponentInstanceDispose(inInstance AudioComponentInstance) (int32, error) {
-	if _audioComponentInstanceDispose == nil {
+	if _audioComponentInstanceDisposeSymbol == 0 {
 		return 0, symbolCallError("AudioComponentInstanceDispose", "10.6", _audioComponentInstanceDisposeErr)
 	}
-	return _audioComponentInstanceDispose(inInstance), nil
+	_r1 := appleffi.Call1(_audioComponentInstanceDisposeSymbol, uintptr(inInstance))
+	return int32(_r1), nil
 }
 
 // AudioComponentInstanceDispose disposes of an audio component instance.
@@ -2258,16 +2335,17 @@ func AudioComponentInstanceDispose(inInstance AudioComponentInstance) int32 {
 	return result
 }
 
-var _audioComponentInstanceGetComponent func(inInstance AudioComponentInstance) AudioComponent
+var _audioComponentInstanceGetComponentSymbol uintptr
 var _audioComponentInstanceGetComponentErr error
 
 // TryAudioComponentInstanceGetComponent is like [AudioComponentInstanceGetComponent] but returns an error
 // instead of panicking if AudioComponentInstanceGetComponent is unavailable at run time.
 func TryAudioComponentInstanceGetComponent(inInstance AudioComponentInstance) (AudioComponent, error) {
-	if _audioComponentInstanceGetComponent == nil {
+	if _audioComponentInstanceGetComponentSymbol == 0 {
 		return *new(AudioComponent), symbolCallError("AudioComponentInstanceGetComponent", "10.6", _audioComponentInstanceGetComponentErr)
 	}
-	return _audioComponentInstanceGetComponent(inInstance), nil
+	_r1 := appleffi.Call1(_audioComponentInstanceGetComponentSymbol, uintptr(inInstance))
+	return AudioComponent(_r1), nil
 }
 
 // AudioComponentInstanceGetComponent retrieves a reference to an audio component from an instance of that audio component.
@@ -2286,16 +2364,17 @@ func AudioComponentInstanceGetComponent(inInstance AudioComponentInstance) Audio
 	return result
 }
 
-var _audioComponentInstanceNew func(inComponent AudioComponent, outInstance *AudioComponentInstance) int32
+var _audioComponentInstanceNewSymbol uintptr
 var _audioComponentInstanceNewErr error
 
 // TryAudioComponentInstanceNew is like [AudioComponentInstanceNew] but returns an error
 // instead of panicking if AudioComponentInstanceNew is unavailable at run time.
 func TryAudioComponentInstanceNew(inComponent AudioComponent, outInstance *AudioComponentInstance) (int32, error) {
-	if _audioComponentInstanceNew == nil {
+	if _audioComponentInstanceNewSymbol == 0 {
 		return 0, symbolCallError("AudioComponentInstanceNew", "10.6", _audioComponentInstanceNewErr)
 	}
-	return _audioComponentInstanceNew(inComponent, outInstance), nil
+	_r1 := appleffi.Call2(_audioComponentInstanceNewSymbol, uintptr(inComponent), uintptr(unsafe.Pointer(outInstance)))
+	return int32(_r1), nil
 }
 
 // AudioComponentInstanceNew creates a new instance of an audio component.
@@ -2314,16 +2393,16 @@ func AudioComponentInstanceNew(inComponent AudioComponent, outInstance *AudioCom
 	return result
 }
 
-var _audioComponentInstantiate func(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions)
+var _audioComponentInstantiate func(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions, inCompletionHandler func(*coreservices.ComponentInstanceRecord, unsafe.Pointer))
 var _audioComponentInstantiateErr error
 
 // TryAudioComponentInstantiate is like [AudioComponentInstantiate] but returns an error
 // instead of panicking if AudioComponentInstantiate is unavailable at run time.
-func TryAudioComponentInstantiate(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions) error {
+func TryAudioComponentInstantiate(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions, inCompletionHandler func(*coreservices.ComponentInstanceRecord, unsafe.Pointer)) error {
 	if _audioComponentInstantiate == nil {
 		return symbolCallError("AudioComponentInstantiate", "10.11", _audioComponentInstantiateErr)
 	}
-	_audioComponentInstantiate(inComponent, inOptions)
+	_audioComponentInstantiate(inComponent, inOptions, inCompletionHandler)
 	return nil
 }
 
@@ -2335,8 +2414,8 @@ func TryAudioComponentInstantiate(inComponent AudioComponent, inOptions AudioCom
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentInstantiate(_:_:_:)
-func AudioComponentInstantiate(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions) {
-	if callErr := TryAudioComponentInstantiate(inComponent, inOptions); callErr != nil {
+func AudioComponentInstantiate(inComponent AudioComponent, inOptions AudioComponentInstantiationOptions, inCompletionHandler func(*coreservices.ComponentInstanceRecord, unsafe.Pointer)) {
+	if callErr := TryAudioComponentInstantiate(inComponent, inOptions, inCompletionHandler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2369,16 +2448,17 @@ func AudioComponentRegister(inDesc *AudioComponentDescription, inName corefounda
 	return result
 }
 
-var _audioComponentValidate func(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, outValidationResult *AudioComponentValidationResult) int32
+var _audioComponentValidateSymbol uintptr
 var _audioComponentValidateErr error
 
 // TryAudioComponentValidate is like [AudioComponentValidate] but returns an error
 // instead of panicking if AudioComponentValidate is unavailable at run time.
 func TryAudioComponentValidate(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, outValidationResult *AudioComponentValidationResult) (int32, error) {
-	if _audioComponentValidate == nil {
+	if _audioComponentValidateSymbol == 0 {
 		return 0, symbolCallError("AudioComponentValidate", "10.7", _audioComponentValidateErr)
 	}
-	return _audioComponentValidate(inComponent, inValidationParameters, outValidationResult), nil
+	_r1 := appleffi.Call3(_audioComponentValidateSymbol, uintptr(inComponent), uintptr(inValidationParameters), uintptr(unsafe.Pointer(outValidationResult)))
+	return int32(_r1), nil
 }
 
 // AudioComponentValidate.
@@ -2397,16 +2477,16 @@ func AudioComponentValidate(inComponent AudioComponent, inValidationParameters c
 	return result
 }
 
-var _audioComponentValidateWithResults func(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef) int32
+var _audioComponentValidateWithResults func(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, inCompletionHandler func(uint32, unsafe.Pointer)) int32
 var _audioComponentValidateWithResultsErr error
 
 // TryAudioComponentValidateWithResults is like [AudioComponentValidateWithResults] but returns an error
 // instead of panicking if AudioComponentValidateWithResults is unavailable at run time.
-func TryAudioComponentValidateWithResults(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef) (int32, error) {
+func TryAudioComponentValidateWithResults(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, inCompletionHandler func(uint32, unsafe.Pointer)) (int32, error) {
 	if _audioComponentValidateWithResults == nil {
 		return 0, symbolCallError("AudioComponentValidateWithResults", "13.0", _audioComponentValidateWithResultsErr)
 	}
-	return _audioComponentValidateWithResults(inComponent, inValidationParameters), nil
+	return _audioComponentValidateWithResults(inComponent, inValidationParameters, inCompletionHandler), nil
 }
 
 // AudioComponentValidateWithResults.
@@ -2417,24 +2497,25 @@ func TryAudioComponentValidateWithResults(inComponent AudioComponent, inValidati
 // Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioComponentValidateWithResults(_:_:_:)
-func AudioComponentValidateWithResults(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef) int32 {
-	result, callErr := TryAudioComponentValidateWithResults(inComponent, inValidationParameters)
+func AudioComponentValidateWithResults(inComponent AudioComponent, inValidationParameters corefoundation.CFDictionaryRef, inCompletionHandler func(uint32, unsafe.Pointer)) int32 {
+	result, callErr := TryAudioComponentValidateWithResults(inComponent, inValidationParameters, inCompletionHandler)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _audioConverterConvertBuffer func(inAudioConverter AudioConverterRef, inInputDataSize uint32, inInputData unsafe.Pointer, ioOutputDataSize *uint32, outOutputData unsafe.Pointer) int32
+var _audioConverterConvertBufferSymbol uintptr
 var _audioConverterConvertBufferErr error
 
 // TryAudioConverterConvertBuffer is like [AudioConverterConvertBuffer] but returns an error
 // instead of panicking if AudioConverterConvertBuffer is unavailable at run time.
 func TryAudioConverterConvertBuffer(inAudioConverter AudioConverterRef, inInputDataSize uint32, inInputData unsafe.Pointer, ioOutputDataSize *uint32, outOutputData unsafe.Pointer) (int32, error) {
-	if _audioConverterConvertBuffer == nil {
+	if _audioConverterConvertBufferSymbol == 0 {
 		return 0, symbolCallError("AudioConverterConvertBuffer", "10.1", _audioConverterConvertBufferErr)
 	}
-	return _audioConverterConvertBuffer(inAudioConverter, inInputDataSize, inInputData, ioOutputDataSize, outOutputData), nil
+	_r1 := appleffi.Call5(_audioConverterConvertBufferSymbol, uintptr(inAudioConverter), uintptr(inInputDataSize), uintptr(inInputData), uintptr(unsafe.Pointer(ioOutputDataSize)), uintptr(outOutputData))
+	return int32(_r1), nil
 }
 
 // AudioConverterConvertBuffer converts audio data from one linear PCM format to another.
@@ -2453,16 +2534,17 @@ func AudioConverterConvertBuffer(inAudioConverter AudioConverterRef, inInputData
 	return result
 }
 
-var _audioConverterConvertComplexBuffer func(inAudioConverter AudioConverterRef, inNumberPCMFrames uint32, inInputData *coreaudiotypes.AudioBufferList, outOutputData *coreaudiotypes.AudioBufferList) int32
+var _audioConverterConvertComplexBufferSymbol uintptr
 var _audioConverterConvertComplexBufferErr error
 
 // TryAudioConverterConvertComplexBuffer is like [AudioConverterConvertComplexBuffer] but returns an error
 // instead of panicking if AudioConverterConvertComplexBuffer is unavailable at run time.
 func TryAudioConverterConvertComplexBuffer(inAudioConverter AudioConverterRef, inNumberPCMFrames uint32, inInputData *coreaudiotypes.AudioBufferList, outOutputData *coreaudiotypes.AudioBufferList) (int32, error) {
-	if _audioConverterConvertComplexBuffer == nil {
+	if _audioConverterConvertComplexBufferSymbol == 0 {
 		return 0, symbolCallError("AudioConverterConvertComplexBuffer", "10.7", _audioConverterConvertComplexBufferErr)
 	}
-	return _audioConverterConvertComplexBuffer(inAudioConverter, inNumberPCMFrames, inInputData, outOutputData), nil
+	_r1 := appleffi.Call4(_audioConverterConvertComplexBufferSymbol, uintptr(inAudioConverter), uintptr(inNumberPCMFrames), uintptr(unsafe.Pointer(inInputData)), uintptr(unsafe.Pointer(outOutputData)))
+	return int32(_r1), nil
 }
 
 // AudioConverterConvertComplexBuffer converts audio data from one linear PCM format to another, where both use the same sample rate.
@@ -2481,16 +2563,17 @@ func AudioConverterConvertComplexBuffer(inAudioConverter AudioConverterRef, inNu
 	return result
 }
 
-var _audioConverterDispose func(inAudioConverter AudioConverterRef) int32
+var _audioConverterDisposeSymbol uintptr
 var _audioConverterDisposeErr error
 
 // TryAudioConverterDispose is like [AudioConverterDispose] but returns an error
 // instead of panicking if AudioConverterDispose is unavailable at run time.
 func TryAudioConverterDispose(inAudioConverter AudioConverterRef) (int32, error) {
-	if _audioConverterDispose == nil {
+	if _audioConverterDisposeSymbol == 0 {
 		return 0, symbolCallError("AudioConverterDispose", "10.1", _audioConverterDisposeErr)
 	}
-	return _audioConverterDispose(inAudioConverter), nil
+	_r1 := appleffi.Call1(_audioConverterDisposeSymbol, uintptr(inAudioConverter))
+	return int32(_r1), nil
 }
 
 // AudioConverterDispose disposes of an audio converter object.
@@ -2623,16 +2706,17 @@ func AudioConverterFillComplexBufferWithPacketDependencies(inAudioConverter Audi
 	return result
 }
 
-var _audioConverterGetProperty func(inAudioConverter AudioConverterRef, inPropertyID AudioConverterPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioConverterGetPropertySymbol uintptr
 var _audioConverterGetPropertyErr error
 
 // TryAudioConverterGetProperty is like [AudioConverterGetProperty] but returns an error
 // instead of panicking if AudioConverterGetProperty is unavailable at run time.
 func TryAudioConverterGetProperty(inAudioConverter AudioConverterRef, inPropertyID AudioConverterPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioConverterGetProperty == nil {
+	if _audioConverterGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioConverterGetProperty", "10.1", _audioConverterGetPropertyErr)
 	}
-	return _audioConverterGetProperty(inAudioConverter, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call4(_audioConverterGetPropertySymbol, uintptr(inAudioConverter), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioConverterGetProperty gets an audio converter property value.
@@ -2651,16 +2735,17 @@ func AudioConverterGetProperty(inAudioConverter AudioConverterRef, inPropertyID 
 	return result
 }
 
-var _audioConverterGetPropertyInfo func(inAudioConverter AudioConverterRef, inPropertyID AudioConverterPropertyID, outSize *uint32, outWritable *bool) int32
+var _audioConverterGetPropertyInfoSymbol uintptr
 var _audioConverterGetPropertyInfoErr error
 
 // TryAudioConverterGetPropertyInfo is like [AudioConverterGetPropertyInfo] but returns an error
 // instead of panicking if AudioConverterGetPropertyInfo is unavailable at run time.
 func TryAudioConverterGetPropertyInfo(inAudioConverter AudioConverterRef, inPropertyID AudioConverterPropertyID, outSize *uint32, outWritable *bool) (int32, error) {
-	if _audioConverterGetPropertyInfo == nil {
+	if _audioConverterGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioConverterGetPropertyInfo", "10.1", _audioConverterGetPropertyInfoErr)
 	}
-	return _audioConverterGetPropertyInfo(inAudioConverter, inPropertyID, outSize, outWritable), nil
+	_r1 := appleffi.Call4(_audioConverterGetPropertyInfoSymbol, uintptr(inAudioConverter), uintptr(inPropertyID), uintptr(unsafe.Pointer(outSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioConverterGetPropertyInfo gets information about an audio converter property.
@@ -2766,16 +2851,16 @@ func AudioConverterNewWithOptions(inSourceFormat *coreaudiotypes.AudioStreamBasi
 	return result
 }
 
-var _audioConverterPrepareSymbol uintptr
+var _audioConverterPrepare func(inFlags uint32, ioReserved unsafe.Pointer, inCompletionBlock func(unsafe.Pointer))
 var _audioConverterPrepareErr error
 
 // TryAudioConverterPrepare is like [AudioConverterPrepare] but returns an error
 // instead of panicking if AudioConverterPrepare is unavailable at run time.
-func TryAudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer) error {
-	if _audioConverterPrepareSymbol == 0 {
+func TryAudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer, inCompletionBlock func(unsafe.Pointer)) error {
+	if _audioConverterPrepare == nil {
 		return symbolCallError("AudioConverterPrepare", "15.0", _audioConverterPrepareErr)
 	}
-	appleffi.Call2(_audioConverterPrepareSymbol, uintptr(inFlags), uintptr(ioReserved))
+	_audioConverterPrepare(inFlags, ioReserved, inCompletionBlock)
 	return nil
 }
 
@@ -2787,22 +2872,23 @@ func TryAudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer) error {
 // Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioConverterPrepare(_:_:_:)
-func AudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer) {
-	if callErr := TryAudioConverterPrepare(inFlags, ioReserved); callErr != nil {
+func AudioConverterPrepare(inFlags uint32, ioReserved unsafe.Pointer, inCompletionBlock func(unsafe.Pointer)) {
+	if callErr := TryAudioConverterPrepare(inFlags, ioReserved, inCompletionBlock); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _audioConverterReset func(inAudioConverter AudioConverterRef) int32
+var _audioConverterResetSymbol uintptr
 var _audioConverterResetErr error
 
 // TryAudioConverterReset is like [AudioConverterReset] but returns an error
 // instead of panicking if AudioConverterReset is unavailable at run time.
 func TryAudioConverterReset(inAudioConverter AudioConverterRef) (int32, error) {
-	if _audioConverterReset == nil {
+	if _audioConverterResetSymbol == 0 {
 		return 0, symbolCallError("AudioConverterReset", "10.1", _audioConverterResetErr)
 	}
-	return _audioConverterReset(inAudioConverter), nil
+	_r1 := appleffi.Call1(_audioConverterResetSymbol, uintptr(inAudioConverter))
+	return int32(_r1), nil
 }
 
 // AudioConverterReset resets an audio converter object, clearing and flushing its buffers.
@@ -2821,16 +2907,17 @@ func AudioConverterReset(inAudioConverter AudioConverterRef) int32 {
 	return result
 }
 
-var _audioConverterSetProperty func(inAudioConverter AudioConverterRef, inPropertyID AudioConverterPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioConverterSetPropertySymbol uintptr
 var _audioConverterSetPropertyErr error
 
 // TryAudioConverterSetProperty is like [AudioConverterSetProperty] but returns an error
 // instead of panicking if AudioConverterSetProperty is unavailable at run time.
 func TryAudioConverterSetProperty(inAudioConverter AudioConverterRef, inPropertyID AudioConverterPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioConverterSetProperty == nil {
+	if _audioConverterSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioConverterSetProperty", "10.1", _audioConverterSetPropertyErr)
 	}
-	return _audioConverterSetProperty(inAudioConverter, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call4(_audioConverterSetPropertySymbol, uintptr(inAudioConverter), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioConverterSetProperty sets the value of an audio converter object property.
@@ -2849,16 +2936,17 @@ func AudioConverterSetProperty(inAudioConverter AudioConverterRef, inPropertyID 
 	return result
 }
 
-var _audioFileClose func(inAudioFile AudioFileID) int32
+var _audioFileCloseSymbol uintptr
 var _audioFileCloseErr error
 
 // TryAudioFileClose is like [AudioFileClose] but returns an error
 // instead of panicking if AudioFileClose is unavailable at run time.
 func TryAudioFileClose(inAudioFile AudioFileID) (int32, error) {
-	if _audioFileClose == nil {
+	if _audioFileCloseSymbol == 0 {
 		return 0, symbolCallError("AudioFileClose", "10.2", _audioFileCloseErr)
 	}
-	return _audioFileClose(inAudioFile), nil
+	_r1 := appleffi.Call1(_audioFileCloseSymbol, uintptr(inAudioFile))
+	return int32(_r1), nil
 }
 
 // AudioFileClose closes an audio file.
@@ -2877,16 +2965,17 @@ func AudioFileClose(inAudioFile AudioFileID) int32 {
 	return result
 }
 
-var _audioFileComponentCloseFile func(inComponent AudioFileComponent) int32
+var _audioFileComponentCloseFileSymbol uintptr
 var _audioFileComponentCloseFileErr error
 
 // TryAudioFileComponentCloseFile is like [AudioFileComponentCloseFile] but returns an error
 // instead of panicking if AudioFileComponentCloseFile is unavailable at run time.
 func TryAudioFileComponentCloseFile(inComponent AudioFileComponent) (int32, error) {
-	if _audioFileComponentCloseFile == nil {
+	if _audioFileComponentCloseFileSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentCloseFile", "10.4", _audioFileComponentCloseFileErr)
 	}
-	return _audioFileComponentCloseFile(inComponent), nil
+	_r1 := appleffi.Call1(_audioFileComponentCloseFileSymbol, uintptr(inComponent))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentCloseFile.
@@ -2905,16 +2994,17 @@ func AudioFileComponentCloseFile(inComponent AudioFileComponent) int32 {
 	return result
 }
 
-var _audioFileComponentCountUserData func(inComponent AudioFileComponent, inUserDataID uint32, outNumberItems *uint32) int32
+var _audioFileComponentCountUserDataSymbol uintptr
 var _audioFileComponentCountUserDataErr error
 
 // TryAudioFileComponentCountUserData is like [AudioFileComponentCountUserData] but returns an error
 // instead of panicking if AudioFileComponentCountUserData is unavailable at run time.
 func TryAudioFileComponentCountUserData(inComponent AudioFileComponent, inUserDataID uint32, outNumberItems *uint32) (int32, error) {
-	if _audioFileComponentCountUserData == nil {
+	if _audioFileComponentCountUserDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentCountUserData", "10.4", _audioFileComponentCountUserDataErr)
 	}
-	return _audioFileComponentCountUserData(inComponent, inUserDataID, outNumberItems), nil
+	_r1 := appleffi.Call3(_audioFileComponentCountUserDataSymbol, uintptr(inComponent), uintptr(inUserDataID), uintptr(unsafe.Pointer(outNumberItems)))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentCountUserData.
@@ -2933,16 +3023,17 @@ func AudioFileComponentCountUserData(inComponent AudioFileComponent, inUserDataI
 	return result
 }
 
-var _audioFileComponentCreate func(inComponent AudioFileComponent, inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef *coreservices.FSRef) int32
+var _audioFileComponentCreateSymbol uintptr
 var _audioFileComponentCreateErr error
 
 // TryAudioFileComponentCreate is like [AudioFileComponentCreate] but returns an error
 // instead of panicking if AudioFileComponentCreate is unavailable at run time.
-func TryAudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef *coreservices.FSRef) (int32, error) {
-	if _audioFileComponentCreate == nil {
+func TryAudioFileComponentCreate(inComponent AudioFileComponent, inParentRef uintptr, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef uintptr) (int32, error) {
+	if _audioFileComponentCreateSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentCreate", "10.4", _audioFileComponentCreateErr)
 	}
-	return _audioFileComponentCreate(inComponent, inParentRef, inFileName, inFormat, inFlags, outNewFileRef), nil
+	_r1 := appleffi.Call6(_audioFileComponentCreateSymbol, uintptr(inComponent), inParentRef, uintptr(inFileName), uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags), outNewFileRef)
+	return int32(_r1), nil
 }
 
 // AudioFileComponentCreate.
@@ -2955,7 +3046,7 @@ func TryAudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *co
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentCreate
-func AudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef *coreservices.FSRef) int32 {
+func AudioFileComponentCreate(inComponent AudioFileComponent, inParentRef uintptr, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef uintptr) int32 {
 	result, callErr := TryAudioFileComponentCreate(inComponent, inParentRef, inFileName, inFormat, inFlags, outNewFileRef)
 	if callErr != nil {
 		panic(callErr)
@@ -2963,16 +3054,17 @@ func AudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *cores
 	return result
 }
 
-var _audioFileComponentCreateURL func(inComponent AudioFileComponent, inFileRef corefoundation.CFURLRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32
+var _audioFileComponentCreateURLSymbol uintptr
 var _audioFileComponentCreateURLErr error
 
 // TryAudioFileComponentCreateURL is like [AudioFileComponentCreateURL] but returns an error
 // instead of panicking if AudioFileComponentCreateURL is unavailable at run time.
 func TryAudioFileComponentCreateURL(inComponent AudioFileComponent, inFileRef corefoundation.CFURLRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) (int32, error) {
-	if _audioFileComponentCreateURL == nil {
+	if _audioFileComponentCreateURLSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentCreateURL", "10.5", _audioFileComponentCreateURLErr)
 	}
-	return _audioFileComponentCreateURL(inComponent, inFileRef, inFormat, inFlags), nil
+	_r1 := appleffi.Call4(_audioFileComponentCreateURLSymbol, uintptr(inComponent), uintptr(inFileRef), uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentCreateURL.
@@ -3021,16 +3113,17 @@ func AudioFileComponentDataIsThisFormat(inComponent AudioFileComponent, inClient
 	return result
 }
 
-var _audioFileComponentExtensionIsThisFormat func(inComponent AudioFileComponent, inExtension corefoundation.CFStringRef, outResult *uint32) int32
+var _audioFileComponentExtensionIsThisFormatSymbol uintptr
 var _audioFileComponentExtensionIsThisFormatErr error
 
 // TryAudioFileComponentExtensionIsThisFormat is like [AudioFileComponentExtensionIsThisFormat] but returns an error
 // instead of panicking if AudioFileComponentExtensionIsThisFormat is unavailable at run time.
 func TryAudioFileComponentExtensionIsThisFormat(inComponent AudioFileComponent, inExtension corefoundation.CFStringRef, outResult *uint32) (int32, error) {
-	if _audioFileComponentExtensionIsThisFormat == nil {
+	if _audioFileComponentExtensionIsThisFormatSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentExtensionIsThisFormat", "10.4", _audioFileComponentExtensionIsThisFormatErr)
 	}
-	return _audioFileComponentExtensionIsThisFormat(inComponent, inExtension, outResult), nil
+	_r1 := appleffi.Call3(_audioFileComponentExtensionIsThisFormatSymbol, uintptr(inComponent), uintptr(inExtension), uintptr(unsafe.Pointer(outResult)))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentExtensionIsThisFormat.
@@ -3049,16 +3142,17 @@ func AudioFileComponentExtensionIsThisFormat(inComponent AudioFileComponent, inE
 	return result
 }
 
-var _audioFileComponentFileDataIsThisFormat func(inComponent AudioFileComponent, inDataByteSize uint32, inData unsafe.Pointer, outResult *uint32) int32
+var _audioFileComponentFileDataIsThisFormatSymbol uintptr
 var _audioFileComponentFileDataIsThisFormatErr error
 
 // TryAudioFileComponentFileDataIsThisFormat is like [AudioFileComponentFileDataIsThisFormat] but returns an error
 // instead of panicking if AudioFileComponentFileDataIsThisFormat is unavailable at run time.
 func TryAudioFileComponentFileDataIsThisFormat(inComponent AudioFileComponent, inDataByteSize uint32, inData unsafe.Pointer, outResult *uint32) (int32, error) {
-	if _audioFileComponentFileDataIsThisFormat == nil {
+	if _audioFileComponentFileDataIsThisFormatSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentFileDataIsThisFormat", "10.4", _audioFileComponentFileDataIsThisFormatErr)
 	}
-	return _audioFileComponentFileDataIsThisFormat(inComponent, inDataByteSize, inData, outResult), nil
+	_r1 := appleffi.Call4(_audioFileComponentFileDataIsThisFormatSymbol, uintptr(inComponent), uintptr(inDataByteSize), uintptr(inData), uintptr(unsafe.Pointer(outResult)))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentFileDataIsThisFormat.
@@ -3077,16 +3171,17 @@ func AudioFileComponentFileDataIsThisFormat(inComponent AudioFileComponent, inDa
 	return result
 }
 
-var _audioFileComponentFileIsThisFormat func(inComponent AudioFileComponent, inFileRefNum int16, outResult *uint32) int32
+var _audioFileComponentFileIsThisFormatSymbol uintptr
 var _audioFileComponentFileIsThisFormatErr error
 
 // TryAudioFileComponentFileIsThisFormat is like [AudioFileComponentFileIsThisFormat] but returns an error
 // instead of panicking if AudioFileComponentFileIsThisFormat is unavailable at run time.
 func TryAudioFileComponentFileIsThisFormat(inComponent AudioFileComponent, inFileRefNum int16, outResult *uint32) (int32, error) {
-	if _audioFileComponentFileIsThisFormat == nil {
+	if _audioFileComponentFileIsThisFormatSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentFileIsThisFormat", "10.4", _audioFileComponentFileIsThisFormatErr)
 	}
-	return _audioFileComponentFileIsThisFormat(inComponent, inFileRefNum, outResult), nil
+	_r1 := appleffi.Call3(_audioFileComponentFileIsThisFormatSymbol, uintptr(inComponent), uintptr(inFileRefNum), uintptr(unsafe.Pointer(outResult)))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentFileIsThisFormat.
@@ -3107,16 +3202,17 @@ func AudioFileComponentFileIsThisFormat(inComponent AudioFileComponent, inFileRe
 	return result
 }
 
-var _audioFileComponentGetGlobalInfo func(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioFileComponentGetGlobalInfoSymbol uintptr
 var _audioFileComponentGetGlobalInfoErr error
 
 // TryAudioFileComponentGetGlobalInfo is like [AudioFileComponentGetGlobalInfo] but returns an error
 // instead of panicking if AudioFileComponentGetGlobalInfo is unavailable at run time.
 func TryAudioFileComponentGetGlobalInfo(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioFileComponentGetGlobalInfo == nil {
+	if _audioFileComponentGetGlobalInfoSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentGetGlobalInfo", "10.4", _audioFileComponentGetGlobalInfoErr)
 	}
-	return _audioFileComponentGetGlobalInfo(inComponent, inPropertyID, inSpecifierSize, inSpecifier, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call6(_audioFileComponentGetGlobalInfoSymbol, uintptr(inComponent), uintptr(inPropertyID), uintptr(inSpecifierSize), uintptr(inSpecifier), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentGetGlobalInfo.
@@ -3135,16 +3231,17 @@ func AudioFileComponentGetGlobalInfo(inComponent AudioFileComponent, inPropertyI
 	return result
 }
 
-var _audioFileComponentGetGlobalInfoSize func(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outPropertySize *uint32) int32
+var _audioFileComponentGetGlobalInfoSizeSymbol uintptr
 var _audioFileComponentGetGlobalInfoSizeErr error
 
 // TryAudioFileComponentGetGlobalInfoSize is like [AudioFileComponentGetGlobalInfoSize] but returns an error
 // instead of panicking if AudioFileComponentGetGlobalInfoSize is unavailable at run time.
 func TryAudioFileComponentGetGlobalInfoSize(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, inSpecifierSize uint32, inSpecifier unsafe.Pointer, outPropertySize *uint32) (int32, error) {
-	if _audioFileComponentGetGlobalInfoSize == nil {
+	if _audioFileComponentGetGlobalInfoSizeSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentGetGlobalInfoSize", "10.4", _audioFileComponentGetGlobalInfoSizeErr)
 	}
-	return _audioFileComponentGetGlobalInfoSize(inComponent, inPropertyID, inSpecifierSize, inSpecifier, outPropertySize), nil
+	_r1 := appleffi.Call5(_audioFileComponentGetGlobalInfoSizeSymbol, uintptr(inComponent), uintptr(inPropertyID), uintptr(inSpecifierSize), uintptr(inSpecifier), uintptr(unsafe.Pointer(outPropertySize)))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentGetGlobalInfoSize.
@@ -3163,16 +3260,17 @@ func AudioFileComponentGetGlobalInfoSize(inComponent AudioFileComponent, inPrope
 	return result
 }
 
-var _audioFileComponentGetProperty func(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioFileComponentGetPropertySymbol uintptr
 var _audioFileComponentGetPropertyErr error
 
 // TryAudioFileComponentGetProperty is like [AudioFileComponentGetProperty] but returns an error
 // instead of panicking if AudioFileComponentGetProperty is unavailable at run time.
 func TryAudioFileComponentGetProperty(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioFileComponentGetProperty == nil {
+	if _audioFileComponentGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentGetProperty", "10.4", _audioFileComponentGetPropertyErr)
 	}
-	return _audioFileComponentGetProperty(inComponent, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call4(_audioFileComponentGetPropertySymbol, uintptr(inComponent), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentGetProperty.
@@ -3191,16 +3289,17 @@ func AudioFileComponentGetProperty(inComponent AudioFileComponent, inPropertyID 
 	return result
 }
 
-var _audioFileComponentGetPropertyInfo func(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, outPropertySize *uint32, outWritable *uint32) int32
+var _audioFileComponentGetPropertyInfoSymbol uintptr
 var _audioFileComponentGetPropertyInfoErr error
 
 // TryAudioFileComponentGetPropertyInfo is like [AudioFileComponentGetPropertyInfo] but returns an error
 // instead of panicking if AudioFileComponentGetPropertyInfo is unavailable at run time.
 func TryAudioFileComponentGetPropertyInfo(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, outPropertySize *uint32, outWritable *uint32) (int32, error) {
-	if _audioFileComponentGetPropertyInfo == nil {
+	if _audioFileComponentGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentGetPropertyInfo", "10.4", _audioFileComponentGetPropertyInfoErr)
 	}
-	return _audioFileComponentGetPropertyInfo(inComponent, inPropertyID, outPropertySize, outWritable), nil
+	_r1 := appleffi.Call4(_audioFileComponentGetPropertyInfoSymbol, uintptr(inComponent), uintptr(inPropertyID), uintptr(unsafe.Pointer(outPropertySize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentGetPropertyInfo.
@@ -3219,16 +3318,17 @@ func AudioFileComponentGetPropertyInfo(inComponent AudioFileComponent, inPropert
 	return result
 }
 
-var _audioFileComponentGetUserData func(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, ioUserDataSize *uint32, outUserData unsafe.Pointer) int32
+var _audioFileComponentGetUserDataSymbol uintptr
 var _audioFileComponentGetUserDataErr error
 
 // TryAudioFileComponentGetUserData is like [AudioFileComponentGetUserData] but returns an error
 // instead of panicking if AudioFileComponentGetUserData is unavailable at run time.
 func TryAudioFileComponentGetUserData(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, ioUserDataSize *uint32, outUserData unsafe.Pointer) (int32, error) {
-	if _audioFileComponentGetUserData == nil {
+	if _audioFileComponentGetUserDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentGetUserData", "10.4", _audioFileComponentGetUserDataErr)
 	}
-	return _audioFileComponentGetUserData(inComponent, inUserDataID, inIndex, ioUserDataSize, outUserData), nil
+	_r1 := appleffi.Call5(_audioFileComponentGetUserDataSymbol, uintptr(inComponent), uintptr(inUserDataID), uintptr(inIndex), uintptr(unsafe.Pointer(ioUserDataSize)), uintptr(outUserData))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentGetUserData.
@@ -3247,16 +3347,17 @@ func AudioFileComponentGetUserData(inComponent AudioFileComponent, inUserDataID 
 	return result
 }
 
-var _audioFileComponentGetUserDataAtOffset func(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, inOffset int64, ioUserDataSize *uint32, outUserData unsafe.Pointer) int32
+var _audioFileComponentGetUserDataAtOffsetSymbol uintptr
 var _audioFileComponentGetUserDataAtOffsetErr error
 
 // TryAudioFileComponentGetUserDataAtOffset is like [AudioFileComponentGetUserDataAtOffset] but returns an error
 // instead of panicking if AudioFileComponentGetUserDataAtOffset is unavailable at run time.
 func TryAudioFileComponentGetUserDataAtOffset(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, inOffset int64, ioUserDataSize *uint32, outUserData unsafe.Pointer) (int32, error) {
-	if _audioFileComponentGetUserDataAtOffset == nil {
+	if _audioFileComponentGetUserDataAtOffsetSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentGetUserDataAtOffset", "14.0", _audioFileComponentGetUserDataAtOffsetErr)
 	}
-	return _audioFileComponentGetUserDataAtOffset(inComponent, inUserDataID, inIndex, inOffset, ioUserDataSize, outUserData), nil
+	_r1 := appleffi.Call6(_audioFileComponentGetUserDataAtOffsetSymbol, uintptr(inComponent), uintptr(inUserDataID), uintptr(inIndex), uintptr(inOffset), uintptr(unsafe.Pointer(ioUserDataSize)), uintptr(outUserData))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentGetUserDataAtOffset.
@@ -3275,16 +3376,17 @@ func AudioFileComponentGetUserDataAtOffset(inComponent AudioFileComponent, inUse
 	return result
 }
 
-var _audioFileComponentGetUserDataSize func(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, outUserDataSize *uint32) int32
+var _audioFileComponentGetUserDataSizeSymbol uintptr
 var _audioFileComponentGetUserDataSizeErr error
 
 // TryAudioFileComponentGetUserDataSize is like [AudioFileComponentGetUserDataSize] but returns an error
 // instead of panicking if AudioFileComponentGetUserDataSize is unavailable at run time.
 func TryAudioFileComponentGetUserDataSize(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, outUserDataSize *uint32) (int32, error) {
-	if _audioFileComponentGetUserDataSize == nil {
+	if _audioFileComponentGetUserDataSizeSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentGetUserDataSize", "10.4", _audioFileComponentGetUserDataSizeErr)
 	}
-	return _audioFileComponentGetUserDataSize(inComponent, inUserDataID, inIndex, outUserDataSize), nil
+	_r1 := appleffi.Call4(_audioFileComponentGetUserDataSizeSymbol, uintptr(inComponent), uintptr(inUserDataID), uintptr(inIndex), uintptr(unsafe.Pointer(outUserDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentGetUserDataSize.
@@ -3303,16 +3405,17 @@ func AudioFileComponentGetUserDataSize(inComponent AudioFileComponent, inUserDat
 	return result
 }
 
-var _audioFileComponentGetUserDataSize64 func(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, outUserDataSize *uint64) int32
+var _audioFileComponentGetUserDataSize64Symbol uintptr
 var _audioFileComponentGetUserDataSize64Err error
 
 // TryAudioFileComponentGetUserDataSize64 is like [AudioFileComponentGetUserDataSize64] but returns an error
 // instead of panicking if AudioFileComponentGetUserDataSize64 is unavailable at run time.
 func TryAudioFileComponentGetUserDataSize64(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, outUserDataSize *uint64) (int32, error) {
-	if _audioFileComponentGetUserDataSize64 == nil {
+	if _audioFileComponentGetUserDataSize64Symbol == 0 {
 		return 0, symbolCallError("AudioFileComponentGetUserDataSize64", "14.0", _audioFileComponentGetUserDataSize64Err)
 	}
-	return _audioFileComponentGetUserDataSize64(inComponent, inUserDataID, inIndex, outUserDataSize), nil
+	_r1 := appleffi.Call4(_audioFileComponentGetUserDataSize64Symbol, uintptr(inComponent), uintptr(inUserDataID), uintptr(inIndex), uintptr(unsafe.Pointer(outUserDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentGetUserDataSize64.
@@ -3331,16 +3434,17 @@ func AudioFileComponentGetUserDataSize64(inComponent AudioFileComponent, inUserD
 	return result
 }
 
-var _audioFileComponentInitialize func(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32
+var _audioFileComponentInitializeSymbol uintptr
 var _audioFileComponentInitializeErr error
 
 // TryAudioFileComponentInitialize is like [AudioFileComponentInitialize] but returns an error
 // instead of panicking if AudioFileComponentInitialize is unavailable at run time.
-func TryAudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) (int32, error) {
-	if _audioFileComponentInitialize == nil {
+func TryAudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef uintptr, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) (int32, error) {
+	if _audioFileComponentInitializeSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentInitialize", "10.4", _audioFileComponentInitializeErr)
 	}
-	return _audioFileComponentInitialize(inComponent, inFileRef, inFormat, inFlags), nil
+	_r1 := appleffi.Call4(_audioFileComponentInitializeSymbol, uintptr(inComponent), inFileRef, uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentInitialize.
@@ -3353,7 +3457,7 @@ func TryAudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef *
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentInitialize
-func AudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32 {
+func AudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef uintptr, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32 {
 	result, callErr := TryAudioFileComponentInitialize(inComponent, inFileRef, inFormat, inFlags)
 	if callErr != nil {
 		panic(callErr)
@@ -3389,16 +3493,17 @@ func AudioFileComponentInitializeWithCallbacks(inComponent AudioFileComponent, i
 	return result
 }
 
-var _audioFileComponentOpenFile func(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inPermissions int8, inRefNum int16) int32
+var _audioFileComponentOpenFileSymbol uintptr
 var _audioFileComponentOpenFileErr error
 
 // TryAudioFileComponentOpenFile is like [AudioFileComponentOpenFile] but returns an error
 // instead of panicking if AudioFileComponentOpenFile is unavailable at run time.
-func TryAudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inPermissions int8, inRefNum int16) (int32, error) {
-	if _audioFileComponentOpenFile == nil {
+func TryAudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef uintptr, inPermissions int8, inRefNum int16) (int32, error) {
+	if _audioFileComponentOpenFileSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentOpenFile", "10.4", _audioFileComponentOpenFileErr)
 	}
-	return _audioFileComponentOpenFile(inComponent, inFileRef, inPermissions, inRefNum), nil
+	_r1 := appleffi.Call4(_audioFileComponentOpenFileSymbol, uintptr(inComponent), inFileRef, uintptr(inPermissions), uintptr(inRefNum))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentOpenFile.
@@ -3411,7 +3516,7 @@ func TryAudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *co
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentOpenFile
-func AudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inPermissions int8, inRefNum int16) int32 {
+func AudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef uintptr, inPermissions int8, inRefNum int16) int32 {
 	result, callErr := TryAudioFileComponentOpenFile(inComponent, inFileRef, inPermissions, inRefNum)
 	if callErr != nil {
 		panic(callErr)
@@ -3419,16 +3524,17 @@ func AudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *cores
 	return result
 }
 
-var _audioFileComponentOpenURL func(inComponent AudioFileComponent, inFileRef corefoundation.CFURLRef, inPermissions int8, inFileDescriptor int32) int32
+var _audioFileComponentOpenURLSymbol uintptr
 var _audioFileComponentOpenURLErr error
 
 // TryAudioFileComponentOpenURL is like [AudioFileComponentOpenURL] but returns an error
 // instead of panicking if AudioFileComponentOpenURL is unavailable at run time.
 func TryAudioFileComponentOpenURL(inComponent AudioFileComponent, inFileRef corefoundation.CFURLRef, inPermissions int8, inFileDescriptor int32) (int32, error) {
-	if _audioFileComponentOpenURL == nil {
+	if _audioFileComponentOpenURLSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentOpenURL", "10.5", _audioFileComponentOpenURLErr)
 	}
-	return _audioFileComponentOpenURL(inComponent, inFileRef, inPermissions, inFileDescriptor), nil
+	_r1 := appleffi.Call4(_audioFileComponentOpenURLSymbol, uintptr(inComponent), uintptr(inFileRef), uintptr(inPermissions), uintptr(inFileDescriptor))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentOpenURL.
@@ -3475,16 +3581,17 @@ func AudioFileComponentOpenWithCallbacks(inComponent AudioFileComponent, inClien
 	return result
 }
 
-var _audioFileComponentOptimize func(inComponent AudioFileComponent) int32
+var _audioFileComponentOptimizeSymbol uintptr
 var _audioFileComponentOptimizeErr error
 
 // TryAudioFileComponentOptimize is like [AudioFileComponentOptimize] but returns an error
 // instead of panicking if AudioFileComponentOptimize is unavailable at run time.
 func TryAudioFileComponentOptimize(inComponent AudioFileComponent) (int32, error) {
-	if _audioFileComponentOptimize == nil {
+	if _audioFileComponentOptimizeSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentOptimize", "10.4", _audioFileComponentOptimizeErr)
 	}
-	return _audioFileComponentOptimize(inComponent), nil
+	_r1 := appleffi.Call1(_audioFileComponentOptimizeSymbol, uintptr(inComponent))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentOptimize.
@@ -3503,16 +3610,17 @@ func AudioFileComponentOptimize(inComponent AudioFileComponent) int32 {
 	return result
 }
 
-var _audioFileComponentReadBytes func(inComponent AudioFileComponent, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, outBuffer unsafe.Pointer) int32
+var _audioFileComponentReadBytesSymbol uintptr
 var _audioFileComponentReadBytesErr error
 
 // TryAudioFileComponentReadBytes is like [AudioFileComponentReadBytes] but returns an error
 // instead of panicking if AudioFileComponentReadBytes is unavailable at run time.
 func TryAudioFileComponentReadBytes(inComponent AudioFileComponent, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, outBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileComponentReadBytes == nil {
+	if _audioFileComponentReadBytesSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentReadBytes", "10.4", _audioFileComponentReadBytesErr)
 	}
-	return _audioFileComponentReadBytes(inComponent, inUseCache, inStartingByte, ioNumBytes, outBuffer), nil
+	_r1 := appleffi.Call5(_audioFileComponentReadBytesSymbol, uintptr(inComponent), ffiBoolToUintptr(inUseCache), uintptr(inStartingByte), uintptr(unsafe.Pointer(ioNumBytes)), uintptr(outBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentReadBytes.
@@ -3531,16 +3639,17 @@ func AudioFileComponentReadBytes(inComponent AudioFileComponent, inUseCache bool
 	return result
 }
 
-var _audioFileComponentReadPacketData func(inComponent AudioFileComponent, inUseCache bool, ioNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) int32
+var _audioFileComponentReadPacketDataSymbol uintptr
 var _audioFileComponentReadPacketDataErr error
 
 // TryAudioFileComponentReadPacketData is like [AudioFileComponentReadPacketData] but returns an error
 // instead of panicking if AudioFileComponentReadPacketData is unavailable at run time.
 func TryAudioFileComponentReadPacketData(inComponent AudioFileComponent, inUseCache bool, ioNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileComponentReadPacketData == nil {
+	if _audioFileComponentReadPacketDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentReadPacketData", "10.4", _audioFileComponentReadPacketDataErr)
 	}
-	return _audioFileComponentReadPacketData(inComponent, inUseCache, ioNumBytes, outPacketDescriptions, inStartingPacket, ioNumPackets, outBuffer), nil
+	_r1 := appleffi.Call7(_audioFileComponentReadPacketDataSymbol, uintptr(inComponent), ffiBoolToUintptr(inUseCache), uintptr(unsafe.Pointer(ioNumBytes)), uintptr(unsafe.Pointer(outPacketDescriptions)), uintptr(inStartingPacket), uintptr(unsafe.Pointer(ioNumPackets)), uintptr(outBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentReadPacketData.
@@ -3559,16 +3668,17 @@ func AudioFileComponentReadPacketData(inComponent AudioFileComponent, inUseCache
 	return result
 }
 
-var _audioFileComponentReadPackets func(inComponent AudioFileComponent, inUseCache bool, outNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) int32
+var _audioFileComponentReadPacketsSymbol uintptr
 var _audioFileComponentReadPacketsErr error
 
 // TryAudioFileComponentReadPackets is like [AudioFileComponentReadPackets] but returns an error
 // instead of panicking if AudioFileComponentReadPackets is unavailable at run time.
 func TryAudioFileComponentReadPackets(inComponent AudioFileComponent, inUseCache bool, outNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileComponentReadPackets == nil {
+	if _audioFileComponentReadPacketsSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentReadPackets", "10.4", _audioFileComponentReadPacketsErr)
 	}
-	return _audioFileComponentReadPackets(inComponent, inUseCache, outNumBytes, outPacketDescriptions, inStartingPacket, ioNumPackets, outBuffer), nil
+	_r1 := appleffi.Call7(_audioFileComponentReadPacketsSymbol, uintptr(inComponent), ffiBoolToUintptr(inUseCache), uintptr(unsafe.Pointer(outNumBytes)), uintptr(unsafe.Pointer(outPacketDescriptions)), uintptr(inStartingPacket), uintptr(unsafe.Pointer(ioNumPackets)), uintptr(outBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentReadPackets.
@@ -3587,16 +3697,17 @@ func AudioFileComponentReadPackets(inComponent AudioFileComponent, inUseCache bo
 	return result
 }
 
-var _audioFileComponentRemoveUserData func(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32) int32
+var _audioFileComponentRemoveUserDataSymbol uintptr
 var _audioFileComponentRemoveUserDataErr error
 
 // TryAudioFileComponentRemoveUserData is like [AudioFileComponentRemoveUserData] but returns an error
 // instead of panicking if AudioFileComponentRemoveUserData is unavailable at run time.
 func TryAudioFileComponentRemoveUserData(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32) (int32, error) {
-	if _audioFileComponentRemoveUserData == nil {
+	if _audioFileComponentRemoveUserDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentRemoveUserData", "10.5", _audioFileComponentRemoveUserDataErr)
 	}
-	return _audioFileComponentRemoveUserData(inComponent, inUserDataID, inIndex), nil
+	_r1 := appleffi.Call3(_audioFileComponentRemoveUserDataSymbol, uintptr(inComponent), uintptr(inUserDataID), uintptr(inIndex))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentRemoveUserData.
@@ -3615,16 +3726,17 @@ func AudioFileComponentRemoveUserData(inComponent AudioFileComponent, inUserData
 	return result
 }
 
-var _audioFileComponentSetProperty func(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioFileComponentSetPropertySymbol uintptr
 var _audioFileComponentSetPropertyErr error
 
 // TryAudioFileComponentSetProperty is like [AudioFileComponentSetProperty] but returns an error
 // instead of panicking if AudioFileComponentSetProperty is unavailable at run time.
 func TryAudioFileComponentSetProperty(inComponent AudioFileComponent, inPropertyID AudioFileComponentPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioFileComponentSetProperty == nil {
+	if _audioFileComponentSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentSetProperty", "10.4", _audioFileComponentSetPropertyErr)
 	}
-	return _audioFileComponentSetProperty(inComponent, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call4(_audioFileComponentSetPropertySymbol, uintptr(inComponent), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentSetProperty.
@@ -3643,16 +3755,17 @@ func AudioFileComponentSetProperty(inComponent AudioFileComponent, inPropertyID 
 	return result
 }
 
-var _audioFileComponentSetUserData func(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, inUserDataSize uint32, inUserData unsafe.Pointer) int32
+var _audioFileComponentSetUserDataSymbol uintptr
 var _audioFileComponentSetUserDataErr error
 
 // TryAudioFileComponentSetUserData is like [AudioFileComponentSetUserData] but returns an error
 // instead of panicking if AudioFileComponentSetUserData is unavailable at run time.
 func TryAudioFileComponentSetUserData(inComponent AudioFileComponent, inUserDataID uint32, inIndex uint32, inUserDataSize uint32, inUserData unsafe.Pointer) (int32, error) {
-	if _audioFileComponentSetUserData == nil {
+	if _audioFileComponentSetUserDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentSetUserData", "10.4", _audioFileComponentSetUserDataErr)
 	}
-	return _audioFileComponentSetUserData(inComponent, inUserDataID, inIndex, inUserDataSize, inUserData), nil
+	_r1 := appleffi.Call5(_audioFileComponentSetUserDataSymbol, uintptr(inComponent), uintptr(inUserDataID), uintptr(inIndex), uintptr(inUserDataSize), uintptr(inUserData))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentSetUserData.
@@ -3671,16 +3784,17 @@ func AudioFileComponentSetUserData(inComponent AudioFileComponent, inUserDataID 
 	return result
 }
 
-var _audioFileComponentWriteBytes func(inComponent AudioFileComponent, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, inBuffer unsafe.Pointer) int32
+var _audioFileComponentWriteBytesSymbol uintptr
 var _audioFileComponentWriteBytesErr error
 
 // TryAudioFileComponentWriteBytes is like [AudioFileComponentWriteBytes] but returns an error
 // instead of panicking if AudioFileComponentWriteBytes is unavailable at run time.
 func TryAudioFileComponentWriteBytes(inComponent AudioFileComponent, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, inBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileComponentWriteBytes == nil {
+	if _audioFileComponentWriteBytesSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentWriteBytes", "10.4", _audioFileComponentWriteBytesErr)
 	}
-	return _audioFileComponentWriteBytes(inComponent, inUseCache, inStartingByte, ioNumBytes, inBuffer), nil
+	_r1 := appleffi.Call5(_audioFileComponentWriteBytesSymbol, uintptr(inComponent), ffiBoolToUintptr(inUseCache), uintptr(inStartingByte), uintptr(unsafe.Pointer(ioNumBytes)), uintptr(inBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentWriteBytes.
@@ -3699,16 +3813,17 @@ func AudioFileComponentWriteBytes(inComponent AudioFileComponent, inUseCache boo
 	return result
 }
 
-var _audioFileComponentWritePackets func(inComponent AudioFileComponent, inUseCache bool, inNumBytes uint32, inPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, inBuffer unsafe.Pointer) int32
+var _audioFileComponentWritePacketsSymbol uintptr
 var _audioFileComponentWritePacketsErr error
 
 // TryAudioFileComponentWritePackets is like [AudioFileComponentWritePackets] but returns an error
 // instead of panicking if AudioFileComponentWritePackets is unavailable at run time.
 func TryAudioFileComponentWritePackets(inComponent AudioFileComponent, inUseCache bool, inNumBytes uint32, inPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, inBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileComponentWritePackets == nil {
+	if _audioFileComponentWritePacketsSymbol == 0 {
 		return 0, symbolCallError("AudioFileComponentWritePackets", "10.4", _audioFileComponentWritePacketsErr)
 	}
-	return _audioFileComponentWritePackets(inComponent, inUseCache, inNumBytes, inPacketDescriptions, inStartingPacket, ioNumPackets, inBuffer), nil
+	_r1 := appleffi.Call7(_audioFileComponentWritePacketsSymbol, uintptr(inComponent), ffiBoolToUintptr(inUseCache), uintptr(inNumBytes), uintptr(unsafe.Pointer(inPacketDescriptions)), uintptr(inStartingPacket), uintptr(unsafe.Pointer(ioNumPackets)), uintptr(inBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileComponentWritePackets.
@@ -3727,16 +3842,17 @@ func AudioFileComponentWritePackets(inComponent AudioFileComponent, inUseCache b
 	return result
 }
 
-var _audioFileCountUserData func(inAudioFile AudioFileID, inUserDataID uint32, outNumberItems *uint32) int32
+var _audioFileCountUserDataSymbol uintptr
 var _audioFileCountUserDataErr error
 
 // TryAudioFileCountUserData is like [AudioFileCountUserData] but returns an error
 // instead of panicking if AudioFileCountUserData is unavailable at run time.
 func TryAudioFileCountUserData(inAudioFile AudioFileID, inUserDataID uint32, outNumberItems *uint32) (int32, error) {
-	if _audioFileCountUserData == nil {
+	if _audioFileCountUserDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileCountUserData", "10.4", _audioFileCountUserDataErr)
 	}
-	return _audioFileCountUserData(inAudioFile, inUserDataID, outNumberItems), nil
+	_r1 := appleffi.Call3(_audioFileCountUserDataSymbol, uintptr(inAudioFile), uintptr(inUserDataID), uintptr(unsafe.Pointer(outNumberItems)))
+	return int32(_r1), nil
 }
 
 // AudioFileCountUserData gets the number of user data items with a specified ID in a file.
@@ -3760,11 +3876,11 @@ var _audioFileCreateErr error
 
 // TryAudioFileCreate is like [AudioFileCreate] but returns an error
 // instead of panicking if AudioFileCreate is unavailable at run time.
-func TryAudioFileCreate(inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *coreservices.FSRef, outAudioFile *AudioFileID) (int32, error) {
+func TryAudioFileCreate(inParentRef uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef uintptr, outAudioFile *AudioFileID) (int32, error) {
 	if _audioFileCreateSymbol == 0 {
 		return 0, symbolCallError("AudioFileCreate", "10.2", _audioFileCreateErr)
 	}
-	_r1 := appleffi.Call7(_audioFileCreateSymbol, uintptr(unsafe.Pointer(inParentRef)), uintptr(inFileName), uintptr(inFileType), uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags), uintptr(unsafe.Pointer(outNewFileRef)), uintptr(unsafe.Pointer(outAudioFile)))
+	_r1 := appleffi.Call7(_audioFileCreateSymbol, inParentRef, uintptr(inFileName), uintptr(inFileType), uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags), outNewFileRef, uintptr(unsafe.Pointer(outAudioFile)))
 	return int32(_r1), nil
 }
 
@@ -3778,7 +3894,7 @@ func TryAudioFileCreate(inParentRef *coreservices.FSRef, inFileName corefoundati
 // Deprecated: Deprecated since macOS 10.6. Deprecated. Use [AudioFileCreateWithURL(_:_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioFileCreateWithURL(_:_:_:_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileCreate
-func AudioFileCreate(inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *coreservices.FSRef, outAudioFile *AudioFileID) int32 {
+func AudioFileCreate(inParentRef uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef uintptr, outAudioFile *AudioFileID) int32 {
 	result, callErr := TryAudioFileCreate(inParentRef, inFileName, inFileType, inFormat, inFlags, outNewFileRef, outAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -3873,16 +3989,17 @@ func AudioFileGetGlobalInfoSize(inPropertyID AudioFilePropertyID, inSpecifierSiz
 	return result
 }
 
-var _audioFileGetProperty func(inAudioFile AudioFileID, inPropertyID AudioFilePropertyID, ioDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioFileGetPropertySymbol uintptr
 var _audioFileGetPropertyErr error
 
 // TryAudioFileGetProperty is like [AudioFileGetProperty] but returns an error
 // instead of panicking if AudioFileGetProperty is unavailable at run time.
 func TryAudioFileGetProperty(inAudioFile AudioFileID, inPropertyID AudioFilePropertyID, ioDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioFileGetProperty == nil {
+	if _audioFileGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioFileGetProperty", "10.2", _audioFileGetPropertyErr)
 	}
-	return _audioFileGetProperty(inAudioFile, inPropertyID, ioDataSize, outPropertyData), nil
+	_r1 := appleffi.Call4(_audioFileGetPropertySymbol, uintptr(inAudioFile), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioFileGetProperty gets the value of an audio file property.
@@ -3901,16 +4018,17 @@ func AudioFileGetProperty(inAudioFile AudioFileID, inPropertyID AudioFilePropert
 	return result
 }
 
-var _audioFileGetPropertyInfo func(inAudioFile AudioFileID, inPropertyID AudioFilePropertyID, outDataSize *uint32, isWritable *uint32) int32
+var _audioFileGetPropertyInfoSymbol uintptr
 var _audioFileGetPropertyInfoErr error
 
 // TryAudioFileGetPropertyInfo is like [AudioFileGetPropertyInfo] but returns an error
 // instead of panicking if AudioFileGetPropertyInfo is unavailable at run time.
 func TryAudioFileGetPropertyInfo(inAudioFile AudioFileID, inPropertyID AudioFilePropertyID, outDataSize *uint32, isWritable *uint32) (int32, error) {
-	if _audioFileGetPropertyInfo == nil {
+	if _audioFileGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioFileGetPropertyInfo", "10.2", _audioFileGetPropertyInfoErr)
 	}
-	return _audioFileGetPropertyInfo(inAudioFile, inPropertyID, outDataSize, isWritable), nil
+	_r1 := appleffi.Call4(_audioFileGetPropertyInfoSymbol, uintptr(inAudioFile), uintptr(inPropertyID), uintptr(unsafe.Pointer(outDataSize)), uintptr(unsafe.Pointer(isWritable)))
+	return int32(_r1), nil
 }
 
 // AudioFileGetPropertyInfo gets information about an audio file property, including the size of the property value and whether the value is writable.
@@ -3929,16 +4047,17 @@ func AudioFileGetPropertyInfo(inAudioFile AudioFileID, inPropertyID AudioFilePro
 	return result
 }
 
-var _audioFileGetUserData func(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, ioUserDataSize *uint32, outUserData unsafe.Pointer) int32
+var _audioFileGetUserDataSymbol uintptr
 var _audioFileGetUserDataErr error
 
 // TryAudioFileGetUserData is like [AudioFileGetUserData] but returns an error
 // instead of panicking if AudioFileGetUserData is unavailable at run time.
 func TryAudioFileGetUserData(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, ioUserDataSize *uint32, outUserData unsafe.Pointer) (int32, error) {
-	if _audioFileGetUserData == nil {
+	if _audioFileGetUserDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileGetUserData", "10.4", _audioFileGetUserDataErr)
 	}
-	return _audioFileGetUserData(inAudioFile, inUserDataID, inIndex, ioUserDataSize, outUserData), nil
+	_r1 := appleffi.Call5(_audioFileGetUserDataSymbol, uintptr(inAudioFile), uintptr(inUserDataID), uintptr(inIndex), uintptr(unsafe.Pointer(ioUserDataSize)), uintptr(outUserData))
+	return int32(_r1), nil
 }
 
 // AudioFileGetUserData gets a chunk from an audio file.
@@ -3957,16 +4076,17 @@ func AudioFileGetUserData(inAudioFile AudioFileID, inUserDataID uint32, inIndex 
 	return result
 }
 
-var _audioFileGetUserDataAtOffset func(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, inOffset int64, ioUserDataSize *uint32, outUserData unsafe.Pointer) int32
+var _audioFileGetUserDataAtOffsetSymbol uintptr
 var _audioFileGetUserDataAtOffsetErr error
 
 // TryAudioFileGetUserDataAtOffset is like [AudioFileGetUserDataAtOffset] but returns an error
 // instead of panicking if AudioFileGetUserDataAtOffset is unavailable at run time.
 func TryAudioFileGetUserDataAtOffset(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, inOffset int64, ioUserDataSize *uint32, outUserData unsafe.Pointer) (int32, error) {
-	if _audioFileGetUserDataAtOffset == nil {
+	if _audioFileGetUserDataAtOffsetSymbol == 0 {
 		return 0, symbolCallError("AudioFileGetUserDataAtOffset", "14.0", _audioFileGetUserDataAtOffsetErr)
 	}
-	return _audioFileGetUserDataAtOffset(inAudioFile, inUserDataID, inIndex, inOffset, ioUserDataSize, outUserData), nil
+	_r1 := appleffi.Call6(_audioFileGetUserDataAtOffsetSymbol, uintptr(inAudioFile), uintptr(inUserDataID), uintptr(inIndex), uintptr(inOffset), uintptr(unsafe.Pointer(ioUserDataSize)), uintptr(outUserData))
+	return int32(_r1), nil
 }
 
 // AudioFileGetUserDataAtOffset gets part of the data from a chunk in an audio file.
@@ -3985,16 +4105,17 @@ func AudioFileGetUserDataAtOffset(inAudioFile AudioFileID, inUserDataID uint32, 
 	return result
 }
 
-var _audioFileGetUserDataSize func(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, outUserDataSize *uint32) int32
+var _audioFileGetUserDataSizeSymbol uintptr
 var _audioFileGetUserDataSizeErr error
 
 // TryAudioFileGetUserDataSize is like [AudioFileGetUserDataSize] but returns an error
 // instead of panicking if AudioFileGetUserDataSize is unavailable at run time.
 func TryAudioFileGetUserDataSize(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, outUserDataSize *uint32) (int32, error) {
-	if _audioFileGetUserDataSize == nil {
+	if _audioFileGetUserDataSizeSymbol == 0 {
 		return 0, symbolCallError("AudioFileGetUserDataSize", "10.4", _audioFileGetUserDataSizeErr)
 	}
-	return _audioFileGetUserDataSize(inAudioFile, inUserDataID, inIndex, outUserDataSize), nil
+	_r1 := appleffi.Call4(_audioFileGetUserDataSizeSymbol, uintptr(inAudioFile), uintptr(inUserDataID), uintptr(inIndex), uintptr(unsafe.Pointer(outUserDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioFileGetUserDataSize gets the size of a user data item in an audio file.
@@ -4013,16 +4134,17 @@ func AudioFileGetUserDataSize(inAudioFile AudioFileID, inUserDataID uint32, inIn
 	return result
 }
 
-var _audioFileGetUserDataSize64 func(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, outUserDataSize *uint64) int32
+var _audioFileGetUserDataSize64Symbol uintptr
 var _audioFileGetUserDataSize64Err error
 
 // TryAudioFileGetUserDataSize64 is like [AudioFileGetUserDataSize64] but returns an error
 // instead of panicking if AudioFileGetUserDataSize64 is unavailable at run time.
 func TryAudioFileGetUserDataSize64(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, outUserDataSize *uint64) (int32, error) {
-	if _audioFileGetUserDataSize64 == nil {
+	if _audioFileGetUserDataSize64Symbol == 0 {
 		return 0, symbolCallError("AudioFileGetUserDataSize64", "14.0", _audioFileGetUserDataSize64Err)
 	}
-	return _audioFileGetUserDataSize64(inAudioFile, inUserDataID, inIndex, outUserDataSize), nil
+	_r1 := appleffi.Call4(_audioFileGetUserDataSize64Symbol, uintptr(inAudioFile), uintptr(inUserDataID), uintptr(inIndex), uintptr(unsafe.Pointer(outUserDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioFileGetUserDataSize64 gets the size of a user data item in an audio file.
@@ -4046,11 +4168,11 @@ var _audioFileInitializeErr error
 
 // TryAudioFileInitialize is like [AudioFileInitialize] but returns an error
 // instead of panicking if AudioFileInitialize is unavailable at run time.
-func TryAudioFileInitialize(inFileRef *coreservices.FSRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) (int32, error) {
+func TryAudioFileInitialize(inFileRef uintptr, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) (int32, error) {
 	if _audioFileInitializeSymbol == 0 {
 		return 0, symbolCallError("AudioFileInitialize", "10.2", _audioFileInitializeErr)
 	}
-	_r1 := appleffi.Call5(_audioFileInitializeSymbol, uintptr(unsafe.Pointer(inFileRef)), uintptr(inFileType), uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags), uintptr(unsafe.Pointer(outAudioFile)))
+	_r1 := appleffi.Call5(_audioFileInitializeSymbol, inFileRef, uintptr(inFileType), uintptr(unsafe.Pointer(inFormat)), uintptr(inFlags), uintptr(unsafe.Pointer(outAudioFile)))
 	return int32(_r1), nil
 }
 
@@ -4064,7 +4186,7 @@ func TryAudioFileInitialize(inFileRef *coreservices.FSRef, inFileType AudioFileT
 // Deprecated: Deprecated since macOS 10.6. Deprecated. Use [AudioFileInitializeWithCallbacks(_:_:_:_:_:_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioFileInitializeWithCallbacks(_:_:_:_:_:_:_:_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileInitialize
-func AudioFileInitialize(inFileRef *coreservices.FSRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32 {
+func AudioFileInitialize(inFileRef uintptr, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32 {
 	result, callErr := TryAudioFileInitialize(inFileRef, inFileType, inFormat, inFlags, outAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -4105,11 +4227,11 @@ var _audioFileOpenErr error
 
 // TryAudioFileOpen is like [AudioFileOpen] but returns an error
 // instead of panicking if AudioFileOpen is unavailable at run time.
-func TryAudioFileOpen(inFileRef *coreservices.FSRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) (int32, error) {
+func TryAudioFileOpen(inFileRef uintptr, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) (int32, error) {
 	if _audioFileOpenSymbol == 0 {
 		return 0, symbolCallError("AudioFileOpen", "10.2", _audioFileOpenErr)
 	}
-	_r1 := appleffi.Call4(_audioFileOpenSymbol, uintptr(unsafe.Pointer(inFileRef)), uintptr(inPermissions), uintptr(inFileTypeHint), uintptr(unsafe.Pointer(outAudioFile)))
+	_r1 := appleffi.Call4(_audioFileOpenSymbol, inFileRef, uintptr(inPermissions), uintptr(inFileTypeHint), uintptr(unsafe.Pointer(outAudioFile)))
 	return int32(_r1), nil
 }
 
@@ -4123,7 +4245,7 @@ func TryAudioFileOpen(inFileRef *coreservices.FSRef, inPermissions AudioFilePerm
 // Deprecated: Deprecated since macOS 10.6. Deprecated. Use [AudioFileOpenURL(_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioFileOpenURL(_:_:_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileOpen
-func AudioFileOpen(inFileRef *coreservices.FSRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32 {
+func AudioFileOpen(inFileRef uintptr, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32 {
 	result, callErr := TryAudioFileOpen(inFileRef, inPermissions, inFileTypeHint, outAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -4188,16 +4310,17 @@ func AudioFileOpenWithCallbacks(inClientData unsafe.Pointer, inReadFunc AudioFil
 	return result
 }
 
-var _audioFileOptimize func(inAudioFile AudioFileID) int32
+var _audioFileOptimizeSymbol uintptr
 var _audioFileOptimizeErr error
 
 // TryAudioFileOptimize is like [AudioFileOptimize] but returns an error
 // instead of panicking if AudioFileOptimize is unavailable at run time.
 func TryAudioFileOptimize(inAudioFile AudioFileID) (int32, error) {
-	if _audioFileOptimize == nil {
+	if _audioFileOptimizeSymbol == 0 {
 		return 0, symbolCallError("AudioFileOptimize", "10.2", _audioFileOptimizeErr)
 	}
-	return _audioFileOptimize(inAudioFile), nil
+	_r1 := appleffi.Call1(_audioFileOptimizeSymbol, uintptr(inAudioFile))
+	return int32(_r1), nil
 }
 
 // AudioFileOptimize consolidates audio data and performs other internal optimizations of the file structure.
@@ -4216,16 +4339,17 @@ func AudioFileOptimize(inAudioFile AudioFileID) int32 {
 	return result
 }
 
-var _audioFileReadBytes func(inAudioFile AudioFileID, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, outBuffer unsafe.Pointer) int32
+var _audioFileReadBytesSymbol uintptr
 var _audioFileReadBytesErr error
 
 // TryAudioFileReadBytes is like [AudioFileReadBytes] but returns an error
 // instead of panicking if AudioFileReadBytes is unavailable at run time.
 func TryAudioFileReadBytes(inAudioFile AudioFileID, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, outBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileReadBytes == nil {
+	if _audioFileReadBytesSymbol == 0 {
 		return 0, symbolCallError("AudioFileReadBytes", "10.2", _audioFileReadBytesErr)
 	}
-	return _audioFileReadBytes(inAudioFile, inUseCache, inStartingByte, ioNumBytes, outBuffer), nil
+	_r1 := appleffi.Call5(_audioFileReadBytesSymbol, uintptr(inAudioFile), ffiBoolToUintptr(inUseCache), uintptr(inStartingByte), uintptr(unsafe.Pointer(ioNumBytes)), uintptr(outBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileReadBytes reads bytes of audio data from an audio file.
@@ -4244,16 +4368,17 @@ func AudioFileReadBytes(inAudioFile AudioFileID, inUseCache bool, inStartingByte
 	return result
 }
 
-var _audioFileReadPacketData func(inAudioFile AudioFileID, inUseCache bool, ioNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) int32
+var _audioFileReadPacketDataSymbol uintptr
 var _audioFileReadPacketDataErr error
 
 // TryAudioFileReadPacketData is like [AudioFileReadPacketData] but returns an error
 // instead of panicking if AudioFileReadPacketData is unavailable at run time.
 func TryAudioFileReadPacketData(inAudioFile AudioFileID, inUseCache bool, ioNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileReadPacketData == nil {
+	if _audioFileReadPacketDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileReadPacketData", "10.6", _audioFileReadPacketDataErr)
 	}
-	return _audioFileReadPacketData(inAudioFile, inUseCache, ioNumBytes, outPacketDescriptions, inStartingPacket, ioNumPackets, outBuffer), nil
+	_r1 := appleffi.Call7(_audioFileReadPacketDataSymbol, uintptr(inAudioFile), ffiBoolToUintptr(inUseCache), uintptr(unsafe.Pointer(ioNumBytes)), uintptr(unsafe.Pointer(outPacketDescriptions)), uintptr(inStartingPacket), uintptr(unsafe.Pointer(ioNumPackets)), uintptr(outBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileReadPacketData reads packets of audio data from an audio file.
@@ -4272,16 +4397,17 @@ func AudioFileReadPacketData(inAudioFile AudioFileID, inUseCache bool, ioNumByte
 	return result
 }
 
-var _audioFileReadPackets func(inAudioFile AudioFileID, inUseCache bool, outNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) int32
+var _audioFileReadPacketsSymbol uintptr
 var _audioFileReadPacketsErr error
 
 // TryAudioFileReadPackets is like [AudioFileReadPackets] but returns an error
 // instead of panicking if AudioFileReadPackets is unavailable at run time.
 func TryAudioFileReadPackets(inAudioFile AudioFileID, inUseCache bool, outNumBytes *uint32, outPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, outBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileReadPackets == nil {
+	if _audioFileReadPacketsSymbol == 0 {
 		return 0, symbolCallError("AudioFileReadPackets", "10.2", _audioFileReadPacketsErr)
 	}
-	return _audioFileReadPackets(inAudioFile, inUseCache, outNumBytes, outPacketDescriptions, inStartingPacket, ioNumPackets, outBuffer), nil
+	_r1 := appleffi.Call7(_audioFileReadPacketsSymbol, uintptr(inAudioFile), ffiBoolToUintptr(inUseCache), uintptr(unsafe.Pointer(outNumBytes)), uintptr(unsafe.Pointer(outPacketDescriptions)), uintptr(inStartingPacket), uintptr(unsafe.Pointer(ioNumPackets)), uintptr(outBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileReadPackets reads a fixed duration of audio data from an audio file.
@@ -4302,16 +4428,17 @@ func AudioFileReadPackets(inAudioFile AudioFileID, inUseCache bool, outNumBytes 
 	return result
 }
 
-var _audioFileRemoveUserData func(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32) int32
+var _audioFileRemoveUserDataSymbol uintptr
 var _audioFileRemoveUserDataErr error
 
 // TryAudioFileRemoveUserData is like [AudioFileRemoveUserData] but returns an error
 // instead of panicking if AudioFileRemoveUserData is unavailable at run time.
 func TryAudioFileRemoveUserData(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32) (int32, error) {
-	if _audioFileRemoveUserData == nil {
+	if _audioFileRemoveUserDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileRemoveUserData", "10.5", _audioFileRemoveUserDataErr)
 	}
-	return _audioFileRemoveUserData(inAudioFile, inUserDataID, inIndex), nil
+	_r1 := appleffi.Call3(_audioFileRemoveUserDataSymbol, uintptr(inAudioFile), uintptr(inUserDataID), uintptr(inIndex))
+	return int32(_r1), nil
 }
 
 // AudioFileRemoveUserData removes a user data item from an audio file.
@@ -4330,16 +4457,17 @@ func AudioFileRemoveUserData(inAudioFile AudioFileID, inUserDataID uint32, inInd
 	return result
 }
 
-var _audioFileSetProperty func(inAudioFile AudioFileID, inPropertyID AudioFilePropertyID, inDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioFileSetPropertySymbol uintptr
 var _audioFileSetPropertyErr error
 
 // TryAudioFileSetProperty is like [AudioFileSetProperty] but returns an error
 // instead of panicking if AudioFileSetProperty is unavailable at run time.
 func TryAudioFileSetProperty(inAudioFile AudioFileID, inPropertyID AudioFilePropertyID, inDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioFileSetProperty == nil {
+	if _audioFileSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioFileSetProperty", "10.2", _audioFileSetPropertyErr)
 	}
-	return _audioFileSetProperty(inAudioFile, inPropertyID, inDataSize, inPropertyData), nil
+	_r1 := appleffi.Call4(_audioFileSetPropertySymbol, uintptr(inAudioFile), uintptr(inPropertyID), uintptr(inDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioFileSetProperty sets the value of an audio file property
@@ -4358,16 +4486,17 @@ func AudioFileSetProperty(inAudioFile AudioFileID, inPropertyID AudioFilePropert
 	return result
 }
 
-var _audioFileSetUserData func(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, inUserDataSize uint32, inUserData unsafe.Pointer) int32
+var _audioFileSetUserDataSymbol uintptr
 var _audioFileSetUserDataErr error
 
 // TryAudioFileSetUserData is like [AudioFileSetUserData] but returns an error
 // instead of panicking if AudioFileSetUserData is unavailable at run time.
 func TryAudioFileSetUserData(inAudioFile AudioFileID, inUserDataID uint32, inIndex uint32, inUserDataSize uint32, inUserData unsafe.Pointer) (int32, error) {
-	if _audioFileSetUserData == nil {
+	if _audioFileSetUserDataSymbol == 0 {
 		return 0, symbolCallError("AudioFileSetUserData", "10.4", _audioFileSetUserDataErr)
 	}
-	return _audioFileSetUserData(inAudioFile, inUserDataID, inIndex, inUserDataSize, inUserData), nil
+	_r1 := appleffi.Call5(_audioFileSetUserDataSymbol, uintptr(inAudioFile), uintptr(inUserDataID), uintptr(inIndex), uintptr(inUserDataSize), uintptr(inUserData))
+	return int32(_r1), nil
 }
 
 // AudioFileSetUserData sets a user data item in an audio file.
@@ -4386,16 +4515,17 @@ func AudioFileSetUserData(inAudioFile AudioFileID, inUserDataID uint32, inIndex 
 	return result
 }
 
-var _audioFileStreamClose func(inAudioFileStream AudioFileStreamID) int32
+var _audioFileStreamCloseSymbol uintptr
 var _audioFileStreamCloseErr error
 
 // TryAudioFileStreamClose is like [AudioFileStreamClose] but returns an error
 // instead of panicking if AudioFileStreamClose is unavailable at run time.
 func TryAudioFileStreamClose(inAudioFileStream AudioFileStreamID) (int32, error) {
-	if _audioFileStreamClose == nil {
+	if _audioFileStreamCloseSymbol == 0 {
 		return 0, symbolCallError("AudioFileStreamClose", "10.5", _audioFileStreamCloseErr)
 	}
-	return _audioFileStreamClose(inAudioFileStream), nil
+	_r1 := appleffi.Call1(_audioFileStreamCloseSymbol, uintptr(inAudioFileStream))
+	return int32(_r1), nil
 }
 
 // AudioFileStreamClose closes and deallocates the specified audio file stream parser.
@@ -4414,16 +4544,17 @@ func AudioFileStreamClose(inAudioFileStream AudioFileStreamID) int32 {
 	return result
 }
 
-var _audioFileStreamGetProperty func(inAudioFileStream AudioFileStreamID, inPropertyID AudioFileStreamPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _audioFileStreamGetPropertySymbol uintptr
 var _audioFileStreamGetPropertyErr error
 
 // TryAudioFileStreamGetProperty is like [AudioFileStreamGetProperty] but returns an error
 // instead of panicking if AudioFileStreamGetProperty is unavailable at run time.
 func TryAudioFileStreamGetProperty(inAudioFileStream AudioFileStreamID, inPropertyID AudioFileStreamPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _audioFileStreamGetProperty == nil {
+	if _audioFileStreamGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioFileStreamGetProperty", "10.5", _audioFileStreamGetPropertyErr)
 	}
-	return _audioFileStreamGetProperty(inAudioFileStream, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call4(_audioFileStreamGetPropertySymbol, uintptr(inAudioFileStream), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioFileStreamGetProperty retrieves the value of the specified property.
@@ -4442,16 +4573,17 @@ func AudioFileStreamGetProperty(inAudioFileStream AudioFileStreamID, inPropertyI
 	return result
 }
 
-var _audioFileStreamGetPropertyInfo func(inAudioFileStream AudioFileStreamID, inPropertyID AudioFileStreamPropertyID, outPropertyDataSize *uint32, outWritable *bool) int32
+var _audioFileStreamGetPropertyInfoSymbol uintptr
 var _audioFileStreamGetPropertyInfoErr error
 
 // TryAudioFileStreamGetPropertyInfo is like [AudioFileStreamGetPropertyInfo] but returns an error
 // instead of panicking if AudioFileStreamGetPropertyInfo is unavailable at run time.
 func TryAudioFileStreamGetPropertyInfo(inAudioFileStream AudioFileStreamID, inPropertyID AudioFileStreamPropertyID, outPropertyDataSize *uint32, outWritable *bool) (int32, error) {
-	if _audioFileStreamGetPropertyInfo == nil {
+	if _audioFileStreamGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("AudioFileStreamGetPropertyInfo", "10.5", _audioFileStreamGetPropertyInfoErr)
 	}
-	return _audioFileStreamGetPropertyInfo(inAudioFileStream, inPropertyID, outPropertyDataSize, outWritable), nil
+	_r1 := appleffi.Call4(_audioFileStreamGetPropertyInfoSymbol, uintptr(inAudioFileStream), uintptr(inPropertyID), uintptr(unsafe.Pointer(outPropertyDataSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // AudioFileStreamGetPropertyInfo retrieves information about a property value.
@@ -4498,16 +4630,17 @@ func AudioFileStreamOpen(inClientData unsafe.Pointer, inPropertyListenerProc Aud
 	return result
 }
 
-var _audioFileStreamParseBytes func(inAudioFileStream AudioFileStreamID, inDataByteSize uint32, inData unsafe.Pointer, inFlags AudioFileStreamParseFlags) int32
+var _audioFileStreamParseBytesSymbol uintptr
 var _audioFileStreamParseBytesErr error
 
 // TryAudioFileStreamParseBytes is like [AudioFileStreamParseBytes] but returns an error
 // instead of panicking if AudioFileStreamParseBytes is unavailable at run time.
 func TryAudioFileStreamParseBytes(inAudioFileStream AudioFileStreamID, inDataByteSize uint32, inData unsafe.Pointer, inFlags AudioFileStreamParseFlags) (int32, error) {
-	if _audioFileStreamParseBytes == nil {
+	if _audioFileStreamParseBytesSymbol == 0 {
 		return 0, symbolCallError("AudioFileStreamParseBytes", "10.5", _audioFileStreamParseBytesErr)
 	}
-	return _audioFileStreamParseBytes(inAudioFileStream, inDataByteSize, inData, inFlags), nil
+	_r1 := appleffi.Call4(_audioFileStreamParseBytesSymbol, uintptr(inAudioFileStream), uintptr(inDataByteSize), uintptr(inData), uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // AudioFileStreamParseBytes passes audio file stream data to the parser.
@@ -4526,16 +4659,17 @@ func AudioFileStreamParseBytes(inAudioFileStream AudioFileStreamID, inDataByteSi
 	return result
 }
 
-var _audioFileStreamSeek func(inAudioFileStream AudioFileStreamID, inPacketOffset int64, outDataByteOffset *int64, ioFlags *AudioFileStreamSeekFlags) int32
+var _audioFileStreamSeekSymbol uintptr
 var _audioFileStreamSeekErr error
 
 // TryAudioFileStreamSeek is like [AudioFileStreamSeek] but returns an error
 // instead of panicking if AudioFileStreamSeek is unavailable at run time.
 func TryAudioFileStreamSeek(inAudioFileStream AudioFileStreamID, inPacketOffset int64, outDataByteOffset *int64, ioFlags *AudioFileStreamSeekFlags) (int32, error) {
-	if _audioFileStreamSeek == nil {
+	if _audioFileStreamSeekSymbol == 0 {
 		return 0, symbolCallError("AudioFileStreamSeek", "10.5", _audioFileStreamSeekErr)
 	}
-	return _audioFileStreamSeek(inAudioFileStream, inPacketOffset, outDataByteOffset, ioFlags), nil
+	_r1 := appleffi.Call4(_audioFileStreamSeekSymbol, uintptr(inAudioFileStream), uintptr(inPacketOffset), uintptr(unsafe.Pointer(outDataByteOffset)), uintptr(unsafe.Pointer(ioFlags)))
+	return int32(_r1), nil
 }
 
 // AudioFileStreamSeek provides a byte offset for a specified packet in the data stream.
@@ -4554,16 +4688,17 @@ func AudioFileStreamSeek(inAudioFileStream AudioFileStreamID, inPacketOffset int
 	return result
 }
 
-var _audioFileStreamSetProperty func(inAudioFileStream AudioFileStreamID, inPropertyID AudioFileStreamPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _audioFileStreamSetPropertySymbol uintptr
 var _audioFileStreamSetPropertyErr error
 
 // TryAudioFileStreamSetProperty is like [AudioFileStreamSetProperty] but returns an error
 // instead of panicking if AudioFileStreamSetProperty is unavailable at run time.
 func TryAudioFileStreamSetProperty(inAudioFileStream AudioFileStreamID, inPropertyID AudioFileStreamPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _audioFileStreamSetProperty == nil {
+	if _audioFileStreamSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioFileStreamSetProperty", "10.5", _audioFileStreamSetPropertyErr)
 	}
-	return _audioFileStreamSetProperty(inAudioFileStream, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call4(_audioFileStreamSetPropertySymbol, uintptr(inAudioFileStream), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // AudioFileStreamSetProperty sets the value of the specified property.
@@ -4582,16 +4717,17 @@ func AudioFileStreamSetProperty(inAudioFileStream AudioFileStreamID, inPropertyI
 	return result
 }
 
-var _audioFileWriteBytes func(inAudioFile AudioFileID, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, inBuffer unsafe.Pointer) int32
+var _audioFileWriteBytesSymbol uintptr
 var _audioFileWriteBytesErr error
 
 // TryAudioFileWriteBytes is like [AudioFileWriteBytes] but returns an error
 // instead of panicking if AudioFileWriteBytes is unavailable at run time.
 func TryAudioFileWriteBytes(inAudioFile AudioFileID, inUseCache bool, inStartingByte int64, ioNumBytes *uint32, inBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileWriteBytes == nil {
+	if _audioFileWriteBytesSymbol == 0 {
 		return 0, symbolCallError("AudioFileWriteBytes", "10.2", _audioFileWriteBytesErr)
 	}
-	return _audioFileWriteBytes(inAudioFile, inUseCache, inStartingByte, ioNumBytes, inBuffer), nil
+	_r1 := appleffi.Call5(_audioFileWriteBytesSymbol, uintptr(inAudioFile), ffiBoolToUintptr(inUseCache), uintptr(inStartingByte), uintptr(unsafe.Pointer(ioNumBytes)), uintptr(inBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileWriteBytes writes bytes of audio data to an audio file.
@@ -4610,16 +4746,17 @@ func AudioFileWriteBytes(inAudioFile AudioFileID, inUseCache bool, inStartingByt
 	return result
 }
 
-var _audioFileWritePackets func(inAudioFile AudioFileID, inUseCache bool, inNumBytes uint32, inPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, inBuffer unsafe.Pointer) int32
+var _audioFileWritePacketsSymbol uintptr
 var _audioFileWritePacketsErr error
 
 // TryAudioFileWritePackets is like [AudioFileWritePackets] but returns an error
 // instead of panicking if AudioFileWritePackets is unavailable at run time.
 func TryAudioFileWritePackets(inAudioFile AudioFileID, inUseCache bool, inNumBytes uint32, inPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inStartingPacket int64, ioNumPackets *uint32, inBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileWritePackets == nil {
+	if _audioFileWritePacketsSymbol == 0 {
 		return 0, symbolCallError("AudioFileWritePackets", "10.2", _audioFileWritePacketsErr)
 	}
-	return _audioFileWritePackets(inAudioFile, inUseCache, inNumBytes, inPacketDescriptions, inStartingPacket, ioNumPackets, inBuffer), nil
+	_r1 := appleffi.Call7(_audioFileWritePacketsSymbol, uintptr(inAudioFile), ffiBoolToUintptr(inUseCache), uintptr(inNumBytes), uintptr(unsafe.Pointer(inPacketDescriptions)), uintptr(inStartingPacket), uintptr(unsafe.Pointer(ioNumPackets)), uintptr(inBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileWritePackets writes packets of audio data to an audio data file.
@@ -4638,16 +4775,17 @@ func AudioFileWritePackets(inAudioFile AudioFileID, inUseCache bool, inNumBytes 
 	return result
 }
 
-var _audioFileWritePacketsWithDependencies func(inAudioFile AudioFileID, inUseCache bool, inNumBytes uint32, inPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inPacketDependencies *coreaudiotypes.AudioStreamPacketDependencyDescription, inStartingPacket int64, ioNumPackets *uint32, inBuffer unsafe.Pointer) int32
+var _audioFileWritePacketsWithDependenciesSymbol uintptr
 var _audioFileWritePacketsWithDependenciesErr error
 
 // TryAudioFileWritePacketsWithDependencies is like [AudioFileWritePacketsWithDependencies] but returns an error
 // instead of panicking if AudioFileWritePacketsWithDependencies is unavailable at run time.
 func TryAudioFileWritePacketsWithDependencies(inAudioFile AudioFileID, inUseCache bool, inNumBytes uint32, inPacketDescriptions *coreaudiotypes.AudioStreamPacketDescription, inPacketDependencies *coreaudiotypes.AudioStreamPacketDependencyDescription, inStartingPacket int64, ioNumPackets *uint32, inBuffer unsafe.Pointer) (int32, error) {
-	if _audioFileWritePacketsWithDependencies == nil {
+	if _audioFileWritePacketsWithDependenciesSymbol == 0 {
 		return 0, symbolCallError("AudioFileWritePacketsWithDependencies", "26.0", _audioFileWritePacketsWithDependenciesErr)
 	}
-	return _audioFileWritePacketsWithDependencies(inAudioFile, inUseCache, inNumBytes, inPacketDescriptions, inPacketDependencies, inStartingPacket, ioNumPackets, inBuffer), nil
+	_r1 := appleffi.Call8(_audioFileWritePacketsWithDependenciesSymbol, uintptr(inAudioFile), ffiBoolToUintptr(inUseCache), uintptr(inNumBytes), uintptr(unsafe.Pointer(inPacketDescriptions)), uintptr(unsafe.Pointer(inPacketDependencies)), uintptr(inStartingPacket), uintptr(unsafe.Pointer(ioNumPackets)), uintptr(inBuffer))
+	return int32(_r1), nil
 }
 
 // AudioFileWritePacketsWithDependencies.
@@ -4724,16 +4862,17 @@ func AudioFormatGetPropertyInfo(inPropertyID AudioFormatPropertyID, inSpecifierS
 	return result
 }
 
-var _audioHardwareServiceAddPropertyListener func(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inListener unsafe.Pointer, inClientData unsafe.Pointer) int32
+var _audioHardwareServiceAddPropertyListenerSymbol uintptr
 var _audioHardwareServiceAddPropertyListenerErr error
 
 // TryAudioHardwareServiceAddPropertyListener is like [AudioHardwareServiceAddPropertyListener] but returns an error
 // instead of panicking if AudioHardwareServiceAddPropertyListener is unavailable at run time.
 func TryAudioHardwareServiceAddPropertyListener(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inListener unsafe.Pointer, inClientData unsafe.Pointer) (int32, error) {
-	if _audioHardwareServiceAddPropertyListener == nil {
+	if _audioHardwareServiceAddPropertyListenerSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareServiceAddPropertyListener", "10.5", _audioHardwareServiceAddPropertyListenerErr)
 	}
-	return _audioHardwareServiceAddPropertyListener(inObjectID, inAddress, inListener, inClientData), nil
+	_r1 := appleffi.Call4(_audioHardwareServiceAddPropertyListenerSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(inListener), uintptr(inClientData))
+	return int32(_r1), nil
 }
 
 // AudioHardwareServiceAddPropertyListener registers a HAL audio object property listener callback function to be invoked when a specified property changes.
@@ -4754,16 +4893,17 @@ func AudioHardwareServiceAddPropertyListener(inObjectID coreaudio.AudioObjectID,
 	return result
 }
 
-var _audioHardwareServiceGetPropertyData func(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, ioDataSize *uint32, outData unsafe.Pointer) int32
+var _audioHardwareServiceGetPropertyDataSymbol uintptr
 var _audioHardwareServiceGetPropertyDataErr error
 
 // TryAudioHardwareServiceGetPropertyData is like [AudioHardwareServiceGetPropertyData] but returns an error
 // instead of panicking if AudioHardwareServiceGetPropertyData is unavailable at run time.
 func TryAudioHardwareServiceGetPropertyData(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, ioDataSize *uint32, outData unsafe.Pointer) (int32, error) {
-	if _audioHardwareServiceGetPropertyData == nil {
+	if _audioHardwareServiceGetPropertyDataSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareServiceGetPropertyData", "10.5", _audioHardwareServiceGetPropertyDataErr)
 	}
-	return _audioHardwareServiceGetPropertyData(inObjectID, inAddress, inQualifierDataSize, inQualifierData, ioDataSize, outData), nil
+	_r1 := appleffi.Call6(_audioHardwareServiceGetPropertyDataSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(inQualifierDataSize), uintptr(inQualifierData), uintptr(unsafe.Pointer(ioDataSize)), uintptr(outData))
+	return int32(_r1), nil
 }
 
 // AudioHardwareServiceGetPropertyData gets the value for a specified property.
@@ -4784,16 +4924,17 @@ func AudioHardwareServiceGetPropertyData(inObjectID coreaudio.AudioObjectID, inA
 	return result
 }
 
-var _audioHardwareServiceGetPropertyDataSize func(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, outDataSize *uint32) int32
+var _audioHardwareServiceGetPropertyDataSizeSymbol uintptr
 var _audioHardwareServiceGetPropertyDataSizeErr error
 
 // TryAudioHardwareServiceGetPropertyDataSize is like [AudioHardwareServiceGetPropertyDataSize] but returns an error
 // instead of panicking if AudioHardwareServiceGetPropertyDataSize is unavailable at run time.
 func TryAudioHardwareServiceGetPropertyDataSize(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, outDataSize *uint32) (int32, error) {
-	if _audioHardwareServiceGetPropertyDataSize == nil {
+	if _audioHardwareServiceGetPropertyDataSizeSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareServiceGetPropertyDataSize", "10.5", _audioHardwareServiceGetPropertyDataSizeErr)
 	}
-	return _audioHardwareServiceGetPropertyDataSize(inObjectID, inAddress, inQualifierDataSize, inQualifierData, outDataSize), nil
+	_r1 := appleffi.Call5(_audioHardwareServiceGetPropertyDataSizeSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(inQualifierDataSize), uintptr(inQualifierData), uintptr(unsafe.Pointer(outDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioHardwareServiceGetPropertyDataSize gets the payload size for a given property.
@@ -4814,16 +4955,17 @@ func AudioHardwareServiceGetPropertyDataSize(inObjectID coreaudio.AudioObjectID,
 	return result
 }
 
-var _audioHardwareServiceHasProperty func(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress) bool
+var _audioHardwareServiceHasPropertySymbol uintptr
 var _audioHardwareServiceHasPropertyErr error
 
 // TryAudioHardwareServiceHasProperty is like [AudioHardwareServiceHasProperty] but returns an error
 // instead of panicking if AudioHardwareServiceHasProperty is unavailable at run time.
 func TryAudioHardwareServiceHasProperty(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress) (bool, error) {
-	if _audioHardwareServiceHasProperty == nil {
+	if _audioHardwareServiceHasPropertySymbol == 0 {
 		return false, symbolCallError("AudioHardwareServiceHasProperty", "10.5", _audioHardwareServiceHasPropertyErr)
 	}
-	return _audioHardwareServiceHasProperty(inObjectID, inAddress), nil
+	_r1 := appleffi.Call2(_audioHardwareServiceHasPropertySymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)))
+	return byte(_r1) != 0, nil
 }
 
 // AudioHardwareServiceHasProperty queries a HAL audio object about whether or not it has a specified property.
@@ -4844,16 +4986,17 @@ func AudioHardwareServiceHasProperty(inObjectID coreaudio.AudioObjectID, inAddre
 	return result
 }
 
-var _audioHardwareServiceIsPropertySettable func(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, outIsSettable *bool) int32
+var _audioHardwareServiceIsPropertySettableSymbol uintptr
 var _audioHardwareServiceIsPropertySettableErr error
 
 // TryAudioHardwareServiceIsPropertySettable is like [AudioHardwareServiceIsPropertySettable] but returns an error
 // instead of panicking if AudioHardwareServiceIsPropertySettable is unavailable at run time.
 func TryAudioHardwareServiceIsPropertySettable(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, outIsSettable *bool) (int32, error) {
-	if _audioHardwareServiceIsPropertySettable == nil {
+	if _audioHardwareServiceIsPropertySettableSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareServiceIsPropertySettable", "10.5", _audioHardwareServiceIsPropertySettableErr)
 	}
-	return _audioHardwareServiceIsPropertySettable(inObjectID, inAddress, outIsSettable), nil
+	_r1 := appleffi.Call3(_audioHardwareServiceIsPropertySettableSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(unsafe.Pointer(outIsSettable)))
+	return int32(_r1), nil
 }
 
 // AudioHardwareServiceIsPropertySettable queries a HAL audio object about whether a specified property is settable.
@@ -4874,16 +5017,17 @@ func AudioHardwareServiceIsPropertySettable(inObjectID coreaudio.AudioObjectID, 
 	return result
 }
 
-var _audioHardwareServiceRemovePropertyListener func(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inListener unsafe.Pointer, inClientData unsafe.Pointer) int32
+var _audioHardwareServiceRemovePropertyListenerSymbol uintptr
 var _audioHardwareServiceRemovePropertyListenerErr error
 
 // TryAudioHardwareServiceRemovePropertyListener is like [AudioHardwareServiceRemovePropertyListener] but returns an error
 // instead of panicking if AudioHardwareServiceRemovePropertyListener is unavailable at run time.
 func TryAudioHardwareServiceRemovePropertyListener(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inListener unsafe.Pointer, inClientData unsafe.Pointer) (int32, error) {
-	if _audioHardwareServiceRemovePropertyListener == nil {
+	if _audioHardwareServiceRemovePropertyListenerSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareServiceRemovePropertyListener", "10.5", _audioHardwareServiceRemovePropertyListenerErr)
 	}
-	return _audioHardwareServiceRemovePropertyListener(inObjectID, inAddress, inListener, inClientData), nil
+	_r1 := appleffi.Call4(_audioHardwareServiceRemovePropertyListenerSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(inListener), uintptr(inClientData))
+	return int32(_r1), nil
 }
 
 // AudioHardwareServiceRemovePropertyListener unregisters a HAL audio object property listener callback function.
@@ -4904,16 +5048,17 @@ func AudioHardwareServiceRemovePropertyListener(inObjectID coreaudio.AudioObject
 	return result
 }
 
-var _audioHardwareServiceSetPropertyData func(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, inDataSize uint32, inData unsafe.Pointer) int32
+var _audioHardwareServiceSetPropertyDataSymbol uintptr
 var _audioHardwareServiceSetPropertyDataErr error
 
 // TryAudioHardwareServiceSetPropertyData is like [AudioHardwareServiceSetPropertyData] but returns an error
 // instead of panicking if AudioHardwareServiceSetPropertyData is unavailable at run time.
 func TryAudioHardwareServiceSetPropertyData(inObjectID coreaudio.AudioObjectID, inAddress *coreaudio.AudioObjectPropertyAddress, inQualifierDataSize uint32, inQualifierData unsafe.Pointer, inDataSize uint32, inData unsafe.Pointer) (int32, error) {
-	if _audioHardwareServiceSetPropertyData == nil {
+	if _audioHardwareServiceSetPropertyDataSymbol == 0 {
 		return 0, symbolCallError("AudioHardwareServiceSetPropertyData", "10.5", _audioHardwareServiceSetPropertyDataErr)
 	}
-	return _audioHardwareServiceSetPropertyData(inObjectID, inAddress, inQualifierDataSize, inQualifierData, inDataSize, inData), nil
+	_r1 := appleffi.Call6(_audioHardwareServiceSetPropertyDataSymbol, uintptr(inObjectID), uintptr(unsafe.Pointer(inAddress)), uintptr(inQualifierDataSize), uintptr(inQualifierData), uintptr(inDataSize), uintptr(inData))
+	return int32(_r1), nil
 }
 
 // AudioHardwareServiceSetPropertyData asks a HAL audio object to change the value of a specified property.
@@ -5018,16 +5163,17 @@ func AudioQueueAddPropertyListener(inAQ AudioQueueRef, inID AudioQueuePropertyID
 	return result
 }
 
-var _audioQueueAllocateBuffer func(inAQ AudioQueueRef, inBufferByteSize uint32, outBuffer *AudioQueueBufferRef) int32
+var _audioQueueAllocateBufferSymbol uintptr
 var _audioQueueAllocateBufferErr error
 
 // TryAudioQueueAllocateBuffer is like [AudioQueueAllocateBuffer] but returns an error
 // instead of panicking if AudioQueueAllocateBuffer is unavailable at run time.
 func TryAudioQueueAllocateBuffer(inAQ AudioQueueRef, inBufferByteSize uint32, outBuffer *AudioQueueBufferRef) (int32, error) {
-	if _audioQueueAllocateBuffer == nil {
+	if _audioQueueAllocateBufferSymbol == 0 {
 		return 0, symbolCallError("AudioQueueAllocateBuffer", "10.5", _audioQueueAllocateBufferErr)
 	}
-	return _audioQueueAllocateBuffer(inAQ, inBufferByteSize, outBuffer), nil
+	_r1 := appleffi.Call3(_audioQueueAllocateBufferSymbol, uintptr(inAQ), uintptr(inBufferByteSize), uintptr(unsafe.Pointer(outBuffer)))
+	return int32(_r1), nil
 }
 
 // AudioQueueAllocateBuffer asks an audio queue object to allocate an audio queue buffer.
@@ -5046,16 +5192,17 @@ func AudioQueueAllocateBuffer(inAQ AudioQueueRef, inBufferByteSize uint32, outBu
 	return result
 }
 
-var _audioQueueAllocateBufferWithPacketDescriptions func(inAQ AudioQueueRef, inBufferByteSize uint32, inNumberPacketDescriptions uint32, outBuffer *AudioQueueBufferRef) int32
+var _audioQueueAllocateBufferWithPacketDescriptionsSymbol uintptr
 var _audioQueueAllocateBufferWithPacketDescriptionsErr error
 
 // TryAudioQueueAllocateBufferWithPacketDescriptions is like [AudioQueueAllocateBufferWithPacketDescriptions] but returns an error
 // instead of panicking if AudioQueueAllocateBufferWithPacketDescriptions is unavailable at run time.
 func TryAudioQueueAllocateBufferWithPacketDescriptions(inAQ AudioQueueRef, inBufferByteSize uint32, inNumberPacketDescriptions uint32, outBuffer *AudioQueueBufferRef) (int32, error) {
-	if _audioQueueAllocateBufferWithPacketDescriptions == nil {
+	if _audioQueueAllocateBufferWithPacketDescriptionsSymbol == 0 {
 		return 0, symbolCallError("AudioQueueAllocateBufferWithPacketDescriptions", "10.6", _audioQueueAllocateBufferWithPacketDescriptionsErr)
 	}
-	return _audioQueueAllocateBufferWithPacketDescriptions(inAQ, inBufferByteSize, inNumberPacketDescriptions, outBuffer), nil
+	_r1 := appleffi.Call4(_audioQueueAllocateBufferWithPacketDescriptionsSymbol, uintptr(inAQ), uintptr(inBufferByteSize), uintptr(inNumberPacketDescriptions), uintptr(unsafe.Pointer(outBuffer)))
+	return int32(_r1), nil
 }
 
 // AudioQueueAllocateBufferWithPacketDescriptions asks an audio queue object to allocate an audio queue buffer with space for packet descriptions.
@@ -5074,16 +5221,17 @@ func AudioQueueAllocateBufferWithPacketDescriptions(inAQ AudioQueueRef, inBuffer
 	return result
 }
 
-var _audioQueueCreateTimeline func(inAQ AudioQueueRef, outTimeline *AudioQueueTimelineRef) int32
+var _audioQueueCreateTimelineSymbol uintptr
 var _audioQueueCreateTimelineErr error
 
 // TryAudioQueueCreateTimeline is like [AudioQueueCreateTimeline] but returns an error
 // instead of panicking if AudioQueueCreateTimeline is unavailable at run time.
 func TryAudioQueueCreateTimeline(inAQ AudioQueueRef, outTimeline *AudioQueueTimelineRef) (int32, error) {
-	if _audioQueueCreateTimeline == nil {
+	if _audioQueueCreateTimelineSymbol == 0 {
 		return 0, symbolCallError("AudioQueueCreateTimeline", "10.5", _audioQueueCreateTimelineErr)
 	}
-	return _audioQueueCreateTimeline(inAQ, outTimeline), nil
+	_r1 := appleffi.Call2(_audioQueueCreateTimelineSymbol, uintptr(inAQ), uintptr(unsafe.Pointer(outTimeline)))
+	return int32(_r1), nil
 }
 
 // AudioQueueCreateTimeline creates a timeline object for an audio queue.
@@ -5102,16 +5250,17 @@ func AudioQueueCreateTimeline(inAQ AudioQueueRef, outTimeline *AudioQueueTimelin
 	return result
 }
 
-var _audioQueueDeviceGetCurrentTime func(inAQ AudioQueueRef, outTimeStamp *coreaudiotypes.AudioTimeStamp) int32
+var _audioQueueDeviceGetCurrentTimeSymbol uintptr
 var _audioQueueDeviceGetCurrentTimeErr error
 
 // TryAudioQueueDeviceGetCurrentTime is like [AudioQueueDeviceGetCurrentTime] but returns an error
 // instead of panicking if AudioQueueDeviceGetCurrentTime is unavailable at run time.
 func TryAudioQueueDeviceGetCurrentTime(inAQ AudioQueueRef, outTimeStamp *coreaudiotypes.AudioTimeStamp) (int32, error) {
-	if _audioQueueDeviceGetCurrentTime == nil {
+	if _audioQueueDeviceGetCurrentTimeSymbol == 0 {
 		return 0, symbolCallError("AudioQueueDeviceGetCurrentTime", "10.5", _audioQueueDeviceGetCurrentTimeErr)
 	}
-	return _audioQueueDeviceGetCurrentTime(inAQ, outTimeStamp), nil
+	_r1 := appleffi.Call2(_audioQueueDeviceGetCurrentTimeSymbol, uintptr(inAQ), uintptr(unsafe.Pointer(outTimeStamp)))
+	return int32(_r1), nil
 }
 
 // AudioQueueDeviceGetCurrentTime gets the current time of the audio hardware device associated with an audio queue.
@@ -5130,16 +5279,17 @@ func AudioQueueDeviceGetCurrentTime(inAQ AudioQueueRef, outTimeStamp *coreaudiot
 	return result
 }
 
-var _audioQueueDeviceGetNearestStartTime func(inAQ AudioQueueRef, ioRequestedStartTime *coreaudiotypes.AudioTimeStamp, inFlags uint32) int32
+var _audioQueueDeviceGetNearestStartTimeSymbol uintptr
 var _audioQueueDeviceGetNearestStartTimeErr error
 
 // TryAudioQueueDeviceGetNearestStartTime is like [AudioQueueDeviceGetNearestStartTime] but returns an error
 // instead of panicking if AudioQueueDeviceGetNearestStartTime is unavailable at run time.
 func TryAudioQueueDeviceGetNearestStartTime(inAQ AudioQueueRef, ioRequestedStartTime *coreaudiotypes.AudioTimeStamp, inFlags uint32) (int32, error) {
-	if _audioQueueDeviceGetNearestStartTime == nil {
+	if _audioQueueDeviceGetNearestStartTimeSymbol == 0 {
 		return 0, symbolCallError("AudioQueueDeviceGetNearestStartTime", "10.5", _audioQueueDeviceGetNearestStartTimeErr)
 	}
-	return _audioQueueDeviceGetNearestStartTime(inAQ, ioRequestedStartTime, inFlags), nil
+	_r1 := appleffi.Call3(_audioQueueDeviceGetNearestStartTimeSymbol, uintptr(inAQ), uintptr(unsafe.Pointer(ioRequestedStartTime)), uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // AudioQueueDeviceGetNearestStartTime gets the start time, for an audio hardware device, that is closest to a requested start time.
@@ -5158,16 +5308,17 @@ func AudioQueueDeviceGetNearestStartTime(inAQ AudioQueueRef, ioRequestedStartTim
 	return result
 }
 
-var _audioQueueDeviceTranslateTime func(inAQ AudioQueueRef, inTime *coreaudiotypes.AudioTimeStamp, outTime *coreaudiotypes.AudioTimeStamp) int32
+var _audioQueueDeviceTranslateTimeSymbol uintptr
 var _audioQueueDeviceTranslateTimeErr error
 
 // TryAudioQueueDeviceTranslateTime is like [AudioQueueDeviceTranslateTime] but returns an error
 // instead of panicking if AudioQueueDeviceTranslateTime is unavailable at run time.
 func TryAudioQueueDeviceTranslateTime(inAQ AudioQueueRef, inTime *coreaudiotypes.AudioTimeStamp, outTime *coreaudiotypes.AudioTimeStamp) (int32, error) {
-	if _audioQueueDeviceTranslateTime == nil {
+	if _audioQueueDeviceTranslateTimeSymbol == 0 {
 		return 0, symbolCallError("AudioQueueDeviceTranslateTime", "10.5", _audioQueueDeviceTranslateTimeErr)
 	}
-	return _audioQueueDeviceTranslateTime(inAQ, inTime, outTime), nil
+	_r1 := appleffi.Call3(_audioQueueDeviceTranslateTimeSymbol, uintptr(inAQ), uintptr(unsafe.Pointer(inTime)), uintptr(unsafe.Pointer(outTime)))
+	return int32(_r1), nil
 }
 
 // AudioQueueDeviceTranslateTime converts the time for an audio queue’s associated audio hardware device from one time base representation to another.
@@ -5186,16 +5337,17 @@ func AudioQueueDeviceTranslateTime(inAQ AudioQueueRef, inTime *coreaudiotypes.Au
 	return result
 }
 
-var _audioQueueDispose func(inAQ AudioQueueRef, inImmediate bool) int32
+var _audioQueueDisposeSymbol uintptr
 var _audioQueueDisposeErr error
 
 // TryAudioQueueDispose is like [AudioQueueDispose] but returns an error
 // instead of panicking if AudioQueueDispose is unavailable at run time.
 func TryAudioQueueDispose(inAQ AudioQueueRef, inImmediate bool) (int32, error) {
-	if _audioQueueDispose == nil {
+	if _audioQueueDisposeSymbol == 0 {
 		return 0, symbolCallError("AudioQueueDispose", "10.5", _audioQueueDisposeErr)
 	}
-	return _audioQueueDispose(inAQ, inImmediate), nil
+	_r1 := appleffi.Call2(_audioQueueDisposeSymbol, uintptr(inAQ), ffiBoolToUintptr(inImmediate))
+	return int32(_r1), nil
 }
 
 // AudioQueueDispose disposes of an audio queue.
@@ -5214,16 +5366,17 @@ func AudioQueueDispose(inAQ AudioQueueRef, inImmediate bool) int32 {
 	return result
 }
 
-var _audioQueueDisposeTimeline func(inAQ AudioQueueRef, inTimeline AudioQueueTimelineRef) int32
+var _audioQueueDisposeTimelineSymbol uintptr
 var _audioQueueDisposeTimelineErr error
 
 // TryAudioQueueDisposeTimeline is like [AudioQueueDisposeTimeline] but returns an error
 // instead of panicking if AudioQueueDisposeTimeline is unavailable at run time.
 func TryAudioQueueDisposeTimeline(inAQ AudioQueueRef, inTimeline AudioQueueTimelineRef) (int32, error) {
-	if _audioQueueDisposeTimeline == nil {
+	if _audioQueueDisposeTimelineSymbol == 0 {
 		return 0, symbolCallError("AudioQueueDisposeTimeline", "10.5", _audioQueueDisposeTimelineErr)
 	}
-	return _audioQueueDisposeTimeline(inAQ, inTimeline), nil
+	_r1 := appleffi.Call2(_audioQueueDisposeTimelineSymbol, uintptr(inAQ), uintptr(inTimeline))
+	return int32(_r1), nil
 }
 
 // AudioQueueDisposeTimeline disposes of an audio queue’s timeline object.
@@ -5242,16 +5395,17 @@ func AudioQueueDisposeTimeline(inAQ AudioQueueRef, inTimeline AudioQueueTimeline
 	return result
 }
 
-var _audioQueueEnqueueBuffer func(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef, inNumPacketDescs uint32, inPacketDescs *coreaudiotypes.AudioStreamPacketDescription) int32
+var _audioQueueEnqueueBufferSymbol uintptr
 var _audioQueueEnqueueBufferErr error
 
 // TryAudioQueueEnqueueBuffer is like [AudioQueueEnqueueBuffer] but returns an error
 // instead of panicking if AudioQueueEnqueueBuffer is unavailable at run time.
 func TryAudioQueueEnqueueBuffer(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef, inNumPacketDescs uint32, inPacketDescs *coreaudiotypes.AudioStreamPacketDescription) (int32, error) {
-	if _audioQueueEnqueueBuffer == nil {
+	if _audioQueueEnqueueBufferSymbol == 0 {
 		return 0, symbolCallError("AudioQueueEnqueueBuffer", "10.5", _audioQueueEnqueueBufferErr)
 	}
-	return _audioQueueEnqueueBuffer(inAQ, inBuffer, inNumPacketDescs, inPacketDescs), nil
+	_r1 := appleffi.Call4(_audioQueueEnqueueBufferSymbol, uintptr(inAQ), uintptr(unsafe.Pointer(inBuffer)), uintptr(inNumPacketDescs), uintptr(unsafe.Pointer(inPacketDescs)))
+	return int32(_r1), nil
 }
 
 // AudioQueueEnqueueBuffer adds a buffer to the buffer queue of a recording or playback audio queue.
@@ -5270,16 +5424,45 @@ func AudioQueueEnqueueBuffer(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef, i
 	return result
 }
 
-var _audioQueueEnqueueBufferWithParameters func(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef, inNumPacketDescs uint32, inPacketDescs *coreaudiotypes.AudioStreamPacketDescription, inTrimFramesAtStart uint32, inTrimFramesAtEnd uint32, inNumParamValues uint32, inParamValues *AudioQueueParameterEvent, inStartTime *coreaudiotypes.AudioTimeStamp, outActualStartTime *coreaudiotypes.AudioTimeStamp) int32
+var _audioQueueEnqueueBufferWithParametersSymbol uintptr
 var _audioQueueEnqueueBufferWithParametersErr error
 
 // TryAudioQueueEnqueueBufferWithParameters is like [AudioQueueEnqueueBufferWithParameters] but returns an error
 // instead of panicking if AudioQueueEnqueueBufferWithParameters is unavailable at run time.
 func TryAudioQueueEnqueueBufferWithParameters(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef, inNumPacketDescs uint32, inPacketDescs *coreaudiotypes.AudioStreamPacketDescription, inTrimFramesAtStart uint32, inTrimFramesAtEnd uint32, inNumParamValues uint32, inParamValues *AudioQueueParameterEvent, inStartTime *coreaudiotypes.AudioTimeStamp, outActualStartTime *coreaudiotypes.AudioTimeStamp) (int32, error) {
-	if _audioQueueEnqueueBufferWithParameters == nil {
+	if _audioQueueEnqueueBufferWithParametersSymbol == 0 {
 		return 0, symbolCallError("AudioQueueEnqueueBufferWithParameters", "10.5", _audioQueueEnqueueBufferWithParametersErr)
 	}
-	return _audioQueueEnqueueBufferWithParameters(inAQ, inBuffer, inNumPacketDescs, inPacketDescs, inTrimFramesAtStart, inTrimFramesAtEnd, inNumParamValues, inParamValues, inStartTime, outActualStartTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inBuffer != nil {
+		_pinner.Pin(inBuffer)
+	}
+	if inPacketDescs != nil {
+		_pinner.Pin(inPacketDescs)
+	}
+	if inParamValues != nil {
+		_pinner.Pin(inParamValues)
+	}
+	if inStartTime != nil {
+		_pinner.Pin(inStartTime)
+	}
+	if outActualStartTime != nil {
+		_pinner.Pin(outActualStartTime)
+	}
+	_args[0] = uintptr(inAQ)
+	_args[1] = uintptr(unsafe.Pointer(inBuffer))
+	_args[2] = uintptr(inNumPacketDescs)
+	_args[3] = uintptr(unsafe.Pointer(inPacketDescs))
+	_args[4] = uintptr(inTrimFramesAtStart)
+	_args[5] = uintptr(inTrimFramesAtEnd)
+	_args[6] = uintptr(inNumParamValues)
+	_args[7] = uintptr(unsafe.Pointer(inParamValues))
+	_args[8] = uintptr(unsafe.Pointer(inStartTime))
+	_args[9] = uintptr(unsafe.Pointer(outActualStartTime))
+	_r1, _, _ := appleffi.Call(_audioQueueEnqueueBufferWithParametersSymbol, 10, &_args, 0)
+	return int32(_r1), nil
 }
 
 // AudioQueueEnqueueBufferWithParameters adds a buffer to the buffer queue of a playback audio queue object, specifying start time and other settings.
@@ -5298,16 +5481,17 @@ func AudioQueueEnqueueBufferWithParameters(inAQ AudioQueueRef, inBuffer AudioQue
 	return result
 }
 
-var _audioQueueFlush func(inAQ AudioQueueRef) int32
+var _audioQueueFlushSymbol uintptr
 var _audioQueueFlushErr error
 
 // TryAudioQueueFlush is like [AudioQueueFlush] but returns an error
 // instead of panicking if AudioQueueFlush is unavailable at run time.
 func TryAudioQueueFlush(inAQ AudioQueueRef) (int32, error) {
-	if _audioQueueFlush == nil {
+	if _audioQueueFlushSymbol == 0 {
 		return 0, symbolCallError("AudioQueueFlush", "10.5", _audioQueueFlushErr)
 	}
-	return _audioQueueFlush(inAQ), nil
+	_r1 := appleffi.Call1(_audioQueueFlushSymbol, uintptr(inAQ))
+	return int32(_r1), nil
 }
 
 // AudioQueueFlush resets an audio queue’s decoder state.
@@ -5326,16 +5510,17 @@ func AudioQueueFlush(inAQ AudioQueueRef) int32 {
 	return result
 }
 
-var _audioQueueFreeBuffer func(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef) int32
+var _audioQueueFreeBufferSymbol uintptr
 var _audioQueueFreeBufferErr error
 
 // TryAudioQueueFreeBuffer is like [AudioQueueFreeBuffer] but returns an error
 // instead of panicking if AudioQueueFreeBuffer is unavailable at run time.
 func TryAudioQueueFreeBuffer(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef) (int32, error) {
-	if _audioQueueFreeBuffer == nil {
+	if _audioQueueFreeBufferSymbol == 0 {
 		return 0, symbolCallError("AudioQueueFreeBuffer", "10.5", _audioQueueFreeBufferErr)
 	}
-	return _audioQueueFreeBuffer(inAQ, inBuffer), nil
+	_r1 := appleffi.Call2(_audioQueueFreeBufferSymbol, uintptr(inAQ), uintptr(unsafe.Pointer(inBuffer)))
+	return int32(_r1), nil
 }
 
 // AudioQueueFreeBuffer asks an audio queue to dispose of an audio queue buffer.
@@ -5354,16 +5539,17 @@ func AudioQueueFreeBuffer(inAQ AudioQueueRef, inBuffer AudioQueueBufferRef) int3
 	return result
 }
 
-var _audioQueueGetCurrentTime func(inAQ AudioQueueRef, inTimeline AudioQueueTimelineRef, outTimeStamp *coreaudiotypes.AudioTimeStamp, outTimelineDiscontinuity *bool) int32
+var _audioQueueGetCurrentTimeSymbol uintptr
 var _audioQueueGetCurrentTimeErr error
 
 // TryAudioQueueGetCurrentTime is like [AudioQueueGetCurrentTime] but returns an error
 // instead of panicking if AudioQueueGetCurrentTime is unavailable at run time.
 func TryAudioQueueGetCurrentTime(inAQ AudioQueueRef, inTimeline AudioQueueTimelineRef, outTimeStamp *coreaudiotypes.AudioTimeStamp, outTimelineDiscontinuity *bool) (int32, error) {
-	if _audioQueueGetCurrentTime == nil {
+	if _audioQueueGetCurrentTimeSymbol == 0 {
 		return 0, symbolCallError("AudioQueueGetCurrentTime", "10.5", _audioQueueGetCurrentTimeErr)
 	}
-	return _audioQueueGetCurrentTime(inAQ, inTimeline, outTimeStamp, outTimelineDiscontinuity), nil
+	_r1 := appleffi.Call4(_audioQueueGetCurrentTimeSymbol, uintptr(inAQ), uintptr(inTimeline), uintptr(unsafe.Pointer(outTimeStamp)), uintptr(unsafe.Pointer(outTimelineDiscontinuity)))
+	return int32(_r1), nil
 }
 
 // AudioQueueGetCurrentTime gets the current audio queue time.
@@ -5382,16 +5568,17 @@ func AudioQueueGetCurrentTime(inAQ AudioQueueRef, inTimeline AudioQueueTimelineR
 	return result
 }
 
-var _audioQueueGetParameter func(inAQ AudioQueueRef, inParamID AudioQueueParameterID, outValue *AudioQueueParameterValue) int32
+var _audioQueueGetParameterSymbol uintptr
 var _audioQueueGetParameterErr error
 
 // TryAudioQueueGetParameter is like [AudioQueueGetParameter] but returns an error
 // instead of panicking if AudioQueueGetParameter is unavailable at run time.
 func TryAudioQueueGetParameter(inAQ AudioQueueRef, inParamID AudioQueueParameterID, outValue *AudioQueueParameterValue) (int32, error) {
-	if _audioQueueGetParameter == nil {
+	if _audioQueueGetParameterSymbol == 0 {
 		return 0, symbolCallError("AudioQueueGetParameter", "10.5", _audioQueueGetParameterErr)
 	}
-	return _audioQueueGetParameter(inAQ, inParamID, outValue), nil
+	_r1 := appleffi.Call3(_audioQueueGetParameterSymbol, uintptr(inAQ), uintptr(inParamID), uintptr(unsafe.Pointer(outValue)))
+	return int32(_r1), nil
 }
 
 // AudioQueueGetParameter gets an audio queue parameter value.
@@ -5410,16 +5597,17 @@ func AudioQueueGetParameter(inAQ AudioQueueRef, inParamID AudioQueueParameterID,
 	return result
 }
 
-var _audioQueueGetProperty func(inAQ AudioQueueRef, inID AudioQueuePropertyID, outData unsafe.Pointer, ioDataSize *uint32) int32
+var _audioQueueGetPropertySymbol uintptr
 var _audioQueueGetPropertyErr error
 
 // TryAudioQueueGetProperty is like [AudioQueueGetProperty] but returns an error
 // instead of panicking if AudioQueueGetProperty is unavailable at run time.
 func TryAudioQueueGetProperty(inAQ AudioQueueRef, inID AudioQueuePropertyID, outData unsafe.Pointer, ioDataSize *uint32) (int32, error) {
-	if _audioQueueGetProperty == nil {
+	if _audioQueueGetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioQueueGetProperty", "10.5", _audioQueueGetPropertyErr)
 	}
-	return _audioQueueGetProperty(inAQ, inID, outData, ioDataSize), nil
+	_r1 := appleffi.Call4(_audioQueueGetPropertySymbol, uintptr(inAQ), uintptr(inID), uintptr(outData), uintptr(unsafe.Pointer(ioDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioQueueGetProperty gets an audio queue property value.
@@ -5438,16 +5626,17 @@ func AudioQueueGetProperty(inAQ AudioQueueRef, inID AudioQueuePropertyID, outDat
 	return result
 }
 
-var _audioQueueGetPropertySize func(inAQ AudioQueueRef, inID AudioQueuePropertyID, outDataSize *uint32) int32
+var _audioQueueGetPropertySizeSymbol uintptr
 var _audioQueueGetPropertySizeErr error
 
 // TryAudioQueueGetPropertySize is like [AudioQueueGetPropertySize] but returns an error
 // instead of panicking if AudioQueueGetPropertySize is unavailable at run time.
 func TryAudioQueueGetPropertySize(inAQ AudioQueueRef, inID AudioQueuePropertyID, outDataSize *uint32) (int32, error) {
-	if _audioQueueGetPropertySize == nil {
+	if _audioQueueGetPropertySizeSymbol == 0 {
 		return 0, symbolCallError("AudioQueueGetPropertySize", "10.5", _audioQueueGetPropertySizeErr)
 	}
-	return _audioQueueGetPropertySize(inAQ, inID, outDataSize), nil
+	_r1 := appleffi.Call3(_audioQueueGetPropertySizeSymbol, uintptr(inAQ), uintptr(inID), uintptr(unsafe.Pointer(outDataSize)))
+	return int32(_r1), nil
 }
 
 // AudioQueueGetPropertySize gets the size of the value of an audio queue property.
@@ -5588,16 +5777,17 @@ func AudioQueueNewOutputWithDispatchQueue(outAQ *AudioQueueRef, inFormat *coreau
 	return result
 }
 
-var _audioQueueOfflineRender func(inAQ AudioQueueRef, inTimestamp *coreaudiotypes.AudioTimeStamp, ioBuffer AudioQueueBufferRef, inNumberFrames uint32) int32
+var _audioQueueOfflineRenderSymbol uintptr
 var _audioQueueOfflineRenderErr error
 
 // TryAudioQueueOfflineRender is like [AudioQueueOfflineRender] but returns an error
 // instead of panicking if AudioQueueOfflineRender is unavailable at run time.
 func TryAudioQueueOfflineRender(inAQ AudioQueueRef, inTimestamp *coreaudiotypes.AudioTimeStamp, ioBuffer AudioQueueBufferRef, inNumberFrames uint32) (int32, error) {
-	if _audioQueueOfflineRender == nil {
+	if _audioQueueOfflineRenderSymbol == 0 {
 		return 0, symbolCallError("AudioQueueOfflineRender", "10.5", _audioQueueOfflineRenderErr)
 	}
-	return _audioQueueOfflineRender(inAQ, inTimestamp, ioBuffer, inNumberFrames), nil
+	_r1 := appleffi.Call4(_audioQueueOfflineRenderSymbol, uintptr(inAQ), uintptr(unsafe.Pointer(inTimestamp)), uintptr(unsafe.Pointer(ioBuffer)), uintptr(inNumberFrames))
+	return int32(_r1), nil
 }
 
 // AudioQueueOfflineRender exports audio to a buffer, instead of to a device, using a playback audio queue.
@@ -5616,16 +5806,17 @@ func AudioQueueOfflineRender(inAQ AudioQueueRef, inTimestamp *coreaudiotypes.Aud
 	return result
 }
 
-var _audioQueuePause func(inAQ AudioQueueRef) int32
+var _audioQueuePauseSymbol uintptr
 var _audioQueuePauseErr error
 
 // TryAudioQueuePause is like [AudioQueuePause] but returns an error
 // instead of panicking if AudioQueuePause is unavailable at run time.
 func TryAudioQueuePause(inAQ AudioQueueRef) (int32, error) {
-	if _audioQueuePause == nil {
+	if _audioQueuePauseSymbol == 0 {
 		return 0, symbolCallError("AudioQueuePause", "10.5", _audioQueuePauseErr)
 	}
-	return _audioQueuePause(inAQ), nil
+	_r1 := appleffi.Call1(_audioQueuePauseSymbol, uintptr(inAQ))
+	return int32(_r1), nil
 }
 
 // AudioQueuePause pauses audio playback or recording.
@@ -5644,16 +5835,17 @@ func AudioQueuePause(inAQ AudioQueueRef) int32 {
 	return result
 }
 
-var _audioQueuePrime func(inAQ AudioQueueRef, inNumberOfFramesToPrepare uint32, outNumberOfFramesPrepared *uint32) int32
+var _audioQueuePrimeSymbol uintptr
 var _audioQueuePrimeErr error
 
 // TryAudioQueuePrime is like [AudioQueuePrime] but returns an error
 // instead of panicking if AudioQueuePrime is unavailable at run time.
 func TryAudioQueuePrime(inAQ AudioQueueRef, inNumberOfFramesToPrepare uint32, outNumberOfFramesPrepared *uint32) (int32, error) {
-	if _audioQueuePrime == nil {
+	if _audioQueuePrimeSymbol == 0 {
 		return 0, symbolCallError("AudioQueuePrime", "10.5", _audioQueuePrimeErr)
 	}
-	return _audioQueuePrime(inAQ, inNumberOfFramesToPrepare, outNumberOfFramesPrepared), nil
+	_r1 := appleffi.Call3(_audioQueuePrimeSymbol, uintptr(inAQ), uintptr(inNumberOfFramesToPrepare), uintptr(unsafe.Pointer(outNumberOfFramesPrepared)))
+	return int32(_r1), nil
 }
 
 // AudioQueuePrime decodes enqueued buffers in preparation for playback.
@@ -5672,16 +5864,17 @@ func AudioQueuePrime(inAQ AudioQueueRef, inNumberOfFramesToPrepare uint32, outNu
 	return result
 }
 
-var _audioQueueProcessingTapDispose func(inAQTap AudioQueueProcessingTapRef) int32
+var _audioQueueProcessingTapDisposeSymbol uintptr
 var _audioQueueProcessingTapDisposeErr error
 
 // TryAudioQueueProcessingTapDispose is like [AudioQueueProcessingTapDispose] but returns an error
 // instead of panicking if AudioQueueProcessingTapDispose is unavailable at run time.
 func TryAudioQueueProcessingTapDispose(inAQTap AudioQueueProcessingTapRef) (int32, error) {
-	if _audioQueueProcessingTapDispose == nil {
+	if _audioQueueProcessingTapDisposeSymbol == 0 {
 		return 0, symbolCallError("AudioQueueProcessingTapDispose", "10.7", _audioQueueProcessingTapDisposeErr)
 	}
-	return _audioQueueProcessingTapDispose(inAQTap), nil
+	_r1 := appleffi.Call1(_audioQueueProcessingTapDisposeSymbol, uintptr(inAQTap))
+	return int32(_r1), nil
 }
 
 // AudioQueueProcessingTapDispose.
@@ -5700,16 +5893,17 @@ func AudioQueueProcessingTapDispose(inAQTap AudioQueueProcessingTapRef) int32 {
 	return result
 }
 
-var _audioQueueProcessingTapGetQueueTime func(inAQTap AudioQueueProcessingTapRef, outQueueSampleTime *float64, outQueueFrameCount *uint32) int32
+var _audioQueueProcessingTapGetQueueTimeSymbol uintptr
 var _audioQueueProcessingTapGetQueueTimeErr error
 
 // TryAudioQueueProcessingTapGetQueueTime is like [AudioQueueProcessingTapGetQueueTime] but returns an error
 // instead of panicking if AudioQueueProcessingTapGetQueueTime is unavailable at run time.
 func TryAudioQueueProcessingTapGetQueueTime(inAQTap AudioQueueProcessingTapRef, outQueueSampleTime *float64, outQueueFrameCount *uint32) (int32, error) {
-	if _audioQueueProcessingTapGetQueueTime == nil {
+	if _audioQueueProcessingTapGetQueueTimeSymbol == 0 {
 		return 0, symbolCallError("AudioQueueProcessingTapGetQueueTime", "10.8", _audioQueueProcessingTapGetQueueTimeErr)
 	}
-	return _audioQueueProcessingTapGetQueueTime(inAQTap, outQueueSampleTime, outQueueFrameCount), nil
+	_r1 := appleffi.Call3(_audioQueueProcessingTapGetQueueTimeSymbol, uintptr(inAQTap), uintptr(unsafe.Pointer(outQueueSampleTime)), uintptr(unsafe.Pointer(outQueueFrameCount)))
+	return int32(_r1), nil
 }
 
 // AudioQueueProcessingTapGetQueueTime.
@@ -5728,16 +5922,17 @@ func AudioQueueProcessingTapGetQueueTime(inAQTap AudioQueueProcessingTapRef, out
 	return result
 }
 
-var _audioQueueProcessingTapGetSourceAudio func(inAQTap AudioQueueProcessingTapRef, inNumberFrames uint32, ioTimeStamp *coreaudiotypes.AudioTimeStamp, outFlags *AudioQueueProcessingTapFlags, outNumberFrames *uint32, ioData *coreaudiotypes.AudioBufferList) int32
+var _audioQueueProcessingTapGetSourceAudioSymbol uintptr
 var _audioQueueProcessingTapGetSourceAudioErr error
 
 // TryAudioQueueProcessingTapGetSourceAudio is like [AudioQueueProcessingTapGetSourceAudio] but returns an error
 // instead of panicking if AudioQueueProcessingTapGetSourceAudio is unavailable at run time.
 func TryAudioQueueProcessingTapGetSourceAudio(inAQTap AudioQueueProcessingTapRef, inNumberFrames uint32, ioTimeStamp *coreaudiotypes.AudioTimeStamp, outFlags *AudioQueueProcessingTapFlags, outNumberFrames *uint32, ioData *coreaudiotypes.AudioBufferList) (int32, error) {
-	if _audioQueueProcessingTapGetSourceAudio == nil {
+	if _audioQueueProcessingTapGetSourceAudioSymbol == 0 {
 		return 0, symbolCallError("AudioQueueProcessingTapGetSourceAudio", "10.7", _audioQueueProcessingTapGetSourceAudioErr)
 	}
-	return _audioQueueProcessingTapGetSourceAudio(inAQTap, inNumberFrames, ioTimeStamp, outFlags, outNumberFrames, ioData), nil
+	_r1 := appleffi.Call6(_audioQueueProcessingTapGetSourceAudioSymbol, uintptr(inAQTap), uintptr(inNumberFrames), uintptr(unsafe.Pointer(ioTimeStamp)), uintptr(unsafe.Pointer(outFlags)), uintptr(unsafe.Pointer(outNumberFrames)), uintptr(unsafe.Pointer(ioData)))
+	return int32(_r1), nil
 }
 
 // AudioQueueProcessingTapGetSourceAudio.
@@ -5812,16 +6007,17 @@ func AudioQueueRemovePropertyListener(inAQ AudioQueueRef, inID AudioQueuePropert
 	return result
 }
 
-var _audioQueueReset func(inAQ AudioQueueRef) int32
+var _audioQueueResetSymbol uintptr
 var _audioQueueResetErr error
 
 // TryAudioQueueReset is like [AudioQueueReset] but returns an error
 // instead of panicking if AudioQueueReset is unavailable at run time.
 func TryAudioQueueReset(inAQ AudioQueueRef) (int32, error) {
-	if _audioQueueReset == nil {
+	if _audioQueueResetSymbol == 0 {
 		return 0, symbolCallError("AudioQueueReset", "10.5", _audioQueueResetErr)
 	}
-	return _audioQueueReset(inAQ), nil
+	_r1 := appleffi.Call1(_audioQueueResetSymbol, uintptr(inAQ))
+	return int32(_r1), nil
 }
 
 // AudioQueueReset resets an audio queue.
@@ -5840,16 +6036,17 @@ func AudioQueueReset(inAQ AudioQueueRef) int32 {
 	return result
 }
 
-var _audioQueueSetOfflineRenderFormat func(inAQ AudioQueueRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inLayout *coreaudiotypes.AudioChannelLayout) int32
+var _audioQueueSetOfflineRenderFormatSymbol uintptr
 var _audioQueueSetOfflineRenderFormatErr error
 
 // TryAudioQueueSetOfflineRenderFormat is like [AudioQueueSetOfflineRenderFormat] but returns an error
 // instead of panicking if AudioQueueSetOfflineRenderFormat is unavailable at run time.
 func TryAudioQueueSetOfflineRenderFormat(inAQ AudioQueueRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inLayout *coreaudiotypes.AudioChannelLayout) (int32, error) {
-	if _audioQueueSetOfflineRenderFormat == nil {
+	if _audioQueueSetOfflineRenderFormatSymbol == 0 {
 		return 0, symbolCallError("AudioQueueSetOfflineRenderFormat", "10.5", _audioQueueSetOfflineRenderFormatErr)
 	}
-	return _audioQueueSetOfflineRenderFormat(inAQ, inFormat, inLayout), nil
+	_r1 := appleffi.Call3(_audioQueueSetOfflineRenderFormatSymbol, uintptr(inAQ), uintptr(unsafe.Pointer(inFormat)), uintptr(unsafe.Pointer(inLayout)))
+	return int32(_r1), nil
 }
 
 // AudioQueueSetOfflineRenderFormat sets the rendering mode and audio format for a playback audio queue.
@@ -5868,16 +6065,21 @@ func AudioQueueSetOfflineRenderFormat(inAQ AudioQueueRef, inFormat *coreaudiotyp
 	return result
 }
 
-var _audioQueueSetParameter func(inAQ AudioQueueRef, inParamID AudioQueueParameterID, inValue AudioQueueParameterValue) int32
+var _audioQueueSetParameterSymbol uintptr
 var _audioQueueSetParameterErr error
 
 // TryAudioQueueSetParameter is like [AudioQueueSetParameter] but returns an error
 // instead of panicking if AudioQueueSetParameter is unavailable at run time.
 func TryAudioQueueSetParameter(inAQ AudioQueueRef, inParamID AudioQueueParameterID, inValue AudioQueueParameterValue) (int32, error) {
-	if _audioQueueSetParameter == nil {
+	if _audioQueueSetParameterSymbol == 0 {
 		return 0, symbolCallError("AudioQueueSetParameter", "10.5", _audioQueueSetParameterErr)
 	}
-	return _audioQueueSetParameter(inAQ, inParamID, inValue), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inAQ)
+	_args[1] = uintptr(inParamID)
+	_args[2] = uintptr(math.Float32bits(float32(inValue)))
+	_r1, _, _ := appleffi.Call(_audioQueueSetParameterSymbol, 3, &_args, 0x4)
+	return int32(_r1), nil
 }
 
 // AudioQueueSetParameter sets a playback audio queue parameter value.
@@ -5896,16 +6098,17 @@ func AudioQueueSetParameter(inAQ AudioQueueRef, inParamID AudioQueueParameterID,
 	return result
 }
 
-var _audioQueueSetProperty func(inAQ AudioQueueRef, inID AudioQueuePropertyID, inData unsafe.Pointer, inDataSize uint32) int32
+var _audioQueueSetPropertySymbol uintptr
 var _audioQueueSetPropertyErr error
 
 // TryAudioQueueSetProperty is like [AudioQueueSetProperty] but returns an error
 // instead of panicking if AudioQueueSetProperty is unavailable at run time.
 func TryAudioQueueSetProperty(inAQ AudioQueueRef, inID AudioQueuePropertyID, inData unsafe.Pointer, inDataSize uint32) (int32, error) {
-	if _audioQueueSetProperty == nil {
+	if _audioQueueSetPropertySymbol == 0 {
 		return 0, symbolCallError("AudioQueueSetProperty", "10.5", _audioQueueSetPropertyErr)
 	}
-	return _audioQueueSetProperty(inAQ, inID, inData, inDataSize), nil
+	_r1 := appleffi.Call4(_audioQueueSetPropertySymbol, uintptr(inAQ), uintptr(inID), uintptr(inData), uintptr(inDataSize))
+	return int32(_r1), nil
 }
 
 // AudioQueueSetProperty sets an audio queue property value.
@@ -5924,16 +6127,17 @@ func AudioQueueSetProperty(inAQ AudioQueueRef, inID AudioQueuePropertyID, inData
 	return result
 }
 
-var _audioQueueStart func(inAQ AudioQueueRef, inStartTime *coreaudiotypes.AudioTimeStamp) int32
+var _audioQueueStartSymbol uintptr
 var _audioQueueStartErr error
 
 // TryAudioQueueStart is like [AudioQueueStart] but returns an error
 // instead of panicking if AudioQueueStart is unavailable at run time.
 func TryAudioQueueStart(inAQ AudioQueueRef, inStartTime *coreaudiotypes.AudioTimeStamp) (int32, error) {
-	if _audioQueueStart == nil {
+	if _audioQueueStartSymbol == 0 {
 		return 0, symbolCallError("AudioQueueStart", "10.5", _audioQueueStartErr)
 	}
-	return _audioQueueStart(inAQ, inStartTime), nil
+	_r1 := appleffi.Call2(_audioQueueStartSymbol, uintptr(inAQ), uintptr(unsafe.Pointer(inStartTime)))
+	return int32(_r1), nil
 }
 
 // AudioQueueStart begins playing or recording audio.
@@ -5952,16 +6156,17 @@ func AudioQueueStart(inAQ AudioQueueRef, inStartTime *coreaudiotypes.AudioTimeSt
 	return result
 }
 
-var _audioQueueStop func(inAQ AudioQueueRef, inImmediate bool) int32
+var _audioQueueStopSymbol uintptr
 var _audioQueueStopErr error
 
 // TryAudioQueueStop is like [AudioQueueStop] but returns an error
 // instead of panicking if AudioQueueStop is unavailable at run time.
 func TryAudioQueueStop(inAQ AudioQueueRef, inImmediate bool) (int32, error) {
-	if _audioQueueStop == nil {
+	if _audioQueueStopSymbol == 0 {
 		return 0, symbolCallError("AudioQueueStop", "10.5", _audioQueueStopErr)
 	}
-	return _audioQueueStop(inAQ, inImmediate), nil
+	_r1 := appleffi.Call2(_audioQueueStopSymbol, uintptr(inAQ), ffiBoolToUintptr(inImmediate))
+	return int32(_r1), nil
 }
 
 // AudioQueueStop stops playing or recording audio.
@@ -6151,16 +6356,16 @@ func AudioServicesPlayAlertSound(inSystemSoundID SystemSoundID) {
 	}
 }
 
-var _audioServicesPlayAlertSoundWithCompletionSymbol uintptr
+var _audioServicesPlayAlertSoundWithCompletion func(inSystemSoundID SystemSoundID, inCompletionBlock func())
 var _audioServicesPlayAlertSoundWithCompletionErr error
 
 // TryAudioServicesPlayAlertSoundWithCompletion is like [AudioServicesPlayAlertSoundWithCompletion] but returns an error
 // instead of panicking if AudioServicesPlayAlertSoundWithCompletion is unavailable at run time.
-func TryAudioServicesPlayAlertSoundWithCompletion(inSystemSoundID SystemSoundID) error {
-	if _audioServicesPlayAlertSoundWithCompletionSymbol == 0 {
+func TryAudioServicesPlayAlertSoundWithCompletion(inSystemSoundID SystemSoundID, inCompletionBlock func()) error {
+	if _audioServicesPlayAlertSoundWithCompletion == nil {
 		return symbolCallError("AudioServicesPlayAlertSoundWithCompletion", "10.11", _audioServicesPlayAlertSoundWithCompletionErr)
 	}
-	appleffi.Call1(_audioServicesPlayAlertSoundWithCompletionSymbol, uintptr(inSystemSoundID))
+	_audioServicesPlayAlertSoundWithCompletion(inSystemSoundID, inCompletionBlock)
 	return nil
 }
 
@@ -6172,8 +6377,8 @@ func TryAudioServicesPlayAlertSoundWithCompletion(inSystemSoundID SystemSoundID)
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesPlayAlertSoundWithCompletion(_:_:)
-func AudioServicesPlayAlertSoundWithCompletion(inSystemSoundID SystemSoundID) {
-	if callErr := TryAudioServicesPlayAlertSoundWithCompletion(inSystemSoundID); callErr != nil {
+func AudioServicesPlayAlertSoundWithCompletion(inSystemSoundID SystemSoundID, inCompletionBlock func()) {
+	if callErr := TryAudioServicesPlayAlertSoundWithCompletion(inSystemSoundID, inCompletionBlock); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6205,16 +6410,16 @@ func AudioServicesPlaySystemSound(inSystemSoundID SystemSoundID) {
 	}
 }
 
-var _audioServicesPlaySystemSoundWithCompletionSymbol uintptr
+var _audioServicesPlaySystemSoundWithCompletion func(inSystemSoundID SystemSoundID, inCompletionBlock func())
 var _audioServicesPlaySystemSoundWithCompletionErr error
 
 // TryAudioServicesPlaySystemSoundWithCompletion is like [AudioServicesPlaySystemSoundWithCompletion] but returns an error
 // instead of panicking if AudioServicesPlaySystemSoundWithCompletion is unavailable at run time.
-func TryAudioServicesPlaySystemSoundWithCompletion(inSystemSoundID SystemSoundID) error {
-	if _audioServicesPlaySystemSoundWithCompletionSymbol == 0 {
+func TryAudioServicesPlaySystemSoundWithCompletion(inSystemSoundID SystemSoundID, inCompletionBlock func()) error {
+	if _audioServicesPlaySystemSoundWithCompletion == nil {
 		return symbolCallError("AudioServicesPlaySystemSoundWithCompletion", "10.11", _audioServicesPlaySystemSoundWithCompletionErr)
 	}
-	appleffi.Call1(_audioServicesPlaySystemSoundWithCompletionSymbol, uintptr(inSystemSoundID))
+	_audioServicesPlaySystemSoundWithCompletion(inSystemSoundID, inCompletionBlock)
 	return nil
 }
 
@@ -6226,8 +6431,8 @@ func TryAudioServicesPlaySystemSoundWithCompletion(inSystemSoundID SystemSoundID
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesPlaySystemSoundWithCompletion(_:_:)
-func AudioServicesPlaySystemSoundWithCompletion(inSystemSoundID SystemSoundID) {
-	if callErr := TryAudioServicesPlaySystemSoundWithCompletion(inSystemSoundID); callErr != nil {
+func AudioServicesPlaySystemSoundWithCompletion(inSystemSoundID SystemSoundID, inCompletionBlock func()) {
+	if callErr := TryAudioServicesPlaySystemSoundWithCompletion(inSystemSoundID, inCompletionBlock); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6850,16 +7055,17 @@ func CAClockAddListener(inCAClock CAClockRef, inListenerProc CAClockListenerProc
 	return result
 }
 
-var _cAClockArm func(inCAClock CAClockRef) int32
+var _cAClockArmSymbol uintptr
 var _cAClockArmErr error
 
 // TryCAClockArm is like [CAClockArm] but returns an error
 // instead of panicking if CAClockArm is unavailable at run time.
 func TryCAClockArm(inCAClock CAClockRef) (int32, error) {
-	if _cAClockArm == nil {
+	if _cAClockArmSymbol == 0 {
 		return 0, symbolCallError("CAClockArm", "10.4", _cAClockArmErr)
 	}
-	return _cAClockArm(inCAClock), nil
+	_r1 := appleffi.Call1(_cAClockArmSymbol, uintptr(inCAClock))
+	return int32(_r1), nil
 }
 
 // CAClockArm.
@@ -6878,16 +7084,17 @@ func CAClockArm(inCAClock CAClockRef) int32 {
 	return result
 }
 
-var _cAClockBarBeatTimeToBeats func(inCAClock CAClockRef, inBarBeatTime *CABarBeatTime, outBeats *CAClockBeats) int32
+var _cAClockBarBeatTimeToBeatsSymbol uintptr
 var _cAClockBarBeatTimeToBeatsErr error
 
 // TryCAClockBarBeatTimeToBeats is like [CAClockBarBeatTimeToBeats] but returns an error
 // instead of panicking if CAClockBarBeatTimeToBeats is unavailable at run time.
 func TryCAClockBarBeatTimeToBeats(inCAClock CAClockRef, inBarBeatTime *CABarBeatTime, outBeats *CAClockBeats) (int32, error) {
-	if _cAClockBarBeatTimeToBeats == nil {
+	if _cAClockBarBeatTimeToBeatsSymbol == 0 {
 		return 0, symbolCallError("CAClockBarBeatTimeToBeats", "10.4", _cAClockBarBeatTimeToBeatsErr)
 	}
-	return _cAClockBarBeatTimeToBeats(inCAClock, inBarBeatTime, outBeats), nil
+	_r1 := appleffi.Call3(_cAClockBarBeatTimeToBeatsSymbol, uintptr(inCAClock), uintptr(unsafe.Pointer(inBarBeatTime)), uintptr(unsafe.Pointer(outBeats)))
+	return int32(_r1), nil
 }
 
 // CAClockBarBeatTimeToBeats.
@@ -6906,16 +7113,27 @@ func CAClockBarBeatTimeToBeats(inCAClock CAClockRef, inBarBeatTime *CABarBeatTim
 	return result
 }
 
-var _cAClockBeatsToBarBeatTime func(inCAClock CAClockRef, inBeats CAClockBeats, inSubbeatDivisor uint16, outBarBeatTime *CABarBeatTime) int32
+var _cAClockBeatsToBarBeatTimeSymbol uintptr
 var _cAClockBeatsToBarBeatTimeErr error
 
 // TryCAClockBeatsToBarBeatTime is like [CAClockBeatsToBarBeatTime] but returns an error
 // instead of panicking if CAClockBeatsToBarBeatTime is unavailable at run time.
 func TryCAClockBeatsToBarBeatTime(inCAClock CAClockRef, inBeats CAClockBeats, inSubbeatDivisor uint16, outBarBeatTime *CABarBeatTime) (int32, error) {
-	if _cAClockBeatsToBarBeatTime == nil {
+	if _cAClockBeatsToBarBeatTimeSymbol == 0 {
 		return 0, symbolCallError("CAClockBeatsToBarBeatTime", "10.4", _cAClockBeatsToBarBeatTimeErr)
 	}
-	return _cAClockBeatsToBarBeatTime(inCAClock, inBeats, inSubbeatDivisor, outBarBeatTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if outBarBeatTime != nil {
+		_pinner.Pin(outBarBeatTime)
+	}
+	_args[0] = uintptr(inCAClock)
+	_args[1] = uintptr(math.Float64bits(float64(inBeats)))
+	_args[2] = uintptr(inSubbeatDivisor)
+	_args[3] = uintptr(unsafe.Pointer(outBarBeatTime))
+	_r1, _, _ := appleffi.Call(_cAClockBeatsToBarBeatTimeSymbol, 4, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // CAClockBeatsToBarBeatTime.
@@ -6934,16 +7152,17 @@ func CAClockBeatsToBarBeatTime(inCAClock CAClockRef, inBeats CAClockBeats, inSub
 	return result
 }
 
-var _cAClockDisarm func(inCAClock CAClockRef) int32
+var _cAClockDisarmSymbol uintptr
 var _cAClockDisarmErr error
 
 // TryCAClockDisarm is like [CAClockDisarm] but returns an error
 // instead of panicking if CAClockDisarm is unavailable at run time.
 func TryCAClockDisarm(inCAClock CAClockRef) (int32, error) {
-	if _cAClockDisarm == nil {
+	if _cAClockDisarmSymbol == 0 {
 		return 0, symbolCallError("CAClockDisarm", "10.4", _cAClockDisarmErr)
 	}
-	return _cAClockDisarm(inCAClock), nil
+	_r1 := appleffi.Call1(_cAClockDisarmSymbol, uintptr(inCAClock))
+	return int32(_r1), nil
 }
 
 // CAClockDisarm.
@@ -6962,16 +7181,17 @@ func CAClockDisarm(inCAClock CAClockRef) int32 {
 	return result
 }
 
-var _cAClockDispose func(inCAClock CAClockRef) int32
+var _cAClockDisposeSymbol uintptr
 var _cAClockDisposeErr error
 
 // TryCAClockDispose is like [CAClockDispose] but returns an error
 // instead of panicking if CAClockDispose is unavailable at run time.
 func TryCAClockDispose(inCAClock CAClockRef) (int32, error) {
-	if _cAClockDispose == nil {
+	if _cAClockDisposeSymbol == 0 {
 		return 0, symbolCallError("CAClockDispose", "10.4", _cAClockDisposeErr)
 	}
-	return _cAClockDispose(inCAClock), nil
+	_r1 := appleffi.Call1(_cAClockDisposeSymbol, uintptr(inCAClock))
+	return int32(_r1), nil
 }
 
 // CAClockDispose.
@@ -6990,16 +7210,17 @@ func CAClockDispose(inCAClock CAClockRef) int32 {
 	return result
 }
 
-var _cAClockGetCurrentTempo func(inCAClock CAClockRef, outTempo *CAClockTempo, outTimestamp *CAClockTime) int32
+var _cAClockGetCurrentTempoSymbol uintptr
 var _cAClockGetCurrentTempoErr error
 
 // TryCAClockGetCurrentTempo is like [CAClockGetCurrentTempo] but returns an error
 // instead of panicking if CAClockGetCurrentTempo is unavailable at run time.
 func TryCAClockGetCurrentTempo(inCAClock CAClockRef, outTempo *CAClockTempo, outTimestamp *CAClockTime) (int32, error) {
-	if _cAClockGetCurrentTempo == nil {
+	if _cAClockGetCurrentTempoSymbol == 0 {
 		return 0, symbolCallError("CAClockGetCurrentTempo", "10.4", _cAClockGetCurrentTempoErr)
 	}
-	return _cAClockGetCurrentTempo(inCAClock, outTempo, outTimestamp), nil
+	_r1 := appleffi.Call3(_cAClockGetCurrentTempoSymbol, uintptr(inCAClock), uintptr(unsafe.Pointer(outTempo)), uintptr(unsafe.Pointer(outTimestamp)))
+	return int32(_r1), nil
 }
 
 // CAClockGetCurrentTempo.
@@ -7018,16 +7239,17 @@ func CAClockGetCurrentTempo(inCAClock CAClockRef, outTempo *CAClockTempo, outTim
 	return result
 }
 
-var _cAClockGetCurrentTime func(inCAClock CAClockRef, inTimeFormat CAClockTimeFormat, outTime *CAClockTime) int32
+var _cAClockGetCurrentTimeSymbol uintptr
 var _cAClockGetCurrentTimeErr error
 
 // TryCAClockGetCurrentTime is like [CAClockGetCurrentTime] but returns an error
 // instead of panicking if CAClockGetCurrentTime is unavailable at run time.
 func TryCAClockGetCurrentTime(inCAClock CAClockRef, inTimeFormat CAClockTimeFormat, outTime *CAClockTime) (int32, error) {
-	if _cAClockGetCurrentTime == nil {
+	if _cAClockGetCurrentTimeSymbol == 0 {
 		return 0, symbolCallError("CAClockGetCurrentTime", "10.4", _cAClockGetCurrentTimeErr)
 	}
-	return _cAClockGetCurrentTime(inCAClock, inTimeFormat, outTime), nil
+	_r1 := appleffi.Call3(_cAClockGetCurrentTimeSymbol, uintptr(inCAClock), uintptr(inTimeFormat), uintptr(unsafe.Pointer(outTime)))
+	return int32(_r1), nil
 }
 
 // CAClockGetCurrentTime.
@@ -7046,16 +7268,17 @@ func CAClockGetCurrentTime(inCAClock CAClockRef, inTimeFormat CAClockTimeFormat,
 	return result
 }
 
-var _cAClockGetPlayRate func(inCAClock CAClockRef, outPlayRate *float64) int32
+var _cAClockGetPlayRateSymbol uintptr
 var _cAClockGetPlayRateErr error
 
 // TryCAClockGetPlayRate is like [CAClockGetPlayRate] but returns an error
 // instead of panicking if CAClockGetPlayRate is unavailable at run time.
 func TryCAClockGetPlayRate(inCAClock CAClockRef, outPlayRate *float64) (int32, error) {
-	if _cAClockGetPlayRate == nil {
+	if _cAClockGetPlayRateSymbol == 0 {
 		return 0, symbolCallError("CAClockGetPlayRate", "10.4", _cAClockGetPlayRateErr)
 	}
-	return _cAClockGetPlayRate(inCAClock, outPlayRate), nil
+	_r1 := appleffi.Call2(_cAClockGetPlayRateSymbol, uintptr(inCAClock), uintptr(unsafe.Pointer(outPlayRate)))
+	return int32(_r1), nil
 }
 
 // CAClockGetPlayRate.
@@ -7074,16 +7297,17 @@ func CAClockGetPlayRate(inCAClock CAClockRef, outPlayRate *float64) int32 {
 	return result
 }
 
-var _cAClockGetProperty func(inCAClock CAClockRef, inPropertyID CAClockPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _cAClockGetPropertySymbol uintptr
 var _cAClockGetPropertyErr error
 
 // TryCAClockGetProperty is like [CAClockGetProperty] but returns an error
 // instead of panicking if CAClockGetProperty is unavailable at run time.
 func TryCAClockGetProperty(inCAClock CAClockRef, inPropertyID CAClockPropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _cAClockGetProperty == nil {
+	if _cAClockGetPropertySymbol == 0 {
 		return 0, symbolCallError("CAClockGetProperty", "10.4", _cAClockGetPropertyErr)
 	}
-	return _cAClockGetProperty(inCAClock, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call4(_cAClockGetPropertySymbol, uintptr(inCAClock), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // CAClockGetProperty.
@@ -7102,16 +7326,17 @@ func CAClockGetProperty(inCAClock CAClockRef, inPropertyID CAClockPropertyID, io
 	return result
 }
 
-var _cAClockGetPropertyInfo func(inCAClock CAClockRef, inPropertyID CAClockPropertyID, outSize *uint32, outWritable *bool) int32
+var _cAClockGetPropertyInfoSymbol uintptr
 var _cAClockGetPropertyInfoErr error
 
 // TryCAClockGetPropertyInfo is like [CAClockGetPropertyInfo] but returns an error
 // instead of panicking if CAClockGetPropertyInfo is unavailable at run time.
 func TryCAClockGetPropertyInfo(inCAClock CAClockRef, inPropertyID CAClockPropertyID, outSize *uint32, outWritable *bool) (int32, error) {
-	if _cAClockGetPropertyInfo == nil {
+	if _cAClockGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("CAClockGetPropertyInfo", "10.4", _cAClockGetPropertyInfoErr)
 	}
-	return _cAClockGetPropertyInfo(inCAClock, inPropertyID, outSize, outWritable), nil
+	_r1 := appleffi.Call4(_cAClockGetPropertyInfoSymbol, uintptr(inCAClock), uintptr(inPropertyID), uintptr(unsafe.Pointer(outSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // CAClockGetPropertyInfo.
@@ -7130,16 +7355,17 @@ func CAClockGetPropertyInfo(inCAClock CAClockRef, inPropertyID CAClockPropertyID
 	return result
 }
 
-var _cAClockGetStartTime func(inCAClock CAClockRef, inTimeFormat CAClockTimeFormat, outTime *CAClockTime) int32
+var _cAClockGetStartTimeSymbol uintptr
 var _cAClockGetStartTimeErr error
 
 // TryCAClockGetStartTime is like [CAClockGetStartTime] but returns an error
 // instead of panicking if CAClockGetStartTime is unavailable at run time.
 func TryCAClockGetStartTime(inCAClock CAClockRef, inTimeFormat CAClockTimeFormat, outTime *CAClockTime) (int32, error) {
-	if _cAClockGetStartTime == nil {
+	if _cAClockGetStartTimeSymbol == 0 {
 		return 0, symbolCallError("CAClockGetStartTime", "10.4", _cAClockGetStartTimeErr)
 	}
-	return _cAClockGetStartTime(inCAClock, inTimeFormat, outTime), nil
+	_r1 := appleffi.Call3(_cAClockGetStartTimeSymbol, uintptr(inCAClock), uintptr(inTimeFormat), uintptr(unsafe.Pointer(outTime)))
+	return int32(_r1), nil
 }
 
 // CAClockGetStartTime.
@@ -7187,16 +7413,17 @@ func CAClockNew(inReservedFlags uint32, outCAClock *CAClockRef) int32 {
 	return result
 }
 
-var _cAClockParseMIDI func(inCAClock CAClockRef, inMIDIPacketList *coremidi.MIDIPacketList) int32
+var _cAClockParseMIDISymbol uintptr
 var _cAClockParseMIDIErr error
 
 // TryCAClockParseMIDI is like [CAClockParseMIDI] but returns an error
 // instead of panicking if CAClockParseMIDI is unavailable at run time.
-func TryCAClockParseMIDI(inCAClock CAClockRef, inMIDIPacketList *coremidi.MIDIPacketList) (int32, error) {
-	if _cAClockParseMIDI == nil {
+func TryCAClockParseMIDI(inCAClock CAClockRef, inMIDIPacketList uintptr) (int32, error) {
+	if _cAClockParseMIDISymbol == 0 {
 		return 0, symbolCallError("CAClockParseMIDI", "10.5", _cAClockParseMIDIErr)
 	}
-	return _cAClockParseMIDI(inCAClock, inMIDIPacketList), nil
+	_r1 := appleffi.Call2(_cAClockParseMIDISymbol, uintptr(inCAClock), inMIDIPacketList)
+	return int32(_r1), nil
 }
 
 // CAClockParseMIDI.
@@ -7207,7 +7434,7 @@ func TryCAClockParseMIDI(inCAClock CAClockRef, inMIDIPacketList *coremidi.MIDIPa
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/CAClockParseMIDI(_:_:)
-func CAClockParseMIDI(inCAClock CAClockRef, inMIDIPacketList *coremidi.MIDIPacketList) int32 {
+func CAClockParseMIDI(inCAClock CAClockRef, inMIDIPacketList uintptr) int32 {
 	result, callErr := TryCAClockParseMIDI(inCAClock, inMIDIPacketList)
 	if callErr != nil {
 		panic(callErr)
@@ -7243,16 +7470,17 @@ func CAClockRemoveListener(inCAClock CAClockRef, inListenerProc CAClockListenerP
 	return result
 }
 
-var _cAClockSMPTETimeToSeconds func(inCAClock CAClockRef, inSMPTETime *coreaudiotypes.SMPTETime, outSeconds *CAClockSeconds) int32
+var _cAClockSMPTETimeToSecondsSymbol uintptr
 var _cAClockSMPTETimeToSecondsErr error
 
 // TryCAClockSMPTETimeToSeconds is like [CAClockSMPTETimeToSeconds] but returns an error
 // instead of panicking if CAClockSMPTETimeToSeconds is unavailable at run time.
 func TryCAClockSMPTETimeToSeconds(inCAClock CAClockRef, inSMPTETime *coreaudiotypes.SMPTETime, outSeconds *CAClockSeconds) (int32, error) {
-	if _cAClockSMPTETimeToSeconds == nil {
+	if _cAClockSMPTETimeToSecondsSymbol == 0 {
 		return 0, symbolCallError("CAClockSMPTETimeToSeconds", "10.4", _cAClockSMPTETimeToSecondsErr)
 	}
-	return _cAClockSMPTETimeToSeconds(inCAClock, inSMPTETime, outSeconds), nil
+	_r1 := appleffi.Call3(_cAClockSMPTETimeToSecondsSymbol, uintptr(inCAClock), uintptr(unsafe.Pointer(inSMPTETime)), uintptr(unsafe.Pointer(outSeconds)))
+	return int32(_r1), nil
 }
 
 // CAClockSMPTETimeToSeconds.
@@ -7271,16 +7499,27 @@ func CAClockSMPTETimeToSeconds(inCAClock CAClockRef, inSMPTETime *coreaudiotypes
 	return result
 }
 
-var _cAClockSecondsToSMPTETime func(inCAClock CAClockRef, inSeconds CAClockSeconds, inSubframeDivisor uint16, outSMPTETime *coreaudiotypes.SMPTETime) int32
+var _cAClockSecondsToSMPTETimeSymbol uintptr
 var _cAClockSecondsToSMPTETimeErr error
 
 // TryCAClockSecondsToSMPTETime is like [CAClockSecondsToSMPTETime] but returns an error
 // instead of panicking if CAClockSecondsToSMPTETime is unavailable at run time.
 func TryCAClockSecondsToSMPTETime(inCAClock CAClockRef, inSeconds CAClockSeconds, inSubframeDivisor uint16, outSMPTETime *coreaudiotypes.SMPTETime) (int32, error) {
-	if _cAClockSecondsToSMPTETime == nil {
+	if _cAClockSecondsToSMPTETimeSymbol == 0 {
 		return 0, symbolCallError("CAClockSecondsToSMPTETime", "10.4", _cAClockSecondsToSMPTETimeErr)
 	}
-	return _cAClockSecondsToSMPTETime(inCAClock, inSeconds, inSubframeDivisor, outSMPTETime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if outSMPTETime != nil {
+		_pinner.Pin(outSMPTETime)
+	}
+	_args[0] = uintptr(inCAClock)
+	_args[1] = uintptr(math.Float64bits(float64(inSeconds)))
+	_args[2] = uintptr(inSubframeDivisor)
+	_args[3] = uintptr(unsafe.Pointer(outSMPTETime))
+	_r1, _, _ := appleffi.Call(_cAClockSecondsToSMPTETimeSymbol, 4, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // CAClockSecondsToSMPTETime.
@@ -7299,16 +7538,26 @@ func CAClockSecondsToSMPTETime(inCAClock CAClockRef, inSeconds CAClockSeconds, i
 	return result
 }
 
-var _cAClockSetCurrentTempo func(inCAClock CAClockRef, inTempo CAClockTempo, inTimestamp *CAClockTime) int32
+var _cAClockSetCurrentTempoSymbol uintptr
 var _cAClockSetCurrentTempoErr error
 
 // TryCAClockSetCurrentTempo is like [CAClockSetCurrentTempo] but returns an error
 // instead of panicking if CAClockSetCurrentTempo is unavailable at run time.
 func TryCAClockSetCurrentTempo(inCAClock CAClockRef, inTempo CAClockTempo, inTimestamp *CAClockTime) (int32, error) {
-	if _cAClockSetCurrentTempo == nil {
+	if _cAClockSetCurrentTempoSymbol == 0 {
 		return 0, symbolCallError("CAClockSetCurrentTempo", "10.4", _cAClockSetCurrentTempoErr)
 	}
-	return _cAClockSetCurrentTempo(inCAClock, inTempo, inTimestamp), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inTimestamp != nil {
+		_pinner.Pin(inTimestamp)
+	}
+	_args[0] = uintptr(inCAClock)
+	_args[1] = uintptr(math.Float64bits(float64(inTempo)))
+	_args[2] = uintptr(unsafe.Pointer(inTimestamp))
+	_r1, _, _ := appleffi.Call(_cAClockSetCurrentTempoSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // CAClockSetCurrentTempo.
@@ -7327,16 +7576,17 @@ func CAClockSetCurrentTempo(inCAClock CAClockRef, inTempo CAClockTempo, inTimest
 	return result
 }
 
-var _cAClockSetCurrentTime func(inCAClock CAClockRef, inTime *CAClockTime) int32
+var _cAClockSetCurrentTimeSymbol uintptr
 var _cAClockSetCurrentTimeErr error
 
 // TryCAClockSetCurrentTime is like [CAClockSetCurrentTime] but returns an error
 // instead of panicking if CAClockSetCurrentTime is unavailable at run time.
 func TryCAClockSetCurrentTime(inCAClock CAClockRef, inTime *CAClockTime) (int32, error) {
-	if _cAClockSetCurrentTime == nil {
+	if _cAClockSetCurrentTimeSymbol == 0 {
 		return 0, symbolCallError("CAClockSetCurrentTime", "10.4", _cAClockSetCurrentTimeErr)
 	}
-	return _cAClockSetCurrentTime(inCAClock, inTime), nil
+	_r1 := appleffi.Call2(_cAClockSetCurrentTimeSymbol, uintptr(inCAClock), uintptr(unsafe.Pointer(inTime)))
+	return int32(_r1), nil
 }
 
 // CAClockSetCurrentTime.
@@ -7355,16 +7605,20 @@ func CAClockSetCurrentTime(inCAClock CAClockRef, inTime *CAClockTime) int32 {
 	return result
 }
 
-var _cAClockSetPlayRate func(inCAClock CAClockRef, inPlayRate float64) int32
+var _cAClockSetPlayRateSymbol uintptr
 var _cAClockSetPlayRateErr error
 
 // TryCAClockSetPlayRate is like [CAClockSetPlayRate] but returns an error
 // instead of panicking if CAClockSetPlayRate is unavailable at run time.
 func TryCAClockSetPlayRate(inCAClock CAClockRef, inPlayRate float64) (int32, error) {
-	if _cAClockSetPlayRate == nil {
+	if _cAClockSetPlayRateSymbol == 0 {
 		return 0, symbolCallError("CAClockSetPlayRate", "10.4", _cAClockSetPlayRateErr)
 	}
-	return _cAClockSetPlayRate(inCAClock, inPlayRate), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inCAClock)
+	_args[1] = uintptr(math.Float64bits(inPlayRate))
+	_r1, _, _ := appleffi.Call(_cAClockSetPlayRateSymbol, 2, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // CAClockSetPlayRate.
@@ -7383,16 +7637,17 @@ func CAClockSetPlayRate(inCAClock CAClockRef, inPlayRate float64) int32 {
 	return result
 }
 
-var _cAClockSetProperty func(inCAClock CAClockRef, inPropertyID CAClockPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _cAClockSetPropertySymbol uintptr
 var _cAClockSetPropertyErr error
 
 // TryCAClockSetProperty is like [CAClockSetProperty] but returns an error
 // instead of panicking if CAClockSetProperty is unavailable at run time.
 func TryCAClockSetProperty(inCAClock CAClockRef, inPropertyID CAClockPropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _cAClockSetProperty == nil {
+	if _cAClockSetPropertySymbol == 0 {
 		return 0, symbolCallError("CAClockSetProperty", "10.4", _cAClockSetPropertyErr)
 	}
-	return _cAClockSetProperty(inCAClock, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call4(_cAClockSetPropertySymbol, uintptr(inCAClock), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // CAClockSetProperty.
@@ -7411,16 +7666,17 @@ func CAClockSetProperty(inCAClock CAClockRef, inPropertyID CAClockPropertyID, in
 	return result
 }
 
-var _cAClockStart func(inCAClock CAClockRef) int32
+var _cAClockStartSymbol uintptr
 var _cAClockStartErr error
 
 // TryCAClockStart is like [CAClockStart] but returns an error
 // instead of panicking if CAClockStart is unavailable at run time.
 func TryCAClockStart(inCAClock CAClockRef) (int32, error) {
-	if _cAClockStart == nil {
+	if _cAClockStartSymbol == 0 {
 		return 0, symbolCallError("CAClockStart", "10.4", _cAClockStartErr)
 	}
-	return _cAClockStart(inCAClock), nil
+	_r1 := appleffi.Call1(_cAClockStartSymbol, uintptr(inCAClock))
+	return int32(_r1), nil
 }
 
 // CAClockStart.
@@ -7439,16 +7695,17 @@ func CAClockStart(inCAClock CAClockRef) int32 {
 	return result
 }
 
-var _cAClockStop func(inCAClock CAClockRef) int32
+var _cAClockStopSymbol uintptr
 var _cAClockStopErr error
 
 // TryCAClockStop is like [CAClockStop] but returns an error
 // instead of panicking if CAClockStop is unavailable at run time.
 func TryCAClockStop(inCAClock CAClockRef) (int32, error) {
-	if _cAClockStop == nil {
+	if _cAClockStopSymbol == 0 {
 		return 0, symbolCallError("CAClockStop", "10.4", _cAClockStopErr)
 	}
-	return _cAClockStop(inCAClock), nil
+	_r1 := appleffi.Call1(_cAClockStopSymbol, uintptr(inCAClock))
+	return int32(_r1), nil
 }
 
 // CAClockStop.
@@ -7467,16 +7724,17 @@ func CAClockStop(inCAClock CAClockRef) int32 {
 	return result
 }
 
-var _cAClockTranslateTime func(inCAClock CAClockRef, inTime *CAClockTime, inOutputTimeFormat CAClockTimeFormat, outTime *CAClockTime) int32
+var _cAClockTranslateTimeSymbol uintptr
 var _cAClockTranslateTimeErr error
 
 // TryCAClockTranslateTime is like [CAClockTranslateTime] but returns an error
 // instead of panicking if CAClockTranslateTime is unavailable at run time.
 func TryCAClockTranslateTime(inCAClock CAClockRef, inTime *CAClockTime, inOutputTimeFormat CAClockTimeFormat, outTime *CAClockTime) (int32, error) {
-	if _cAClockTranslateTime == nil {
+	if _cAClockTranslateTimeSymbol == 0 {
 		return 0, symbolCallError("CAClockTranslateTime", "10.4", _cAClockTranslateTimeErr)
 	}
-	return _cAClockTranslateTime(inCAClock, inTime, inOutputTimeFormat, outTime), nil
+	_r1 := appleffi.Call4(_cAClockTranslateTimeSymbol, uintptr(inCAClock), uintptr(unsafe.Pointer(inTime)), uintptr(inOutputTimeFormat), uintptr(unsafe.Pointer(outTime)))
+	return int32(_r1), nil
 }
 
 // CAClockTranslateTime.
@@ -7607,16 +7865,17 @@ func CopyNameFromSoundBank(inURL corefoundation.CFURLRef, outName *corefoundatio
 	return result
 }
 
-var _disposeAUGraph func(inGraph AUGraph) int32
+var _disposeAUGraphSymbol uintptr
 var _disposeAUGraphErr error
 
 // TryDisposeAUGraph is like [DisposeAUGraph] but returns an error
 // instead of panicking if DisposeAUGraph is unavailable at run time.
 func TryDisposeAUGraph(inGraph AUGraph) (int32, error) {
-	if _disposeAUGraph == nil {
+	if _disposeAUGraphSymbol == 0 {
 		return 0, symbolCallError("DisposeAUGraph", "10.0", _disposeAUGraphErr)
 	}
-	return _disposeAUGraph(inGraph), nil
+	_r1 := appleffi.Call1(_disposeAUGraphSymbol, uintptr(inGraph))
+	return int32(_r1), nil
 }
 
 // DisposeAUGraph disposes of an audio processing graph.
@@ -7637,16 +7896,17 @@ func DisposeAUGraph(inGraph AUGraph) int32 {
 	return result
 }
 
-var _disposeMusicEventIterator func(inIterator MusicEventIterator) int32
+var _disposeMusicEventIteratorSymbol uintptr
 var _disposeMusicEventIteratorErr error
 
 // TryDisposeMusicEventIterator is like [DisposeMusicEventIterator] but returns an error
 // instead of panicking if DisposeMusicEventIterator is unavailable at run time.
 func TryDisposeMusicEventIterator(inIterator MusicEventIterator) (int32, error) {
-	if _disposeMusicEventIterator == nil {
+	if _disposeMusicEventIteratorSymbol == 0 {
 		return 0, symbolCallError("DisposeMusicEventIterator", "10.0", _disposeMusicEventIteratorErr)
 	}
-	return _disposeMusicEventIterator(inIterator), nil
+	_r1 := appleffi.Call1(_disposeMusicEventIteratorSymbol, uintptr(inIterator))
+	return int32(_r1), nil
 }
 
 // DisposeMusicEventIterator disposes of a music event iterator.
@@ -7665,16 +7925,17 @@ func DisposeMusicEventIterator(inIterator MusicEventIterator) int32 {
 	return result
 }
 
-var _disposeMusicPlayer func(inPlayer MusicPlayer) int32
+var _disposeMusicPlayerSymbol uintptr
 var _disposeMusicPlayerErr error
 
 // TryDisposeMusicPlayer is like [DisposeMusicPlayer] but returns an error
 // instead of panicking if DisposeMusicPlayer is unavailable at run time.
 func TryDisposeMusicPlayer(inPlayer MusicPlayer) (int32, error) {
-	if _disposeMusicPlayer == nil {
+	if _disposeMusicPlayerSymbol == 0 {
 		return 0, symbolCallError("DisposeMusicPlayer", "10.0", _disposeMusicPlayerErr)
 	}
-	return _disposeMusicPlayer(inPlayer), nil
+	_r1 := appleffi.Call1(_disposeMusicPlayerSymbol, uintptr(inPlayer))
+	return int32(_r1), nil
 }
 
 // DisposeMusicPlayer disposes of a music player.
@@ -7693,16 +7954,17 @@ func DisposeMusicPlayer(inPlayer MusicPlayer) int32 {
 	return result
 }
 
-var _disposeMusicSequence func(inSequence MusicSequence) int32
+var _disposeMusicSequenceSymbol uintptr
 var _disposeMusicSequenceErr error
 
 // TryDisposeMusicSequence is like [DisposeMusicSequence] but returns an error
 // instead of panicking if DisposeMusicSequence is unavailable at run time.
 func TryDisposeMusicSequence(inSequence MusicSequence) (int32, error) {
-	if _disposeMusicSequence == nil {
+	if _disposeMusicSequenceSymbol == 0 {
 		return 0, symbolCallError("DisposeMusicSequence", "10.0", _disposeMusicSequenceErr)
 	}
-	return _disposeMusicSequence(inSequence), nil
+	_r1 := appleffi.Call1(_disposeMusicSequenceSymbol, uintptr(inSequence))
+	return int32(_r1), nil
 }
 
 // DisposeMusicSequence disposes of a music sequence.
@@ -7726,11 +7988,11 @@ var _extAudioFileCreateNewErr error
 
 // TryExtAudioFileCreateNew is like [ExtAudioFileCreateNew] but returns an error
 // instead of panicking if ExtAudioFileCreateNew is unavailable at run time.
-func TryExtAudioFileCreateNew(inParentDir *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) (int32, error) {
+func TryExtAudioFileCreateNew(inParentDir uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) (int32, error) {
 	if _extAudioFileCreateNewSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileCreateNew", "10.4", _extAudioFileCreateNewErr)
 	}
-	_r1 := appleffi.Call6(_extAudioFileCreateNewSymbol, uintptr(unsafe.Pointer(inParentDir)), uintptr(inFileName), uintptr(inFileType), uintptr(unsafe.Pointer(inStreamDesc)), uintptr(unsafe.Pointer(inChannelLayout)), uintptr(unsafe.Pointer(outExtAudioFile)))
+	_r1 := appleffi.Call6(_extAudioFileCreateNewSymbol, inParentDir, uintptr(inFileName), uintptr(inFileType), uintptr(unsafe.Pointer(inStreamDesc)), uintptr(unsafe.Pointer(inChannelLayout)), uintptr(unsafe.Pointer(outExtAudioFile)))
 	return int32(_r1), nil
 }
 
@@ -7744,7 +8006,7 @@ func TryExtAudioFileCreateNew(inParentDir *coreservices.FSRef, inFileName corefo
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileCreateNew
-func ExtAudioFileCreateNew(inParentDir *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) int32 {
+func ExtAudioFileCreateNew(inParentDir uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) int32 {
 	result, callErr := TryExtAudioFileCreateNew(inParentDir, inFileName, inFileType, inStreamDesc, inChannelLayout, outExtAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -7781,16 +8043,17 @@ func ExtAudioFileCreateWithURL(inURL corefoundation.CFURLRef, inFileType AudioFi
 	return result
 }
 
-var _extAudioFileDispose func(inExtAudioFile ExtAudioFileRef) int32
+var _extAudioFileDisposeSymbol uintptr
 var _extAudioFileDisposeErr error
 
 // TryExtAudioFileDispose is like [ExtAudioFileDispose] but returns an error
 // instead of panicking if ExtAudioFileDispose is unavailable at run time.
 func TryExtAudioFileDispose(inExtAudioFile ExtAudioFileRef) (int32, error) {
-	if _extAudioFileDispose == nil {
+	if _extAudioFileDisposeSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileDispose", "10.4", _extAudioFileDisposeErr)
 	}
-	return _extAudioFileDispose(inExtAudioFile), nil
+	_r1 := appleffi.Call1(_extAudioFileDisposeSymbol, uintptr(inExtAudioFile))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileDispose disposes of an extended audio file object and closes the associated file.
@@ -7809,16 +8072,17 @@ func ExtAudioFileDispose(inExtAudioFile ExtAudioFileRef) int32 {
 	return result
 }
 
-var _extAudioFileGetProperty func(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAudioFilePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) int32
+var _extAudioFileGetPropertySymbol uintptr
 var _extAudioFileGetPropertyErr error
 
 // TryExtAudioFileGetProperty is like [ExtAudioFileGetProperty] but returns an error
 // instead of panicking if ExtAudioFileGetProperty is unavailable at run time.
 func TryExtAudioFileGetProperty(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAudioFilePropertyID, ioPropertyDataSize *uint32, outPropertyData unsafe.Pointer) (int32, error) {
-	if _extAudioFileGetProperty == nil {
+	if _extAudioFileGetPropertySymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileGetProperty", "10.4", _extAudioFileGetPropertyErr)
 	}
-	return _extAudioFileGetProperty(inExtAudioFile, inPropertyID, ioPropertyDataSize, outPropertyData), nil
+	_r1 := appleffi.Call4(_extAudioFileGetPropertySymbol, uintptr(inExtAudioFile), uintptr(inPropertyID), uintptr(unsafe.Pointer(ioPropertyDataSize)), uintptr(outPropertyData))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileGetProperty gets a property value from an extended audio file object.
@@ -7837,16 +8101,17 @@ func ExtAudioFileGetProperty(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAud
 	return result
 }
 
-var _extAudioFileGetPropertyInfo func(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAudioFilePropertyID, outSize *uint32, outWritable *bool) int32
+var _extAudioFileGetPropertyInfoSymbol uintptr
 var _extAudioFileGetPropertyInfoErr error
 
 // TryExtAudioFileGetPropertyInfo is like [ExtAudioFileGetPropertyInfo] but returns an error
 // instead of panicking if ExtAudioFileGetPropertyInfo is unavailable at run time.
 func TryExtAudioFileGetPropertyInfo(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAudioFilePropertyID, outSize *uint32, outWritable *bool) (int32, error) {
-	if _extAudioFileGetPropertyInfo == nil {
+	if _extAudioFileGetPropertyInfoSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileGetPropertyInfo", "10.4", _extAudioFileGetPropertyInfoErr)
 	}
-	return _extAudioFileGetPropertyInfo(inExtAudioFile, inPropertyID, outSize, outWritable), nil
+	_r1 := appleffi.Call4(_extAudioFileGetPropertyInfoSymbol, uintptr(inExtAudioFile), uintptr(inPropertyID), uintptr(unsafe.Pointer(outSize)), uintptr(unsafe.Pointer(outWritable)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileGetPropertyInfo gets information about an extended audio file object property.
@@ -7870,11 +8135,11 @@ var _extAudioFileOpenErr error
 
 // TryExtAudioFileOpen is like [ExtAudioFileOpen] but returns an error
 // instead of panicking if ExtAudioFileOpen is unavailable at run time.
-func TryExtAudioFileOpen(inFSRef *coreservices.FSRef, outExtAudioFile *ExtAudioFileRef) (int32, error) {
+func TryExtAudioFileOpen(inFSRef uintptr, outExtAudioFile *ExtAudioFileRef) (int32, error) {
 	if _extAudioFileOpenSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileOpen", "10.4", _extAudioFileOpenErr)
 	}
-	_r1 := appleffi.Call2(_extAudioFileOpenSymbol, uintptr(unsafe.Pointer(inFSRef)), uintptr(unsafe.Pointer(outExtAudioFile)))
+	_r1 := appleffi.Call2(_extAudioFileOpenSymbol, inFSRef, uintptr(unsafe.Pointer(outExtAudioFile)))
 	return int32(_r1), nil
 }
 
@@ -7888,7 +8153,7 @@ func TryExtAudioFileOpen(inFSRef *coreservices.FSRef, outExtAudioFile *ExtAudioF
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileOpen
-func ExtAudioFileOpen(inFSRef *coreservices.FSRef, outExtAudioFile *ExtAudioFileRef) int32 {
+func ExtAudioFileOpen(inFSRef uintptr, outExtAudioFile *ExtAudioFileRef) int32 {
 	result, callErr := TryExtAudioFileOpen(inFSRef, outExtAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -7925,16 +8190,17 @@ func ExtAudioFileOpenURL(inURL corefoundation.CFURLRef, outExtAudioFile *ExtAudi
 	return result
 }
 
-var _extAudioFileRead func(inExtAudioFile ExtAudioFileRef, ioNumberFrames *uint32, ioData *coreaudiotypes.AudioBufferList) int32
+var _extAudioFileReadSymbol uintptr
 var _extAudioFileReadErr error
 
 // TryExtAudioFileRead is like [ExtAudioFileRead] but returns an error
 // instead of panicking if ExtAudioFileRead is unavailable at run time.
 func TryExtAudioFileRead(inExtAudioFile ExtAudioFileRef, ioNumberFrames *uint32, ioData *coreaudiotypes.AudioBufferList) (int32, error) {
-	if _extAudioFileRead == nil {
+	if _extAudioFileReadSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileRead", "10.4", _extAudioFileReadErr)
 	}
-	return _extAudioFileRead(inExtAudioFile, ioNumberFrames, ioData), nil
+	_r1 := appleffi.Call3(_extAudioFileReadSymbol, uintptr(inExtAudioFile), uintptr(unsafe.Pointer(ioNumberFrames)), uintptr(unsafe.Pointer(ioData)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileRead performs a synchronous, sequential read operation on an audio file.
@@ -7953,16 +8219,17 @@ func ExtAudioFileRead(inExtAudioFile ExtAudioFileRef, ioNumberFrames *uint32, io
 	return result
 }
 
-var _extAudioFileSeek func(inExtAudioFile ExtAudioFileRef, inFrameOffset int64) int32
+var _extAudioFileSeekSymbol uintptr
 var _extAudioFileSeekErr error
 
 // TryExtAudioFileSeek is like [ExtAudioFileSeek] but returns an error
 // instead of panicking if ExtAudioFileSeek is unavailable at run time.
 func TryExtAudioFileSeek(inExtAudioFile ExtAudioFileRef, inFrameOffset int64) (int32, error) {
-	if _extAudioFileSeek == nil {
+	if _extAudioFileSeekSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileSeek", "10.4", _extAudioFileSeekErr)
 	}
-	return _extAudioFileSeek(inExtAudioFile, inFrameOffset), nil
+	_r1 := appleffi.Call2(_extAudioFileSeekSymbol, uintptr(inExtAudioFile), uintptr(inFrameOffset))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileSeek seeks to a specified frame in a file.
@@ -7981,16 +8248,17 @@ func ExtAudioFileSeek(inExtAudioFile ExtAudioFileRef, inFrameOffset int64) int32
 	return result
 }
 
-var _extAudioFileSetProperty func(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAudioFilePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) int32
+var _extAudioFileSetPropertySymbol uintptr
 var _extAudioFileSetPropertyErr error
 
 // TryExtAudioFileSetProperty is like [ExtAudioFileSetProperty] but returns an error
 // instead of panicking if ExtAudioFileSetProperty is unavailable at run time.
 func TryExtAudioFileSetProperty(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAudioFilePropertyID, inPropertyDataSize uint32, inPropertyData unsafe.Pointer) (int32, error) {
-	if _extAudioFileSetProperty == nil {
+	if _extAudioFileSetPropertySymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileSetProperty", "10.4", _extAudioFileSetPropertyErr)
 	}
-	return _extAudioFileSetProperty(inExtAudioFile, inPropertyID, inPropertyDataSize, inPropertyData), nil
+	_r1 := appleffi.Call4(_extAudioFileSetPropertySymbol, uintptr(inExtAudioFile), uintptr(inPropertyID), uintptr(inPropertyDataSize), uintptr(inPropertyData))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileSetProperty sets a property value for an extended audio file object.
@@ -8009,16 +8277,17 @@ func ExtAudioFileSetProperty(inExtAudioFile ExtAudioFileRef, inPropertyID ExtAud
 	return result
 }
 
-var _extAudioFileTell func(inExtAudioFile ExtAudioFileRef, outFrameOffset *int64) int32
+var _extAudioFileTellSymbol uintptr
 var _extAudioFileTellErr error
 
 // TryExtAudioFileTell is like [ExtAudioFileTell] but returns an error
 // instead of panicking if ExtAudioFileTell is unavailable at run time.
 func TryExtAudioFileTell(inExtAudioFile ExtAudioFileRef, outFrameOffset *int64) (int32, error) {
-	if _extAudioFileTell == nil {
+	if _extAudioFileTellSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileTell", "10.4", _extAudioFileTellErr)
 	}
-	return _extAudioFileTell(inExtAudioFile, outFrameOffset), nil
+	_r1 := appleffi.Call2(_extAudioFileTellSymbol, uintptr(inExtAudioFile), uintptr(unsafe.Pointer(outFrameOffset)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileTell gets an audio file’s read/write position.
@@ -8037,16 +8306,17 @@ func ExtAudioFileTell(inExtAudioFile ExtAudioFileRef, outFrameOffset *int64) int
 	return result
 }
 
-var _extAudioFileWrapAudioFileID func(inFileID AudioFileID, inForWriting bool, outExtAudioFile *ExtAudioFileRef) int32
+var _extAudioFileWrapAudioFileIDSymbol uintptr
 var _extAudioFileWrapAudioFileIDErr error
 
 // TryExtAudioFileWrapAudioFileID is like [ExtAudioFileWrapAudioFileID] but returns an error
 // instead of panicking if ExtAudioFileWrapAudioFileID is unavailable at run time.
 func TryExtAudioFileWrapAudioFileID(inFileID AudioFileID, inForWriting bool, outExtAudioFile *ExtAudioFileRef) (int32, error) {
-	if _extAudioFileWrapAudioFileID == nil {
+	if _extAudioFileWrapAudioFileIDSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileWrapAudioFileID", "10.4", _extAudioFileWrapAudioFileIDErr)
 	}
-	return _extAudioFileWrapAudioFileID(inFileID, inForWriting, outExtAudioFile), nil
+	_r1 := appleffi.Call3(_extAudioFileWrapAudioFileIDSymbol, uintptr(inFileID), ffiBoolToUintptr(inForWriting), uintptr(unsafe.Pointer(outExtAudioFile)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileWrapAudioFileID wraps an audio file object in an extended audio file object.
@@ -8065,16 +8335,17 @@ func ExtAudioFileWrapAudioFileID(inFileID AudioFileID, inForWriting bool, outExt
 	return result
 }
 
-var _extAudioFileWrite func(inExtAudioFile ExtAudioFileRef, inNumberFrames uint32, ioData *coreaudiotypes.AudioBufferList) int32
+var _extAudioFileWriteSymbol uintptr
 var _extAudioFileWriteErr error
 
 // TryExtAudioFileWrite is like [ExtAudioFileWrite] but returns an error
 // instead of panicking if ExtAudioFileWrite is unavailable at run time.
 func TryExtAudioFileWrite(inExtAudioFile ExtAudioFileRef, inNumberFrames uint32, ioData *coreaudiotypes.AudioBufferList) (int32, error) {
-	if _extAudioFileWrite == nil {
+	if _extAudioFileWriteSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileWrite", "10.4", _extAudioFileWriteErr)
 	}
-	return _extAudioFileWrite(inExtAudioFile, inNumberFrames, ioData), nil
+	_r1 := appleffi.Call3(_extAudioFileWriteSymbol, uintptr(inExtAudioFile), uintptr(inNumberFrames), uintptr(unsafe.Pointer(ioData)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileWrite performs a synchronous, sequential write operation on an audio file.
@@ -8093,16 +8364,17 @@ func ExtAudioFileWrite(inExtAudioFile ExtAudioFileRef, inNumberFrames uint32, io
 	return result
 }
 
-var _extAudioFileWriteAsync func(inExtAudioFile ExtAudioFileRef, inNumberFrames uint32, ioData *coreaudiotypes.AudioBufferList) int32
+var _extAudioFileWriteAsyncSymbol uintptr
 var _extAudioFileWriteAsyncErr error
 
 // TryExtAudioFileWriteAsync is like [ExtAudioFileWriteAsync] but returns an error
 // instead of panicking if ExtAudioFileWriteAsync is unavailable at run time.
 func TryExtAudioFileWriteAsync(inExtAudioFile ExtAudioFileRef, inNumberFrames uint32, ioData *coreaudiotypes.AudioBufferList) (int32, error) {
-	if _extAudioFileWriteAsync == nil {
+	if _extAudioFileWriteAsyncSymbol == 0 {
 		return 0, symbolCallError("ExtAudioFileWriteAsync", "10.4", _extAudioFileWriteAsyncErr)
 	}
-	return _extAudioFileWriteAsync(inExtAudioFile, inNumberFrames, ioData), nil
+	_r1 := appleffi.Call3(_extAudioFileWriteAsyncSymbol, uintptr(inExtAudioFile), uintptr(inNumberFrames), uintptr(unsafe.Pointer(ioData)))
+	return int32(_r1), nil
 }
 
 // ExtAudioFileWriteAsync perform an asynchronous, sequential write operation on an audio file.
@@ -8126,11 +8398,11 @@ var _getNameFromSoundBankErr error
 
 // TryGetNameFromSoundBank is like [GetNameFromSoundBank] but returns an error
 // instead of panicking if GetNameFromSoundBank is unavailable at run time.
-func TryGetNameFromSoundBank(inSoundBankRef *coreservices.FSRef, outName *corefoundation.CFStringRef) (int32, error) {
+func TryGetNameFromSoundBank(inSoundBankRef uintptr, outName *corefoundation.CFStringRef) (int32, error) {
 	if _getNameFromSoundBankSymbol == 0 {
 		return 0, symbolCallError("GetNameFromSoundBank", "10.2", _getNameFromSoundBankErr)
 	}
-	_r1 := appleffi.Call2(_getNameFromSoundBankSymbol, uintptr(unsafe.Pointer(inSoundBankRef)), uintptr(unsafe.Pointer(outName)))
+	_r1 := appleffi.Call2(_getNameFromSoundBankSymbol, inSoundBankRef, uintptr(unsafe.Pointer(outName)))
 	return int32(_r1), nil
 }
 
@@ -8144,7 +8416,7 @@ func TryGetNameFromSoundBank(inSoundBankRef *coreservices.FSRef, outName *corefo
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/GetNameFromSoundBank
-func GetNameFromSoundBank(inSoundBankRef *coreservices.FSRef, outName *corefoundation.CFStringRef) int32 {
+func GetNameFromSoundBank(inSoundBankRef uintptr, outName *corefoundation.CFStringRef) int32 {
 	result, callErr := TryGetNameFromSoundBank(inSoundBankRef, outName)
 	if callErr != nil {
 		panic(callErr)
@@ -8152,16 +8424,17 @@ func GetNameFromSoundBank(inSoundBankRef *coreservices.FSRef, outName *corefound
 	return result
 }
 
-var _musicDeviceMIDIEvent func(inUnit MusicDeviceComponent, inStatus uint32, inData1 uint32, inData2 uint32, inOffsetSampleFrame uint32) int32
+var _musicDeviceMIDIEventSymbol uintptr
 var _musicDeviceMIDIEventErr error
 
 // TryMusicDeviceMIDIEvent is like [MusicDeviceMIDIEvent] but returns an error
 // instead of panicking if MusicDeviceMIDIEvent is unavailable at run time.
 func TryMusicDeviceMIDIEvent(inUnit MusicDeviceComponent, inStatus uint32, inData1 uint32, inData2 uint32, inOffsetSampleFrame uint32) (int32, error) {
-	if _musicDeviceMIDIEvent == nil {
+	if _musicDeviceMIDIEventSymbol == 0 {
 		return 0, symbolCallError("MusicDeviceMIDIEvent", "10.0", _musicDeviceMIDIEventErr)
 	}
-	return _musicDeviceMIDIEvent(inUnit, inStatus, inData1, inData2, inOffsetSampleFrame), nil
+	_r1 := appleffi.Call5(_musicDeviceMIDIEventSymbol, uintptr(inUnit), uintptr(inStatus), uintptr(inData1), uintptr(inData2), uintptr(inOffsetSampleFrame))
+	return int32(_r1), nil
 }
 
 // MusicDeviceMIDIEvent.
@@ -8180,16 +8453,17 @@ func MusicDeviceMIDIEvent(inUnit MusicDeviceComponent, inStatus uint32, inData1 
 	return result
 }
 
-var _musicDeviceMIDIEventList func(inUnit MusicDeviceComponent, inOffsetSampleFrame uint32, evtList *coremidi.MIDIEventList) int32
+var _musicDeviceMIDIEventListSymbol uintptr
 var _musicDeviceMIDIEventListErr error
 
 // TryMusicDeviceMIDIEventList is like [MusicDeviceMIDIEventList] but returns an error
 // instead of panicking if MusicDeviceMIDIEventList is unavailable at run time.
-func TryMusicDeviceMIDIEventList(inUnit MusicDeviceComponent, inOffsetSampleFrame uint32, evtList *coremidi.MIDIEventList) (int32, error) {
-	if _musicDeviceMIDIEventList == nil {
+func TryMusicDeviceMIDIEventList(inUnit MusicDeviceComponent, inOffsetSampleFrame uint32, evtList uintptr) (int32, error) {
+	if _musicDeviceMIDIEventListSymbol == 0 {
 		return 0, symbolCallError("MusicDeviceMIDIEventList", "12.0", _musicDeviceMIDIEventListErr)
 	}
-	return _musicDeviceMIDIEventList(inUnit, inOffsetSampleFrame, evtList), nil
+	_r1 := appleffi.Call3(_musicDeviceMIDIEventListSymbol, uintptr(inUnit), uintptr(inOffsetSampleFrame), evtList)
+	return int32(_r1), nil
 }
 
 // MusicDeviceMIDIEventList.
@@ -8200,7 +8474,7 @@ func TryMusicDeviceMIDIEventList(inUnit MusicDeviceComponent, inOffsetSampleFram
 // Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceMIDIEventList(_:_:_:)
-func MusicDeviceMIDIEventList(inUnit MusicDeviceComponent, inOffsetSampleFrame uint32, evtList *coremidi.MIDIEventList) int32 {
+func MusicDeviceMIDIEventList(inUnit MusicDeviceComponent, inOffsetSampleFrame uint32, evtList uintptr) int32 {
 	result, callErr := TryMusicDeviceMIDIEventList(inUnit, inOffsetSampleFrame, evtList)
 	if callErr != nil {
 		panic(callErr)
@@ -8208,16 +8482,17 @@ func MusicDeviceMIDIEventList(inUnit MusicDeviceComponent, inOffsetSampleFrame u
 	return result
 }
 
-var _musicDevicePrepareInstrument func(inUnit MusicDeviceComponent, inInstrument MusicDeviceInstrumentID) int32
+var _musicDevicePrepareInstrumentSymbol uintptr
 var _musicDevicePrepareInstrumentErr error
 
 // TryMusicDevicePrepareInstrument is like [MusicDevicePrepareInstrument] but returns an error
 // instead of panicking if MusicDevicePrepareInstrument is unavailable at run time.
 func TryMusicDevicePrepareInstrument(inUnit MusicDeviceComponent, inInstrument MusicDeviceInstrumentID) (int32, error) {
-	if _musicDevicePrepareInstrument == nil {
+	if _musicDevicePrepareInstrumentSymbol == 0 {
 		return 0, symbolCallError("MusicDevicePrepareInstrument", "10.0", _musicDevicePrepareInstrumentErr)
 	}
-	return _musicDevicePrepareInstrument(inUnit, inInstrument), nil
+	_r1 := appleffi.Call2(_musicDevicePrepareInstrumentSymbol, uintptr(inUnit), uintptr(inInstrument))
+	return int32(_r1), nil
 }
 
 // MusicDevicePrepareInstrument.
@@ -8238,16 +8513,17 @@ func MusicDevicePrepareInstrument(inUnit MusicDeviceComponent, inInstrument Musi
 	return result
 }
 
-var _musicDeviceReleaseInstrument func(inUnit MusicDeviceComponent, inInstrument MusicDeviceInstrumentID) int32
+var _musicDeviceReleaseInstrumentSymbol uintptr
 var _musicDeviceReleaseInstrumentErr error
 
 // TryMusicDeviceReleaseInstrument is like [MusicDeviceReleaseInstrument] but returns an error
 // instead of panicking if MusicDeviceReleaseInstrument is unavailable at run time.
 func TryMusicDeviceReleaseInstrument(inUnit MusicDeviceComponent, inInstrument MusicDeviceInstrumentID) (int32, error) {
-	if _musicDeviceReleaseInstrument == nil {
+	if _musicDeviceReleaseInstrumentSymbol == 0 {
 		return 0, symbolCallError("MusicDeviceReleaseInstrument", "10.0", _musicDeviceReleaseInstrumentErr)
 	}
-	return _musicDeviceReleaseInstrument(inUnit, inInstrument), nil
+	_r1 := appleffi.Call2(_musicDeviceReleaseInstrumentSymbol, uintptr(inUnit), uintptr(inInstrument))
+	return int32(_r1), nil
 }
 
 // MusicDeviceReleaseInstrument.
@@ -8268,16 +8544,17 @@ func MusicDeviceReleaseInstrument(inUnit MusicDeviceComponent, inInstrument Musi
 	return result
 }
 
-var _musicDeviceStartNote func(inUnit MusicDeviceComponent, inInstrument MusicDeviceInstrumentID, inGroupID MusicDeviceGroupID, outNoteInstanceID *NoteInstanceID, inOffsetSampleFrame uint32, inParams *MusicDeviceNoteParams) int32
+var _musicDeviceStartNoteSymbol uintptr
 var _musicDeviceStartNoteErr error
 
 // TryMusicDeviceStartNote is like [MusicDeviceStartNote] but returns an error
 // instead of panicking if MusicDeviceStartNote is unavailable at run time.
 func TryMusicDeviceStartNote(inUnit MusicDeviceComponent, inInstrument MusicDeviceInstrumentID, inGroupID MusicDeviceGroupID, outNoteInstanceID *NoteInstanceID, inOffsetSampleFrame uint32, inParams *MusicDeviceNoteParams) (int32, error) {
-	if _musicDeviceStartNote == nil {
+	if _musicDeviceStartNoteSymbol == 0 {
 		return 0, symbolCallError("MusicDeviceStartNote", "10.0", _musicDeviceStartNoteErr)
 	}
-	return _musicDeviceStartNote(inUnit, inInstrument, inGroupID, outNoteInstanceID, inOffsetSampleFrame, inParams), nil
+	_r1 := appleffi.Call6(_musicDeviceStartNoteSymbol, uintptr(inUnit), uintptr(inInstrument), uintptr(inGroupID), uintptr(unsafe.Pointer(outNoteInstanceID)), uintptr(inOffsetSampleFrame), uintptr(unsafe.Pointer(inParams)))
+	return int32(_r1), nil
 }
 
 // MusicDeviceStartNote.
@@ -8296,16 +8573,17 @@ func MusicDeviceStartNote(inUnit MusicDeviceComponent, inInstrument MusicDeviceI
 	return result
 }
 
-var _musicDeviceStopNote func(inUnit MusicDeviceComponent, inGroupID MusicDeviceGroupID, inNoteInstanceID NoteInstanceID, inOffsetSampleFrame uint32) int32
+var _musicDeviceStopNoteSymbol uintptr
 var _musicDeviceStopNoteErr error
 
 // TryMusicDeviceStopNote is like [MusicDeviceStopNote] but returns an error
 // instead of panicking if MusicDeviceStopNote is unavailable at run time.
 func TryMusicDeviceStopNote(inUnit MusicDeviceComponent, inGroupID MusicDeviceGroupID, inNoteInstanceID NoteInstanceID, inOffsetSampleFrame uint32) (int32, error) {
-	if _musicDeviceStopNote == nil {
+	if _musicDeviceStopNoteSymbol == 0 {
 		return 0, symbolCallError("MusicDeviceStopNote", "10.0", _musicDeviceStopNoteErr)
 	}
-	return _musicDeviceStopNote(inUnit, inGroupID, inNoteInstanceID, inOffsetSampleFrame), nil
+	_r1 := appleffi.Call4(_musicDeviceStopNoteSymbol, uintptr(inUnit), uintptr(inGroupID), uintptr(inNoteInstanceID), uintptr(inOffsetSampleFrame))
+	return int32(_r1), nil
 }
 
 // MusicDeviceStopNote.
@@ -8324,16 +8602,17 @@ func MusicDeviceStopNote(inUnit MusicDeviceComponent, inGroupID MusicDeviceGroup
 	return result
 }
 
-var _musicDeviceSysEx func(inUnit MusicDeviceComponent, inData *byte, inLength uint32) int32
+var _musicDeviceSysExSymbol uintptr
 var _musicDeviceSysExErr error
 
 // TryMusicDeviceSysEx is like [MusicDeviceSysEx] but returns an error
 // instead of panicking if MusicDeviceSysEx is unavailable at run time.
-func TryMusicDeviceSysEx(inUnit MusicDeviceComponent, inData []byte, inLength uint32) (int32, error) {
-	if _musicDeviceSysEx == nil {
+func TryMusicDeviceSysEx(inUnit MusicDeviceComponent, inData *uint8, inLength uint32) (int32, error) {
+	if _musicDeviceSysExSymbol == 0 {
 		return 0, symbolCallError("MusicDeviceSysEx", "10.0", _musicDeviceSysExErr)
 	}
-	return _musicDeviceSysEx(inUnit, unsafe.SliceData(inData), inLength), nil
+	_r1 := appleffi.Call3(_musicDeviceSysExSymbol, uintptr(inUnit), uintptr(unsafe.Pointer(inData)), uintptr(inLength))
+	return int32(_r1), nil
 }
 
 // MusicDeviceSysEx.
@@ -8344,7 +8623,7 @@ func TryMusicDeviceSysEx(inUnit MusicDeviceComponent, inData []byte, inLength ui
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceSysEx(_:_:_:)
-func MusicDeviceSysEx(inUnit MusicDeviceComponent, inData []byte, inLength uint32) int32 {
+func MusicDeviceSysEx(inUnit MusicDeviceComponent, inData *uint8, inLength uint32) int32 {
 	result, callErr := TryMusicDeviceSysEx(inUnit, inData, inLength)
 	if callErr != nil {
 		panic(callErr)
@@ -8352,16 +8631,17 @@ func MusicDeviceSysEx(inUnit MusicDeviceComponent, inData []byte, inLength uint3
 	return result
 }
 
-var _musicEventIteratorDeleteEvent func(inIterator MusicEventIterator) int32
+var _musicEventIteratorDeleteEventSymbol uintptr
 var _musicEventIteratorDeleteEventErr error
 
 // TryMusicEventIteratorDeleteEvent is like [MusicEventIteratorDeleteEvent] but returns an error
 // instead of panicking if MusicEventIteratorDeleteEvent is unavailable at run time.
 func TryMusicEventIteratorDeleteEvent(inIterator MusicEventIterator) (int32, error) {
-	if _musicEventIteratorDeleteEvent == nil {
+	if _musicEventIteratorDeleteEventSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorDeleteEvent", "10.0", _musicEventIteratorDeleteEventErr)
 	}
-	return _musicEventIteratorDeleteEvent(inIterator), nil
+	_r1 := appleffi.Call1(_musicEventIteratorDeleteEventSymbol, uintptr(inIterator))
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorDeleteEvent deletes the event at a music event iterator’s current position.
@@ -8380,16 +8660,17 @@ func MusicEventIteratorDeleteEvent(inIterator MusicEventIterator) int32 {
 	return result
 }
 
-var _musicEventIteratorGetEventInfo func(inIterator MusicEventIterator, outTimeStamp *MusicTimeStamp, outEventType *MusicEventType, outEventData unsafe.Pointer, outEventDataSize *uint32) int32
+var _musicEventIteratorGetEventInfoSymbol uintptr
 var _musicEventIteratorGetEventInfoErr error
 
 // TryMusicEventIteratorGetEventInfo is like [MusicEventIteratorGetEventInfo] but returns an error
 // instead of panicking if MusicEventIteratorGetEventInfo is unavailable at run time.
 func TryMusicEventIteratorGetEventInfo(inIterator MusicEventIterator, outTimeStamp *MusicTimeStamp, outEventType *MusicEventType, outEventData unsafe.Pointer, outEventDataSize *uint32) (int32, error) {
-	if _musicEventIteratorGetEventInfo == nil {
+	if _musicEventIteratorGetEventInfoSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorGetEventInfo", "10.0", _musicEventIteratorGetEventInfoErr)
 	}
-	return _musicEventIteratorGetEventInfo(inIterator, outTimeStamp, outEventType, outEventData, outEventDataSize), nil
+	_r1 := appleffi.Call5(_musicEventIteratorGetEventInfoSymbol, uintptr(inIterator), uintptr(unsafe.Pointer(outTimeStamp)), uintptr(unsafe.Pointer(outEventType)), uintptr(outEventData), uintptr(unsafe.Pointer(outEventDataSize)))
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorGetEventInfo gets information about the event at a music event iterator’s current position.
@@ -8408,16 +8689,17 @@ func MusicEventIteratorGetEventInfo(inIterator MusicEventIterator, outTimeStamp 
 	return result
 }
 
-var _musicEventIteratorHasCurrentEvent func(inIterator MusicEventIterator, outHasCurEvent *bool) int32
+var _musicEventIteratorHasCurrentEventSymbol uintptr
 var _musicEventIteratorHasCurrentEventErr error
 
 // TryMusicEventIteratorHasCurrentEvent is like [MusicEventIteratorHasCurrentEvent] but returns an error
 // instead of panicking if MusicEventIteratorHasCurrentEvent is unavailable at run time.
 func TryMusicEventIteratorHasCurrentEvent(inIterator MusicEventIterator, outHasCurEvent *bool) (int32, error) {
-	if _musicEventIteratorHasCurrentEvent == nil {
+	if _musicEventIteratorHasCurrentEventSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorHasCurrentEvent", "10.2", _musicEventIteratorHasCurrentEventErr)
 	}
-	return _musicEventIteratorHasCurrentEvent(inIterator, outHasCurEvent), nil
+	_r1 := appleffi.Call2(_musicEventIteratorHasCurrentEventSymbol, uintptr(inIterator), uintptr(unsafe.Pointer(outHasCurEvent)))
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorHasCurrentEvent indicates whether or not a music track contains an event at the music event iterator’s current position.
@@ -8436,16 +8718,17 @@ func MusicEventIteratorHasCurrentEvent(inIterator MusicEventIterator, outHasCurE
 	return result
 }
 
-var _musicEventIteratorHasNextEvent func(inIterator MusicEventIterator, outHasNextEvent *bool) int32
+var _musicEventIteratorHasNextEventSymbol uintptr
 var _musicEventIteratorHasNextEventErr error
 
 // TryMusicEventIteratorHasNextEvent is like [MusicEventIteratorHasNextEvent] but returns an error
 // instead of panicking if MusicEventIteratorHasNextEvent is unavailable at run time.
 func TryMusicEventIteratorHasNextEvent(inIterator MusicEventIterator, outHasNextEvent *bool) (int32, error) {
-	if _musicEventIteratorHasNextEvent == nil {
+	if _musicEventIteratorHasNextEventSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorHasNextEvent", "10.0", _musicEventIteratorHasNextEventErr)
 	}
-	return _musicEventIteratorHasNextEvent(inIterator, outHasNextEvent), nil
+	_r1 := appleffi.Call2(_musicEventIteratorHasNextEventSymbol, uintptr(inIterator), uintptr(unsafe.Pointer(outHasNextEvent)))
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorHasNextEvent indicates whether or not a music track contains an event beyond the music event iterator’s current position.
@@ -8464,16 +8747,17 @@ func MusicEventIteratorHasNextEvent(inIterator MusicEventIterator, outHasNextEve
 	return result
 }
 
-var _musicEventIteratorHasPreviousEvent func(inIterator MusicEventIterator, outHasPrevEvent *bool) int32
+var _musicEventIteratorHasPreviousEventSymbol uintptr
 var _musicEventIteratorHasPreviousEventErr error
 
 // TryMusicEventIteratorHasPreviousEvent is like [MusicEventIteratorHasPreviousEvent] but returns an error
 // instead of panicking if MusicEventIteratorHasPreviousEvent is unavailable at run time.
 func TryMusicEventIteratorHasPreviousEvent(inIterator MusicEventIterator, outHasPrevEvent *bool) (int32, error) {
-	if _musicEventIteratorHasPreviousEvent == nil {
+	if _musicEventIteratorHasPreviousEventSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorHasPreviousEvent", "10.0", _musicEventIteratorHasPreviousEventErr)
 	}
-	return _musicEventIteratorHasPreviousEvent(inIterator, outHasPrevEvent), nil
+	_r1 := appleffi.Call2(_musicEventIteratorHasPreviousEventSymbol, uintptr(inIterator), uintptr(unsafe.Pointer(outHasPrevEvent)))
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorHasPreviousEvent indicates whether or not a music track contains an event before the music event iterator’s current position.
@@ -8492,16 +8776,17 @@ func MusicEventIteratorHasPreviousEvent(inIterator MusicEventIterator, outHasPre
 	return result
 }
 
-var _musicEventIteratorNextEvent func(inIterator MusicEventIterator) int32
+var _musicEventIteratorNextEventSymbol uintptr
 var _musicEventIteratorNextEventErr error
 
 // TryMusicEventIteratorNextEvent is like [MusicEventIteratorNextEvent] but returns an error
 // instead of panicking if MusicEventIteratorNextEvent is unavailable at run time.
 func TryMusicEventIteratorNextEvent(inIterator MusicEventIterator) (int32, error) {
-	if _musicEventIteratorNextEvent == nil {
+	if _musicEventIteratorNextEventSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorNextEvent", "10.0", _musicEventIteratorNextEventErr)
 	}
-	return _musicEventIteratorNextEvent(inIterator), nil
+	_r1 := appleffi.Call1(_musicEventIteratorNextEventSymbol, uintptr(inIterator))
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorNextEvent positions a music event iterator at the next event on a music track.
@@ -8520,16 +8805,17 @@ func MusicEventIteratorNextEvent(inIterator MusicEventIterator) int32 {
 	return result
 }
 
-var _musicEventIteratorPreviousEvent func(inIterator MusicEventIterator) int32
+var _musicEventIteratorPreviousEventSymbol uintptr
 var _musicEventIteratorPreviousEventErr error
 
 // TryMusicEventIteratorPreviousEvent is like [MusicEventIteratorPreviousEvent] but returns an error
 // instead of panicking if MusicEventIteratorPreviousEvent is unavailable at run time.
 func TryMusicEventIteratorPreviousEvent(inIterator MusicEventIterator) (int32, error) {
-	if _musicEventIteratorPreviousEvent == nil {
+	if _musicEventIteratorPreviousEventSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorPreviousEvent", "10.0", _musicEventIteratorPreviousEventErr)
 	}
-	return _musicEventIteratorPreviousEvent(inIterator), nil
+	_r1 := appleffi.Call1(_musicEventIteratorPreviousEventSymbol, uintptr(inIterator))
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorPreviousEvent positions a music event iterator at the previous event on a music track.
@@ -8548,16 +8834,20 @@ func MusicEventIteratorPreviousEvent(inIterator MusicEventIterator) int32 {
 	return result
 }
 
-var _musicEventIteratorSeek func(inIterator MusicEventIterator, inTimeStamp MusicTimeStamp) int32
+var _musicEventIteratorSeekSymbol uintptr
 var _musicEventIteratorSeekErr error
 
 // TryMusicEventIteratorSeek is like [MusicEventIteratorSeek] but returns an error
 // instead of panicking if MusicEventIteratorSeek is unavailable at run time.
 func TryMusicEventIteratorSeek(inIterator MusicEventIterator, inTimeStamp MusicTimeStamp) (int32, error) {
-	if _musicEventIteratorSeek == nil {
+	if _musicEventIteratorSeekSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorSeek", "10.0", _musicEventIteratorSeekErr)
 	}
-	return _musicEventIteratorSeek(inIterator, inTimeStamp), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inIterator)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_r1, _, _ := appleffi.Call(_musicEventIteratorSeekSymbol, 2, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorSeek positions a music event iterator at a specified timestamp, in beats.
@@ -8576,16 +8866,17 @@ func MusicEventIteratorSeek(inIterator MusicEventIterator, inTimeStamp MusicTime
 	return result
 }
 
-var _musicEventIteratorSetEventInfo func(inIterator MusicEventIterator, inEventType MusicEventType, inEventData unsafe.Pointer) int32
+var _musicEventIteratorSetEventInfoSymbol uintptr
 var _musicEventIteratorSetEventInfoErr error
 
 // TryMusicEventIteratorSetEventInfo is like [MusicEventIteratorSetEventInfo] but returns an error
 // instead of panicking if MusicEventIteratorSetEventInfo is unavailable at run time.
 func TryMusicEventIteratorSetEventInfo(inIterator MusicEventIterator, inEventType MusicEventType, inEventData unsafe.Pointer) (int32, error) {
-	if _musicEventIteratorSetEventInfo == nil {
+	if _musicEventIteratorSetEventInfoSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorSetEventInfo", "10.2", _musicEventIteratorSetEventInfoErr)
 	}
-	return _musicEventIteratorSetEventInfo(inIterator, inEventType, inEventData), nil
+	_r1 := appleffi.Call3(_musicEventIteratorSetEventInfoSymbol, uintptr(inIterator), uintptr(inEventType), uintptr(inEventData))
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorSetEventInfo sets information for the event at a music event iterator’s current position.
@@ -8604,16 +8895,20 @@ func MusicEventIteratorSetEventInfo(inIterator MusicEventIterator, inEventType M
 	return result
 }
 
-var _musicEventIteratorSetEventTime func(inIterator MusicEventIterator, inTimeStamp MusicTimeStamp) int32
+var _musicEventIteratorSetEventTimeSymbol uintptr
 var _musicEventIteratorSetEventTimeErr error
 
 // TryMusicEventIteratorSetEventTime is like [MusicEventIteratorSetEventTime] but returns an error
 // instead of panicking if MusicEventIteratorSetEventTime is unavailable at run time.
 func TryMusicEventIteratorSetEventTime(inIterator MusicEventIterator, inTimeStamp MusicTimeStamp) (int32, error) {
-	if _musicEventIteratorSetEventTime == nil {
+	if _musicEventIteratorSetEventTimeSymbol == 0 {
 		return 0, symbolCallError("MusicEventIteratorSetEventTime", "10.0", _musicEventIteratorSetEventTimeErr)
 	}
-	return _musicEventIteratorSetEventTime(inIterator, inTimeStamp), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inIterator)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_r1, _, _ := appleffi.Call(_musicEventIteratorSetEventTimeSymbol, 2, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicEventIteratorSetEventTime sets the timestamp for the event at a music event iterator’s current position.
@@ -8632,16 +8927,17 @@ func MusicEventIteratorSetEventTime(inIterator MusicEventIterator, inTimeStamp M
 	return result
 }
 
-var _musicPlayerGetBeatsForHostTime func(inPlayer MusicPlayer, inHostTime uint64, outBeats *MusicTimeStamp) int32
+var _musicPlayerGetBeatsForHostTimeSymbol uintptr
 var _musicPlayerGetBeatsForHostTimeErr error
 
 // TryMusicPlayerGetBeatsForHostTime is like [MusicPlayerGetBeatsForHostTime] but returns an error
 // instead of panicking if MusicPlayerGetBeatsForHostTime is unavailable at run time.
 func TryMusicPlayerGetBeatsForHostTime(inPlayer MusicPlayer, inHostTime uint64, outBeats *MusicTimeStamp) (int32, error) {
-	if _musicPlayerGetBeatsForHostTime == nil {
+	if _musicPlayerGetBeatsForHostTimeSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerGetBeatsForHostTime", "10.2", _musicPlayerGetBeatsForHostTimeErr)
 	}
-	return _musicPlayerGetBeatsForHostTime(inPlayer, inHostTime, outBeats), nil
+	_r1 := appleffi.Call3(_musicPlayerGetBeatsForHostTimeSymbol, uintptr(inPlayer), uintptr(inHostTime), uintptr(unsafe.Pointer(outBeats)))
+	return int32(_r1), nil
 }
 
 // MusicPlayerGetBeatsForHostTime gets the beat number associated a specified host time.
@@ -8660,16 +8956,26 @@ func MusicPlayerGetBeatsForHostTime(inPlayer MusicPlayer, inHostTime uint64, out
 	return result
 }
 
-var _musicPlayerGetHostTimeForBeats func(inPlayer MusicPlayer, inBeats MusicTimeStamp, outHostTime *uint64) int32
+var _musicPlayerGetHostTimeForBeatsSymbol uintptr
 var _musicPlayerGetHostTimeForBeatsErr error
 
 // TryMusicPlayerGetHostTimeForBeats is like [MusicPlayerGetHostTimeForBeats] but returns an error
 // instead of panicking if MusicPlayerGetHostTimeForBeats is unavailable at run time.
 func TryMusicPlayerGetHostTimeForBeats(inPlayer MusicPlayer, inBeats MusicTimeStamp, outHostTime *uint64) (int32, error) {
-	if _musicPlayerGetHostTimeForBeats == nil {
+	if _musicPlayerGetHostTimeForBeatsSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerGetHostTimeForBeats", "10.2", _musicPlayerGetHostTimeForBeatsErr)
 	}
-	return _musicPlayerGetHostTimeForBeats(inPlayer, inBeats, outHostTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if outHostTime != nil {
+		_pinner.Pin(outHostTime)
+	}
+	_args[0] = uintptr(inPlayer)
+	_args[1] = uintptr(math.Float64bits(float64(inBeats)))
+	_args[2] = uintptr(unsafe.Pointer(outHostTime))
+	_r1, _, _ := appleffi.Call(_musicPlayerGetHostTimeForBeatsSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicPlayerGetHostTimeForBeats gets the host time associated with a specified beat.
@@ -8688,16 +8994,17 @@ func MusicPlayerGetHostTimeForBeats(inPlayer MusicPlayer, inBeats MusicTimeStamp
 	return result
 }
 
-var _musicPlayerGetPlayRateScalar func(inPlayer MusicPlayer, outScaleRate *float64) int32
+var _musicPlayerGetPlayRateScalarSymbol uintptr
 var _musicPlayerGetPlayRateScalarErr error
 
 // TryMusicPlayerGetPlayRateScalar is like [MusicPlayerGetPlayRateScalar] but returns an error
 // instead of panicking if MusicPlayerGetPlayRateScalar is unavailable at run time.
 func TryMusicPlayerGetPlayRateScalar(inPlayer MusicPlayer, outScaleRate *float64) (int32, error) {
-	if _musicPlayerGetPlayRateScalar == nil {
+	if _musicPlayerGetPlayRateScalarSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerGetPlayRateScalar", "10.3", _musicPlayerGetPlayRateScalarErr)
 	}
-	return _musicPlayerGetPlayRateScalar(inPlayer, outScaleRate), nil
+	_r1 := appleffi.Call2(_musicPlayerGetPlayRateScalarSymbol, uintptr(inPlayer), uintptr(unsafe.Pointer(outScaleRate)))
+	return int32(_r1), nil
 }
 
 // MusicPlayerGetPlayRateScalar gets the playback rate multiplier for a music player.
@@ -8716,16 +9023,17 @@ func MusicPlayerGetPlayRateScalar(inPlayer MusicPlayer, outScaleRate *float64) i
 	return result
 }
 
-var _musicPlayerGetSequence func(inPlayer MusicPlayer, outSequence *MusicSequence) int32
+var _musicPlayerGetSequenceSymbol uintptr
 var _musicPlayerGetSequenceErr error
 
 // TryMusicPlayerGetSequence is like [MusicPlayerGetSequence] but returns an error
 // instead of panicking if MusicPlayerGetSequence is unavailable at run time.
 func TryMusicPlayerGetSequence(inPlayer MusicPlayer, outSequence *MusicSequence) (int32, error) {
-	if _musicPlayerGetSequence == nil {
+	if _musicPlayerGetSequenceSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerGetSequence", "10.3", _musicPlayerGetSequenceErr)
 	}
-	return _musicPlayerGetSequence(inPlayer, outSequence), nil
+	_r1 := appleffi.Call2(_musicPlayerGetSequenceSymbol, uintptr(inPlayer), uintptr(unsafe.Pointer(outSequence)))
+	return int32(_r1), nil
 }
 
 // MusicPlayerGetSequence gets the music sequence associated with a music player.
@@ -8744,16 +9052,17 @@ func MusicPlayerGetSequence(inPlayer MusicPlayer, outSequence *MusicSequence) in
 	return result
 }
 
-var _musicPlayerGetTime func(inPlayer MusicPlayer, outTime *MusicTimeStamp) int32
+var _musicPlayerGetTimeSymbol uintptr
 var _musicPlayerGetTimeErr error
 
 // TryMusicPlayerGetTime is like [MusicPlayerGetTime] but returns an error
 // instead of panicking if MusicPlayerGetTime is unavailable at run time.
 func TryMusicPlayerGetTime(inPlayer MusicPlayer, outTime *MusicTimeStamp) (int32, error) {
-	if _musicPlayerGetTime == nil {
+	if _musicPlayerGetTimeSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerGetTime", "10.0", _musicPlayerGetTimeErr)
 	}
-	return _musicPlayerGetTime(inPlayer, outTime), nil
+	_r1 := appleffi.Call2(_musicPlayerGetTimeSymbol, uintptr(inPlayer), uintptr(unsafe.Pointer(outTime)))
+	return int32(_r1), nil
 }
 
 // MusicPlayerGetTime gets the playback point for a music player, in beats.
@@ -8772,16 +9081,17 @@ func MusicPlayerGetTime(inPlayer MusicPlayer, outTime *MusicTimeStamp) int32 {
 	return result
 }
 
-var _musicPlayerIsPlaying func(inPlayer MusicPlayer, outIsPlaying *bool) int32
+var _musicPlayerIsPlayingSymbol uintptr
 var _musicPlayerIsPlayingErr error
 
 // TryMusicPlayerIsPlaying is like [MusicPlayerIsPlaying] but returns an error
 // instead of panicking if MusicPlayerIsPlaying is unavailable at run time.
 func TryMusicPlayerIsPlaying(inPlayer MusicPlayer, outIsPlaying *bool) (int32, error) {
-	if _musicPlayerIsPlaying == nil {
+	if _musicPlayerIsPlayingSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerIsPlaying", "10.2", _musicPlayerIsPlayingErr)
 	}
-	return _musicPlayerIsPlaying(inPlayer, outIsPlaying), nil
+	_r1 := appleffi.Call2(_musicPlayerIsPlayingSymbol, uintptr(inPlayer), uintptr(unsafe.Pointer(outIsPlaying)))
+	return int32(_r1), nil
 }
 
 // MusicPlayerIsPlaying indicates whether or not a music player is playing.
@@ -8800,16 +9110,17 @@ func MusicPlayerIsPlaying(inPlayer MusicPlayer, outIsPlaying *bool) int32 {
 	return result
 }
 
-var _musicPlayerPreroll func(inPlayer MusicPlayer) int32
+var _musicPlayerPrerollSymbol uintptr
 var _musicPlayerPrerollErr error
 
 // TryMusicPlayerPreroll is like [MusicPlayerPreroll] but returns an error
 // instead of panicking if MusicPlayerPreroll is unavailable at run time.
 func TryMusicPlayerPreroll(inPlayer MusicPlayer) (int32, error) {
-	if _musicPlayerPreroll == nil {
+	if _musicPlayerPrerollSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerPreroll", "10.0", _musicPlayerPrerollErr)
 	}
-	return _musicPlayerPreroll(inPlayer), nil
+	_r1 := appleffi.Call1(_musicPlayerPrerollSymbol, uintptr(inPlayer))
+	return int32(_r1), nil
 }
 
 // MusicPlayerPreroll prepares a music player to play.
@@ -8828,16 +9139,20 @@ func MusicPlayerPreroll(inPlayer MusicPlayer) int32 {
 	return result
 }
 
-var _musicPlayerSetPlayRateScalar func(inPlayer MusicPlayer, inScaleRate float64) int32
+var _musicPlayerSetPlayRateScalarSymbol uintptr
 var _musicPlayerSetPlayRateScalarErr error
 
 // TryMusicPlayerSetPlayRateScalar is like [MusicPlayerSetPlayRateScalar] but returns an error
 // instead of panicking if MusicPlayerSetPlayRateScalar is unavailable at run time.
 func TryMusicPlayerSetPlayRateScalar(inPlayer MusicPlayer, inScaleRate float64) (int32, error) {
-	if _musicPlayerSetPlayRateScalar == nil {
+	if _musicPlayerSetPlayRateScalarSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerSetPlayRateScalar", "10.3", _musicPlayerSetPlayRateScalarErr)
 	}
-	return _musicPlayerSetPlayRateScalar(inPlayer, inScaleRate), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inPlayer)
+	_args[1] = uintptr(math.Float64bits(inScaleRate))
+	_r1, _, _ := appleffi.Call(_musicPlayerSetPlayRateScalarSymbol, 2, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicPlayerSetPlayRateScalar sets a playback rate multiplier for a music player.
@@ -8856,16 +9171,17 @@ func MusicPlayerSetPlayRateScalar(inPlayer MusicPlayer, inScaleRate float64) int
 	return result
 }
 
-var _musicPlayerSetSequence func(inPlayer MusicPlayer, inSequence MusicSequence) int32
+var _musicPlayerSetSequenceSymbol uintptr
 var _musicPlayerSetSequenceErr error
 
 // TryMusicPlayerSetSequence is like [MusicPlayerSetSequence] but returns an error
 // instead of panicking if MusicPlayerSetSequence is unavailable at run time.
 func TryMusicPlayerSetSequence(inPlayer MusicPlayer, inSequence MusicSequence) (int32, error) {
-	if _musicPlayerSetSequence == nil {
+	if _musicPlayerSetSequenceSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerSetSequence", "10.0", _musicPlayerSetSequenceErr)
 	}
-	return _musicPlayerSetSequence(inPlayer, inSequence), nil
+	_r1 := appleffi.Call2(_musicPlayerSetSequenceSymbol, uintptr(inPlayer), uintptr(inSequence))
+	return int32(_r1), nil
 }
 
 // MusicPlayerSetSequence sets the music sequence for the music player to play.
@@ -8884,16 +9200,20 @@ func MusicPlayerSetSequence(inPlayer MusicPlayer, inSequence MusicSequence) int3
 	return result
 }
 
-var _musicPlayerSetTime func(inPlayer MusicPlayer, inTime MusicTimeStamp) int32
+var _musicPlayerSetTimeSymbol uintptr
 var _musicPlayerSetTimeErr error
 
 // TryMusicPlayerSetTime is like [MusicPlayerSetTime] but returns an error
 // instead of panicking if MusicPlayerSetTime is unavailable at run time.
 func TryMusicPlayerSetTime(inPlayer MusicPlayer, inTime MusicTimeStamp) (int32, error) {
-	if _musicPlayerSetTime == nil {
+	if _musicPlayerSetTimeSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerSetTime", "10.0", _musicPlayerSetTimeErr)
 	}
-	return _musicPlayerSetTime(inPlayer, inTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inPlayer)
+	_args[1] = uintptr(math.Float64bits(float64(inTime)))
+	_r1, _, _ := appleffi.Call(_musicPlayerSetTimeSymbol, 2, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicPlayerSetTime sets the playback point for a music player, in beats.
@@ -8912,16 +9232,17 @@ func MusicPlayerSetTime(inPlayer MusicPlayer, inTime MusicTimeStamp) int32 {
 	return result
 }
 
-var _musicPlayerStart func(inPlayer MusicPlayer) int32
+var _musicPlayerStartSymbol uintptr
 var _musicPlayerStartErr error
 
 // TryMusicPlayerStart is like [MusicPlayerStart] but returns an error
 // instead of panicking if MusicPlayerStart is unavailable at run time.
 func TryMusicPlayerStart(inPlayer MusicPlayer) (int32, error) {
-	if _musicPlayerStart == nil {
+	if _musicPlayerStartSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerStart", "10.0", _musicPlayerStartErr)
 	}
-	return _musicPlayerStart(inPlayer), nil
+	_r1 := appleffi.Call1(_musicPlayerStartSymbol, uintptr(inPlayer))
+	return int32(_r1), nil
 }
 
 // MusicPlayerStart starts playback of a music player.
@@ -8940,16 +9261,17 @@ func MusicPlayerStart(inPlayer MusicPlayer) int32 {
 	return result
 }
 
-var _musicPlayerStop func(inPlayer MusicPlayer) int32
+var _musicPlayerStopSymbol uintptr
 var _musicPlayerStopErr error
 
 // TryMusicPlayerStop is like [MusicPlayerStop] but returns an error
 // instead of panicking if MusicPlayerStop is unavailable at run time.
 func TryMusicPlayerStop(inPlayer MusicPlayer) (int32, error) {
-	if _musicPlayerStop == nil {
+	if _musicPlayerStopSymbol == 0 {
 		return 0, symbolCallError("MusicPlayerStop", "10.0", _musicPlayerStopErr)
 	}
-	return _musicPlayerStop(inPlayer), nil
+	_r1 := appleffi.Call1(_musicPlayerStopSymbol, uintptr(inPlayer))
+	return int32(_r1), nil
 }
 
 // MusicPlayerStop stops playback of a music player.
@@ -8968,16 +9290,17 @@ func MusicPlayerStop(inPlayer MusicPlayer) int32 {
 	return result
 }
 
-var _musicSequenceBarBeatTimeToBeats func(inSequence MusicSequence, inBarBeatTime *CABarBeatTime, outBeats *MusicTimeStamp) int32
+var _musicSequenceBarBeatTimeToBeatsSymbol uintptr
 var _musicSequenceBarBeatTimeToBeatsErr error
 
 // TryMusicSequenceBarBeatTimeToBeats is like [MusicSequenceBarBeatTimeToBeats] but returns an error
 // instead of panicking if MusicSequenceBarBeatTimeToBeats is unavailable at run time.
 func TryMusicSequenceBarBeatTimeToBeats(inSequence MusicSequence, inBarBeatTime *CABarBeatTime, outBeats *MusicTimeStamp) (int32, error) {
-	if _musicSequenceBarBeatTimeToBeats == nil {
+	if _musicSequenceBarBeatTimeToBeatsSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceBarBeatTimeToBeats", "10.5", _musicSequenceBarBeatTimeToBeatsErr)
 	}
-	return _musicSequenceBarBeatTimeToBeats(inSequence, inBarBeatTime, outBeats), nil
+	_r1 := appleffi.Call3(_musicSequenceBarBeatTimeToBeatsSymbol, uintptr(inSequence), uintptr(unsafe.Pointer(inBarBeatTime)), uintptr(unsafe.Pointer(outBeats)))
+	return int32(_r1), nil
 }
 
 // MusicSequenceBarBeatTimeToBeats formats a music sequence’s bar-beat time to its beat time.
@@ -8996,16 +9319,27 @@ func MusicSequenceBarBeatTimeToBeats(inSequence MusicSequence, inBarBeatTime *CA
 	return result
 }
 
-var _musicSequenceBeatsToBarBeatTime func(inSequence MusicSequence, inBeats MusicTimeStamp, inSubbeatDivisor uint32, outBarBeatTime *CABarBeatTime) int32
+var _musicSequenceBeatsToBarBeatTimeSymbol uintptr
 var _musicSequenceBeatsToBarBeatTimeErr error
 
 // TryMusicSequenceBeatsToBarBeatTime is like [MusicSequenceBeatsToBarBeatTime] but returns an error
 // instead of panicking if MusicSequenceBeatsToBarBeatTime is unavailable at run time.
 func TryMusicSequenceBeatsToBarBeatTime(inSequence MusicSequence, inBeats MusicTimeStamp, inSubbeatDivisor uint32, outBarBeatTime *CABarBeatTime) (int32, error) {
-	if _musicSequenceBeatsToBarBeatTime == nil {
+	if _musicSequenceBeatsToBarBeatTimeSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceBeatsToBarBeatTime", "10.5", _musicSequenceBeatsToBarBeatTimeErr)
 	}
-	return _musicSequenceBeatsToBarBeatTime(inSequence, inBeats, inSubbeatDivisor, outBarBeatTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if outBarBeatTime != nil {
+		_pinner.Pin(outBarBeatTime)
+	}
+	_args[0] = uintptr(inSequence)
+	_args[1] = uintptr(math.Float64bits(float64(inBeats)))
+	_args[2] = uintptr(inSubbeatDivisor)
+	_args[3] = uintptr(unsafe.Pointer(outBarBeatTime))
+	_r1, _, _ := appleffi.Call(_musicSequenceBeatsToBarBeatTimeSymbol, 4, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicSequenceBeatsToBarBeatTime formats a music sequence’s beat time to its bar-beat time.
@@ -9024,16 +9358,17 @@ func MusicSequenceBeatsToBarBeatTime(inSequence MusicSequence, inBeats MusicTime
 	return result
 }
 
-var _musicSequenceDisposeTrack func(inSequence MusicSequence, inTrack MusicTrack) int32
+var _musicSequenceDisposeTrackSymbol uintptr
 var _musicSequenceDisposeTrackErr error
 
 // TryMusicSequenceDisposeTrack is like [MusicSequenceDisposeTrack] but returns an error
 // instead of panicking if MusicSequenceDisposeTrack is unavailable at run time.
 func TryMusicSequenceDisposeTrack(inSequence MusicSequence, inTrack MusicTrack) (int32, error) {
-	if _musicSequenceDisposeTrack == nil {
+	if _musicSequenceDisposeTrackSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceDisposeTrack", "10.0", _musicSequenceDisposeTrackErr)
 	}
-	return _musicSequenceDisposeTrack(inSequence, inTrack), nil
+	_r1 := appleffi.Call2(_musicSequenceDisposeTrackSymbol, uintptr(inSequence), uintptr(inTrack))
+	return int32(_r1), nil
 }
 
 // MusicSequenceDisposeTrack removes a music track from a music sequence, and disposes of the track.
@@ -9052,16 +9387,17 @@ func MusicSequenceDisposeTrack(inSequence MusicSequence, inTrack MusicTrack) int
 	return result
 }
 
-var _musicSequenceFileCreate func(inSequence MusicSequence, inFileRef corefoundation.CFURLRef, inFileType MusicSequenceFileTypeID, inFlags MusicSequenceFileFlags, inResolution int16) int32
+var _musicSequenceFileCreateSymbol uintptr
 var _musicSequenceFileCreateErr error
 
 // TryMusicSequenceFileCreate is like [MusicSequenceFileCreate] but returns an error
 // instead of panicking if MusicSequenceFileCreate is unavailable at run time.
 func TryMusicSequenceFileCreate(inSequence MusicSequence, inFileRef corefoundation.CFURLRef, inFileType MusicSequenceFileTypeID, inFlags MusicSequenceFileFlags, inResolution int16) (int32, error) {
-	if _musicSequenceFileCreate == nil {
+	if _musicSequenceFileCreateSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceFileCreate", "10.5", _musicSequenceFileCreateErr)
 	}
-	return _musicSequenceFileCreate(inSequence, inFileRef, inFileType, inFlags, inResolution), nil
+	_r1 := appleffi.Call5(_musicSequenceFileCreateSymbol, uintptr(inSequence), uintptr(inFileRef), uintptr(inFileType), uintptr(inFlags), uintptr(inResolution))
+	return int32(_r1), nil
 }
 
 // MusicSequenceFileCreate creates a MIDI file from the events in a music sequence.
@@ -9080,16 +9416,17 @@ func MusicSequenceFileCreate(inSequence MusicSequence, inFileRef corefoundation.
 	return result
 }
 
-var _musicSequenceFileCreateData func(inSequence MusicSequence, inFileType MusicSequenceFileTypeID, inFlags MusicSequenceFileFlags, inResolution int16, outData *corefoundation.CFDataRef) int32
+var _musicSequenceFileCreateDataSymbol uintptr
 var _musicSequenceFileCreateDataErr error
 
 // TryMusicSequenceFileCreateData is like [MusicSequenceFileCreateData] but returns an error
 // instead of panicking if MusicSequenceFileCreateData is unavailable at run time.
 func TryMusicSequenceFileCreateData(inSequence MusicSequence, inFileType MusicSequenceFileTypeID, inFlags MusicSequenceFileFlags, inResolution int16, outData *corefoundation.CFDataRef) (int32, error) {
-	if _musicSequenceFileCreateData == nil {
+	if _musicSequenceFileCreateDataSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceFileCreateData", "10.5", _musicSequenceFileCreateDataErr)
 	}
-	return _musicSequenceFileCreateData(inSequence, inFileType, inFlags, inResolution, outData), nil
+	_r1 := appleffi.Call5(_musicSequenceFileCreateDataSymbol, uintptr(inSequence), uintptr(inFileType), uintptr(inFlags), uintptr(inResolution), uintptr(unsafe.Pointer(outData)))
+	return int32(_r1), nil
 }
 
 // MusicSequenceFileCreateData creates a data object containing the events from a music sequence.
@@ -9108,16 +9445,17 @@ func MusicSequenceFileCreateData(inSequence MusicSequence, inFileType MusicSeque
 	return result
 }
 
-var _musicSequenceFileLoad func(inSequence MusicSequence, inFileRef corefoundation.CFURLRef, inFileTypeHint MusicSequenceFileTypeID, inFlags MusicSequenceLoadFlags) int32
+var _musicSequenceFileLoadSymbol uintptr
 var _musicSequenceFileLoadErr error
 
 // TryMusicSequenceFileLoad is like [MusicSequenceFileLoad] but returns an error
 // instead of panicking if MusicSequenceFileLoad is unavailable at run time.
 func TryMusicSequenceFileLoad(inSequence MusicSequence, inFileRef corefoundation.CFURLRef, inFileTypeHint MusicSequenceFileTypeID, inFlags MusicSequenceLoadFlags) (int32, error) {
-	if _musicSequenceFileLoad == nil {
+	if _musicSequenceFileLoadSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceFileLoad", "10.5", _musicSequenceFileLoadErr)
 	}
-	return _musicSequenceFileLoad(inSequence, inFileRef, inFileTypeHint, inFlags), nil
+	_r1 := appleffi.Call4(_musicSequenceFileLoadSymbol, uintptr(inSequence), uintptr(inFileRef), uintptr(inFileTypeHint), uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // MusicSequenceFileLoad loads data into a music sequence from a URL reference.
@@ -9136,16 +9474,17 @@ func MusicSequenceFileLoad(inSequence MusicSequence, inFileRef corefoundation.CF
 	return result
 }
 
-var _musicSequenceFileLoadData func(inSequence MusicSequence, inData corefoundation.CFDataRef, inFileTypeHint MusicSequenceFileTypeID, inFlags MusicSequenceLoadFlags) int32
+var _musicSequenceFileLoadDataSymbol uintptr
 var _musicSequenceFileLoadDataErr error
 
 // TryMusicSequenceFileLoadData is like [MusicSequenceFileLoadData] but returns an error
 // instead of panicking if MusicSequenceFileLoadData is unavailable at run time.
 func TryMusicSequenceFileLoadData(inSequence MusicSequence, inData corefoundation.CFDataRef, inFileTypeHint MusicSequenceFileTypeID, inFlags MusicSequenceLoadFlags) (int32, error) {
-	if _musicSequenceFileLoadData == nil {
+	if _musicSequenceFileLoadDataSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceFileLoadData", "10.5", _musicSequenceFileLoadDataErr)
 	}
-	return _musicSequenceFileLoadData(inSequence, inData, inFileTypeHint, inFlags), nil
+	_r1 := appleffi.Call4(_musicSequenceFileLoadDataSymbol, uintptr(inSequence), uintptr(inData), uintptr(inFileTypeHint), uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // MusicSequenceFileLoadData load data into a music sequence from a data reference.
@@ -9164,16 +9503,17 @@ func MusicSequenceFileLoadData(inSequence MusicSequence, inData corefoundation.C
 	return result
 }
 
-var _musicSequenceGetAUGraph func(inSequence MusicSequence, outGraph *AUGraph) int32
+var _musicSequenceGetAUGraphSymbol uintptr
 var _musicSequenceGetAUGraphErr error
 
 // TryMusicSequenceGetAUGraph is like [MusicSequenceGetAUGraph] but returns an error
 // instead of panicking if MusicSequenceGetAUGraph is unavailable at run time.
 func TryMusicSequenceGetAUGraph(inSequence MusicSequence, outGraph *AUGraph) (int32, error) {
-	if _musicSequenceGetAUGraph == nil {
+	if _musicSequenceGetAUGraphSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceGetAUGraph", "10.0", _musicSequenceGetAUGraphErr)
 	}
-	return _musicSequenceGetAUGraph(inSequence, outGraph), nil
+	_r1 := appleffi.Call2(_musicSequenceGetAUGraphSymbol, uintptr(inSequence), uintptr(unsafe.Pointer(outGraph)))
+	return int32(_r1), nil
 }
 
 // MusicSequenceGetAUGraph gets the audio processing graph associated with a music sequence.
@@ -9192,16 +9532,26 @@ func MusicSequenceGetAUGraph(inSequence MusicSequence, outGraph *AUGraph) int32 
 	return result
 }
 
-var _musicSequenceGetBeatsForSeconds func(inSequence MusicSequence, inSeconds float64, outBeats *MusicTimeStamp) int32
+var _musicSequenceGetBeatsForSecondsSymbol uintptr
 var _musicSequenceGetBeatsForSecondsErr error
 
 // TryMusicSequenceGetBeatsForSeconds is like [MusicSequenceGetBeatsForSeconds] but returns an error
 // instead of panicking if MusicSequenceGetBeatsForSeconds is unavailable at run time.
 func TryMusicSequenceGetBeatsForSeconds(inSequence MusicSequence, inSeconds float64, outBeats *MusicTimeStamp) (int32, error) {
-	if _musicSequenceGetBeatsForSeconds == nil {
+	if _musicSequenceGetBeatsForSecondsSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceGetBeatsForSeconds", "10.2", _musicSequenceGetBeatsForSecondsErr)
 	}
-	return _musicSequenceGetBeatsForSeconds(inSequence, inSeconds, outBeats), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if outBeats != nil {
+		_pinner.Pin(outBeats)
+	}
+	_args[0] = uintptr(inSequence)
+	_args[1] = uintptr(math.Float64bits(inSeconds))
+	_args[2] = uintptr(unsafe.Pointer(outBeats))
+	_r1, _, _ := appleffi.Call(_musicSequenceGetBeatsForSecondsSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicSequenceGetBeatsForSeconds calculates the number of beats that correspond to a number of seconds.
@@ -9220,16 +9570,17 @@ func MusicSequenceGetBeatsForSeconds(inSequence MusicSequence, inSeconds float64
 	return result
 }
 
-var _musicSequenceGetIndTrack func(inSequence MusicSequence, inTrackIndex uint32, outTrack *MusicTrack) int32
+var _musicSequenceGetIndTrackSymbol uintptr
 var _musicSequenceGetIndTrackErr error
 
 // TryMusicSequenceGetIndTrack is like [MusicSequenceGetIndTrack] but returns an error
 // instead of panicking if MusicSequenceGetIndTrack is unavailable at run time.
 func TryMusicSequenceGetIndTrack(inSequence MusicSequence, inTrackIndex uint32, outTrack *MusicTrack) (int32, error) {
-	if _musicSequenceGetIndTrack == nil {
+	if _musicSequenceGetIndTrackSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceGetIndTrack", "10.0", _musicSequenceGetIndTrackErr)
 	}
-	return _musicSequenceGetIndTrack(inSequence, inTrackIndex, outTrack), nil
+	_r1 := appleffi.Call3(_musicSequenceGetIndTrackSymbol, uintptr(inSequence), uintptr(inTrackIndex), uintptr(unsafe.Pointer(outTrack)))
+	return int32(_r1), nil
 }
 
 // MusicSequenceGetIndTrack gets the music track at the specified track index.
@@ -9248,16 +9599,17 @@ func MusicSequenceGetIndTrack(inSequence MusicSequence, inTrackIndex uint32, out
 	return result
 }
 
-var _musicSequenceGetInfoDictionary func(inSequence MusicSequence) corefoundation.CFDictionaryRef
+var _musicSequenceGetInfoDictionarySymbol uintptr
 var _musicSequenceGetInfoDictionaryErr error
 
 // TryMusicSequenceGetInfoDictionary is like [MusicSequenceGetInfoDictionary] but returns an error
 // instead of panicking if MusicSequenceGetInfoDictionary is unavailable at run time.
 func TryMusicSequenceGetInfoDictionary(inSequence MusicSequence) (corefoundation.CFDictionaryRef, error) {
-	if _musicSequenceGetInfoDictionary == nil {
+	if _musicSequenceGetInfoDictionarySymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("MusicSequenceGetInfoDictionary", "10.5", _musicSequenceGetInfoDictionaryErr)
 	}
-	return _musicSequenceGetInfoDictionary(inSequence), nil
+	_r1 := appleffi.Call1(_musicSequenceGetInfoDictionarySymbol, uintptr(inSequence))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // MusicSequenceGetInfoDictionary returns a dictionary containing music sequence information.
@@ -9276,16 +9628,26 @@ func MusicSequenceGetInfoDictionary(inSequence MusicSequence) corefoundation.CFD
 	return result
 }
 
-var _musicSequenceGetSecondsForBeats func(inSequence MusicSequence, inBeats MusicTimeStamp, outSeconds *float64) int32
+var _musicSequenceGetSecondsForBeatsSymbol uintptr
 var _musicSequenceGetSecondsForBeatsErr error
 
 // TryMusicSequenceGetSecondsForBeats is like [MusicSequenceGetSecondsForBeats] but returns an error
 // instead of panicking if MusicSequenceGetSecondsForBeats is unavailable at run time.
 func TryMusicSequenceGetSecondsForBeats(inSequence MusicSequence, inBeats MusicTimeStamp, outSeconds *float64) (int32, error) {
-	if _musicSequenceGetSecondsForBeats == nil {
+	if _musicSequenceGetSecondsForBeatsSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceGetSecondsForBeats", "10.2", _musicSequenceGetSecondsForBeatsErr)
 	}
-	return _musicSequenceGetSecondsForBeats(inSequence, inBeats, outSeconds), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if outSeconds != nil {
+		_pinner.Pin(outSeconds)
+	}
+	_args[0] = uintptr(inSequence)
+	_args[1] = uintptr(math.Float64bits(float64(inBeats)))
+	_args[2] = uintptr(unsafe.Pointer(outSeconds))
+	_r1, _, _ := appleffi.Call(_musicSequenceGetSecondsForBeatsSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicSequenceGetSecondsForBeats calculates the number of seconds that correspond to a number of beats.
@@ -9304,16 +9666,17 @@ func MusicSequenceGetSecondsForBeats(inSequence MusicSequence, inBeats MusicTime
 	return result
 }
 
-var _musicSequenceGetSequenceType func(inSequence MusicSequence, outType *MusicSequenceType) int32
+var _musicSequenceGetSequenceTypeSymbol uintptr
 var _musicSequenceGetSequenceTypeErr error
 
 // TryMusicSequenceGetSequenceType is like [MusicSequenceGetSequenceType] but returns an error
 // instead of panicking if MusicSequenceGetSequenceType is unavailable at run time.
 func TryMusicSequenceGetSequenceType(inSequence MusicSequence, outType *MusicSequenceType) (int32, error) {
-	if _musicSequenceGetSequenceType == nil {
+	if _musicSequenceGetSequenceTypeSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceGetSequenceType", "10.5", _musicSequenceGetSequenceTypeErr)
 	}
-	return _musicSequenceGetSequenceType(inSequence, outType), nil
+	_r1 := appleffi.Call2(_musicSequenceGetSequenceTypeSymbol, uintptr(inSequence), uintptr(unsafe.Pointer(outType)))
+	return int32(_r1), nil
 }
 
 // MusicSequenceGetSequenceType gets the sequence type for a music sequence.
@@ -9332,16 +9695,17 @@ func MusicSequenceGetSequenceType(inSequence MusicSequence, outType *MusicSequen
 	return result
 }
 
-var _musicSequenceGetTempoTrack func(inSequence MusicSequence, outTrack *MusicTrack) int32
+var _musicSequenceGetTempoTrackSymbol uintptr
 var _musicSequenceGetTempoTrackErr error
 
 // TryMusicSequenceGetTempoTrack is like [MusicSequenceGetTempoTrack] but returns an error
 // instead of panicking if MusicSequenceGetTempoTrack is unavailable at run time.
 func TryMusicSequenceGetTempoTrack(inSequence MusicSequence, outTrack *MusicTrack) (int32, error) {
-	if _musicSequenceGetTempoTrack == nil {
+	if _musicSequenceGetTempoTrackSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceGetTempoTrack", "10.1", _musicSequenceGetTempoTrackErr)
 	}
-	return _musicSequenceGetTempoTrack(inSequence, outTrack), nil
+	_r1 := appleffi.Call2(_musicSequenceGetTempoTrackSymbol, uintptr(inSequence), uintptr(unsafe.Pointer(outTrack)))
+	return int32(_r1), nil
 }
 
 // MusicSequenceGetTempoTrack gets the tempo track for a music sequence.
@@ -9360,16 +9724,17 @@ func MusicSequenceGetTempoTrack(inSequence MusicSequence, outTrack *MusicTrack) 
 	return result
 }
 
-var _musicSequenceGetTrackCount func(inSequence MusicSequence, outNumberOfTracks *uint32) int32
+var _musicSequenceGetTrackCountSymbol uintptr
 var _musicSequenceGetTrackCountErr error
 
 // TryMusicSequenceGetTrackCount is like [MusicSequenceGetTrackCount] but returns an error
 // instead of panicking if MusicSequenceGetTrackCount is unavailable at run time.
 func TryMusicSequenceGetTrackCount(inSequence MusicSequence, outNumberOfTracks *uint32) (int32, error) {
-	if _musicSequenceGetTrackCount == nil {
+	if _musicSequenceGetTrackCountSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceGetTrackCount", "10.0", _musicSequenceGetTrackCountErr)
 	}
-	return _musicSequenceGetTrackCount(inSequence, outNumberOfTracks), nil
+	_r1 := appleffi.Call2(_musicSequenceGetTrackCountSymbol, uintptr(inSequence), uintptr(unsafe.Pointer(outNumberOfTracks)))
+	return int32(_r1), nil
 }
 
 // MusicSequenceGetTrackCount gets the number of music tracks owned by a music sequence.
@@ -9388,16 +9753,17 @@ func MusicSequenceGetTrackCount(inSequence MusicSequence, outNumberOfTracks *uin
 	return result
 }
 
-var _musicSequenceGetTrackIndex func(inSequence MusicSequence, inTrack MusicTrack, outTrackIndex *uint32) int32
+var _musicSequenceGetTrackIndexSymbol uintptr
 var _musicSequenceGetTrackIndexErr error
 
 // TryMusicSequenceGetTrackIndex is like [MusicSequenceGetTrackIndex] but returns an error
 // instead of panicking if MusicSequenceGetTrackIndex is unavailable at run time.
 func TryMusicSequenceGetTrackIndex(inSequence MusicSequence, inTrack MusicTrack, outTrackIndex *uint32) (int32, error) {
-	if _musicSequenceGetTrackIndex == nil {
+	if _musicSequenceGetTrackIndexSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceGetTrackIndex", "10.0", _musicSequenceGetTrackIndexErr)
 	}
-	return _musicSequenceGetTrackIndex(inSequence, inTrack, outTrackIndex), nil
+	_r1 := appleffi.Call3(_musicSequenceGetTrackIndexSymbol, uintptr(inSequence), uintptr(inTrack), uintptr(unsafe.Pointer(outTrackIndex)))
+	return int32(_r1), nil
 }
 
 // MusicSequenceGetTrackIndex gets the index number for a specified music track.
@@ -9416,16 +9782,17 @@ func MusicSequenceGetTrackIndex(inSequence MusicSequence, inTrack MusicTrack, ou
 	return result
 }
 
-var _musicSequenceLoadSMFDataWithFlags func(inSequence MusicSequence, inData corefoundation.CFDataRef, inFlags MusicSequenceLoadFlags) int32
+var _musicSequenceLoadSMFDataWithFlagsSymbol uintptr
 var _musicSequenceLoadSMFDataWithFlagsErr error
 
 // TryMusicSequenceLoadSMFDataWithFlags is like [MusicSequenceLoadSMFDataWithFlags] but returns an error
 // instead of panicking if MusicSequenceLoadSMFDataWithFlags is unavailable at run time.
 func TryMusicSequenceLoadSMFDataWithFlags(inSequence MusicSequence, inData corefoundation.CFDataRef, inFlags MusicSequenceLoadFlags) (int32, error) {
-	if _musicSequenceLoadSMFDataWithFlags == nil {
+	if _musicSequenceLoadSMFDataWithFlagsSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceLoadSMFDataWithFlags", "10.3", _musicSequenceLoadSMFDataWithFlagsErr)
 	}
-	return _musicSequenceLoadSMFDataWithFlags(inSequence, inData, inFlags), nil
+	_r1 := appleffi.Call3(_musicSequenceLoadSMFDataWithFlagsSymbol, uintptr(inSequence), uintptr(inData), uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // MusicSequenceLoadSMFDataWithFlags.
@@ -9446,16 +9813,17 @@ func MusicSequenceLoadSMFDataWithFlags(inSequence MusicSequence, inData corefoun
 	return result
 }
 
-var _musicSequenceLoadSMFWithFlags func(inSequence MusicSequence, inFileRef *coreservices.FSRef, inFlags MusicSequenceLoadFlags) int32
+var _musicSequenceLoadSMFWithFlagsSymbol uintptr
 var _musicSequenceLoadSMFWithFlagsErr error
 
 // TryMusicSequenceLoadSMFWithFlags is like [MusicSequenceLoadSMFWithFlags] but returns an error
 // instead of panicking if MusicSequenceLoadSMFWithFlags is unavailable at run time.
-func TryMusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *coreservices.FSRef, inFlags MusicSequenceLoadFlags) (int32, error) {
-	if _musicSequenceLoadSMFWithFlags == nil {
+func TryMusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef uintptr, inFlags MusicSequenceLoadFlags) (int32, error) {
+	if _musicSequenceLoadSMFWithFlagsSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceLoadSMFWithFlags", "10.3", _musicSequenceLoadSMFWithFlagsErr)
 	}
-	return _musicSequenceLoadSMFWithFlags(inSequence, inFileRef, inFlags), nil
+	_r1 := appleffi.Call3(_musicSequenceLoadSMFWithFlagsSymbol, uintptr(inSequence), inFileRef, uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // MusicSequenceLoadSMFWithFlags.
@@ -9468,7 +9836,7 @@ func TryMusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *cores
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceLoadSMFWithFlags
-func MusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *coreservices.FSRef, inFlags MusicSequenceLoadFlags) int32 {
+func MusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef uintptr, inFlags MusicSequenceLoadFlags) int32 {
 	result, callErr := TryMusicSequenceLoadSMFWithFlags(inSequence, inFileRef, inFlags)
 	if callErr != nil {
 		panic(callErr)
@@ -9476,16 +9844,17 @@ func MusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *coreserv
 	return result
 }
 
-var _musicSequenceNewTrack func(inSequence MusicSequence, outTrack *MusicTrack) int32
+var _musicSequenceNewTrackSymbol uintptr
 var _musicSequenceNewTrackErr error
 
 // TryMusicSequenceNewTrack is like [MusicSequenceNewTrack] but returns an error
 // instead of panicking if MusicSequenceNewTrack is unavailable at run time.
 func TryMusicSequenceNewTrack(inSequence MusicSequence, outTrack *MusicTrack) (int32, error) {
-	if _musicSequenceNewTrack == nil {
+	if _musicSequenceNewTrackSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceNewTrack", "10.0", _musicSequenceNewTrackErr)
 	}
-	return _musicSequenceNewTrack(inSequence, outTrack), nil
+	_r1 := appleffi.Call2(_musicSequenceNewTrackSymbol, uintptr(inSequence), uintptr(unsafe.Pointer(outTrack)))
+	return int32(_r1), nil
 }
 
 // MusicSequenceNewTrack add a new, empty music track to a music sequence.
@@ -9504,16 +9873,17 @@ func MusicSequenceNewTrack(inSequence MusicSequence, outTrack *MusicTrack) int32
 	return result
 }
 
-var _musicSequenceReverse func(inSequence MusicSequence) int32
+var _musicSequenceReverseSymbol uintptr
 var _musicSequenceReverseErr error
 
 // TryMusicSequenceReverse is like [MusicSequenceReverse] but returns an error
 // instead of panicking if MusicSequenceReverse is unavailable at run time.
 func TryMusicSequenceReverse(inSequence MusicSequence) (int32, error) {
-	if _musicSequenceReverse == nil {
+	if _musicSequenceReverseSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceReverse", "10.0", _musicSequenceReverseErr)
 	}
-	return _musicSequenceReverse(inSequence), nil
+	_r1 := appleffi.Call1(_musicSequenceReverseSymbol, uintptr(inSequence))
+	return int32(_r1), nil
 }
 
 // MusicSequenceReverse reverses the MIDI and tempo events in a music sequence, so the start becomes the end.
@@ -9532,16 +9902,17 @@ func MusicSequenceReverse(inSequence MusicSequence) int32 {
 	return result
 }
 
-var _musicSequenceSaveMIDIFile func(inSequence MusicSequence, inParentDirectory *coreservices.FSRef, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) int32
+var _musicSequenceSaveMIDIFileSymbol uintptr
 var _musicSequenceSaveMIDIFileErr error
 
 // TryMusicSequenceSaveMIDIFile is like [MusicSequenceSaveMIDIFile] but returns an error
 // instead of panicking if MusicSequenceSaveMIDIFile is unavailable at run time.
-func TryMusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *coreservices.FSRef, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) (int32, error) {
-	if _musicSequenceSaveMIDIFile == nil {
+func TryMusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory uintptr, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) (int32, error) {
+	if _musicSequenceSaveMIDIFileSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceSaveMIDIFile", "10.4", _musicSequenceSaveMIDIFileErr)
 	}
-	return _musicSequenceSaveMIDIFile(inSequence, inParentDirectory, inFileName, inResolution, inFlags), nil
+	_r1 := appleffi.Call5(_musicSequenceSaveMIDIFileSymbol, uintptr(inSequence), inParentDirectory, uintptr(inFileName), uintptr(inResolution), uintptr(inFlags))
+	return int32(_r1), nil
 }
 
 // MusicSequenceSaveMIDIFile.
@@ -9554,7 +9925,7 @@ func TryMusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *c
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceSaveMIDIFile
-func MusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *coreservices.FSRef, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) int32 {
+func MusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory uintptr, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) int32 {
 	result, callErr := TryMusicSequenceSaveMIDIFile(inSequence, inParentDirectory, inFileName, inResolution, inFlags)
 	if callErr != nil {
 		panic(callErr)
@@ -9562,16 +9933,17 @@ func MusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *core
 	return result
 }
 
-var _musicSequenceSaveSMFData func(inSequence MusicSequence, outData *corefoundation.CFDataRef, inResolution uint16) int32
+var _musicSequenceSaveSMFDataSymbol uintptr
 var _musicSequenceSaveSMFDataErr error
 
 // TryMusicSequenceSaveSMFData is like [MusicSequenceSaveSMFData] but returns an error
 // instead of panicking if MusicSequenceSaveSMFData is unavailable at run time.
 func TryMusicSequenceSaveSMFData(inSequence MusicSequence, outData *corefoundation.CFDataRef, inResolution uint16) (int32, error) {
-	if _musicSequenceSaveSMFData == nil {
+	if _musicSequenceSaveSMFDataSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceSaveSMFData", "10.2", _musicSequenceSaveSMFDataErr)
 	}
-	return _musicSequenceSaveSMFData(inSequence, outData, inResolution), nil
+	_r1 := appleffi.Call3(_musicSequenceSaveSMFDataSymbol, uintptr(inSequence), uintptr(unsafe.Pointer(outData)), uintptr(inResolution))
+	return int32(_r1), nil
 }
 
 // MusicSequenceSaveSMFData.
@@ -9592,16 +9964,17 @@ func MusicSequenceSaveSMFData(inSequence MusicSequence, outData *corefoundation.
 	return result
 }
 
-var _musicSequenceSetAUGraph func(inSequence MusicSequence, inGraph AUGraph) int32
+var _musicSequenceSetAUGraphSymbol uintptr
 var _musicSequenceSetAUGraphErr error
 
 // TryMusicSequenceSetAUGraph is like [MusicSequenceSetAUGraph] but returns an error
 // instead of panicking if MusicSequenceSetAUGraph is unavailable at run time.
 func TryMusicSequenceSetAUGraph(inSequence MusicSequence, inGraph AUGraph) (int32, error) {
-	if _musicSequenceSetAUGraph == nil {
+	if _musicSequenceSetAUGraphSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceSetAUGraph", "10.0", _musicSequenceSetAUGraphErr)
 	}
-	return _musicSequenceSetAUGraph(inSequence, inGraph), nil
+	_r1 := appleffi.Call2(_musicSequenceSetAUGraphSymbol, uintptr(inSequence), uintptr(inGraph))
+	return int32(_r1), nil
 }
 
 // MusicSequenceSetAUGraph associates an audio processing graph with a music sequence.
@@ -9620,16 +9993,17 @@ func MusicSequenceSetAUGraph(inSequence MusicSequence, inGraph AUGraph) int32 {
 	return result
 }
 
-var _musicSequenceSetMIDIEndpoint func(inSequence MusicSequence, inEndpoint uint32) int32
+var _musicSequenceSetMIDIEndpointSymbol uintptr
 var _musicSequenceSetMIDIEndpointErr error
 
 // TryMusicSequenceSetMIDIEndpoint is like [MusicSequenceSetMIDIEndpoint] but returns an error
 // instead of panicking if MusicSequenceSetMIDIEndpoint is unavailable at run time.
 func TryMusicSequenceSetMIDIEndpoint(inSequence MusicSequence, inEndpoint uint32) (int32, error) {
-	if _musicSequenceSetMIDIEndpoint == nil {
+	if _musicSequenceSetMIDIEndpointSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceSetMIDIEndpoint", "10.1", _musicSequenceSetMIDIEndpointErr)
 	}
-	return _musicSequenceSetMIDIEndpoint(inSequence, inEndpoint), nil
+	_r1 := appleffi.Call2(_musicSequenceSetMIDIEndpointSymbol, uintptr(inSequence), uintptr(inEndpoint))
+	return int32(_r1), nil
 }
 
 // MusicSequenceSetMIDIEndpoint associates a specified MIDI endpoint with all music tracks in a music sequence.
@@ -9648,16 +10022,17 @@ func MusicSequenceSetMIDIEndpoint(inSequence MusicSequence, inEndpoint uint32) i
 	return result
 }
 
-var _musicSequenceSetSequenceType func(inSequence MusicSequence, inType MusicSequenceType) int32
+var _musicSequenceSetSequenceTypeSymbol uintptr
 var _musicSequenceSetSequenceTypeErr error
 
 // TryMusicSequenceSetSequenceType is like [MusicSequenceSetSequenceType] but returns an error
 // instead of panicking if MusicSequenceSetSequenceType is unavailable at run time.
 func TryMusicSequenceSetSequenceType(inSequence MusicSequence, inType MusicSequenceType) (int32, error) {
-	if _musicSequenceSetSequenceType == nil {
+	if _musicSequenceSetSequenceTypeSymbol == 0 {
 		return 0, symbolCallError("MusicSequenceSetSequenceType", "10.5", _musicSequenceSetSequenceTypeErr)
 	}
-	return _musicSequenceSetSequenceType(inSequence, inType), nil
+	_r1 := appleffi.Call2(_musicSequenceSetSequenceTypeSymbol, uintptr(inSequence), uintptr(inType))
+	return int32(_r1), nil
 }
 
 // MusicSequenceSetSequenceType sets the sequence type for a music sequence.
@@ -9704,16 +10079,21 @@ func MusicSequenceSetUserCallback(inSequence MusicSequence, inCallback MusicSequ
 	return result
 }
 
-var _musicTrackClear func(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime MusicTimeStamp) int32
+var _musicTrackClearSymbol uintptr
 var _musicTrackClearErr error
 
 // TryMusicTrackClear is like [MusicTrackClear] but returns an error
 // instead of panicking if MusicTrackClear is unavailable at run time.
 func TryMusicTrackClear(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime MusicTimeStamp) (int32, error) {
-	if _musicTrackClear == nil {
+	if _musicTrackClearSymbol == 0 {
 		return 0, symbolCallError("MusicTrackClear", "10.0", _musicTrackClearErr)
 	}
-	return _musicTrackClear(inTrack, inStartTime, inEndTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inStartTime)))
+	_args[2] = uintptr(math.Float64bits(float64(inEndTime)))
+	_r1, _, _ := appleffi.Call(_musicTrackClearSymbol, 3, &_args, 0x6)
+	return int32(_r1), nil
 }
 
 // MusicTrackClear removes a specified range of music track events.
@@ -9732,16 +10112,23 @@ func MusicTrackClear(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime M
 	return result
 }
 
-var _musicTrackCopyInsert func(inSourceTrack MusicTrack, inSourceStartTime MusicTimeStamp, inSourceEndTime MusicTimeStamp, inDestTrack MusicTrack, inDestInsertTime MusicTimeStamp) int32
+var _musicTrackCopyInsertSymbol uintptr
 var _musicTrackCopyInsertErr error
 
 // TryMusicTrackCopyInsert is like [MusicTrackCopyInsert] but returns an error
 // instead of panicking if MusicTrackCopyInsert is unavailable at run time.
 func TryMusicTrackCopyInsert(inSourceTrack MusicTrack, inSourceStartTime MusicTimeStamp, inSourceEndTime MusicTimeStamp, inDestTrack MusicTrack, inDestInsertTime MusicTimeStamp) (int32, error) {
-	if _musicTrackCopyInsert == nil {
+	if _musicTrackCopyInsertSymbol == 0 {
 		return 0, symbolCallError("MusicTrackCopyInsert", "10.0", _musicTrackCopyInsertErr)
 	}
-	return _musicTrackCopyInsert(inSourceTrack, inSourceStartTime, inSourceEndTime, inDestTrack, inDestInsertTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inSourceTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inSourceStartTime)))
+	_args[2] = uintptr(math.Float64bits(float64(inSourceEndTime)))
+	_args[3] = uintptr(inDestTrack)
+	_args[4] = uintptr(math.Float64bits(float64(inDestInsertTime)))
+	_r1, _, _ := appleffi.Call(_musicTrackCopyInsertSymbol, 5, &_args, 0x16)
+	return int32(_r1), nil
 }
 
 // MusicTrackCopyInsert copies a range of events from one music track and inserts them into another music track.
@@ -9760,16 +10147,21 @@ func MusicTrackCopyInsert(inSourceTrack MusicTrack, inSourceStartTime MusicTimeS
 	return result
 }
 
-var _musicTrackCut func(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime MusicTimeStamp) int32
+var _musicTrackCutSymbol uintptr
 var _musicTrackCutErr error
 
 // TryMusicTrackCut is like [MusicTrackCut] but returns an error
 // instead of panicking if MusicTrackCut is unavailable at run time.
 func TryMusicTrackCut(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime MusicTimeStamp) (int32, error) {
-	if _musicTrackCut == nil {
+	if _musicTrackCutSymbol == 0 {
 		return 0, symbolCallError("MusicTrackCut", "10.0", _musicTrackCutErr)
 	}
-	return _musicTrackCut(inTrack, inStartTime, inEndTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inStartTime)))
+	_args[2] = uintptr(math.Float64bits(float64(inEndTime)))
+	_r1, _, _ := appleffi.Call(_musicTrackCutSymbol, 3, &_args, 0x6)
+	return int32(_r1), nil
 }
 
 // MusicTrackCut removes a specified range of music track events, and shifts later events toward the start of the track to fill in the gap.
@@ -9788,16 +10180,17 @@ func MusicTrackCut(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime Mus
 	return result
 }
 
-var _musicTrackGetDestMIDIEndpoint func(inTrack MusicTrack, outEndpoint *coremidi.MIDIEndpointRef) int32
+var _musicTrackGetDestMIDIEndpointSymbol uintptr
 var _musicTrackGetDestMIDIEndpointErr error
 
 // TryMusicTrackGetDestMIDIEndpoint is like [MusicTrackGetDestMIDIEndpoint] but returns an error
 // instead of panicking if MusicTrackGetDestMIDIEndpoint is unavailable at run time.
 func TryMusicTrackGetDestMIDIEndpoint(inTrack MusicTrack, outEndpoint *coremidi.MIDIEndpointRef) (int32, error) {
-	if _musicTrackGetDestMIDIEndpoint == nil {
+	if _musicTrackGetDestMIDIEndpointSymbol == 0 {
 		return 0, symbolCallError("MusicTrackGetDestMIDIEndpoint", "10.1", _musicTrackGetDestMIDIEndpointErr)
 	}
-	return _musicTrackGetDestMIDIEndpoint(inTrack, outEndpoint), nil
+	_r1 := appleffi.Call2(_musicTrackGetDestMIDIEndpointSymbol, uintptr(inTrack), uintptr(unsafe.Pointer(outEndpoint)))
+	return int32(_r1), nil
 }
 
 // MusicTrackGetDestMIDIEndpoint gets the MIDI endpoint that is the event target for a music track.
@@ -9816,16 +10209,17 @@ func MusicTrackGetDestMIDIEndpoint(inTrack MusicTrack, outEndpoint *coremidi.MID
 	return result
 }
 
-var _musicTrackGetDestNode func(inTrack MusicTrack, outNode *AUNode) int32
+var _musicTrackGetDestNodeSymbol uintptr
 var _musicTrackGetDestNodeErr error
 
 // TryMusicTrackGetDestNode is like [MusicTrackGetDestNode] but returns an error
 // instead of panicking if MusicTrackGetDestNode is unavailable at run time.
 func TryMusicTrackGetDestNode(inTrack MusicTrack, outNode *AUNode) (int32, error) {
-	if _musicTrackGetDestNode == nil {
+	if _musicTrackGetDestNodeSymbol == 0 {
 		return 0, symbolCallError("MusicTrackGetDestNode", "10.1", _musicTrackGetDestNodeErr)
 	}
-	return _musicTrackGetDestNode(inTrack, outNode), nil
+	_r1 := appleffi.Call2(_musicTrackGetDestNodeSymbol, uintptr(inTrack), uintptr(unsafe.Pointer(outNode)))
+	return int32(_r1), nil
 }
 
 // MusicTrackGetDestNode gets the audio unit node that is the event target for a music track.
@@ -9844,16 +10238,17 @@ func MusicTrackGetDestNode(inTrack MusicTrack, outNode *AUNode) int32 {
 	return result
 }
 
-var _musicTrackGetProperty func(inTrack MusicTrack, inPropertyID uint32, outData unsafe.Pointer, ioLength *uint32) int32
+var _musicTrackGetPropertySymbol uintptr
 var _musicTrackGetPropertyErr error
 
 // TryMusicTrackGetProperty is like [MusicTrackGetProperty] but returns an error
 // instead of panicking if MusicTrackGetProperty is unavailable at run time.
 func TryMusicTrackGetProperty(inTrack MusicTrack, inPropertyID uint32, outData unsafe.Pointer, ioLength *uint32) (int32, error) {
-	if _musicTrackGetProperty == nil {
+	if _musicTrackGetPropertySymbol == 0 {
 		return 0, symbolCallError("MusicTrackGetProperty", "10.0", _musicTrackGetPropertyErr)
 	}
-	return _musicTrackGetProperty(inTrack, inPropertyID, outData, ioLength), nil
+	_r1 := appleffi.Call4(_musicTrackGetPropertySymbol, uintptr(inTrack), uintptr(inPropertyID), uintptr(outData), uintptr(unsafe.Pointer(ioLength)))
+	return int32(_r1), nil
 }
 
 // MusicTrackGetProperty gets a music track property value.
@@ -9872,16 +10267,17 @@ func MusicTrackGetProperty(inTrack MusicTrack, inPropertyID uint32, outData unsa
 	return result
 }
 
-var _musicTrackGetSequence func(inTrack MusicTrack, outSequence *MusicSequence) int32
+var _musicTrackGetSequenceSymbol uintptr
 var _musicTrackGetSequenceErr error
 
 // TryMusicTrackGetSequence is like [MusicTrackGetSequence] but returns an error
 // instead of panicking if MusicTrackGetSequence is unavailable at run time.
 func TryMusicTrackGetSequence(inTrack MusicTrack, outSequence *MusicSequence) (int32, error) {
-	if _musicTrackGetSequence == nil {
+	if _musicTrackGetSequenceSymbol == 0 {
 		return 0, symbolCallError("MusicTrackGetSequence", "10.0", _musicTrackGetSequenceErr)
 	}
-	return _musicTrackGetSequence(inTrack, outSequence), nil
+	_r1 := appleffi.Call2(_musicTrackGetSequenceSymbol, uintptr(inTrack), uintptr(unsafe.Pointer(outSequence)))
+	return int32(_r1), nil
 }
 
 // MusicTrackGetSequence gets the music sequence that the music track is a member of.
@@ -9900,16 +10296,23 @@ func MusicTrackGetSequence(inTrack MusicTrack, outSequence *MusicSequence) int32
 	return result
 }
 
-var _musicTrackMerge func(inSourceTrack MusicTrack, inSourceStartTime MusicTimeStamp, inSourceEndTime MusicTimeStamp, inDestTrack MusicTrack, inDestInsertTime MusicTimeStamp) int32
+var _musicTrackMergeSymbol uintptr
 var _musicTrackMergeErr error
 
 // TryMusicTrackMerge is like [MusicTrackMerge] but returns an error
 // instead of panicking if MusicTrackMerge is unavailable at run time.
 func TryMusicTrackMerge(inSourceTrack MusicTrack, inSourceStartTime MusicTimeStamp, inSourceEndTime MusicTimeStamp, inDestTrack MusicTrack, inDestInsertTime MusicTimeStamp) (int32, error) {
-	if _musicTrackMerge == nil {
+	if _musicTrackMergeSymbol == 0 {
 		return 0, symbolCallError("MusicTrackMerge", "10.0", _musicTrackMergeErr)
 	}
-	return _musicTrackMerge(inSourceTrack, inSourceStartTime, inSourceEndTime, inDestTrack, inDestInsertTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inSourceTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inSourceStartTime)))
+	_args[2] = uintptr(math.Float64bits(float64(inSourceEndTime)))
+	_args[3] = uintptr(inDestTrack)
+	_args[4] = uintptr(math.Float64bits(float64(inDestInsertTime)))
+	_r1, _, _ := appleffi.Call(_musicTrackMergeSymbol, 5, &_args, 0x16)
+	return int32(_r1), nil
 }
 
 // MusicTrackMerge copies a range of events from one music track and merges them into another music track.
@@ -9928,16 +10331,22 @@ func MusicTrackMerge(inSourceTrack MusicTrack, inSourceStartTime MusicTimeStamp,
 	return result
 }
 
-var _musicTrackMoveEvents func(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime MusicTimeStamp, inMoveTime MusicTimeStamp) int32
+var _musicTrackMoveEventsSymbol uintptr
 var _musicTrackMoveEventsErr error
 
 // TryMusicTrackMoveEvents is like [MusicTrackMoveEvents] but returns an error
 // instead of panicking if MusicTrackMoveEvents is unavailable at run time.
 func TryMusicTrackMoveEvents(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndTime MusicTimeStamp, inMoveTime MusicTimeStamp) (int32, error) {
-	if _musicTrackMoveEvents == nil {
+	if _musicTrackMoveEventsSymbol == 0 {
 		return 0, symbolCallError("MusicTrackMoveEvents", "10.0", _musicTrackMoveEventsErr)
 	}
-	return _musicTrackMoveEvents(inTrack, inStartTime, inEndTime, inMoveTime), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inStartTime)))
+	_args[2] = uintptr(math.Float64bits(float64(inEndTime)))
+	_args[3] = uintptr(math.Float64bits(float64(inMoveTime)))
+	_r1, _, _ := appleffi.Call(_musicTrackMoveEventsSymbol, 4, &_args, 0xe)
+	return int32(_r1), nil
 }
 
 // MusicTrackMoveEvents shifts music track events forward or backward in time, in terms of beats.
@@ -9956,16 +10365,26 @@ func MusicTrackMoveEvents(inTrack MusicTrack, inStartTime MusicTimeStamp, inEndT
 	return result
 }
 
-var _musicTrackNewAUPresetEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inPresetEvent *AUPresetEvent) int32
+var _musicTrackNewAUPresetEventSymbol uintptr
 var _musicTrackNewAUPresetEventErr error
 
 // TryMusicTrackNewAUPresetEvent is like [MusicTrackNewAUPresetEvent] but returns an error
 // instead of panicking if MusicTrackNewAUPresetEvent is unavailable at run time.
 func TryMusicTrackNewAUPresetEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inPresetEvent *AUPresetEvent) (int32, error) {
-	if _musicTrackNewAUPresetEvent == nil {
+	if _musicTrackNewAUPresetEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewAUPresetEvent", "10.3", _musicTrackNewAUPresetEventErr)
 	}
-	return _musicTrackNewAUPresetEvent(inTrack, inTimeStamp, inPresetEvent), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inPresetEvent != nil {
+		_pinner.Pin(inPresetEvent)
+	}
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(unsafe.Pointer(inPresetEvent))
+	_r1, _, _ := appleffi.Call(_musicTrackNewAUPresetEventSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewAUPresetEvent adds an event of type [AUPresetEvent] to a music track.
@@ -9984,16 +10403,26 @@ func MusicTrackNewAUPresetEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, 
 	return result
 }
 
-var _musicTrackNewExtendedControlEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inInfo *ExtendedControlEvent) int32
+var _musicTrackNewExtendedControlEventSymbol uintptr
 var _musicTrackNewExtendedControlEventErr error
 
 // TryMusicTrackNewExtendedControlEvent is like [MusicTrackNewExtendedControlEvent] but returns an error
 // instead of panicking if MusicTrackNewExtendedControlEvent is unavailable at run time.
 func TryMusicTrackNewExtendedControlEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inInfo *ExtendedControlEvent) (int32, error) {
-	if _musicTrackNewExtendedControlEvent == nil {
+	if _musicTrackNewExtendedControlEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewExtendedControlEvent", "10.0", _musicTrackNewExtendedControlEventErr)
 	}
-	return _musicTrackNewExtendedControlEvent(inTrack, inTimeStamp, inInfo), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inInfo != nil {
+		_pinner.Pin(inInfo)
+	}
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(unsafe.Pointer(inInfo))
+	_r1, _, _ := appleffi.Call(_musicTrackNewExtendedControlEventSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewExtendedControlEvent.
@@ -10014,16 +10443,26 @@ func MusicTrackNewExtendedControlEvent(inTrack MusicTrack, inTimeStamp MusicTime
 	return result
 }
 
-var _musicTrackNewExtendedNoteEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inInfo *ExtendedNoteOnEvent) int32
+var _musicTrackNewExtendedNoteEventSymbol uintptr
 var _musicTrackNewExtendedNoteEventErr error
 
 // TryMusicTrackNewExtendedNoteEvent is like [MusicTrackNewExtendedNoteEvent] but returns an error
 // instead of panicking if MusicTrackNewExtendedNoteEvent is unavailable at run time.
 func TryMusicTrackNewExtendedNoteEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inInfo *ExtendedNoteOnEvent) (int32, error) {
-	if _musicTrackNewExtendedNoteEvent == nil {
+	if _musicTrackNewExtendedNoteEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewExtendedNoteEvent", "10.0", _musicTrackNewExtendedNoteEventErr)
 	}
-	return _musicTrackNewExtendedNoteEvent(inTrack, inTimeStamp, inInfo), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inInfo != nil {
+		_pinner.Pin(inInfo)
+	}
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(unsafe.Pointer(inInfo))
+	_r1, _, _ := appleffi.Call(_musicTrackNewExtendedNoteEventSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewExtendedNoteEvent adds an event of type [ExtendedNoteOnEvent] to a music track.
@@ -10042,16 +10481,21 @@ func MusicTrackNewExtendedNoteEvent(inTrack MusicTrack, inTimeStamp MusicTimeSta
 	return result
 }
 
-var _musicTrackNewExtendedTempoEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inBPM float64) int32
+var _musicTrackNewExtendedTempoEventSymbol uintptr
 var _musicTrackNewExtendedTempoEventErr error
 
 // TryMusicTrackNewExtendedTempoEvent is like [MusicTrackNewExtendedTempoEvent] but returns an error
 // instead of panicking if MusicTrackNewExtendedTempoEvent is unavailable at run time.
 func TryMusicTrackNewExtendedTempoEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inBPM float64) (int32, error) {
-	if _musicTrackNewExtendedTempoEvent == nil {
+	if _musicTrackNewExtendedTempoEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewExtendedTempoEvent", "10.0", _musicTrackNewExtendedTempoEventErr)
 	}
-	return _musicTrackNewExtendedTempoEvent(inTrack, inTimeStamp, inBPM), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(math.Float64bits(inBPM))
+	_r1, _, _ := appleffi.Call(_musicTrackNewExtendedTempoEventSymbol, 3, &_args, 0x6)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewExtendedTempoEvent adds a tempo to a music track.
@@ -10070,16 +10514,26 @@ func MusicTrackNewExtendedTempoEvent(inTrack MusicTrack, inTimeStamp MusicTimeSt
 	return result
 }
 
-var _musicTrackNewMIDIChannelEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMessage *MIDIChannelMessage) int32
+var _musicTrackNewMIDIChannelEventSymbol uintptr
 var _musicTrackNewMIDIChannelEventErr error
 
 // TryMusicTrackNewMIDIChannelEvent is like [MusicTrackNewMIDIChannelEvent] but returns an error
 // instead of panicking if MusicTrackNewMIDIChannelEvent is unavailable at run time.
 func TryMusicTrackNewMIDIChannelEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMessage *MIDIChannelMessage) (int32, error) {
-	if _musicTrackNewMIDIChannelEvent == nil {
+	if _musicTrackNewMIDIChannelEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewMIDIChannelEvent", "10.0", _musicTrackNewMIDIChannelEventErr)
 	}
-	return _musicTrackNewMIDIChannelEvent(inTrack, inTimeStamp, inMessage), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inMessage != nil {
+		_pinner.Pin(inMessage)
+	}
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(unsafe.Pointer(inMessage))
+	_r1, _, _ := appleffi.Call(_musicTrackNewMIDIChannelEventSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewMIDIChannelEvent adds an event of type [MIDIChannelMessage] to a music track.
@@ -10098,16 +10552,26 @@ func MusicTrackNewMIDIChannelEvent(inTrack MusicTrack, inTimeStamp MusicTimeStam
 	return result
 }
 
-var _musicTrackNewMIDINoteEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMessage *MIDINoteMessage) int32
+var _musicTrackNewMIDINoteEventSymbol uintptr
 var _musicTrackNewMIDINoteEventErr error
 
 // TryMusicTrackNewMIDINoteEvent is like [MusicTrackNewMIDINoteEvent] but returns an error
 // instead of panicking if MusicTrackNewMIDINoteEvent is unavailable at run time.
 func TryMusicTrackNewMIDINoteEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMessage *MIDINoteMessage) (int32, error) {
-	if _musicTrackNewMIDINoteEvent == nil {
+	if _musicTrackNewMIDINoteEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewMIDINoteEvent", "10.0", _musicTrackNewMIDINoteEventErr)
 	}
-	return _musicTrackNewMIDINoteEvent(inTrack, inTimeStamp, inMessage), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inMessage != nil {
+		_pinner.Pin(inMessage)
+	}
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(unsafe.Pointer(inMessage))
+	_r1, _, _ := appleffi.Call(_musicTrackNewMIDINoteEventSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewMIDINoteEvent adds an event of type [MIDINoteMessage] to a music track.
@@ -10126,16 +10590,26 @@ func MusicTrackNewMIDINoteEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, 
 	return result
 }
 
-var _musicTrackNewMIDIRawDataEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inRawData *MIDIRawData) int32
+var _musicTrackNewMIDIRawDataEventSymbol uintptr
 var _musicTrackNewMIDIRawDataEventErr error
 
 // TryMusicTrackNewMIDIRawDataEvent is like [MusicTrackNewMIDIRawDataEvent] but returns an error
 // instead of panicking if MusicTrackNewMIDIRawDataEvent is unavailable at run time.
 func TryMusicTrackNewMIDIRawDataEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inRawData *MIDIRawData) (int32, error) {
-	if _musicTrackNewMIDIRawDataEvent == nil {
+	if _musicTrackNewMIDIRawDataEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewMIDIRawDataEvent", "10.0", _musicTrackNewMIDIRawDataEventErr)
 	}
-	return _musicTrackNewMIDIRawDataEvent(inTrack, inTimeStamp, inRawData), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inRawData != nil {
+		_pinner.Pin(inRawData)
+	}
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(unsafe.Pointer(inRawData))
+	_r1, _, _ := appleffi.Call(_musicTrackNewMIDIRawDataEventSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewMIDIRawDataEvent adds an event of type [MIDIRawData] to a music track.
@@ -10154,16 +10628,26 @@ func MusicTrackNewMIDIRawDataEvent(inTrack MusicTrack, inTimeStamp MusicTimeStam
 	return result
 }
 
-var _musicTrackNewMetaEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMetaEvent *MIDIMetaEvent) int32
+var _musicTrackNewMetaEventSymbol uintptr
 var _musicTrackNewMetaEventErr error
 
 // TryMusicTrackNewMetaEvent is like [MusicTrackNewMetaEvent] but returns an error
 // instead of panicking if MusicTrackNewMetaEvent is unavailable at run time.
 func TryMusicTrackNewMetaEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMetaEvent *MIDIMetaEvent) (int32, error) {
-	if _musicTrackNewMetaEvent == nil {
+	if _musicTrackNewMetaEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewMetaEvent", "10.0", _musicTrackNewMetaEventErr)
 	}
-	return _musicTrackNewMetaEvent(inTrack, inTimeStamp, inMetaEvent), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inMetaEvent != nil {
+		_pinner.Pin(inMetaEvent)
+	}
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(unsafe.Pointer(inMetaEvent))
+	_r1, _, _ := appleffi.Call(_musicTrackNewMetaEventSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewMetaEvent adds an event of type [MIDIMetaEvent] to a music track.
@@ -10182,16 +10666,26 @@ func MusicTrackNewMetaEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inMe
 	return result
 }
 
-var _musicTrackNewParameterEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inInfo *ParameterEvent) int32
+var _musicTrackNewParameterEventSymbol uintptr
 var _musicTrackNewParameterEventErr error
 
 // TryMusicTrackNewParameterEvent is like [MusicTrackNewParameterEvent] but returns an error
 // instead of panicking if MusicTrackNewParameterEvent is unavailable at run time.
 func TryMusicTrackNewParameterEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inInfo *ParameterEvent) (int32, error) {
-	if _musicTrackNewParameterEvent == nil {
+	if _musicTrackNewParameterEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewParameterEvent", "10.2", _musicTrackNewParameterEventErr)
 	}
-	return _musicTrackNewParameterEvent(inTrack, inTimeStamp, inInfo), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inInfo != nil {
+		_pinner.Pin(inInfo)
+	}
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(unsafe.Pointer(inInfo))
+	_r1, _, _ := appleffi.Call(_musicTrackNewParameterEventSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewParameterEvent adds an event of type [ParameterEvent] to a music track.
@@ -10210,16 +10704,26 @@ func MusicTrackNewParameterEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp,
 	return result
 }
 
-var _musicTrackNewUserEvent func(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inUserData *MusicEventUserData) int32
+var _musicTrackNewUserEventSymbol uintptr
 var _musicTrackNewUserEventErr error
 
 // TryMusicTrackNewUserEvent is like [MusicTrackNewUserEvent] but returns an error
 // instead of panicking if MusicTrackNewUserEvent is unavailable at run time.
 func TryMusicTrackNewUserEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inUserData *MusicEventUserData) (int32, error) {
-	if _musicTrackNewUserEvent == nil {
+	if _musicTrackNewUserEventSymbol == 0 {
 		return 0, symbolCallError("MusicTrackNewUserEvent", "10.0", _musicTrackNewUserEventErr)
 	}
-	return _musicTrackNewUserEvent(inTrack, inTimeStamp, inUserData), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inUserData != nil {
+		_pinner.Pin(inUserData)
+	}
+	_args[0] = uintptr(inTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inTimeStamp)))
+	_args[2] = uintptr(unsafe.Pointer(inUserData))
+	_r1, _, _ := appleffi.Call(_musicTrackNewUserEventSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // MusicTrackNewUserEvent adds an event of type [MusicEventUserData] to a music track.
@@ -10238,16 +10742,17 @@ func MusicTrackNewUserEvent(inTrack MusicTrack, inTimeStamp MusicTimeStamp, inUs
 	return result
 }
 
-var _musicTrackSetDestMIDIEndpoint func(inTrack MusicTrack, inEndpoint uint32) int32
+var _musicTrackSetDestMIDIEndpointSymbol uintptr
 var _musicTrackSetDestMIDIEndpointErr error
 
 // TryMusicTrackSetDestMIDIEndpoint is like [MusicTrackSetDestMIDIEndpoint] but returns an error
 // instead of panicking if MusicTrackSetDestMIDIEndpoint is unavailable at run time.
 func TryMusicTrackSetDestMIDIEndpoint(inTrack MusicTrack, inEndpoint uint32) (int32, error) {
-	if _musicTrackSetDestMIDIEndpoint == nil {
+	if _musicTrackSetDestMIDIEndpointSymbol == 0 {
 		return 0, symbolCallError("MusicTrackSetDestMIDIEndpoint", "10.1", _musicTrackSetDestMIDIEndpointErr)
 	}
-	return _musicTrackSetDestMIDIEndpoint(inTrack, inEndpoint), nil
+	_r1 := appleffi.Call2(_musicTrackSetDestMIDIEndpointSymbol, uintptr(inTrack), uintptr(inEndpoint))
+	return int32(_r1), nil
 }
 
 // MusicTrackSetDestMIDIEndpoint sets the music track’s event target to a MIDI endpoint.
@@ -10266,16 +10771,17 @@ func MusicTrackSetDestMIDIEndpoint(inTrack MusicTrack, inEndpoint uint32) int32 
 	return result
 }
 
-var _musicTrackSetDestNode func(inTrack MusicTrack, inNode AUNode) int32
+var _musicTrackSetDestNodeSymbol uintptr
 var _musicTrackSetDestNodeErr error
 
 // TryMusicTrackSetDestNode is like [MusicTrackSetDestNode] but returns an error
 // instead of panicking if MusicTrackSetDestNode is unavailable at run time.
 func TryMusicTrackSetDestNode(inTrack MusicTrack, inNode AUNode) (int32, error) {
-	if _musicTrackSetDestNode == nil {
+	if _musicTrackSetDestNodeSymbol == 0 {
 		return 0, symbolCallError("MusicTrackSetDestNode", "10.0", _musicTrackSetDestNodeErr)
 	}
-	return _musicTrackSetDestNode(inTrack, inNode), nil
+	_r1 := appleffi.Call2(_musicTrackSetDestNodeSymbol, uintptr(inTrack), uintptr(inNode))
+	return int32(_r1), nil
 }
 
 // MusicTrackSetDestNode sets the music track’s event target to an audio unit node.
@@ -10294,16 +10800,17 @@ func MusicTrackSetDestNode(inTrack MusicTrack, inNode AUNode) int32 {
 	return result
 }
 
-var _musicTrackSetProperty func(inTrack MusicTrack, inPropertyID uint32, inData unsafe.Pointer, inLength uint32) int32
+var _musicTrackSetPropertySymbol uintptr
 var _musicTrackSetPropertyErr error
 
 // TryMusicTrackSetProperty is like [MusicTrackSetProperty] but returns an error
 // instead of panicking if MusicTrackSetProperty is unavailable at run time.
 func TryMusicTrackSetProperty(inTrack MusicTrack, inPropertyID uint32, inData unsafe.Pointer, inLength uint32) (int32, error) {
-	if _musicTrackSetProperty == nil {
+	if _musicTrackSetPropertySymbol == 0 {
 		return 0, symbolCallError("MusicTrackSetProperty", "10.0", _musicTrackSetPropertyErr)
 	}
-	return _musicTrackSetProperty(inTrack, inPropertyID, inData, inLength), nil
+	_r1 := appleffi.Call4(_musicTrackSetPropertySymbol, uintptr(inTrack), uintptr(inPropertyID), uintptr(inData), uintptr(inLength))
+	return int32(_r1), nil
 }
 
 // MusicTrackSetProperty sets a music track property value.
@@ -10353,16 +10860,17 @@ func NewAUGraph(outGraph *AUGraph) int32 {
 	return result
 }
 
-var _newMusicEventIterator func(inTrack MusicTrack, outIterator *MusicEventIterator) int32
+var _newMusicEventIteratorSymbol uintptr
 var _newMusicEventIteratorErr error
 
 // TryNewMusicEventIterator is like [NewMusicEventIterator] but returns an error
 // instead of panicking if NewMusicEventIterator is unavailable at run time.
 func TryNewMusicEventIterator(inTrack MusicTrack, outIterator *MusicEventIterator) (int32, error) {
-	if _newMusicEventIterator == nil {
+	if _newMusicEventIteratorSymbol == 0 {
 		return 0, symbolCallError("NewMusicEventIterator", "10.0", _newMusicEventIteratorErr)
 	}
-	return _newMusicEventIterator(inTrack, outIterator), nil
+	_r1 := appleffi.Call2(_newMusicEventIteratorSymbol, uintptr(inTrack), uintptr(unsafe.Pointer(outIterator)))
+	return int32(_r1), nil
 }
 
 // NewMusicEventIterator creates a new music event iterator.
@@ -10439,16 +10947,27 @@ func NewMusicSequence(outSequence *MusicSequence) int32 {
 	return result
 }
 
-var _newMusicTrackFrom func(inSourceTrack MusicTrack, inSourceStartTime MusicTimeStamp, inSourceEndTime MusicTimeStamp, outNewTrack *MusicTrack) int32
+var _newMusicTrackFromSymbol uintptr
 var _newMusicTrackFromErr error
 
 // TryNewMusicTrackFrom is like [NewMusicTrackFrom] but returns an error
 // instead of panicking if NewMusicTrackFrom is unavailable at run time.
 func TryNewMusicTrackFrom(inSourceTrack MusicTrack, inSourceStartTime MusicTimeStamp, inSourceEndTime MusicTimeStamp, outNewTrack *MusicTrack) (int32, error) {
-	if _newMusicTrackFrom == nil {
+	if _newMusicTrackFromSymbol == 0 {
 		return 0, symbolCallError("NewMusicTrackFrom", "10.0", _newMusicTrackFromErr)
 	}
-	return _newMusicTrackFrom(inSourceTrack, inSourceStartTime, inSourceEndTime, outNewTrack), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if outNewTrack != nil {
+		_pinner.Pin(outNewTrack)
+	}
+	_args[0] = uintptr(inSourceTrack)
+	_args[1] = uintptr(math.Float64bits(float64(inSourceStartTime)))
+	_args[2] = uintptr(math.Float64bits(float64(inSourceEndTime)))
+	_args[3] = uintptr(unsafe.Pointer(outNewTrack))
+	_r1, _, _ := appleffi.Call(_newMusicTrackFromSymbol, 4, &_args, 0x6)
+	return int32(_r1), nil
 }
 
 // NewMusicTrackFrom.
@@ -10478,212 +10997,212 @@ func init() {
 	registerFunc(&_aUEventListenerCreateWithDispatchQueue, &_aUEventListenerCreateWithDispatchQueueErr, frameworkHandle, "AUEventListenerCreateWithDispatchQueue", "10.6")
 	registerSymbol(&_aUEventListenerNotifySymbol, &_aUEventListenerNotifyErr, frameworkHandle, "AUEventListenerNotify", "10.3")
 	registerSymbol(&_aUEventListenerRemoveEventTypeSymbol, &_aUEventListenerRemoveEventTypeErr, frameworkHandle, "AUEventListenerRemoveEventType", "10.3")
-	registerFunc(&_aUGraphAddNode, &_aUGraphAddNodeErr, frameworkHandle, "AUGraphAddNode", "10.5")
+	registerSymbol(&_aUGraphAddNodeSymbol, &_aUGraphAddNodeErr, frameworkHandle, "AUGraphAddNode", "10.5")
 	registerFunc(&_aUGraphAddRenderNotify, &_aUGraphAddRenderNotifyErr, frameworkHandle, "AUGraphAddRenderNotify", "10.2")
-	registerFunc(&_aUGraphClearConnections, &_aUGraphClearConnectionsErr, frameworkHandle, "AUGraphClearConnections", "10.0")
-	registerFunc(&_aUGraphClose, &_aUGraphCloseErr, frameworkHandle, "AUGraphClose", "10.0")
-	registerFunc(&_aUGraphConnectNodeInput, &_aUGraphConnectNodeInputErr, frameworkHandle, "AUGraphConnectNodeInput", "10.0")
-	registerFunc(&_aUGraphCountNodeConnections, &_aUGraphCountNodeConnectionsErr, frameworkHandle, "AUGraphCountNodeConnections", "10.3")
-	registerFunc(&_aUGraphCountNodeInteractions, &_aUGraphCountNodeInteractionsErr, frameworkHandle, "AUGraphCountNodeInteractions", "10.5")
-	registerFunc(&_aUGraphDisconnectNodeInput, &_aUGraphDisconnectNodeInputErr, frameworkHandle, "AUGraphDisconnectNodeInput", "10.0")
-	registerFunc(&_aUGraphGetCPULoad, &_aUGraphGetCPULoadErr, frameworkHandle, "AUGraphGetCPULoad", "10.1")
-	registerFunc(&_aUGraphGetConnectionInfo, &_aUGraphGetConnectionInfoErr, frameworkHandle, "AUGraphGetConnectionInfo", "10.1")
-	registerFunc(&_aUGraphGetIndNode, &_aUGraphGetIndNodeErr, frameworkHandle, "AUGraphGetIndNode", "10.0")
-	registerFunc(&_aUGraphGetInteractionInfo, &_aUGraphGetInteractionInfoErr, frameworkHandle, "AUGraphGetInteractionInfo", "10.5")
-	registerFunc(&_aUGraphGetMaxCPULoad, &_aUGraphGetMaxCPULoadErr, frameworkHandle, "AUGraphGetMaxCPULoad", "10.3")
-	registerFunc(&_aUGraphGetNodeConnections, &_aUGraphGetNodeConnectionsErr, frameworkHandle, "AUGraphGetNodeConnections", "10.3")
-	registerFunc(&_aUGraphGetNodeCount, &_aUGraphGetNodeCountErr, frameworkHandle, "AUGraphGetNodeCount", "10.0")
+	registerSymbol(&_aUGraphClearConnectionsSymbol, &_aUGraphClearConnectionsErr, frameworkHandle, "AUGraphClearConnections", "10.0")
+	registerSymbol(&_aUGraphCloseSymbol, &_aUGraphCloseErr, frameworkHandle, "AUGraphClose", "10.0")
+	registerSymbol(&_aUGraphConnectNodeInputSymbol, &_aUGraphConnectNodeInputErr, frameworkHandle, "AUGraphConnectNodeInput", "10.0")
+	registerSymbol(&_aUGraphCountNodeConnectionsSymbol, &_aUGraphCountNodeConnectionsErr, frameworkHandle, "AUGraphCountNodeConnections", "10.3")
+	registerSymbol(&_aUGraphCountNodeInteractionsSymbol, &_aUGraphCountNodeInteractionsErr, frameworkHandle, "AUGraphCountNodeInteractions", "10.5")
+	registerSymbol(&_aUGraphDisconnectNodeInputSymbol, &_aUGraphDisconnectNodeInputErr, frameworkHandle, "AUGraphDisconnectNodeInput", "10.0")
+	registerSymbol(&_aUGraphGetCPULoadSymbol, &_aUGraphGetCPULoadErr, frameworkHandle, "AUGraphGetCPULoad", "10.1")
+	registerSymbol(&_aUGraphGetConnectionInfoSymbol, &_aUGraphGetConnectionInfoErr, frameworkHandle, "AUGraphGetConnectionInfo", "10.1")
+	registerSymbol(&_aUGraphGetIndNodeSymbol, &_aUGraphGetIndNodeErr, frameworkHandle, "AUGraphGetIndNode", "10.0")
+	registerSymbol(&_aUGraphGetInteractionInfoSymbol, &_aUGraphGetInteractionInfoErr, frameworkHandle, "AUGraphGetInteractionInfo", "10.5")
+	registerSymbol(&_aUGraphGetMaxCPULoadSymbol, &_aUGraphGetMaxCPULoadErr, frameworkHandle, "AUGraphGetMaxCPULoad", "10.3")
+	registerSymbol(&_aUGraphGetNodeConnectionsSymbol, &_aUGraphGetNodeConnectionsErr, frameworkHandle, "AUGraphGetNodeConnections", "10.3")
+	registerSymbol(&_aUGraphGetNodeCountSymbol, &_aUGraphGetNodeCountErr, frameworkHandle, "AUGraphGetNodeCount", "10.0")
 	registerFunc(&_aUGraphGetNodeInfo, &_aUGraphGetNodeInfoErr, frameworkHandle, "AUGraphGetNodeInfo", "10.0")
-	registerFunc(&_aUGraphGetNodeInfoSubGraph, &_aUGraphGetNodeInfoSubGraphErr, frameworkHandle, "AUGraphGetNodeInfoSubGraph", "10.2")
-	registerFunc(&_aUGraphGetNodeInteractions, &_aUGraphGetNodeInteractionsErr, frameworkHandle, "AUGraphGetNodeInteractions", "10.5")
-	registerFunc(&_aUGraphGetNumberOfConnections, &_aUGraphGetNumberOfConnectionsErr, frameworkHandle, "AUGraphGetNumberOfConnections", "10.1")
-	registerFunc(&_aUGraphGetNumberOfInteractions, &_aUGraphGetNumberOfInteractionsErr, frameworkHandle, "AUGraphGetNumberOfInteractions", "10.5")
-	registerFunc(&_aUGraphInitialize, &_aUGraphInitializeErr, frameworkHandle, "AUGraphInitialize", "10.0")
-	registerFunc(&_aUGraphIsInitialized, &_aUGraphIsInitializedErr, frameworkHandle, "AUGraphIsInitialized", "10.0")
-	registerFunc(&_aUGraphIsNodeSubGraph, &_aUGraphIsNodeSubGraphErr, frameworkHandle, "AUGraphIsNodeSubGraph", "10.2")
-	registerFunc(&_aUGraphIsOpen, &_aUGraphIsOpenErr, frameworkHandle, "AUGraphIsOpen", "10.0")
-	registerFunc(&_aUGraphIsRunning, &_aUGraphIsRunningErr, frameworkHandle, "AUGraphIsRunning", "10.0")
-	registerFunc(&_aUGraphNewNode, &_aUGraphNewNodeErr, frameworkHandle, "AUGraphNewNode", "10.0")
-	registerFunc(&_aUGraphNewNodeSubGraph, &_aUGraphNewNodeSubGraphErr, frameworkHandle, "AUGraphNewNodeSubGraph", "10.2")
+	registerSymbol(&_aUGraphGetNodeInfoSubGraphSymbol, &_aUGraphGetNodeInfoSubGraphErr, frameworkHandle, "AUGraphGetNodeInfoSubGraph", "10.2")
+	registerSymbol(&_aUGraphGetNodeInteractionsSymbol, &_aUGraphGetNodeInteractionsErr, frameworkHandle, "AUGraphGetNodeInteractions", "10.5")
+	registerSymbol(&_aUGraphGetNumberOfConnectionsSymbol, &_aUGraphGetNumberOfConnectionsErr, frameworkHandle, "AUGraphGetNumberOfConnections", "10.1")
+	registerSymbol(&_aUGraphGetNumberOfInteractionsSymbol, &_aUGraphGetNumberOfInteractionsErr, frameworkHandle, "AUGraphGetNumberOfInteractions", "10.5")
+	registerSymbol(&_aUGraphInitializeSymbol, &_aUGraphInitializeErr, frameworkHandle, "AUGraphInitialize", "10.0")
+	registerSymbol(&_aUGraphIsInitializedSymbol, &_aUGraphIsInitializedErr, frameworkHandle, "AUGraphIsInitialized", "10.0")
+	registerSymbol(&_aUGraphIsNodeSubGraphSymbol, &_aUGraphIsNodeSubGraphErr, frameworkHandle, "AUGraphIsNodeSubGraph", "10.2")
+	registerSymbol(&_aUGraphIsOpenSymbol, &_aUGraphIsOpenErr, frameworkHandle, "AUGraphIsOpen", "10.0")
+	registerSymbol(&_aUGraphIsRunningSymbol, &_aUGraphIsRunningErr, frameworkHandle, "AUGraphIsRunning", "10.0")
+	registerSymbol(&_aUGraphNewNodeSymbol, &_aUGraphNewNodeErr, frameworkHandle, "AUGraphNewNode", "10.0")
+	registerSymbol(&_aUGraphNewNodeSubGraphSymbol, &_aUGraphNewNodeSubGraphErr, frameworkHandle, "AUGraphNewNodeSubGraph", "10.2")
 	registerFunc(&_aUGraphNodeInfo, &_aUGraphNodeInfoErr, frameworkHandle, "AUGraphNodeInfo", "10.5")
-	registerFunc(&_aUGraphOpen, &_aUGraphOpenErr, frameworkHandle, "AUGraphOpen", "10.0")
-	registerFunc(&_aUGraphRemoveNode, &_aUGraphRemoveNodeErr, frameworkHandle, "AUGraphRemoveNode", "10.0")
+	registerSymbol(&_aUGraphOpenSymbol, &_aUGraphOpenErr, frameworkHandle, "AUGraphOpen", "10.0")
+	registerSymbol(&_aUGraphRemoveNodeSymbol, &_aUGraphRemoveNodeErr, frameworkHandle, "AUGraphRemoveNode", "10.0")
 	registerFunc(&_aUGraphRemoveRenderNotify, &_aUGraphRemoveRenderNotifyErr, frameworkHandle, "AUGraphRemoveRenderNotify", "10.2")
-	registerFunc(&_aUGraphSetNodeInputCallback, &_aUGraphSetNodeInputCallbackErr, frameworkHandle, "AUGraphSetNodeInputCallback", "10.5")
-	registerFunc(&_aUGraphStart, &_aUGraphStartErr, frameworkHandle, "AUGraphStart", "10.0")
-	registerFunc(&_aUGraphStop, &_aUGraphStopErr, frameworkHandle, "AUGraphStop", "10.0")
-	registerFunc(&_aUGraphUninitialize, &_aUGraphUninitializeErr, frameworkHandle, "AUGraphUninitialize", "10.0")
-	registerFunc(&_aUGraphUpdate, &_aUGraphUpdateErr, frameworkHandle, "AUGraphUpdate", "10.0")
-	registerFunc(&_aUListenerAddParameter, &_aUListenerAddParameterErr, frameworkHandle, "AUListenerAddParameter", "10.2")
+	registerSymbol(&_aUGraphSetNodeInputCallbackSymbol, &_aUGraphSetNodeInputCallbackErr, frameworkHandle, "AUGraphSetNodeInputCallback", "10.5")
+	registerSymbol(&_aUGraphStartSymbol, &_aUGraphStartErr, frameworkHandle, "AUGraphStart", "10.0")
+	registerSymbol(&_aUGraphStopSymbol, &_aUGraphStopErr, frameworkHandle, "AUGraphStop", "10.0")
+	registerSymbol(&_aUGraphUninitializeSymbol, &_aUGraphUninitializeErr, frameworkHandle, "AUGraphUninitialize", "10.0")
+	registerSymbol(&_aUGraphUpdateSymbol, &_aUGraphUpdateErr, frameworkHandle, "AUGraphUpdate", "10.0")
+	registerSymbol(&_aUListenerAddParameterSymbol, &_aUListenerAddParameterErr, frameworkHandle, "AUListenerAddParameter", "10.2")
 	registerFunc(&_aUListenerCreate, &_aUListenerCreateErr, frameworkHandle, "AUListenerCreate", "10.2")
 	registerFunc(&_aUListenerCreateWithDispatchQueue, &_aUListenerCreateWithDispatchQueueErr, frameworkHandle, "AUListenerCreateWithDispatchQueue", "10.6")
-	registerFunc(&_aUListenerDispose, &_aUListenerDisposeErr, frameworkHandle, "AUListenerDispose", "10.2")
-	registerFunc(&_aUListenerRemoveParameter, &_aUListenerRemoveParameterErr, frameworkHandle, "AUListenerRemoveParameter", "10.2")
+	registerSymbol(&_aUListenerDisposeSymbol, &_aUListenerDisposeErr, frameworkHandle, "AUListenerDispose", "10.2")
+	registerSymbol(&_aUListenerRemoveParameterSymbol, &_aUListenerRemoveParameterErr, frameworkHandle, "AUListenerRemoveParameter", "10.2")
 	registerSymbol(&_aUParameterFormatValueSymbol, &_aUParameterFormatValueErr, frameworkHandle, "AUParameterFormatValue", "10.2")
-	registerFunc(&_aUParameterListenerNotify, &_aUParameterListenerNotifyErr, frameworkHandle, "AUParameterListenerNotify", "10.2")
-	registerFunc(&_aUParameterSet, &_aUParameterSetErr, frameworkHandle, "AUParameterSet", "10.2")
+	registerSymbol(&_aUParameterListenerNotifySymbol, &_aUParameterListenerNotifyErr, frameworkHandle, "AUParameterListenerNotify", "10.2")
+	registerSymbol(&_aUParameterSetSymbol, &_aUParameterSetErr, frameworkHandle, "AUParameterSet", "10.2")
 	registerSymbol(&_aUParameterValueFromLinearSymbol, &_aUParameterValueFromLinearErr, frameworkHandle, "AUParameterValueFromLinear", "10.2")
 	registerSymbol(&_aUParameterValueToLinearSymbol, &_aUParameterValueToLinearErr, frameworkHandle, "AUParameterValueToLinear", "10.2")
-	registerFunc(&_audioCodecAppendInputBufferList, &_audioCodecAppendInputBufferListErr, frameworkHandle, "AudioCodecAppendInputBufferList", "10.7")
-	registerFunc(&_audioCodecAppendInputData, &_audioCodecAppendInputDataErr, frameworkHandle, "AudioCodecAppendInputData", "10.2")
-	registerFunc(&_audioCodecGetProperty, &_audioCodecGetPropertyErr, frameworkHandle, "AudioCodecGetProperty", "10.2")
-	registerFunc(&_audioCodecGetPropertyInfo, &_audioCodecGetPropertyInfoErr, frameworkHandle, "AudioCodecGetPropertyInfo", "10.2")
-	registerFunc(&_audioCodecInitialize, &_audioCodecInitializeErr, frameworkHandle, "AudioCodecInitialize", "10.2")
-	registerFunc(&_audioCodecProduceOutputBufferList, &_audioCodecProduceOutputBufferListErr, frameworkHandle, "AudioCodecProduceOutputBufferList", "10.7")
-	registerFunc(&_audioCodecProduceOutputPackets, &_audioCodecProduceOutputPacketsErr, frameworkHandle, "AudioCodecProduceOutputPackets", "10.2")
-	registerFunc(&_audioCodecReset, &_audioCodecResetErr, frameworkHandle, "AudioCodecReset", "10.2")
-	registerFunc(&_audioCodecSetProperty, &_audioCodecSetPropertyErr, frameworkHandle, "AudioCodecSetProperty", "10.2")
-	registerFunc(&_audioCodecUninitialize, &_audioCodecUninitializeErr, frameworkHandle, "AudioCodecUninitialize", "10.2")
-	registerFunc(&_audioComponentCopyConfigurationInfo, &_audioComponentCopyConfigurationInfoErr, frameworkHandle, "AudioComponentCopyConfigurationInfo", "10.7")
-	registerFunc(&_audioComponentCopyIcon, &_audioComponentCopyIconErr, frameworkHandle, "AudioComponentCopyIcon", "11.0")
-	registerFunc(&_audioComponentCopyName, &_audioComponentCopyNameErr, frameworkHandle, "AudioComponentCopyName", "10.6")
+	registerSymbol(&_audioCodecAppendInputBufferListSymbol, &_audioCodecAppendInputBufferListErr, frameworkHandle, "AudioCodecAppendInputBufferList", "10.7")
+	registerSymbol(&_audioCodecAppendInputDataSymbol, &_audioCodecAppendInputDataErr, frameworkHandle, "AudioCodecAppendInputData", "10.2")
+	registerSymbol(&_audioCodecGetPropertySymbol, &_audioCodecGetPropertyErr, frameworkHandle, "AudioCodecGetProperty", "10.2")
+	registerSymbol(&_audioCodecGetPropertyInfoSymbol, &_audioCodecGetPropertyInfoErr, frameworkHandle, "AudioCodecGetPropertyInfo", "10.2")
+	registerSymbol(&_audioCodecInitializeSymbol, &_audioCodecInitializeErr, frameworkHandle, "AudioCodecInitialize", "10.2")
+	registerSymbol(&_audioCodecProduceOutputBufferListSymbol, &_audioCodecProduceOutputBufferListErr, frameworkHandle, "AudioCodecProduceOutputBufferList", "10.7")
+	registerSymbol(&_audioCodecProduceOutputPacketsSymbol, &_audioCodecProduceOutputPacketsErr, frameworkHandle, "AudioCodecProduceOutputPackets", "10.2")
+	registerSymbol(&_audioCodecResetSymbol, &_audioCodecResetErr, frameworkHandle, "AudioCodecReset", "10.2")
+	registerSymbol(&_audioCodecSetPropertySymbol, &_audioCodecSetPropertyErr, frameworkHandle, "AudioCodecSetProperty", "10.2")
+	registerSymbol(&_audioCodecUninitializeSymbol, &_audioCodecUninitializeErr, frameworkHandle, "AudioCodecUninitialize", "10.2")
+	registerSymbol(&_audioComponentCopyConfigurationInfoSymbol, &_audioComponentCopyConfigurationInfoErr, frameworkHandle, "AudioComponentCopyConfigurationInfo", "10.7")
+	registerSymbol(&_audioComponentCopyIconSymbol, &_audioComponentCopyIconErr, frameworkHandle, "AudioComponentCopyIcon", "11.0")
+	registerSymbol(&_audioComponentCopyNameSymbol, &_audioComponentCopyNameErr, frameworkHandle, "AudioComponentCopyName", "10.6")
 	registerSymbol(&_audioComponentCountSymbol, &_audioComponentCountErr, frameworkHandle, "AudioComponentCount", "10.6")
-	registerFunc(&_audioComponentFindNext, &_audioComponentFindNextErr, frameworkHandle, "AudioComponentFindNext", "10.6")
-	registerFunc(&_audioComponentGetDescription, &_audioComponentGetDescriptionErr, frameworkHandle, "AudioComponentGetDescription", "10.6")
-	registerFunc(&_audioComponentGetIcon, &_audioComponentGetIconErr, frameworkHandle, "AudioComponentGetIcon", "10.11")
-	registerFunc(&_audioComponentGetVersion, &_audioComponentGetVersionErr, frameworkHandle, "AudioComponentGetVersion", "10.6")
-	registerFunc(&_audioComponentInstanceCanDo, &_audioComponentInstanceCanDoErr, frameworkHandle, "AudioComponentInstanceCanDo", "10.6")
-	registerFunc(&_audioComponentInstanceDispose, &_audioComponentInstanceDisposeErr, frameworkHandle, "AudioComponentInstanceDispose", "10.6")
-	registerFunc(&_audioComponentInstanceGetComponent, &_audioComponentInstanceGetComponentErr, frameworkHandle, "AudioComponentInstanceGetComponent", "10.6")
-	registerFunc(&_audioComponentInstanceNew, &_audioComponentInstanceNewErr, frameworkHandle, "AudioComponentInstanceNew", "10.6")
+	registerSymbol(&_audioComponentFindNextSymbol, &_audioComponentFindNextErr, frameworkHandle, "AudioComponentFindNext", "10.6")
+	registerSymbol(&_audioComponentGetDescriptionSymbol, &_audioComponentGetDescriptionErr, frameworkHandle, "AudioComponentGetDescription", "10.6")
+	registerSymbol(&_audioComponentGetIconSymbol, &_audioComponentGetIconErr, frameworkHandle, "AudioComponentGetIcon", "10.11")
+	registerSymbol(&_audioComponentGetVersionSymbol, &_audioComponentGetVersionErr, frameworkHandle, "AudioComponentGetVersion", "10.6")
+	registerSymbol(&_audioComponentInstanceCanDoSymbol, &_audioComponentInstanceCanDoErr, frameworkHandle, "AudioComponentInstanceCanDo", "10.6")
+	registerSymbol(&_audioComponentInstanceDisposeSymbol, &_audioComponentInstanceDisposeErr, frameworkHandle, "AudioComponentInstanceDispose", "10.6")
+	registerSymbol(&_audioComponentInstanceGetComponentSymbol, &_audioComponentInstanceGetComponentErr, frameworkHandle, "AudioComponentInstanceGetComponent", "10.6")
+	registerSymbol(&_audioComponentInstanceNewSymbol, &_audioComponentInstanceNewErr, frameworkHandle, "AudioComponentInstanceNew", "10.6")
 	registerFunc(&_audioComponentInstantiate, &_audioComponentInstantiateErr, frameworkHandle, "AudioComponentInstantiate", "10.11")
 	registerFunc(&_audioComponentRegister, &_audioComponentRegisterErr, frameworkHandle, "AudioComponentRegister", "10.7")
-	registerFunc(&_audioComponentValidate, &_audioComponentValidateErr, frameworkHandle, "AudioComponentValidate", "10.7")
+	registerSymbol(&_audioComponentValidateSymbol, &_audioComponentValidateErr, frameworkHandle, "AudioComponentValidate", "10.7")
 	registerFunc(&_audioComponentValidateWithResults, &_audioComponentValidateWithResultsErr, frameworkHandle, "AudioComponentValidateWithResults", "13.0")
-	registerFunc(&_audioConverterConvertBuffer, &_audioConverterConvertBufferErr, frameworkHandle, "AudioConverterConvertBuffer", "10.1")
-	registerFunc(&_audioConverterConvertComplexBuffer, &_audioConverterConvertComplexBufferErr, frameworkHandle, "AudioConverterConvertComplexBuffer", "10.7")
-	registerFunc(&_audioConverterDispose, &_audioConverterDisposeErr, frameworkHandle, "AudioConverterDispose", "10.1")
+	registerSymbol(&_audioConverterConvertBufferSymbol, &_audioConverterConvertBufferErr, frameworkHandle, "AudioConverterConvertBuffer", "10.1")
+	registerSymbol(&_audioConverterConvertComplexBufferSymbol, &_audioConverterConvertComplexBufferErr, frameworkHandle, "AudioConverterConvertComplexBuffer", "10.7")
+	registerSymbol(&_audioConverterDisposeSymbol, &_audioConverterDisposeErr, frameworkHandle, "AudioConverterDispose", "10.1")
 	registerFunc(&_audioConverterFillBuffer, &_audioConverterFillBufferErr, frameworkHandle, "AudioConverterFillBuffer", "10.1")
 	registerFunc(&_audioConverterFillComplexBuffer, &_audioConverterFillComplexBufferErr, frameworkHandle, "AudioConverterFillComplexBuffer", "10.2")
 	registerFunc(&_audioConverterFillComplexBufferRealtimeSafe, &_audioConverterFillComplexBufferRealtimeSafeErr, frameworkHandle, "AudioConverterFillComplexBufferRealtimeSafe", "26.0")
 	registerFunc(&_audioConverterFillComplexBufferWithPacketDependencies, &_audioConverterFillComplexBufferWithPacketDependenciesErr, frameworkHandle, "AudioConverterFillComplexBufferWithPacketDependencies", "26.0")
-	registerFunc(&_audioConverterGetProperty, &_audioConverterGetPropertyErr, frameworkHandle, "AudioConverterGetProperty", "10.1")
-	registerFunc(&_audioConverterGetPropertyInfo, &_audioConverterGetPropertyInfoErr, frameworkHandle, "AudioConverterGetPropertyInfo", "10.1")
+	registerSymbol(&_audioConverterGetPropertySymbol, &_audioConverterGetPropertyErr, frameworkHandle, "AudioConverterGetProperty", "10.1")
+	registerSymbol(&_audioConverterGetPropertyInfoSymbol, &_audioConverterGetPropertyInfoErr, frameworkHandle, "AudioConverterGetPropertyInfo", "10.1")
 	registerSymbol(&_audioConverterNewSymbol, &_audioConverterNewErr, frameworkHandle, "AudioConverterNew", "10.1")
 	registerSymbol(&_audioConverterNewSpecificSymbol, &_audioConverterNewSpecificErr, frameworkHandle, "AudioConverterNewSpecific", "10.4")
 	registerSymbol(&_audioConverterNewWithOptionsSymbol, &_audioConverterNewWithOptionsErr, frameworkHandle, "AudioConverterNewWithOptions", "15.0")
-	registerSymbol(&_audioConverterPrepareSymbol, &_audioConverterPrepareErr, frameworkHandle, "AudioConverterPrepare", "15.0")
-	registerFunc(&_audioConverterReset, &_audioConverterResetErr, frameworkHandle, "AudioConverterReset", "10.1")
-	registerFunc(&_audioConverterSetProperty, &_audioConverterSetPropertyErr, frameworkHandle, "AudioConverterSetProperty", "10.1")
-	registerFunc(&_audioFileClose, &_audioFileCloseErr, frameworkHandle, "AudioFileClose", "10.2")
-	registerFunc(&_audioFileComponentCloseFile, &_audioFileComponentCloseFileErr, frameworkHandle, "AudioFileComponentCloseFile", "10.4")
-	registerFunc(&_audioFileComponentCountUserData, &_audioFileComponentCountUserDataErr, frameworkHandle, "AudioFileComponentCountUserData", "10.4")
-	registerFunc(&_audioFileComponentCreate, &_audioFileComponentCreateErr, frameworkHandle, "AudioFileComponentCreate", "10.4")
-	registerFunc(&_audioFileComponentCreateURL, &_audioFileComponentCreateURLErr, frameworkHandle, "AudioFileComponentCreateURL", "10.5")
+	registerFunc(&_audioConverterPrepare, &_audioConverterPrepareErr, frameworkHandle, "AudioConverterPrepare", "15.0")
+	registerSymbol(&_audioConverterResetSymbol, &_audioConverterResetErr, frameworkHandle, "AudioConverterReset", "10.1")
+	registerSymbol(&_audioConverterSetPropertySymbol, &_audioConverterSetPropertyErr, frameworkHandle, "AudioConverterSetProperty", "10.1")
+	registerSymbol(&_audioFileCloseSymbol, &_audioFileCloseErr, frameworkHandle, "AudioFileClose", "10.2")
+	registerSymbol(&_audioFileComponentCloseFileSymbol, &_audioFileComponentCloseFileErr, frameworkHandle, "AudioFileComponentCloseFile", "10.4")
+	registerSymbol(&_audioFileComponentCountUserDataSymbol, &_audioFileComponentCountUserDataErr, frameworkHandle, "AudioFileComponentCountUserData", "10.4")
+	registerSymbol(&_audioFileComponentCreateSymbol, &_audioFileComponentCreateErr, frameworkHandle, "AudioFileComponentCreate", "10.4")
+	registerSymbol(&_audioFileComponentCreateURLSymbol, &_audioFileComponentCreateURLErr, frameworkHandle, "AudioFileComponentCreateURL", "10.5")
 	registerFunc(&_audioFileComponentDataIsThisFormat, &_audioFileComponentDataIsThisFormatErr, frameworkHandle, "AudioFileComponentDataIsThisFormat", "10.4")
-	registerFunc(&_audioFileComponentExtensionIsThisFormat, &_audioFileComponentExtensionIsThisFormatErr, frameworkHandle, "AudioFileComponentExtensionIsThisFormat", "10.4")
-	registerFunc(&_audioFileComponentFileDataIsThisFormat, &_audioFileComponentFileDataIsThisFormatErr, frameworkHandle, "AudioFileComponentFileDataIsThisFormat", "10.4")
-	registerFunc(&_audioFileComponentFileIsThisFormat, &_audioFileComponentFileIsThisFormatErr, frameworkHandle, "AudioFileComponentFileIsThisFormat", "10.4")
-	registerFunc(&_audioFileComponentGetGlobalInfo, &_audioFileComponentGetGlobalInfoErr, frameworkHandle, "AudioFileComponentGetGlobalInfo", "10.4")
-	registerFunc(&_audioFileComponentGetGlobalInfoSize, &_audioFileComponentGetGlobalInfoSizeErr, frameworkHandle, "AudioFileComponentGetGlobalInfoSize", "10.4")
-	registerFunc(&_audioFileComponentGetProperty, &_audioFileComponentGetPropertyErr, frameworkHandle, "AudioFileComponentGetProperty", "10.4")
-	registerFunc(&_audioFileComponentGetPropertyInfo, &_audioFileComponentGetPropertyInfoErr, frameworkHandle, "AudioFileComponentGetPropertyInfo", "10.4")
-	registerFunc(&_audioFileComponentGetUserData, &_audioFileComponentGetUserDataErr, frameworkHandle, "AudioFileComponentGetUserData", "10.4")
-	registerFunc(&_audioFileComponentGetUserDataAtOffset, &_audioFileComponentGetUserDataAtOffsetErr, frameworkHandle, "AudioFileComponentGetUserDataAtOffset", "14.0")
-	registerFunc(&_audioFileComponentGetUserDataSize, &_audioFileComponentGetUserDataSizeErr, frameworkHandle, "AudioFileComponentGetUserDataSize", "10.4")
-	registerFunc(&_audioFileComponentGetUserDataSize64, &_audioFileComponentGetUserDataSize64Err, frameworkHandle, "AudioFileComponentGetUserDataSize64", "14.0")
-	registerFunc(&_audioFileComponentInitialize, &_audioFileComponentInitializeErr, frameworkHandle, "AudioFileComponentInitialize", "10.4")
+	registerSymbol(&_audioFileComponentExtensionIsThisFormatSymbol, &_audioFileComponentExtensionIsThisFormatErr, frameworkHandle, "AudioFileComponentExtensionIsThisFormat", "10.4")
+	registerSymbol(&_audioFileComponentFileDataIsThisFormatSymbol, &_audioFileComponentFileDataIsThisFormatErr, frameworkHandle, "AudioFileComponentFileDataIsThisFormat", "10.4")
+	registerSymbol(&_audioFileComponentFileIsThisFormatSymbol, &_audioFileComponentFileIsThisFormatErr, frameworkHandle, "AudioFileComponentFileIsThisFormat", "10.4")
+	registerSymbol(&_audioFileComponentGetGlobalInfoSymbol, &_audioFileComponentGetGlobalInfoErr, frameworkHandle, "AudioFileComponentGetGlobalInfo", "10.4")
+	registerSymbol(&_audioFileComponentGetGlobalInfoSizeSymbol, &_audioFileComponentGetGlobalInfoSizeErr, frameworkHandle, "AudioFileComponentGetGlobalInfoSize", "10.4")
+	registerSymbol(&_audioFileComponentGetPropertySymbol, &_audioFileComponentGetPropertyErr, frameworkHandle, "AudioFileComponentGetProperty", "10.4")
+	registerSymbol(&_audioFileComponentGetPropertyInfoSymbol, &_audioFileComponentGetPropertyInfoErr, frameworkHandle, "AudioFileComponentGetPropertyInfo", "10.4")
+	registerSymbol(&_audioFileComponentGetUserDataSymbol, &_audioFileComponentGetUserDataErr, frameworkHandle, "AudioFileComponentGetUserData", "10.4")
+	registerSymbol(&_audioFileComponentGetUserDataAtOffsetSymbol, &_audioFileComponentGetUserDataAtOffsetErr, frameworkHandle, "AudioFileComponentGetUserDataAtOffset", "14.0")
+	registerSymbol(&_audioFileComponentGetUserDataSizeSymbol, &_audioFileComponentGetUserDataSizeErr, frameworkHandle, "AudioFileComponentGetUserDataSize", "10.4")
+	registerSymbol(&_audioFileComponentGetUserDataSize64Symbol, &_audioFileComponentGetUserDataSize64Err, frameworkHandle, "AudioFileComponentGetUserDataSize64", "14.0")
+	registerSymbol(&_audioFileComponentInitializeSymbol, &_audioFileComponentInitializeErr, frameworkHandle, "AudioFileComponentInitialize", "10.4")
 	registerFunc(&_audioFileComponentInitializeWithCallbacks, &_audioFileComponentInitializeWithCallbacksErr, frameworkHandle, "AudioFileComponentInitializeWithCallbacks", "10.4")
-	registerFunc(&_audioFileComponentOpenFile, &_audioFileComponentOpenFileErr, frameworkHandle, "AudioFileComponentOpenFile", "10.4")
-	registerFunc(&_audioFileComponentOpenURL, &_audioFileComponentOpenURLErr, frameworkHandle, "AudioFileComponentOpenURL", "10.5")
+	registerSymbol(&_audioFileComponentOpenFileSymbol, &_audioFileComponentOpenFileErr, frameworkHandle, "AudioFileComponentOpenFile", "10.4")
+	registerSymbol(&_audioFileComponentOpenURLSymbol, &_audioFileComponentOpenURLErr, frameworkHandle, "AudioFileComponentOpenURL", "10.5")
 	registerFunc(&_audioFileComponentOpenWithCallbacks, &_audioFileComponentOpenWithCallbacksErr, frameworkHandle, "AudioFileComponentOpenWithCallbacks", "10.4")
-	registerFunc(&_audioFileComponentOptimize, &_audioFileComponentOptimizeErr, frameworkHandle, "AudioFileComponentOptimize", "10.4")
-	registerFunc(&_audioFileComponentReadBytes, &_audioFileComponentReadBytesErr, frameworkHandle, "AudioFileComponentReadBytes", "10.4")
-	registerFunc(&_audioFileComponentReadPacketData, &_audioFileComponentReadPacketDataErr, frameworkHandle, "AudioFileComponentReadPacketData", "10.4")
-	registerFunc(&_audioFileComponentReadPackets, &_audioFileComponentReadPacketsErr, frameworkHandle, "AudioFileComponentReadPackets", "10.4")
-	registerFunc(&_audioFileComponentRemoveUserData, &_audioFileComponentRemoveUserDataErr, frameworkHandle, "AudioFileComponentRemoveUserData", "10.5")
-	registerFunc(&_audioFileComponentSetProperty, &_audioFileComponentSetPropertyErr, frameworkHandle, "AudioFileComponentSetProperty", "10.4")
-	registerFunc(&_audioFileComponentSetUserData, &_audioFileComponentSetUserDataErr, frameworkHandle, "AudioFileComponentSetUserData", "10.4")
-	registerFunc(&_audioFileComponentWriteBytes, &_audioFileComponentWriteBytesErr, frameworkHandle, "AudioFileComponentWriteBytes", "10.4")
-	registerFunc(&_audioFileComponentWritePackets, &_audioFileComponentWritePacketsErr, frameworkHandle, "AudioFileComponentWritePackets", "10.4")
-	registerFunc(&_audioFileCountUserData, &_audioFileCountUserDataErr, frameworkHandle, "AudioFileCountUserData", "10.4")
+	registerSymbol(&_audioFileComponentOptimizeSymbol, &_audioFileComponentOptimizeErr, frameworkHandle, "AudioFileComponentOptimize", "10.4")
+	registerSymbol(&_audioFileComponentReadBytesSymbol, &_audioFileComponentReadBytesErr, frameworkHandle, "AudioFileComponentReadBytes", "10.4")
+	registerSymbol(&_audioFileComponentReadPacketDataSymbol, &_audioFileComponentReadPacketDataErr, frameworkHandle, "AudioFileComponentReadPacketData", "10.4")
+	registerSymbol(&_audioFileComponentReadPacketsSymbol, &_audioFileComponentReadPacketsErr, frameworkHandle, "AudioFileComponentReadPackets", "10.4")
+	registerSymbol(&_audioFileComponentRemoveUserDataSymbol, &_audioFileComponentRemoveUserDataErr, frameworkHandle, "AudioFileComponentRemoveUserData", "10.5")
+	registerSymbol(&_audioFileComponentSetPropertySymbol, &_audioFileComponentSetPropertyErr, frameworkHandle, "AudioFileComponentSetProperty", "10.4")
+	registerSymbol(&_audioFileComponentSetUserDataSymbol, &_audioFileComponentSetUserDataErr, frameworkHandle, "AudioFileComponentSetUserData", "10.4")
+	registerSymbol(&_audioFileComponentWriteBytesSymbol, &_audioFileComponentWriteBytesErr, frameworkHandle, "AudioFileComponentWriteBytes", "10.4")
+	registerSymbol(&_audioFileComponentWritePacketsSymbol, &_audioFileComponentWritePacketsErr, frameworkHandle, "AudioFileComponentWritePackets", "10.4")
+	registerSymbol(&_audioFileCountUserDataSymbol, &_audioFileCountUserDataErr, frameworkHandle, "AudioFileCountUserData", "10.4")
 	registerSymbol(&_audioFileCreateSymbol, &_audioFileCreateErr, frameworkHandle, "AudioFileCreate", "10.2")
 	registerSymbol(&_audioFileCreateWithURLSymbol, &_audioFileCreateWithURLErr, frameworkHandle, "AudioFileCreateWithURL", "10.5")
 	registerSymbol(&_audioFileGetGlobalInfoSymbol, &_audioFileGetGlobalInfoErr, frameworkHandle, "AudioFileGetGlobalInfo", "10.3")
 	registerSymbol(&_audioFileGetGlobalInfoSizeSymbol, &_audioFileGetGlobalInfoSizeErr, frameworkHandle, "AudioFileGetGlobalInfoSize", "10.3")
-	registerFunc(&_audioFileGetProperty, &_audioFileGetPropertyErr, frameworkHandle, "AudioFileGetProperty", "10.2")
-	registerFunc(&_audioFileGetPropertyInfo, &_audioFileGetPropertyInfoErr, frameworkHandle, "AudioFileGetPropertyInfo", "10.2")
-	registerFunc(&_audioFileGetUserData, &_audioFileGetUserDataErr, frameworkHandle, "AudioFileGetUserData", "10.4")
-	registerFunc(&_audioFileGetUserDataAtOffset, &_audioFileGetUserDataAtOffsetErr, frameworkHandle, "AudioFileGetUserDataAtOffset", "14.0")
-	registerFunc(&_audioFileGetUserDataSize, &_audioFileGetUserDataSizeErr, frameworkHandle, "AudioFileGetUserDataSize", "10.4")
-	registerFunc(&_audioFileGetUserDataSize64, &_audioFileGetUserDataSize64Err, frameworkHandle, "AudioFileGetUserDataSize64", "14.0")
+	registerSymbol(&_audioFileGetPropertySymbol, &_audioFileGetPropertyErr, frameworkHandle, "AudioFileGetProperty", "10.2")
+	registerSymbol(&_audioFileGetPropertyInfoSymbol, &_audioFileGetPropertyInfoErr, frameworkHandle, "AudioFileGetPropertyInfo", "10.2")
+	registerSymbol(&_audioFileGetUserDataSymbol, &_audioFileGetUserDataErr, frameworkHandle, "AudioFileGetUserData", "10.4")
+	registerSymbol(&_audioFileGetUserDataAtOffsetSymbol, &_audioFileGetUserDataAtOffsetErr, frameworkHandle, "AudioFileGetUserDataAtOffset", "14.0")
+	registerSymbol(&_audioFileGetUserDataSizeSymbol, &_audioFileGetUserDataSizeErr, frameworkHandle, "AudioFileGetUserDataSize", "10.4")
+	registerSymbol(&_audioFileGetUserDataSize64Symbol, &_audioFileGetUserDataSize64Err, frameworkHandle, "AudioFileGetUserDataSize64", "14.0")
 	registerSymbol(&_audioFileInitializeSymbol, &_audioFileInitializeErr, frameworkHandle, "AudioFileInitialize", "10.2")
 	registerFunc(&_audioFileInitializeWithCallbacks, &_audioFileInitializeWithCallbacksErr, frameworkHandle, "AudioFileInitializeWithCallbacks", "10.3")
 	registerSymbol(&_audioFileOpenSymbol, &_audioFileOpenErr, frameworkHandle, "AudioFileOpen", "10.2")
 	registerSymbol(&_audioFileOpenURLSymbol, &_audioFileOpenURLErr, frameworkHandle, "AudioFileOpenURL", "10.5")
 	registerFunc(&_audioFileOpenWithCallbacks, &_audioFileOpenWithCallbacksErr, frameworkHandle, "AudioFileOpenWithCallbacks", "10.3")
-	registerFunc(&_audioFileOptimize, &_audioFileOptimizeErr, frameworkHandle, "AudioFileOptimize", "10.2")
-	registerFunc(&_audioFileReadBytes, &_audioFileReadBytesErr, frameworkHandle, "AudioFileReadBytes", "10.2")
-	registerFunc(&_audioFileReadPacketData, &_audioFileReadPacketDataErr, frameworkHandle, "AudioFileReadPacketData", "10.6")
-	registerFunc(&_audioFileReadPackets, &_audioFileReadPacketsErr, frameworkHandle, "AudioFileReadPackets", "10.2")
-	registerFunc(&_audioFileRemoveUserData, &_audioFileRemoveUserDataErr, frameworkHandle, "AudioFileRemoveUserData", "10.5")
-	registerFunc(&_audioFileSetProperty, &_audioFileSetPropertyErr, frameworkHandle, "AudioFileSetProperty", "10.2")
-	registerFunc(&_audioFileSetUserData, &_audioFileSetUserDataErr, frameworkHandle, "AudioFileSetUserData", "10.4")
-	registerFunc(&_audioFileStreamClose, &_audioFileStreamCloseErr, frameworkHandle, "AudioFileStreamClose", "10.5")
-	registerFunc(&_audioFileStreamGetProperty, &_audioFileStreamGetPropertyErr, frameworkHandle, "AudioFileStreamGetProperty", "10.5")
-	registerFunc(&_audioFileStreamGetPropertyInfo, &_audioFileStreamGetPropertyInfoErr, frameworkHandle, "AudioFileStreamGetPropertyInfo", "10.5")
+	registerSymbol(&_audioFileOptimizeSymbol, &_audioFileOptimizeErr, frameworkHandle, "AudioFileOptimize", "10.2")
+	registerSymbol(&_audioFileReadBytesSymbol, &_audioFileReadBytesErr, frameworkHandle, "AudioFileReadBytes", "10.2")
+	registerSymbol(&_audioFileReadPacketDataSymbol, &_audioFileReadPacketDataErr, frameworkHandle, "AudioFileReadPacketData", "10.6")
+	registerSymbol(&_audioFileReadPacketsSymbol, &_audioFileReadPacketsErr, frameworkHandle, "AudioFileReadPackets", "10.2")
+	registerSymbol(&_audioFileRemoveUserDataSymbol, &_audioFileRemoveUserDataErr, frameworkHandle, "AudioFileRemoveUserData", "10.5")
+	registerSymbol(&_audioFileSetPropertySymbol, &_audioFileSetPropertyErr, frameworkHandle, "AudioFileSetProperty", "10.2")
+	registerSymbol(&_audioFileSetUserDataSymbol, &_audioFileSetUserDataErr, frameworkHandle, "AudioFileSetUserData", "10.4")
+	registerSymbol(&_audioFileStreamCloseSymbol, &_audioFileStreamCloseErr, frameworkHandle, "AudioFileStreamClose", "10.5")
+	registerSymbol(&_audioFileStreamGetPropertySymbol, &_audioFileStreamGetPropertyErr, frameworkHandle, "AudioFileStreamGetProperty", "10.5")
+	registerSymbol(&_audioFileStreamGetPropertyInfoSymbol, &_audioFileStreamGetPropertyInfoErr, frameworkHandle, "AudioFileStreamGetPropertyInfo", "10.5")
 	registerFunc(&_audioFileStreamOpen, &_audioFileStreamOpenErr, frameworkHandle, "AudioFileStreamOpen", "10.5")
-	registerFunc(&_audioFileStreamParseBytes, &_audioFileStreamParseBytesErr, frameworkHandle, "AudioFileStreamParseBytes", "10.5")
-	registerFunc(&_audioFileStreamSeek, &_audioFileStreamSeekErr, frameworkHandle, "AudioFileStreamSeek", "10.5")
-	registerFunc(&_audioFileStreamSetProperty, &_audioFileStreamSetPropertyErr, frameworkHandle, "AudioFileStreamSetProperty", "10.5")
-	registerFunc(&_audioFileWriteBytes, &_audioFileWriteBytesErr, frameworkHandle, "AudioFileWriteBytes", "10.2")
-	registerFunc(&_audioFileWritePackets, &_audioFileWritePacketsErr, frameworkHandle, "AudioFileWritePackets", "10.2")
-	registerFunc(&_audioFileWritePacketsWithDependencies, &_audioFileWritePacketsWithDependenciesErr, frameworkHandle, "AudioFileWritePacketsWithDependencies", "26.0")
+	registerSymbol(&_audioFileStreamParseBytesSymbol, &_audioFileStreamParseBytesErr, frameworkHandle, "AudioFileStreamParseBytes", "10.5")
+	registerSymbol(&_audioFileStreamSeekSymbol, &_audioFileStreamSeekErr, frameworkHandle, "AudioFileStreamSeek", "10.5")
+	registerSymbol(&_audioFileStreamSetPropertySymbol, &_audioFileStreamSetPropertyErr, frameworkHandle, "AudioFileStreamSetProperty", "10.5")
+	registerSymbol(&_audioFileWriteBytesSymbol, &_audioFileWriteBytesErr, frameworkHandle, "AudioFileWriteBytes", "10.2")
+	registerSymbol(&_audioFileWritePacketsSymbol, &_audioFileWritePacketsErr, frameworkHandle, "AudioFileWritePackets", "10.2")
+	registerSymbol(&_audioFileWritePacketsWithDependenciesSymbol, &_audioFileWritePacketsWithDependenciesErr, frameworkHandle, "AudioFileWritePacketsWithDependencies", "26.0")
 	registerSymbol(&_audioFormatGetPropertySymbol, &_audioFormatGetPropertyErr, frameworkHandle, "AudioFormatGetProperty", "10.3")
 	registerSymbol(&_audioFormatGetPropertyInfoSymbol, &_audioFormatGetPropertyInfoErr, frameworkHandle, "AudioFormatGetPropertyInfo", "10.3")
-	registerFunc(&_audioHardwareServiceAddPropertyListener, &_audioHardwareServiceAddPropertyListenerErr, frameworkHandle, "AudioHardwareServiceAddPropertyListener", "10.5")
-	registerFunc(&_audioHardwareServiceGetPropertyData, &_audioHardwareServiceGetPropertyDataErr, frameworkHandle, "AudioHardwareServiceGetPropertyData", "10.5")
-	registerFunc(&_audioHardwareServiceGetPropertyDataSize, &_audioHardwareServiceGetPropertyDataSizeErr, frameworkHandle, "AudioHardwareServiceGetPropertyDataSize", "10.5")
-	registerFunc(&_audioHardwareServiceHasProperty, &_audioHardwareServiceHasPropertyErr, frameworkHandle, "AudioHardwareServiceHasProperty", "10.5")
-	registerFunc(&_audioHardwareServiceIsPropertySettable, &_audioHardwareServiceIsPropertySettableErr, frameworkHandle, "AudioHardwareServiceIsPropertySettable", "10.5")
-	registerFunc(&_audioHardwareServiceRemovePropertyListener, &_audioHardwareServiceRemovePropertyListenerErr, frameworkHandle, "AudioHardwareServiceRemovePropertyListener", "10.5")
-	registerFunc(&_audioHardwareServiceSetPropertyData, &_audioHardwareServiceSetPropertyDataErr, frameworkHandle, "AudioHardwareServiceSetPropertyData", "10.5")
+	registerSymbol(&_audioHardwareServiceAddPropertyListenerSymbol, &_audioHardwareServiceAddPropertyListenerErr, frameworkHandle, "AudioHardwareServiceAddPropertyListener", "10.5")
+	registerSymbol(&_audioHardwareServiceGetPropertyDataSymbol, &_audioHardwareServiceGetPropertyDataErr, frameworkHandle, "AudioHardwareServiceGetPropertyData", "10.5")
+	registerSymbol(&_audioHardwareServiceGetPropertyDataSizeSymbol, &_audioHardwareServiceGetPropertyDataSizeErr, frameworkHandle, "AudioHardwareServiceGetPropertyDataSize", "10.5")
+	registerSymbol(&_audioHardwareServiceHasPropertySymbol, &_audioHardwareServiceHasPropertyErr, frameworkHandle, "AudioHardwareServiceHasProperty", "10.5")
+	registerSymbol(&_audioHardwareServiceIsPropertySettableSymbol, &_audioHardwareServiceIsPropertySettableErr, frameworkHandle, "AudioHardwareServiceIsPropertySettable", "10.5")
+	registerSymbol(&_audioHardwareServiceRemovePropertyListenerSymbol, &_audioHardwareServiceRemovePropertyListenerErr, frameworkHandle, "AudioHardwareServiceRemovePropertyListener", "10.5")
+	registerSymbol(&_audioHardwareServiceSetPropertyDataSymbol, &_audioHardwareServiceSetPropertyDataErr, frameworkHandle, "AudioHardwareServiceSetPropertyData", "10.5")
 	registerFunc(&_audioOutputUnitStart, &_audioOutputUnitStartErr, frameworkHandle, "AudioOutputUnitStart", "10.0")
 	registerFunc(&_audioOutputUnitStop, &_audioOutputUnitStopErr, frameworkHandle, "AudioOutputUnitStop", "10.0")
 	registerFunc(&_audioQueueAddPropertyListener, &_audioQueueAddPropertyListenerErr, frameworkHandle, "AudioQueueAddPropertyListener", "10.5")
-	registerFunc(&_audioQueueAllocateBuffer, &_audioQueueAllocateBufferErr, frameworkHandle, "AudioQueueAllocateBuffer", "10.5")
-	registerFunc(&_audioQueueAllocateBufferWithPacketDescriptions, &_audioQueueAllocateBufferWithPacketDescriptionsErr, frameworkHandle, "AudioQueueAllocateBufferWithPacketDescriptions", "10.6")
-	registerFunc(&_audioQueueCreateTimeline, &_audioQueueCreateTimelineErr, frameworkHandle, "AudioQueueCreateTimeline", "10.5")
-	registerFunc(&_audioQueueDeviceGetCurrentTime, &_audioQueueDeviceGetCurrentTimeErr, frameworkHandle, "AudioQueueDeviceGetCurrentTime", "10.5")
-	registerFunc(&_audioQueueDeviceGetNearestStartTime, &_audioQueueDeviceGetNearestStartTimeErr, frameworkHandle, "AudioQueueDeviceGetNearestStartTime", "10.5")
-	registerFunc(&_audioQueueDeviceTranslateTime, &_audioQueueDeviceTranslateTimeErr, frameworkHandle, "AudioQueueDeviceTranslateTime", "10.5")
-	registerFunc(&_audioQueueDispose, &_audioQueueDisposeErr, frameworkHandle, "AudioQueueDispose", "10.5")
-	registerFunc(&_audioQueueDisposeTimeline, &_audioQueueDisposeTimelineErr, frameworkHandle, "AudioQueueDisposeTimeline", "10.5")
-	registerFunc(&_audioQueueEnqueueBuffer, &_audioQueueEnqueueBufferErr, frameworkHandle, "AudioQueueEnqueueBuffer", "10.5")
-	registerFunc(&_audioQueueEnqueueBufferWithParameters, &_audioQueueEnqueueBufferWithParametersErr, frameworkHandle, "AudioQueueEnqueueBufferWithParameters", "10.5")
-	registerFunc(&_audioQueueFlush, &_audioQueueFlushErr, frameworkHandle, "AudioQueueFlush", "10.5")
-	registerFunc(&_audioQueueFreeBuffer, &_audioQueueFreeBufferErr, frameworkHandle, "AudioQueueFreeBuffer", "10.5")
-	registerFunc(&_audioQueueGetCurrentTime, &_audioQueueGetCurrentTimeErr, frameworkHandle, "AudioQueueGetCurrentTime", "10.5")
-	registerFunc(&_audioQueueGetParameter, &_audioQueueGetParameterErr, frameworkHandle, "AudioQueueGetParameter", "10.5")
-	registerFunc(&_audioQueueGetProperty, &_audioQueueGetPropertyErr, frameworkHandle, "AudioQueueGetProperty", "10.5")
-	registerFunc(&_audioQueueGetPropertySize, &_audioQueueGetPropertySizeErr, frameworkHandle, "AudioQueueGetPropertySize", "10.5")
+	registerSymbol(&_audioQueueAllocateBufferSymbol, &_audioQueueAllocateBufferErr, frameworkHandle, "AudioQueueAllocateBuffer", "10.5")
+	registerSymbol(&_audioQueueAllocateBufferWithPacketDescriptionsSymbol, &_audioQueueAllocateBufferWithPacketDescriptionsErr, frameworkHandle, "AudioQueueAllocateBufferWithPacketDescriptions", "10.6")
+	registerSymbol(&_audioQueueCreateTimelineSymbol, &_audioQueueCreateTimelineErr, frameworkHandle, "AudioQueueCreateTimeline", "10.5")
+	registerSymbol(&_audioQueueDeviceGetCurrentTimeSymbol, &_audioQueueDeviceGetCurrentTimeErr, frameworkHandle, "AudioQueueDeviceGetCurrentTime", "10.5")
+	registerSymbol(&_audioQueueDeviceGetNearestStartTimeSymbol, &_audioQueueDeviceGetNearestStartTimeErr, frameworkHandle, "AudioQueueDeviceGetNearestStartTime", "10.5")
+	registerSymbol(&_audioQueueDeviceTranslateTimeSymbol, &_audioQueueDeviceTranslateTimeErr, frameworkHandle, "AudioQueueDeviceTranslateTime", "10.5")
+	registerSymbol(&_audioQueueDisposeSymbol, &_audioQueueDisposeErr, frameworkHandle, "AudioQueueDispose", "10.5")
+	registerSymbol(&_audioQueueDisposeTimelineSymbol, &_audioQueueDisposeTimelineErr, frameworkHandle, "AudioQueueDisposeTimeline", "10.5")
+	registerSymbol(&_audioQueueEnqueueBufferSymbol, &_audioQueueEnqueueBufferErr, frameworkHandle, "AudioQueueEnqueueBuffer", "10.5")
+	registerSymbol(&_audioQueueEnqueueBufferWithParametersSymbol, &_audioQueueEnqueueBufferWithParametersErr, frameworkHandle, "AudioQueueEnqueueBufferWithParameters", "10.5")
+	registerSymbol(&_audioQueueFlushSymbol, &_audioQueueFlushErr, frameworkHandle, "AudioQueueFlush", "10.5")
+	registerSymbol(&_audioQueueFreeBufferSymbol, &_audioQueueFreeBufferErr, frameworkHandle, "AudioQueueFreeBuffer", "10.5")
+	registerSymbol(&_audioQueueGetCurrentTimeSymbol, &_audioQueueGetCurrentTimeErr, frameworkHandle, "AudioQueueGetCurrentTime", "10.5")
+	registerSymbol(&_audioQueueGetParameterSymbol, &_audioQueueGetParameterErr, frameworkHandle, "AudioQueueGetParameter", "10.5")
+	registerSymbol(&_audioQueueGetPropertySymbol, &_audioQueueGetPropertyErr, frameworkHandle, "AudioQueueGetProperty", "10.5")
+	registerSymbol(&_audioQueueGetPropertySizeSymbol, &_audioQueueGetPropertySizeErr, frameworkHandle, "AudioQueueGetPropertySize", "10.5")
 	registerFunc(&_audioQueueNewInput, &_audioQueueNewInputErr, frameworkHandle, "AudioQueueNewInput", "10.5")
 	registerFunc(&_audioQueueNewInputWithDispatchQueue, &_audioQueueNewInputWithDispatchQueueErr, frameworkHandle, "AudioQueueNewInputWithDispatchQueue", "10.6")
 	registerFunc(&_audioQueueNewOutput, &_audioQueueNewOutputErr, frameworkHandle, "AudioQueueNewOutput", "10.5")
 	registerFunc(&_audioQueueNewOutputWithDispatchQueue, &_audioQueueNewOutputWithDispatchQueueErr, frameworkHandle, "AudioQueueNewOutputWithDispatchQueue", "10.6")
-	registerFunc(&_audioQueueOfflineRender, &_audioQueueOfflineRenderErr, frameworkHandle, "AudioQueueOfflineRender", "10.5")
-	registerFunc(&_audioQueuePause, &_audioQueuePauseErr, frameworkHandle, "AudioQueuePause", "10.5")
-	registerFunc(&_audioQueuePrime, &_audioQueuePrimeErr, frameworkHandle, "AudioQueuePrime", "10.5")
-	registerFunc(&_audioQueueProcessingTapDispose, &_audioQueueProcessingTapDisposeErr, frameworkHandle, "AudioQueueProcessingTapDispose", "10.7")
-	registerFunc(&_audioQueueProcessingTapGetQueueTime, &_audioQueueProcessingTapGetQueueTimeErr, frameworkHandle, "AudioQueueProcessingTapGetQueueTime", "10.8")
-	registerFunc(&_audioQueueProcessingTapGetSourceAudio, &_audioQueueProcessingTapGetSourceAudioErr, frameworkHandle, "AudioQueueProcessingTapGetSourceAudio", "10.7")
+	registerSymbol(&_audioQueueOfflineRenderSymbol, &_audioQueueOfflineRenderErr, frameworkHandle, "AudioQueueOfflineRender", "10.5")
+	registerSymbol(&_audioQueuePauseSymbol, &_audioQueuePauseErr, frameworkHandle, "AudioQueuePause", "10.5")
+	registerSymbol(&_audioQueuePrimeSymbol, &_audioQueuePrimeErr, frameworkHandle, "AudioQueuePrime", "10.5")
+	registerSymbol(&_audioQueueProcessingTapDisposeSymbol, &_audioQueueProcessingTapDisposeErr, frameworkHandle, "AudioQueueProcessingTapDispose", "10.7")
+	registerSymbol(&_audioQueueProcessingTapGetQueueTimeSymbol, &_audioQueueProcessingTapGetQueueTimeErr, frameworkHandle, "AudioQueueProcessingTapGetQueueTime", "10.8")
+	registerSymbol(&_audioQueueProcessingTapGetSourceAudioSymbol, &_audioQueueProcessingTapGetSourceAudioErr, frameworkHandle, "AudioQueueProcessingTapGetSourceAudio", "10.7")
 	registerFunc(&_audioQueueProcessingTapNew, &_audioQueueProcessingTapNewErr, frameworkHandle, "AudioQueueProcessingTapNew", "10.7")
 	registerFunc(&_audioQueueRemovePropertyListener, &_audioQueueRemovePropertyListenerErr, frameworkHandle, "AudioQueueRemovePropertyListener", "10.5")
-	registerFunc(&_audioQueueReset, &_audioQueueResetErr, frameworkHandle, "AudioQueueReset", "10.5")
-	registerFunc(&_audioQueueSetOfflineRenderFormat, &_audioQueueSetOfflineRenderFormatErr, frameworkHandle, "AudioQueueSetOfflineRenderFormat", "10.5")
-	registerFunc(&_audioQueueSetParameter, &_audioQueueSetParameterErr, frameworkHandle, "AudioQueueSetParameter", "10.5")
-	registerFunc(&_audioQueueSetProperty, &_audioQueueSetPropertyErr, frameworkHandle, "AudioQueueSetProperty", "10.5")
-	registerFunc(&_audioQueueStart, &_audioQueueStartErr, frameworkHandle, "AudioQueueStart", "10.5")
-	registerFunc(&_audioQueueStop, &_audioQueueStopErr, frameworkHandle, "AudioQueueStop", "10.5")
+	registerSymbol(&_audioQueueResetSymbol, &_audioQueueResetErr, frameworkHandle, "AudioQueueReset", "10.5")
+	registerSymbol(&_audioQueueSetOfflineRenderFormatSymbol, &_audioQueueSetOfflineRenderFormatErr, frameworkHandle, "AudioQueueSetOfflineRenderFormat", "10.5")
+	registerSymbol(&_audioQueueSetParameterSymbol, &_audioQueueSetParameterErr, frameworkHandle, "AudioQueueSetParameter", "10.5")
+	registerSymbol(&_audioQueueSetPropertySymbol, &_audioQueueSetPropertyErr, frameworkHandle, "AudioQueueSetProperty", "10.5")
+	registerSymbol(&_audioQueueStartSymbol, &_audioQueueStartErr, frameworkHandle, "AudioQueueStart", "10.5")
+	registerSymbol(&_audioQueueStopSymbol, &_audioQueueStopErr, frameworkHandle, "AudioQueueStop", "10.5")
 	registerFunc(&_audioServicesAddSystemSoundCompletion, &_audioServicesAddSystemSoundCompletionErr, frameworkHandle, "AudioServicesAddSystemSoundCompletion", "10.5")
 	registerSymbol(&_audioServicesCreateSystemSoundIDSymbol, &_audioServicesCreateSystemSoundIDErr, frameworkHandle, "AudioServicesCreateSystemSoundID", "10.5")
 	registerSymbol(&_audioServicesDisposeSystemSoundIDSymbol, &_audioServicesDisposeSystemSoundIDErr, frameworkHandle, "AudioServicesDisposeSystemSoundID", "10.5")
 	registerSymbol(&_audioServicesGetPropertySymbol, &_audioServicesGetPropertyErr, frameworkHandle, "AudioServicesGetProperty", "10.5")
 	registerSymbol(&_audioServicesGetPropertyInfoSymbol, &_audioServicesGetPropertyInfoErr, frameworkHandle, "AudioServicesGetPropertyInfo", "10.5")
 	registerSymbol(&_audioServicesPlayAlertSoundSymbol, &_audioServicesPlayAlertSoundErr, frameworkHandle, "AudioServicesPlayAlertSound", "10.5")
-	registerSymbol(&_audioServicesPlayAlertSoundWithCompletionSymbol, &_audioServicesPlayAlertSoundWithCompletionErr, frameworkHandle, "AudioServicesPlayAlertSoundWithCompletion", "10.11")
+	registerFunc(&_audioServicesPlayAlertSoundWithCompletion, &_audioServicesPlayAlertSoundWithCompletionErr, frameworkHandle, "AudioServicesPlayAlertSoundWithCompletion", "10.11")
 	registerSymbol(&_audioServicesPlaySystemSoundSymbol, &_audioServicesPlaySystemSoundErr, frameworkHandle, "AudioServicesPlaySystemSound", "10.5")
-	registerSymbol(&_audioServicesPlaySystemSoundWithCompletionSymbol, &_audioServicesPlaySystemSoundWithCompletionErr, frameworkHandle, "AudioServicesPlaySystemSoundWithCompletion", "10.11")
+	registerFunc(&_audioServicesPlaySystemSoundWithCompletion, &_audioServicesPlaySystemSoundWithCompletionErr, frameworkHandle, "AudioServicesPlaySystemSoundWithCompletion", "10.11")
 	registerSymbol(&_audioServicesRemoveSystemSoundCompletionSymbol, &_audioServicesRemoveSystemSoundCompletionErr, frameworkHandle, "AudioServicesRemoveSystemSoundCompletion", "10.5")
 	registerSymbol(&_audioServicesSetPropertySymbol, &_audioServicesSetPropertyErr, frameworkHandle, "AudioServicesSetProperty", "10.5")
 	registerFunc(&_audioUnitAddPropertyListener, &_audioUnitAddPropertyListenerErr, frameworkHandle, "AudioUnitAddPropertyListener", "10.0")
@@ -10706,132 +11225,132 @@ func init() {
 	registerFunc(&_audioUnitUninitialize, &_audioUnitUninitializeErr, frameworkHandle, "AudioUnitUninitialize", "10.0")
 	registerFunc(&_audioWorkIntervalCreate, &_audioWorkIntervalCreateErr, frameworkHandle, "AudioWorkIntervalCreate", "11.0")
 	registerFunc(&_cAClockAddListener, &_cAClockAddListenerErr, frameworkHandle, "CAClockAddListener", "10.4")
-	registerFunc(&_cAClockArm, &_cAClockArmErr, frameworkHandle, "CAClockArm", "10.4")
-	registerFunc(&_cAClockBarBeatTimeToBeats, &_cAClockBarBeatTimeToBeatsErr, frameworkHandle, "CAClockBarBeatTimeToBeats", "10.4")
-	registerFunc(&_cAClockBeatsToBarBeatTime, &_cAClockBeatsToBarBeatTimeErr, frameworkHandle, "CAClockBeatsToBarBeatTime", "10.4")
-	registerFunc(&_cAClockDisarm, &_cAClockDisarmErr, frameworkHandle, "CAClockDisarm", "10.4")
-	registerFunc(&_cAClockDispose, &_cAClockDisposeErr, frameworkHandle, "CAClockDispose", "10.4")
-	registerFunc(&_cAClockGetCurrentTempo, &_cAClockGetCurrentTempoErr, frameworkHandle, "CAClockGetCurrentTempo", "10.4")
-	registerFunc(&_cAClockGetCurrentTime, &_cAClockGetCurrentTimeErr, frameworkHandle, "CAClockGetCurrentTime", "10.4")
-	registerFunc(&_cAClockGetPlayRate, &_cAClockGetPlayRateErr, frameworkHandle, "CAClockGetPlayRate", "10.4")
-	registerFunc(&_cAClockGetProperty, &_cAClockGetPropertyErr, frameworkHandle, "CAClockGetProperty", "10.4")
-	registerFunc(&_cAClockGetPropertyInfo, &_cAClockGetPropertyInfoErr, frameworkHandle, "CAClockGetPropertyInfo", "10.4")
-	registerFunc(&_cAClockGetStartTime, &_cAClockGetStartTimeErr, frameworkHandle, "CAClockGetStartTime", "10.4")
+	registerSymbol(&_cAClockArmSymbol, &_cAClockArmErr, frameworkHandle, "CAClockArm", "10.4")
+	registerSymbol(&_cAClockBarBeatTimeToBeatsSymbol, &_cAClockBarBeatTimeToBeatsErr, frameworkHandle, "CAClockBarBeatTimeToBeats", "10.4")
+	registerSymbol(&_cAClockBeatsToBarBeatTimeSymbol, &_cAClockBeatsToBarBeatTimeErr, frameworkHandle, "CAClockBeatsToBarBeatTime", "10.4")
+	registerSymbol(&_cAClockDisarmSymbol, &_cAClockDisarmErr, frameworkHandle, "CAClockDisarm", "10.4")
+	registerSymbol(&_cAClockDisposeSymbol, &_cAClockDisposeErr, frameworkHandle, "CAClockDispose", "10.4")
+	registerSymbol(&_cAClockGetCurrentTempoSymbol, &_cAClockGetCurrentTempoErr, frameworkHandle, "CAClockGetCurrentTempo", "10.4")
+	registerSymbol(&_cAClockGetCurrentTimeSymbol, &_cAClockGetCurrentTimeErr, frameworkHandle, "CAClockGetCurrentTime", "10.4")
+	registerSymbol(&_cAClockGetPlayRateSymbol, &_cAClockGetPlayRateErr, frameworkHandle, "CAClockGetPlayRate", "10.4")
+	registerSymbol(&_cAClockGetPropertySymbol, &_cAClockGetPropertyErr, frameworkHandle, "CAClockGetProperty", "10.4")
+	registerSymbol(&_cAClockGetPropertyInfoSymbol, &_cAClockGetPropertyInfoErr, frameworkHandle, "CAClockGetPropertyInfo", "10.4")
+	registerSymbol(&_cAClockGetStartTimeSymbol, &_cAClockGetStartTimeErr, frameworkHandle, "CAClockGetStartTime", "10.4")
 	registerSymbol(&_cAClockNewSymbol, &_cAClockNewErr, frameworkHandle, "CAClockNew", "10.4")
-	registerFunc(&_cAClockParseMIDI, &_cAClockParseMIDIErr, frameworkHandle, "CAClockParseMIDI", "10.5")
+	registerSymbol(&_cAClockParseMIDISymbol, &_cAClockParseMIDIErr, frameworkHandle, "CAClockParseMIDI", "10.5")
 	registerFunc(&_cAClockRemoveListener, &_cAClockRemoveListenerErr, frameworkHandle, "CAClockRemoveListener", "10.4")
-	registerFunc(&_cAClockSMPTETimeToSeconds, &_cAClockSMPTETimeToSecondsErr, frameworkHandle, "CAClockSMPTETimeToSeconds", "10.4")
-	registerFunc(&_cAClockSecondsToSMPTETime, &_cAClockSecondsToSMPTETimeErr, frameworkHandle, "CAClockSecondsToSMPTETime", "10.4")
-	registerFunc(&_cAClockSetCurrentTempo, &_cAClockSetCurrentTempoErr, frameworkHandle, "CAClockSetCurrentTempo", "10.4")
-	registerFunc(&_cAClockSetCurrentTime, &_cAClockSetCurrentTimeErr, frameworkHandle, "CAClockSetCurrentTime", "10.4")
-	registerFunc(&_cAClockSetPlayRate, &_cAClockSetPlayRateErr, frameworkHandle, "CAClockSetPlayRate", "10.4")
-	registerFunc(&_cAClockSetProperty, &_cAClockSetPropertyErr, frameworkHandle, "CAClockSetProperty", "10.4")
-	registerFunc(&_cAClockStart, &_cAClockStartErr, frameworkHandle, "CAClockStart", "10.4")
-	registerFunc(&_cAClockStop, &_cAClockStopErr, frameworkHandle, "CAClockStop", "10.4")
-	registerFunc(&_cAClockTranslateTime, &_cAClockTranslateTimeErr, frameworkHandle, "CAClockTranslateTime", "10.4")
+	registerSymbol(&_cAClockSMPTETimeToSecondsSymbol, &_cAClockSMPTETimeToSecondsErr, frameworkHandle, "CAClockSMPTETimeToSeconds", "10.4")
+	registerSymbol(&_cAClockSecondsToSMPTETimeSymbol, &_cAClockSecondsToSMPTETimeErr, frameworkHandle, "CAClockSecondsToSMPTETime", "10.4")
+	registerSymbol(&_cAClockSetCurrentTempoSymbol, &_cAClockSetCurrentTempoErr, frameworkHandle, "CAClockSetCurrentTempo", "10.4")
+	registerSymbol(&_cAClockSetCurrentTimeSymbol, &_cAClockSetCurrentTimeErr, frameworkHandle, "CAClockSetCurrentTime", "10.4")
+	registerSymbol(&_cAClockSetPlayRateSymbol, &_cAClockSetPlayRateErr, frameworkHandle, "CAClockSetPlayRate", "10.4")
+	registerSymbol(&_cAClockSetPropertySymbol, &_cAClockSetPropertyErr, frameworkHandle, "CAClockSetProperty", "10.4")
+	registerSymbol(&_cAClockStartSymbol, &_cAClockStartErr, frameworkHandle, "CAClockStart", "10.4")
+	registerSymbol(&_cAClockStopSymbol, &_cAClockStopErr, frameworkHandle, "CAClockStop", "10.4")
+	registerSymbol(&_cAClockTranslateTimeSymbol, &_cAClockTranslateTimeErr, frameworkHandle, "CAClockTranslateTime", "10.4")
 	registerSymbol(&_cAShowSymbol, &_cAShowErr, frameworkHandle, "CAShow", "10.2")
 	registerSymbol(&_cAShowFileSymbol, &_cAShowFileErr, frameworkHandle, "CAShowFile", "10.2")
 	registerSymbol(&_copyInstrumentInfoFromSoundBankSymbol, &_copyInstrumentInfoFromSoundBankErr, frameworkHandle, "CopyInstrumentInfoFromSoundBank", "10.8")
 	registerSymbol(&_copyNameFromSoundBankSymbol, &_copyNameFromSoundBankErr, frameworkHandle, "CopyNameFromSoundBank", "10.5")
-	registerFunc(&_disposeAUGraph, &_disposeAUGraphErr, frameworkHandle, "DisposeAUGraph", "10.0")
-	registerFunc(&_disposeMusicEventIterator, &_disposeMusicEventIteratorErr, frameworkHandle, "DisposeMusicEventIterator", "10.0")
-	registerFunc(&_disposeMusicPlayer, &_disposeMusicPlayerErr, frameworkHandle, "DisposeMusicPlayer", "10.0")
-	registerFunc(&_disposeMusicSequence, &_disposeMusicSequenceErr, frameworkHandle, "DisposeMusicSequence", "10.0")
+	registerSymbol(&_disposeAUGraphSymbol, &_disposeAUGraphErr, frameworkHandle, "DisposeAUGraph", "10.0")
+	registerSymbol(&_disposeMusicEventIteratorSymbol, &_disposeMusicEventIteratorErr, frameworkHandle, "DisposeMusicEventIterator", "10.0")
+	registerSymbol(&_disposeMusicPlayerSymbol, &_disposeMusicPlayerErr, frameworkHandle, "DisposeMusicPlayer", "10.0")
+	registerSymbol(&_disposeMusicSequenceSymbol, &_disposeMusicSequenceErr, frameworkHandle, "DisposeMusicSequence", "10.0")
 	registerSymbol(&_extAudioFileCreateNewSymbol, &_extAudioFileCreateNewErr, frameworkHandle, "ExtAudioFileCreateNew", "10.4")
 	registerSymbol(&_extAudioFileCreateWithURLSymbol, &_extAudioFileCreateWithURLErr, frameworkHandle, "ExtAudioFileCreateWithURL", "10.5")
-	registerFunc(&_extAudioFileDispose, &_extAudioFileDisposeErr, frameworkHandle, "ExtAudioFileDispose", "10.4")
-	registerFunc(&_extAudioFileGetProperty, &_extAudioFileGetPropertyErr, frameworkHandle, "ExtAudioFileGetProperty", "10.4")
-	registerFunc(&_extAudioFileGetPropertyInfo, &_extAudioFileGetPropertyInfoErr, frameworkHandle, "ExtAudioFileGetPropertyInfo", "10.4")
+	registerSymbol(&_extAudioFileDisposeSymbol, &_extAudioFileDisposeErr, frameworkHandle, "ExtAudioFileDispose", "10.4")
+	registerSymbol(&_extAudioFileGetPropertySymbol, &_extAudioFileGetPropertyErr, frameworkHandle, "ExtAudioFileGetProperty", "10.4")
+	registerSymbol(&_extAudioFileGetPropertyInfoSymbol, &_extAudioFileGetPropertyInfoErr, frameworkHandle, "ExtAudioFileGetPropertyInfo", "10.4")
 	registerSymbol(&_extAudioFileOpenSymbol, &_extAudioFileOpenErr, frameworkHandle, "ExtAudioFileOpen", "10.4")
 	registerSymbol(&_extAudioFileOpenURLSymbol, &_extAudioFileOpenURLErr, frameworkHandle, "ExtAudioFileOpenURL", "10.5")
-	registerFunc(&_extAudioFileRead, &_extAudioFileReadErr, frameworkHandle, "ExtAudioFileRead", "10.4")
-	registerFunc(&_extAudioFileSeek, &_extAudioFileSeekErr, frameworkHandle, "ExtAudioFileSeek", "10.4")
-	registerFunc(&_extAudioFileSetProperty, &_extAudioFileSetPropertyErr, frameworkHandle, "ExtAudioFileSetProperty", "10.4")
-	registerFunc(&_extAudioFileTell, &_extAudioFileTellErr, frameworkHandle, "ExtAudioFileTell", "10.4")
-	registerFunc(&_extAudioFileWrapAudioFileID, &_extAudioFileWrapAudioFileIDErr, frameworkHandle, "ExtAudioFileWrapAudioFileID", "10.4")
-	registerFunc(&_extAudioFileWrite, &_extAudioFileWriteErr, frameworkHandle, "ExtAudioFileWrite", "10.4")
-	registerFunc(&_extAudioFileWriteAsync, &_extAudioFileWriteAsyncErr, frameworkHandle, "ExtAudioFileWriteAsync", "10.4")
+	registerSymbol(&_extAudioFileReadSymbol, &_extAudioFileReadErr, frameworkHandle, "ExtAudioFileRead", "10.4")
+	registerSymbol(&_extAudioFileSeekSymbol, &_extAudioFileSeekErr, frameworkHandle, "ExtAudioFileSeek", "10.4")
+	registerSymbol(&_extAudioFileSetPropertySymbol, &_extAudioFileSetPropertyErr, frameworkHandle, "ExtAudioFileSetProperty", "10.4")
+	registerSymbol(&_extAudioFileTellSymbol, &_extAudioFileTellErr, frameworkHandle, "ExtAudioFileTell", "10.4")
+	registerSymbol(&_extAudioFileWrapAudioFileIDSymbol, &_extAudioFileWrapAudioFileIDErr, frameworkHandle, "ExtAudioFileWrapAudioFileID", "10.4")
+	registerSymbol(&_extAudioFileWriteSymbol, &_extAudioFileWriteErr, frameworkHandle, "ExtAudioFileWrite", "10.4")
+	registerSymbol(&_extAudioFileWriteAsyncSymbol, &_extAudioFileWriteAsyncErr, frameworkHandle, "ExtAudioFileWriteAsync", "10.4")
 	registerSymbol(&_getNameFromSoundBankSymbol, &_getNameFromSoundBankErr, frameworkHandle, "GetNameFromSoundBank", "10.2")
-	registerFunc(&_musicDeviceMIDIEvent, &_musicDeviceMIDIEventErr, frameworkHandle, "MusicDeviceMIDIEvent", "10.0")
-	registerFunc(&_musicDeviceMIDIEventList, &_musicDeviceMIDIEventListErr, frameworkHandle, "MusicDeviceMIDIEventList", "12.0")
-	registerFunc(&_musicDevicePrepareInstrument, &_musicDevicePrepareInstrumentErr, frameworkHandle, "MusicDevicePrepareInstrument", "10.0")
-	registerFunc(&_musicDeviceReleaseInstrument, &_musicDeviceReleaseInstrumentErr, frameworkHandle, "MusicDeviceReleaseInstrument", "10.0")
-	registerFunc(&_musicDeviceStartNote, &_musicDeviceStartNoteErr, frameworkHandle, "MusicDeviceStartNote", "10.0")
-	registerFunc(&_musicDeviceStopNote, &_musicDeviceStopNoteErr, frameworkHandle, "MusicDeviceStopNote", "10.0")
-	registerFunc(&_musicDeviceSysEx, &_musicDeviceSysExErr, frameworkHandle, "MusicDeviceSysEx", "10.0")
-	registerFunc(&_musicEventIteratorDeleteEvent, &_musicEventIteratorDeleteEventErr, frameworkHandle, "MusicEventIteratorDeleteEvent", "10.0")
-	registerFunc(&_musicEventIteratorGetEventInfo, &_musicEventIteratorGetEventInfoErr, frameworkHandle, "MusicEventIteratorGetEventInfo", "10.0")
-	registerFunc(&_musicEventIteratorHasCurrentEvent, &_musicEventIteratorHasCurrentEventErr, frameworkHandle, "MusicEventIteratorHasCurrentEvent", "10.2")
-	registerFunc(&_musicEventIteratorHasNextEvent, &_musicEventIteratorHasNextEventErr, frameworkHandle, "MusicEventIteratorHasNextEvent", "10.0")
-	registerFunc(&_musicEventIteratorHasPreviousEvent, &_musicEventIteratorHasPreviousEventErr, frameworkHandle, "MusicEventIteratorHasPreviousEvent", "10.0")
-	registerFunc(&_musicEventIteratorNextEvent, &_musicEventIteratorNextEventErr, frameworkHandle, "MusicEventIteratorNextEvent", "10.0")
-	registerFunc(&_musicEventIteratorPreviousEvent, &_musicEventIteratorPreviousEventErr, frameworkHandle, "MusicEventIteratorPreviousEvent", "10.0")
-	registerFunc(&_musicEventIteratorSeek, &_musicEventIteratorSeekErr, frameworkHandle, "MusicEventIteratorSeek", "10.0")
-	registerFunc(&_musicEventIteratorSetEventInfo, &_musicEventIteratorSetEventInfoErr, frameworkHandle, "MusicEventIteratorSetEventInfo", "10.2")
-	registerFunc(&_musicEventIteratorSetEventTime, &_musicEventIteratorSetEventTimeErr, frameworkHandle, "MusicEventIteratorSetEventTime", "10.0")
-	registerFunc(&_musicPlayerGetBeatsForHostTime, &_musicPlayerGetBeatsForHostTimeErr, frameworkHandle, "MusicPlayerGetBeatsForHostTime", "10.2")
-	registerFunc(&_musicPlayerGetHostTimeForBeats, &_musicPlayerGetHostTimeForBeatsErr, frameworkHandle, "MusicPlayerGetHostTimeForBeats", "10.2")
-	registerFunc(&_musicPlayerGetPlayRateScalar, &_musicPlayerGetPlayRateScalarErr, frameworkHandle, "MusicPlayerGetPlayRateScalar", "10.3")
-	registerFunc(&_musicPlayerGetSequence, &_musicPlayerGetSequenceErr, frameworkHandle, "MusicPlayerGetSequence", "10.3")
-	registerFunc(&_musicPlayerGetTime, &_musicPlayerGetTimeErr, frameworkHandle, "MusicPlayerGetTime", "10.0")
-	registerFunc(&_musicPlayerIsPlaying, &_musicPlayerIsPlayingErr, frameworkHandle, "MusicPlayerIsPlaying", "10.2")
-	registerFunc(&_musicPlayerPreroll, &_musicPlayerPrerollErr, frameworkHandle, "MusicPlayerPreroll", "10.0")
-	registerFunc(&_musicPlayerSetPlayRateScalar, &_musicPlayerSetPlayRateScalarErr, frameworkHandle, "MusicPlayerSetPlayRateScalar", "10.3")
-	registerFunc(&_musicPlayerSetSequence, &_musicPlayerSetSequenceErr, frameworkHandle, "MusicPlayerSetSequence", "10.0")
-	registerFunc(&_musicPlayerSetTime, &_musicPlayerSetTimeErr, frameworkHandle, "MusicPlayerSetTime", "10.0")
-	registerFunc(&_musicPlayerStart, &_musicPlayerStartErr, frameworkHandle, "MusicPlayerStart", "10.0")
-	registerFunc(&_musicPlayerStop, &_musicPlayerStopErr, frameworkHandle, "MusicPlayerStop", "10.0")
-	registerFunc(&_musicSequenceBarBeatTimeToBeats, &_musicSequenceBarBeatTimeToBeatsErr, frameworkHandle, "MusicSequenceBarBeatTimeToBeats", "10.5")
-	registerFunc(&_musicSequenceBeatsToBarBeatTime, &_musicSequenceBeatsToBarBeatTimeErr, frameworkHandle, "MusicSequenceBeatsToBarBeatTime", "10.5")
-	registerFunc(&_musicSequenceDisposeTrack, &_musicSequenceDisposeTrackErr, frameworkHandle, "MusicSequenceDisposeTrack", "10.0")
-	registerFunc(&_musicSequenceFileCreate, &_musicSequenceFileCreateErr, frameworkHandle, "MusicSequenceFileCreate", "10.5")
-	registerFunc(&_musicSequenceFileCreateData, &_musicSequenceFileCreateDataErr, frameworkHandle, "MusicSequenceFileCreateData", "10.5")
-	registerFunc(&_musicSequenceFileLoad, &_musicSequenceFileLoadErr, frameworkHandle, "MusicSequenceFileLoad", "10.5")
-	registerFunc(&_musicSequenceFileLoadData, &_musicSequenceFileLoadDataErr, frameworkHandle, "MusicSequenceFileLoadData", "10.5")
-	registerFunc(&_musicSequenceGetAUGraph, &_musicSequenceGetAUGraphErr, frameworkHandle, "MusicSequenceGetAUGraph", "10.0")
-	registerFunc(&_musicSequenceGetBeatsForSeconds, &_musicSequenceGetBeatsForSecondsErr, frameworkHandle, "MusicSequenceGetBeatsForSeconds", "10.2")
-	registerFunc(&_musicSequenceGetIndTrack, &_musicSequenceGetIndTrackErr, frameworkHandle, "MusicSequenceGetIndTrack", "10.0")
-	registerFunc(&_musicSequenceGetInfoDictionary, &_musicSequenceGetInfoDictionaryErr, frameworkHandle, "MusicSequenceGetInfoDictionary", "10.5")
-	registerFunc(&_musicSequenceGetSecondsForBeats, &_musicSequenceGetSecondsForBeatsErr, frameworkHandle, "MusicSequenceGetSecondsForBeats", "10.2")
-	registerFunc(&_musicSequenceGetSequenceType, &_musicSequenceGetSequenceTypeErr, frameworkHandle, "MusicSequenceGetSequenceType", "10.5")
-	registerFunc(&_musicSequenceGetTempoTrack, &_musicSequenceGetTempoTrackErr, frameworkHandle, "MusicSequenceGetTempoTrack", "10.1")
-	registerFunc(&_musicSequenceGetTrackCount, &_musicSequenceGetTrackCountErr, frameworkHandle, "MusicSequenceGetTrackCount", "10.0")
-	registerFunc(&_musicSequenceGetTrackIndex, &_musicSequenceGetTrackIndexErr, frameworkHandle, "MusicSequenceGetTrackIndex", "10.0")
-	registerFunc(&_musicSequenceLoadSMFDataWithFlags, &_musicSequenceLoadSMFDataWithFlagsErr, frameworkHandle, "MusicSequenceLoadSMFDataWithFlags", "10.3")
-	registerFunc(&_musicSequenceLoadSMFWithFlags, &_musicSequenceLoadSMFWithFlagsErr, frameworkHandle, "MusicSequenceLoadSMFWithFlags", "10.3")
-	registerFunc(&_musicSequenceNewTrack, &_musicSequenceNewTrackErr, frameworkHandle, "MusicSequenceNewTrack", "10.0")
-	registerFunc(&_musicSequenceReverse, &_musicSequenceReverseErr, frameworkHandle, "MusicSequenceReverse", "10.0")
-	registerFunc(&_musicSequenceSaveMIDIFile, &_musicSequenceSaveMIDIFileErr, frameworkHandle, "MusicSequenceSaveMIDIFile", "10.4")
-	registerFunc(&_musicSequenceSaveSMFData, &_musicSequenceSaveSMFDataErr, frameworkHandle, "MusicSequenceSaveSMFData", "10.2")
-	registerFunc(&_musicSequenceSetAUGraph, &_musicSequenceSetAUGraphErr, frameworkHandle, "MusicSequenceSetAUGraph", "10.0")
-	registerFunc(&_musicSequenceSetMIDIEndpoint, &_musicSequenceSetMIDIEndpointErr, frameworkHandle, "MusicSequenceSetMIDIEndpoint", "10.1")
-	registerFunc(&_musicSequenceSetSequenceType, &_musicSequenceSetSequenceTypeErr, frameworkHandle, "MusicSequenceSetSequenceType", "10.5")
+	registerSymbol(&_musicDeviceMIDIEventSymbol, &_musicDeviceMIDIEventErr, frameworkHandle, "MusicDeviceMIDIEvent", "10.0")
+	registerSymbol(&_musicDeviceMIDIEventListSymbol, &_musicDeviceMIDIEventListErr, frameworkHandle, "MusicDeviceMIDIEventList", "12.0")
+	registerSymbol(&_musicDevicePrepareInstrumentSymbol, &_musicDevicePrepareInstrumentErr, frameworkHandle, "MusicDevicePrepareInstrument", "10.0")
+	registerSymbol(&_musicDeviceReleaseInstrumentSymbol, &_musicDeviceReleaseInstrumentErr, frameworkHandle, "MusicDeviceReleaseInstrument", "10.0")
+	registerSymbol(&_musicDeviceStartNoteSymbol, &_musicDeviceStartNoteErr, frameworkHandle, "MusicDeviceStartNote", "10.0")
+	registerSymbol(&_musicDeviceStopNoteSymbol, &_musicDeviceStopNoteErr, frameworkHandle, "MusicDeviceStopNote", "10.0")
+	registerSymbol(&_musicDeviceSysExSymbol, &_musicDeviceSysExErr, frameworkHandle, "MusicDeviceSysEx", "10.0")
+	registerSymbol(&_musicEventIteratorDeleteEventSymbol, &_musicEventIteratorDeleteEventErr, frameworkHandle, "MusicEventIteratorDeleteEvent", "10.0")
+	registerSymbol(&_musicEventIteratorGetEventInfoSymbol, &_musicEventIteratorGetEventInfoErr, frameworkHandle, "MusicEventIteratorGetEventInfo", "10.0")
+	registerSymbol(&_musicEventIteratorHasCurrentEventSymbol, &_musicEventIteratorHasCurrentEventErr, frameworkHandle, "MusicEventIteratorHasCurrentEvent", "10.2")
+	registerSymbol(&_musicEventIteratorHasNextEventSymbol, &_musicEventIteratorHasNextEventErr, frameworkHandle, "MusicEventIteratorHasNextEvent", "10.0")
+	registerSymbol(&_musicEventIteratorHasPreviousEventSymbol, &_musicEventIteratorHasPreviousEventErr, frameworkHandle, "MusicEventIteratorHasPreviousEvent", "10.0")
+	registerSymbol(&_musicEventIteratorNextEventSymbol, &_musicEventIteratorNextEventErr, frameworkHandle, "MusicEventIteratorNextEvent", "10.0")
+	registerSymbol(&_musicEventIteratorPreviousEventSymbol, &_musicEventIteratorPreviousEventErr, frameworkHandle, "MusicEventIteratorPreviousEvent", "10.0")
+	registerSymbol(&_musicEventIteratorSeekSymbol, &_musicEventIteratorSeekErr, frameworkHandle, "MusicEventIteratorSeek", "10.0")
+	registerSymbol(&_musicEventIteratorSetEventInfoSymbol, &_musicEventIteratorSetEventInfoErr, frameworkHandle, "MusicEventIteratorSetEventInfo", "10.2")
+	registerSymbol(&_musicEventIteratorSetEventTimeSymbol, &_musicEventIteratorSetEventTimeErr, frameworkHandle, "MusicEventIteratorSetEventTime", "10.0")
+	registerSymbol(&_musicPlayerGetBeatsForHostTimeSymbol, &_musicPlayerGetBeatsForHostTimeErr, frameworkHandle, "MusicPlayerGetBeatsForHostTime", "10.2")
+	registerSymbol(&_musicPlayerGetHostTimeForBeatsSymbol, &_musicPlayerGetHostTimeForBeatsErr, frameworkHandle, "MusicPlayerGetHostTimeForBeats", "10.2")
+	registerSymbol(&_musicPlayerGetPlayRateScalarSymbol, &_musicPlayerGetPlayRateScalarErr, frameworkHandle, "MusicPlayerGetPlayRateScalar", "10.3")
+	registerSymbol(&_musicPlayerGetSequenceSymbol, &_musicPlayerGetSequenceErr, frameworkHandle, "MusicPlayerGetSequence", "10.3")
+	registerSymbol(&_musicPlayerGetTimeSymbol, &_musicPlayerGetTimeErr, frameworkHandle, "MusicPlayerGetTime", "10.0")
+	registerSymbol(&_musicPlayerIsPlayingSymbol, &_musicPlayerIsPlayingErr, frameworkHandle, "MusicPlayerIsPlaying", "10.2")
+	registerSymbol(&_musicPlayerPrerollSymbol, &_musicPlayerPrerollErr, frameworkHandle, "MusicPlayerPreroll", "10.0")
+	registerSymbol(&_musicPlayerSetPlayRateScalarSymbol, &_musicPlayerSetPlayRateScalarErr, frameworkHandle, "MusicPlayerSetPlayRateScalar", "10.3")
+	registerSymbol(&_musicPlayerSetSequenceSymbol, &_musicPlayerSetSequenceErr, frameworkHandle, "MusicPlayerSetSequence", "10.0")
+	registerSymbol(&_musicPlayerSetTimeSymbol, &_musicPlayerSetTimeErr, frameworkHandle, "MusicPlayerSetTime", "10.0")
+	registerSymbol(&_musicPlayerStartSymbol, &_musicPlayerStartErr, frameworkHandle, "MusicPlayerStart", "10.0")
+	registerSymbol(&_musicPlayerStopSymbol, &_musicPlayerStopErr, frameworkHandle, "MusicPlayerStop", "10.0")
+	registerSymbol(&_musicSequenceBarBeatTimeToBeatsSymbol, &_musicSequenceBarBeatTimeToBeatsErr, frameworkHandle, "MusicSequenceBarBeatTimeToBeats", "10.5")
+	registerSymbol(&_musicSequenceBeatsToBarBeatTimeSymbol, &_musicSequenceBeatsToBarBeatTimeErr, frameworkHandle, "MusicSequenceBeatsToBarBeatTime", "10.5")
+	registerSymbol(&_musicSequenceDisposeTrackSymbol, &_musicSequenceDisposeTrackErr, frameworkHandle, "MusicSequenceDisposeTrack", "10.0")
+	registerSymbol(&_musicSequenceFileCreateSymbol, &_musicSequenceFileCreateErr, frameworkHandle, "MusicSequenceFileCreate", "10.5")
+	registerSymbol(&_musicSequenceFileCreateDataSymbol, &_musicSequenceFileCreateDataErr, frameworkHandle, "MusicSequenceFileCreateData", "10.5")
+	registerSymbol(&_musicSequenceFileLoadSymbol, &_musicSequenceFileLoadErr, frameworkHandle, "MusicSequenceFileLoad", "10.5")
+	registerSymbol(&_musicSequenceFileLoadDataSymbol, &_musicSequenceFileLoadDataErr, frameworkHandle, "MusicSequenceFileLoadData", "10.5")
+	registerSymbol(&_musicSequenceGetAUGraphSymbol, &_musicSequenceGetAUGraphErr, frameworkHandle, "MusicSequenceGetAUGraph", "10.0")
+	registerSymbol(&_musicSequenceGetBeatsForSecondsSymbol, &_musicSequenceGetBeatsForSecondsErr, frameworkHandle, "MusicSequenceGetBeatsForSeconds", "10.2")
+	registerSymbol(&_musicSequenceGetIndTrackSymbol, &_musicSequenceGetIndTrackErr, frameworkHandle, "MusicSequenceGetIndTrack", "10.0")
+	registerSymbol(&_musicSequenceGetInfoDictionarySymbol, &_musicSequenceGetInfoDictionaryErr, frameworkHandle, "MusicSequenceGetInfoDictionary", "10.5")
+	registerSymbol(&_musicSequenceGetSecondsForBeatsSymbol, &_musicSequenceGetSecondsForBeatsErr, frameworkHandle, "MusicSequenceGetSecondsForBeats", "10.2")
+	registerSymbol(&_musicSequenceGetSequenceTypeSymbol, &_musicSequenceGetSequenceTypeErr, frameworkHandle, "MusicSequenceGetSequenceType", "10.5")
+	registerSymbol(&_musicSequenceGetTempoTrackSymbol, &_musicSequenceGetTempoTrackErr, frameworkHandle, "MusicSequenceGetTempoTrack", "10.1")
+	registerSymbol(&_musicSequenceGetTrackCountSymbol, &_musicSequenceGetTrackCountErr, frameworkHandle, "MusicSequenceGetTrackCount", "10.0")
+	registerSymbol(&_musicSequenceGetTrackIndexSymbol, &_musicSequenceGetTrackIndexErr, frameworkHandle, "MusicSequenceGetTrackIndex", "10.0")
+	registerSymbol(&_musicSequenceLoadSMFDataWithFlagsSymbol, &_musicSequenceLoadSMFDataWithFlagsErr, frameworkHandle, "MusicSequenceLoadSMFDataWithFlags", "10.3")
+	registerSymbol(&_musicSequenceLoadSMFWithFlagsSymbol, &_musicSequenceLoadSMFWithFlagsErr, frameworkHandle, "MusicSequenceLoadSMFWithFlags", "10.3")
+	registerSymbol(&_musicSequenceNewTrackSymbol, &_musicSequenceNewTrackErr, frameworkHandle, "MusicSequenceNewTrack", "10.0")
+	registerSymbol(&_musicSequenceReverseSymbol, &_musicSequenceReverseErr, frameworkHandle, "MusicSequenceReverse", "10.0")
+	registerSymbol(&_musicSequenceSaveMIDIFileSymbol, &_musicSequenceSaveMIDIFileErr, frameworkHandle, "MusicSequenceSaveMIDIFile", "10.4")
+	registerSymbol(&_musicSequenceSaveSMFDataSymbol, &_musicSequenceSaveSMFDataErr, frameworkHandle, "MusicSequenceSaveSMFData", "10.2")
+	registerSymbol(&_musicSequenceSetAUGraphSymbol, &_musicSequenceSetAUGraphErr, frameworkHandle, "MusicSequenceSetAUGraph", "10.0")
+	registerSymbol(&_musicSequenceSetMIDIEndpointSymbol, &_musicSequenceSetMIDIEndpointErr, frameworkHandle, "MusicSequenceSetMIDIEndpoint", "10.1")
+	registerSymbol(&_musicSequenceSetSequenceTypeSymbol, &_musicSequenceSetSequenceTypeErr, frameworkHandle, "MusicSequenceSetSequenceType", "10.5")
 	registerFunc(&_musicSequenceSetUserCallback, &_musicSequenceSetUserCallbackErr, frameworkHandle, "MusicSequenceSetUserCallback", "10.3")
-	registerFunc(&_musicTrackClear, &_musicTrackClearErr, frameworkHandle, "MusicTrackClear", "10.0")
-	registerFunc(&_musicTrackCopyInsert, &_musicTrackCopyInsertErr, frameworkHandle, "MusicTrackCopyInsert", "10.0")
-	registerFunc(&_musicTrackCut, &_musicTrackCutErr, frameworkHandle, "MusicTrackCut", "10.0")
-	registerFunc(&_musicTrackGetDestMIDIEndpoint, &_musicTrackGetDestMIDIEndpointErr, frameworkHandle, "MusicTrackGetDestMIDIEndpoint", "10.1")
-	registerFunc(&_musicTrackGetDestNode, &_musicTrackGetDestNodeErr, frameworkHandle, "MusicTrackGetDestNode", "10.1")
-	registerFunc(&_musicTrackGetProperty, &_musicTrackGetPropertyErr, frameworkHandle, "MusicTrackGetProperty", "10.0")
-	registerFunc(&_musicTrackGetSequence, &_musicTrackGetSequenceErr, frameworkHandle, "MusicTrackGetSequence", "10.0")
-	registerFunc(&_musicTrackMerge, &_musicTrackMergeErr, frameworkHandle, "MusicTrackMerge", "10.0")
-	registerFunc(&_musicTrackMoveEvents, &_musicTrackMoveEventsErr, frameworkHandle, "MusicTrackMoveEvents", "10.0")
-	registerFunc(&_musicTrackNewAUPresetEvent, &_musicTrackNewAUPresetEventErr, frameworkHandle, "MusicTrackNewAUPresetEvent", "10.3")
-	registerFunc(&_musicTrackNewExtendedControlEvent, &_musicTrackNewExtendedControlEventErr, frameworkHandle, "MusicTrackNewExtendedControlEvent", "10.0")
-	registerFunc(&_musicTrackNewExtendedNoteEvent, &_musicTrackNewExtendedNoteEventErr, frameworkHandle, "MusicTrackNewExtendedNoteEvent", "10.0")
-	registerFunc(&_musicTrackNewExtendedTempoEvent, &_musicTrackNewExtendedTempoEventErr, frameworkHandle, "MusicTrackNewExtendedTempoEvent", "10.0")
-	registerFunc(&_musicTrackNewMIDIChannelEvent, &_musicTrackNewMIDIChannelEventErr, frameworkHandle, "MusicTrackNewMIDIChannelEvent", "10.0")
-	registerFunc(&_musicTrackNewMIDINoteEvent, &_musicTrackNewMIDINoteEventErr, frameworkHandle, "MusicTrackNewMIDINoteEvent", "10.0")
-	registerFunc(&_musicTrackNewMIDIRawDataEvent, &_musicTrackNewMIDIRawDataEventErr, frameworkHandle, "MusicTrackNewMIDIRawDataEvent", "10.0")
-	registerFunc(&_musicTrackNewMetaEvent, &_musicTrackNewMetaEventErr, frameworkHandle, "MusicTrackNewMetaEvent", "10.0")
-	registerFunc(&_musicTrackNewParameterEvent, &_musicTrackNewParameterEventErr, frameworkHandle, "MusicTrackNewParameterEvent", "10.2")
-	registerFunc(&_musicTrackNewUserEvent, &_musicTrackNewUserEventErr, frameworkHandle, "MusicTrackNewUserEvent", "10.0")
-	registerFunc(&_musicTrackSetDestMIDIEndpoint, &_musicTrackSetDestMIDIEndpointErr, frameworkHandle, "MusicTrackSetDestMIDIEndpoint", "10.1")
-	registerFunc(&_musicTrackSetDestNode, &_musicTrackSetDestNodeErr, frameworkHandle, "MusicTrackSetDestNode", "10.0")
-	registerFunc(&_musicTrackSetProperty, &_musicTrackSetPropertyErr, frameworkHandle, "MusicTrackSetProperty", "10.0")
+	registerSymbol(&_musicTrackClearSymbol, &_musicTrackClearErr, frameworkHandle, "MusicTrackClear", "10.0")
+	registerSymbol(&_musicTrackCopyInsertSymbol, &_musicTrackCopyInsertErr, frameworkHandle, "MusicTrackCopyInsert", "10.0")
+	registerSymbol(&_musicTrackCutSymbol, &_musicTrackCutErr, frameworkHandle, "MusicTrackCut", "10.0")
+	registerSymbol(&_musicTrackGetDestMIDIEndpointSymbol, &_musicTrackGetDestMIDIEndpointErr, frameworkHandle, "MusicTrackGetDestMIDIEndpoint", "10.1")
+	registerSymbol(&_musicTrackGetDestNodeSymbol, &_musicTrackGetDestNodeErr, frameworkHandle, "MusicTrackGetDestNode", "10.1")
+	registerSymbol(&_musicTrackGetPropertySymbol, &_musicTrackGetPropertyErr, frameworkHandle, "MusicTrackGetProperty", "10.0")
+	registerSymbol(&_musicTrackGetSequenceSymbol, &_musicTrackGetSequenceErr, frameworkHandle, "MusicTrackGetSequence", "10.0")
+	registerSymbol(&_musicTrackMergeSymbol, &_musicTrackMergeErr, frameworkHandle, "MusicTrackMerge", "10.0")
+	registerSymbol(&_musicTrackMoveEventsSymbol, &_musicTrackMoveEventsErr, frameworkHandle, "MusicTrackMoveEvents", "10.0")
+	registerSymbol(&_musicTrackNewAUPresetEventSymbol, &_musicTrackNewAUPresetEventErr, frameworkHandle, "MusicTrackNewAUPresetEvent", "10.3")
+	registerSymbol(&_musicTrackNewExtendedControlEventSymbol, &_musicTrackNewExtendedControlEventErr, frameworkHandle, "MusicTrackNewExtendedControlEvent", "10.0")
+	registerSymbol(&_musicTrackNewExtendedNoteEventSymbol, &_musicTrackNewExtendedNoteEventErr, frameworkHandle, "MusicTrackNewExtendedNoteEvent", "10.0")
+	registerSymbol(&_musicTrackNewExtendedTempoEventSymbol, &_musicTrackNewExtendedTempoEventErr, frameworkHandle, "MusicTrackNewExtendedTempoEvent", "10.0")
+	registerSymbol(&_musicTrackNewMIDIChannelEventSymbol, &_musicTrackNewMIDIChannelEventErr, frameworkHandle, "MusicTrackNewMIDIChannelEvent", "10.0")
+	registerSymbol(&_musicTrackNewMIDINoteEventSymbol, &_musicTrackNewMIDINoteEventErr, frameworkHandle, "MusicTrackNewMIDINoteEvent", "10.0")
+	registerSymbol(&_musicTrackNewMIDIRawDataEventSymbol, &_musicTrackNewMIDIRawDataEventErr, frameworkHandle, "MusicTrackNewMIDIRawDataEvent", "10.0")
+	registerSymbol(&_musicTrackNewMetaEventSymbol, &_musicTrackNewMetaEventErr, frameworkHandle, "MusicTrackNewMetaEvent", "10.0")
+	registerSymbol(&_musicTrackNewParameterEventSymbol, &_musicTrackNewParameterEventErr, frameworkHandle, "MusicTrackNewParameterEvent", "10.2")
+	registerSymbol(&_musicTrackNewUserEventSymbol, &_musicTrackNewUserEventErr, frameworkHandle, "MusicTrackNewUserEvent", "10.0")
+	registerSymbol(&_musicTrackSetDestMIDIEndpointSymbol, &_musicTrackSetDestMIDIEndpointErr, frameworkHandle, "MusicTrackSetDestMIDIEndpoint", "10.1")
+	registerSymbol(&_musicTrackSetDestNodeSymbol, &_musicTrackSetDestNodeErr, frameworkHandle, "MusicTrackSetDestNode", "10.0")
+	registerSymbol(&_musicTrackSetPropertySymbol, &_musicTrackSetPropertyErr, frameworkHandle, "MusicTrackSetProperty", "10.0")
 	registerSymbol(&_newAUGraphSymbol, &_newAUGraphErr, frameworkHandle, "NewAUGraph", "10.0")
-	registerFunc(&_newMusicEventIterator, &_newMusicEventIteratorErr, frameworkHandle, "NewMusicEventIterator", "10.0")
+	registerSymbol(&_newMusicEventIteratorSymbol, &_newMusicEventIteratorErr, frameworkHandle, "NewMusicEventIterator", "10.0")
 	registerSymbol(&_newMusicPlayerSymbol, &_newMusicPlayerErr, frameworkHandle, "NewMusicPlayer", "10.0")
 	registerSymbol(&_newMusicSequenceSymbol, &_newMusicSequenceErr, frameworkHandle, "NewMusicSequence", "10.0")
-	registerFunc(&_newMusicTrackFrom, &_newMusicTrackFromErr, frameworkHandle, "NewMusicTrackFrom", "10.0")
+	registerSymbol(&_newMusicTrackFromSymbol, &_newMusicTrackFromErr, frameworkHandle, "NewMusicTrackFrom", "10.0")
 }

@@ -293,7 +293,8 @@ func NewAudioPlayerNode() AVAudioPlayerNode {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayerNode/scheduleFile(_:at:completionHandler:)
 func (a AVAudioPlayerNode) ScheduleFileAtTimeCompletionHandler(file IAVAudioFile, when IAVAudioTime, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](a.ID, objc.Sel("scheduleFile:atTime:completionHandler:"), file, when, _block2)
 }
 
@@ -313,7 +314,8 @@ func (a AVAudioPlayerNode) ScheduleFileAtTimeCompletionHandler(file IAVAudioFile
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayerNode/scheduleFile(_:at:completionCallbackType:completionHandler:)
 func (a AVAudioPlayerNode) ScheduleFileAtTimeCompletionCallbackTypeCompletionHandler(file IAVAudioFile, when IAVAudioTime, callbackType AVAudioPlayerNodeCompletionCallbackType, completionHandler AVAudioPlayerNodeCompletionCallbackTypeHandler) {
-	_block3, _ := NewAVAudioPlayerNodeCompletionCallbackTypeBlock(completionHandler)
+	_block3, _cleanup3 := NewAVAudioPlayerNodeCompletionCallbackTypeBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](a.ID, objc.Sel("scheduleFile:atTime:completionCallbackType:completionHandler:"), file, when, callbackType, _block3)
 }
 
@@ -334,7 +336,8 @@ func (a AVAudioPlayerNode) ScheduleFileAtTimeCompletionCallbackTypeCompletionHan
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayerNode/scheduleSegment(_:startingFrame:frameCount:at:completionHandler:)
 func (a AVAudioPlayerNode) ScheduleSegmentStartingFrameFrameCountAtTimeCompletionHandler(file IAVAudioFile, startFrame AVAudioFramePosition, numberFrames AVAudioFrameCount, when IAVAudioTime, completionHandler VoidHandler) {
-	_block4, _ := NewVoidBlock(completionHandler)
+	_block4, _cleanup4 := NewVoidBlock(completionHandler)
+	defer _cleanup4()
 	objc.Send[struct{}](a.ID, objc.Sel("scheduleSegment:startingFrame:frameCount:atTime:completionHandler:"), file, startFrame, numberFrames, when, _block4)
 }
 
@@ -358,7 +361,8 @@ func (a AVAudioPlayerNode) ScheduleSegmentStartingFrameFrameCountAtTimeCompletio
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayerNode/scheduleSegment(_:startingFrame:frameCount:at:completionCallbackType:completionHandler:)
 func (a AVAudioPlayerNode) ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackTypeCompletionHandler(file IAVAudioFile, startFrame AVAudioFramePosition, numberFrames AVAudioFrameCount, when IAVAudioTime, callbackType AVAudioPlayerNodeCompletionCallbackType, completionHandler AVAudioPlayerNodeCompletionCallbackTypeHandler) {
-	_block5, _ := NewAVAudioPlayerNodeCompletionCallbackTypeBlock(completionHandler)
+	_block5, _cleanup5 := NewAVAudioPlayerNodeCompletionCallbackTypeBlock(completionHandler)
+	defer _cleanup5()
 	objc.Send[struct{}](a.ID, objc.Sel("scheduleSegment:startingFrame:frameCount:atTime:completionCallbackType:completionHandler:"), file, startFrame, numberFrames, when, callbackType, _block5)
 }
 
@@ -378,7 +382,8 @@ func (a AVAudioPlayerNode) ScheduleSegmentStartingFrameFrameCountAtTimeCompletio
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayerNode/scheduleBuffer(_:at:options:completionHandler:)
 func (a AVAudioPlayerNode) ScheduleBufferAtTimeOptionsCompletionHandler(buffer IAVAudioPCMBuffer, when IAVAudioTime, options AVAudioPlayerNodeBufferOptions, completionHandler VoidHandler) {
-	_block3, _ := NewVoidBlock(completionHandler)
+	_block3, _cleanup3 := NewVoidBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](a.ID, objc.Sel("scheduleBuffer:atTime:options:completionHandler:"), buffer, when, options, _block3)
 }
 
@@ -393,7 +398,8 @@ func (a AVAudioPlayerNode) ScheduleBufferAtTimeOptionsCompletionHandler(buffer I
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayerNode/scheduleBuffer(_:completionHandler:)
 func (a AVAudioPlayerNode) ScheduleBufferCompletionHandler(buffer IAVAudioPCMBuffer, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("scheduleBuffer:completionHandler:"), buffer, _block1)
 }
 
@@ -415,7 +421,8 @@ func (a AVAudioPlayerNode) ScheduleBufferCompletionHandler(buffer IAVAudioPCMBuf
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayerNode/scheduleBuffer(_:at:options:completionCallbackType:completionHandler:)
 func (a AVAudioPlayerNode) ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler(buffer IAVAudioPCMBuffer, when IAVAudioTime, options AVAudioPlayerNodeBufferOptions, callbackType AVAudioPlayerNodeCompletionCallbackType, completionHandler AVAudioPlayerNodeCompletionCallbackTypeHandler) {
-	_block4, _ := NewAVAudioPlayerNodeCompletionCallbackTypeBlock(completionHandler)
+	_block4, _cleanup4 := NewAVAudioPlayerNodeCompletionCallbackTypeBlock(completionHandler)
+	defer _cleanup4()
 	objc.Send[struct{}](a.ID, objc.Sel("scheduleBuffer:atTime:options:completionCallbackType:completionHandler:"), buffer, when, options, callbackType, _block4)
 }
 
@@ -433,7 +440,8 @@ func (a AVAudioPlayerNode) ScheduleBufferAtTimeOptionsCompletionCallbackTypeComp
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayerNode/scheduleBuffer(_:completionCallbackType:completionHandler:)
 func (a AVAudioPlayerNode) ScheduleBufferCompletionCallbackTypeCompletionHandler(buffer IAVAudioPCMBuffer, callbackType AVAudioPlayerNodeCompletionCallbackType, completionHandler AVAudioPlayerNodeCompletionCallbackTypeHandler) {
-	_block2, _ := NewAVAudioPlayerNodeCompletionCallbackTypeBlock(completionHandler)
+	_block2, _cleanup2 := NewAVAudioPlayerNodeCompletionCallbackTypeBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](a.ID, objc.Sel("scheduleBuffer:completionCallbackType:completionHandler:"), buffer, callbackType, _block2)
 }
 

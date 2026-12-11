@@ -97,8 +97,12 @@ func NewMPSNNConcatenationNode() MPSNNConcatenationNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNConcatenationNode instead.
-var NewConcatenationNode = NewMPSNNConcatenationNode
+// Deprecated: Use [NewMPSNNConcatenationNode] instead.
+//
+//go:fix inline
+func NewConcatenationNode() MPSNNConcatenationNode {
+	return NewMPSNNConcatenationNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNConcatenationNode/init(sources:)
 func NewMPSNNConcatenationNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNConcatenationNode {
@@ -107,8 +111,12 @@ func NewMPSNNConcatenationNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNCon
 	return MPSNNConcatenationNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNConcatenationNodeWithSources instead.
-var NewConcatenationNodeWithSources = NewMPSNNConcatenationNodeWithSources
+// Deprecated: Use [NewMPSNNConcatenationNodeWithSources] instead.
+//
+//go:fix inline
+func NewConcatenationNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNConcatenationNode {
+	return NewMPSNNConcatenationNodeWithSources(sourceNodes)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNConcatenationNode/init(sources:)
 func (c MPSNNConcatenationNode) InitWithSources(sourceNodes []MPSNNImageNode) MPSNNConcatenationNode {

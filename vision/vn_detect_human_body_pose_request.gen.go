@@ -96,8 +96,12 @@ func NewVNDetectHumanBodyPoseRequest() VNDetectHumanBodyPoseRequest {
 	return rv
 }
 
-// Deprecated: use NewVNDetectHumanBodyPoseRequest instead.
-var NewDetectHumanBodyPoseRequest = NewVNDetectHumanBodyPoseRequest
+// Deprecated: Use [NewVNDetectHumanBodyPoseRequest] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPoseRequest() VNDetectHumanBodyPoseRequest {
+	return NewVNDetectHumanBodyPoseRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -118,8 +122,12 @@ func NewVNDetectHumanBodyPoseRequestWithCompletionHandler(completionHandler VNRe
 	return VNDetectHumanBodyPoseRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectHumanBodyPoseRequestWithCompletionHandler instead.
-var NewDetectHumanBodyPoseRequestWithCompletionHandler = NewVNDetectHumanBodyPoseRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectHumanBodyPoseRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPoseRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanBodyPoseRequest {
+	return NewVNDetectHumanBodyPoseRequestWithCompletionHandler(completionHandler)
+}
 
 // Retrieves the supported joint names.
 //

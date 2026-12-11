@@ -112,8 +112,12 @@ func NewMPSCNNBatchNormalizationStatisticsGradient() MPSCNNBatchNormalizationSta
 	return rv
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStatisticsGradient instead.
-var NewCNNBatchNormalizationStatisticsGradient = NewMPSCNNBatchNormalizationStatisticsGradient
+// Deprecated: Use [NewMPSCNNBatchNormalizationStatisticsGradient] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStatisticsGradient() MPSCNNBatchNormalizationStatisticsGradient {
+	return NewMPSCNNBatchNormalizationStatisticsGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNBatchNormalizationStatisticsGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNBatchNormalizationStatisticsGradient {
@@ -122,8 +126,12 @@ func NewMPSCNNBatchNormalizationStatisticsGradientWithCoder(aDecoder foundation.
 	return MPSCNNBatchNormalizationStatisticsGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStatisticsGradientWithCoder instead.
-var NewCNNBatchNormalizationStatisticsGradientWithCoder = NewMPSCNNBatchNormalizationStatisticsGradientWithCoder
+// Deprecated: Use [NewMPSCNNBatchNormalizationStatisticsGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStatisticsGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNBatchNormalizationStatisticsGradient {
+	return NewMPSCNNBatchNormalizationStatisticsGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationStatisticsGradient/init(coder:device:)
 func NewMPSCNNBatchNormalizationStatisticsGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBatchNormalizationStatisticsGradient {
@@ -132,8 +140,12 @@ func NewMPSCNNBatchNormalizationStatisticsGradientWithCoderDevice(aDecoder found
 	return MPSCNNBatchNormalizationStatisticsGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStatisticsGradientWithCoderDevice instead.
-var NewCNNBatchNormalizationStatisticsGradientWithCoderDevice = NewMPSCNNBatchNormalizationStatisticsGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNBatchNormalizationStatisticsGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStatisticsGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBatchNormalizationStatisticsGradient {
+	return NewMPSCNNBatchNormalizationStatisticsGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNBatchNormalizationStatisticsGradientWithDevice(device metal.MTLDevice) MPSCNNBatchNormalizationStatisticsGradient {
@@ -142,8 +154,12 @@ func NewMPSCNNBatchNormalizationStatisticsGradientWithDevice(device metal.MTLDev
 	return MPSCNNBatchNormalizationStatisticsGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStatisticsGradientWithDevice instead.
-var NewCNNBatchNormalizationStatisticsGradientWithDevice = NewMPSCNNBatchNormalizationStatisticsGradientWithDevice
+// Deprecated: Use [NewMPSCNNBatchNormalizationStatisticsGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStatisticsGradientWithDevice(device metal.MTLDevice) MPSCNNBatchNormalizationStatisticsGradient {
+	return NewMPSCNNBatchNormalizationStatisticsGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationStatisticsGradient/init(device:fusedNeuronDescriptor:)
 func NewMPSCNNBatchNormalizationStatisticsGradientWithDeviceFusedNeuronDescriptor(device metal.MTLDevice, fusedNeuronDescriptor IMPSNNNeuronDescriptor) MPSCNNBatchNormalizationStatisticsGradient {
@@ -152,8 +168,12 @@ func NewMPSCNNBatchNormalizationStatisticsGradientWithDeviceFusedNeuronDescripto
 	return MPSCNNBatchNormalizationStatisticsGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStatisticsGradientWithDeviceFusedNeuronDescriptor instead.
-var NewCNNBatchNormalizationStatisticsGradientWithDeviceFusedNeuronDescriptor = NewMPSCNNBatchNormalizationStatisticsGradientWithDeviceFusedNeuronDescriptor
+// Deprecated: Use [NewMPSCNNBatchNormalizationStatisticsGradientWithDeviceFusedNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStatisticsGradientWithDeviceFusedNeuronDescriptor(device metal.MTLDevice, fusedNeuronDescriptor IMPSNNNeuronDescriptor) MPSCNNBatchNormalizationStatisticsGradient {
+	return NewMPSCNNBatchNormalizationStatisticsGradientWithDeviceFusedNeuronDescriptor(device, fusedNeuronDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationStatisticsGradient/init(device:fusedNeuronDescriptor:)
 func (c MPSCNNBatchNormalizationStatisticsGradient) InitWithDeviceFusedNeuronDescriptor(device metal.MTLDevice, fusedNeuronDescriptor IMPSNNNeuronDescriptor) MPSCNNBatchNormalizationStatisticsGradient {

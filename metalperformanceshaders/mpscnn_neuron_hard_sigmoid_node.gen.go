@@ -99,8 +99,12 @@ func NewMPSCNNNeuronHardSigmoidNode() MPSCNNNeuronHardSigmoidNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuronHardSigmoidNode instead.
-var NewCNNNeuronHardSigmoidNode = NewMPSCNNNeuronHardSigmoidNode
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidNode() MPSCNNNeuronHardSigmoidNode {
+	return NewMPSCNNNeuronHardSigmoidNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronHardSigmoidNode/init(source:)
 func NewMPSCNNNeuronHardSigmoidNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronHardSigmoidNode {
@@ -109,8 +113,12 @@ func NewMPSCNNNeuronHardSigmoidNodeWithSource(sourceNode IMPSNNImageNode) MPSCNN
 	return MPSCNNNeuronHardSigmoidNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronHardSigmoidNodeWithSource instead.
-var NewCNNNeuronHardSigmoidNodeWithSource = NewMPSCNNNeuronHardSigmoidNodeWithSource
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronHardSigmoidNode {
+	return NewMPSCNNNeuronHardSigmoidNodeWithSource(sourceNode)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronHardSigmoidNode/init(source:a:b:)
 func NewMPSCNNNeuronHardSigmoidNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronHardSigmoidNode {
@@ -119,8 +127,12 @@ func NewMPSCNNNeuronHardSigmoidNodeWithSourceAB(sourceNode IMPSNNImageNode, a fl
 	return MPSCNNNeuronHardSigmoidNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronHardSigmoidNodeWithSourceAB instead.
-var NewCNNNeuronHardSigmoidNodeWithSourceAB = NewMPSCNNNeuronHardSigmoidNodeWithSourceAB
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidNodeWithSourceAB] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronHardSigmoidNode {
+	return NewMPSCNNNeuronHardSigmoidNodeWithSourceAB(sourceNode, a, b)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
 func NewMPSCNNNeuronHardSigmoidNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronHardSigmoidNode {
@@ -128,8 +140,12 @@ func NewMPSCNNNeuronHardSigmoidNodeWithSourceDescriptor(sourceNode IMPSNNImageNo
 	return MPSCNNNeuronHardSigmoidNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronHardSigmoidNodeWithSourceDescriptor instead.
-var NewCNNNeuronHardSigmoidNodeWithSourceDescriptor = NewMPSCNNNeuronHardSigmoidNodeWithSourceDescriptor
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronHardSigmoidNode {
+	return NewMPSCNNNeuronHardSigmoidNodeWithSourceDescriptor(sourceNode, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronHardSigmoidNode/init(source:a:b:)
 func (c MPSCNNNeuronHardSigmoidNode) InitWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronHardSigmoidNode {

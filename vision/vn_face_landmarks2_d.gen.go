@@ -156,8 +156,12 @@ func NewVNFaceLandmarks2D() VNFaceLandmarks2D {
 	return rv
 }
 
-// Deprecated: use NewVNFaceLandmarks2D instead.
-var NewFaceLandmarks2D = NewVNFaceLandmarks2D
+// Deprecated: Use [NewVNFaceLandmarks2D] instead.
+//
+//go:fix inline
+func NewFaceLandmarks2D() VNFaceLandmarks2D {
+	return NewVNFaceLandmarks2D()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNFaceLandmarks/init(coder:)
 func NewVNFaceLandmarks2DWithCoder(coder foundation.INSCoder) VNFaceLandmarks2D {
@@ -166,8 +170,12 @@ func NewVNFaceLandmarks2DWithCoder(coder foundation.INSCoder) VNFaceLandmarks2D 
 	return VNFaceLandmarks2DFromID(rv)
 }
 
-// Deprecated: use NewVNFaceLandmarks2DWithCoder instead.
-var NewFaceLandmarks2DWithCoder = NewVNFaceLandmarks2DWithCoder
+// Deprecated: Use [NewVNFaceLandmarks2DWithCoder] instead.
+//
+//go:fix inline
+func NewFaceLandmarks2DWithCoder(coder foundation.INSCoder) VNFaceLandmarks2D {
+	return NewVNFaceLandmarks2DWithCoder(coder)
+}
 
 // The region containing all face landmark points.
 //

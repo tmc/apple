@@ -113,8 +113,12 @@ func NewAUParameterGroup() AUParameterGroup {
 	return rv
 }
 
-// Deprecated: use NewAUParameterGroup instead.
-var NewParameterGroup = NewAUParameterGroup
+// Deprecated: Use [NewAUParameterGroup] instead.
+//
+//go:fix inline
+func NewParameterGroup() AUParameterGroup {
+	return NewAUParameterGroup()
+}
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterGroup/init(coder:)
 func NewAUParameterGroupWithCoder(coder foundation.INSCoder) AUParameterGroup {
@@ -123,8 +127,12 @@ func NewAUParameterGroupWithCoder(coder foundation.INSCoder) AUParameterGroup {
 	return AUParameterGroupFromID(rv)
 }
 
-// Deprecated: use NewAUParameterGroupWithCoder instead.
-var NewParameterGroupWithCoder = NewAUParameterGroupWithCoder
+// Deprecated: Use [NewAUParameterGroupWithCoder] instead.
+//
+//go:fix inline
+func NewParameterGroupWithCoder(coder foundation.INSCoder) AUParameterGroup {
+	return NewAUParameterGroupWithCoder(coder)
+}
 
 // Returns a flat array of all parameters in the group, including those in
 // child groups.

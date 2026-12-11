@@ -119,8 +119,12 @@ func NewMPSMatrixSoftMax() MPSMatrixSoftMax {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixSoftMax instead.
-var NewMatrixSoftMax = NewMPSMatrixSoftMax
+// Deprecated: Use [NewMPSMatrixSoftMax] instead.
+//
+//go:fix inline
+func NewMatrixSoftMax() MPSMatrixSoftMax {
+	return NewMPSMatrixSoftMax()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSMatrixSoftMax {
@@ -129,8 +133,12 @@ func NewMPSMatrixSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSMatrixSoftMax
 	return MPSMatrixSoftMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixSoftMaxWithCoder instead.
-var NewMatrixSoftMaxWithCoder = NewMPSMatrixSoftMaxWithCoder
+// Deprecated: Use [NewMPSMatrixSoftMaxWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSMatrixSoftMax {
+	return NewMPSMatrixSoftMaxWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMax/init(coder:device:)
 func NewMPSMatrixSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSoftMax {
@@ -139,8 +147,12 @@ func NewMPSMatrixSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device met
 	return MPSMatrixSoftMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixSoftMaxWithCoderDevice instead.
-var NewMatrixSoftMaxWithCoderDevice = NewMPSMatrixSoftMaxWithCoderDevice
+// Deprecated: Use [NewMPSMatrixSoftMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSoftMax {
+	return NewMPSMatrixSoftMaxWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMax/init(device:)
 func NewMPSMatrixSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixSoftMax {
@@ -149,8 +161,12 @@ func NewMPSMatrixSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixSoftMax {
 	return MPSMatrixSoftMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixSoftMaxWithDevice instead.
-var NewMatrixSoftMaxWithDevice = NewMPSMatrixSoftMaxWithDevice
+// Deprecated: Use [NewMPSMatrixSoftMaxWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixSoftMax {
+	return NewMPSMatrixSoftMaxWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMax/encode(commandBuffer:inputMatrix:resultMatrix:)
 func (m MPSMatrixSoftMax) EncodeToCommandBufferInputMatrixResultMatrix(commandBuffer metal.MTLCommandBuffer, inputMatrix IMPSMatrix, resultMatrix IMPSMatrix) {

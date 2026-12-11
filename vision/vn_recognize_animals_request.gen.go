@@ -47,15 +47,16 @@ func (vc VNRecognizeAnimalsRequestClass) Alloc() VNRecognizeAnimalsRequest {
 //
 // # Overview
 //
-// Use the
-// [VNRecognizeAnimalsRequestClass.KnownAnimalIdentifiersForRevisionError]
-// method to determine which animals the request supports.
+// Use the [knownAnimalIdentifiers(forRevision:)] method to determine which
+// animals the request supports.
 //
 // # Identifying Animals
 //
 //   - [VNRecognizeAnimalsRequest.SupportedIdentifiersAndReturnError]: Returns the identifiers of the animals that the request detects.
 //
 // See: https://developer.apple.com/documentation/Vision/VNRecognizeAnimalsRequest
+//
+// [knownAnimalIdentifiers(forRevision:)]: https://developer.apple.com/documentation/Vision/VNRecognizeAnimalsRequest/knownAnimalIdentifiers(forRevision:)
 type VNRecognizeAnimalsRequest struct {
 	VNImageBasedRequest
 }
@@ -105,8 +106,12 @@ func NewVNRecognizeAnimalsRequest() VNRecognizeAnimalsRequest {
 	return rv
 }
 
-// Deprecated: use NewVNRecognizeAnimalsRequest instead.
-var NewRecognizeAnimalsRequest = NewVNRecognizeAnimalsRequest
+// Deprecated: Use [NewVNRecognizeAnimalsRequest] instead.
+//
+//go:fix inline
+func NewRecognizeAnimalsRequest() VNRecognizeAnimalsRequest {
+	return NewVNRecognizeAnimalsRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -127,8 +132,12 @@ func NewVNRecognizeAnimalsRequestWithCompletionHandler(completionHandler VNReque
 	return VNRecognizeAnimalsRequestFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizeAnimalsRequestWithCompletionHandler instead.
-var NewRecognizeAnimalsRequestWithCompletionHandler = NewVNRecognizeAnimalsRequestWithCompletionHandler
+// Deprecated: Use [NewVNRecognizeAnimalsRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewRecognizeAnimalsRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeAnimalsRequest {
+	return NewVNRecognizeAnimalsRequestWithCompletionHandler(completionHandler)
+}
 
 // Returns the identifiers of the animals that the request detects.
 //

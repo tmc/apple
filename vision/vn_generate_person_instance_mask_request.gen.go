@@ -86,8 +86,12 @@ func NewVNGeneratePersonInstanceMaskRequest() VNGeneratePersonInstanceMaskReques
 	return rv
 }
 
-// Deprecated: use NewVNGeneratePersonInstanceMaskRequest instead.
-var NewGeneratePersonInstanceMaskRequest = NewVNGeneratePersonInstanceMaskRequest
+// Deprecated: Use [NewVNGeneratePersonInstanceMaskRequest] instead.
+//
+//go:fix inline
+func NewGeneratePersonInstanceMaskRequest() VNGeneratePersonInstanceMaskRequest {
+	return NewVNGeneratePersonInstanceMaskRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -108,5 +112,9 @@ func NewVNGeneratePersonInstanceMaskRequestWithCompletionHandler(completionHandl
 	return VNGeneratePersonInstanceMaskRequestFromID(rv)
 }
 
-// Deprecated: use NewVNGeneratePersonInstanceMaskRequestWithCompletionHandler instead.
-var NewGeneratePersonInstanceMaskRequestWithCompletionHandler = NewVNGeneratePersonInstanceMaskRequestWithCompletionHandler
+// Deprecated: Use [NewVNGeneratePersonInstanceMaskRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewGeneratePersonInstanceMaskRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGeneratePersonInstanceMaskRequest {
+	return NewVNGeneratePersonInstanceMaskRequestWithCompletionHandler(completionHandler)
+}

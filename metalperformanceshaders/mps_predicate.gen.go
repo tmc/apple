@@ -112,8 +112,12 @@ func NewMPSPredicate() MPSPredicate {
 	return rv
 }
 
-// Deprecated: use NewMPSPredicate instead.
-var NewPredicate = NewMPSPredicate
+// Deprecated: Use [NewMPSPredicate] instead.
+//
+//go:fix inline
+func NewPredicate() MPSPredicate {
+	return NewMPSPredicate()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSPredicate/init(buffer:offset:)
 func NewMPSPredicateWithBufferOffset(buffer metal.MTLBuffer, offset uint) MPSPredicate {
@@ -122,8 +126,12 @@ func NewMPSPredicateWithBufferOffset(buffer metal.MTLBuffer, offset uint) MPSPre
 	return MPSPredicateFromID(rv)
 }
 
-// Deprecated: use NewMPSPredicateWithBufferOffset instead.
-var NewPredicateWithBufferOffset = NewMPSPredicateWithBufferOffset
+// Deprecated: Use [NewMPSPredicateWithBufferOffset] instead.
+//
+//go:fix inline
+func NewPredicateWithBufferOffset(buffer metal.MTLBuffer, offset uint) MPSPredicate {
+	return NewMPSPredicateWithBufferOffset(buffer, offset)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSPredicate/init(device:)
 func NewMPSPredicateWithDevice(device metal.MTLDevice) MPSPredicate {
@@ -132,8 +140,12 @@ func NewMPSPredicateWithDevice(device metal.MTLDevice) MPSPredicate {
 	return MPSPredicateFromID(rv)
 }
 
-// Deprecated: use NewMPSPredicateWithDevice instead.
-var NewPredicateWithDevice = NewMPSPredicateWithDevice
+// Deprecated: Use [NewMPSPredicateWithDevice] instead.
+//
+//go:fix inline
+func NewPredicateWithDevice(device metal.MTLDevice) MPSPredicate {
+	return NewMPSPredicateWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSPredicate/init(buffer:offset:)
 func (p MPSPredicate) InitWithBufferOffset(buffer metal.MTLBuffer, offset uint) MPSPredicate {

@@ -80,8 +80,12 @@ func NewMPSNNReductionSpatialMeanNode() MPSNNReductionSpatialMeanNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNReductionSpatialMeanNode instead.
-var NewReductionSpatialMeanNode = NewMPSNNReductionSpatialMeanNode
+// Deprecated: Use [NewMPSNNReductionSpatialMeanNode] instead.
+//
+//go:fix inline
+func NewReductionSpatialMeanNode() MPSNNReductionSpatialMeanNode {
+	return NewMPSNNReductionSpatialMeanNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
 func NewMPSNNReductionSpatialMeanNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionSpatialMeanNode {
@@ -90,5 +94,9 @@ func NewMPSNNReductionSpatialMeanNodeWithSource(sourceNode IMPSNNImageNode) MPSN
 	return MPSNNReductionSpatialMeanNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReductionSpatialMeanNodeWithSource instead.
-var NewReductionSpatialMeanNodeWithSource = NewMPSNNReductionSpatialMeanNodeWithSource
+// Deprecated: Use [NewMPSNNReductionSpatialMeanNodeWithSource] instead.
+//
+//go:fix inline
+func NewReductionSpatialMeanNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionSpatialMeanNode {
+	return NewMPSNNReductionSpatialMeanNodeWithSource(sourceNode)
+}

@@ -113,8 +113,12 @@ func NewMPSMatrixVectorMultiplication() MPSMatrixVectorMultiplication {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixVectorMultiplication instead.
-var NewMatrixVectorMultiplication = NewMPSMatrixVectorMultiplication
+// Deprecated: Use [NewMPSMatrixVectorMultiplication] instead.
+//
+//go:fix inline
+func NewMatrixVectorMultiplication() MPSMatrixVectorMultiplication {
+	return NewMPSMatrixVectorMultiplication()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixVectorMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSMatrixVectorMultiplication {
@@ -123,8 +127,12 @@ func NewMPSMatrixVectorMultiplicationWithCoder(aDecoder foundation.INSCoder) MPS
 	return MPSMatrixVectorMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixVectorMultiplicationWithCoder instead.
-var NewMatrixVectorMultiplicationWithCoder = NewMPSMatrixVectorMultiplicationWithCoder
+// Deprecated: Use [NewMPSMatrixVectorMultiplicationWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixVectorMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSMatrixVectorMultiplication {
+	return NewMPSMatrixVectorMultiplicationWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSMatrixVectorMultiplicationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixVectorMultiplication {
@@ -133,8 +141,12 @@ func NewMPSMatrixVectorMultiplicationWithCoderDevice(aDecoder foundation.INSCode
 	return MPSMatrixVectorMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixVectorMultiplicationWithCoderDevice instead.
-var NewMatrixVectorMultiplicationWithCoderDevice = NewMPSMatrixVectorMultiplicationWithCoderDevice
+// Deprecated: Use [NewMPSMatrixVectorMultiplicationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixVectorMultiplicationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixVectorMultiplication {
+	return NewMPSMatrixVectorMultiplicationWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -157,8 +169,12 @@ func NewMPSMatrixVectorMultiplicationWithDevice(device metal.MTLDevice) MPSMatri
 	return MPSMatrixVectorMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixVectorMultiplicationWithDevice instead.
-var NewMatrixVectorMultiplicationWithDevice = NewMPSMatrixVectorMultiplicationWithDevice
+// Deprecated: Use [NewMPSMatrixVectorMultiplicationWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixVectorMultiplicationWithDevice(device metal.MTLDevice) MPSMatrixVectorMultiplication {
+	return NewMPSMatrixVectorMultiplicationWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixVectorMultiplication/init(device:rows:columns:)
 func NewMPSMatrixVectorMultiplicationWithDeviceRowsColumns(device metal.MTLDevice, rows uint, columns uint) MPSMatrixVectorMultiplication {
@@ -167,8 +183,12 @@ func NewMPSMatrixVectorMultiplicationWithDeviceRowsColumns(device metal.MTLDevic
 	return MPSMatrixVectorMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixVectorMultiplicationWithDeviceRowsColumns instead.
-var NewMatrixVectorMultiplicationWithDeviceRowsColumns = NewMPSMatrixVectorMultiplicationWithDeviceRowsColumns
+// Deprecated: Use [NewMPSMatrixVectorMultiplicationWithDeviceRowsColumns] instead.
+//
+//go:fix inline
+func NewMatrixVectorMultiplicationWithDeviceRowsColumns(device metal.MTLDevice, rows uint, columns uint) MPSMatrixVectorMultiplication {
+	return NewMPSMatrixVectorMultiplicationWithDeviceRowsColumns(device, rows, columns)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixVectorMultiplication/init(device:transpose:rows:columns:alpha:beta:)
 func NewMPSMatrixVectorMultiplicationWithDeviceTransposeRowsColumnsAlphaBeta(device metal.MTLDevice, transpose bool, rows uint, columns uint, alpha float64, beta float64) MPSMatrixVectorMultiplication {
@@ -177,8 +197,12 @@ func NewMPSMatrixVectorMultiplicationWithDeviceTransposeRowsColumnsAlphaBeta(dev
 	return MPSMatrixVectorMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixVectorMultiplicationWithDeviceTransposeRowsColumnsAlphaBeta instead.
-var NewMatrixVectorMultiplicationWithDeviceTransposeRowsColumnsAlphaBeta = NewMPSMatrixVectorMultiplicationWithDeviceTransposeRowsColumnsAlphaBeta
+// Deprecated: Use [NewMPSMatrixVectorMultiplicationWithDeviceTransposeRowsColumnsAlphaBeta] instead.
+//
+//go:fix inline
+func NewMatrixVectorMultiplicationWithDeviceTransposeRowsColumnsAlphaBeta(device metal.MTLDevice, transpose bool, rows uint, columns uint, alpha float64, beta float64) MPSMatrixVectorMultiplication {
+	return NewMPSMatrixVectorMultiplicationWithDeviceTransposeRowsColumnsAlphaBeta(device, transpose, rows, columns, alpha, beta)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixVectorMultiplication/init(device:transpose:rows:columns:alpha:beta:)
 func (m MPSMatrixVectorMultiplication) InitWithDeviceTransposeRowsColumnsAlphaBeta(device metal.MTLDevice, transpose bool, rows uint, columns uint, alpha float64, beta float64) MPSMatrixVectorMultiplication {

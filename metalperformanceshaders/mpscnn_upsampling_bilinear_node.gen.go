@@ -117,8 +117,12 @@ func NewMPSCNNUpsamplingBilinearNode() MPSCNNUpsamplingBilinearNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNUpsamplingBilinearNode instead.
-var NewCNNUpsamplingBilinearNode = NewMPSCNNUpsamplingBilinearNode
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearNode] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearNode() MPSCNNUpsamplingBilinearNode {
+	return NewMPSCNNUpsamplingBilinearNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinearNode/init(source:integerScaleFactorX:integerScaleFactorY:)
 func NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY(sourceNode IMPSNNImageNode, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinearNode {
@@ -127,8 +131,12 @@ func NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFac
 	return MPSCNNUpsamplingBilinearNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY instead.
-var NewCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY = NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY(sourceNode IMPSNNImageNode, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinearNode {
+	return NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY(sourceNode, integerScaleFactorX, integerScaleFactorY)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinearNode/init(source:integerScaleFactorX:integerScaleFactorY:alignCorners:)
 func NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(sourceNode IMPSNNImageNode, integerScaleFactorX uint, integerScaleFactorY uint, alignCorners bool) MPSCNNUpsamplingBilinearNode {
@@ -137,8 +145,12 @@ func NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFac
 	return MPSCNNUpsamplingBilinearNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorYAlignCorners instead.
-var NewCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorYAlignCorners = NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorYAlignCorners
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorYAlignCorners] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(sourceNode IMPSNNImageNode, integerScaleFactorX uint, integerScaleFactorY uint, alignCorners bool) MPSCNNUpsamplingBilinearNode {
+	return NewMPSCNNUpsamplingBilinearNodeWithSourceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(sourceNode, integerScaleFactorX, integerScaleFactorY, alignCorners)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinearNode/init(source:integerScaleFactorX:integerScaleFactorY:)
 func (c MPSCNNUpsamplingBilinearNode) InitWithSourceIntegerScaleFactorXIntegerScaleFactorY(sourceNode IMPSNNImageNode, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinearNode {

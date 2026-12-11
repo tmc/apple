@@ -89,8 +89,12 @@ func NewVNPoint3D() VNPoint3D {
 	return rv
 }
 
-// Deprecated: use NewVNPoint3D instead.
-var NewPoint3D = NewVNPoint3D
+// Deprecated: Use [NewVNPoint3D] instead.
+//
+//go:fix inline
+func NewPoint3D() VNPoint3D {
+	return NewVNPoint3D()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNPoint3D/init(coder:)
 func NewVNPoint3DWithCoder(coder foundation.INSCoder) VNPoint3D {
@@ -99,8 +103,30 @@ func NewVNPoint3DWithCoder(coder foundation.INSCoder) VNPoint3D {
 	return VNPoint3DFromID(rv)
 }
 
-// Deprecated: use NewVNPoint3DWithCoder instead.
-var NewPoint3DWithCoder = NewVNPoint3DWithCoder
+// Deprecated: Use [NewVNPoint3DWithCoder] instead.
+//
+//go:fix inline
+func NewPoint3DWithCoder(coder foundation.INSCoder) VNPoint3D {
+	return NewVNPoint3DWithCoder(coder)
+}
+
+// Creates a point object with the position you specify.
+//
+// position: The three-dimensional position.
+//
+// See: https://developer.apple.com/documentation/Vision/VNPoint3D/init(position:)
+func NewVNPoint3DWithPosition(position [4][4]float32) VNPoint3D {
+	instance := getVNPoint3DClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPosition:"), position)
+	return VNPoint3DFromID(rv)
+}
+
+// Deprecated: Use [NewVNPoint3DWithPosition] instead.
+//
+//go:fix inline
+func NewPoint3DWithPosition(position [4][4]float32) VNPoint3D {
+	return NewVNPoint3DWithPosition(position)
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNPoint3D/init(coder:)
 func (p VNPoint3D) InitWithCoder(coder foundation.INSCoder) VNPoint3D {

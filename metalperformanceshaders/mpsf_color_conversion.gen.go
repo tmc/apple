@@ -61,6 +61,7 @@ func (mc MPSFColorConversionClass) Alloc() MPSFColorConversion {
 //   - [MPSFColorConversion.DescriptorFor1DTexture1]
 //   - [MPSFColorConversion.DescriptorFor3DTexture1]
 //   - [MPSFColorConversion.DescriptorFor3DTexture2]
+//   - [MPSFColorConversion.EffectiveRange]
 //   - [MPSFColorConversion.Initialize1DTexture1]
 //   - [MPSFColorConversion.Initialize3DTexture1]
 //   - [MPSFColorConversion.Initialize3DTexture2]
@@ -96,6 +97,7 @@ func MPSFColorConversionFromID(id objc.ID) MPSFColorConversion {
 //   - [IMPSFColorConversion.DescriptorFor1DTexture1]
 //   - [IMPSFColorConversion.DescriptorFor3DTexture1]
 //   - [IMPSFColorConversion.DescriptorFor3DTexture2]
+//   - [IMPSFColorConversion.EffectiveRange]
 //   - [IMPSFColorConversion.Initialize1DTexture1]
 //   - [IMPSFColorConversion.Initialize3DTexture1]
 //   - [IMPSFColorConversion.Initialize3DTexture2]
@@ -120,6 +122,7 @@ type IMPSFColorConversion interface {
 	DescriptorFor1DTexture1() metal.MTLTextureDescriptor
 	DescriptorFor3DTexture1() metal.MTLTextureDescriptor
 	DescriptorFor3DTexture2() metal.MTLTextureDescriptor
+	EffectiveRange(inputRange MPSFunctions_AABB) MPSFunctions_AABB
 	Initialize1DTexture1(tex metal.MTLTexture)
 	Initialize3DTexture1(tex metal.MTLTexture)
 	Initialize3DTexture2(tex metal.MTLTexture)
@@ -144,8 +147,12 @@ func NewMPSFColorConversion() MPSFColorConversion {
 	return rv
 }
 
-// Deprecated: use NewMPSFColorConversion instead.
-var NewFColorConversion = NewMPSFColorConversion
+// Deprecated: Use [NewMPSFColorConversion] instead.
+//
+//go:fix inline
+func NewFColorConversion() MPSFColorConversion {
+	return NewMPSFColorConversion()
+}
 
 // # Discussion
 //
@@ -163,8 +170,12 @@ func NewMPSFColorConversionWithCoder(aDecoder foundation.INSCoder) MPSFColorConv
 	return MPSFColorConversionFromID(rv)
 }
 
-// Deprecated: use NewMPSFColorConversionWithCoder instead.
-var NewFColorConversionWithCoder = NewMPSFColorConversionWithCoder
+// Deprecated: Use [NewMPSFColorConversionWithCoder] instead.
+//
+//go:fix inline
+func NewFColorConversionWithCoder(aDecoder foundation.INSCoder) MPSFColorConversion {
+	return NewMPSFColorConversionWithCoder(aDecoder)
+}
 
 // device: A valid MTLDevice where the conversion will be used
 //
@@ -220,8 +231,12 @@ func NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsErr
 	return MPSFColorConversionFromID(rv), nil
 }
 
-// Deprecated: use NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError instead.
-var NewFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError = NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError
+// Deprecated: Use [NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError] instead.
+//
+//go:fix inline
+func NewFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError(device metal.MTLDevice, conversion coregraphics.CGColorConversionInfoRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+	return NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError(device, conversion, name, sourceRange, options)
+}
 
 // device: A valid MTLDevice where the conversion will be used
 //
@@ -271,8 +286,12 @@ func NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSou
 	return MPSFColorConversionFromID(rv), nil
 }
 
-// Deprecated: use NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError instead.
-var NewFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError = NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError
+// Deprecated: Use [NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError] instead.
+//
+//go:fix inline
+func NewFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError(device metal.MTLDevice, start coregraphics.CGColorSpaceRef, end coregraphics.CGColorSpaceRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+	return NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError(device, start, end, name, sourceRange, options)
+}
 
 // device: A valid MTLDevice where the conversion will be used
 //
@@ -398,6 +417,16 @@ func (f MPSFColorConversion) DescriptorFor3DTexture1() metal.MTLTextureDescripto
 func (f MPSFColorConversion) DescriptorFor3DTexture2() metal.MTLTextureDescriptor {
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("descriptorFor3DTexture2"))
 	return metal.MTLTextureDescriptorFromID(rv)
+}
+
+// # Discussion
+//
+// # Estimate the gamut produced by the function based on a range of inputs
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/effectiveRange(_:)
+func (f MPSFColorConversion) EffectiveRange(inputRange MPSFunctions_AABB) MPSFunctions_AABB {
+	rv := objc.Send[MPSFunctions_AABB](f.ID, objc.Sel("effectiveRange:"), inputRange)
+	return MPSFunctions_AABB(rv)
 }
 
 // # Discussion

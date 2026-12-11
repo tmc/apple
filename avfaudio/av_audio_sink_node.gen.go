@@ -138,7 +138,8 @@ func NewAudioSinkNode() AVAudioSinkNode {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSinkNode/init(receiverBlock:)
 func NewAVAudioSinkNodeWithReceiverBlock(block IntAudioTimeStampHandler) AVAudioSinkNode {
-	_block0, _ := NewIntAudioTimeStampBlock(block)
+	_block0, _cleanup0 := NewIntAudioTimeStampBlock(block)
+	defer _cleanup0()
 	instance := getAVAudioSinkNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithReceiverBlock:"), _block0)
 	return AVAudioSinkNodeFromID(rv)
@@ -170,7 +171,8 @@ var _avaudiosinknode_initwithreceiverblock_p0_key byte
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSinkNode/init(receiverBlock:)
 func (a AVAudioSinkNode) InitWithReceiverBlock(block IntAudioTimeStampHandler) AVAudioSinkNode {
-	_block0, _ := NewIntAudioTimeStampBlock(block)
+	_block0, _cleanup0 := NewIntAudioTimeStampBlock(block)
+	defer _cleanup0()
 	rv := objc.Send[AVAudioSinkNode](a.ID, objc.Sel("initWithReceiverBlock:"), _block0)
 	return rv
 }

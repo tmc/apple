@@ -111,8 +111,12 @@ func NewVNRectangleObservation() VNRectangleObservation {
 	return rv
 }
 
-// Deprecated: use NewVNRectangleObservation instead.
-var NewRectangleObservation = NewVNRectangleObservation
+// Deprecated: Use [NewVNRectangleObservation] instead.
+//
+//go:fix inline
+func NewRectangleObservation() VNRectangleObservation {
+	return NewVNRectangleObservation()
+}
 
 // Creates an observation with a bounding box.
 //
@@ -126,8 +130,12 @@ func NewVNRectangleObservationWithBoundingBox(boundingBox corefoundation.CGRect)
 	return VNRectangleObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRectangleObservationWithBoundingBox instead.
-var NewRectangleObservationWithBoundingBox = NewVNRectangleObservationWithBoundingBox
+// Deprecated: Use [NewVNRectangleObservationWithBoundingBox] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNRectangleObservation {
+	return NewVNRectangleObservationWithBoundingBox(boundingBox)
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNRectangleObservationWithCoder(coder foundation.INSCoder) VNRectangleObservation {
@@ -136,8 +144,12 @@ func NewVNRectangleObservationWithCoder(coder foundation.INSCoder) VNRectangleOb
 	return VNRectangleObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRectangleObservationWithCoder instead.
-var NewRectangleObservationWithCoder = NewVNRectangleObservationWithCoder
+// Deprecated: Use [NewVNRectangleObservationWithCoder] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithCoder(coder foundation.INSCoder) VNRectangleObservation {
+	return NewVNRectangleObservationWithCoder(coder)
+}
 
 // Creates an observation with a revision number and bounding box.
 //
@@ -153,8 +165,12 @@ func NewVNRectangleObservationWithRequestRevisionBoundingBox(requestRevision uin
 	return VNRectangleObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRectangleObservationWithRequestRevisionBoundingBox instead.
-var NewRectangleObservationWithRequestRevisionBoundingBox = NewVNRectangleObservationWithRequestRevisionBoundingBox
+// Deprecated: Use [NewVNRectangleObservationWithRequestRevisionBoundingBox] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNRectangleObservation {
+	return NewVNRectangleObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
+}
 
 // Creates a rectangle observation from its corner points.
 //
@@ -175,8 +191,12 @@ func NewVNRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTop
 	return VNRectangleObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight instead.
-var NewRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight = NewVNRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight
+// Deprecated: Use [NewVNRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNRectangleObservation {
+	return NewVNRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision, topLeft, bottomLeft, bottomRight, topRight)
+}
 
 // Creates a rectangle observation from its corner points.
 //
@@ -197,8 +217,12 @@ func NewVNRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBotto
 	return VNRectangleObservationFromID(rv)
 }
 
-// Deprecated: use NewVNRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft instead.
-var NewRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft = NewVNRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft
+// Deprecated: Use [NewVNRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNRectangleObservation {
+	return NewVNRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision, topLeft, topRight, bottomRight, bottomLeft)
+}
 
 // The coordinates of the lower-left corner of the observation bounding box.
 //

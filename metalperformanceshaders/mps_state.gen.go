@@ -215,8 +215,12 @@ func NewMPSState() MPSState {
 	return rv
 }
 
-// Deprecated: use NewMPSState instead.
-var NewState = NewMPSState
+// Deprecated: Use [NewMPSState] instead.
+//
+//go:fix inline
+func NewState() MPSState {
+	return NewMPSState()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSState {
@@ -225,8 +229,12 @@ func NewMPSStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr)
 	return MPSStateFromID(rv)
 }
 
-// Deprecated: use NewMPSStateWithDeviceBufferSize instead.
-var NewStateWithDeviceBufferSize = NewMPSStateWithDeviceBufferSize
+// Deprecated: Use [NewMPSStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSState {
+	return NewMPSStateWithDeviceBufferSize(device, bufferSize)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSState {
@@ -235,8 +243,12 @@ func NewMPSStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPS
 	return MPSStateFromID(rv)
 }
 
-// Deprecated: use NewMPSStateWithDeviceResourceList instead.
-var NewStateWithDeviceResourceList = NewMPSStateWithDeviceResourceList
+// Deprecated: Use [NewMPSStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSState {
+	return NewMPSStateWithDeviceResourceList(device, resourceList)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSState {
@@ -245,8 +257,12 @@ func NewMPSStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor m
 	return MPSStateFromID(rv)
 }
 
-// Deprecated: use NewMPSStateWithDeviceTextureDescriptor instead.
-var NewStateWithDeviceTextureDescriptor = NewMPSStateWithDeviceTextureDescriptor
+// Deprecated: Use [NewMPSStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSState {
+	return NewMPSStateWithDeviceTextureDescriptor(device, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSStateWithResource(resource metal.MTLResource) MPSState {
@@ -255,8 +271,12 @@ func NewMPSStateWithResource(resource metal.MTLResource) MPSState {
 	return MPSStateFromID(rv)
 }
 
-// Deprecated: use NewMPSStateWithResource instead.
-var NewStateWithResource = NewMPSStateWithResource
+// Deprecated: Use [NewMPSStateWithResource] instead.
+//
+//go:fix inline
+func NewStateWithResource(resource metal.MTLResource) MPSState {
+	return NewMPSStateWithResource(resource)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSStateWithResources(resources []objectivec.IObject) MPSState {
@@ -265,8 +285,12 @@ func NewMPSStateWithResources(resources []objectivec.IObject) MPSState {
 	return MPSStateFromID(rv)
 }
 
-// Deprecated: use NewMPSStateWithResources instead.
-var NewStateWithResources = NewMPSStateWithResources
+// Deprecated: Use [NewMPSStateWithResources] instead.
+//
+//go:fix inline
+func NewStateWithResources(resources []objectivec.IObject) MPSState {
+	return NewMPSStateWithResources(resources)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func (s MPSState) InitWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSState {

@@ -123,8 +123,12 @@ func NewMPSCNNNormalizationNode() MPSCNNNormalizationNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNormalizationNode instead.
-var NewCNNNormalizationNode = NewMPSCNNNormalizationNode
+// Deprecated: Use [NewMPSCNNNormalizationNode] instead.
+//
+//go:fix inline
+func NewCNNNormalizationNode() MPSCNNNormalizationNode {
+	return NewMPSCNNNormalizationNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNormalizationNode/init(source:)
 func NewMPSCNNNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNormalizationNode {
@@ -133,8 +137,12 @@ func NewMPSCNNNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNorm
 	return MPSCNNNormalizationNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNormalizationNodeWithSource instead.
-var NewCNNNormalizationNodeWithSource = NewMPSCNNNormalizationNodeWithSource
+// Deprecated: Use [NewMPSCNNNormalizationNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNormalizationNode {
+	return NewMPSCNNNormalizationNodeWithSource(sourceNode)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNormalizationNode/init(source:)
 func (c MPSCNNNormalizationNode) InitWithSource(sourceNode IMPSNNImageNode) MPSCNNNormalizationNode {

@@ -143,8 +143,12 @@ func NewMPSCNNLocalContrastNormalizationGradient() MPSCNNLocalContrastNormalizat
 	return rv
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationGradient instead.
-var NewCNNLocalContrastNormalizationGradient = NewMPSCNNLocalContrastNormalizationGradient
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradient] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradient() MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNLocalContrastNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalizationGradient {
@@ -153,8 +157,12 @@ func NewMPSCNNLocalContrastNormalizationGradientWithCoder(aDecoder foundation.IN
 	return MPSCNNLocalContrastNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationGradientWithCoder instead.
-var NewCNNLocalContrastNormalizationGradientWithCoder = NewMPSCNNLocalContrastNormalizationGradientWithCoder
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradient/init(coder:device:)
 func NewMPSCNNLocalContrastNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
@@ -163,8 +171,12 @@ func NewMPSCNNLocalContrastNormalizationGradientWithCoderDevice(aDecoder foundat
 	return MPSCNNLocalContrastNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationGradientWithCoderDevice instead.
-var NewCNNLocalContrastNormalizationGradientWithCoderDevice = NewMPSCNNLocalContrastNormalizationGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNLocalContrastNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
@@ -173,8 +185,12 @@ func NewMPSCNNLocalContrastNormalizationGradientWithDevice(device metal.MTLDevic
 	return MPSCNNLocalContrastNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationGradientWithDevice instead.
-var NewCNNLocalContrastNormalizationGradientWithDevice = NewMPSCNNLocalContrastNormalizationGradientWithDevice
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradient/init(device:kernelWidth:kernelHeight:)
 func NewMPSCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradient {
@@ -183,8 +199,12 @@ func NewMPSCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeigh
 	return MPSCNNLocalContrastNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight instead.
-var NewCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight = NewMPSCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradient/init(device:kernelWidth:kernelHeight:)
 func (c MPSCNNLocalContrastNormalizationGradient) InitWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradient {

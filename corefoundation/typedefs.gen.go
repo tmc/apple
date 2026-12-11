@@ -497,7 +497,7 @@ type CFTypeRef = unsafe.Pointer
 // CFURLBookmarkFileCreationOptions is type for bookmark file creation options.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFURLBookmarkFileCreationOptions
-type CFURLBookmarkFileCreationOptions = uint
+type CFURLBookmarkFileCreationOptions = CFOptionFlags
 
 // CFURLEnumeratorRef is a reference to a [CFURLEnumerator] object.
 //

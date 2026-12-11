@@ -160,7 +160,8 @@ func NewAudioSourceNode() AVAudioSourceNode {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSourceNode/init(format:renderBlock:)
 func NewAVAudioSourceNodeWithFormatRenderBlock(format IAVAudioFormat, block IntInt8Handler) AVAudioSourceNode {
-	_block1, _ := NewIntInt8Block(block)
+	_block1, _cleanup1 := NewIntInt8Block(block)
+	defer _cleanup1()
 	instance := getAVAudioSourceNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:renderBlock:"), format, _block1)
 	return AVAudioSourceNodeFromID(rv)
@@ -192,7 +193,8 @@ func NewAudioSourceNodeWithFormatRenderBlock(format IAVAudioFormat, block IntInt
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSourceNode/init(renderBlock:)
 func NewAVAudioSourceNodeWithRenderBlock(block IntInt8Handler) AVAudioSourceNode {
-	_block0, _ := NewIntInt8Block(block)
+	_block0, _cleanup0 := NewIntInt8Block(block)
+	defer _cleanup0()
 	instance := getAVAudioSourceNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRenderBlock:"), _block0)
 	return AVAudioSourceNodeFromID(rv)
@@ -226,7 +228,8 @@ var _avaudiosourcenode_initwithrenderblock_p0_key byte
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSourceNode/init(renderBlock:)
 func (a AVAudioSourceNode) InitWithRenderBlock(block IntInt8Handler) AVAudioSourceNode {
-	_block0, _ := NewIntInt8Block(block)
+	_block0, _cleanup0 := NewIntInt8Block(block)
+	defer _cleanup0()
 	rv := objc.Send[AVAudioSourceNode](a.ID, objc.Sel("initWithRenderBlock:"), _block0)
 	return rv
 }
@@ -255,7 +258,8 @@ var _avaudiosourcenode_initwithformat_renderblock_p1_key byte
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSourceNode/init(format:renderBlock:)
 func (a AVAudioSourceNode) InitWithFormatRenderBlock(format IAVAudioFormat, block IntInt8Handler) AVAudioSourceNode {
-	_block1, _ := NewIntInt8Block(block)
+	_block1, _cleanup1 := NewIntInt8Block(block)
+	defer _cleanup1()
 	rv := objc.Send[AVAudioSourceNode](a.ID, objc.Sel("initWithFormat:renderBlock:"), format, _block1)
 	return rv
 }

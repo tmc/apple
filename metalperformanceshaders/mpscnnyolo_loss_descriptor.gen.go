@@ -191,8 +191,12 @@ func NewMPSCNNYOLOLossDescriptor() MPSCNNYOLOLossDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNYOLOLossDescriptor instead.
-var NewCNNYOLOLossDescriptor = NewMPSCNNYOLOLossDescriptor
+// Deprecated: Use [NewMPSCNNYOLOLossDescriptor] instead.
+//
+//go:fix inline
+func NewCNNYOLOLossDescriptor() MPSCNNYOLOLossDescriptor {
+	return NewMPSCNNYOLOLossDescriptor()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLossDescriptor/cnnLossDescriptor(withXYLossType:whLossType:confidenceLossType:classesLossType:reductionType:anchorBoxes:numberOfAnchorBoxes:)
 func (_MPSCNNYOLOLossDescriptorClass MPSCNNYOLOLossDescriptorClass) CnnLossDescriptorWithXYLossTypeWHLossTypeConfidenceLossTypeClassesLossTypeReductionTypeAnchorBoxesNumberOfAnchorBoxes(XYLossType MPSCNNLossType, WHLossType MPSCNNLossType, confidenceLossType MPSCNNLossType, classesLossType MPSCNNLossType, reductionType MPSCNNReductionType, anchorBoxes foundation.NSData, numberOfAnchorBoxes uint) MPSCNNYOLOLossDescriptor {
@@ -202,8 +206,8 @@ func (_MPSCNNYOLOLossDescriptorClass MPSCNNYOLOLossDescriptorClass) CnnLossDescr
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLossDescriptor/anchorBoxes
 func (c MPSCNNYOLOLossDescriptor) AnchorBoxes() foundation.NSData {
-	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("anchorBoxes"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("anchorBoxes"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (c MPSCNNYOLOLossDescriptor) SetAnchorBoxes(value foundation.NSData) {
 	objc.Send[struct{}](c.ID, objc.Sel("setAnchorBoxes:"), value)

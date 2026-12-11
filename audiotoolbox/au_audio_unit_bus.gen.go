@@ -175,8 +175,12 @@ func NewAUAudioUnitBus() AUAudioUnitBus {
 	return rv
 }
 
-// Deprecated: use NewAUAudioUnitBus instead.
-var NewAudioUnitBus = NewAUAudioUnitBus
+// Deprecated: Use [NewAUAudioUnitBus] instead.
+//
+//go:fix inline
+func NewAudioUnitBus() AUAudioUnitBus {
+	return NewAUAudioUnitBus()
+}
 
 // Initializes a bus object with a specific format.
 //
@@ -214,8 +218,12 @@ func NewAUAudioUnitBusWithFormatError(format objectivec.IObject) (AUAudioUnitBus
 	return AUAudioUnitBusFromID(rv), nil
 }
 
-// Deprecated: use NewAUAudioUnitBusWithFormatError instead.
-var NewAudioUnitBusWithFormatError = NewAUAudioUnitBusWithFormatError
+// Deprecated: Use [NewAUAudioUnitBusWithFormatError] instead.
+//
+//go:fix inline
+func NewAudioUnitBusWithFormatError(format objectivec.IObject) (AUAudioUnitBus, error) {
+	return NewAUAudioUnitBusWithFormatError(format)
+}
 
 // Sets the bus’s audio format.
 //

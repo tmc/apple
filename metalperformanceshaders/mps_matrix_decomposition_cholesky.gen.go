@@ -123,8 +123,12 @@ func NewMPSMatrixDecompositionCholesky() MPSMatrixDecompositionCholesky {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixDecompositionCholesky instead.
-var NewMatrixDecompositionCholesky = NewMPSMatrixDecompositionCholesky
+// Deprecated: Use [NewMPSMatrixDecompositionCholesky] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionCholesky() MPSMatrixDecompositionCholesky {
+	return NewMPSMatrixDecompositionCholesky()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixDecompositionCholeskyWithCoder(aDecoder foundation.INSCoder) MPSMatrixDecompositionCholesky {
@@ -133,8 +137,12 @@ func NewMPSMatrixDecompositionCholeskyWithCoder(aDecoder foundation.INSCoder) MP
 	return MPSMatrixDecompositionCholeskyFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixDecompositionCholeskyWithCoder instead.
-var NewMatrixDecompositionCholeskyWithCoder = NewMPSMatrixDecompositionCholeskyWithCoder
+// Deprecated: Use [NewMPSMatrixDecompositionCholeskyWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionCholeskyWithCoder(aDecoder foundation.INSCoder) MPSMatrixDecompositionCholesky {
+	return NewMPSMatrixDecompositionCholeskyWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSMatrixDecompositionCholeskyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixDecompositionCholesky {
@@ -143,8 +151,12 @@ func NewMPSMatrixDecompositionCholeskyWithCoderDevice(aDecoder foundation.INSCod
 	return MPSMatrixDecompositionCholeskyFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixDecompositionCholeskyWithCoderDevice instead.
-var NewMatrixDecompositionCholeskyWithCoderDevice = NewMPSMatrixDecompositionCholeskyWithCoderDevice
+// Deprecated: Use [NewMPSMatrixDecompositionCholeskyWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionCholeskyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixDecompositionCholesky {
+	return NewMPSMatrixDecompositionCholeskyWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -167,8 +179,12 @@ func NewMPSMatrixDecompositionCholeskyWithDevice(device metal.MTLDevice) MPSMatr
 	return MPSMatrixDecompositionCholeskyFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixDecompositionCholeskyWithDevice instead.
-var NewMatrixDecompositionCholeskyWithDevice = NewMPSMatrixDecompositionCholeskyWithDevice
+// Deprecated: Use [NewMPSMatrixDecompositionCholeskyWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionCholeskyWithDevice(device metal.MTLDevice) MPSMatrixDecompositionCholesky {
+	return NewMPSMatrixDecompositionCholeskyWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDecompositionCholesky/init(device:lower:order:)
 func NewMPSMatrixDecompositionCholeskyWithDeviceLowerOrder(device metal.MTLDevice, lower bool, order uint) MPSMatrixDecompositionCholesky {
@@ -177,8 +193,12 @@ func NewMPSMatrixDecompositionCholeskyWithDeviceLowerOrder(device metal.MTLDevic
 	return MPSMatrixDecompositionCholeskyFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixDecompositionCholeskyWithDeviceLowerOrder instead.
-var NewMatrixDecompositionCholeskyWithDeviceLowerOrder = NewMPSMatrixDecompositionCholeskyWithDeviceLowerOrder
+// Deprecated: Use [NewMPSMatrixDecompositionCholeskyWithDeviceLowerOrder] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionCholeskyWithDeviceLowerOrder(device metal.MTLDevice, lower bool, order uint) MPSMatrixDecompositionCholesky {
+	return NewMPSMatrixDecompositionCholeskyWithDeviceLowerOrder(device, lower, order)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDecompositionCholesky/init(device:lower:order:)
 func (m MPSMatrixDecompositionCholesky) InitWithDeviceLowerOrder(device metal.MTLDevice, lower bool, order uint) MPSMatrixDecompositionCholesky {

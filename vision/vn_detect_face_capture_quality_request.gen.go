@@ -102,8 +102,12 @@ func NewVNDetectFaceCaptureQualityRequest() VNDetectFaceCaptureQualityRequest {
 	return rv
 }
 
-// Deprecated: use NewVNDetectFaceCaptureQualityRequest instead.
-var NewDetectFaceCaptureQualityRequest = NewVNDetectFaceCaptureQualityRequest
+// Deprecated: Use [NewVNDetectFaceCaptureQualityRequest] instead.
+//
+//go:fix inline
+func NewDetectFaceCaptureQualityRequest() VNDetectFaceCaptureQualityRequest {
+	return NewVNDetectFaceCaptureQualityRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -124,8 +128,12 @@ func NewVNDetectFaceCaptureQualityRequestWithCompletionHandler(completionHandler
 	return VNDetectFaceCaptureQualityRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectFaceCaptureQualityRequestWithCompletionHandler instead.
-var NewDetectFaceCaptureQualityRequestWithCompletionHandler = NewVNDetectFaceCaptureQualityRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectFaceCaptureQualityRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectFaceCaptureQualityRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectFaceCaptureQualityRequest {
+	return NewVNDetectFaceCaptureQualityRequestWithCompletionHandler(completionHandler)
+}
 
 // An array of [VNFaceObservation] objects to process as part of the request.
 //

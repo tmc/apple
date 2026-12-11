@@ -86,8 +86,12 @@ func NewMPSImageReduceRowMean() MPSImageReduceRowMean {
 	return rv
 }
 
-// Deprecated: use NewMPSImageReduceRowMean instead.
-var NewImageReduceRowMean = NewMPSImageReduceRowMean
+// Deprecated: Use [NewMPSImageReduceRowMean] instead.
+//
+//go:fix inline
+func NewImageReduceRowMean() MPSImageReduceRowMean {
+	return NewMPSImageReduceRowMean()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMean {
@@ -96,8 +100,12 @@ func NewMPSImageReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSImageRed
 	return MPSImageReduceRowMeanFromID(rv)
 }
 
-// Deprecated: use NewMPSImageReduceRowMeanWithCoder instead.
-var NewImageReduceRowMeanWithCoder = NewMPSImageReduceRowMeanWithCoder
+// Deprecated: Use [NewMPSImageReduceRowMeanWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMean {
+	return NewMPSImageReduceRowMeanWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
 func NewMPSImageReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMean {
@@ -106,8 +114,12 @@ func NewMPSImageReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, devic
 	return MPSImageReduceRowMeanFromID(rv)
 }
 
-// Deprecated: use NewMPSImageReduceRowMeanWithCoderDevice instead.
-var NewImageReduceRowMeanWithCoderDevice = NewMPSImageReduceRowMeanWithCoderDevice
+// Deprecated: Use [NewMPSImageReduceRowMeanWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMean {
+	return NewMPSImageReduceRowMeanWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceRowMean/init(device:)
 func NewMPSImageReduceRowMeanWithDevice(device metal.MTLDevice) MPSImageReduceRowMean {
@@ -116,5 +128,9 @@ func NewMPSImageReduceRowMeanWithDevice(device metal.MTLDevice) MPSImageReduceRo
 	return MPSImageReduceRowMeanFromID(rv)
 }
 
-// Deprecated: use NewMPSImageReduceRowMeanWithDevice instead.
-var NewImageReduceRowMeanWithDevice = NewMPSImageReduceRowMeanWithDevice
+// Deprecated: Use [NewMPSImageReduceRowMeanWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceRowMeanWithDevice(device metal.MTLDevice) MPSImageReduceRowMean {
+	return NewMPSImageReduceRowMeanWithDevice(device)
+}

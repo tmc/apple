@@ -108,8 +108,12 @@ func NewVNImageBasedRequest() VNImageBasedRequest {
 	return rv
 }
 
-// Deprecated: use NewVNImageBasedRequest instead.
-var NewImageBasedRequest = NewVNImageBasedRequest
+// Deprecated: Use [NewVNImageBasedRequest] instead.
+//
+//go:fix inline
+func NewImageBasedRequest() VNImageBasedRequest {
+	return NewVNImageBasedRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -130,8 +134,12 @@ func NewVNImageBasedRequestWithCompletionHandler(completionHandler VNRequestErro
 	return VNImageBasedRequestFromID(rv)
 }
 
-// Deprecated: use NewVNImageBasedRequestWithCompletionHandler instead.
-var NewImageBasedRequestWithCompletionHandler = NewVNImageBasedRequestWithCompletionHandler
+// Deprecated: Use [NewVNImageBasedRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewImageBasedRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNImageBasedRequest {
+	return NewVNImageBasedRequestWithCompletionHandler(completionHandler)
+}
 
 // The region of the image in which Vision will perform the request.
 //

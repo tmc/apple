@@ -160,11 +160,11 @@ var _aECallObjectAccessorErr error
 
 // TryAECallObjectAccessor is like [AECallObjectAccessor] but returns an error
 // instead of panicking if AECallObjectAccessor is unavailable at run time.
-func TryAECallObjectAccessor(desiredClass DescType, containerToken unsafe.Pointer, containerClass DescType, keyForm DescType, keyData unsafe.Pointer, token unsafe.Pointer) (int16, error) {
+func TryAECallObjectAccessor(desiredClass DescType, containerToken *AEDesc, containerClass DescType, keyForm DescType, keyData *AEDesc, token *AEDesc) (int16, error) {
 	if _aECallObjectAccessorSymbol == 0 {
 		return 0, symbolCallError("AECallObjectAccessor", "10.0", _aECallObjectAccessorErr)
 	}
-	_r1 := appleffi.Call6(_aECallObjectAccessorSymbol, uintptr(desiredClass), uintptr(containerToken), uintptr(containerClass), uintptr(keyForm), uintptr(keyData), uintptr(token))
+	_r1 := appleffi.Call6(_aECallObjectAccessorSymbol, uintptr(desiredClass), uintptr(unsafe.Pointer(containerToken)), uintptr(containerClass), uintptr(keyForm), uintptr(unsafe.Pointer(keyData)), uintptr(unsafe.Pointer(token)))
 	return int16(_r1), nil
 }
 
@@ -176,7 +176,7 @@ func TryAECallObjectAccessor(desiredClass DescType, containerToken unsafe.Pointe
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447059-aecallobjectaccessor
-func AECallObjectAccessor(desiredClass DescType, containerToken unsafe.Pointer, containerClass DescType, keyForm DescType, keyData unsafe.Pointer, token unsafe.Pointer) int16 {
+func AECallObjectAccessor(desiredClass DescType, containerToken *AEDesc, containerClass DescType, keyForm DescType, keyData *AEDesc, token *AEDesc) int16 {
 	result, callErr := TryAECallObjectAccessor(desiredClass, containerToken, containerClass, keyForm, keyData, token)
 	if callErr != nil {
 		panic(callErr)
@@ -189,11 +189,11 @@ var _aECheckIsRecordErr error
 
 // TryAECheckIsRecord is like [AECheckIsRecord] but returns an error
 // instead of panicking if AECheckIsRecord is unavailable at run time.
-func TryAECheckIsRecord(theDesc unsafe.Pointer) (bool, error) {
+func TryAECheckIsRecord(theDesc *AEDesc) (bool, error) {
 	if _aECheckIsRecordSymbol == 0 {
 		return false, symbolCallError("AECheckIsRecord", "10.0", _aECheckIsRecordErr)
 	}
-	_r1 := appleffi.Call1(_aECheckIsRecordSymbol, uintptr(theDesc))
+	_r1 := appleffi.Call1(_aECheckIsRecordSymbol, uintptr(unsafe.Pointer(theDesc)))
 	return byte(_r1) != 0, nil
 }
 
@@ -205,7 +205,7 @@ func TryAECheckIsRecord(theDesc unsafe.Pointer) (bool, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444011-aecheckisrecord
-func AECheckIsRecord(theDesc unsafe.Pointer) bool {
+func AECheckIsRecord(theDesc *AEDesc) bool {
 	result, callErr := TryAECheckIsRecord(theDesc)
 	if callErr != nil {
 		panic(callErr)
@@ -218,11 +218,11 @@ var _aECoerceDescErr error
 
 // TryAECoerceDesc is like [AECoerceDesc] but returns an error
 // instead of panicking if AECoerceDesc is unavailable at run time.
-func TryAECoerceDesc(theAEDesc unsafe.Pointer, toType DescType, result unsafe.Pointer) (int16, error) {
+func TryAECoerceDesc(theAEDesc *AEDesc, toType DescType, result *AEDesc) (int16, error) {
 	if _aECoerceDescSymbol == 0 {
 		return 0, symbolCallError("AECoerceDesc", "10.0", _aECoerceDescErr)
 	}
-	_r1 := appleffi.Call3(_aECoerceDescSymbol, uintptr(theAEDesc), uintptr(toType), uintptr(result))
+	_r1 := appleffi.Call3(_aECoerceDescSymbol, uintptr(unsafe.Pointer(theAEDesc)), uintptr(toType), uintptr(unsafe.Pointer(result)))
 	return int16(_r1), nil
 }
 
@@ -234,7 +234,7 @@ func TryAECoerceDesc(theAEDesc unsafe.Pointer, toType DescType, result unsafe.Po
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446519-aecoercedesc
-func AECoerceDesc(theAEDesc unsafe.Pointer, toType DescType, result unsafe.Pointer) int16 {
+func AECoerceDesc(theAEDesc *AEDesc, toType DescType, result *AEDesc) int16 {
 	result0, callErr := TryAECoerceDesc(theAEDesc, toType, result)
 	if callErr != nil {
 		panic(callErr)
@@ -247,11 +247,11 @@ var _aECoercePtrErr error
 
 // TryAECoercePtr is like [AECoercePtr] but returns an error
 // instead of panicking if AECoercePtr is unavailable at run time.
-func TryAECoercePtr(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, result unsafe.Pointer) (int16, error) {
+func TryAECoercePtr(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, result *AEDesc) (int16, error) {
 	if _aECoercePtrSymbol == 0 {
 		return 0, symbolCallError("AECoercePtr", "10.0", _aECoercePtrErr)
 	}
-	_r1 := appleffi.Call5(_aECoercePtrSymbol, uintptr(typeCode), uintptr(dataPtr), uintptr(dataSize), uintptr(toType), uintptr(result))
+	_r1 := appleffi.Call5(_aECoercePtrSymbol, uintptr(typeCode), uintptr(dataPtr), uintptr(dataSize), uintptr(toType), uintptr(unsafe.Pointer(result)))
 	return int16(_r1), nil
 }
 
@@ -263,7 +263,7 @@ func TryAECoercePtr(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toT
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1441846-aecoerceptr
-func AECoercePtr(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, result unsafe.Pointer) int16 {
+func AECoercePtr(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, result *AEDesc) int16 {
 	result0, callErr := TryAECoercePtr(typeCode, dataPtr, dataSize, toType, result)
 	if callErr != nil {
 		panic(callErr)
@@ -276,11 +276,11 @@ var _aECompareDescErr error
 
 // TryAECompareDesc is like [AECompareDesc] but returns an error
 // instead of panicking if AECompareDesc is unavailable at run time.
-func TryAECompareDesc(desc1 unsafe.Pointer, desc2 unsafe.Pointer, resultP unsafe.Pointer) (int32, error) {
+func TryAECompareDesc(desc1 *AEDesc, desc2 *AEDesc, resultP *bool) (int32, error) {
 	if _aECompareDescSymbol == 0 {
 		return 0, symbolCallError("AECompareDesc", "10.8", _aECompareDescErr)
 	}
-	_r1 := appleffi.Call3(_aECompareDescSymbol, uintptr(desc1), uintptr(desc2), uintptr(resultP))
+	_r1 := appleffi.Call3(_aECompareDescSymbol, uintptr(unsafe.Pointer(desc1)), uintptr(unsafe.Pointer(desc2)), uintptr(unsafe.Pointer(resultP)))
 	return int32(_r1), nil
 }
 
@@ -292,7 +292,7 @@ func TryAECompareDesc(desc1 unsafe.Pointer, desc2 unsafe.Pointer, resultP unsafe
 // Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448782-aecomparedesc
-func AECompareDesc(desc1 unsafe.Pointer, desc2 unsafe.Pointer, resultP unsafe.Pointer) int32 {
+func AECompareDesc(desc1 *AEDesc, desc2 *AEDesc, resultP *bool) int32 {
 	result, callErr := TryAECompareDesc(desc1, desc2, resultP)
 	if callErr != nil {
 		panic(callErr)
@@ -305,11 +305,11 @@ var _aECountItemsErr error
 
 // TryAECountItems is like [AECountItems] but returns an error
 // instead of panicking if AECountItems is unavailable at run time.
-func TryAECountItems(theAEDescList unsafe.Pointer, theCount unsafe.Pointer) (int16, error) {
+func TryAECountItems(theAEDescList *AEDescList, theCount *int) (int16, error) {
 	if _aECountItemsSymbol == 0 {
 		return 0, symbolCallError("AECountItems", "10.0", _aECountItemsErr)
 	}
-	_r1 := appleffi.Call2(_aECountItemsSymbol, uintptr(theAEDescList), uintptr(theCount))
+	_r1 := appleffi.Call2(_aECountItemsSymbol, uintptr(unsafe.Pointer(theAEDescList)), uintptr(unsafe.Pointer(theCount)))
 	return int16(_r1), nil
 }
 
@@ -321,7 +321,7 @@ func TryAECountItems(theAEDescList unsafe.Pointer, theCount unsafe.Pointer) (int
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449533-aecountitems
-func AECountItems(theAEDescList unsafe.Pointer, theCount unsafe.Pointer) int16 {
+func AECountItems(theAEDescList *AEDescList, theCount *int) int16 {
 	result, callErr := TryAECountItems(theAEDescList, theCount)
 	if callErr != nil {
 		panic(callErr)
@@ -334,11 +334,11 @@ var _aECreateAppleEventErr error
 
 // TryAECreateAppleEvent is like [AECreateAppleEvent] but returns an error
 // instead of panicking if AECreateAppleEvent is unavailable at run time.
-func TryAECreateAppleEvent(theAEEventClass AEEventClass, theAEEventID AEEventID, target unsafe.Pointer, returnID AEReturnID, transactionID AETransactionID, result *AEDesc) (int16, error) {
+func TryAECreateAppleEvent(theAEEventClass AEEventClass, theAEEventID AEEventID, target *AEAddressDesc, returnID AEReturnID, transactionID AETransactionID, result *AEDesc) (int16, error) {
 	if _aECreateAppleEventSymbol == 0 {
 		return 0, symbolCallError("AECreateAppleEvent", "10.0", _aECreateAppleEventErr)
 	}
-	_r1 := appleffi.Call6(_aECreateAppleEventSymbol, uintptr(theAEEventClass), uintptr(theAEEventID), uintptr(target), uintptr(returnID), uintptr(transactionID), uintptr(unsafe.Pointer(result)))
+	_r1 := appleffi.Call6(_aECreateAppleEventSymbol, uintptr(theAEEventClass), uintptr(theAEEventID), uintptr(unsafe.Pointer(target)), uintptr(returnID), uintptr(transactionID), uintptr(unsafe.Pointer(result)))
 	return int16(_r1), nil
 }
 
@@ -350,7 +350,7 @@ func TryAECreateAppleEvent(theAEEventClass AEEventClass, theAEEventID AEEventID,
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448525-aecreateappleevent
-func AECreateAppleEvent(theAEEventClass AEEventClass, theAEEventID AEEventID, target unsafe.Pointer, returnID AEReturnID, transactionID AETransactionID, result *AEDesc) int16 {
+func AECreateAppleEvent(theAEEventClass AEEventClass, theAEEventID AEEventID, target *AEAddressDesc, returnID AEReturnID, transactionID AETransactionID, result *AEDesc) int16 {
 	result0, callErr := TryAECreateAppleEvent(theAEEventClass, theAEEventID, target, returnID, transactionID, result)
 	if callErr != nil {
 		panic(callErr)
@@ -363,11 +363,11 @@ var _aECreateDescErr error
 
 // TryAECreateDesc is like [AECreateDesc] but returns an error
 // instead of panicking if AECreateDesc is unavailable at run time.
-func TryAECreateDesc(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, result unsafe.Pointer) (int16, error) {
+func TryAECreateDesc(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, result *AEDesc) (int16, error) {
 	if _aECreateDescSymbol == 0 {
 		return 0, symbolCallError("AECreateDesc", "10.0", _aECreateDescErr)
 	}
-	_r1 := appleffi.Call4(_aECreateDescSymbol, uintptr(typeCode), uintptr(dataPtr), uintptr(dataSize), uintptr(result))
+	_r1 := appleffi.Call4(_aECreateDescSymbol, uintptr(typeCode), uintptr(dataPtr), uintptr(dataSize), uintptr(unsafe.Pointer(result)))
 	return int16(_r1), nil
 }
 
@@ -379,7 +379,7 @@ func TryAECreateDesc(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, re
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448535-aecreatedesc
-func AECreateDesc(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, result unsafe.Pointer) int16 {
+func AECreateDesc(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, result *AEDesc) int16 {
 	result0, callErr := TryAECreateDesc(typeCode, dataPtr, dataSize, result)
 	if callErr != nil {
 		panic(callErr)
@@ -387,12 +387,12 @@ func AECreateDesc(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, resul
 	return result0
 }
 
-var _aECreateDescFromExternalPtr func(descriptorType uint32, dataPtr unsafe.Pointer, dataLength int, disposeCallback AEDisposeExternalUPP, disposeRefcon uintptr, theDesc unsafe.Pointer) int32
+var _aECreateDescFromExternalPtr func(descriptorType uint32, dataPtr unsafe.Pointer, dataLength int, disposeCallback AEDisposeExternalUPP, disposeRefcon uintptr, theDesc *AEDesc) int32
 var _aECreateDescFromExternalPtrErr error
 
 // TryAECreateDescFromExternalPtr is like [AECreateDescFromExternalPtr] but returns an error
 // instead of panicking if AECreateDescFromExternalPtr is unavailable at run time.
-func TryAECreateDescFromExternalPtr(descriptorType uint32, dataPtr unsafe.Pointer, dataLength int, disposeCallback AEDisposeExternalUPP, disposeRefcon uintptr, theDesc unsafe.Pointer) (int32, error) {
+func TryAECreateDescFromExternalPtr(descriptorType uint32, dataPtr unsafe.Pointer, dataLength int, disposeCallback AEDisposeExternalUPP, disposeRefcon uintptr, theDesc *AEDesc) (int32, error) {
 	if _aECreateDescFromExternalPtr == nil {
 		return 0, symbolCallError("AECreateDescFromExternalPtr", "10.2", _aECreateDescFromExternalPtrErr)
 	}
@@ -407,7 +407,7 @@ func TryAECreateDescFromExternalPtr(descriptorType uint32, dataPtr unsafe.Pointe
 // Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446239-aecreatedescfromexternalptr
-func AECreateDescFromExternalPtr(descriptorType uint32, dataPtr unsafe.Pointer, dataLength int, disposeCallback AEDisposeExternalUPP, disposeRefcon uintptr, theDesc unsafe.Pointer) int32 {
+func AECreateDescFromExternalPtr(descriptorType uint32, dataPtr unsafe.Pointer, dataLength int, disposeCallback AEDisposeExternalUPP, disposeRefcon uintptr, theDesc *AEDesc) int32 {
 	result, callErr := TryAECreateDescFromExternalPtr(descriptorType, dataPtr, dataLength, disposeCallback, disposeRefcon, theDesc)
 	if callErr != nil {
 		panic(callErr)
@@ -420,11 +420,11 @@ var _aECreateListErr error
 
 // TryAECreateList is like [AECreateList] but returns an error
 // instead of panicking if AECreateList is unavailable at run time.
-func TryAECreateList(factoringPtr unsafe.Pointer, factoredSize int, isRecord unsafe.Pointer, resultList unsafe.Pointer) (int16, error) {
+func TryAECreateList(factoringPtr unsafe.Pointer, factoredSize int, isRecord bool, resultList unsafe.Pointer) (int16, error) {
 	if _aECreateListSymbol == 0 {
 		return 0, symbolCallError("AECreateList", "10.0", _aECreateListErr)
 	}
-	_r1 := appleffi.Call4(_aECreateListSymbol, uintptr(factoringPtr), uintptr(factoredSize), uintptr(isRecord), uintptr(resultList))
+	_r1 := appleffi.Call4(_aECreateListSymbol, uintptr(factoringPtr), uintptr(factoredSize), ffiBoolToUintptr(isRecord), uintptr(resultList))
 	return int16(_r1), nil
 }
 
@@ -436,7 +436,7 @@ func TryAECreateList(factoringPtr unsafe.Pointer, factoredSize int, isRecord uns
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448643-aecreatelist
-func AECreateList(factoringPtr unsafe.Pointer, factoredSize int, isRecord unsafe.Pointer, resultList unsafe.Pointer) int16 {
+func AECreateList(factoringPtr unsafe.Pointer, factoredSize int, isRecord bool, resultList unsafe.Pointer) int16 {
 	result, callErr := TryAECreateList(factoringPtr, factoredSize, isRecord, resultList)
 	if callErr != nil {
 		panic(callErr)
@@ -444,17 +444,16 @@ func AECreateList(factoringPtr unsafe.Pointer, factoredSize int, isRecord unsafe
 	return result
 }
 
-var _aECreateRemoteProcessResolverSymbol uintptr
+var _aECreateRemoteProcessResolver func(allocator corefoundation.CFAllocatorRef, url corefoundation.CFURLRef) AERemoteProcessResolverRef
 var _aECreateRemoteProcessResolverErr error
 
 // TryAECreateRemoteProcessResolver is like [AECreateRemoteProcessResolver] but returns an error
 // instead of panicking if AECreateRemoteProcessResolver is unavailable at run time.
 func TryAECreateRemoteProcessResolver(allocator corefoundation.CFAllocatorRef, url corefoundation.CFURLRef) (AERemoteProcessResolverRef, error) {
-	if _aECreateRemoteProcessResolverSymbol == 0 {
+	if _aECreateRemoteProcessResolver == nil {
 		return *new(AERemoteProcessResolverRef), symbolCallError("AECreateRemoteProcessResolver", "10.3", _aECreateRemoteProcessResolverErr)
 	}
-	_r1 := appleffi.Call2(_aECreateRemoteProcessResolverSymbol, uintptr(allocator), uintptr(url))
-	return AERemoteProcessResolverRef(_r1), nil
+	return _aECreateRemoteProcessResolver(allocator, url), nil
 }
 
 // AECreateRemoteProcessResolver creates an object for resolving a list of remote processes.
@@ -478,11 +477,11 @@ var _aEDecodeMessageErr error
 
 // TryAEDecodeMessage is like [AEDecodeMessage] but returns an error
 // instead of panicking if AEDecodeMessage is unavailable at run time.
-func TryAEDecodeMessage(header unsafe.Pointer, event *AEDesc, reply *AEDesc) (int32, error) {
+func TryAEDecodeMessage(header *kernel.MachMsgHeader, event *AEDesc, reply *AEDesc) (int32, error) {
 	if _aEDecodeMessageSymbol == 0 {
 		return 0, symbolCallError("AEDecodeMessage", "10.0", _aEDecodeMessageErr)
 	}
-	_r1 := appleffi.Call3(_aEDecodeMessageSymbol, uintptr(header), uintptr(unsafe.Pointer(event)), uintptr(unsafe.Pointer(reply)))
+	_r1 := appleffi.Call3(_aEDecodeMessageSymbol, uintptr(unsafe.Pointer(header)), uintptr(unsafe.Pointer(event)), uintptr(unsafe.Pointer(reply)))
 	return int32(_r1), nil
 }
 
@@ -494,7 +493,7 @@ func TryAEDecodeMessage(header unsafe.Pointer, event *AEDesc, reply *AEDesc) (in
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447827-aedecodemessage
-func AEDecodeMessage(header unsafe.Pointer, event *AEDesc, reply *AEDesc) int32 {
+func AEDecodeMessage(header *kernel.MachMsgHeader, event *AEDesc, reply *AEDesc) int32 {
 	result, callErr := TryAEDecodeMessage(header, event, reply)
 	if callErr != nil {
 		panic(callErr)
@@ -507,7 +506,7 @@ var _aEDeleteItemErr error
 
 // TryAEDeleteItem is like [AEDeleteItem] but returns an error
 // instead of panicking if AEDeleteItem is unavailable at run time.
-func TryAEDeleteItem(theAEDescList unsafe.Pointer, index unsafe.Pointer) (int16, error) {
+func TryAEDeleteItem(theAEDescList unsafe.Pointer, index int) (int16, error) {
 	if _aEDeleteItemSymbol == 0 {
 		return 0, symbolCallError("AEDeleteItem", "10.0", _aEDeleteItemErr)
 	}
@@ -523,7 +522,7 @@ func TryAEDeleteItem(theAEDescList unsafe.Pointer, index unsafe.Pointer) (int16,
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447164-aedeleteitem
-func AEDeleteItem(theAEDescList unsafe.Pointer, index unsafe.Pointer) int16 {
+func AEDeleteItem(theAEDescList unsafe.Pointer, index int) int16 {
 	result, callErr := TryAEDeleteItem(theAEDescList, index)
 	if callErr != nil {
 		panic(callErr)
@@ -565,11 +564,11 @@ var _aEDeterminePermissionToAutomateTargetErr error
 
 // TryAEDeterminePermissionToAutomateTarget is like [AEDeterminePermissionToAutomateTarget] but returns an error
 // instead of panicking if AEDeterminePermissionToAutomateTarget is unavailable at run time.
-func TryAEDeterminePermissionToAutomateTarget(target unsafe.Pointer, theAEEventClass AEEventClass, theAEEventID AEEventID, askUserIfNeeded unsafe.Pointer) (int32, error) {
+func TryAEDeterminePermissionToAutomateTarget(target *AEAddressDesc, theAEEventClass AEEventClass, theAEEventID AEEventID, askUserIfNeeded bool) (int32, error) {
 	if _aEDeterminePermissionToAutomateTargetSymbol == 0 {
 		return 0, symbolCallError("AEDeterminePermissionToAutomateTarget", "10.14", _aEDeterminePermissionToAutomateTargetErr)
 	}
-	_r1 := appleffi.Call4(_aEDeterminePermissionToAutomateTargetSymbol, uintptr(target), uintptr(theAEEventClass), uintptr(theAEEventID), uintptr(askUserIfNeeded))
+	_r1 := appleffi.Call4(_aEDeterminePermissionToAutomateTargetSymbol, uintptr(unsafe.Pointer(target)), uintptr(theAEEventClass), uintptr(theAEEventID), ffiBoolToUintptr(askUserIfNeeded))
 	return int32(_r1), nil
 }
 
@@ -581,7 +580,7 @@ func TryAEDeterminePermissionToAutomateTarget(target unsafe.Pointer, theAEEventC
 // Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/coreservices/3025784-aedeterminepermissiontoautomatet
-func AEDeterminePermissionToAutomateTarget(target unsafe.Pointer, theAEEventClass AEEventClass, theAEEventID AEEventID, askUserIfNeeded unsafe.Pointer) int32 {
+func AEDeterminePermissionToAutomateTarget(target *AEAddressDesc, theAEEventClass AEEventClass, theAEEventID AEEventID, askUserIfNeeded bool) int32 {
 	result, callErr := TryAEDeterminePermissionToAutomateTarget(target, theAEEventClass, theAEEventID, askUserIfNeeded)
 	if callErr != nil {
 		panic(callErr)
@@ -594,11 +593,11 @@ var _aEDisposeDescErr error
 
 // TryAEDisposeDesc is like [AEDisposeDesc] but returns an error
 // instead of panicking if AEDisposeDesc is unavailable at run time.
-func TryAEDisposeDesc(theAEDesc unsafe.Pointer) (int16, error) {
+func TryAEDisposeDesc(theAEDesc *AEDesc) (int16, error) {
 	if _aEDisposeDescSymbol == 0 {
 		return 0, symbolCallError("AEDisposeDesc", "10.0", _aEDisposeDescErr)
 	}
-	_r1 := appleffi.Call1(_aEDisposeDescSymbol, uintptr(theAEDesc))
+	_r1 := appleffi.Call1(_aEDisposeDescSymbol, uintptr(unsafe.Pointer(theAEDesc)))
 	return int16(_r1), nil
 }
 
@@ -610,7 +609,7 @@ func TryAEDisposeDesc(theAEDesc unsafe.Pointer) (int16, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444208-aedisposedesc
-func AEDisposeDesc(theAEDesc unsafe.Pointer) int16 {
+func AEDisposeDesc(theAEDesc *AEDesc) int16 {
 	result, callErr := TryAEDisposeDesc(theAEDesc)
 	if callErr != nil {
 		panic(callErr)
@@ -618,16 +617,16 @@ func AEDisposeDesc(theAEDesc unsafe.Pointer) int16 {
 	return result
 }
 
-var _aEDisposeRemoteProcessResolverSymbol uintptr
+var _aEDisposeRemoteProcessResolver func(ref AERemoteProcessResolverRef)
 var _aEDisposeRemoteProcessResolverErr error
 
 // TryAEDisposeRemoteProcessResolver is like [AEDisposeRemoteProcessResolver] but returns an error
 // instead of panicking if AEDisposeRemoteProcessResolver is unavailable at run time.
 func TryAEDisposeRemoteProcessResolver(ref AERemoteProcessResolverRef) error {
-	if _aEDisposeRemoteProcessResolverSymbol == 0 {
+	if _aEDisposeRemoteProcessResolver == nil {
 		return symbolCallError("AEDisposeRemoteProcessResolver", "10.3", _aEDisposeRemoteProcessResolverErr)
 	}
-	appleffi.Call1(_aEDisposeRemoteProcessResolverSymbol, uintptr(ref))
+	_aEDisposeRemoteProcessResolver(ref)
 	return nil
 }
 
@@ -650,11 +649,11 @@ var _aEDisposeTokenErr error
 
 // TryAEDisposeToken is like [AEDisposeToken] but returns an error
 // instead of panicking if AEDisposeToken is unavailable at run time.
-func TryAEDisposeToken(theToken unsafe.Pointer) (int16, error) {
+func TryAEDisposeToken(theToken *AEDesc) (int16, error) {
 	if _aEDisposeTokenSymbol == 0 {
 		return 0, symbolCallError("AEDisposeToken", "10.0", _aEDisposeTokenErr)
 	}
-	_r1 := appleffi.Call1(_aEDisposeTokenSymbol, uintptr(theToken))
+	_r1 := appleffi.Call1(_aEDisposeTokenSymbol, uintptr(unsafe.Pointer(theToken)))
 	return int16(_r1), nil
 }
 
@@ -666,7 +665,7 @@ func TryAEDisposeToken(theToken unsafe.Pointer) (int16, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446783-aedisposetoken
-func AEDisposeToken(theToken unsafe.Pointer) int16 {
+func AEDisposeToken(theToken *AEDesc) int16 {
 	result, callErr := TryAEDisposeToken(theToken)
 	if callErr != nil {
 		panic(callErr)
@@ -679,11 +678,11 @@ var _aEDuplicateDescErr error
 
 // TryAEDuplicateDesc is like [AEDuplicateDesc] but returns an error
 // instead of panicking if AEDuplicateDesc is unavailable at run time.
-func TryAEDuplicateDesc(theAEDesc unsafe.Pointer, result unsafe.Pointer) (int16, error) {
+func TryAEDuplicateDesc(theAEDesc *AEDesc, result *AEDesc) (int16, error) {
 	if _aEDuplicateDescSymbol == 0 {
 		return 0, symbolCallError("AEDuplicateDesc", "10.0", _aEDuplicateDescErr)
 	}
-	_r1 := appleffi.Call2(_aEDuplicateDescSymbol, uintptr(theAEDesc), uintptr(result))
+	_r1 := appleffi.Call2(_aEDuplicateDescSymbol, uintptr(unsafe.Pointer(theAEDesc)), uintptr(unsafe.Pointer(result)))
 	return int16(_r1), nil
 }
 
@@ -695,7 +694,7 @@ func TryAEDuplicateDesc(theAEDesc unsafe.Pointer, result unsafe.Pointer) (int16,
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1442661-aeduplicatedesc
-func AEDuplicateDesc(theAEDesc unsafe.Pointer, result unsafe.Pointer) int16 {
+func AEDuplicateDesc(theAEDesc *AEDesc, result *AEDesc) int16 {
 	result0, callErr := TryAEDuplicateDesc(theAEDesc, result)
 	if callErr != nil {
 		panic(callErr)
@@ -708,11 +707,11 @@ var _aEFlattenDescErr error
 
 // TryAEFlattenDesc is like [AEFlattenDesc] but returns an error
 // instead of panicking if AEFlattenDesc is unavailable at run time.
-func TryAEFlattenDesc(theAEDesc unsafe.Pointer, buffer unsafe.Pointer, bufferSize int, actualSize *int) (int32, error) {
+func TryAEFlattenDesc(theAEDesc *AEDesc, buffer unsafe.Pointer, bufferSize int, actualSize *int) (int32, error) {
 	if _aEFlattenDescSymbol == 0 {
 		return 0, symbolCallError("AEFlattenDesc", "10.0", _aEFlattenDescErr)
 	}
-	_r1 := appleffi.Call4(_aEFlattenDescSymbol, uintptr(theAEDesc), uintptr(buffer), uintptr(bufferSize), uintptr(unsafe.Pointer(actualSize)))
+	_r1 := appleffi.Call4(_aEFlattenDescSymbol, uintptr(unsafe.Pointer(theAEDesc)), uintptr(buffer), uintptr(bufferSize), uintptr(unsafe.Pointer(actualSize)))
 	return int32(_r1), nil
 }
 
@@ -724,7 +723,7 @@ func TryAEFlattenDesc(theAEDesc unsafe.Pointer, buffer unsafe.Pointer, bufferSiz
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1441808-aeflattendesc
-func AEFlattenDesc(theAEDesc unsafe.Pointer, buffer unsafe.Pointer, bufferSize int, actualSize *int) int32 {
+func AEFlattenDesc(theAEDesc *AEDesc, buffer unsafe.Pointer, bufferSize int, actualSize *int) int32 {
 	result, callErr := TryAEFlattenDesc(theAEDesc, buffer, bufferSize, actualSize)
 	if callErr != nil {
 		panic(callErr)
@@ -732,16 +731,17 @@ func AEFlattenDesc(theAEDesc unsafe.Pointer, buffer unsafe.Pointer, bufferSize i
 	return result
 }
 
-var _aEGetArray func(theAEDescList unsafe.Pointer, arrayType AEArrayType, arrayPtr AEArrayDataPointer, maximumSize int, itemType *DescType, itemSize *int, itemCount unsafe.Pointer) int16
+var _aEGetArraySymbol uintptr
 var _aEGetArrayErr error
 
 // TryAEGetArray is like [AEGetArray] but returns an error
 // instead of panicking if AEGetArray is unavailable at run time.
-func TryAEGetArray(theAEDescList unsafe.Pointer, arrayType AEArrayType, arrayPtr AEArrayDataPointer, maximumSize int, itemType *DescType, itemSize *int, itemCount unsafe.Pointer) (int16, error) {
-	if _aEGetArray == nil {
+func TryAEGetArray(theAEDescList *AEDescList, arrayType AEArrayType, arrayPtr AEArrayDataPointer, maximumSize int, itemType *DescType, itemSize *int, itemCount *int) (int16, error) {
+	if _aEGetArraySymbol == 0 {
 		return 0, symbolCallError("AEGetArray", "10.0", _aEGetArrayErr)
 	}
-	return _aEGetArray(theAEDescList, arrayType, arrayPtr, maximumSize, itemType, itemSize, itemCount), nil
+	_r1 := appleffi.Call7(_aEGetArraySymbol, uintptr(unsafe.Pointer(theAEDescList)), uintptr(arrayType), uintptr(unsafe.Pointer(arrayPtr)), uintptr(maximumSize), uintptr(unsafe.Pointer(itemType)), uintptr(unsafe.Pointer(itemSize)), uintptr(unsafe.Pointer(itemCount)))
+	return int16(_r1), nil
 }
 
 // AEGetArray extracts data from an Apple event array created with the [AEPutArray] function and stores it as a standard array of fixed size items in the specified buffer.
@@ -752,7 +752,7 @@ func TryAEGetArray(theAEDescList unsafe.Pointer, arrayType AEArrayType, arrayPtr
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445720-aegetarray
-func AEGetArray(theAEDescList unsafe.Pointer, arrayType AEArrayType, arrayPtr AEArrayDataPointer, maximumSize int, itemType *DescType, itemSize *int, itemCount unsafe.Pointer) int16 {
+func AEGetArray(theAEDescList *AEDescList, arrayType AEArrayType, arrayPtr AEArrayDataPointer, maximumSize int, itemType *DescType, itemSize *int, itemCount *int) int16 {
 	result, callErr := TryAEGetArray(theAEDescList, arrayType, arrayPtr, maximumSize, itemType, itemSize, itemCount)
 	if callErr != nil {
 		panic(callErr)
@@ -765,11 +765,11 @@ var _aEGetAttributeDescErr error
 
 // TryAEGetAttributeDesc is like [AEGetAttributeDesc] but returns an error
 // instead of panicking if AEGetAttributeDesc is unavailable at run time.
-func TryAEGetAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desiredType DescType, result unsafe.Pointer) (int16, error) {
+func TryAEGetAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desiredType DescType, result *AEDesc) (int16, error) {
 	if _aEGetAttributeDescSymbol == 0 {
 		return 0, symbolCallError("AEGetAttributeDesc", "10.0", _aEGetAttributeDescErr)
 	}
-	_r1 := appleffi.Call4(_aEGetAttributeDescSymbol, uintptr(unsafe.Pointer(theAppleEvent)), uintptr(theAEKeyword), uintptr(desiredType), uintptr(result))
+	_r1 := appleffi.Call4(_aEGetAttributeDescSymbol, uintptr(unsafe.Pointer(theAppleEvent)), uintptr(theAEKeyword), uintptr(desiredType), uintptr(unsafe.Pointer(result)))
 	return int16(_r1), nil
 }
 
@@ -781,7 +781,7 @@ func TryAEGetAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desire
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1450314-aegetattributedesc
-func AEGetAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desiredType DescType, result unsafe.Pointer) int16 {
+func AEGetAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desiredType DescType, result *AEDesc) int16 {
 	result0, callErr := TryAEGetAttributeDesc(theAppleEvent, theAEKeyword, desiredType, result)
 	if callErr != nil {
 		panic(callErr)
@@ -823,11 +823,11 @@ var _aEGetCoercionHandlerErr error
 
 // TryAEGetCoercionHandler is like [AEGetCoercionHandler] but returns an error
 // instead of panicking if AEGetCoercionHandler is unavailable at run time.
-func TryAEGetCoercionHandler(fromType DescType, toType DescType, handler unsafe.Pointer, handlerRefcon *uintptr, fromTypeIsDesc unsafe.Pointer, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAEGetCoercionHandler(fromType DescType, toType DescType, handler unsafe.Pointer, handlerRefcon *uintptr, fromTypeIsDesc *bool, isSysHandler bool) (int16, error) {
 	if _aEGetCoercionHandlerSymbol == 0 {
 		return 0, symbolCallError("AEGetCoercionHandler", "10.0", _aEGetCoercionHandlerErr)
 	}
-	_r1 := appleffi.Call6(_aEGetCoercionHandlerSymbol, uintptr(fromType), uintptr(toType), uintptr(handler), uintptr(unsafe.Pointer(handlerRefcon)), uintptr(fromTypeIsDesc), uintptr(isSysHandler))
+	_r1 := appleffi.Call6(_aEGetCoercionHandlerSymbol, uintptr(fromType), uintptr(toType), uintptr(handler), uintptr(unsafe.Pointer(handlerRefcon)), uintptr(unsafe.Pointer(fromTypeIsDesc)), ffiBoolToUintptr(isSysHandler))
 	return int16(_r1), nil
 }
 
@@ -839,7 +839,7 @@ func TryAEGetCoercionHandler(fromType DescType, toType DescType, handler unsafe.
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445348-aegetcoercionhandler
-func AEGetCoercionHandler(fromType DescType, toType DescType, handler unsafe.Pointer, handlerRefcon *uintptr, fromTypeIsDesc unsafe.Pointer, isSysHandler unsafe.Pointer) int16 {
+func AEGetCoercionHandler(fromType DescType, toType DescType, handler unsafe.Pointer, handlerRefcon *uintptr, fromTypeIsDesc *bool, isSysHandler bool) int16 {
 	result, callErr := TryAEGetCoercionHandler(fromType, toType, handler, handlerRefcon, fromTypeIsDesc, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -852,11 +852,11 @@ var _aEGetDescDataErr error
 
 // TryAEGetDescData is like [AEGetDescData] but returns an error
 // instead of panicking if AEGetDescData is unavailable at run time.
-func TryAEGetDescData(theAEDesc unsafe.Pointer, dataPtr unsafe.Pointer, maximumSize int) (int16, error) {
+func TryAEGetDescData(theAEDesc *AEDesc, dataPtr unsafe.Pointer, maximumSize int) (int16, error) {
 	if _aEGetDescDataSymbol == 0 {
 		return 0, symbolCallError("AEGetDescData", "10.0", _aEGetDescDataErr)
 	}
-	_r1 := appleffi.Call3(_aEGetDescDataSymbol, uintptr(theAEDesc), uintptr(dataPtr), uintptr(maximumSize))
+	_r1 := appleffi.Call3(_aEGetDescDataSymbol, uintptr(unsafe.Pointer(theAEDesc)), uintptr(dataPtr), uintptr(maximumSize))
 	return int16(_r1), nil
 }
 
@@ -868,7 +868,7 @@ func TryAEGetDescData(theAEDesc unsafe.Pointer, dataPtr unsafe.Pointer, maximumS
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444427-aegetdescdata
-func AEGetDescData(theAEDesc unsafe.Pointer, dataPtr unsafe.Pointer, maximumSize int) int16 {
+func AEGetDescData(theAEDesc *AEDesc, dataPtr unsafe.Pointer, maximumSize int) int16 {
 	result, callErr := TryAEGetDescData(theAEDesc, dataPtr, maximumSize)
 	if callErr != nil {
 		panic(callErr)
@@ -881,11 +881,11 @@ var _aEGetDescDataRangeErr error
 
 // TryAEGetDescDataRange is like [AEGetDescDataRange] but returns an error
 // instead of panicking if AEGetDescDataRange is unavailable at run time.
-func TryAEGetDescDataRange(dataDesc unsafe.Pointer, buffer unsafe.Pointer, offset int, length int) (int32, error) {
+func TryAEGetDescDataRange(dataDesc *AEDesc, buffer unsafe.Pointer, offset int, length int) (int32, error) {
 	if _aEGetDescDataRangeSymbol == 0 {
 		return 0, symbolCallError("AEGetDescDataRange", "10.2", _aEGetDescDataRangeErr)
 	}
-	_r1 := appleffi.Call4(_aEGetDescDataRangeSymbol, uintptr(dataDesc), uintptr(buffer), uintptr(offset), uintptr(length))
+	_r1 := appleffi.Call4(_aEGetDescDataRangeSymbol, uintptr(unsafe.Pointer(dataDesc)), uintptr(buffer), uintptr(offset), uintptr(length))
 	return int32(_r1), nil
 }
 
@@ -897,7 +897,7 @@ func TryAEGetDescDataRange(dataDesc unsafe.Pointer, buffer unsafe.Pointer, offse
 // Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446560-aegetdescdatarange
-func AEGetDescDataRange(dataDesc unsafe.Pointer, buffer unsafe.Pointer, offset int, length int) int32 {
+func AEGetDescDataRange(dataDesc *AEDesc, buffer unsafe.Pointer, offset int, length int) int32 {
 	result, callErr := TryAEGetDescDataRange(dataDesc, buffer, offset, length)
 	if callErr != nil {
 		panic(callErr)
@@ -910,11 +910,11 @@ var _aEGetDescDataSizeErr error
 
 // TryAEGetDescDataSize is like [AEGetDescDataSize] but returns an error
 // instead of panicking if AEGetDescDataSize is unavailable at run time.
-func TryAEGetDescDataSize(theAEDesc unsafe.Pointer) (int, error) {
+func TryAEGetDescDataSize(theAEDesc *AEDesc) (int, error) {
 	if _aEGetDescDataSizeSymbol == 0 {
 		return 0, symbolCallError("AEGetDescDataSize", "10.0", _aEGetDescDataSizeErr)
 	}
-	_r1 := appleffi.Call1(_aEGetDescDataSizeSymbol, uintptr(theAEDesc))
+	_r1 := appleffi.Call1(_aEGetDescDataSizeSymbol, uintptr(unsafe.Pointer(theAEDesc)))
 	return int(_r1), nil
 }
 
@@ -926,7 +926,7 @@ func TryAEGetDescDataSize(theAEDesc unsafe.Pointer) (int, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1450119-aegetdescdatasize
-func AEGetDescDataSize(theAEDesc unsafe.Pointer) int {
+func AEGetDescDataSize(theAEDesc *AEDesc) int {
 	result, callErr := TryAEGetDescDataSize(theAEDesc)
 	if callErr != nil {
 		panic(callErr)
@@ -939,11 +939,11 @@ var _aEGetEventHandlerErr error
 
 // TryAEGetEventHandler is like [AEGetEventHandler] but returns an error
 // instead of panicking if AEGetEventHandler is unavailable at run time.
-func TryAEGetEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler unsafe.Pointer, handlerRefcon *uintptr, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAEGetEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler unsafe.Pointer, handlerRefcon *uintptr, isSysHandler bool) (int16, error) {
 	if _aEGetEventHandlerSymbol == 0 {
 		return 0, symbolCallError("AEGetEventHandler", "10.0", _aEGetEventHandlerErr)
 	}
-	_r1 := appleffi.Call5(_aEGetEventHandlerSymbol, uintptr(theAEEventClass), uintptr(theAEEventID), uintptr(handler), uintptr(unsafe.Pointer(handlerRefcon)), uintptr(isSysHandler))
+	_r1 := appleffi.Call5(_aEGetEventHandlerSymbol, uintptr(theAEEventClass), uintptr(theAEEventID), uintptr(handler), uintptr(unsafe.Pointer(handlerRefcon)), ffiBoolToUintptr(isSysHandler))
 	return int16(_r1), nil
 }
 
@@ -955,7 +955,7 @@ func TryAEGetEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445631-aegeteventhandler
-func AEGetEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler unsafe.Pointer, handlerRefcon *uintptr, isSysHandler unsafe.Pointer) int16 {
+func AEGetEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler unsafe.Pointer, handlerRefcon *uintptr, isSysHandler bool) int16 {
 	result, callErr := TryAEGetEventHandler(theAEEventClass, theAEEventID, handler, handlerRefcon, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -968,11 +968,11 @@ var _aEGetNthDescErr error
 
 // TryAEGetNthDesc is like [AEGetNthDesc] but returns an error
 // instead of panicking if AEGetNthDesc is unavailable at run time.
-func TryAEGetNthDesc(theAEDescList unsafe.Pointer, index unsafe.Pointer, desiredType DescType, theAEKeyword unsafe.Pointer, result unsafe.Pointer) (int16, error) {
+func TryAEGetNthDesc(theAEDescList *AEDescList, index int, desiredType DescType, theAEKeyword *AEKeyword, result *AEDesc) (int16, error) {
 	if _aEGetNthDescSymbol == 0 {
 		return 0, symbolCallError("AEGetNthDesc", "10.0", _aEGetNthDescErr)
 	}
-	_r1 := appleffi.Call5(_aEGetNthDescSymbol, uintptr(theAEDescList), uintptr(index), uintptr(desiredType), uintptr(theAEKeyword), uintptr(result))
+	_r1 := appleffi.Call5(_aEGetNthDescSymbol, uintptr(unsafe.Pointer(theAEDescList)), uintptr(index), uintptr(desiredType), uintptr(unsafe.Pointer(theAEKeyword)), uintptr(unsafe.Pointer(result)))
 	return int16(_r1), nil
 }
 
@@ -984,7 +984,7 @@ func TryAEGetNthDesc(theAEDescList unsafe.Pointer, index unsafe.Pointer, desired
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448326-aegetnthdesc
-func AEGetNthDesc(theAEDescList unsafe.Pointer, index unsafe.Pointer, desiredType DescType, theAEKeyword unsafe.Pointer, result unsafe.Pointer) int16 {
+func AEGetNthDesc(theAEDescList *AEDescList, index int, desiredType DescType, theAEKeyword *AEKeyword, result *AEDesc) int16 {
 	result0, callErr := TryAEGetNthDesc(theAEDescList, index, desiredType, theAEKeyword, result)
 	if callErr != nil {
 		panic(callErr)
@@ -997,11 +997,11 @@ var _aEGetNthPtrErr error
 
 // TryAEGetNthPtr is like [AEGetNthPtr] but returns an error
 // instead of panicking if AEGetNthPtr is unavailable at run time.
-func TryAEGetNthPtr(theAEDescList unsafe.Pointer, index unsafe.Pointer, desiredType DescType, theAEKeyword unsafe.Pointer, typeCode *DescType, dataPtr unsafe.Pointer, maximumSize int, actualSize *int) (int16, error) {
+func TryAEGetNthPtr(theAEDescList *AEDescList, index int, desiredType DescType, theAEKeyword *AEKeyword, typeCode *DescType, dataPtr unsafe.Pointer, maximumSize int, actualSize *int) (int16, error) {
 	if _aEGetNthPtrSymbol == 0 {
 		return 0, symbolCallError("AEGetNthPtr", "10.0", _aEGetNthPtrErr)
 	}
-	_r1 := appleffi.Call8(_aEGetNthPtrSymbol, uintptr(theAEDescList), uintptr(index), uintptr(desiredType), uintptr(theAEKeyword), uintptr(unsafe.Pointer(typeCode)), uintptr(dataPtr), uintptr(maximumSize), uintptr(unsafe.Pointer(actualSize)))
+	_r1 := appleffi.Call8(_aEGetNthPtrSymbol, uintptr(unsafe.Pointer(theAEDescList)), uintptr(index), uintptr(desiredType), uintptr(unsafe.Pointer(theAEKeyword)), uintptr(unsafe.Pointer(typeCode)), uintptr(dataPtr), uintptr(maximumSize), uintptr(unsafe.Pointer(actualSize)))
 	return int16(_r1), nil
 }
 
@@ -1013,7 +1013,7 @@ func TryAEGetNthPtr(theAEDescList unsafe.Pointer, index unsafe.Pointer, desiredT
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447539-aegetnthptr
-func AEGetNthPtr(theAEDescList unsafe.Pointer, index unsafe.Pointer, desiredType DescType, theAEKeyword unsafe.Pointer, typeCode *DescType, dataPtr unsafe.Pointer, maximumSize int, actualSize *int) int16 {
+func AEGetNthPtr(theAEDescList *AEDescList, index int, desiredType DescType, theAEKeyword *AEKeyword, typeCode *DescType, dataPtr unsafe.Pointer, maximumSize int, actualSize *int) int16 {
 	result, callErr := TryAEGetNthPtr(theAEDescList, index, desiredType, theAEKeyword, typeCode, dataPtr, maximumSize, actualSize)
 	if callErr != nil {
 		panic(callErr)
@@ -1026,11 +1026,11 @@ var _aEGetObjectAccessorErr error
 
 // TryAEGetObjectAccessor is like [AEGetObjectAccessor] but returns an error
 // instead of panicking if AEGetObjectAccessor is unavailable at run time.
-func TryAEGetObjectAccessor(desiredClass DescType, containerType DescType, accessor unsafe.Pointer, accessorRefcon *uintptr, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAEGetObjectAccessor(desiredClass DescType, containerType DescType, accessor unsafe.Pointer, accessorRefcon *uintptr, isSysHandler bool) (int16, error) {
 	if _aEGetObjectAccessorSymbol == 0 {
 		return 0, symbolCallError("AEGetObjectAccessor", "10.0", _aEGetObjectAccessorErr)
 	}
-	_r1 := appleffi.Call5(_aEGetObjectAccessorSymbol, uintptr(desiredClass), uintptr(containerType), uintptr(accessor), uintptr(unsafe.Pointer(accessorRefcon)), uintptr(isSysHandler))
+	_r1 := appleffi.Call5(_aEGetObjectAccessorSymbol, uintptr(desiredClass), uintptr(containerType), uintptr(accessor), uintptr(unsafe.Pointer(accessorRefcon)), ffiBoolToUintptr(isSysHandler))
 	return int16(_r1), nil
 }
 
@@ -1042,7 +1042,7 @@ func TryAEGetObjectAccessor(desiredClass DescType, containerType DescType, acces
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449054-aegetobjectaccessor
-func AEGetObjectAccessor(desiredClass DescType, containerType DescType, accessor unsafe.Pointer, accessorRefcon *uintptr, isSysHandler unsafe.Pointer) int16 {
+func AEGetObjectAccessor(desiredClass DescType, containerType DescType, accessor unsafe.Pointer, accessorRefcon *uintptr, isSysHandler bool) int16 {
 	result, callErr := TryAEGetObjectAccessor(desiredClass, containerType, accessor, accessorRefcon, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1055,11 +1055,11 @@ var _aEGetParamDescErr error
 
 // TryAEGetParamDesc is like [AEGetParamDesc] but returns an error
 // instead of panicking if AEGetParamDesc is unavailable at run time.
-func TryAEGetParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desiredType DescType, result unsafe.Pointer) (int16, error) {
+func TryAEGetParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desiredType DescType, result *AEDesc) (int16, error) {
 	if _aEGetParamDescSymbol == 0 {
 		return 0, symbolCallError("AEGetParamDesc", "10.0", _aEGetParamDescErr)
 	}
-	_r1 := appleffi.Call4(_aEGetParamDescSymbol, uintptr(unsafe.Pointer(theAppleEvent)), uintptr(theAEKeyword), uintptr(desiredType), uintptr(result))
+	_r1 := appleffi.Call4(_aEGetParamDescSymbol, uintptr(unsafe.Pointer(theAppleEvent)), uintptr(theAEKeyword), uintptr(desiredType), uintptr(unsafe.Pointer(result)))
 	return int16(_r1), nil
 }
 
@@ -1071,7 +1071,7 @@ func TryAEGetParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desiredTyp
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449233-aegetparamdesc
-func AEGetParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desiredType DescType, result unsafe.Pointer) int16 {
+func AEGetParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, desiredType DescType, result *AEDesc) int16 {
 	result0, callErr := TryAEGetParamDesc(theAppleEvent, theAEKeyword, desiredType, result)
 	if callErr != nil {
 		panic(callErr)
@@ -1142,11 +1142,11 @@ var _aEGetSpecialHandlerErr error
 
 // TryAEGetSpecialHandler is like [AEGetSpecialHandler] but returns an error
 // instead of panicking if AEGetSpecialHandler is unavailable at run time.
-func TryAEGetSpecialHandler(functionClass AEKeyword, handler unsafe.Pointer, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAEGetSpecialHandler(functionClass AEKeyword, handler unsafe.Pointer, isSysHandler bool) (int16, error) {
 	if _aEGetSpecialHandlerSymbol == 0 {
 		return 0, symbolCallError("AEGetSpecialHandler", "10.0", _aEGetSpecialHandlerErr)
 	}
-	_r1 := appleffi.Call3(_aEGetSpecialHandlerSymbol, uintptr(functionClass), uintptr(handler), uintptr(isSysHandler))
+	_r1 := appleffi.Call3(_aEGetSpecialHandlerSymbol, uintptr(functionClass), uintptr(handler), ffiBoolToUintptr(isSysHandler))
 	return int16(_r1), nil
 }
 
@@ -1158,7 +1158,7 @@ func TryAEGetSpecialHandler(functionClass AEKeyword, handler unsafe.Pointer, isS
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444274-aegetspecialhandler
-func AEGetSpecialHandler(functionClass AEKeyword, handler unsafe.Pointer, isSysHandler unsafe.Pointer) int16 {
+func AEGetSpecialHandler(functionClass AEKeyword, handler unsafe.Pointer, isSysHandler bool) int16 {
 	result, callErr := TryAEGetSpecialHandler(functionClass, handler, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1171,11 +1171,11 @@ var _aEInitializeDescErr error
 
 // TryAEInitializeDesc is like [AEInitializeDesc] but returns an error
 // instead of panicking if AEInitializeDesc is unavailable at run time.
-func TryAEInitializeDesc(desc unsafe.Pointer) error {
+func TryAEInitializeDesc(desc *AEDesc) error {
 	if _aEInitializeDescSymbol == 0 {
 		return symbolCallError("AEInitializeDesc", "10.0", _aEInitializeDescErr)
 	}
-	appleffi.Call1(_aEInitializeDescSymbol, uintptr(desc))
+	appleffi.Call1(_aEInitializeDescSymbol, uintptr(unsafe.Pointer(desc)))
 	return nil
 }
 
@@ -1187,18 +1187,18 @@ func TryAEInitializeDesc(desc unsafe.Pointer) error {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446047-aeinitializedesc
-func AEInitializeDesc(desc unsafe.Pointer) {
+func AEInitializeDesc(desc *AEDesc) {
 	if callErr := TryAEInitializeDesc(desc); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _aEInstallCoercionHandler func(fromType DescType, toType DescType, handler AECoercionHandlerUPP, handlerRefcon uintptr, fromTypeIsDesc unsafe.Pointer, isSysHandler unsafe.Pointer) int16
+var _aEInstallCoercionHandler func(fromType DescType, toType DescType, handler AECoercionHandlerUPP, handlerRefcon uintptr, fromTypeIsDesc bool, isSysHandler bool) int16
 var _aEInstallCoercionHandlerErr error
 
 // TryAEInstallCoercionHandler is like [AEInstallCoercionHandler] but returns an error
 // instead of panicking if AEInstallCoercionHandler is unavailable at run time.
-func TryAEInstallCoercionHandler(fromType DescType, toType DescType, handler AECoercionHandlerUPP, handlerRefcon uintptr, fromTypeIsDesc unsafe.Pointer, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAEInstallCoercionHandler(fromType DescType, toType DescType, handler AECoercionHandlerUPP, handlerRefcon uintptr, fromTypeIsDesc bool, isSysHandler bool) (int16, error) {
 	if _aEInstallCoercionHandler == nil {
 		return 0, symbolCallError("AEInstallCoercionHandler", "10.0", _aEInstallCoercionHandlerErr)
 	}
@@ -1213,7 +1213,7 @@ func TryAEInstallCoercionHandler(fromType DescType, toType DescType, handler AEC
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445548-aeinstallcoercionhandler
-func AEInstallCoercionHandler(fromType DescType, toType DescType, handler AECoercionHandlerUPP, handlerRefcon uintptr, fromTypeIsDesc unsafe.Pointer, isSysHandler unsafe.Pointer) int16 {
+func AEInstallCoercionHandler(fromType DescType, toType DescType, handler AECoercionHandlerUPP, handlerRefcon uintptr, fromTypeIsDesc bool, isSysHandler bool) int16 {
 	result, callErr := TryAEInstallCoercionHandler(fromType, toType, handler, handlerRefcon, fromTypeIsDesc, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1221,12 +1221,12 @@ func AEInstallCoercionHandler(fromType DescType, toType DescType, handler AECoer
 	return result
 }
 
-var _aEInstallEventHandler func(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, handlerRefcon uintptr, isSysHandler unsafe.Pointer) int16
+var _aEInstallEventHandler func(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, handlerRefcon uintptr, isSysHandler bool) int16
 var _aEInstallEventHandlerErr error
 
 // TryAEInstallEventHandler is like [AEInstallEventHandler] but returns an error
 // instead of panicking if AEInstallEventHandler is unavailable at run time.
-func TryAEInstallEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, handlerRefcon uintptr, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAEInstallEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, handlerRefcon uintptr, isSysHandler bool) (int16, error) {
 	if _aEInstallEventHandler == nil {
 		return 0, symbolCallError("AEInstallEventHandler", "10.0", _aEInstallEventHandlerErr)
 	}
@@ -1241,7 +1241,7 @@ func TryAEInstallEventHandler(theAEEventClass AEEventClass, theAEEventID AEEvent
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448596-aeinstalleventhandler
-func AEInstallEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, handlerRefcon uintptr, isSysHandler unsafe.Pointer) int16 {
+func AEInstallEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, handlerRefcon uintptr, isSysHandler bool) int16 {
 	result, callErr := TryAEInstallEventHandler(theAEEventClass, theAEEventID, handler, handlerRefcon, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1249,12 +1249,12 @@ func AEInstallEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID,
 	return result
 }
 
-var _aEInstallObjectAccessor func(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, accessorRefcon uintptr, isSysHandler unsafe.Pointer) int16
+var _aEInstallObjectAccessor func(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, accessorRefcon uintptr, isSysHandler bool) int16
 var _aEInstallObjectAccessorErr error
 
 // TryAEInstallObjectAccessor is like [AEInstallObjectAccessor] but returns an error
 // instead of panicking if AEInstallObjectAccessor is unavailable at run time.
-func TryAEInstallObjectAccessor(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, accessorRefcon uintptr, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAEInstallObjectAccessor(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, accessorRefcon uintptr, isSysHandler bool) (int16, error) {
 	if _aEInstallObjectAccessor == nil {
 		return 0, symbolCallError("AEInstallObjectAccessor", "10.0", _aEInstallObjectAccessorErr)
 	}
@@ -1269,7 +1269,7 @@ func TryAEInstallObjectAccessor(desiredClass DescType, containerType DescType, t
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447905-aeinstallobjectaccessor
-func AEInstallObjectAccessor(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, accessorRefcon uintptr, isSysHandler unsafe.Pointer) int16 {
+func AEInstallObjectAccessor(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, accessorRefcon uintptr, isSysHandler bool) int16 {
 	result, callErr := TryAEInstallObjectAccessor(desiredClass, containerType, theAccessor, accessorRefcon, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1277,12 +1277,12 @@ func AEInstallObjectAccessor(desiredClass DescType, containerType DescType, theA
 	return result
 }
 
-var _aEInstallSpecialHandler func(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler unsafe.Pointer) int16
+var _aEInstallSpecialHandler func(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler bool) int16
 var _aEInstallSpecialHandlerErr error
 
 // TryAEInstallSpecialHandler is like [AEInstallSpecialHandler] but returns an error
 // instead of panicking if AEInstallSpecialHandler is unavailable at run time.
-func TryAEInstallSpecialHandler(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAEInstallSpecialHandler(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler bool) (int16, error) {
 	if _aEInstallSpecialHandler == nil {
 		return 0, symbolCallError("AEInstallSpecialHandler", "10.0", _aEInstallSpecialHandlerErr)
 	}
@@ -1297,7 +1297,7 @@ func TryAEInstallSpecialHandler(functionClass AEKeyword, handler AEEventHandlerU
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445532-aeinstallspecialhandler
-func AEInstallSpecialHandler(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler unsafe.Pointer) int16 {
+func AEInstallSpecialHandler(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler bool) int16 {
 	result, callErr := TryAEInstallSpecialHandler(functionClass, handler, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1310,11 +1310,11 @@ var _aEManagerInfoErr error
 
 // TryAEManagerInfo is like [AEManagerInfo] but returns an error
 // instead of panicking if AEManagerInfo is unavailable at run time.
-func TryAEManagerInfo(keyWord AEKeyword, result unsafe.Pointer) (int16, error) {
+func TryAEManagerInfo(keyWord AEKeyword, result *int) (int16, error) {
 	if _aEManagerInfoSymbol == 0 {
 		return 0, symbolCallError("AEManagerInfo", "10.0", _aEManagerInfoErr)
 	}
-	_r1 := appleffi.Call2(_aEManagerInfoSymbol, uintptr(keyWord), uintptr(result))
+	_r1 := appleffi.Call2(_aEManagerInfoSymbol, uintptr(keyWord), uintptr(unsafe.Pointer(result)))
 	return int16(_r1), nil
 }
 
@@ -1326,7 +1326,7 @@ func TryAEManagerInfo(keyWord AEKeyword, result unsafe.Pointer) (int16, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449373-aemanagerinfo
-func AEManagerInfo(keyWord AEKeyword, result unsafe.Pointer) int16 {
+func AEManagerInfo(keyWord AEKeyword, result *int) int16 {
 	result0, callErr := TryAEManagerInfo(keyWord, result)
 	if callErr != nil {
 		panic(callErr)
@@ -1368,11 +1368,11 @@ var _aEPrintDescToHandleErr error
 
 // TryAEPrintDescToHandle is like [AEPrintDescToHandle] but returns an error
 // instead of panicking if AEPrintDescToHandle is unavailable at run time.
-func TryAEPrintDescToHandle(desc unsafe.Pointer, result *kernel.Handle) (int32, error) {
+func TryAEPrintDescToHandle(desc *AEDesc, result *kernel.Handle) (int32, error) {
 	if _aEPrintDescToHandleSymbol == 0 {
 		return 0, symbolCallError("AEPrintDescToHandle", "10.0", _aEPrintDescToHandleErr)
 	}
-	_r1 := appleffi.Call2(_aEPrintDescToHandleSymbol, uintptr(desc), uintptr(unsafe.Pointer(result)))
+	_r1 := appleffi.Call2(_aEPrintDescToHandleSymbol, uintptr(unsafe.Pointer(desc)), uintptr(unsafe.Pointer(result)))
 	return int32(_r1), nil
 }
 
@@ -1384,7 +1384,7 @@ func TryAEPrintDescToHandle(desc unsafe.Pointer, result *kernel.Handle) (int32, 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445158-aeprintdesctohandle
-func AEPrintDescToHandle(desc unsafe.Pointer, result *kernel.Handle) int32 {
+func AEPrintDescToHandle(desc *AEDesc, result *kernel.Handle) int32 {
 	result0, callErr := TryAEPrintDescToHandle(desc, result)
 	if callErr != nil {
 		panic(callErr)
@@ -1397,11 +1397,11 @@ var _aEProcessMessageErr error
 
 // TryAEProcessMessage is like [AEProcessMessage] but returns an error
 // instead of panicking if AEProcessMessage is unavailable at run time.
-func TryAEProcessMessage(header unsafe.Pointer) (int32, error) {
+func TryAEProcessMessage(header *kernel.MachMsgHeader) (int32, error) {
 	if _aEProcessMessageSymbol == 0 {
 		return 0, symbolCallError("AEProcessMessage", "10.0", _aEProcessMessageErr)
 	}
-	_r1 := appleffi.Call1(_aEProcessMessageSymbol, uintptr(header))
+	_r1 := appleffi.Call1(_aEProcessMessageSymbol, uintptr(unsafe.Pointer(header)))
 	return int32(_r1), nil
 }
 
@@ -1413,7 +1413,7 @@ func TryAEProcessMessage(header unsafe.Pointer) (int32, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444387-aeprocessmessage
-func AEProcessMessage(header unsafe.Pointer) int32 {
+func AEProcessMessage(header *kernel.MachMsgHeader) int32 {
 	result, callErr := TryAEProcessMessage(header)
 	if callErr != nil {
 		panic(callErr)
@@ -1426,11 +1426,11 @@ var _aEPutArrayErr error
 
 // TryAEPutArray is like [AEPutArray] but returns an error
 // instead of panicking if AEPutArray is unavailable at run time.
-func TryAEPutArray(theAEDescList unsafe.Pointer, arrayType AEArrayType, arrayPtr unsafe.Pointer, itemType DescType, itemSize int, itemCount unsafe.Pointer) (int16, error) {
+func TryAEPutArray(theAEDescList unsafe.Pointer, arrayType AEArrayType, arrayPtr *AEArrayData, itemType DescType, itemSize int, itemCount int) (int16, error) {
 	if _aEPutArraySymbol == 0 {
 		return 0, symbolCallError("AEPutArray", "10.0", _aEPutArrayErr)
 	}
-	_r1 := appleffi.Call6(_aEPutArraySymbol, uintptr(theAEDescList), uintptr(arrayType), uintptr(arrayPtr), uintptr(itemType), uintptr(itemSize), uintptr(itemCount))
+	_r1 := appleffi.Call6(_aEPutArraySymbol, uintptr(theAEDescList), uintptr(arrayType), uintptr(unsafe.Pointer(arrayPtr)), uintptr(itemType), uintptr(itemSize), uintptr(itemCount))
 	return int16(_r1), nil
 }
 
@@ -1442,7 +1442,7 @@ func TryAEPutArray(theAEDescList unsafe.Pointer, arrayType AEArrayType, arrayPtr
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1442535-aeputarray
-func AEPutArray(theAEDescList unsafe.Pointer, arrayType AEArrayType, arrayPtr unsafe.Pointer, itemType DescType, itemSize int, itemCount unsafe.Pointer) int16 {
+func AEPutArray(theAEDescList unsafe.Pointer, arrayType AEArrayType, arrayPtr *AEArrayData, itemType DescType, itemSize int, itemCount int) int16 {
 	result, callErr := TryAEPutArray(theAEDescList, arrayType, arrayPtr, itemType, itemSize, itemCount)
 	if callErr != nil {
 		panic(callErr)
@@ -1455,11 +1455,11 @@ var _aEPutAttributeDescErr error
 
 // TryAEPutAttributeDesc is like [AEPutAttributeDesc] but returns an error
 // instead of panicking if AEPutAttributeDesc is unavailable at run time.
-func TryAEPutAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAEDesc unsafe.Pointer) (int16, error) {
+func TryAEPutAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAEDesc *AEDesc) (int16, error) {
 	if _aEPutAttributeDescSymbol == 0 {
 		return 0, symbolCallError("AEPutAttributeDesc", "10.0", _aEPutAttributeDescErr)
 	}
-	_r1 := appleffi.Call3(_aEPutAttributeDescSymbol, uintptr(unsafe.Pointer(theAppleEvent)), uintptr(theAEKeyword), uintptr(theAEDesc))
+	_r1 := appleffi.Call3(_aEPutAttributeDescSymbol, uintptr(unsafe.Pointer(theAppleEvent)), uintptr(theAEKeyword), uintptr(unsafe.Pointer(theAEDesc)))
 	return int16(_r1), nil
 }
 
@@ -1471,7 +1471,7 @@ func TryAEPutAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAED
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1441790-aeputattributedesc
-func AEPutAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAEDesc unsafe.Pointer) int16 {
+func AEPutAttributeDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAEDesc *AEDesc) int16 {
 	result, callErr := TryAEPutAttributeDesc(theAppleEvent, theAEKeyword, theAEDesc)
 	if callErr != nil {
 		panic(callErr)
@@ -1513,11 +1513,11 @@ var _aEPutDescErr error
 
 // TryAEPutDesc is like [AEPutDesc] but returns an error
 // instead of panicking if AEPutDesc is unavailable at run time.
-func TryAEPutDesc(theAEDescList unsafe.Pointer, index unsafe.Pointer, theAEDesc unsafe.Pointer) (int16, error) {
+func TryAEPutDesc(theAEDescList unsafe.Pointer, index int, theAEDesc *AEDesc) (int16, error) {
 	if _aEPutDescSymbol == 0 {
 		return 0, symbolCallError("AEPutDesc", "10.0", _aEPutDescErr)
 	}
-	_r1 := appleffi.Call3(_aEPutDescSymbol, uintptr(theAEDescList), uintptr(index), uintptr(theAEDesc))
+	_r1 := appleffi.Call3(_aEPutDescSymbol, uintptr(theAEDescList), uintptr(index), uintptr(unsafe.Pointer(theAEDesc)))
 	return int16(_r1), nil
 }
 
@@ -1529,7 +1529,7 @@ func TryAEPutDesc(theAEDescList unsafe.Pointer, index unsafe.Pointer, theAEDesc 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1450093-aeputdesc
-func AEPutDesc(theAEDescList unsafe.Pointer, index unsafe.Pointer, theAEDesc unsafe.Pointer) int16 {
+func AEPutDesc(theAEDescList unsafe.Pointer, index int, theAEDesc *AEDesc) int16 {
 	result, callErr := TryAEPutDesc(theAEDescList, index, theAEDesc)
 	if callErr != nil {
 		panic(callErr)
@@ -1542,11 +1542,11 @@ var _aEPutParamDescErr error
 
 // TryAEPutParamDesc is like [AEPutParamDesc] but returns an error
 // instead of panicking if AEPutParamDesc is unavailable at run time.
-func TryAEPutParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAEDesc unsafe.Pointer) (int16, error) {
+func TryAEPutParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAEDesc *AEDesc) (int16, error) {
 	if _aEPutParamDescSymbol == 0 {
 		return 0, symbolCallError("AEPutParamDesc", "10.0", _aEPutParamDescErr)
 	}
-	_r1 := appleffi.Call3(_aEPutParamDescSymbol, uintptr(unsafe.Pointer(theAppleEvent)), uintptr(theAEKeyword), uintptr(theAEDesc))
+	_r1 := appleffi.Call3(_aEPutParamDescSymbol, uintptr(unsafe.Pointer(theAppleEvent)), uintptr(theAEKeyword), uintptr(unsafe.Pointer(theAEDesc)))
 	return int16(_r1), nil
 }
 
@@ -1558,7 +1558,7 @@ func TryAEPutParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAEDesc 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447576-aeputparamdesc
-func AEPutParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAEDesc unsafe.Pointer) int16 {
+func AEPutParamDesc(theAppleEvent *AEDesc, theAEKeyword AEKeyword, theAEDesc *AEDesc) int16 {
 	result, callErr := TryAEPutParamDesc(theAppleEvent, theAEKeyword, theAEDesc)
 	if callErr != nil {
 		panic(callErr)
@@ -1600,7 +1600,7 @@ var _aEPutPtrErr error
 
 // TryAEPutPtr is like [AEPutPtr] but returns an error
 // instead of panicking if AEPutPtr is unavailable at run time.
-func TryAEPutPtr(theAEDescList unsafe.Pointer, index unsafe.Pointer, typeCode DescType, dataPtr unsafe.Pointer, dataSize int) (int16, error) {
+func TryAEPutPtr(theAEDescList unsafe.Pointer, index int, typeCode DescType, dataPtr unsafe.Pointer, dataSize int) (int16, error) {
 	if _aEPutPtrSymbol == 0 {
 		return 0, symbolCallError("AEPutPtr", "10.0", _aEPutPtrErr)
 	}
@@ -1616,7 +1616,7 @@ func TryAEPutPtr(theAEDescList unsafe.Pointer, index unsafe.Pointer, typeCode De
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445287-aeputptr
-func AEPutPtr(theAEDescList unsafe.Pointer, index unsafe.Pointer, typeCode DescType, dataPtr unsafe.Pointer, dataSize int) int16 {
+func AEPutPtr(theAEDescList unsafe.Pointer, index int, typeCode DescType, dataPtr unsafe.Pointer, dataSize int) int16 {
 	result, callErr := TryAEPutPtr(theAEDescList, index, typeCode, dataPtr, dataSize)
 	if callErr != nil {
 		panic(callErr)
@@ -1624,17 +1624,16 @@ func AEPutPtr(theAEDescList unsafe.Pointer, index unsafe.Pointer, typeCode DescT
 	return result
 }
 
-var _aERemoteProcessResolverGetProcessesSymbol uintptr
+var _aERemoteProcessResolverGetProcesses func(ref AERemoteProcessResolverRef, outError *corefoundation.CFStreamError) corefoundation.CFArrayRef
 var _aERemoteProcessResolverGetProcessesErr error
 
 // TryAERemoteProcessResolverGetProcesses is like [AERemoteProcessResolverGetProcesses] but returns an error
 // instead of panicking if AERemoteProcessResolverGetProcesses is unavailable at run time.
-func TryAERemoteProcessResolverGetProcesses(ref AERemoteProcessResolverRef, outError unsafe.Pointer) (corefoundation.CFArrayRef, error) {
-	if _aERemoteProcessResolverGetProcessesSymbol == 0 {
+func TryAERemoteProcessResolverGetProcesses(ref AERemoteProcessResolverRef, outError *corefoundation.CFStreamError) (corefoundation.CFArrayRef, error) {
+	if _aERemoteProcessResolverGetProcesses == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("AERemoteProcessResolverGetProcesses", "10.3", _aERemoteProcessResolverGetProcessesErr)
 	}
-	_r1 := appleffi.Call2(_aERemoteProcessResolverGetProcessesSymbol, uintptr(ref), uintptr(outError))
-	return corefoundation.CFArrayRef(_r1), nil
+	return _aERemoteProcessResolverGetProcesses(ref, outError), nil
 }
 
 // AERemoteProcessResolverGetProcesses returns an array of objects containing information about processes running on a remote machine.
@@ -1645,7 +1644,7 @@ func TryAERemoteProcessResolverGetProcesses(ref AERemoteProcessResolverRef, outE
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444456-aeremoteprocessresolvergetproces
-func AERemoteProcessResolverGetProcesses(ref AERemoteProcessResolverRef, outError unsafe.Pointer) corefoundation.CFArrayRef {
+func AERemoteProcessResolverGetProcesses(ref AERemoteProcessResolverRef, outError *corefoundation.CFStreamError) corefoundation.CFArrayRef {
 	result, callErr := TryAERemoteProcessResolverGetProcesses(ref, outError)
 	if callErr != nil {
 		panic(callErr)
@@ -1653,12 +1652,12 @@ func AERemoteProcessResolverGetProcesses(ref AERemoteProcessResolverRef, outErro
 	return result
 }
 
-var _aERemoteProcessResolverScheduleWithRunLoop func(ref AERemoteProcessResolverRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, callback unsafe.Pointer, ctx unsafe.Pointer)
+var _aERemoteProcessResolverScheduleWithRunLoop func(ref AERemoteProcessResolverRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, callback unsafe.Pointer, ctx *AERemoteProcessResolverContext)
 var _aERemoteProcessResolverScheduleWithRunLoopErr error
 
 // TryAERemoteProcessResolverScheduleWithRunLoop is like [AERemoteProcessResolverScheduleWithRunLoop] but returns an error
 // instead of panicking if AERemoteProcessResolverScheduleWithRunLoop is unavailable at run time.
-func TryAERemoteProcessResolverScheduleWithRunLoop(ref AERemoteProcessResolverRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, callback AERemoteProcessResolverCallback, ctx unsafe.Pointer) error {
+func TryAERemoteProcessResolverScheduleWithRunLoop(ref AERemoteProcessResolverRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, callback AERemoteProcessResolverCallback, ctx *AERemoteProcessResolverContext) error {
 	if _aERemoteProcessResolverScheduleWithRunLoop == nil {
 		return symbolCallError("AERemoteProcessResolverScheduleWithRunLoop", "10.3", _aERemoteProcessResolverScheduleWithRunLoopErr)
 	}
@@ -1679,18 +1678,18 @@ func TryAERemoteProcessResolverScheduleWithRunLoop(ref AERemoteProcessResolverRe
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447259-aeremoteprocessresolverschedulew
-func AERemoteProcessResolverScheduleWithRunLoop(ref AERemoteProcessResolverRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, callback AERemoteProcessResolverCallback, ctx unsafe.Pointer) {
+func AERemoteProcessResolverScheduleWithRunLoop(ref AERemoteProcessResolverRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, callback AERemoteProcessResolverCallback, ctx *AERemoteProcessResolverContext) {
 	if callErr := TryAERemoteProcessResolverScheduleWithRunLoop(ref, runLoop, runLoopMode, callback, ctx); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _aERemoveCoercionHandler func(fromType DescType, toType DescType, handler AECoercionHandlerUPP, isSysHandler unsafe.Pointer) int16
+var _aERemoveCoercionHandler func(fromType DescType, toType DescType, handler AECoercionHandlerUPP, isSysHandler bool) int16
 var _aERemoveCoercionHandlerErr error
 
 // TryAERemoveCoercionHandler is like [AERemoveCoercionHandler] but returns an error
 // instead of panicking if AERemoveCoercionHandler is unavailable at run time.
-func TryAERemoveCoercionHandler(fromType DescType, toType DescType, handler AECoercionHandlerUPP, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAERemoveCoercionHandler(fromType DescType, toType DescType, handler AECoercionHandlerUPP, isSysHandler bool) (int16, error) {
 	if _aERemoveCoercionHandler == nil {
 		return 0, symbolCallError("AERemoveCoercionHandler", "10.0", _aERemoveCoercionHandlerErr)
 	}
@@ -1705,7 +1704,7 @@ func TryAERemoveCoercionHandler(fromType DescType, toType DescType, handler AECo
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1441907-aeremovecoercionhandler
-func AERemoveCoercionHandler(fromType DescType, toType DescType, handler AECoercionHandlerUPP, isSysHandler unsafe.Pointer) int16 {
+func AERemoveCoercionHandler(fromType DescType, toType DescType, handler AECoercionHandlerUPP, isSysHandler bool) int16 {
 	result, callErr := TryAERemoveCoercionHandler(fromType, toType, handler, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1713,12 +1712,12 @@ func AERemoveCoercionHandler(fromType DescType, toType DescType, handler AECoerc
 	return result
 }
 
-var _aERemoveEventHandler func(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, isSysHandler unsafe.Pointer) int16
+var _aERemoveEventHandler func(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, isSysHandler bool) int16
 var _aERemoveEventHandlerErr error
 
 // TryAERemoveEventHandler is like [AERemoveEventHandler] but returns an error
 // instead of panicking if AERemoveEventHandler is unavailable at run time.
-func TryAERemoveEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAERemoveEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, isSysHandler bool) (int16, error) {
 	if _aERemoveEventHandler == nil {
 		return 0, symbolCallError("AERemoveEventHandler", "10.0", _aERemoveEventHandlerErr)
 	}
@@ -1733,7 +1732,7 @@ func TryAERemoveEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventI
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445239-aeremoveeventhandler
-func AERemoveEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, isSysHandler unsafe.Pointer) int16 {
+func AERemoveEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, handler AEEventHandlerUPP, isSysHandler bool) int16 {
 	result, callErr := TryAERemoveEventHandler(theAEEventClass, theAEEventID, handler, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1741,12 +1740,12 @@ func AERemoveEventHandler(theAEEventClass AEEventClass, theAEEventID AEEventID, 
 	return result
 }
 
-var _aERemoveObjectAccessor func(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, isSysHandler unsafe.Pointer) int16
+var _aERemoveObjectAccessor func(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, isSysHandler bool) int16
 var _aERemoveObjectAccessorErr error
 
 // TryAERemoveObjectAccessor is like [AERemoveObjectAccessor] but returns an error
 // instead of panicking if AERemoveObjectAccessor is unavailable at run time.
-func TryAERemoveObjectAccessor(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAERemoveObjectAccessor(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, isSysHandler bool) (int16, error) {
 	if _aERemoveObjectAccessor == nil {
 		return 0, symbolCallError("AERemoveObjectAccessor", "10.0", _aERemoveObjectAccessorErr)
 	}
@@ -1761,7 +1760,7 @@ func TryAERemoveObjectAccessor(desiredClass DescType, containerType DescType, th
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1442552-aeremoveobjectaccessor
-func AERemoveObjectAccessor(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, isSysHandler unsafe.Pointer) int16 {
+func AERemoveObjectAccessor(desiredClass DescType, containerType DescType, theAccessor OSLAccessorUPP, isSysHandler bool) int16 {
 	result, callErr := TryAERemoveObjectAccessor(desiredClass, containerType, theAccessor, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1769,12 +1768,12 @@ func AERemoveObjectAccessor(desiredClass DescType, containerType DescType, theAc
 	return result
 }
 
-var _aERemoveSpecialHandler func(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler unsafe.Pointer) int16
+var _aERemoveSpecialHandler func(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler bool) int16
 var _aERemoveSpecialHandlerErr error
 
 // TryAERemoveSpecialHandler is like [AERemoveSpecialHandler] but returns an error
 // instead of panicking if AERemoveSpecialHandler is unavailable at run time.
-func TryAERemoveSpecialHandler(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler unsafe.Pointer) (int16, error) {
+func TryAERemoveSpecialHandler(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler bool) (int16, error) {
 	if _aERemoveSpecialHandler == nil {
 		return 0, symbolCallError("AERemoveSpecialHandler", "10.0", _aERemoveSpecialHandlerErr)
 	}
@@ -1789,7 +1788,7 @@ func TryAERemoveSpecialHandler(functionClass AEKeyword, handler AEEventHandlerUP
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447960-aeremovespecialhandler
-func AERemoveSpecialHandler(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler unsafe.Pointer) int16 {
+func AERemoveSpecialHandler(functionClass AEKeyword, handler AEEventHandlerUPP, isSysHandler bool) int16 {
 	result, callErr := TryAERemoveSpecialHandler(functionClass, handler, isSysHandler)
 	if callErr != nil {
 		panic(callErr)
@@ -1802,11 +1801,11 @@ var _aEReplaceDescDataErr error
 
 // TryAEReplaceDescData is like [AEReplaceDescData] but returns an error
 // instead of panicking if AEReplaceDescData is unavailable at run time.
-func TryAEReplaceDescData(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, theAEDesc unsafe.Pointer) (int16, error) {
+func TryAEReplaceDescData(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, theAEDesc *AEDesc) (int16, error) {
 	if _aEReplaceDescDataSymbol == 0 {
 		return 0, symbolCallError("AEReplaceDescData", "10.0", _aEReplaceDescDataErr)
 	}
-	_r1 := appleffi.Call4(_aEReplaceDescDataSymbol, uintptr(typeCode), uintptr(dataPtr), uintptr(dataSize), uintptr(theAEDesc))
+	_r1 := appleffi.Call4(_aEReplaceDescDataSymbol, uintptr(typeCode), uintptr(dataPtr), uintptr(dataSize), uintptr(unsafe.Pointer(theAEDesc)))
 	return int16(_r1), nil
 }
 
@@ -1818,7 +1817,7 @@ func TryAEReplaceDescData(typeCode DescType, dataPtr unsafe.Pointer, dataSize in
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446695-aereplacedescdata
-func AEReplaceDescData(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, theAEDesc unsafe.Pointer) int16 {
+func AEReplaceDescData(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, theAEDesc *AEDesc) int16 {
 	result, callErr := TryAEReplaceDescData(typeCode, dataPtr, dataSize, theAEDesc)
 	if callErr != nil {
 		panic(callErr)
@@ -1831,11 +1830,11 @@ var _aEResolveErr error
 
 // TryAEResolve is like [AEResolve] but returns an error
 // instead of panicking if AEResolve is unavailable at run time.
-func TryAEResolve(objectSpecifier unsafe.Pointer, callbackFlags int16, theToken unsafe.Pointer) (int16, error) {
+func TryAEResolve(objectSpecifier *AEDesc, callbackFlags int16, theToken *AEDesc) (int16, error) {
 	if _aEResolveSymbol == 0 {
 		return 0, symbolCallError("AEResolve", "10.0", _aEResolveErr)
 	}
-	_r1 := appleffi.Call3(_aEResolveSymbol, uintptr(objectSpecifier), uintptr(callbackFlags), uintptr(theToken))
+	_r1 := appleffi.Call3(_aEResolveSymbol, uintptr(unsafe.Pointer(objectSpecifier)), uintptr(callbackFlags), uintptr(unsafe.Pointer(theToken)))
 	return int16(_r1), nil
 }
 
@@ -1847,7 +1846,7 @@ func TryAEResolve(objectSpecifier unsafe.Pointer, callbackFlags int16, theToken 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449720-aeresolve
-func AEResolve(objectSpecifier unsafe.Pointer, callbackFlags int16, theToken unsafe.Pointer) int16 {
+func AEResolve(objectSpecifier *AEDesc, callbackFlags int16, theToken *AEDesc) int16 {
 	result, callErr := TryAEResolve(objectSpecifier, callbackFlags, theToken)
 	if callErr != nil {
 		panic(callErr)
@@ -1860,7 +1859,7 @@ var _aESendMessageErr error
 
 // TryAESendMessage is like [AESendMessage] but returns an error
 // instead of panicking if AESendMessage is unavailable at run time.
-func TryAESendMessage(event *AEDesc, reply *AEDesc, sendMode AESendMode, timeOutInTicks unsafe.Pointer) (int32, error) {
+func TryAESendMessage(event *AEDesc, reply *AEDesc, sendMode AESendMode, timeOutInTicks int) (int32, error) {
 	if _aESendMessageSymbol == 0 {
 		return 0, symbolCallError("AESendMessage", "10.0", _aESendMessageErr)
 	}
@@ -1876,7 +1875,7 @@ func TryAESendMessage(event *AEDesc, reply *AEDesc, sendMode AESendMode, timeOut
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1442994-aesendmessage
-func AESendMessage(event *AEDesc, reply *AEDesc, sendMode AESendMode, timeOutInTicks unsafe.Pointer) int32 {
+func AESendMessage(event *AEDesc, reply *AEDesc, sendMode AESendMode, timeOutInTicks int) int32 {
 	result, callErr := TryAESendMessage(event, reply, sendMode, timeOutInTicks)
 	if callErr != nil {
 		panic(callErr)
@@ -1946,11 +1945,11 @@ var _aESizeOfFlattenedDescErr error
 
 // TryAESizeOfFlattenedDesc is like [AESizeOfFlattenedDesc] but returns an error
 // instead of panicking if AESizeOfFlattenedDesc is unavailable at run time.
-func TryAESizeOfFlattenedDesc(theAEDesc unsafe.Pointer) (int, error) {
+func TryAESizeOfFlattenedDesc(theAEDesc *AEDesc) (int, error) {
 	if _aESizeOfFlattenedDescSymbol == 0 {
 		return 0, symbolCallError("AESizeOfFlattenedDesc", "10.0", _aESizeOfFlattenedDescErr)
 	}
-	_r1 := appleffi.Call1(_aESizeOfFlattenedDescSymbol, uintptr(theAEDesc))
+	_r1 := appleffi.Call1(_aESizeOfFlattenedDescSymbol, uintptr(unsafe.Pointer(theAEDesc)))
 	return int(_r1), nil
 }
 
@@ -1962,7 +1961,7 @@ func TryAESizeOfFlattenedDesc(theAEDesc unsafe.Pointer) (int, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447305-aesizeofflatteneddesc
-func AESizeOfFlattenedDesc(theAEDesc unsafe.Pointer) int {
+func AESizeOfFlattenedDesc(theAEDesc *AEDesc) int {
 	result, callErr := TryAESizeOfFlattenedDesc(theAEDesc)
 	if callErr != nil {
 		panic(callErr)
@@ -1975,11 +1974,11 @@ var _aESizeOfNthItemErr error
 
 // TryAESizeOfNthItem is like [AESizeOfNthItem] but returns an error
 // instead of panicking if AESizeOfNthItem is unavailable at run time.
-func TryAESizeOfNthItem(theAEDescList unsafe.Pointer, index unsafe.Pointer, typeCode *DescType, dataSize *int) (int16, error) {
+func TryAESizeOfNthItem(theAEDescList *AEDescList, index int, typeCode *DescType, dataSize *int) (int16, error) {
 	if _aESizeOfNthItemSymbol == 0 {
 		return 0, symbolCallError("AESizeOfNthItem", "10.0", _aESizeOfNthItemErr)
 	}
-	_r1 := appleffi.Call4(_aESizeOfNthItemSymbol, uintptr(theAEDescList), uintptr(index), uintptr(unsafe.Pointer(typeCode)), uintptr(unsafe.Pointer(dataSize)))
+	_r1 := appleffi.Call4(_aESizeOfNthItemSymbol, uintptr(unsafe.Pointer(theAEDescList)), uintptr(index), uintptr(unsafe.Pointer(typeCode)), uintptr(unsafe.Pointer(dataSize)))
 	return int16(_r1), nil
 }
 
@@ -1991,7 +1990,7 @@ func TryAESizeOfNthItem(theAEDescList unsafe.Pointer, index unsafe.Pointer, type
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447307-aesizeofnthitem
-func AESizeOfNthItem(theAEDescList unsafe.Pointer, index unsafe.Pointer, typeCode *DescType, dataSize *int) int16 {
+func AESizeOfNthItem(theAEDescList *AEDescList, index int, typeCode *DescType, dataSize *int) int16 {
 	result, callErr := TryAESizeOfNthItem(theAEDescList, index, typeCode, dataSize)
 	if callErr != nil {
 		panic(callErr)
@@ -2028,17 +2027,16 @@ func AESizeOfParam(theAppleEvent *AEDesc, theAEKeyword AEKeyword, typeCode *Desc
 	return result
 }
 
-var _aEStreamCloseSymbol uintptr
+var _aEStreamClose func(ref AEStreamRef, desc *AEDesc) int32
 var _aEStreamCloseErr error
 
 // TryAEStreamClose is like [AEStreamClose] but returns an error
 // instead of panicking if AEStreamClose is unavailable at run time.
-func TryAEStreamClose(ref AEStreamRef, desc unsafe.Pointer) (int32, error) {
-	if _aEStreamCloseSymbol == 0 {
+func TryAEStreamClose(ref AEStreamRef, desc *AEDesc) (int32, error) {
+	if _aEStreamClose == nil {
 		return 0, symbolCallError("AEStreamClose", "10.0", _aEStreamCloseErr)
 	}
-	_r1 := appleffi.Call2(_aEStreamCloseSymbol, uintptr(ref), uintptr(desc))
-	return int32(_r1), nil
+	return _aEStreamClose(ref, desc), nil
 }
 
 // AEStreamClose closes and deallocates an [AEStreamRef].
@@ -2049,7 +2047,7 @@ func TryAEStreamClose(ref AEStreamRef, desc unsafe.Pointer) (int32, error) {
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449821-aestreamclose
-func AEStreamClose(ref AEStreamRef, desc unsafe.Pointer) int32 {
+func AEStreamClose(ref AEStreamRef, desc *AEDesc) int32 {
 	result, callErr := TryAEStreamClose(ref, desc)
 	if callErr != nil {
 		panic(callErr)
@@ -2057,17 +2055,16 @@ func AEStreamClose(ref AEStreamRef, desc unsafe.Pointer) int32 {
 	return result
 }
 
-var _aEStreamCloseDescSymbol uintptr
+var _aEStreamCloseDesc func(ref AEStreamRef) int32
 var _aEStreamCloseDescErr error
 
 // TryAEStreamCloseDesc is like [AEStreamCloseDesc] but returns an error
 // instead of panicking if AEStreamCloseDesc is unavailable at run time.
 func TryAEStreamCloseDesc(ref AEStreamRef) (int32, error) {
-	if _aEStreamCloseDescSymbol == 0 {
+	if _aEStreamCloseDesc == nil {
 		return 0, symbolCallError("AEStreamCloseDesc", "10.0", _aEStreamCloseDescErr)
 	}
-	_r1 := appleffi.Call1(_aEStreamCloseDescSymbol, uintptr(ref))
-	return int32(_r1), nil
+	return _aEStreamCloseDesc(ref), nil
 }
 
 // AEStreamCloseDesc marks the end of a descriptor in an [AEStreamRef].
@@ -2086,17 +2083,16 @@ func AEStreamCloseDesc(ref AEStreamRef) int32 {
 	return result
 }
 
-var _aEStreamCloseListSymbol uintptr
+var _aEStreamCloseList func(ref AEStreamRef) int32
 var _aEStreamCloseListErr error
 
 // TryAEStreamCloseList is like [AEStreamCloseList] but returns an error
 // instead of panicking if AEStreamCloseList is unavailable at run time.
 func TryAEStreamCloseList(ref AEStreamRef) (int32, error) {
-	if _aEStreamCloseListSymbol == 0 {
+	if _aEStreamCloseList == nil {
 		return 0, symbolCallError("AEStreamCloseList", "10.0", _aEStreamCloseListErr)
 	}
-	_r1 := appleffi.Call1(_aEStreamCloseListSymbol, uintptr(ref))
-	return int32(_r1), nil
+	return _aEStreamCloseList(ref), nil
 }
 
 // AEStreamCloseList marks the end of a list of descriptors in an [AEStreamRef].
@@ -2115,17 +2111,16 @@ func AEStreamCloseList(ref AEStreamRef) int32 {
 	return result
 }
 
-var _aEStreamCloseRecordSymbol uintptr
+var _aEStreamCloseRecord func(ref AEStreamRef) int32
 var _aEStreamCloseRecordErr error
 
 // TryAEStreamCloseRecord is like [AEStreamCloseRecord] but returns an error
 // instead of panicking if AEStreamCloseRecord is unavailable at run time.
 func TryAEStreamCloseRecord(ref AEStreamRef) (int32, error) {
-	if _aEStreamCloseRecordSymbol == 0 {
+	if _aEStreamCloseRecord == nil {
 		return 0, symbolCallError("AEStreamCloseRecord", "10.0", _aEStreamCloseRecordErr)
 	}
-	_r1 := appleffi.Call1(_aEStreamCloseRecordSymbol, uintptr(ref))
-	return int32(_r1), nil
+	return _aEStreamCloseRecord(ref), nil
 }
 
 // AEStreamCloseRecord marks the end of a record in an [AEStreamRef].
@@ -2144,17 +2139,16 @@ func AEStreamCloseRecord(ref AEStreamRef) int32 {
 	return result
 }
 
-var _aEStreamCreateEventSymbol uintptr
+var _aEStreamCreateEvent func(clazz AEEventClass, id AEEventID, targetType DescType, targetData unsafe.Pointer, targetLength int, returnID int16, transactionID int32) AEStreamRef
 var _aEStreamCreateEventErr error
 
 // TryAEStreamCreateEvent is like [AEStreamCreateEvent] but returns an error
 // instead of panicking if AEStreamCreateEvent is unavailable at run time.
 func TryAEStreamCreateEvent(clazz AEEventClass, id AEEventID, targetType DescType, targetData unsafe.Pointer, targetLength int, returnID int16, transactionID int32) (AEStreamRef, error) {
-	if _aEStreamCreateEventSymbol == 0 {
+	if _aEStreamCreateEvent == nil {
 		return *new(AEStreamRef), symbolCallError("AEStreamCreateEvent", "10.0", _aEStreamCreateEventErr)
 	}
-	_r1 := appleffi.Call7(_aEStreamCreateEventSymbol, uintptr(clazz), uintptr(id), uintptr(targetType), uintptr(targetData), uintptr(targetLength), uintptr(returnID), uintptr(transactionID))
-	return AEStreamRef(_r1), nil
+	return _aEStreamCreateEvent(clazz, id, targetType, targetData, targetLength, returnID, transactionID), nil
 }
 
 // AEStreamCreateEvent creates a new Apple event and opens a stream for writing data to it.
@@ -2173,17 +2167,16 @@ func AEStreamCreateEvent(clazz AEEventClass, id AEEventID, targetType DescType, 
 	return result
 }
 
-var _aEStreamOpenSymbol uintptr
+var _aEStreamOpen func() AEStreamRef
 var _aEStreamOpenErr error
 
 // TryAEStreamOpen is like [AEStreamOpen] but returns an error
 // instead of panicking if AEStreamOpen is unavailable at run time.
 func TryAEStreamOpen() (AEStreamRef, error) {
-	if _aEStreamOpenSymbol == 0 {
+	if _aEStreamOpen == nil {
 		return *new(AEStreamRef), symbolCallError("AEStreamOpen", "10.0", _aEStreamOpenErr)
 	}
-	_r1 := appleffi.Call0(_aEStreamOpenSymbol)
-	return AEStreamRef(_r1), nil
+	return _aEStreamOpen(), nil
 }
 
 // AEStreamOpen opens a new [AEStreamRef] for use in building a descriptor.
@@ -2202,17 +2195,16 @@ func AEStreamOpen() AEStreamRef {
 	return result
 }
 
-var _aEStreamOpenDescSymbol uintptr
+var _aEStreamOpenDesc func(ref AEStreamRef, newType DescType) int32
 var _aEStreamOpenDescErr error
 
 // TryAEStreamOpenDesc is like [AEStreamOpenDesc] but returns an error
 // instead of panicking if AEStreamOpenDesc is unavailable at run time.
 func TryAEStreamOpenDesc(ref AEStreamRef, newType DescType) (int32, error) {
-	if _aEStreamOpenDescSymbol == 0 {
+	if _aEStreamOpenDesc == nil {
 		return 0, symbolCallError("AEStreamOpenDesc", "10.0", _aEStreamOpenDescErr)
 	}
-	_r1 := appleffi.Call2(_aEStreamOpenDescSymbol, uintptr(ref), uintptr(newType))
-	return int32(_r1), nil
+	return _aEStreamOpenDesc(ref, newType), nil
 }
 
 // AEStreamOpenDesc marks the beginning of a descriptor in an [AEStreamRef].
@@ -2231,17 +2223,16 @@ func AEStreamOpenDesc(ref AEStreamRef, newType DescType) int32 {
 	return result
 }
 
-var _aEStreamOpenEventSymbol uintptr
+var _aEStreamOpenEvent func(event *AEDesc) AEStreamRef
 var _aEStreamOpenEventErr error
 
 // TryAEStreamOpenEvent is like [AEStreamOpenEvent] but returns an error
 // instead of panicking if AEStreamOpenEvent is unavailable at run time.
 func TryAEStreamOpenEvent(event *AEDesc) (AEStreamRef, error) {
-	if _aEStreamOpenEventSymbol == 0 {
+	if _aEStreamOpenEvent == nil {
 		return *new(AEStreamRef), symbolCallError("AEStreamOpenEvent", "10.0", _aEStreamOpenEventErr)
 	}
-	_r1 := appleffi.Call1(_aEStreamOpenEventSymbol, uintptr(unsafe.Pointer(event)))
-	return AEStreamRef(_r1), nil
+	return _aEStreamOpenEvent(event), nil
 }
 
 // AEStreamOpenEvent opens a stream for an existing Apple event.
@@ -2260,17 +2251,16 @@ func AEStreamOpenEvent(event *AEDesc) AEStreamRef {
 	return result
 }
 
-var _aEStreamOpenKeyDescSymbol uintptr
+var _aEStreamOpenKeyDesc func(ref AEStreamRef, key AEKeyword, newType DescType) int32
 var _aEStreamOpenKeyDescErr error
 
 // TryAEStreamOpenKeyDesc is like [AEStreamOpenKeyDesc] but returns an error
 // instead of panicking if AEStreamOpenKeyDesc is unavailable at run time.
 func TryAEStreamOpenKeyDesc(ref AEStreamRef, key AEKeyword, newType DescType) (int32, error) {
-	if _aEStreamOpenKeyDescSymbol == 0 {
+	if _aEStreamOpenKeyDesc == nil {
 		return 0, symbolCallError("AEStreamOpenKeyDesc", "10.0", _aEStreamOpenKeyDescErr)
 	}
-	_r1 := appleffi.Call3(_aEStreamOpenKeyDescSymbol, uintptr(ref), uintptr(key), uintptr(newType))
-	return int32(_r1), nil
+	return _aEStreamOpenKeyDesc(ref, key, newType), nil
 }
 
 // AEStreamOpenKeyDesc marks the beginning of a key descriptor in an [AEStreamRef].
@@ -2289,17 +2279,16 @@ func AEStreamOpenKeyDesc(ref AEStreamRef, key AEKeyword, newType DescType) int32
 	return result
 }
 
-var _aEStreamOpenListSymbol uintptr
+var _aEStreamOpenList func(ref AEStreamRef) int32
 var _aEStreamOpenListErr error
 
 // TryAEStreamOpenList is like [AEStreamOpenList] but returns an error
 // instead of panicking if AEStreamOpenList is unavailable at run time.
 func TryAEStreamOpenList(ref AEStreamRef) (int32, error) {
-	if _aEStreamOpenListSymbol == 0 {
+	if _aEStreamOpenList == nil {
 		return 0, symbolCallError("AEStreamOpenList", "10.0", _aEStreamOpenListErr)
 	}
-	_r1 := appleffi.Call1(_aEStreamOpenListSymbol, uintptr(ref))
-	return int32(_r1), nil
+	return _aEStreamOpenList(ref), nil
 }
 
 // AEStreamOpenList marks the beginning of a descriptor list in an [AEStreamRef].
@@ -2318,17 +2307,16 @@ func AEStreamOpenList(ref AEStreamRef) int32 {
 	return result
 }
 
-var _aEStreamOpenRecordSymbol uintptr
+var _aEStreamOpenRecord func(ref AEStreamRef, newType DescType) int32
 var _aEStreamOpenRecordErr error
 
 // TryAEStreamOpenRecord is like [AEStreamOpenRecord] but returns an error
 // instead of panicking if AEStreamOpenRecord is unavailable at run time.
 func TryAEStreamOpenRecord(ref AEStreamRef, newType DescType) (int32, error) {
-	if _aEStreamOpenRecordSymbol == 0 {
+	if _aEStreamOpenRecord == nil {
 		return 0, symbolCallError("AEStreamOpenRecord", "10.0", _aEStreamOpenRecordErr)
 	}
-	_r1 := appleffi.Call2(_aEStreamOpenRecordSymbol, uintptr(ref), uintptr(newType))
-	return int32(_r1), nil
+	return _aEStreamOpenRecord(ref, newType), nil
 }
 
 // AEStreamOpenRecord marks the beginning of an Apple event record in an [AEStreamRef].
@@ -2347,17 +2335,16 @@ func AEStreamOpenRecord(ref AEStreamRef, newType DescType) int32 {
 	return result
 }
 
-var _aEStreamOptionalParamSymbol uintptr
+var _aEStreamOptionalParam func(ref AEStreamRef, key AEKeyword) int32
 var _aEStreamOptionalParamErr error
 
 // TryAEStreamOptionalParam is like [AEStreamOptionalParam] but returns an error
 // instead of panicking if AEStreamOptionalParam is unavailable at run time.
 func TryAEStreamOptionalParam(ref AEStreamRef, key AEKeyword) (int32, error) {
-	if _aEStreamOptionalParamSymbol == 0 {
+	if _aEStreamOptionalParam == nil {
 		return 0, symbolCallError("AEStreamOptionalParam", "10.0", _aEStreamOptionalParamErr)
 	}
-	_r1 := appleffi.Call2(_aEStreamOptionalParamSymbol, uintptr(ref), uintptr(key))
-	return int32(_r1), nil
+	return _aEStreamOptionalParam(ref, key), nil
 }
 
 // AEStreamOptionalParam designates a parameter in an Apple event as optional.
@@ -2376,17 +2363,16 @@ func AEStreamOptionalParam(ref AEStreamRef, key AEKeyword) int32 {
 	return result
 }
 
-var _aEStreamSetRecordTypeSymbol uintptr
+var _aEStreamSetRecordType func(ref AEStreamRef, newType DescType) int32
 var _aEStreamSetRecordTypeErr error
 
 // TryAEStreamSetRecordType is like [AEStreamSetRecordType] but returns an error
 // instead of panicking if AEStreamSetRecordType is unavailable at run time.
 func TryAEStreamSetRecordType(ref AEStreamRef, newType DescType) (int32, error) {
-	if _aEStreamSetRecordTypeSymbol == 0 {
+	if _aEStreamSetRecordType == nil {
 		return 0, symbolCallError("AEStreamSetRecordType", "10.0", _aEStreamSetRecordTypeErr)
 	}
-	_r1 := appleffi.Call2(_aEStreamSetRecordTypeSymbol, uintptr(ref), uintptr(newType))
-	return int32(_r1), nil
+	return _aEStreamSetRecordType(ref, newType), nil
 }
 
 // AEStreamSetRecordType sets the type of the most recently created record in an [AEStreamRef].
@@ -2405,17 +2391,16 @@ func AEStreamSetRecordType(ref AEStreamRef, newType DescType) int32 {
 	return result
 }
 
-var _aEStreamWriteAEDescSymbol uintptr
+var _aEStreamWriteAEDesc func(ref AEStreamRef, desc *AEDesc) int32
 var _aEStreamWriteAEDescErr error
 
 // TryAEStreamWriteAEDesc is like [AEStreamWriteAEDesc] but returns an error
 // instead of panicking if AEStreamWriteAEDesc is unavailable at run time.
-func TryAEStreamWriteAEDesc(ref AEStreamRef, desc unsafe.Pointer) (int32, error) {
-	if _aEStreamWriteAEDescSymbol == 0 {
+func TryAEStreamWriteAEDesc(ref AEStreamRef, desc *AEDesc) (int32, error) {
+	if _aEStreamWriteAEDesc == nil {
 		return 0, symbolCallError("AEStreamWriteAEDesc", "10.0", _aEStreamWriteAEDescErr)
 	}
-	_r1 := appleffi.Call2(_aEStreamWriteAEDescSymbol, uintptr(ref), uintptr(desc))
-	return int32(_r1), nil
+	return _aEStreamWriteAEDesc(ref, desc), nil
 }
 
 // AEStreamWriteAEDesc copies an existing descriptor into an [AEStreamRef].
@@ -2426,7 +2411,7 @@ func TryAEStreamWriteAEDesc(ref AEStreamRef, desc unsafe.Pointer) (int32, error)
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448487-aestreamwriteaedesc
-func AEStreamWriteAEDesc(ref AEStreamRef, desc unsafe.Pointer) int32 {
+func AEStreamWriteAEDesc(ref AEStreamRef, desc *AEDesc) int32 {
 	result, callErr := TryAEStreamWriteAEDesc(ref, desc)
 	if callErr != nil {
 		panic(callErr)
@@ -2434,17 +2419,16 @@ func AEStreamWriteAEDesc(ref AEStreamRef, desc unsafe.Pointer) int32 {
 	return result
 }
 
-var _aEStreamWriteDataSymbol uintptr
+var _aEStreamWriteData func(ref AEStreamRef, data unsafe.Pointer, length int) int32
 var _aEStreamWriteDataErr error
 
 // TryAEStreamWriteData is like [AEStreamWriteData] but returns an error
 // instead of panicking if AEStreamWriteData is unavailable at run time.
 func TryAEStreamWriteData(ref AEStreamRef, data unsafe.Pointer, length int) (int32, error) {
-	if _aEStreamWriteDataSymbol == 0 {
+	if _aEStreamWriteData == nil {
 		return 0, symbolCallError("AEStreamWriteData", "10.0", _aEStreamWriteDataErr)
 	}
-	_r1 := appleffi.Call3(_aEStreamWriteDataSymbol, uintptr(ref), uintptr(data), uintptr(length))
-	return int32(_r1), nil
+	return _aEStreamWriteData(ref, data, length), nil
 }
 
 // AEStreamWriteData appends data to the current descriptor in an [AEStreamRef].
@@ -2463,17 +2447,16 @@ func AEStreamWriteData(ref AEStreamRef, data unsafe.Pointer, length int) int32 {
 	return result
 }
 
-var _aEStreamWriteDescSymbol uintptr
+var _aEStreamWriteDesc func(ref AEStreamRef, newType DescType, data unsafe.Pointer, length int) int32
 var _aEStreamWriteDescErr error
 
 // TryAEStreamWriteDesc is like [AEStreamWriteDesc] but returns an error
 // instead of panicking if AEStreamWriteDesc is unavailable at run time.
 func TryAEStreamWriteDesc(ref AEStreamRef, newType DescType, data unsafe.Pointer, length int) (int32, error) {
-	if _aEStreamWriteDescSymbol == 0 {
+	if _aEStreamWriteDesc == nil {
 		return 0, symbolCallError("AEStreamWriteDesc", "10.0", _aEStreamWriteDescErr)
 	}
-	_r1 := appleffi.Call4(_aEStreamWriteDescSymbol, uintptr(ref), uintptr(newType), uintptr(data), uintptr(length))
-	return int32(_r1), nil
+	return _aEStreamWriteDesc(ref, newType, data, length), nil
 }
 
 // AEStreamWriteDesc appends the data for a complete descriptor to an [AEStreamRef].
@@ -2492,17 +2475,16 @@ func AEStreamWriteDesc(ref AEStreamRef, newType DescType, data unsafe.Pointer, l
 	return result
 }
 
-var _aEStreamWriteKeySymbol uintptr
+var _aEStreamWriteKey func(ref AEStreamRef, key AEKeyword) int32
 var _aEStreamWriteKeyErr error
 
 // TryAEStreamWriteKey is like [AEStreamWriteKey] but returns an error
 // instead of panicking if AEStreamWriteKey is unavailable at run time.
 func TryAEStreamWriteKey(ref AEStreamRef, key AEKeyword) (int32, error) {
-	if _aEStreamWriteKeySymbol == 0 {
+	if _aEStreamWriteKey == nil {
 		return 0, symbolCallError("AEStreamWriteKey", "10.0", _aEStreamWriteKeyErr)
 	}
-	_r1 := appleffi.Call2(_aEStreamWriteKeySymbol, uintptr(ref), uintptr(key))
-	return int32(_r1), nil
+	return _aEStreamWriteKey(ref, key), nil
 }
 
 // AEStreamWriteKey marks the beginning of a keyword/descriptor pair for a descriptor in an [AEStreamRef].
@@ -2521,17 +2503,16 @@ func AEStreamWriteKey(ref AEStreamRef, key AEKeyword) int32 {
 	return result
 }
 
-var _aEStreamWriteKeyDescSymbol uintptr
+var _aEStreamWriteKeyDesc func(ref AEStreamRef, key AEKeyword, newType DescType, data unsafe.Pointer, length int) int32
 var _aEStreamWriteKeyDescErr error
 
 // TryAEStreamWriteKeyDesc is like [AEStreamWriteKeyDesc] but returns an error
 // instead of panicking if AEStreamWriteKeyDesc is unavailable at run time.
 func TryAEStreamWriteKeyDesc(ref AEStreamRef, key AEKeyword, newType DescType, data unsafe.Pointer, length int) (int32, error) {
-	if _aEStreamWriteKeyDescSymbol == 0 {
+	if _aEStreamWriteKeyDesc == nil {
 		return 0, symbolCallError("AEStreamWriteKeyDesc", "10.0", _aEStreamWriteKeyDescErr)
 	}
-	_r1 := appleffi.Call5(_aEStreamWriteKeyDescSymbol, uintptr(ref), uintptr(key), uintptr(newType), uintptr(data), uintptr(length))
-	return int32(_r1), nil
+	return _aEStreamWriteKeyDesc(ref, key, newType, data, length), nil
 }
 
 // AEStreamWriteKeyDesc writes a complete keyword/descriptor pair to an [AEStreamRef].
@@ -2555,11 +2536,11 @@ var _aEUnflattenDescErr error
 
 // TryAEUnflattenDesc is like [AEUnflattenDesc] but returns an error
 // instead of panicking if AEUnflattenDesc is unavailable at run time.
-func TryAEUnflattenDesc(buffer unsafe.Pointer, result unsafe.Pointer) (int32, error) {
+func TryAEUnflattenDesc(buffer unsafe.Pointer, result *AEDesc) (int32, error) {
 	if _aEUnflattenDescSymbol == 0 {
 		return 0, symbolCallError("AEUnflattenDesc", "10.0", _aEUnflattenDescErr)
 	}
-	_r1 := appleffi.Call2(_aEUnflattenDescSymbol, uintptr(buffer), uintptr(result))
+	_r1 := appleffi.Call2(_aEUnflattenDescSymbol, uintptr(buffer), uintptr(unsafe.Pointer(result)))
 	return int32(_r1), nil
 }
 
@@ -2573,7 +2554,7 @@ func TryAEUnflattenDesc(buffer unsafe.Pointer, result unsafe.Pointer) (int32, er
 // Deprecated: Deprecated since macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448997-aeunflattendesc
-func AEUnflattenDesc(buffer unsafe.Pointer, result unsafe.Pointer) int32 {
+func AEUnflattenDesc(buffer unsafe.Pointer, result *AEDesc) int32 {
 	result0, callErr := TryAEUnflattenDesc(buffer, result)
 	if callErr != nil {
 		panic(callErr)
@@ -2586,11 +2567,11 @@ var _aEUnflattenDescFromBytesErr error
 
 // TryAEUnflattenDescFromBytes is like [AEUnflattenDescFromBytes] but returns an error
 // instead of panicking if AEUnflattenDescFromBytes is unavailable at run time.
-func TryAEUnflattenDescFromBytes(buffer unsafe.Pointer, bufferLen unsafe.Pointer, result unsafe.Pointer) (int32, error) {
+func TryAEUnflattenDescFromBytes(buffer unsafe.Pointer, bufferLen uintptr, result *AEDesc) (int32, error) {
 	if _aEUnflattenDescFromBytesSymbol == 0 {
 		return 0, symbolCallError("AEUnflattenDescFromBytes", "11.0", _aEUnflattenDescFromBytesErr)
 	}
-	_r1 := appleffi.Call3(_aEUnflattenDescFromBytesSymbol, uintptr(buffer), uintptr(bufferLen), uintptr(result))
+	_r1 := appleffi.Call3(_aEUnflattenDescFromBytesSymbol, uintptr(buffer), bufferLen, uintptr(unsafe.Pointer(result)))
 	return int32(_r1), nil
 }
 
@@ -2602,7 +2583,7 @@ func TryAEUnflattenDescFromBytes(buffer unsafe.Pointer, bufferLen unsafe.Pointer
 // Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/3553279-aeunflattendescfrombytes
-func AEUnflattenDescFromBytes(buffer unsafe.Pointer, bufferLen unsafe.Pointer, result unsafe.Pointer) int32 {
+func AEUnflattenDescFromBytes(buffer unsafe.Pointer, bufferLen uintptr, result *AEDesc) int32 {
 	result0, callErr := TryAEUnflattenDescFromBytes(buffer, bufferLen, result)
 	if callErr != nil {
 		panic(callErr)
@@ -2610,17 +2591,16 @@ func AEUnflattenDescFromBytes(buffer unsafe.Pointer, bufferLen unsafe.Pointer, r
 	return result0
 }
 
-var _absoluteDeltaToDurationSymbol uintptr
+var _absoluteDeltaToDuration func(leftAbsoluteTime uint64, rightAbsoluteTime uint64) int32
 var _absoluteDeltaToDurationErr error
 
 // TryAbsoluteDeltaToDuration is like [AbsoluteDeltaToDuration] but returns an error
 // instead of panicking if AbsoluteDeltaToDuration is unavailable at run time.
 func TryAbsoluteDeltaToDuration(leftAbsoluteTime uint64, rightAbsoluteTime uint64) (int32, error) {
-	if _absoluteDeltaToDurationSymbol == 0 {
+	if _absoluteDeltaToDuration == nil {
 		return 0, symbolCallError("AbsoluteDeltaToDuration", "10.0", _absoluteDeltaToDurationErr)
 	}
-	_r1 := appleffi.Call2(_absoluteDeltaToDurationSymbol, uintptr(leftAbsoluteTime), uintptr(rightAbsoluteTime))
-	return int32(_r1), nil
+	return _absoluteDeltaToDuration(leftAbsoluteTime, rightAbsoluteTime), nil
 }
 
 // AbsoluteDeltaToDuration.
@@ -2641,17 +2621,16 @@ func AbsoluteDeltaToDuration(leftAbsoluteTime uint64, rightAbsoluteTime uint64) 
 	return result
 }
 
-var _absoluteDeltaToNanosecondsSymbol uintptr
+var _absoluteDeltaToNanoseconds func(leftAbsoluteTime uint64, rightAbsoluteTime uint64) uint64
 var _absoluteDeltaToNanosecondsErr error
 
 // TryAbsoluteDeltaToNanoseconds is like [AbsoluteDeltaToNanoseconds] but returns an error
 // instead of panicking if AbsoluteDeltaToNanoseconds is unavailable at run time.
 func TryAbsoluteDeltaToNanoseconds(leftAbsoluteTime uint64, rightAbsoluteTime uint64) (uint64, error) {
-	if _absoluteDeltaToNanosecondsSymbol == 0 {
+	if _absoluteDeltaToNanoseconds == nil {
 		return 0, symbolCallError("AbsoluteDeltaToNanoseconds", "10.0", _absoluteDeltaToNanosecondsErr)
 	}
-	_r1 := appleffi.Call2(_absoluteDeltaToNanosecondsSymbol, uintptr(leftAbsoluteTime), uintptr(rightAbsoluteTime))
-	return uint64(_r1), nil
+	return _absoluteDeltaToNanoseconds(leftAbsoluteTime, rightAbsoluteTime), nil
 }
 
 // AbsoluteDeltaToNanoseconds.
@@ -2672,17 +2651,16 @@ func AbsoluteDeltaToNanoseconds(leftAbsoluteTime uint64, rightAbsoluteTime uint6
 	return result
 }
 
-var _absoluteToDurationSymbol uintptr
+var _absoluteToDuration func(absoluteTime uint64) int32
 var _absoluteToDurationErr error
 
 // TryAbsoluteToDuration is like [AbsoluteToDuration] but returns an error
 // instead of panicking if AbsoluteToDuration is unavailable at run time.
 func TryAbsoluteToDuration(absoluteTime uint64) (int32, error) {
-	if _absoluteToDurationSymbol == 0 {
+	if _absoluteToDuration == nil {
 		return 0, symbolCallError("AbsoluteToDuration", "10.0", _absoluteToDurationErr)
 	}
-	_r1 := appleffi.Call1(_absoluteToDurationSymbol, uintptr(absoluteTime))
-	return int32(_r1), nil
+	return _absoluteToDuration(absoluteTime), nil
 }
 
 // AbsoluteToDuration.
@@ -2703,17 +2681,16 @@ func AbsoluteToDuration(absoluteTime uint64) int32 {
 	return result
 }
 
-var _absoluteToNanosecondsSymbol uintptr
+var _absoluteToNanoseconds func(absoluteTime uint64) uint64
 var _absoluteToNanosecondsErr error
 
 // TryAbsoluteToNanoseconds is like [AbsoluteToNanoseconds] but returns an error
 // instead of panicking if AbsoluteToNanoseconds is unavailable at run time.
 func TryAbsoluteToNanoseconds(absoluteTime uint64) (uint64, error) {
-	if _absoluteToNanosecondsSymbol == 0 {
+	if _absoluteToNanoseconds == nil {
 		return 0, symbolCallError("AbsoluteToNanoseconds", "10.0", _absoluteToNanosecondsErr)
 	}
-	_r1 := appleffi.Call1(_absoluteToNanosecondsSymbol, uintptr(absoluteTime))
-	return uint64(_r1), nil
+	return _absoluteToNanoseconds(absoluteTime), nil
 }
 
 // AbsoluteToNanoseconds.
@@ -2734,17 +2711,16 @@ func AbsoluteToNanoseconds(absoluteTime uint64) uint64 {
 	return result
 }
 
-var _acquireIconRefSymbol uintptr
+var _acquireIconRef func(theIconRef IconRef) int16
 var _acquireIconRefErr error
 
 // TryAcquireIconRef is like [AcquireIconRef] but returns an error
 // instead of panicking if AcquireIconRef is unavailable at run time.
 func TryAcquireIconRef(theIconRef IconRef) (int16, error) {
-	if _acquireIconRefSymbol == 0 {
+	if _acquireIconRef == nil {
 		return 0, symbolCallError("AcquireIconRef", "10.0", _acquireIconRefErr)
 	}
-	_r1 := appleffi.Call1(_acquireIconRefSymbol, uintptr(theIconRef))
-	return int16(_r1), nil
+	return _acquireIconRef(theIconRef), nil
 }
 
 // AcquireIconRef.
@@ -2765,17 +2741,16 @@ func AcquireIconRef(theIconRef IconRef) int16 {
 	return result
 }
 
-var _addAbsoluteToAbsoluteSymbol uintptr
+var _addAbsoluteToAbsolute func(absoluteTime1 uint64, absoluteTime2 uint64) uint64
 var _addAbsoluteToAbsoluteErr error
 
 // TryAddAbsoluteToAbsolute is like [AddAbsoluteToAbsolute] but returns an error
 // instead of panicking if AddAbsoluteToAbsolute is unavailable at run time.
 func TryAddAbsoluteToAbsolute(absoluteTime1 uint64, absoluteTime2 uint64) (uint64, error) {
-	if _addAbsoluteToAbsoluteSymbol == 0 {
+	if _addAbsoluteToAbsolute == nil {
 		return 0, symbolCallError("AddAbsoluteToAbsolute", "10.0", _addAbsoluteToAbsoluteErr)
 	}
-	_r1 := appleffi.Call2(_addAbsoluteToAbsoluteSymbol, uintptr(absoluteTime1), uintptr(absoluteTime2))
-	return uint64(_r1), nil
+	return _addAbsoluteToAbsolute(absoluteTime1, absoluteTime2), nil
 }
 
 // AddAbsoluteToAbsolute.
@@ -2950,17 +2925,16 @@ func AddCollectionItemHdl(aCollection Collection, tag CollectionTag, id int32, i
 	return result
 }
 
-var _addDurationToAbsoluteSymbol uintptr
+var _addDurationToAbsolute func(duration int32, absoluteTime uint64) uint64
 var _addDurationToAbsoluteErr error
 
 // TryAddDurationToAbsolute is like [AddDurationToAbsolute] but returns an error
 // instead of panicking if AddDurationToAbsolute is unavailable at run time.
 func TryAddDurationToAbsolute(duration int32, absoluteTime uint64) (uint64, error) {
-	if _addDurationToAbsoluteSymbol == 0 {
+	if _addDurationToAbsolute == nil {
 		return 0, symbolCallError("AddDurationToAbsolute", "10.0", _addDurationToAbsoluteErr)
 	}
-	_r1 := appleffi.Call2(_addDurationToAbsoluteSymbol, uintptr(duration), uintptr(absoluteTime))
-	return uint64(_r1), nil
+	return _addDurationToAbsolute(duration, absoluteTime), nil
 }
 
 // AddDurationToAbsolute.
@@ -3012,17 +2986,16 @@ func AddFolderDescriptor(foldType FolderType, flags FolderDescFlags, foldClass F
 	return result
 }
 
-var _addNanosecondsToAbsoluteSymbol uintptr
+var _addNanosecondsToAbsolute func(nanoseconds uint64, absoluteTime uint64) uint64
 var _addNanosecondsToAbsoluteErr error
 
 // TryAddNanosecondsToAbsolute is like [AddNanosecondsToAbsolute] but returns an error
 // instead of panicking if AddNanosecondsToAbsolute is unavailable at run time.
 func TryAddNanosecondsToAbsolute(nanoseconds uint64, absoluteTime uint64) (uint64, error) {
-	if _addNanosecondsToAbsoluteSymbol == 0 {
+	if _addNanosecondsToAbsolute == nil {
 		return 0, symbolCallError("AddNanosecondsToAbsolute", "10.0", _addNanosecondsToAbsoluteErr)
 	}
-	_r1 := appleffi.Call2(_addNanosecondsToAbsoluteSymbol, uintptr(nanoseconds), uintptr(absoluteTime))
-	return uint64(_r1), nil
+	return _addNanosecondsToAbsolute(nanoseconds, absoluteTime), nil
 }
 
 // AddNanosecondsToAbsolute.
@@ -3628,11 +3601,11 @@ var _cSBackupIsItemExcludedErr error
 
 // TryCSBackupIsItemExcluded is like [CSBackupIsItemExcluded] but returns an error
 // instead of panicking if CSBackupIsItemExcluded is unavailable at run time.
-func TryCSBackupIsItemExcluded(item corefoundation.CFURLRef, excludeByPath unsafe.Pointer) (bool, error) {
+func TryCSBackupIsItemExcluded(item corefoundation.CFURLRef, excludeByPath *bool) (bool, error) {
 	if _cSBackupIsItemExcludedSymbol == 0 {
 		return false, symbolCallError("CSBackupIsItemExcluded", "10.5", _cSBackupIsItemExcludedErr)
 	}
-	_r1 := appleffi.Call2(_cSBackupIsItemExcludedSymbol, uintptr(item), uintptr(excludeByPath))
+	_r1 := appleffi.Call2(_cSBackupIsItemExcludedSymbol, uintptr(item), uintptr(unsafe.Pointer(excludeByPath)))
 	return byte(_r1) != 0, nil
 }
 
@@ -3644,7 +3617,7 @@ func TryCSBackupIsItemExcluded(item corefoundation.CFURLRef, excludeByPath unsaf
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/coreservices/1443602-csbackupisitemexcluded
-func CSBackupIsItemExcluded(item corefoundation.CFURLRef, excludeByPath unsafe.Pointer) bool {
+func CSBackupIsItemExcluded(item corefoundation.CFURLRef, excludeByPath *bool) bool {
 	result, callErr := TryCSBackupIsItemExcluded(item, excludeByPath)
 	if callErr != nil {
 		panic(callErr)
@@ -3657,11 +3630,11 @@ var _cSBackupSetItemExcludedErr error
 
 // TryCSBackupSetItemExcluded is like [CSBackupSetItemExcluded] but returns an error
 // instead of panicking if CSBackupSetItemExcluded is unavailable at run time.
-func TryCSBackupSetItemExcluded(item corefoundation.CFURLRef, exclude unsafe.Pointer, excludeByPath unsafe.Pointer) (int32, error) {
+func TryCSBackupSetItemExcluded(item corefoundation.CFURLRef, exclude bool, excludeByPath bool) (int32, error) {
 	if _cSBackupSetItemExcludedSymbol == 0 {
 		return 0, symbolCallError("CSBackupSetItemExcluded", "10.5", _cSBackupSetItemExcludedErr)
 	}
-	_r1 := appleffi.Call3(_cSBackupSetItemExcludedSymbol, uintptr(item), uintptr(exclude), uintptr(excludeByPath))
+	_r1 := appleffi.Call3(_cSBackupSetItemExcludedSymbol, uintptr(item), ffiBoolToUintptr(exclude), ffiBoolToUintptr(excludeByPath))
 	return int32(_r1), nil
 }
 
@@ -3673,7 +3646,7 @@ func TryCSBackupSetItemExcluded(item corefoundation.CFURLRef, exclude unsafe.Poi
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445043-csbackupsetitemexcluded
-func CSBackupSetItemExcluded(item corefoundation.CFURLRef, exclude unsafe.Pointer, excludeByPath unsafe.Pointer) int32 {
+func CSBackupSetItemExcluded(item corefoundation.CFURLRef, exclude bool, excludeByPath bool) int32 {
 	result, callErr := TryCSBackupSetItemExcluded(item, exclude, excludeByPath)
 	if callErr != nil {
 		panic(callErr)
@@ -3857,16 +3830,17 @@ func CSGetComponentsThreadMode() CSComponentsThreadMode {
 	return result
 }
 
-var _cSGetDefaultIdentityAuthority func() CSIdentityAuthorityRef
+var _cSGetDefaultIdentityAuthoritySymbol uintptr
 var _cSGetDefaultIdentityAuthorityErr error
 
 // TryCSGetDefaultIdentityAuthority is like [CSGetDefaultIdentityAuthority] but returns an error
 // instead of panicking if CSGetDefaultIdentityAuthority is unavailable at run time.
 func TryCSGetDefaultIdentityAuthority() (CSIdentityAuthorityRef, error) {
-	if _cSGetDefaultIdentityAuthority == nil {
+	if _cSGetDefaultIdentityAuthoritySymbol == 0 {
 		return *new(CSIdentityAuthorityRef), symbolCallError("CSGetDefaultIdentityAuthority", "10.5", _cSGetDefaultIdentityAuthorityErr)
 	}
-	return _cSGetDefaultIdentityAuthority(), nil
+	_r1 := appleffi.Call0(_cSGetDefaultIdentityAuthoritySymbol)
+	return CSIdentityAuthorityRef(_r1), nil
 }
 
 // CSGetDefaultIdentityAuthority.
@@ -3885,16 +3859,17 @@ func CSGetDefaultIdentityAuthority() CSIdentityAuthorityRef {
 	return result
 }
 
-var _cSGetLocalIdentityAuthority func() CSIdentityAuthorityRef
+var _cSGetLocalIdentityAuthoritySymbol uintptr
 var _cSGetLocalIdentityAuthorityErr error
 
 // TryCSGetLocalIdentityAuthority is like [CSGetLocalIdentityAuthority] but returns an error
 // instead of panicking if CSGetLocalIdentityAuthority is unavailable at run time.
 func TryCSGetLocalIdentityAuthority() (CSIdentityAuthorityRef, error) {
-	if _cSGetLocalIdentityAuthority == nil {
+	if _cSGetLocalIdentityAuthoritySymbol == 0 {
 		return *new(CSIdentityAuthorityRef), symbolCallError("CSGetLocalIdentityAuthority", "10.5", _cSGetLocalIdentityAuthorityErr)
 	}
-	return _cSGetLocalIdentityAuthority(), nil
+	_r1 := appleffi.Call0(_cSGetLocalIdentityAuthoritySymbol)
+	return CSIdentityAuthorityRef(_r1), nil
 }
 
 // CSGetLocalIdentityAuthority.
@@ -3913,16 +3888,17 @@ func CSGetLocalIdentityAuthority() CSIdentityAuthorityRef {
 	return result
 }
 
-var _cSGetManagedIdentityAuthority func() CSIdentityAuthorityRef
+var _cSGetManagedIdentityAuthoritySymbol uintptr
 var _cSGetManagedIdentityAuthorityErr error
 
 // TryCSGetManagedIdentityAuthority is like [CSGetManagedIdentityAuthority] but returns an error
 // instead of panicking if CSGetManagedIdentityAuthority is unavailable at run time.
 func TryCSGetManagedIdentityAuthority() (CSIdentityAuthorityRef, error) {
-	if _cSGetManagedIdentityAuthority == nil {
+	if _cSGetManagedIdentityAuthoritySymbol == 0 {
 		return *new(CSIdentityAuthorityRef), symbolCallError("CSGetManagedIdentityAuthority", "10.5", _cSGetManagedIdentityAuthorityErr)
 	}
-	return _cSGetManagedIdentityAuthority(), nil
+	_r1 := appleffi.Call0(_cSGetManagedIdentityAuthoritySymbol)
+	return CSIdentityAuthorityRef(_r1), nil
 }
 
 // CSGetManagedIdentityAuthority.
@@ -3941,16 +3917,16 @@ func CSGetManagedIdentityAuthority() CSIdentityAuthorityRef {
 	return result
 }
 
-var _cSIdentityAddAlias func(identity CSIdentityRef, alias corefoundation.CFStringRef)
+var _cSIdentityAddAliasSymbol uintptr
 var _cSIdentityAddAliasErr error
 
 // TryCSIdentityAddAlias is like [CSIdentityAddAlias] but returns an error
 // instead of panicking if CSIdentityAddAlias is unavailable at run time.
 func TryCSIdentityAddAlias(identity CSIdentityRef, alias corefoundation.CFStringRef) error {
-	if _cSIdentityAddAlias == nil {
+	if _cSIdentityAddAliasSymbol == 0 {
 		return symbolCallError("CSIdentityAddAlias", "10.5", _cSIdentityAddAliasErr)
 	}
-	_cSIdentityAddAlias(identity, alias)
+	appleffi.Call2(_cSIdentityAddAliasSymbol, uintptr(identity), uintptr(alias))
 	return nil
 }
 
@@ -3968,16 +3944,16 @@ func CSIdentityAddAlias(identity CSIdentityRef, alias corefoundation.CFStringRef
 	}
 }
 
-var _cSIdentityAddMember func(group CSIdentityRef, member CSIdentityRef)
+var _cSIdentityAddMemberSymbol uintptr
 var _cSIdentityAddMemberErr error
 
 // TryCSIdentityAddMember is like [CSIdentityAddMember] but returns an error
 // instead of panicking if CSIdentityAddMember is unavailable at run time.
 func TryCSIdentityAddMember(group CSIdentityRef, member CSIdentityRef) error {
-	if _cSIdentityAddMember == nil {
+	if _cSIdentityAddMemberSymbol == 0 {
 		return symbolCallError("CSIdentityAddMember", "10.5", _cSIdentityAddMemberErr)
 	}
-	_cSIdentityAddMember(group, member)
+	appleffi.Call2(_cSIdentityAddMemberSymbol, uintptr(group), uintptr(member))
 	return nil
 }
 
@@ -3995,16 +3971,17 @@ func CSIdentityAddMember(group CSIdentityRef, member CSIdentityRef) {
 	}
 }
 
-var _cSIdentityAuthenticateUsingPassword func(user CSIdentityRef, password corefoundation.CFStringRef) bool
+var _cSIdentityAuthenticateUsingPasswordSymbol uintptr
 var _cSIdentityAuthenticateUsingPasswordErr error
 
 // TryCSIdentityAuthenticateUsingPassword is like [CSIdentityAuthenticateUsingPassword] but returns an error
 // instead of panicking if CSIdentityAuthenticateUsingPassword is unavailable at run time.
 func TryCSIdentityAuthenticateUsingPassword(user CSIdentityRef, password corefoundation.CFStringRef) (bool, error) {
-	if _cSIdentityAuthenticateUsingPassword == nil {
+	if _cSIdentityAuthenticateUsingPasswordSymbol == 0 {
 		return false, symbolCallError("CSIdentityAuthenticateUsingPassword", "10.5", _cSIdentityAuthenticateUsingPasswordErr)
 	}
-	return _cSIdentityAuthenticateUsingPassword(user, password), nil
+	_r1 := appleffi.Call2(_cSIdentityAuthenticateUsingPasswordSymbol, uintptr(user), uintptr(password))
+	return byte(_r1) != 0, nil
 }
 
 // CSIdentityAuthenticateUsingPassword.
@@ -4023,16 +4000,17 @@ func CSIdentityAuthenticateUsingPassword(user CSIdentityRef, password corefounda
 	return result
 }
 
-var _cSIdentityAuthorityCopyLocalizedName func(authority CSIdentityAuthorityRef) corefoundation.CFStringRef
+var _cSIdentityAuthorityCopyLocalizedNameSymbol uintptr
 var _cSIdentityAuthorityCopyLocalizedNameErr error
 
 // TryCSIdentityAuthorityCopyLocalizedName is like [CSIdentityAuthorityCopyLocalizedName] but returns an error
 // instead of panicking if CSIdentityAuthorityCopyLocalizedName is unavailable at run time.
 func TryCSIdentityAuthorityCopyLocalizedName(authority CSIdentityAuthorityRef) (corefoundation.CFStringRef, error) {
-	if _cSIdentityAuthorityCopyLocalizedName == nil {
+	if _cSIdentityAuthorityCopyLocalizedNameSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("CSIdentityAuthorityCopyLocalizedName", "10.5", _cSIdentityAuthorityCopyLocalizedNameErr)
 	}
-	return _cSIdentityAuthorityCopyLocalizedName(authority), nil
+	_r1 := appleffi.Call1(_cSIdentityAuthorityCopyLocalizedNameSymbol, uintptr(authority))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // CSIdentityAuthorityCopyLocalizedName.
@@ -4080,16 +4058,17 @@ func CSIdentityAuthorityGetTypeID() uint {
 	return result
 }
 
-var _cSIdentityCommit func(identity CSIdentityRef, authorization security.AuthorizationRef, err *corefoundation.CFErrorRef) bool
+var _cSIdentityCommitSymbol uintptr
 var _cSIdentityCommitErr error
 
 // TryCSIdentityCommit is like [CSIdentityCommit] but returns an error
 // instead of panicking if CSIdentityCommit is unavailable at run time.
 func TryCSIdentityCommit(identity CSIdentityRef, authorization security.AuthorizationRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _cSIdentityCommit == nil {
+	if _cSIdentityCommitSymbol == 0 {
 		return false, symbolCallError("CSIdentityCommit", "10.5", _cSIdentityCommitErr)
 	}
-	return _cSIdentityCommit(identity, authorization, err), nil
+	_r1 := appleffi.Call3(_cSIdentityCommitSymbol, uintptr(identity), uintptr(authorization), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // CSIdentityCommit.
@@ -4108,16 +4087,17 @@ func CSIdentityCommit(identity CSIdentityRef, authorization security.Authorizati
 	return result
 }
 
-var _cSIdentityCommitAsynchronously func(identity CSIdentityRef, clientContext unsafe.Pointer, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, authorization security.AuthorizationRef) bool
+var _cSIdentityCommitAsynchronouslySymbol uintptr
 var _cSIdentityCommitAsynchronouslyErr error
 
 // TryCSIdentityCommitAsynchronously is like [CSIdentityCommitAsynchronously] but returns an error
 // instead of panicking if CSIdentityCommitAsynchronously is unavailable at run time.
-func TryCSIdentityCommitAsynchronously(identity CSIdentityRef, clientContext unsafe.Pointer, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, authorization security.AuthorizationRef) (bool, error) {
-	if _cSIdentityCommitAsynchronously == nil {
+func TryCSIdentityCommitAsynchronously(identity CSIdentityRef, clientContext *CSIdentityClientContext, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, authorization security.AuthorizationRef) (bool, error) {
+	if _cSIdentityCommitAsynchronouslySymbol == 0 {
 		return false, symbolCallError("CSIdentityCommitAsynchronously", "10.5", _cSIdentityCommitAsynchronouslyErr)
 	}
-	return _cSIdentityCommitAsynchronously(identity, clientContext, runLoop, runLoopMode, authorization), nil
+	_r1 := appleffi.Call5(_cSIdentityCommitAsynchronouslySymbol, uintptr(identity), uintptr(unsafe.Pointer(clientContext)), uintptr(runLoop), uintptr(runLoopMode), uintptr(authorization))
+	return byte(_r1) != 0, nil
 }
 
 // CSIdentityCommitAsynchronously.
@@ -4128,7 +4108,7 @@ func TryCSIdentityCommitAsynchronously(identity CSIdentityRef, clientContext uns
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447936-csidentitycommitasynchronously
-func CSIdentityCommitAsynchronously(identity CSIdentityRef, clientContext unsafe.Pointer, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, authorization security.AuthorizationRef) bool {
+func CSIdentityCommitAsynchronously(identity CSIdentityRef, clientContext *CSIdentityClientContext, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef, authorization security.AuthorizationRef) bool {
 	result, callErr := TryCSIdentityCommitAsynchronously(identity, clientContext, runLoop, runLoopMode, authorization)
 	if callErr != nil {
 		panic(callErr)
@@ -4136,16 +4116,17 @@ func CSIdentityCommitAsynchronously(identity CSIdentityRef, clientContext unsafe
 	return result
 }
 
-var _cSIdentityCreate func(allocator corefoundation.CFAllocatorRef, identityClass CSIdentityClass, fullName corefoundation.CFStringRef, posixName corefoundation.CFStringRef, flags CSIdentityFlags, authority CSIdentityAuthorityRef) CSIdentityRef
+var _cSIdentityCreateSymbol uintptr
 var _cSIdentityCreateErr error
 
 // TryCSIdentityCreate is like [CSIdentityCreate] but returns an error
 // instead of panicking if CSIdentityCreate is unavailable at run time.
 func TryCSIdentityCreate(allocator corefoundation.CFAllocatorRef, identityClass CSIdentityClass, fullName corefoundation.CFStringRef, posixName corefoundation.CFStringRef, flags CSIdentityFlags, authority CSIdentityAuthorityRef) (CSIdentityRef, error) {
-	if _cSIdentityCreate == nil {
+	if _cSIdentityCreateSymbol == 0 {
 		return *new(CSIdentityRef), symbolCallError("CSIdentityCreate", "10.5", _cSIdentityCreateErr)
 	}
-	return _cSIdentityCreate(allocator, identityClass, fullName, posixName, flags, authority), nil
+	_r1 := appleffi.Call6(_cSIdentityCreateSymbol, uintptr(allocator), uintptr(identityClass), uintptr(fullName), uintptr(posixName), uintptr(flags), uintptr(authority))
+	return CSIdentityRef(_r1), nil
 }
 
 // CSIdentityCreate.
@@ -4164,16 +4145,17 @@ func CSIdentityCreate(allocator corefoundation.CFAllocatorRef, identityClass CSI
 	return result
 }
 
-var _cSIdentityCreateCopy func(allocator corefoundation.CFAllocatorRef, identity CSIdentityRef) CSIdentityRef
+var _cSIdentityCreateCopySymbol uintptr
 var _cSIdentityCreateCopyErr error
 
 // TryCSIdentityCreateCopy is like [CSIdentityCreateCopy] but returns an error
 // instead of panicking if CSIdentityCreateCopy is unavailable at run time.
 func TryCSIdentityCreateCopy(allocator corefoundation.CFAllocatorRef, identity CSIdentityRef) (CSIdentityRef, error) {
-	if _cSIdentityCreateCopy == nil {
+	if _cSIdentityCreateCopySymbol == 0 {
 		return *new(CSIdentityRef), symbolCallError("CSIdentityCreateCopy", "10.5", _cSIdentityCreateCopyErr)
 	}
-	return _cSIdentityCreateCopy(allocator, identity), nil
+	_r1 := appleffi.Call2(_cSIdentityCreateCopySymbol, uintptr(allocator), uintptr(identity))
+	return CSIdentityRef(_r1), nil
 }
 
 // CSIdentityCreateCopy.
@@ -4192,16 +4174,17 @@ func CSIdentityCreateCopy(allocator corefoundation.CFAllocatorRef, identity CSId
 	return result
 }
 
-var _cSIdentityCreateGroupMembershipQuery func(allocator corefoundation.CFAllocatorRef, group CSIdentityRef) CSIdentityQueryRef
+var _cSIdentityCreateGroupMembershipQuerySymbol uintptr
 var _cSIdentityCreateGroupMembershipQueryErr error
 
 // TryCSIdentityCreateGroupMembershipQuery is like [CSIdentityCreateGroupMembershipQuery] but returns an error
 // instead of panicking if CSIdentityCreateGroupMembershipQuery is unavailable at run time.
 func TryCSIdentityCreateGroupMembershipQuery(allocator corefoundation.CFAllocatorRef, group CSIdentityRef) (CSIdentityQueryRef, error) {
-	if _cSIdentityCreateGroupMembershipQuery == nil {
+	if _cSIdentityCreateGroupMembershipQuerySymbol == 0 {
 		return *new(CSIdentityQueryRef), symbolCallError("CSIdentityCreateGroupMembershipQuery", "10.5", _cSIdentityCreateGroupMembershipQueryErr)
 	}
-	return _cSIdentityCreateGroupMembershipQuery(allocator, group), nil
+	_r1 := appleffi.Call2(_cSIdentityCreateGroupMembershipQuerySymbol, uintptr(allocator), uintptr(group))
+	return CSIdentityQueryRef(_r1), nil
 }
 
 // CSIdentityCreateGroupMembershipQuery.
@@ -4220,16 +4203,17 @@ func CSIdentityCreateGroupMembershipQuery(allocator corefoundation.CFAllocatorRe
 	return result
 }
 
-var _cSIdentityCreatePersistentReference func(allocator corefoundation.CFAllocatorRef, identity CSIdentityRef) corefoundation.CFDataRef
+var _cSIdentityCreatePersistentReferenceSymbol uintptr
 var _cSIdentityCreatePersistentReferenceErr error
 
 // TryCSIdentityCreatePersistentReference is like [CSIdentityCreatePersistentReference] but returns an error
 // instead of panicking if CSIdentityCreatePersistentReference is unavailable at run time.
 func TryCSIdentityCreatePersistentReference(allocator corefoundation.CFAllocatorRef, identity CSIdentityRef) (corefoundation.CFDataRef, error) {
-	if _cSIdentityCreatePersistentReference == nil {
+	if _cSIdentityCreatePersistentReferenceSymbol == 0 {
 		return *new(corefoundation.CFDataRef), symbolCallError("CSIdentityCreatePersistentReference", "10.5", _cSIdentityCreatePersistentReferenceErr)
 	}
-	return _cSIdentityCreatePersistentReference(allocator, identity), nil
+	_r1 := appleffi.Call2(_cSIdentityCreatePersistentReferenceSymbol, uintptr(allocator), uintptr(identity))
+	return corefoundation.CFDataRef(_r1), nil
 }
 
 // CSIdentityCreatePersistentReference.
@@ -4248,16 +4232,16 @@ func CSIdentityCreatePersistentReference(allocator corefoundation.CFAllocatorRef
 	return result
 }
 
-var _cSIdentityDelete func(identity CSIdentityRef)
+var _cSIdentityDeleteSymbol uintptr
 var _cSIdentityDeleteErr error
 
 // TryCSIdentityDelete is like [CSIdentityDelete] but returns an error
 // instead of panicking if CSIdentityDelete is unavailable at run time.
 func TryCSIdentityDelete(identity CSIdentityRef) error {
-	if _cSIdentityDelete == nil {
+	if _cSIdentityDeleteSymbol == 0 {
 		return symbolCallError("CSIdentityDelete", "10.5", _cSIdentityDeleteErr)
 	}
-	_cSIdentityDelete(identity)
+	appleffi.Call1(_cSIdentityDeleteSymbol, uintptr(identity))
 	return nil
 }
 
@@ -4275,16 +4259,17 @@ func CSIdentityDelete(identity CSIdentityRef) {
 	}
 }
 
-var _cSIdentityGetAliases func(identity CSIdentityRef) corefoundation.CFArrayRef
+var _cSIdentityGetAliasesSymbol uintptr
 var _cSIdentityGetAliasesErr error
 
 // TryCSIdentityGetAliases is like [CSIdentityGetAliases] but returns an error
 // instead of panicking if CSIdentityGetAliases is unavailable at run time.
 func TryCSIdentityGetAliases(identity CSIdentityRef) (corefoundation.CFArrayRef, error) {
-	if _cSIdentityGetAliases == nil {
+	if _cSIdentityGetAliasesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CSIdentityGetAliases", "10.5", _cSIdentityGetAliasesErr)
 	}
-	return _cSIdentityGetAliases(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetAliasesSymbol, uintptr(identity))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // CSIdentityGetAliases.
@@ -4303,16 +4288,17 @@ func CSIdentityGetAliases(identity CSIdentityRef) corefoundation.CFArrayRef {
 	return result
 }
 
-var _cSIdentityGetAuthority func(identity CSIdentityRef) CSIdentityAuthorityRef
+var _cSIdentityGetAuthoritySymbol uintptr
 var _cSIdentityGetAuthorityErr error
 
 // TryCSIdentityGetAuthority is like [CSIdentityGetAuthority] but returns an error
 // instead of panicking if CSIdentityGetAuthority is unavailable at run time.
 func TryCSIdentityGetAuthority(identity CSIdentityRef) (CSIdentityAuthorityRef, error) {
-	if _cSIdentityGetAuthority == nil {
+	if _cSIdentityGetAuthoritySymbol == 0 {
 		return *new(CSIdentityAuthorityRef), symbolCallError("CSIdentityGetAuthority", "10.5", _cSIdentityGetAuthorityErr)
 	}
-	return _cSIdentityGetAuthority(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetAuthoritySymbol, uintptr(identity))
+	return CSIdentityAuthorityRef(_r1), nil
 }
 
 // CSIdentityGetAuthority.
@@ -4331,16 +4317,17 @@ func CSIdentityGetAuthority(identity CSIdentityRef) CSIdentityAuthorityRef {
 	return result
 }
 
-var _cSIdentityGetCertificate func(user CSIdentityRef) security.SecCertificateRef
+var _cSIdentityGetCertificateSymbol uintptr
 var _cSIdentityGetCertificateErr error
 
 // TryCSIdentityGetCertificate is like [CSIdentityGetCertificate] but returns an error
 // instead of panicking if CSIdentityGetCertificate is unavailable at run time.
 func TryCSIdentityGetCertificate(user CSIdentityRef) (security.SecCertificateRef, error) {
-	if _cSIdentityGetCertificate == nil {
+	if _cSIdentityGetCertificateSymbol == 0 {
 		return *new(security.SecCertificateRef), symbolCallError("CSIdentityGetCertificate", "10.5", _cSIdentityGetCertificateErr)
 	}
-	return _cSIdentityGetCertificate(user), nil
+	_r1 := appleffi.Call1(_cSIdentityGetCertificateSymbol, uintptr(user))
+	return security.SecCertificateRef(_r1), nil
 }
 
 // CSIdentityGetCertificate.
@@ -4359,16 +4346,17 @@ func CSIdentityGetCertificate(user CSIdentityRef) security.SecCertificateRef {
 	return result
 }
 
-var _cSIdentityGetClass func(identity CSIdentityRef) CSIdentityClass
+var _cSIdentityGetClassSymbol uintptr
 var _cSIdentityGetClassErr error
 
 // TryCSIdentityGetClass is like [CSIdentityGetClass] but returns an error
 // instead of panicking if CSIdentityGetClass is unavailable at run time.
 func TryCSIdentityGetClass(identity CSIdentityRef) (CSIdentityClass, error) {
-	if _cSIdentityGetClass == nil {
+	if _cSIdentityGetClassSymbol == 0 {
 		return *new(CSIdentityClass), symbolCallError("CSIdentityGetClass", "10.5", _cSIdentityGetClassErr)
 	}
-	return _cSIdentityGetClass(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetClassSymbol, uintptr(identity))
+	return CSIdentityClass(_r1), nil
 }
 
 // CSIdentityGetClass.
@@ -4387,16 +4375,17 @@ func CSIdentityGetClass(identity CSIdentityRef) CSIdentityClass {
 	return result
 }
 
-var _cSIdentityGetEmailAddress func(identity CSIdentityRef) corefoundation.CFStringRef
+var _cSIdentityGetEmailAddressSymbol uintptr
 var _cSIdentityGetEmailAddressErr error
 
 // TryCSIdentityGetEmailAddress is like [CSIdentityGetEmailAddress] but returns an error
 // instead of panicking if CSIdentityGetEmailAddress is unavailable at run time.
 func TryCSIdentityGetEmailAddress(identity CSIdentityRef) (corefoundation.CFStringRef, error) {
-	if _cSIdentityGetEmailAddress == nil {
+	if _cSIdentityGetEmailAddressSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("CSIdentityGetEmailAddress", "10.5", _cSIdentityGetEmailAddressErr)
 	}
-	return _cSIdentityGetEmailAddress(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetEmailAddressSymbol, uintptr(identity))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // CSIdentityGetEmailAddress.
@@ -4415,16 +4404,17 @@ func CSIdentityGetEmailAddress(identity CSIdentityRef) corefoundation.CFStringRe
 	return result
 }
 
-var _cSIdentityGetFullName func(identity CSIdentityRef) corefoundation.CFStringRef
+var _cSIdentityGetFullNameSymbol uintptr
 var _cSIdentityGetFullNameErr error
 
 // TryCSIdentityGetFullName is like [CSIdentityGetFullName] but returns an error
 // instead of panicking if CSIdentityGetFullName is unavailable at run time.
 func TryCSIdentityGetFullName(identity CSIdentityRef) (corefoundation.CFStringRef, error) {
-	if _cSIdentityGetFullName == nil {
+	if _cSIdentityGetFullNameSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("CSIdentityGetFullName", "10.5", _cSIdentityGetFullNameErr)
 	}
-	return _cSIdentityGetFullName(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetFullNameSymbol, uintptr(identity))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // CSIdentityGetFullName.
@@ -4443,16 +4433,17 @@ func CSIdentityGetFullName(identity CSIdentityRef) corefoundation.CFStringRef {
 	return result
 }
 
-var _cSIdentityGetImageData func(identity CSIdentityRef) corefoundation.CFDataRef
+var _cSIdentityGetImageDataSymbol uintptr
 var _cSIdentityGetImageDataErr error
 
 // TryCSIdentityGetImageData is like [CSIdentityGetImageData] but returns an error
 // instead of panicking if CSIdentityGetImageData is unavailable at run time.
 func TryCSIdentityGetImageData(identity CSIdentityRef) (corefoundation.CFDataRef, error) {
-	if _cSIdentityGetImageData == nil {
+	if _cSIdentityGetImageDataSymbol == 0 {
 		return *new(corefoundation.CFDataRef), symbolCallError("CSIdentityGetImageData", "10.5", _cSIdentityGetImageDataErr)
 	}
-	return _cSIdentityGetImageData(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetImageDataSymbol, uintptr(identity))
+	return corefoundation.CFDataRef(_r1), nil
 }
 
 // CSIdentityGetImageData.
@@ -4471,16 +4462,17 @@ func CSIdentityGetImageData(identity CSIdentityRef) corefoundation.CFDataRef {
 	return result
 }
 
-var _cSIdentityGetImageDataType func(identity CSIdentityRef) corefoundation.CFStringRef
+var _cSIdentityGetImageDataTypeSymbol uintptr
 var _cSIdentityGetImageDataTypeErr error
 
 // TryCSIdentityGetImageDataType is like [CSIdentityGetImageDataType] but returns an error
 // instead of panicking if CSIdentityGetImageDataType is unavailable at run time.
 func TryCSIdentityGetImageDataType(identity CSIdentityRef) (corefoundation.CFStringRef, error) {
-	if _cSIdentityGetImageDataType == nil {
+	if _cSIdentityGetImageDataTypeSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("CSIdentityGetImageDataType", "10.5", _cSIdentityGetImageDataTypeErr)
 	}
-	return _cSIdentityGetImageDataType(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetImageDataTypeSymbol, uintptr(identity))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // CSIdentityGetImageDataType.
@@ -4499,16 +4491,17 @@ func CSIdentityGetImageDataType(identity CSIdentityRef) corefoundation.CFStringR
 	return result
 }
 
-var _cSIdentityGetImageURL func(identity CSIdentityRef) corefoundation.CFURLRef
+var _cSIdentityGetImageURLSymbol uintptr
 var _cSIdentityGetImageURLErr error
 
 // TryCSIdentityGetImageURL is like [CSIdentityGetImageURL] but returns an error
 // instead of panicking if CSIdentityGetImageURL is unavailable at run time.
 func TryCSIdentityGetImageURL(identity CSIdentityRef) (corefoundation.CFURLRef, error) {
-	if _cSIdentityGetImageURL == nil {
+	if _cSIdentityGetImageURLSymbol == 0 {
 		return *new(corefoundation.CFURLRef), symbolCallError("CSIdentityGetImageURL", "10.5", _cSIdentityGetImageURLErr)
 	}
-	return _cSIdentityGetImageURL(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetImageURLSymbol, uintptr(identity))
+	return corefoundation.CFURLRef(_r1), nil
 }
 
 // CSIdentityGetImageURL.
@@ -4527,16 +4520,17 @@ func CSIdentityGetImageURL(identity CSIdentityRef) corefoundation.CFURLRef {
 	return result
 }
 
-var _cSIdentityGetPosixID func(identity CSIdentityRef) uint32
+var _cSIdentityGetPosixIDSymbol uintptr
 var _cSIdentityGetPosixIDErr error
 
 // TryCSIdentityGetPosixID is like [CSIdentityGetPosixID] but returns an error
 // instead of panicking if CSIdentityGetPosixID is unavailable at run time.
 func TryCSIdentityGetPosixID(identity CSIdentityRef) (uint32, error) {
-	if _cSIdentityGetPosixID == nil {
+	if _cSIdentityGetPosixIDSymbol == 0 {
 		return 0, symbolCallError("CSIdentityGetPosixID", "10.5", _cSIdentityGetPosixIDErr)
 	}
-	return _cSIdentityGetPosixID(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetPosixIDSymbol, uintptr(identity))
+	return uint32(_r1), nil
 }
 
 // CSIdentityGetPosixID.
@@ -4555,16 +4549,17 @@ func CSIdentityGetPosixID(identity CSIdentityRef) uint32 {
 	return result
 }
 
-var _cSIdentityGetPosixName func(identity CSIdentityRef) corefoundation.CFStringRef
+var _cSIdentityGetPosixNameSymbol uintptr
 var _cSIdentityGetPosixNameErr error
 
 // TryCSIdentityGetPosixName is like [CSIdentityGetPosixName] but returns an error
 // instead of panicking if CSIdentityGetPosixName is unavailable at run time.
 func TryCSIdentityGetPosixName(identity CSIdentityRef) (corefoundation.CFStringRef, error) {
-	if _cSIdentityGetPosixName == nil {
+	if _cSIdentityGetPosixNameSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("CSIdentityGetPosixName", "10.5", _cSIdentityGetPosixNameErr)
 	}
-	return _cSIdentityGetPosixName(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetPosixNameSymbol, uintptr(identity))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // CSIdentityGetPosixName.
@@ -4612,16 +4607,17 @@ func CSIdentityGetTypeID() uint {
 	return result
 }
 
-var _cSIdentityGetUUID func(identity CSIdentityRef) corefoundation.CFUUID
+var _cSIdentityGetUUIDSymbol uintptr
 var _cSIdentityGetUUIDErr error
 
 // TryCSIdentityGetUUID is like [CSIdentityGetUUID] but returns an error
 // instead of panicking if CSIdentityGetUUID is unavailable at run time.
 func TryCSIdentityGetUUID(identity CSIdentityRef) (corefoundation.CFUUID, error) {
-	if _cSIdentityGetUUID == nil {
+	if _cSIdentityGetUUIDSymbol == 0 {
 		return *new(corefoundation.CFUUID), symbolCallError("CSIdentityGetUUID", "10.5", _cSIdentityGetUUIDErr)
 	}
-	return _cSIdentityGetUUID(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityGetUUIDSymbol, uintptr(identity))
+	return corefoundation.CFUUID(_r1), nil
 }
 
 // CSIdentityGetUUID.
@@ -4640,16 +4636,17 @@ func CSIdentityGetUUID(identity CSIdentityRef) corefoundation.CFUUID {
 	return result
 }
 
-var _cSIdentityIsCommitting func(identity CSIdentityRef) bool
+var _cSIdentityIsCommittingSymbol uintptr
 var _cSIdentityIsCommittingErr error
 
 // TryCSIdentityIsCommitting is like [CSIdentityIsCommitting] but returns an error
 // instead of panicking if CSIdentityIsCommitting is unavailable at run time.
 func TryCSIdentityIsCommitting(identity CSIdentityRef) (bool, error) {
-	if _cSIdentityIsCommitting == nil {
+	if _cSIdentityIsCommittingSymbol == 0 {
 		return false, symbolCallError("CSIdentityIsCommitting", "10.5", _cSIdentityIsCommittingErr)
 	}
-	return _cSIdentityIsCommitting(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityIsCommittingSymbol, uintptr(identity))
+	return byte(_r1) != 0, nil
 }
 
 // CSIdentityIsCommitting.
@@ -4668,16 +4665,17 @@ func CSIdentityIsCommitting(identity CSIdentityRef) bool {
 	return result
 }
 
-var _cSIdentityIsEnabled func(user CSIdentityRef) bool
+var _cSIdentityIsEnabledSymbol uintptr
 var _cSIdentityIsEnabledErr error
 
 // TryCSIdentityIsEnabled is like [CSIdentityIsEnabled] but returns an error
 // instead of panicking if CSIdentityIsEnabled is unavailable at run time.
 func TryCSIdentityIsEnabled(user CSIdentityRef) (bool, error) {
-	if _cSIdentityIsEnabled == nil {
+	if _cSIdentityIsEnabledSymbol == 0 {
 		return false, symbolCallError("CSIdentityIsEnabled", "10.5", _cSIdentityIsEnabledErr)
 	}
-	return _cSIdentityIsEnabled(user), nil
+	_r1 := appleffi.Call1(_cSIdentityIsEnabledSymbol, uintptr(user))
+	return byte(_r1) != 0, nil
 }
 
 // CSIdentityIsEnabled.
@@ -4696,16 +4694,17 @@ func CSIdentityIsEnabled(user CSIdentityRef) bool {
 	return result
 }
 
-var _cSIdentityIsHidden func(identity CSIdentityRef) bool
+var _cSIdentityIsHiddenSymbol uintptr
 var _cSIdentityIsHiddenErr error
 
 // TryCSIdentityIsHidden is like [CSIdentityIsHidden] but returns an error
 // instead of panicking if CSIdentityIsHidden is unavailable at run time.
 func TryCSIdentityIsHidden(identity CSIdentityRef) (bool, error) {
-	if _cSIdentityIsHidden == nil {
+	if _cSIdentityIsHiddenSymbol == 0 {
 		return false, symbolCallError("CSIdentityIsHidden", "10.5", _cSIdentityIsHiddenErr)
 	}
-	return _cSIdentityIsHidden(identity), nil
+	_r1 := appleffi.Call1(_cSIdentityIsHiddenSymbol, uintptr(identity))
+	return byte(_r1) != 0, nil
 }
 
 // CSIdentityIsHidden.
@@ -4724,16 +4723,17 @@ func CSIdentityIsHidden(identity CSIdentityRef) bool {
 	return result
 }
 
-var _cSIdentityIsMemberOfGroup func(identity CSIdentityRef, group CSIdentityRef) bool
+var _cSIdentityIsMemberOfGroupSymbol uintptr
 var _cSIdentityIsMemberOfGroupErr error
 
 // TryCSIdentityIsMemberOfGroup is like [CSIdentityIsMemberOfGroup] but returns an error
 // instead of panicking if CSIdentityIsMemberOfGroup is unavailable at run time.
 func TryCSIdentityIsMemberOfGroup(identity CSIdentityRef, group CSIdentityRef) (bool, error) {
-	if _cSIdentityIsMemberOfGroup == nil {
+	if _cSIdentityIsMemberOfGroupSymbol == 0 {
 		return false, symbolCallError("CSIdentityIsMemberOfGroup", "10.5", _cSIdentityIsMemberOfGroupErr)
 	}
-	return _cSIdentityIsMemberOfGroup(identity, group), nil
+	_r1 := appleffi.Call2(_cSIdentityIsMemberOfGroupSymbol, uintptr(identity), uintptr(group))
+	return byte(_r1) != 0, nil
 }
 
 // CSIdentityIsMemberOfGroup.
@@ -4752,16 +4752,17 @@ func CSIdentityIsMemberOfGroup(identity CSIdentityRef, group CSIdentityRef) bool
 	return result
 }
 
-var _cSIdentityQueryCopyResults func(query CSIdentityQueryRef) corefoundation.CFArrayRef
+var _cSIdentityQueryCopyResultsSymbol uintptr
 var _cSIdentityQueryCopyResultsErr error
 
 // TryCSIdentityQueryCopyResults is like [CSIdentityQueryCopyResults] but returns an error
 // instead of panicking if CSIdentityQueryCopyResults is unavailable at run time.
 func TryCSIdentityQueryCopyResults(query CSIdentityQueryRef) (corefoundation.CFArrayRef, error) {
-	if _cSIdentityQueryCopyResults == nil {
+	if _cSIdentityQueryCopyResultsSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CSIdentityQueryCopyResults", "10.5", _cSIdentityQueryCopyResultsErr)
 	}
-	return _cSIdentityQueryCopyResults(query), nil
+	_r1 := appleffi.Call1(_cSIdentityQueryCopyResultsSymbol, uintptr(query))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // CSIdentityQueryCopyResults.
@@ -4780,16 +4781,17 @@ func CSIdentityQueryCopyResults(query CSIdentityQueryRef) corefoundation.CFArray
 	return result
 }
 
-var _cSIdentityQueryCreate func(allocator corefoundation.CFAllocatorRef, identityClass CSIdentityClass, authority CSIdentityAuthorityRef) CSIdentityQueryRef
+var _cSIdentityQueryCreateSymbol uintptr
 var _cSIdentityQueryCreateErr error
 
 // TryCSIdentityQueryCreate is like [CSIdentityQueryCreate] but returns an error
 // instead of panicking if CSIdentityQueryCreate is unavailable at run time.
 func TryCSIdentityQueryCreate(allocator corefoundation.CFAllocatorRef, identityClass CSIdentityClass, authority CSIdentityAuthorityRef) (CSIdentityQueryRef, error) {
-	if _cSIdentityQueryCreate == nil {
+	if _cSIdentityQueryCreateSymbol == 0 {
 		return *new(CSIdentityQueryRef), symbolCallError("CSIdentityQueryCreate", "10.5", _cSIdentityQueryCreateErr)
 	}
-	return _cSIdentityQueryCreate(allocator, identityClass, authority), nil
+	_r1 := appleffi.Call3(_cSIdentityQueryCreateSymbol, uintptr(allocator), uintptr(identityClass), uintptr(authority))
+	return CSIdentityQueryRef(_r1), nil
 }
 
 // CSIdentityQueryCreate.
@@ -4808,16 +4810,17 @@ func CSIdentityQueryCreate(allocator corefoundation.CFAllocatorRef, identityClas
 	return result
 }
 
-var _cSIdentityQueryCreateForCurrentUser func(allocator corefoundation.CFAllocatorRef) CSIdentityQueryRef
+var _cSIdentityQueryCreateForCurrentUserSymbol uintptr
 var _cSIdentityQueryCreateForCurrentUserErr error
 
 // TryCSIdentityQueryCreateForCurrentUser is like [CSIdentityQueryCreateForCurrentUser] but returns an error
 // instead of panicking if CSIdentityQueryCreateForCurrentUser is unavailable at run time.
 func TryCSIdentityQueryCreateForCurrentUser(allocator corefoundation.CFAllocatorRef) (CSIdentityQueryRef, error) {
-	if _cSIdentityQueryCreateForCurrentUser == nil {
+	if _cSIdentityQueryCreateForCurrentUserSymbol == 0 {
 		return *new(CSIdentityQueryRef), symbolCallError("CSIdentityQueryCreateForCurrentUser", "10.5", _cSIdentityQueryCreateForCurrentUserErr)
 	}
-	return _cSIdentityQueryCreateForCurrentUser(allocator), nil
+	_r1 := appleffi.Call1(_cSIdentityQueryCreateForCurrentUserSymbol, uintptr(allocator))
+	return CSIdentityQueryRef(_r1), nil
 }
 
 // CSIdentityQueryCreateForCurrentUser.
@@ -4836,16 +4839,17 @@ func CSIdentityQueryCreateForCurrentUser(allocator corefoundation.CFAllocatorRef
 	return result
 }
 
-var _cSIdentityQueryCreateForName func(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, comparisonMethod CSIdentityQueryStringComparisonMethod, identityClass CSIdentityClass, authority CSIdentityAuthorityRef) CSIdentityQueryRef
+var _cSIdentityQueryCreateForNameSymbol uintptr
 var _cSIdentityQueryCreateForNameErr error
 
 // TryCSIdentityQueryCreateForName is like [CSIdentityQueryCreateForName] but returns an error
 // instead of panicking if CSIdentityQueryCreateForName is unavailable at run time.
 func TryCSIdentityQueryCreateForName(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, comparisonMethod CSIdentityQueryStringComparisonMethod, identityClass CSIdentityClass, authority CSIdentityAuthorityRef) (CSIdentityQueryRef, error) {
-	if _cSIdentityQueryCreateForName == nil {
+	if _cSIdentityQueryCreateForNameSymbol == 0 {
 		return *new(CSIdentityQueryRef), symbolCallError("CSIdentityQueryCreateForName", "10.5", _cSIdentityQueryCreateForNameErr)
 	}
-	return _cSIdentityQueryCreateForName(allocator, name, comparisonMethod, identityClass, authority), nil
+	_r1 := appleffi.Call5(_cSIdentityQueryCreateForNameSymbol, uintptr(allocator), uintptr(name), uintptr(comparisonMethod), uintptr(identityClass), uintptr(authority))
+	return CSIdentityQueryRef(_r1), nil
 }
 
 // CSIdentityQueryCreateForName.
@@ -4864,16 +4868,17 @@ func CSIdentityQueryCreateForName(allocator corefoundation.CFAllocatorRef, name 
 	return result
 }
 
-var _cSIdentityQueryCreateForPersistentReference func(allocator corefoundation.CFAllocatorRef, referenceData corefoundation.CFDataRef) CSIdentityQueryRef
+var _cSIdentityQueryCreateForPersistentReferenceSymbol uintptr
 var _cSIdentityQueryCreateForPersistentReferenceErr error
 
 // TryCSIdentityQueryCreateForPersistentReference is like [CSIdentityQueryCreateForPersistentReference] but returns an error
 // instead of panicking if CSIdentityQueryCreateForPersistentReference is unavailable at run time.
 func TryCSIdentityQueryCreateForPersistentReference(allocator corefoundation.CFAllocatorRef, referenceData corefoundation.CFDataRef) (CSIdentityQueryRef, error) {
-	if _cSIdentityQueryCreateForPersistentReference == nil {
+	if _cSIdentityQueryCreateForPersistentReferenceSymbol == 0 {
 		return *new(CSIdentityQueryRef), symbolCallError("CSIdentityQueryCreateForPersistentReference", "10.5", _cSIdentityQueryCreateForPersistentReferenceErr)
 	}
-	return _cSIdentityQueryCreateForPersistentReference(allocator, referenceData), nil
+	_r1 := appleffi.Call2(_cSIdentityQueryCreateForPersistentReferenceSymbol, uintptr(allocator), uintptr(referenceData))
+	return CSIdentityQueryRef(_r1), nil
 }
 
 // CSIdentityQueryCreateForPersistentReference.
@@ -4892,16 +4897,17 @@ func CSIdentityQueryCreateForPersistentReference(allocator corefoundation.CFAllo
 	return result
 }
 
-var _cSIdentityQueryCreateForPosixID func(allocator corefoundation.CFAllocatorRef, posixID uint32, identityClass CSIdentityClass, authority CSIdentityAuthorityRef) CSIdentityQueryRef
+var _cSIdentityQueryCreateForPosixIDSymbol uintptr
 var _cSIdentityQueryCreateForPosixIDErr error
 
 // TryCSIdentityQueryCreateForPosixID is like [CSIdentityQueryCreateForPosixID] but returns an error
 // instead of panicking if CSIdentityQueryCreateForPosixID is unavailable at run time.
 func TryCSIdentityQueryCreateForPosixID(allocator corefoundation.CFAllocatorRef, posixID uint32, identityClass CSIdentityClass, authority CSIdentityAuthorityRef) (CSIdentityQueryRef, error) {
-	if _cSIdentityQueryCreateForPosixID == nil {
+	if _cSIdentityQueryCreateForPosixIDSymbol == 0 {
 		return *new(CSIdentityQueryRef), symbolCallError("CSIdentityQueryCreateForPosixID", "10.5", _cSIdentityQueryCreateForPosixIDErr)
 	}
-	return _cSIdentityQueryCreateForPosixID(allocator, posixID, identityClass, authority), nil
+	_r1 := appleffi.Call4(_cSIdentityQueryCreateForPosixIDSymbol, uintptr(allocator), uintptr(posixID), uintptr(identityClass), uintptr(authority))
+	return CSIdentityQueryRef(_r1), nil
 }
 
 // CSIdentityQueryCreateForPosixID.
@@ -4920,16 +4926,17 @@ func CSIdentityQueryCreateForPosixID(allocator corefoundation.CFAllocatorRef, po
 	return result
 }
 
-var _cSIdentityQueryCreateForUUID func(allocator corefoundation.CFAllocatorRef, uuid corefoundation.CFUUIDRef, authority CSIdentityAuthorityRef) CSIdentityQueryRef
+var _cSIdentityQueryCreateForUUIDSymbol uintptr
 var _cSIdentityQueryCreateForUUIDErr error
 
 // TryCSIdentityQueryCreateForUUID is like [CSIdentityQueryCreateForUUID] but returns an error
 // instead of panicking if CSIdentityQueryCreateForUUID is unavailable at run time.
 func TryCSIdentityQueryCreateForUUID(allocator corefoundation.CFAllocatorRef, uuid corefoundation.CFUUIDRef, authority CSIdentityAuthorityRef) (CSIdentityQueryRef, error) {
-	if _cSIdentityQueryCreateForUUID == nil {
+	if _cSIdentityQueryCreateForUUIDSymbol == 0 {
 		return *new(CSIdentityQueryRef), symbolCallError("CSIdentityQueryCreateForUUID", "10.5", _cSIdentityQueryCreateForUUIDErr)
 	}
-	return _cSIdentityQueryCreateForUUID(allocator, uuid, authority), nil
+	_r1 := appleffi.Call3(_cSIdentityQueryCreateForUUIDSymbol, uintptr(allocator), uintptr(uuid), uintptr(authority))
+	return CSIdentityQueryRef(_r1), nil
 }
 
 // CSIdentityQueryCreateForUUID.
@@ -4948,16 +4955,17 @@ func CSIdentityQueryCreateForUUID(allocator corefoundation.CFAllocatorRef, uuid 
 	return result
 }
 
-var _cSIdentityQueryExecute func(query CSIdentityQueryRef, flags CSIdentityQueryFlags, err *corefoundation.CFErrorRef) bool
+var _cSIdentityQueryExecuteSymbol uintptr
 var _cSIdentityQueryExecuteErr error
 
 // TryCSIdentityQueryExecute is like [CSIdentityQueryExecute] but returns an error
 // instead of panicking if CSIdentityQueryExecute is unavailable at run time.
 func TryCSIdentityQueryExecute(query CSIdentityQueryRef, flags CSIdentityQueryFlags, err *corefoundation.CFErrorRef) (bool, error) {
-	if _cSIdentityQueryExecute == nil {
+	if _cSIdentityQueryExecuteSymbol == 0 {
 		return false, symbolCallError("CSIdentityQueryExecute", "10.5", _cSIdentityQueryExecuteErr)
 	}
-	return _cSIdentityQueryExecute(query, flags, err), nil
+	_r1 := appleffi.Call3(_cSIdentityQueryExecuteSymbol, uintptr(query), uintptr(flags), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // CSIdentityQueryExecute.
@@ -4976,16 +4984,17 @@ func CSIdentityQueryExecute(query CSIdentityQueryRef, flags CSIdentityQueryFlags
 	return result
 }
 
-var _cSIdentityQueryExecuteAsynchronously func(query CSIdentityQueryRef, flags CSIdentityQueryFlags, clientContext unsafe.Pointer, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool
+var _cSIdentityQueryExecuteAsynchronouslySymbol uintptr
 var _cSIdentityQueryExecuteAsynchronouslyErr error
 
 // TryCSIdentityQueryExecuteAsynchronously is like [CSIdentityQueryExecuteAsynchronously] but returns an error
 // instead of panicking if CSIdentityQueryExecuteAsynchronously is unavailable at run time.
-func TryCSIdentityQueryExecuteAsynchronously(query CSIdentityQueryRef, flags CSIdentityQueryFlags, clientContext unsafe.Pointer, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
-	if _cSIdentityQueryExecuteAsynchronously == nil {
+func TryCSIdentityQueryExecuteAsynchronously(query CSIdentityQueryRef, flags CSIdentityQueryFlags, clientContext *CSIdentityQueryClientContext, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
+	if _cSIdentityQueryExecuteAsynchronouslySymbol == 0 {
 		return false, symbolCallError("CSIdentityQueryExecuteAsynchronously", "10.5", _cSIdentityQueryExecuteAsynchronouslyErr)
 	}
-	return _cSIdentityQueryExecuteAsynchronously(query, flags, clientContext, runLoop, runLoopMode), nil
+	_r1 := appleffi.Call5(_cSIdentityQueryExecuteAsynchronouslySymbol, uintptr(query), uintptr(flags), uintptr(unsafe.Pointer(clientContext)), uintptr(runLoop), uintptr(runLoopMode))
+	return byte(_r1) != 0, nil
 }
 
 // CSIdentityQueryExecuteAsynchronously.
@@ -4996,7 +5005,7 @@ func TryCSIdentityQueryExecuteAsynchronously(query CSIdentityQueryRef, flags CSI
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/coreservices/1429011-csidentityqueryexecuteasynchrono
-func CSIdentityQueryExecuteAsynchronously(query CSIdentityQueryRef, flags CSIdentityQueryFlags, clientContext unsafe.Pointer, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool {
+func CSIdentityQueryExecuteAsynchronously(query CSIdentityQueryRef, flags CSIdentityQueryFlags, clientContext *CSIdentityQueryClientContext, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool {
 	result, callErr := TryCSIdentityQueryExecuteAsynchronously(query, flags, clientContext, runLoop, runLoopMode)
 	if callErr != nil {
 		panic(callErr)
@@ -5033,16 +5042,16 @@ func CSIdentityQueryGetTypeID() uint {
 	return result
 }
 
-var _cSIdentityQueryStop func(query CSIdentityQueryRef)
+var _cSIdentityQueryStopSymbol uintptr
 var _cSIdentityQueryStopErr error
 
 // TryCSIdentityQueryStop is like [CSIdentityQueryStop] but returns an error
 // instead of panicking if CSIdentityQueryStop is unavailable at run time.
 func TryCSIdentityQueryStop(query CSIdentityQueryRef) error {
-	if _cSIdentityQueryStop == nil {
+	if _cSIdentityQueryStopSymbol == 0 {
 		return symbolCallError("CSIdentityQueryStop", "10.5", _cSIdentityQueryStopErr)
 	}
-	_cSIdentityQueryStop(query)
+	appleffi.Call1(_cSIdentityQueryStopSymbol, uintptr(query))
 	return nil
 }
 
@@ -5060,16 +5069,16 @@ func CSIdentityQueryStop(query CSIdentityQueryRef) {
 	}
 }
 
-var _cSIdentityRemoveAlias func(identity CSIdentityRef, alias corefoundation.CFStringRef)
+var _cSIdentityRemoveAliasSymbol uintptr
 var _cSIdentityRemoveAliasErr error
 
 // TryCSIdentityRemoveAlias is like [CSIdentityRemoveAlias] but returns an error
 // instead of panicking if CSIdentityRemoveAlias is unavailable at run time.
 func TryCSIdentityRemoveAlias(identity CSIdentityRef, alias corefoundation.CFStringRef) error {
-	if _cSIdentityRemoveAlias == nil {
+	if _cSIdentityRemoveAliasSymbol == 0 {
 		return symbolCallError("CSIdentityRemoveAlias", "10.5", _cSIdentityRemoveAliasErr)
 	}
-	_cSIdentityRemoveAlias(identity, alias)
+	appleffi.Call2(_cSIdentityRemoveAliasSymbol, uintptr(identity), uintptr(alias))
 	return nil
 }
 
@@ -5087,16 +5096,16 @@ func CSIdentityRemoveAlias(identity CSIdentityRef, alias corefoundation.CFString
 	}
 }
 
-var _cSIdentityRemoveClient func(identity CSIdentityRef)
+var _cSIdentityRemoveClientSymbol uintptr
 var _cSIdentityRemoveClientErr error
 
 // TryCSIdentityRemoveClient is like [CSIdentityRemoveClient] but returns an error
 // instead of panicking if CSIdentityRemoveClient is unavailable at run time.
 func TryCSIdentityRemoveClient(identity CSIdentityRef) error {
-	if _cSIdentityRemoveClient == nil {
+	if _cSIdentityRemoveClientSymbol == 0 {
 		return symbolCallError("CSIdentityRemoveClient", "10.5", _cSIdentityRemoveClientErr)
 	}
-	_cSIdentityRemoveClient(identity)
+	appleffi.Call1(_cSIdentityRemoveClientSymbol, uintptr(identity))
 	return nil
 }
 
@@ -5114,16 +5123,16 @@ func CSIdentityRemoveClient(identity CSIdentityRef) {
 	}
 }
 
-var _cSIdentityRemoveMember func(group CSIdentityRef, member CSIdentityRef)
+var _cSIdentityRemoveMemberSymbol uintptr
 var _cSIdentityRemoveMemberErr error
 
 // TryCSIdentityRemoveMember is like [CSIdentityRemoveMember] but returns an error
 // instead of panicking if CSIdentityRemoveMember is unavailable at run time.
 func TryCSIdentityRemoveMember(group CSIdentityRef, member CSIdentityRef) error {
-	if _cSIdentityRemoveMember == nil {
+	if _cSIdentityRemoveMemberSymbol == 0 {
 		return symbolCallError("CSIdentityRemoveMember", "10.5", _cSIdentityRemoveMemberErr)
 	}
-	_cSIdentityRemoveMember(group, member)
+	appleffi.Call2(_cSIdentityRemoveMemberSymbol, uintptr(group), uintptr(member))
 	return nil
 }
 
@@ -5141,16 +5150,16 @@ func CSIdentityRemoveMember(group CSIdentityRef, member CSIdentityRef) {
 	}
 }
 
-var _cSIdentitySetCertificate func(user CSIdentityRef, certificate security.SecCertificateRef)
+var _cSIdentitySetCertificateSymbol uintptr
 var _cSIdentitySetCertificateErr error
 
 // TryCSIdentitySetCertificate is like [CSIdentitySetCertificate] but returns an error
 // instead of panicking if CSIdentitySetCertificate is unavailable at run time.
 func TryCSIdentitySetCertificate(user CSIdentityRef, certificate security.SecCertificateRef) error {
-	if _cSIdentitySetCertificate == nil {
+	if _cSIdentitySetCertificateSymbol == 0 {
 		return symbolCallError("CSIdentitySetCertificate", "10.5", _cSIdentitySetCertificateErr)
 	}
-	_cSIdentitySetCertificate(user, certificate)
+	appleffi.Call2(_cSIdentitySetCertificateSymbol, uintptr(user), uintptr(certificate))
 	return nil
 }
 
@@ -5168,16 +5177,16 @@ func CSIdentitySetCertificate(user CSIdentityRef, certificate security.SecCertif
 	}
 }
 
-var _cSIdentitySetEmailAddress func(identity CSIdentityRef, emailAddress corefoundation.CFStringRef)
+var _cSIdentitySetEmailAddressSymbol uintptr
 var _cSIdentitySetEmailAddressErr error
 
 // TryCSIdentitySetEmailAddress is like [CSIdentitySetEmailAddress] but returns an error
 // instead of panicking if CSIdentitySetEmailAddress is unavailable at run time.
 func TryCSIdentitySetEmailAddress(identity CSIdentityRef, emailAddress corefoundation.CFStringRef) error {
-	if _cSIdentitySetEmailAddress == nil {
+	if _cSIdentitySetEmailAddressSymbol == 0 {
 		return symbolCallError("CSIdentitySetEmailAddress", "10.5", _cSIdentitySetEmailAddressErr)
 	}
-	_cSIdentitySetEmailAddress(identity, emailAddress)
+	appleffi.Call2(_cSIdentitySetEmailAddressSymbol, uintptr(identity), uintptr(emailAddress))
 	return nil
 }
 
@@ -5195,16 +5204,16 @@ func CSIdentitySetEmailAddress(identity CSIdentityRef, emailAddress corefoundati
 	}
 }
 
-var _cSIdentitySetFullName func(identity CSIdentityRef, fullName corefoundation.CFStringRef)
+var _cSIdentitySetFullNameSymbol uintptr
 var _cSIdentitySetFullNameErr error
 
 // TryCSIdentitySetFullName is like [CSIdentitySetFullName] but returns an error
 // instead of panicking if CSIdentitySetFullName is unavailable at run time.
 func TryCSIdentitySetFullName(identity CSIdentityRef, fullName corefoundation.CFStringRef) error {
-	if _cSIdentitySetFullName == nil {
+	if _cSIdentitySetFullNameSymbol == 0 {
 		return symbolCallError("CSIdentitySetFullName", "10.5", _cSIdentitySetFullNameErr)
 	}
-	_cSIdentitySetFullName(identity, fullName)
+	appleffi.Call2(_cSIdentitySetFullNameSymbol, uintptr(identity), uintptr(fullName))
 	return nil
 }
 
@@ -5222,16 +5231,16 @@ func CSIdentitySetFullName(identity CSIdentityRef, fullName corefoundation.CFStr
 	}
 }
 
-var _cSIdentitySetImageData func(identity CSIdentityRef, imageData corefoundation.CFDataRef, imageDataType corefoundation.CFStringRef)
+var _cSIdentitySetImageDataSymbol uintptr
 var _cSIdentitySetImageDataErr error
 
 // TryCSIdentitySetImageData is like [CSIdentitySetImageData] but returns an error
 // instead of panicking if CSIdentitySetImageData is unavailable at run time.
 func TryCSIdentitySetImageData(identity CSIdentityRef, imageData corefoundation.CFDataRef, imageDataType corefoundation.CFStringRef) error {
-	if _cSIdentitySetImageData == nil {
+	if _cSIdentitySetImageDataSymbol == 0 {
 		return symbolCallError("CSIdentitySetImageData", "10.5", _cSIdentitySetImageDataErr)
 	}
-	_cSIdentitySetImageData(identity, imageData, imageDataType)
+	appleffi.Call3(_cSIdentitySetImageDataSymbol, uintptr(identity), uintptr(imageData), uintptr(imageDataType))
 	return nil
 }
 
@@ -5249,16 +5258,16 @@ func CSIdentitySetImageData(identity CSIdentityRef, imageData corefoundation.CFD
 	}
 }
 
-var _cSIdentitySetImageURL func(identity CSIdentityRef, url corefoundation.CFURLRef)
+var _cSIdentitySetImageURLSymbol uintptr
 var _cSIdentitySetImageURLErr error
 
 // TryCSIdentitySetImageURL is like [CSIdentitySetImageURL] but returns an error
 // instead of panicking if CSIdentitySetImageURL is unavailable at run time.
 func TryCSIdentitySetImageURL(identity CSIdentityRef, url corefoundation.CFURLRef) error {
-	if _cSIdentitySetImageURL == nil {
+	if _cSIdentitySetImageURLSymbol == 0 {
 		return symbolCallError("CSIdentitySetImageURL", "10.5", _cSIdentitySetImageURLErr)
 	}
-	_cSIdentitySetImageURL(identity, url)
+	appleffi.Call2(_cSIdentitySetImageURLSymbol, uintptr(identity), uintptr(url))
 	return nil
 }
 
@@ -5276,16 +5285,16 @@ func CSIdentitySetImageURL(identity CSIdentityRef, url corefoundation.CFURLRef) 
 	}
 }
 
-var _cSIdentitySetIsEnabled func(user CSIdentityRef, isEnabled unsafe.Pointer)
+var _cSIdentitySetIsEnabledSymbol uintptr
 var _cSIdentitySetIsEnabledErr error
 
 // TryCSIdentitySetIsEnabled is like [CSIdentitySetIsEnabled] but returns an error
 // instead of panicking if CSIdentitySetIsEnabled is unavailable at run time.
-func TryCSIdentitySetIsEnabled(user CSIdentityRef, isEnabled unsafe.Pointer) error {
-	if _cSIdentitySetIsEnabled == nil {
+func TryCSIdentitySetIsEnabled(user CSIdentityRef, isEnabled bool) error {
+	if _cSIdentitySetIsEnabledSymbol == 0 {
 		return symbolCallError("CSIdentitySetIsEnabled", "10.5", _cSIdentitySetIsEnabledErr)
 	}
-	_cSIdentitySetIsEnabled(user, isEnabled)
+	appleffi.Call2(_cSIdentitySetIsEnabledSymbol, uintptr(user), ffiBoolToUintptr(isEnabled))
 	return nil
 }
 
@@ -5297,22 +5306,22 @@ func TryCSIdentitySetIsEnabled(user CSIdentityRef, isEnabled unsafe.Pointer) err
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/coreservices/1443028-csidentitysetisenabled
-func CSIdentitySetIsEnabled(user CSIdentityRef, isEnabled unsafe.Pointer) {
+func CSIdentitySetIsEnabled(user CSIdentityRef, isEnabled bool) {
 	if callErr := TryCSIdentitySetIsEnabled(user, isEnabled); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _cSIdentitySetPassword func(user CSIdentityRef, password corefoundation.CFStringRef)
+var _cSIdentitySetPasswordSymbol uintptr
 var _cSIdentitySetPasswordErr error
 
 // TryCSIdentitySetPassword is like [CSIdentitySetPassword] but returns an error
 // instead of panicking if CSIdentitySetPassword is unavailable at run time.
 func TryCSIdentitySetPassword(user CSIdentityRef, password corefoundation.CFStringRef) error {
-	if _cSIdentitySetPassword == nil {
+	if _cSIdentitySetPasswordSymbol == 0 {
 		return symbolCallError("CSIdentitySetPassword", "10.5", _cSIdentitySetPasswordErr)
 	}
-	_cSIdentitySetPassword(user, password)
+	appleffi.Call2(_cSIdentitySetPasswordSymbol, uintptr(user), uintptr(password))
 	return nil
 }
 
@@ -5359,16 +5368,17 @@ func CSSetComponentsThreadMode(mode CSComponentsThreadMode) {
 	}
 }
 
-var _callComponentCanDo func(ci ComponentInstance, ftnNumber int16) ComponentResult
+var _callComponentCanDoSymbol uintptr
 var _callComponentCanDoErr error
 
 // TryCallComponentCanDo is like [CallComponentCanDo] but returns an error
 // instead of panicking if CallComponentCanDo is unavailable at run time.
 func TryCallComponentCanDo(ci ComponentInstance, ftnNumber int16) (ComponentResult, error) {
-	if _callComponentCanDo == nil {
+	if _callComponentCanDoSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("CallComponentCanDo", "10.0", _callComponentCanDoErr)
 	}
-	return _callComponentCanDo(ci, ftnNumber), nil
+	_r1 := appleffi.Call2(_callComponentCanDoSymbol, uintptr(unsafe.Pointer(ci)), uintptr(ftnNumber))
+	return ComponentResult(_r1), nil
 }
 
 // CallComponentCanDo.
@@ -5389,16 +5399,17 @@ func CallComponentCanDo(ci ComponentInstance, ftnNumber int16) ComponentResult {
 	return result
 }
 
-var _callComponentClose func(ci ComponentInstance, self ComponentInstance) ComponentResult
+var _callComponentCloseSymbol uintptr
 var _callComponentCloseErr error
 
 // TryCallComponentClose is like [CallComponentClose] but returns an error
 // instead of panicking if CallComponentClose is unavailable at run time.
 func TryCallComponentClose(ci ComponentInstance, self ComponentInstance) (ComponentResult, error) {
-	if _callComponentClose == nil {
+	if _callComponentCloseSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("CallComponentClose", "10.0", _callComponentCloseErr)
 	}
-	return _callComponentClose(ci, self), nil
+	_r1 := appleffi.Call2(_callComponentCloseSymbol, uintptr(unsafe.Pointer(ci)), uintptr(unsafe.Pointer(self)))
+	return ComponentResult(_r1), nil
 }
 
 // CallComponentClose.
@@ -5540,16 +5551,17 @@ func CallComponentFunctionWithStorageProcInfo(storage kernel.Handle, params *Com
 	return result
 }
 
-var _callComponentGetMPWorkFunction func(ci ComponentInstance, workFunction unsafe.Pointer, refCon *unsafe.Pointer) ComponentResult
+var _callComponentGetMPWorkFunctionSymbol uintptr
 var _callComponentGetMPWorkFunctionErr error
 
 // TryCallComponentGetMPWorkFunction is like [CallComponentGetMPWorkFunction] but returns an error
 // instead of panicking if CallComponentGetMPWorkFunction is unavailable at run time.
 func TryCallComponentGetMPWorkFunction(ci ComponentInstance, workFunction unsafe.Pointer, refCon *unsafe.Pointer) (ComponentResult, error) {
-	if _callComponentGetMPWorkFunction == nil {
+	if _callComponentGetMPWorkFunctionSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("CallComponentGetMPWorkFunction", "10.0", _callComponentGetMPWorkFunctionErr)
 	}
-	return _callComponentGetMPWorkFunction(ci, workFunction, refCon), nil
+	_r1 := appleffi.Call3(_callComponentGetMPWorkFunctionSymbol, uintptr(unsafe.Pointer(ci)), uintptr(workFunction), uintptr(unsafe.Pointer(refCon)))
+	return ComponentResult(_r1), nil
 }
 
 // CallComponentGetMPWorkFunction.
@@ -5570,16 +5582,17 @@ func CallComponentGetMPWorkFunction(ci ComponentInstance, workFunction unsafe.Po
 	return result
 }
 
-var _callComponentGetPublicResource func(ci ComponentInstance, resourceType uint32, resourceID int16, resource *kernel.Handle) ComponentResult
+var _callComponentGetPublicResourceSymbol uintptr
 var _callComponentGetPublicResourceErr error
 
 // TryCallComponentGetPublicResource is like [CallComponentGetPublicResource] but returns an error
 // instead of panicking if CallComponentGetPublicResource is unavailable at run time.
 func TryCallComponentGetPublicResource(ci ComponentInstance, resourceType uint32, resourceID int16, resource *kernel.Handle) (ComponentResult, error) {
-	if _callComponentGetPublicResource == nil {
+	if _callComponentGetPublicResourceSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("CallComponentGetPublicResource", "10.0", _callComponentGetPublicResourceErr)
 	}
-	return _callComponentGetPublicResource(ci, resourceType, resourceID, resource), nil
+	_r1 := appleffi.Call4(_callComponentGetPublicResourceSymbol, uintptr(unsafe.Pointer(ci)), uintptr(resourceType), uintptr(resourceID), uintptr(unsafe.Pointer(resource)))
+	return ComponentResult(_r1), nil
 }
 
 // CallComponentGetPublicResource.
@@ -5600,16 +5613,17 @@ func CallComponentGetPublicResource(ci ComponentInstance, resourceType uint32, r
 	return result
 }
 
-var _callComponentOpen func(ci ComponentInstance, self ComponentInstance) ComponentResult
+var _callComponentOpenSymbol uintptr
 var _callComponentOpenErr error
 
 // TryCallComponentOpen is like [CallComponentOpen] but returns an error
 // instead of panicking if CallComponentOpen is unavailable at run time.
 func TryCallComponentOpen(ci ComponentInstance, self ComponentInstance) (ComponentResult, error) {
-	if _callComponentOpen == nil {
+	if _callComponentOpenSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("CallComponentOpen", "10.0", _callComponentOpenErr)
 	}
-	return _callComponentOpen(ci, self), nil
+	_r1 := appleffi.Call2(_callComponentOpenSymbol, uintptr(unsafe.Pointer(ci)), uintptr(unsafe.Pointer(self)))
+	return ComponentResult(_r1), nil
 }
 
 // CallComponentOpen.
@@ -5630,16 +5644,17 @@ func CallComponentOpen(ci ComponentInstance, self ComponentInstance) ComponentRe
 	return result
 }
 
-var _callComponentRegister func(ci ComponentInstance) ComponentResult
+var _callComponentRegisterSymbol uintptr
 var _callComponentRegisterErr error
 
 // TryCallComponentRegister is like [CallComponentRegister] but returns an error
 // instead of panicking if CallComponentRegister is unavailable at run time.
 func TryCallComponentRegister(ci ComponentInstance) (ComponentResult, error) {
-	if _callComponentRegister == nil {
+	if _callComponentRegisterSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("CallComponentRegister", "10.0", _callComponentRegisterErr)
 	}
-	return _callComponentRegister(ci), nil
+	_r1 := appleffi.Call1(_callComponentRegisterSymbol, uintptr(unsafe.Pointer(ci)))
+	return ComponentResult(_r1), nil
 }
 
 // CallComponentRegister.
@@ -5660,16 +5675,17 @@ func CallComponentRegister(ci ComponentInstance) ComponentResult {
 	return result
 }
 
-var _callComponentTarget func(ci ComponentInstance, target ComponentInstance) ComponentResult
+var _callComponentTargetSymbol uintptr
 var _callComponentTargetErr error
 
 // TryCallComponentTarget is like [CallComponentTarget] but returns an error
 // instead of panicking if CallComponentTarget is unavailable at run time.
 func TryCallComponentTarget(ci ComponentInstance, target ComponentInstance) (ComponentResult, error) {
-	if _callComponentTarget == nil {
+	if _callComponentTargetSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("CallComponentTarget", "10.0", _callComponentTargetErr)
 	}
-	return _callComponentTarget(ci, target), nil
+	_r1 := appleffi.Call2(_callComponentTargetSymbol, uintptr(unsafe.Pointer(ci)), uintptr(unsafe.Pointer(target)))
+	return ComponentResult(_r1), nil
 }
 
 // CallComponentTarget.
@@ -5690,16 +5706,17 @@ func CallComponentTarget(ci ComponentInstance, target ComponentInstance) Compone
 	return result
 }
 
-var _callComponentUnregister func(ci ComponentInstance) ComponentResult
+var _callComponentUnregisterSymbol uintptr
 var _callComponentUnregisterErr error
 
 // TryCallComponentUnregister is like [CallComponentUnregister] but returns an error
 // instead of panicking if CallComponentUnregister is unavailable at run time.
 func TryCallComponentUnregister(ci ComponentInstance) (ComponentResult, error) {
-	if _callComponentUnregister == nil {
+	if _callComponentUnregisterSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("CallComponentUnregister", "10.0", _callComponentUnregisterErr)
 	}
-	return _callComponentUnregister(ci), nil
+	_r1 := appleffi.Call1(_callComponentUnregisterSymbol, uintptr(unsafe.Pointer(ci)))
+	return ComponentResult(_r1), nil
 }
 
 // CallComponentUnregister.
@@ -5720,16 +5737,17 @@ func CallComponentUnregister(ci ComponentInstance) ComponentResult {
 	return result
 }
 
-var _callComponentVersion func(ci ComponentInstance) ComponentResult
+var _callComponentVersionSymbol uintptr
 var _callComponentVersionErr error
 
 // TryCallComponentVersion is like [CallComponentVersion] but returns an error
 // instead of panicking if CallComponentVersion is unavailable at run time.
 func TryCallComponentVersion(ci ComponentInstance) (ComponentResult, error) {
-	if _callComponentVersion == nil {
+	if _callComponentVersionSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("CallComponentVersion", "10.0", _callComponentVersionErr)
 	}
-	return _callComponentVersion(ci), nil
+	_r1 := appleffi.Call1(_callComponentVersionSymbol, uintptr(unsafe.Pointer(ci)))
+	return ComponentResult(_r1), nil
 }
 
 // CallComponentVersion.
@@ -5781,16 +5799,17 @@ func CaptureComponent(capturedComponent Component, capturingComponent Component)
 	return result
 }
 
-var _changeTextToUnicodeInfo func(ioTextToUnicodeInfo TextToUnicodeInfo, iUnicodeMapping ConstUnicodeMappingPtr) int32
+var _changeTextToUnicodeInfoSymbol uintptr
 var _changeTextToUnicodeInfoErr error
 
 // TryChangeTextToUnicodeInfo is like [ChangeTextToUnicodeInfo] but returns an error
 // instead of panicking if ChangeTextToUnicodeInfo is unavailable at run time.
 func TryChangeTextToUnicodeInfo(ioTextToUnicodeInfo TextToUnicodeInfo, iUnicodeMapping ConstUnicodeMappingPtr) (int32, error) {
-	if _changeTextToUnicodeInfo == nil {
+	if _changeTextToUnicodeInfoSymbol == 0 {
 		return 0, symbolCallError("ChangeTextToUnicodeInfo", "10.0", _changeTextToUnicodeInfoErr)
 	}
-	return _changeTextToUnicodeInfo(ioTextToUnicodeInfo, iUnicodeMapping), nil
+	_r1 := appleffi.Call2(_changeTextToUnicodeInfoSymbol, uintptr(ioTextToUnicodeInfo), uintptr(unsafe.Pointer(iUnicodeMapping)))
+	return int32(_r1), nil
 }
 
 // ChangeTextToUnicodeInfo changes the mapping information for the specified Unicodeconverter object used to convert text to Unicode to the new mappingyou provide.
@@ -5809,16 +5828,17 @@ func ChangeTextToUnicodeInfo(ioTextToUnicodeInfo TextToUnicodeInfo, iUnicodeMapp
 	return result
 }
 
-var _changeUnicodeToTextInfo func(ioUnicodeToTextInfo UnicodeToTextInfo, iUnicodeMapping ConstUnicodeMappingPtr) int32
+var _changeUnicodeToTextInfoSymbol uintptr
 var _changeUnicodeToTextInfoErr error
 
 // TryChangeUnicodeToTextInfo is like [ChangeUnicodeToTextInfo] but returns an error
 // instead of panicking if ChangeUnicodeToTextInfo is unavailable at run time.
 func TryChangeUnicodeToTextInfo(ioUnicodeToTextInfo UnicodeToTextInfo, iUnicodeMapping ConstUnicodeMappingPtr) (int32, error) {
-	if _changeUnicodeToTextInfo == nil {
+	if _changeUnicodeToTextInfoSymbol == 0 {
 		return 0, symbolCallError("ChangeUnicodeToTextInfo", "10.0", _changeUnicodeToTextInfoErr)
 	}
-	return _changeUnicodeToTextInfo(ioUnicodeToTextInfo, iUnicodeMapping), nil
+	_r1 := appleffi.Call2(_changeUnicodeToTextInfoSymbol, uintptr(ioUnicodeToTextInfo), uintptr(unsafe.Pointer(iUnicodeMapping)))
+	return int32(_r1), nil
 }
 
 // ChangeUnicodeToTextInfo changes the mapping information contained in the specifiedUnicode converter object used to convert Unicode text to a non-Unicodeencoding.
@@ -5897,16 +5917,17 @@ func CloneCollection(c Collection) Collection {
 	return result
 }
 
-var _closeComponent func(aComponentInstance ComponentInstance) int16
+var _closeComponentSymbol uintptr
 var _closeComponentErr error
 
 // TryCloseComponent is like [CloseComponent] but returns an error
 // instead of panicking if CloseComponent is unavailable at run time.
 func TryCloseComponent(aComponentInstance ComponentInstance) (int16, error) {
-	if _closeComponent == nil {
+	if _closeComponentSymbol == 0 {
 		return 0, symbolCallError("CloseComponent", "10.0", _closeComponentErr)
 	}
-	return _closeComponent(aComponentInstance), nil
+	_r1 := appleffi.Call1(_closeComponentSymbol, uintptr(unsafe.Pointer(aComponentInstance)))
+	return int16(_r1), nil
 }
 
 // CloseComponent terminates your application’s connection to a component.
@@ -6049,17 +6070,16 @@ func CompareAndSwap(oldValue uint32, newValue uint32, address *uint32) bool {
 	return result
 }
 
-var _compositeIconRefSymbol uintptr
+var _compositeIconRef func(backgroundIconRef IconRef, foregroundIconRef IconRef, compositeIconRef *IconRef) int16
 var _compositeIconRefErr error
 
 // TryCompositeIconRef is like [CompositeIconRef] but returns an error
 // instead of panicking if CompositeIconRef is unavailable at run time.
 func TryCompositeIconRef(backgroundIconRef IconRef, foregroundIconRef IconRef, compositeIconRef *IconRef) (int16, error) {
-	if _compositeIconRefSymbol == 0 {
+	if _compositeIconRef == nil {
 		return 0, symbolCallError("CompositeIconRef", "10.0", _compositeIconRefErr)
 	}
-	_r1 := appleffi.Call3(_compositeIconRefSymbol, uintptr(backgroundIconRef), uintptr(foregroundIconRef), uintptr(unsafe.Pointer(compositeIconRef)))
-	return int16(_r1), nil
+	return _compositeIconRef(backgroundIconRef, foregroundIconRef, compositeIconRef), nil
 }
 
 // CompositeIconRef.
@@ -6080,16 +6100,17 @@ func CompositeIconRef(backgroundIconRef IconRef, foregroundIconRef IconRef, comp
 	return result
 }
 
-var _convertFromPStringToUnicode func(iTextToUnicodeInfo TextToUnicodeInfo, iPascalStr unsafe.Pointer, iOutputBufLen uint, oUnicodeLen *uint, oUnicodeStr *uint16) int32
+var _convertFromPStringToUnicodeSymbol uintptr
 var _convertFromPStringToUnicodeErr error
 
 // TryConvertFromPStringToUnicode is like [ConvertFromPStringToUnicode] but returns an error
 // instead of panicking if ConvertFromPStringToUnicode is unavailable at run time.
 func TryConvertFromPStringToUnicode(iTextToUnicodeInfo TextToUnicodeInfo, iPascalStr unsafe.Pointer, iOutputBufLen uint, oUnicodeLen *uint, oUnicodeStr *uint16) (int32, error) {
-	if _convertFromPStringToUnicode == nil {
+	if _convertFromPStringToUnicodeSymbol == 0 {
 		return 0, symbolCallError("ConvertFromPStringToUnicode", "10.0", _convertFromPStringToUnicodeErr)
 	}
-	return _convertFromPStringToUnicode(iTextToUnicodeInfo, iPascalStr, iOutputBufLen, oUnicodeLen, oUnicodeStr), nil
+	_r1 := appleffi.Call5(_convertFromPStringToUnicodeSymbol, uintptr(iTextToUnicodeInfo), uintptr(iPascalStr), uintptr(iOutputBufLen), uintptr(unsafe.Pointer(oUnicodeLen)), uintptr(unsafe.Pointer(oUnicodeStr)))
+	return int32(_r1), nil
 }
 
 // ConvertFromPStringToUnicode converts a Pascal string in a Mac OS text encoding toa Unicode string.
@@ -6108,16 +6129,53 @@ func ConvertFromPStringToUnicode(iTextToUnicodeInfo TextToUnicodeInfo, iPascalSt
 	return result
 }
 
-var _convertFromTextToUnicode func(iTextToUnicodeInfo TextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oSourceRead *uint, oUnicodeLen *uint, oUnicodeStr *uint16) int32
+var _convertFromTextToUnicodeSymbol uintptr
 var _convertFromTextToUnicodeErr error
 
 // TryConvertFromTextToUnicode is like [ConvertFromTextToUnicode] but returns an error
 // instead of panicking if ConvertFromTextToUnicode is unavailable at run time.
 func TryConvertFromTextToUnicode(iTextToUnicodeInfo TextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oSourceRead *uint, oUnicodeLen *uint, oUnicodeStr *uint16) (int32, error) {
-	if _convertFromTextToUnicode == nil {
+	if _convertFromTextToUnicodeSymbol == 0 {
 		return 0, symbolCallError("ConvertFromTextToUnicode", "10.0", _convertFromTextToUnicodeErr)
 	}
-	return _convertFromTextToUnicode(iTextToUnicodeInfo, iSourceLen, iSourceStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oSourceRead, oUnicodeLen, oUnicodeStr), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if iSourceStr != nil {
+		_pinner.Pin(iSourceStr)
+	}
+	if iOffsetArray != nil {
+		_pinner.Pin(iOffsetArray)
+	}
+	if oOffsetCount != nil {
+		_pinner.Pin(oOffsetCount)
+	}
+	if oOffsetArray != nil {
+		_pinner.Pin(oOffsetArray)
+	}
+	if oSourceRead != nil {
+		_pinner.Pin(oSourceRead)
+	}
+	if oUnicodeLen != nil {
+		_pinner.Pin(oUnicodeLen)
+	}
+	if oUnicodeStr != nil {
+		_pinner.Pin(oUnicodeStr)
+	}
+	_args[0] = uintptr(iTextToUnicodeInfo)
+	_args[1] = uintptr(iSourceLen)
+	_args[2] = uintptr(iSourceStr)
+	_args[3] = uintptr(iControlFlags)
+	_args[4] = uintptr(iOffsetCount)
+	_args[5] = uintptr(unsafe.Pointer(iOffsetArray))
+	_args[6] = uintptr(unsafe.Pointer(oOffsetCount))
+	_args[7] = uintptr(unsafe.Pointer(oOffsetArray))
+	_args[8] = uintptr(iOutputBufLen)
+	_args[9] = uintptr(unsafe.Pointer(oSourceRead))
+	_args[10] = uintptr(unsafe.Pointer(oUnicodeLen))
+	_args[11] = uintptr(unsafe.Pointer(oUnicodeStr))
+	_r1, _, _ := appleffi.Call(_convertFromTextToUnicodeSymbol, 12, &_args, 0)
+	return int32(_r1), nil
 }
 
 // ConvertFromTextToUnicode converts a string from any encoding to Unicode.
@@ -6164,16 +6222,62 @@ func ConvertFromUnicodeToPString(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeL
 	return result
 }
 
-var _convertFromUnicodeToScriptCodeRun func(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iScriptRunBufLen uint, oScriptRunOutLen *uint, oScriptCodeRuns *ScriptCodeRun) int32
+var _convertFromUnicodeToScriptCodeRunSymbol uintptr
 var _convertFromUnicodeToScriptCodeRunErr error
 
 // TryConvertFromUnicodeToScriptCodeRun is like [ConvertFromUnicodeToScriptCodeRun] but returns an error
 // instead of panicking if ConvertFromUnicodeToScriptCodeRun is unavailable at run time.
 func TryConvertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iScriptRunBufLen uint, oScriptRunOutLen *uint, oScriptCodeRuns *ScriptCodeRun) (int32, error) {
-	if _convertFromUnicodeToScriptCodeRun == nil {
+	if _convertFromUnicodeToScriptCodeRunSymbol == 0 {
 		return 0, symbolCallError("ConvertFromUnicodeToScriptCodeRun", "10.0", _convertFromUnicodeToScriptCodeRunErr)
 	}
-	return _convertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, iScriptRunBufLen, oScriptRunOutLen, oScriptCodeRuns), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if iUnicodeStr != nil {
+		_pinner.Pin(iUnicodeStr)
+	}
+	if iOffsetArray != nil {
+		_pinner.Pin(iOffsetArray)
+	}
+	if oOffsetCount != nil {
+		_pinner.Pin(oOffsetCount)
+	}
+	if oOffsetArray != nil {
+		_pinner.Pin(oOffsetArray)
+	}
+	if oInputRead != nil {
+		_pinner.Pin(oInputRead)
+	}
+	if oOutputLen != nil {
+		_pinner.Pin(oOutputLen)
+	}
+	if oOutputStr != nil {
+		_pinner.Pin(oOutputStr)
+	}
+	if oScriptRunOutLen != nil {
+		_pinner.Pin(oScriptRunOutLen)
+	}
+	if oScriptCodeRuns != nil {
+		_pinner.Pin(oScriptCodeRuns)
+	}
+	_args[0] = uintptr(iUnicodeToTextInfo)
+	_args[1] = uintptr(iUnicodeLen)
+	_args[2] = uintptr(unsafe.Pointer(iUnicodeStr))
+	_args[3] = uintptr(iControlFlags)
+	_args[4] = uintptr(iOffsetCount)
+	_args[5] = uintptr(unsafe.Pointer(iOffsetArray))
+	_args[6] = uintptr(unsafe.Pointer(oOffsetCount))
+	_args[7] = uintptr(unsafe.Pointer(oOffsetArray))
+	_args[8] = uintptr(iOutputBufLen)
+	_args[9] = uintptr(unsafe.Pointer(oInputRead))
+	_args[10] = uintptr(unsafe.Pointer(oOutputLen))
+	_args[11] = uintptr(oOutputStr)
+	_args[12] = uintptr(iScriptRunBufLen)
+	_args[13] = uintptr(unsafe.Pointer(oScriptRunOutLen))
+	_args[14] = uintptr(unsafe.Pointer(oScriptCodeRuns))
+	_r1, _, _ := appleffi.Call(_convertFromUnicodeToScriptCodeRunSymbol, 15, &_args, 0)
+	return int32(_r1), nil
 }
 
 // ConvertFromUnicodeToScriptCodeRun converts a string from Unicode to one or more scripts.
@@ -6192,16 +6296,53 @@ func ConvertFromUnicodeToScriptCodeRun(iUnicodeToTextInfo UnicodeToTextRunInfo, 
 	return result
 }
 
-var _convertFromUnicodeToText func(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer) int32
+var _convertFromUnicodeToTextSymbol uintptr
 var _convertFromUnicodeToTextErr error
 
 // TryConvertFromUnicodeToText is like [ConvertFromUnicodeToText] but returns an error
 // instead of panicking if ConvertFromUnicodeToText is unavailable at run time.
 func TryConvertFromUnicodeToText(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer) (int32, error) {
-	if _convertFromUnicodeToText == nil {
+	if _convertFromUnicodeToTextSymbol == 0 {
 		return 0, symbolCallError("ConvertFromUnicodeToText", "10.0", _convertFromUnicodeToTextErr)
 	}
-	return _convertFromUnicodeToText(iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if iUnicodeStr != nil {
+		_pinner.Pin(iUnicodeStr)
+	}
+	if iOffsetArray != nil {
+		_pinner.Pin(iOffsetArray)
+	}
+	if oOffsetCount != nil {
+		_pinner.Pin(oOffsetCount)
+	}
+	if oOffsetArray != nil {
+		_pinner.Pin(oOffsetArray)
+	}
+	if oInputRead != nil {
+		_pinner.Pin(oInputRead)
+	}
+	if oOutputLen != nil {
+		_pinner.Pin(oOutputLen)
+	}
+	if oOutputStr != nil {
+		_pinner.Pin(oOutputStr)
+	}
+	_args[0] = uintptr(iUnicodeToTextInfo)
+	_args[1] = uintptr(iUnicodeLen)
+	_args[2] = uintptr(unsafe.Pointer(iUnicodeStr))
+	_args[3] = uintptr(iControlFlags)
+	_args[4] = uintptr(iOffsetCount)
+	_args[5] = uintptr(unsafe.Pointer(iOffsetArray))
+	_args[6] = uintptr(unsafe.Pointer(oOffsetCount))
+	_args[7] = uintptr(unsafe.Pointer(oOffsetArray))
+	_args[8] = uintptr(iOutputBufLen)
+	_args[9] = uintptr(unsafe.Pointer(oInputRead))
+	_args[10] = uintptr(unsafe.Pointer(oOutputLen))
+	_args[11] = uintptr(oOutputStr)
+	_r1, _, _ := appleffi.Call(_convertFromUnicodeToTextSymbol, 12, &_args, 0)
+	return int32(_r1), nil
 }
 
 // ConvertFromUnicodeToText converts a Unicode text string to the destination encodingyou specify.
@@ -6220,16 +6361,62 @@ func ConvertFromUnicodeToText(iUnicodeToTextInfo UnicodeToTextInfo, iUnicodeLen 
 	return result
 }
 
-var _convertFromUnicodeToTextRun func(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iEncodingRunBufLen uint, oEncodingRunOutLen *uint, oEncodingRuns *TextEncodingRun) int32
+var _convertFromUnicodeToTextRunSymbol uintptr
 var _convertFromUnicodeToTextRunErr error
 
 // TryConvertFromUnicodeToTextRun is like [ConvertFromUnicodeToTextRun] but returns an error
 // instead of panicking if ConvertFromUnicodeToTextRun is unavailable at run time.
 func TryConvertFromUnicodeToTextRun(iUnicodeToTextInfo UnicodeToTextRunInfo, iUnicodeLen uint, iUnicodeStr *uint16, iControlFlags uint32, iOffsetCount uint, iOffsetArray *uint, oOffsetCount *uint, oOffsetArray *uint, iOutputBufLen uint, oInputRead *uint, oOutputLen *uint, oOutputStr unsafe.Pointer, iEncodingRunBufLen uint, oEncodingRunOutLen *uint, oEncodingRuns *TextEncodingRun) (int32, error) {
-	if _convertFromUnicodeToTextRun == nil {
+	if _convertFromUnicodeToTextRunSymbol == 0 {
 		return 0, symbolCallError("ConvertFromUnicodeToTextRun", "10.0", _convertFromUnicodeToTextRunErr)
 	}
-	return _convertFromUnicodeToTextRun(iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, iEncodingRunBufLen, oEncodingRunOutLen, oEncodingRuns), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if iUnicodeStr != nil {
+		_pinner.Pin(iUnicodeStr)
+	}
+	if iOffsetArray != nil {
+		_pinner.Pin(iOffsetArray)
+	}
+	if oOffsetCount != nil {
+		_pinner.Pin(oOffsetCount)
+	}
+	if oOffsetArray != nil {
+		_pinner.Pin(oOffsetArray)
+	}
+	if oInputRead != nil {
+		_pinner.Pin(oInputRead)
+	}
+	if oOutputLen != nil {
+		_pinner.Pin(oOutputLen)
+	}
+	if oOutputStr != nil {
+		_pinner.Pin(oOutputStr)
+	}
+	if oEncodingRunOutLen != nil {
+		_pinner.Pin(oEncodingRunOutLen)
+	}
+	if oEncodingRuns != nil {
+		_pinner.Pin(oEncodingRuns)
+	}
+	_args[0] = uintptr(iUnicodeToTextInfo)
+	_args[1] = uintptr(iUnicodeLen)
+	_args[2] = uintptr(unsafe.Pointer(iUnicodeStr))
+	_args[3] = uintptr(iControlFlags)
+	_args[4] = uintptr(iOffsetCount)
+	_args[5] = uintptr(unsafe.Pointer(iOffsetArray))
+	_args[6] = uintptr(unsafe.Pointer(oOffsetCount))
+	_args[7] = uintptr(unsafe.Pointer(oOffsetArray))
+	_args[8] = uintptr(iOutputBufLen)
+	_args[9] = uintptr(unsafe.Pointer(oInputRead))
+	_args[10] = uintptr(unsafe.Pointer(oOutputLen))
+	_args[11] = uintptr(oOutputStr)
+	_args[12] = uintptr(iEncodingRunBufLen)
+	_args[13] = uintptr(unsafe.Pointer(oEncodingRunOutLen))
+	_args[14] = uintptr(unsafe.Pointer(oEncodingRuns))
+	_r1, _, _ := appleffi.Call(_convertFromUnicodeToTextRunSymbol, 15, &_args, 0)
+	return int32(_r1), nil
 }
 
 // ConvertFromUnicodeToTextRun converts a string from Unicode to one or more encodings.
@@ -6682,16 +6869,17 @@ func CountTypes() ResourceCount {
 	return result
 }
 
-var _countUnicodeMappings func(iFilter uint32, iFindMapping ConstUnicodeMappingPtr, oActualCount *uint) int32
+var _countUnicodeMappingsSymbol uintptr
 var _countUnicodeMappingsErr error
 
 // TryCountUnicodeMappings is like [CountUnicodeMappings] but returns an error
 // instead of panicking if CountUnicodeMappings is unavailable at run time.
 func TryCountUnicodeMappings(iFilter uint32, iFindMapping ConstUnicodeMappingPtr, oActualCount *uint) (int32, error) {
-	if _countUnicodeMappings == nil {
+	if _countUnicodeMappingsSymbol == 0 {
 		return 0, symbolCallError("CountUnicodeMappings", "10.0", _countUnicodeMappingsErr)
 	}
-	return _countUnicodeMappings(iFilter, iFindMapping, oActualCount), nil
+	_r1 := appleffi.Call3(_countUnicodeMappingsSymbol, uintptr(iFilter), uintptr(unsafe.Pointer(iFindMapping)), uintptr(unsafe.Pointer(oActualCount)))
+	return int32(_r1), nil
 }
 
 // CountUnicodeMappings counts available mappings that meet the specified matchingcriteria.
@@ -6715,11 +6903,11 @@ var _createCompDescriptorErr error
 
 // TryCreateCompDescriptor is like [CreateCompDescriptor] but returns an error
 // instead of panicking if CreateCompDescriptor is unavailable at run time.
-func TryCreateCompDescriptor(comparisonOperator DescType, operand1 unsafe.Pointer, operand2 unsafe.Pointer, disposeInputs unsafe.Pointer, theDescriptor unsafe.Pointer) (int16, error) {
+func TryCreateCompDescriptor(comparisonOperator DescType, operand1 *AEDesc, operand2 *AEDesc, disposeInputs bool, theDescriptor *AEDesc) (int16, error) {
 	if _createCompDescriptorSymbol == 0 {
 		return 0, symbolCallError("CreateCompDescriptor", "10.0", _createCompDescriptorErr)
 	}
-	_r1 := appleffi.Call5(_createCompDescriptorSymbol, uintptr(comparisonOperator), uintptr(operand1), uintptr(operand2), uintptr(disposeInputs), uintptr(theDescriptor))
+	_r1 := appleffi.Call5(_createCompDescriptorSymbol, uintptr(comparisonOperator), uintptr(unsafe.Pointer(operand1)), uintptr(unsafe.Pointer(operand2)), ffiBoolToUintptr(disposeInputs), uintptr(unsafe.Pointer(theDescriptor)))
 	return int16(_r1), nil
 }
 
@@ -6731,7 +6919,7 @@ func TryCreateCompDescriptor(comparisonOperator DescType, operand1 unsafe.Pointe
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449155-createcompdescriptor
-func CreateCompDescriptor(comparisonOperator DescType, operand1 unsafe.Pointer, operand2 unsafe.Pointer, disposeInputs unsafe.Pointer, theDescriptor unsafe.Pointer) int16 {
+func CreateCompDescriptor(comparisonOperator DescType, operand1 *AEDesc, operand2 *AEDesc, disposeInputs bool, theDescriptor *AEDesc) int16 {
 	result, callErr := TryCreateCompDescriptor(comparisonOperator, operand1, operand2, disposeInputs, theDescriptor)
 	if callErr != nil {
 		panic(callErr)
@@ -6744,11 +6932,11 @@ var _createLogicalDescriptorErr error
 
 // TryCreateLogicalDescriptor is like [CreateLogicalDescriptor] but returns an error
 // instead of panicking if CreateLogicalDescriptor is unavailable at run time.
-func TryCreateLogicalDescriptor(theLogicalTerms unsafe.Pointer, theLogicOperator DescType, disposeInputs unsafe.Pointer, theDescriptor unsafe.Pointer) (int16, error) {
+func TryCreateLogicalDescriptor(theLogicalTerms unsafe.Pointer, theLogicOperator DescType, disposeInputs bool, theDescriptor *AEDesc) (int16, error) {
 	if _createLogicalDescriptorSymbol == 0 {
 		return 0, symbolCallError("CreateLogicalDescriptor", "10.0", _createLogicalDescriptorErr)
 	}
-	_r1 := appleffi.Call4(_createLogicalDescriptorSymbol, uintptr(theLogicalTerms), uintptr(theLogicOperator), uintptr(disposeInputs), uintptr(theDescriptor))
+	_r1 := appleffi.Call4(_createLogicalDescriptorSymbol, uintptr(theLogicalTerms), uintptr(theLogicOperator), ffiBoolToUintptr(disposeInputs), uintptr(unsafe.Pointer(theDescriptor)))
 	return int16(_r1), nil
 }
 
@@ -6760,7 +6948,7 @@ func TryCreateLogicalDescriptor(theLogicalTerms unsafe.Pointer, theLogicOperator
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445212-createlogicaldescriptor
-func CreateLogicalDescriptor(theLogicalTerms unsafe.Pointer, theLogicOperator DescType, disposeInputs unsafe.Pointer, theDescriptor unsafe.Pointer) int16 {
+func CreateLogicalDescriptor(theLogicalTerms unsafe.Pointer, theLogicOperator DescType, disposeInputs bool, theDescriptor *AEDesc) int16 {
 	result, callErr := TryCreateLogicalDescriptor(theLogicalTerms, theLogicOperator, disposeInputs, theDescriptor)
 	if callErr != nil {
 		panic(callErr)
@@ -6773,11 +6961,11 @@ var _createObjSpecifierErr error
 
 // TryCreateObjSpecifier is like [CreateObjSpecifier] but returns an error
 // instead of panicking if CreateObjSpecifier is unavailable at run time.
-func TryCreateObjSpecifier(desiredClass DescType, theContainer unsafe.Pointer, keyForm DescType, keyData unsafe.Pointer, disposeInputs unsafe.Pointer, objSpecifier unsafe.Pointer) (int16, error) {
+func TryCreateObjSpecifier(desiredClass DescType, theContainer *AEDesc, keyForm DescType, keyData *AEDesc, disposeInputs bool, objSpecifier *AEDesc) (int16, error) {
 	if _createObjSpecifierSymbol == 0 {
 		return 0, symbolCallError("CreateObjSpecifier", "10.0", _createObjSpecifierErr)
 	}
-	_r1 := appleffi.Call6(_createObjSpecifierSymbol, uintptr(desiredClass), uintptr(theContainer), uintptr(keyForm), uintptr(keyData), uintptr(disposeInputs), uintptr(objSpecifier))
+	_r1 := appleffi.Call6(_createObjSpecifierSymbol, uintptr(desiredClass), uintptr(unsafe.Pointer(theContainer)), uintptr(keyForm), uintptr(unsafe.Pointer(keyData)), ffiBoolToUintptr(disposeInputs), uintptr(unsafe.Pointer(objSpecifier)))
 	return int16(_r1), nil
 }
 
@@ -6789,7 +6977,7 @@ func TryCreateObjSpecifier(desiredClass DescType, theContainer unsafe.Pointer, k
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1450244-createobjspecifier
-func CreateObjSpecifier(desiredClass DescType, theContainer unsafe.Pointer, keyForm DescType, keyData unsafe.Pointer, disposeInputs unsafe.Pointer, objSpecifier unsafe.Pointer) int16 {
+func CreateObjSpecifier(desiredClass DescType, theContainer *AEDesc, keyForm DescType, keyData *AEDesc, disposeInputs bool, objSpecifier *AEDesc) int16 {
 	result, callErr := TryCreateObjSpecifier(desiredClass, theContainer, keyForm, keyData, disposeInputs, objSpecifier)
 	if callErr != nil {
 		panic(callErr)
@@ -6802,11 +6990,11 @@ var _createOffsetDescriptorErr error
 
 // TryCreateOffsetDescriptor is like [CreateOffsetDescriptor] but returns an error
 // instead of panicking if CreateOffsetDescriptor is unavailable at run time.
-func TryCreateOffsetDescriptor(theOffset unsafe.Pointer, theDescriptor unsafe.Pointer) (int16, error) {
+func TryCreateOffsetDescriptor(theOffset int, theDescriptor *AEDesc) (int16, error) {
 	if _createOffsetDescriptorSymbol == 0 {
 		return 0, symbolCallError("CreateOffsetDescriptor", "10.0", _createOffsetDescriptorErr)
 	}
-	_r1 := appleffi.Call2(_createOffsetDescriptorSymbol, uintptr(theOffset), uintptr(theDescriptor))
+	_r1 := appleffi.Call2(_createOffsetDescriptorSymbol, uintptr(theOffset), uintptr(unsafe.Pointer(theDescriptor)))
 	return int16(_r1), nil
 }
 
@@ -6818,7 +7006,7 @@ func TryCreateOffsetDescriptor(theOffset unsafe.Pointer, theDescriptor unsafe.Po
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444957-createoffsetdescriptor
-func CreateOffsetDescriptor(theOffset unsafe.Pointer, theDescriptor unsafe.Pointer) int16 {
+func CreateOffsetDescriptor(theOffset int, theDescriptor *AEDesc) int16 {
 	result, callErr := TryCreateOffsetDescriptor(theOffset, theDescriptor)
 	if callErr != nil {
 		panic(callErr)
@@ -6831,11 +7019,11 @@ var _createRangeDescriptorErr error
 
 // TryCreateRangeDescriptor is like [CreateRangeDescriptor] but returns an error
 // instead of panicking if CreateRangeDescriptor is unavailable at run time.
-func TryCreateRangeDescriptor(rangeStart unsafe.Pointer, rangeStop unsafe.Pointer, disposeInputs unsafe.Pointer, theDescriptor unsafe.Pointer) (int16, error) {
+func TryCreateRangeDescriptor(rangeStart *AEDesc, rangeStop *AEDesc, disposeInputs bool, theDescriptor *AEDesc) (int16, error) {
 	if _createRangeDescriptorSymbol == 0 {
 		return 0, symbolCallError("CreateRangeDescriptor", "10.0", _createRangeDescriptorErr)
 	}
-	_r1 := appleffi.Call4(_createRangeDescriptorSymbol, uintptr(rangeStart), uintptr(rangeStop), uintptr(disposeInputs), uintptr(theDescriptor))
+	_r1 := appleffi.Call4(_createRangeDescriptorSymbol, uintptr(unsafe.Pointer(rangeStart)), uintptr(unsafe.Pointer(rangeStop)), ffiBoolToUintptr(disposeInputs), uintptr(unsafe.Pointer(theDescriptor)))
 	return int16(_r1), nil
 }
 
@@ -6847,7 +7035,7 @@ func TryCreateRangeDescriptor(rangeStart unsafe.Pointer, rangeStop unsafe.Pointe
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444087-createrangedescriptor
-func CreateRangeDescriptor(rangeStart unsafe.Pointer, rangeStop unsafe.Pointer, disposeInputs unsafe.Pointer, theDescriptor unsafe.Pointer) int16 {
+func CreateRangeDescriptor(rangeStart *AEDesc, rangeStop *AEDesc, disposeInputs bool, theDescriptor *AEDesc) int16 {
 	result, callErr := TryCreateRangeDescriptor(rangeStart, rangeStop, disposeInputs, theDescriptor)
 	if callErr != nil {
 		panic(callErr)
@@ -6883,16 +7071,17 @@ func CreateTextEncoding(encodingBase TextEncodingBase, encodingVariant TextEncod
 	return result
 }
 
-var _createTextToUnicodeInfo func(iUnicodeMapping ConstUnicodeMappingPtr, oTextToUnicodeInfo *TextToUnicodeInfo) int32
+var _createTextToUnicodeInfoSymbol uintptr
 var _createTextToUnicodeInfoErr error
 
 // TryCreateTextToUnicodeInfo is like [CreateTextToUnicodeInfo] but returns an error
 // instead of panicking if CreateTextToUnicodeInfo is unavailable at run time.
 func TryCreateTextToUnicodeInfo(iUnicodeMapping ConstUnicodeMappingPtr, oTextToUnicodeInfo *TextToUnicodeInfo) (int32, error) {
-	if _createTextToUnicodeInfo == nil {
+	if _createTextToUnicodeInfoSymbol == 0 {
 		return 0, symbolCallError("CreateTextToUnicodeInfo", "10.0", _createTextToUnicodeInfoErr)
 	}
-	return _createTextToUnicodeInfo(iUnicodeMapping, oTextToUnicodeInfo), nil
+	_r1 := appleffi.Call2(_createTextToUnicodeInfoSymbol, uintptr(unsafe.Pointer(iUnicodeMapping)), uintptr(unsafe.Pointer(oTextToUnicodeInfo)))
+	return int32(_r1), nil
 }
 
 // CreateTextToUnicodeInfo creates and returns a Unicode converter object containinginformation required for converting strings from a non-Unicode encodingto Unicode.
@@ -6970,16 +7159,17 @@ func CreateThreadPool(threadStyle ThreadStyle, numToCreate int16, stackSize int)
 	return result
 }
 
-var _createUnicodeToTextInfo func(iUnicodeMapping ConstUnicodeMappingPtr, oUnicodeToTextInfo *UnicodeToTextInfo) int32
+var _createUnicodeToTextInfoSymbol uintptr
 var _createUnicodeToTextInfoErr error
 
 // TryCreateUnicodeToTextInfo is like [CreateUnicodeToTextInfo] but returns an error
 // instead of panicking if CreateUnicodeToTextInfo is unavailable at run time.
 func TryCreateUnicodeToTextInfo(iUnicodeMapping ConstUnicodeMappingPtr, oUnicodeToTextInfo *UnicodeToTextInfo) (int32, error) {
-	if _createUnicodeToTextInfo == nil {
+	if _createUnicodeToTextInfoSymbol == 0 {
 		return 0, symbolCallError("CreateUnicodeToTextInfo", "10.0", _createUnicodeToTextInfoErr)
 	}
-	return _createUnicodeToTextInfo(iUnicodeMapping, oUnicodeToTextInfo), nil
+	_r1 := appleffi.Call2(_createUnicodeToTextInfoSymbol, uintptr(unsafe.Pointer(iUnicodeMapping)), uintptr(unsafe.Pointer(oUnicodeToTextInfo)))
+	return int32(_r1), nil
 }
 
 // CreateUnicodeToTextInfo creates and returns a Unicode converter object containinginformation required for converting strings from Unicode to a non-Unicodeencoding.
@@ -7175,12 +7365,12 @@ func CurrentProcessorSpeed() int16 {
 	return result
 }
 
-var _dCSCopyTextDefinition func(dictionary DCSDictionaryRef, textString corefoundation.CFStringRef, range_ unsafe.Pointer) corefoundation.CFStringRef
+var _dCSCopyTextDefinition func(dictionary DCSDictionaryRef, textString corefoundation.CFStringRef, range_ corefoundation.CFRange) corefoundation.CFStringRef
 var _dCSCopyTextDefinitionErr error
 
 // TryDCSCopyTextDefinition is like [DCSCopyTextDefinition] but returns an error
 // instead of panicking if DCSCopyTextDefinition is unavailable at run time.
-func TryDCSCopyTextDefinition(dictionary DCSDictionaryRef, textString corefoundation.CFStringRef, range_ unsafe.Pointer) (corefoundation.CFStringRef, error) {
+func TryDCSCopyTextDefinition(dictionary DCSDictionaryRef, textString corefoundation.CFStringRef, range_ corefoundation.CFRange) (corefoundation.CFStringRef, error) {
 	if _dCSCopyTextDefinition == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("DCSCopyTextDefinition", "10.5", _dCSCopyTextDefinitionErr)
 	}
@@ -7195,7 +7385,7 @@ func TryDCSCopyTextDefinition(dictionary DCSDictionaryRef, textString corefounda
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446842-dcscopytextdefinition
-func DCSCopyTextDefinition(dictionary DCSDictionaryRef, textString corefoundation.CFStringRef, range_ unsafe.Pointer) corefoundation.CFStringRef {
+func DCSCopyTextDefinition(dictionary DCSDictionaryRef, textString corefoundation.CFStringRef, range_ corefoundation.CFRange) corefoundation.CFStringRef {
 	result, callErr := TryDCSCopyTextDefinition(dictionary, textString, range_)
 	if callErr != nil {
 		panic(callErr)
@@ -7382,16 +7572,17 @@ func Delay(numTicks uint, finalTicks *uint) {
 	}
 }
 
-var _delegateComponentCall func(originalParams *ComponentParameters, ci ComponentInstance) ComponentResult
+var _delegateComponentCallSymbol uintptr
 var _delegateComponentCallErr error
 
 // TryDelegateComponentCall is like [DelegateComponentCall] but returns an error
 // instead of panicking if DelegateComponentCall is unavailable at run time.
 func TryDelegateComponentCall(originalParams *ComponentParameters, ci ComponentInstance) (ComponentResult, error) {
-	if _delegateComponentCall == nil {
+	if _delegateComponentCallSymbol == 0 {
 		return *new(ComponentResult), symbolCallError("DelegateComponentCall", "10.0", _delegateComponentCallErr)
 	}
-	return _delegateComponentCall(originalParams, ci), nil
+	_r1 := appleffi.Call2(_delegateComponentCallSymbol, uintptr(unsafe.Pointer(originalParams)), uintptr(unsafe.Pointer(ci)))
+	return ComponentResult(_r1), nil
 }
 
 // DelegateComponentCall allows your component to pass on a request to a specified component.
@@ -7443,16 +7634,17 @@ func DeleteGestaltValue(selector uint32) int16 {
 	return result
 }
 
-var _dequeue func(qElement QElemPtr, qHeader QHdrPtr) int16
+var _dequeueSymbol uintptr
 var _dequeueErr error
 
 // TryDequeue is like [Dequeue] but returns an error
 // instead of panicking if Dequeue is unavailable at run time.
 func TryDequeue(qElement QElemPtr, qHeader QHdrPtr) (int16, error) {
-	if _dequeue == nil {
+	if _dequeueSymbol == 0 {
 		return 0, symbolCallError("Dequeue", "10.0", _dequeueErr)
 	}
-	return _dequeue(qElement, qHeader), nil
+	_r1 := appleffi.Call2(_dequeueSymbol, uintptr(unsafe.Pointer(qElement)), uintptr(unsafe.Pointer(qHeader)))
+	return int16(_r1), nil
 }
 
 // Dequeue.
@@ -8989,17 +9181,16 @@ func DisposeUnicodeToTextRunInfo(ioUnicodeToTextRunInfo *UnicodeToTextRunInfo) i
 	return result
 }
 
-var _durationToAbsoluteSymbol uintptr
+var _durationToAbsolute func(duration int32) uint64
 var _durationToAbsoluteErr error
 
 // TryDurationToAbsolute is like [DurationToAbsolute] but returns an error
 // instead of panicking if DurationToAbsolute is unavailable at run time.
 func TryDurationToAbsolute(duration int32) (uint64, error) {
-	if _durationToAbsoluteSymbol == 0 {
+	if _durationToAbsolute == nil {
 		return 0, symbolCallError("DurationToAbsolute", "10.0", _durationToAbsoluteErr)
 	}
-	_r1 := appleffi.Call1(_durationToAbsoluteSymbol, uintptr(duration))
-	return uint64(_r1), nil
+	return _durationToAbsolute(duration), nil
 }
 
 // DurationToAbsolute.
@@ -9020,17 +9211,16 @@ func DurationToAbsolute(duration int32) uint64 {
 	return result
 }
 
-var _durationToNanosecondsSymbol uintptr
+var _durationToNanoseconds func(theDuration int32) uint64
 var _durationToNanosecondsErr error
 
 // TryDurationToNanoseconds is like [DurationToNanoseconds] but returns an error
 // instead of panicking if DurationToNanoseconds is unavailable at run time.
 func TryDurationToNanoseconds(theDuration int32) (uint64, error) {
-	if _durationToNanosecondsSymbol == 0 {
+	if _durationToNanoseconds == nil {
 		return 0, symbolCallError("DurationToNanoseconds", "10.0", _durationToNanosecondsErr)
 	}
-	_r1 := appleffi.Call1(_durationToNanosecondsSymbol, uintptr(theDuration))
-	return uint64(_r1), nil
+	return _durationToNanoseconds(theDuration), nil
 }
 
 // DurationToNanoseconds.
@@ -9109,16 +9299,16 @@ func EmptyHandle(h kernel.Handle) {
 	}
 }
 
-var _enqueue func(qElement QElemPtr, qHeader QHdrPtr)
+var _enqueueSymbol uintptr
 var _enqueueErr error
 
 // TryEnqueue is like [Enqueue] but returns an error
 // instead of panicking if Enqueue is unavailable at run time.
 func TryEnqueue(qElement QElemPtr, qHeader QHdrPtr) error {
-	if _enqueue == nil {
+	if _enqueueSymbol == 0 {
 		return symbolCallError("Enqueue", "10.0", _enqueueErr)
 	}
-	_enqueue(qElement, qHeader)
+	appleffi.Call2(_enqueueSymbol, uintptr(unsafe.Pointer(qElement)), uintptr(unsafe.Pointer(qHeader)))
 	return nil
 }
 
@@ -9138,16 +9328,17 @@ func Enqueue(qElement QElemPtr, qHeader QHdrPtr) {
 	}
 }
 
-var _fNGetDirectoryForSubscription func(subscription FNSubscriptionRef, ref *FSRef) int32
+var _fNGetDirectoryForSubscriptionSymbol uintptr
 var _fNGetDirectoryForSubscriptionErr error
 
 // TryFNGetDirectoryForSubscription is like [FNGetDirectoryForSubscription] but returns an error
 // instead of panicking if FNGetDirectoryForSubscription is unavailable at run time.
 func TryFNGetDirectoryForSubscription(subscription FNSubscriptionRef, ref *FSRef) (int32, error) {
-	if _fNGetDirectoryForSubscription == nil {
+	if _fNGetDirectoryForSubscriptionSymbol == 0 {
 		return 0, symbolCallError("FNGetDirectoryForSubscription", "10.1", _fNGetDirectoryForSubscriptionErr)
 	}
-	return _fNGetDirectoryForSubscription(subscription, ref), nil
+	_r1 := appleffi.Call2(_fNGetDirectoryForSubscriptionSymbol, uintptr(subscription), uintptr(unsafe.Pointer(ref)))
+	return int32(_r1), nil
 }
 
 // FNGetDirectoryForSubscription.
@@ -9320,16 +9511,17 @@ func FNSubscribeByPath(directoryPath []byte, callback FNSubscriptionUPP, refcon 
 	return result
 }
 
-var _fNUnsubscribe func(subscription FNSubscriptionRef) int32
+var _fNUnsubscribeSymbol uintptr
 var _fNUnsubscribeErr error
 
 // TryFNUnsubscribe is like [FNUnsubscribe] but returns an error
 // instead of panicking if FNUnsubscribe is unavailable at run time.
 func TryFNUnsubscribe(subscription FNSubscriptionRef) (int32, error) {
-	if _fNUnsubscribe == nil {
+	if _fNUnsubscribeSymbol == 0 {
 		return 0, symbolCallError("FNUnsubscribe", "10.1", _fNUnsubscribeErr)
 	}
-	return _fNUnsubscribe(subscription), nil
+	_r1 := appleffi.Call1(_fNUnsubscribeSymbol, uintptr(subscription))
+	return int32(_r1), nil
 }
 
 // FNUnsubscribe.
@@ -9381,16 +9573,17 @@ func FSAllocateFork(forkRefNum FSIORefNum, flags FSAllocationFlags, positionMode
 	return result
 }
 
-var _fSCancelVolumeOperation func(volumeOp FSVolumeOperation) int32
+var _fSCancelVolumeOperationSymbol uintptr
 var _fSCancelVolumeOperationErr error
 
 // TryFSCancelVolumeOperation is like [FSCancelVolumeOperation] but returns an error
 // instead of panicking if FSCancelVolumeOperation is unavailable at run time.
 func TryFSCancelVolumeOperation(volumeOp FSVolumeOperation) (int32, error) {
-	if _fSCancelVolumeOperation == nil {
+	if _fSCancelVolumeOperationSymbol == 0 {
 		return 0, symbolCallError("FSCancelVolumeOperation", "10.2", _fSCancelVolumeOperationErr)
 	}
-	return _fSCancelVolumeOperation(volumeOp), nil
+	_r1 := appleffi.Call1(_fSCancelVolumeOperationSymbol, uintptr(volumeOp))
+	return int32(_r1), nil
 }
 
 // FSCancelVolumeOperation.
@@ -9411,16 +9604,51 @@ func FSCancelVolumeOperation(volumeOp FSVolumeOperation) int32 {
 	return result
 }
 
-var _fSCatalogSearch func(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) int16
+var _fSCatalogSearchSymbol uintptr
 var _fSCatalogSearchErr error
 
 // TryFSCatalogSearch is like [FSCatalogSearch] but returns an error
 // instead of panicking if FSCatalogSearch is unavailable at run time.
-func TryFSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) (int16, error) {
-	if _fSCatalogSearch == nil {
+func TryFSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) (int16, error) {
+	if _fSCatalogSearchSymbol == 0 {
 		return 0, symbolCallError("FSCatalogSearch", "10.0", _fSCatalogSearchErr)
 	}
-	return _fSCatalogSearch(iterator, searchCriteria, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if searchCriteria != nil {
+		_pinner.Pin(searchCriteria)
+	}
+	if actualObjects != nil {
+		_pinner.Pin(actualObjects)
+	}
+	if containerChanged != nil {
+		_pinner.Pin(containerChanged)
+	}
+	if catalogInfos != nil {
+		_pinner.Pin(catalogInfos)
+	}
+	if refs != nil {
+		_pinner.Pin(refs)
+	}
+	if specs != nil {
+		_pinner.Pin(specs)
+	}
+	if names != nil {
+		_pinner.Pin(names)
+	}
+	_args[0] = uintptr(iterator)
+	_args[1] = uintptr(unsafe.Pointer(searchCriteria))
+	_args[2] = uintptr(maximumObjects)
+	_args[3] = uintptr(unsafe.Pointer(actualObjects))
+	_args[4] = uintptr(unsafe.Pointer(containerChanged))
+	_args[5] = uintptr(whichInfo)
+	_args[6] = uintptr(unsafe.Pointer(catalogInfos))
+	_args[7] = uintptr(unsafe.Pointer(refs))
+	_args[8] = uintptr(unsafe.Pointer(specs))
+	_args[9] = uintptr(unsafe.Pointer(names))
+	_r1, _, _ := appleffi.Call(_fSCatalogSearchSymbol, 10, &_args, 0)
+	return int16(_r1), nil
 }
 
 // FSCatalogSearch.
@@ -9433,7 +9661,7 @@ func TryFSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, max
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565862-fscatalogsearch
-func FSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) int16 {
+func FSCatalogSearch(iterator FSIterator, searchCriteria *FSSearchParams, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) int16 {
 	result, callErr := TryFSCatalogSearch(iterator, searchCriteria, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names)
 	if callErr != nil {
 		panic(callErr)
@@ -9472,16 +9700,17 @@ func FSCloseFork(forkRefNum FSIORefNum) int16 {
 	return result
 }
 
-var _fSCloseIterator func(iterator FSIterator) int16
+var _fSCloseIteratorSymbol uintptr
 var _fSCloseIteratorErr error
 
 // TryFSCloseIterator is like [FSCloseIterator] but returns an error
 // instead of panicking if FSCloseIterator is unavailable at run time.
 func TryFSCloseIterator(iterator FSIterator) (int16, error) {
-	if _fSCloseIterator == nil {
+	if _fSCloseIteratorSymbol == 0 {
 		return 0, symbolCallError("FSCloseIterator", "10.0", _fSCloseIteratorErr)
 	}
-	return _fSCloseIterator(iterator), nil
+	_r1 := appleffi.Call1(_fSCloseIteratorSymbol, uintptr(iterator))
+	return int16(_r1), nil
 }
 
 // FSCloseIterator.
@@ -9533,16 +9762,17 @@ func FSCompareFSRefs(ref1 *FSRef, ref2 *FSRef) int16 {
 	return result
 }
 
-var _fSCopyAliasInfo func(inAlias AliasHandle, targetName *uintptr, volumeName *uintptr, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) int32
+var _fSCopyAliasInfoSymbol uintptr
 var _fSCopyAliasInfoErr error
 
 // TryFSCopyAliasInfo is like [FSCopyAliasInfo] but returns an error
 // instead of panicking if FSCopyAliasInfo is unavailable at run time.
-func TryFSCopyAliasInfo(inAlias AliasHandle, targetName *uintptr, volumeName *uintptr, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) (int32, error) {
-	if _fSCopyAliasInfo == nil {
+func TryFSCopyAliasInfo(inAlias AliasHandle, targetName *kernel.HFSUniStr255, volumeName *kernel.HFSUniStr255, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) (int32, error) {
+	if _fSCopyAliasInfoSymbol == 0 {
 		return 0, symbolCallError("FSCopyAliasInfo", "10.2", _fSCopyAliasInfoErr)
 	}
-	return _fSCopyAliasInfo(inAlias, targetName, volumeName, pathString, whichInfo, info), nil
+	_r1 := appleffi.Call6(_fSCopyAliasInfoSymbol, uintptr(unsafe.Pointer(inAlias)), uintptr(unsafe.Pointer(targetName)), uintptr(unsafe.Pointer(volumeName)), uintptr(unsafe.Pointer(pathString)), uintptr(unsafe.Pointer(whichInfo)), uintptr(unsafe.Pointer(info)))
+	return int32(_r1), nil
 }
 
 // FSCopyAliasInfo returns information from an alias handle.
@@ -9555,7 +9785,7 @@ func TryFSCopyAliasInfo(inAlias AliasHandle, targetName *uintptr, volumeName *ui
 // Deprecated: Deprecated since macOS 10.8. Use [CFURLCreateResourcePropertiesForKeysFromBookmarkData(_:_:_:)](<https://developer.apple.com/documentation/CoreFoundation/CFURLCreateResourcePropertiesForKeysFromBookmarkData(_:_:_:)>) or [CFURLCreateResourcePropertyForKeyFromBookmarkData(_:_:_:)](<https://developer.apple.com/documentation/CoreFoundation/CFURLCreateResourcePropertyForKeyFromBookmarkData(_:_:_:)>).
 //
 // See: https://developer.apple.com/documentation/coreservices/1444271-fscopyaliasinfo
-func FSCopyAliasInfo(inAlias AliasHandle, targetName *uintptr, volumeName *uintptr, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) int32 {
+func FSCopyAliasInfo(inAlias AliasHandle, targetName *kernel.HFSUniStr255, volumeName *kernel.HFSUniStr255, pathString *corefoundation.CFStringRef, whichInfo *FSAliasInfoBitmap, info *FSAliasInfo) int32 {
 	result, callErr := TryFSCopyAliasInfo(inAlias, targetName, volumeName, pathString, whichInfo, info)
 	if callErr != nil {
 		panic(callErr)
@@ -9717,16 +9947,17 @@ func FSCopyURLForVolume(vRefNum FSVolumeRefNum, url *corefoundation.CFURLRef) in
 	return result
 }
 
-var _fSCreateDirectoryUnicode func(parentRef *FSRef, nameLength uint, name *uint16, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, newRef *FSRef, newSpec FSSpecPtr, newDirID *uint32) int16
+var _fSCreateDirectoryUnicodeSymbol uintptr
 var _fSCreateDirectoryUnicodeErr error
 
 // TryFSCreateDirectoryUnicode is like [FSCreateDirectoryUnicode] but returns an error
 // instead of panicking if FSCreateDirectoryUnicode is unavailable at run time.
 func TryFSCreateDirectoryUnicode(parentRef *FSRef, nameLength uint, name *uint16, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, newRef *FSRef, newSpec FSSpecPtr, newDirID *uint32) (int16, error) {
-	if _fSCreateDirectoryUnicode == nil {
+	if _fSCreateDirectoryUnicodeSymbol == 0 {
 		return 0, symbolCallError("FSCreateDirectoryUnicode", "10.0", _fSCreateDirectoryUnicodeErr)
 	}
-	return _fSCreateDirectoryUnicode(parentRef, nameLength, name, whichInfo, catalogInfo, newRef, newSpec, newDirID), nil
+	_r1 := appleffi.Call8(_fSCreateDirectoryUnicodeSymbol, uintptr(unsafe.Pointer(parentRef)), uintptr(nameLength), uintptr(unsafe.Pointer(name)), uintptr(whichInfo), uintptr(unsafe.Pointer(catalogInfo)), uintptr(unsafe.Pointer(newRef)), uintptr(unsafe.Pointer(newSpec)), uintptr(unsafe.Pointer(newDirID)))
+	return int16(_r1), nil
 }
 
 // FSCreateDirectoryUnicode.
@@ -9809,16 +10040,17 @@ func FSCreateFileAndOpenForkUnicode(parentRef *FSRef, nameLength uint, name *uin
 	return result
 }
 
-var _fSCreateFileUnicode func(parentRef *FSRef, nameLength uint, name *uint16, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, newRef *FSRef, newSpec FSSpecPtr) int16
+var _fSCreateFileUnicodeSymbol uintptr
 var _fSCreateFileUnicodeErr error
 
 // TryFSCreateFileUnicode is like [FSCreateFileUnicode] but returns an error
 // instead of panicking if FSCreateFileUnicode is unavailable at run time.
 func TryFSCreateFileUnicode(parentRef *FSRef, nameLength uint, name *uint16, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, newRef *FSRef, newSpec FSSpecPtr) (int16, error) {
-	if _fSCreateFileUnicode == nil {
+	if _fSCreateFileUnicodeSymbol == 0 {
 		return 0, symbolCallError("FSCreateFileUnicode", "10.0", _fSCreateFileUnicodeErr)
 	}
-	return _fSCreateFileUnicode(parentRef, nameLength, name, whichInfo, catalogInfo, newRef, newSpec), nil
+	_r1 := appleffi.Call7(_fSCreateFileUnicodeSymbol, uintptr(unsafe.Pointer(parentRef)), uintptr(nameLength), uintptr(unsafe.Pointer(name)), uintptr(whichInfo), uintptr(unsafe.Pointer(catalogInfo)), uintptr(unsafe.Pointer(newRef)), uintptr(unsafe.Pointer(newSpec)))
+	return int16(_r1), nil
 }
 
 // FSCreateFileUnicode.
@@ -9870,16 +10102,16 @@ func FSCreateFork(ref *FSRef, forkNameLength uint, forkName *uint16) int16 {
 	return result
 }
 
-var _fSCreateResFile func(parentRef *FSRef, nameLength uint, name *uint16, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, newRef *FSRef, newSpec FSSpecPtr)
+var _fSCreateResFileSymbol uintptr
 var _fSCreateResFileErr error
 
 // TryFSCreateResFile is like [FSCreateResFile] but returns an error
 // instead of panicking if FSCreateResFile is unavailable at run time.
 func TryFSCreateResFile(parentRef *FSRef, nameLength uint, name *uint16, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, newRef *FSRef, newSpec FSSpecPtr) error {
-	if _fSCreateResFile == nil {
+	if _fSCreateResFileSymbol == 0 {
 		return symbolCallError("FSCreateResFile", "10.0", _fSCreateResFileErr)
 	}
-	_fSCreateResFile(parentRef, nameLength, name, whichInfo, catalogInfo, newRef, newSpec)
+	appleffi.Call7(_fSCreateResFileSymbol, uintptr(unsafe.Pointer(parentRef)), uintptr(nameLength), uintptr(unsafe.Pointer(name)), uintptr(whichInfo), uintptr(unsafe.Pointer(catalogInfo)), uintptr(unsafe.Pointer(newRef)), uintptr(unsafe.Pointer(newSpec)))
 	return nil
 }
 
@@ -9899,16 +10131,47 @@ func FSCreateResFile(parentRef *FSRef, nameLength uint, name *uint16, whichInfo 
 	}
 }
 
-var _fSCreateResourceFile func(parentRef *FSRef, nameLength uint, name *uint16, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, forkNameLength uint, forkName *uint16, newRef *FSRef, newSpec FSSpecPtr) int16
+var _fSCreateResourceFileSymbol uintptr
 var _fSCreateResourceFileErr error
 
 // TryFSCreateResourceFile is like [FSCreateResourceFile] but returns an error
 // instead of panicking if FSCreateResourceFile is unavailable at run time.
 func TryFSCreateResourceFile(parentRef *FSRef, nameLength uint, name *uint16, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, forkNameLength uint, forkName *uint16, newRef *FSRef, newSpec FSSpecPtr) (int16, error) {
-	if _fSCreateResourceFile == nil {
+	if _fSCreateResourceFileSymbol == 0 {
 		return 0, symbolCallError("FSCreateResourceFile", "10.0", _fSCreateResourceFileErr)
 	}
-	return _fSCreateResourceFile(parentRef, nameLength, name, whichInfo, catalogInfo, forkNameLength, forkName, newRef, newSpec), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if parentRef != nil {
+		_pinner.Pin(parentRef)
+	}
+	if name != nil {
+		_pinner.Pin(name)
+	}
+	if catalogInfo != nil {
+		_pinner.Pin(catalogInfo)
+	}
+	if forkName != nil {
+		_pinner.Pin(forkName)
+	}
+	if newRef != nil {
+		_pinner.Pin(newRef)
+	}
+	if newSpec != nil {
+		_pinner.Pin(newSpec)
+	}
+	_args[0] = uintptr(unsafe.Pointer(parentRef))
+	_args[1] = uintptr(nameLength)
+	_args[2] = uintptr(unsafe.Pointer(name))
+	_args[3] = uintptr(whichInfo)
+	_args[4] = uintptr(unsafe.Pointer(catalogInfo))
+	_args[5] = uintptr(forkNameLength)
+	_args[6] = uintptr(unsafe.Pointer(forkName))
+	_args[7] = uintptr(unsafe.Pointer(newRef))
+	_args[8] = uintptr(unsafe.Pointer(newSpec))
+	_r1, _, _ := appleffi.Call(_fSCreateResourceFileSymbol, 9, &_args, 0)
+	return int16(_r1), nil
 }
 
 // FSCreateResourceFile.
@@ -9965,7 +10228,7 @@ var _fSCreateStringFromHFSUniStrErr error
 
 // TryFSCreateStringFromHFSUniStr is like [FSCreateStringFromHFSUniStr] but returns an error
 // instead of panicking if FSCreateStringFromHFSUniStr is unavailable at run time.
-func TryFSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr *uintptr) (corefoundation.CFStringRef, error) {
+func TryFSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr *kernel.HFSUniStr255) (corefoundation.CFStringRef, error) {
 	if _fSCreateStringFromHFSUniStrSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("FSCreateStringFromHFSUniStr", "10.4", _fSCreateStringFromHFSUniStrErr)
 	}
@@ -9983,7 +10246,7 @@ func TryFSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr 
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566957-fscreatestringfromhfsunistr
-func FSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr *uintptr) corefoundation.CFStringRef {
+func FSCreateStringFromHFSUniStr(alloc corefoundation.CFAllocatorRef, uniStr *kernel.HFSUniStr255) corefoundation.CFStringRef {
 	result, callErr := TryFSCreateStringFromHFSUniStr(alloc, uniStr)
 	if callErr != nil {
 		panic(callErr)
@@ -10115,16 +10378,17 @@ func FSDetermineIfRefIsEnclosedByFolder(domainOrVRefNum FSVolumeRefNum, folderTy
 	return result
 }
 
-var _fSDisposeVolumeOperation func(volumeOp FSVolumeOperation) int32
+var _fSDisposeVolumeOperationSymbol uintptr
 var _fSDisposeVolumeOperationErr error
 
 // TryFSDisposeVolumeOperation is like [FSDisposeVolumeOperation] but returns an error
 // instead of panicking if FSDisposeVolumeOperation is unavailable at run time.
 func TryFSDisposeVolumeOperation(volumeOp FSVolumeOperation) (int32, error) {
-	if _fSDisposeVolumeOperation == nil {
+	if _fSDisposeVolumeOperationSymbol == 0 {
 		return 0, symbolCallError("FSDisposeVolumeOperation", "10.2", _fSDisposeVolumeOperationErr)
 	}
-	return _fSDisposeVolumeOperation(volumeOp), nil
+	_r1 := appleffi.Call1(_fSDisposeVolumeOperationSymbol, uintptr(volumeOp))
+	return int32(_r1), nil
 }
 
 // FSDisposeVolumeOperation.
@@ -10206,17 +10470,16 @@ func FSEjectVolumeSync(vRefNum FSVolumeRefNum, flags uint32, dissenter *int32) i
 	return result
 }
 
-var _fSEventStreamCopyDescriptionSymbol uintptr
+var _fSEventStreamCopyDescription func(streamRef ConstFSEventStreamRef) corefoundation.CFStringRef
 var _fSEventStreamCopyDescriptionErr error
 
 // TryFSEventStreamCopyDescription is like [FSEventStreamCopyDescription] but returns an error
 // instead of panicking if FSEventStreamCopyDescription is unavailable at run time.
 func TryFSEventStreamCopyDescription(streamRef ConstFSEventStreamRef) (corefoundation.CFStringRef, error) {
-	if _fSEventStreamCopyDescriptionSymbol == 0 {
+	if _fSEventStreamCopyDescription == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("FSEventStreamCopyDescription", "10.5", _fSEventStreamCopyDescriptionErr)
 	}
-	_r1 := appleffi.Call1(_fSEventStreamCopyDescriptionSymbol, uintptr(streamRef))
-	return corefoundation.CFStringRef(_r1), nil
+	return _fSEventStreamCopyDescription(streamRef), nil
 }
 
 // FSEventStreamCopyDescription.
@@ -10235,17 +10498,16 @@ func FSEventStreamCopyDescription(streamRef ConstFSEventStreamRef) corefoundatio
 	return result
 }
 
-var _fSEventStreamCopyPathsBeingWatchedSymbol uintptr
+var _fSEventStreamCopyPathsBeingWatched func(streamRef ConstFSEventStreamRef) corefoundation.CFArrayRef
 var _fSEventStreamCopyPathsBeingWatchedErr error
 
 // TryFSEventStreamCopyPathsBeingWatched is like [FSEventStreamCopyPathsBeingWatched] but returns an error
 // instead of panicking if FSEventStreamCopyPathsBeingWatched is unavailable at run time.
 func TryFSEventStreamCopyPathsBeingWatched(streamRef ConstFSEventStreamRef) (corefoundation.CFArrayRef, error) {
-	if _fSEventStreamCopyPathsBeingWatchedSymbol == 0 {
+	if _fSEventStreamCopyPathsBeingWatched == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("FSEventStreamCopyPathsBeingWatched", "10.5", _fSEventStreamCopyPathsBeingWatchedErr)
 	}
-	_r1 := appleffi.Call1(_fSEventStreamCopyPathsBeingWatchedSymbol, uintptr(streamRef))
-	return corefoundation.CFArrayRef(_r1), nil
+	return _fSEventStreamCopyPathsBeingWatched(streamRef), nil
 }
 
 // FSEventStreamCopyPathsBeingWatched.
@@ -10264,12 +10526,12 @@ func FSEventStreamCopyPathsBeingWatched(streamRef ConstFSEventStreamRef) corefou
 	return result
 }
 
-var _fSEventStreamCreate func(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context unsafe.Pointer, pathsToWatch corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) FSEventStreamRef
+var _fSEventStreamCreate func(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context *FSEventStreamContext, pathsToWatch corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) FSEventStreamRef
 var _fSEventStreamCreateErr error
 
 // TryFSEventStreamCreate is like [FSEventStreamCreate] but returns an error
 // instead of panicking if FSEventStreamCreate is unavailable at run time.
-func TryFSEventStreamCreate(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context unsafe.Pointer, pathsToWatch corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) (FSEventStreamRef, error) {
+func TryFSEventStreamCreate(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context *FSEventStreamContext, pathsToWatch corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) (FSEventStreamRef, error) {
 	if _fSEventStreamCreate == nil {
 		return *new(FSEventStreamRef), symbolCallError("FSEventStreamCreate", "10.5", _fSEventStreamCreateErr)
 	}
@@ -10284,7 +10546,7 @@ func TryFSEventStreamCreate(allocator corefoundation.CFAllocatorRef, callback un
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/coreservices/1443980-fseventstreamcreate
-func FSEventStreamCreate(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context unsafe.Pointer, pathsToWatch corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) FSEventStreamRef {
+func FSEventStreamCreate(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context *FSEventStreamContext, pathsToWatch corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) FSEventStreamRef {
 	result, callErr := TryFSEventStreamCreate(allocator, callback, context, pathsToWatch, sinceWhen, latency, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -10292,12 +10554,12 @@ func FSEventStreamCreate(allocator corefoundation.CFAllocatorRef, callback unsaf
 	return result
 }
 
-var _fSEventStreamCreateRelativeToDevice func(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context unsafe.Pointer, deviceToWatch int32, pathsToWatchRelativeToDevice corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) FSEventStreamRef
+var _fSEventStreamCreateRelativeToDevice func(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context *FSEventStreamContext, deviceToWatch int32, pathsToWatchRelativeToDevice corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) FSEventStreamRef
 var _fSEventStreamCreateRelativeToDeviceErr error
 
 // TryFSEventStreamCreateRelativeToDevice is like [FSEventStreamCreateRelativeToDevice] but returns an error
 // instead of panicking if FSEventStreamCreateRelativeToDevice is unavailable at run time.
-func TryFSEventStreamCreateRelativeToDevice(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context unsafe.Pointer, deviceToWatch int32, pathsToWatchRelativeToDevice corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) (FSEventStreamRef, error) {
+func TryFSEventStreamCreateRelativeToDevice(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context *FSEventStreamContext, deviceToWatch int32, pathsToWatchRelativeToDevice corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) (FSEventStreamRef, error) {
 	if _fSEventStreamCreateRelativeToDevice == nil {
 		return *new(FSEventStreamRef), symbolCallError("FSEventStreamCreateRelativeToDevice", "10.5", _fSEventStreamCreateRelativeToDeviceErr)
 	}
@@ -10312,7 +10574,7 @@ func TryFSEventStreamCreateRelativeToDevice(allocator corefoundation.CFAllocator
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447341-fseventstreamcreaterelativetodev
-func FSEventStreamCreateRelativeToDevice(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context unsafe.Pointer, deviceToWatch int32, pathsToWatchRelativeToDevice corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) FSEventStreamRef {
+func FSEventStreamCreateRelativeToDevice(allocator corefoundation.CFAllocatorRef, callback unsafe.Pointer, context *FSEventStreamContext, deviceToWatch int32, pathsToWatchRelativeToDevice corefoundation.CFArrayRef, sinceWhen FSEventStreamEventId, latency corefoundation.CFTimeInterval, flags FSEventStreamCreateFlags) FSEventStreamRef {
 	result, callErr := TryFSEventStreamCreateRelativeToDevice(allocator, callback, context, deviceToWatch, pathsToWatchRelativeToDevice, sinceWhen, latency, flags)
 	if callErr != nil {
 		panic(callErr)
@@ -10320,17 +10582,16 @@ func FSEventStreamCreateRelativeToDevice(allocator corefoundation.CFAllocatorRef
 	return result
 }
 
-var _fSEventStreamFlushAsyncSymbol uintptr
+var _fSEventStreamFlushAsync func(streamRef FSEventStreamRef) FSEventStreamEventId
 var _fSEventStreamFlushAsyncErr error
 
 // TryFSEventStreamFlushAsync is like [FSEventStreamFlushAsync] but returns an error
 // instead of panicking if FSEventStreamFlushAsync is unavailable at run time.
 func TryFSEventStreamFlushAsync(streamRef FSEventStreamRef) (FSEventStreamEventId, error) {
-	if _fSEventStreamFlushAsyncSymbol == 0 {
+	if _fSEventStreamFlushAsync == nil {
 		return *new(FSEventStreamEventId), symbolCallError("FSEventStreamFlushAsync", "10.5", _fSEventStreamFlushAsyncErr)
 	}
-	_r1 := appleffi.Call1(_fSEventStreamFlushAsyncSymbol, uintptr(streamRef))
-	return FSEventStreamEventId(_r1), nil
+	return _fSEventStreamFlushAsync(streamRef), nil
 }
 
 // FSEventStreamFlushAsync.
@@ -10349,16 +10610,16 @@ func FSEventStreamFlushAsync(streamRef FSEventStreamRef) FSEventStreamEventId {
 	return result
 }
 
-var _fSEventStreamFlushSyncSymbol uintptr
+var _fSEventStreamFlushSync func(streamRef FSEventStreamRef)
 var _fSEventStreamFlushSyncErr error
 
 // TryFSEventStreamFlushSync is like [FSEventStreamFlushSync] but returns an error
 // instead of panicking if FSEventStreamFlushSync is unavailable at run time.
 func TryFSEventStreamFlushSync(streamRef FSEventStreamRef) error {
-	if _fSEventStreamFlushSyncSymbol == 0 {
+	if _fSEventStreamFlushSync == nil {
 		return symbolCallError("FSEventStreamFlushSync", "10.5", _fSEventStreamFlushSyncErr)
 	}
-	appleffi.Call1(_fSEventStreamFlushSyncSymbol, uintptr(streamRef))
+	_fSEventStreamFlushSync(streamRef)
 	return nil
 }
 
@@ -10376,17 +10637,16 @@ func FSEventStreamFlushSync(streamRef FSEventStreamRef) {
 	}
 }
 
-var _fSEventStreamGetDeviceBeingWatchedSymbol uintptr
+var _fSEventStreamGetDeviceBeingWatched func(streamRef ConstFSEventStreamRef) int32
 var _fSEventStreamGetDeviceBeingWatchedErr error
 
 // TryFSEventStreamGetDeviceBeingWatched is like [FSEventStreamGetDeviceBeingWatched] but returns an error
 // instead of panicking if FSEventStreamGetDeviceBeingWatched is unavailable at run time.
 func TryFSEventStreamGetDeviceBeingWatched(streamRef ConstFSEventStreamRef) (int32, error) {
-	if _fSEventStreamGetDeviceBeingWatchedSymbol == 0 {
+	if _fSEventStreamGetDeviceBeingWatched == nil {
 		return 0, symbolCallError("FSEventStreamGetDeviceBeingWatched", "10.5", _fSEventStreamGetDeviceBeingWatchedErr)
 	}
-	_r1 := appleffi.Call1(_fSEventStreamGetDeviceBeingWatchedSymbol, uintptr(streamRef))
-	return int32(_r1), nil
+	return _fSEventStreamGetDeviceBeingWatched(streamRef), nil
 }
 
 // FSEventStreamGetDeviceBeingWatched.
@@ -10405,17 +10665,16 @@ func FSEventStreamGetDeviceBeingWatched(streamRef ConstFSEventStreamRef) int32 {
 	return result
 }
 
-var _fSEventStreamGetLatestEventIdSymbol uintptr
+var _fSEventStreamGetLatestEventId func(streamRef ConstFSEventStreamRef) FSEventStreamEventId
 var _fSEventStreamGetLatestEventIdErr error
 
 // TryFSEventStreamGetLatestEventId is like [FSEventStreamGetLatestEventId] but returns an error
 // instead of panicking if FSEventStreamGetLatestEventId is unavailable at run time.
 func TryFSEventStreamGetLatestEventId(streamRef ConstFSEventStreamRef) (FSEventStreamEventId, error) {
-	if _fSEventStreamGetLatestEventIdSymbol == 0 {
+	if _fSEventStreamGetLatestEventId == nil {
 		return *new(FSEventStreamEventId), symbolCallError("FSEventStreamGetLatestEventId", "10.5", _fSEventStreamGetLatestEventIdErr)
 	}
-	_r1 := appleffi.Call1(_fSEventStreamGetLatestEventIdSymbol, uintptr(streamRef))
-	return FSEventStreamEventId(_r1), nil
+	return _fSEventStreamGetLatestEventId(streamRef), nil
 }
 
 // FSEventStreamGetLatestEventId.
@@ -10434,16 +10693,16 @@ func FSEventStreamGetLatestEventId(streamRef ConstFSEventStreamRef) FSEventStrea
 	return result
 }
 
-var _fSEventStreamInvalidateSymbol uintptr
+var _fSEventStreamInvalidate func(streamRef FSEventStreamRef)
 var _fSEventStreamInvalidateErr error
 
 // TryFSEventStreamInvalidate is like [FSEventStreamInvalidate] but returns an error
 // instead of panicking if FSEventStreamInvalidate is unavailable at run time.
 func TryFSEventStreamInvalidate(streamRef FSEventStreamRef) error {
-	if _fSEventStreamInvalidateSymbol == 0 {
+	if _fSEventStreamInvalidate == nil {
 		return symbolCallError("FSEventStreamInvalidate", "10.5", _fSEventStreamInvalidateErr)
 	}
-	appleffi.Call1(_fSEventStreamInvalidateSymbol, uintptr(streamRef))
+	_fSEventStreamInvalidate(streamRef)
 	return nil
 }
 
@@ -10461,16 +10720,16 @@ func FSEventStreamInvalidate(streamRef FSEventStreamRef) {
 	}
 }
 
-var _fSEventStreamReleaseSymbol uintptr
+var _fSEventStreamRelease func(streamRef FSEventStreamRef)
 var _fSEventStreamReleaseErr error
 
 // TryFSEventStreamRelease is like [FSEventStreamRelease] but returns an error
 // instead of panicking if FSEventStreamRelease is unavailable at run time.
 func TryFSEventStreamRelease(streamRef FSEventStreamRef) error {
-	if _fSEventStreamReleaseSymbol == 0 {
+	if _fSEventStreamRelease == nil {
 		return symbolCallError("FSEventStreamRelease", "10.5", _fSEventStreamReleaseErr)
 	}
-	appleffi.Call1(_fSEventStreamReleaseSymbol, uintptr(streamRef))
+	_fSEventStreamRelease(streamRef)
 	return nil
 }
 
@@ -10488,16 +10747,16 @@ func FSEventStreamRelease(streamRef FSEventStreamRef) {
 	}
 }
 
-var _fSEventStreamRetainSymbol uintptr
+var _fSEventStreamRetain func(streamRef FSEventStreamRef)
 var _fSEventStreamRetainErr error
 
 // TryFSEventStreamRetain is like [FSEventStreamRetain] but returns an error
 // instead of panicking if FSEventStreamRetain is unavailable at run time.
 func TryFSEventStreamRetain(streamRef FSEventStreamRef) error {
-	if _fSEventStreamRetainSymbol == 0 {
+	if _fSEventStreamRetain == nil {
 		return symbolCallError("FSEventStreamRetain", "10.5", _fSEventStreamRetainErr)
 	}
-	appleffi.Call1(_fSEventStreamRetainSymbol, uintptr(streamRef))
+	_fSEventStreamRetain(streamRef)
 	return nil
 }
 
@@ -10515,16 +10774,16 @@ func FSEventStreamRetain(streamRef FSEventStreamRef) {
 	}
 }
 
-var _fSEventStreamScheduleWithRunLoopSymbol uintptr
+var _fSEventStreamScheduleWithRunLoop func(streamRef FSEventStreamRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
 var _fSEventStreamScheduleWithRunLoopErr error
 
 // TryFSEventStreamScheduleWithRunLoop is like [FSEventStreamScheduleWithRunLoop] but returns an error
 // instead of panicking if FSEventStreamScheduleWithRunLoop is unavailable at run time.
 func TryFSEventStreamScheduleWithRunLoop(streamRef FSEventStreamRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
-	if _fSEventStreamScheduleWithRunLoopSymbol == 0 {
+	if _fSEventStreamScheduleWithRunLoop == nil {
 		return symbolCallError("FSEventStreamScheduleWithRunLoop", "10.5", _fSEventStreamScheduleWithRunLoopErr)
 	}
-	appleffi.Call3(_fSEventStreamScheduleWithRunLoopSymbol, uintptr(streamRef), uintptr(runLoop), uintptr(runLoopMode))
+	_fSEventStreamScheduleWithRunLoop(streamRef, runLoop, runLoopMode)
 	return nil
 }
 
@@ -10571,17 +10830,16 @@ func FSEventStreamSetDispatchQueue(streamRef FSEventStreamRef, q dispatch.Queue)
 	}
 }
 
-var _fSEventStreamSetExclusionPathsSymbol uintptr
+var _fSEventStreamSetExclusionPaths func(streamRef FSEventStreamRef, pathsToExclude corefoundation.CFArrayRef) bool
 var _fSEventStreamSetExclusionPathsErr error
 
 // TryFSEventStreamSetExclusionPaths is like [FSEventStreamSetExclusionPaths] but returns an error
 // instead of panicking if FSEventStreamSetExclusionPaths is unavailable at run time.
 func TryFSEventStreamSetExclusionPaths(streamRef FSEventStreamRef, pathsToExclude corefoundation.CFArrayRef) (bool, error) {
-	if _fSEventStreamSetExclusionPathsSymbol == 0 {
+	if _fSEventStreamSetExclusionPaths == nil {
 		return false, symbolCallError("FSEventStreamSetExclusionPaths", "10.9", _fSEventStreamSetExclusionPathsErr)
 	}
-	_r1 := appleffi.Call2(_fSEventStreamSetExclusionPathsSymbol, uintptr(streamRef), uintptr(pathsToExclude))
-	return byte(_r1) != 0, nil
+	return _fSEventStreamSetExclusionPaths(streamRef, pathsToExclude), nil
 }
 
 // FSEventStreamSetExclusionPaths.
@@ -10600,16 +10858,16 @@ func FSEventStreamSetExclusionPaths(streamRef FSEventStreamRef, pathsToExclude c
 	return result
 }
 
-var _fSEventStreamShowSymbol uintptr
+var _fSEventStreamShow func(streamRef ConstFSEventStreamRef)
 var _fSEventStreamShowErr error
 
 // TryFSEventStreamShow is like [FSEventStreamShow] but returns an error
 // instead of panicking if FSEventStreamShow is unavailable at run time.
 func TryFSEventStreamShow(streamRef ConstFSEventStreamRef) error {
-	if _fSEventStreamShowSymbol == 0 {
+	if _fSEventStreamShow == nil {
 		return symbolCallError("FSEventStreamShow", "10.5", _fSEventStreamShowErr)
 	}
-	appleffi.Call1(_fSEventStreamShowSymbol, uintptr(streamRef))
+	_fSEventStreamShow(streamRef)
 	return nil
 }
 
@@ -10627,17 +10885,16 @@ func FSEventStreamShow(streamRef ConstFSEventStreamRef) {
 	}
 }
 
-var _fSEventStreamStartSymbol uintptr
+var _fSEventStreamStart func(streamRef FSEventStreamRef) bool
 var _fSEventStreamStartErr error
 
 // TryFSEventStreamStart is like [FSEventStreamStart] but returns an error
 // instead of panicking if FSEventStreamStart is unavailable at run time.
 func TryFSEventStreamStart(streamRef FSEventStreamRef) (bool, error) {
-	if _fSEventStreamStartSymbol == 0 {
+	if _fSEventStreamStart == nil {
 		return false, symbolCallError("FSEventStreamStart", "10.5", _fSEventStreamStartErr)
 	}
-	_r1 := appleffi.Call1(_fSEventStreamStartSymbol, uintptr(streamRef))
-	return byte(_r1) != 0, nil
+	return _fSEventStreamStart(streamRef), nil
 }
 
 // FSEventStreamStart.
@@ -10656,16 +10913,16 @@ func FSEventStreamStart(streamRef FSEventStreamRef) bool {
 	return result
 }
 
-var _fSEventStreamStopSymbol uintptr
+var _fSEventStreamStop func(streamRef FSEventStreamRef)
 var _fSEventStreamStopErr error
 
 // TryFSEventStreamStop is like [FSEventStreamStop] but returns an error
 // instead of panicking if FSEventStreamStop is unavailable at run time.
 func TryFSEventStreamStop(streamRef FSEventStreamRef) error {
-	if _fSEventStreamStopSymbol == 0 {
+	if _fSEventStreamStop == nil {
 		return symbolCallError("FSEventStreamStop", "10.5", _fSEventStreamStopErr)
 	}
-	appleffi.Call1(_fSEventStreamStopSymbol, uintptr(streamRef))
+	_fSEventStreamStop(streamRef)
 	return nil
 }
 
@@ -10683,16 +10940,16 @@ func FSEventStreamStop(streamRef FSEventStreamRef) {
 	}
 }
 
-var _fSEventStreamUnscheduleFromRunLoopSymbol uintptr
+var _fSEventStreamUnscheduleFromRunLoop func(streamRef FSEventStreamRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
 var _fSEventStreamUnscheduleFromRunLoopErr error
 
 // TryFSEventStreamUnscheduleFromRunLoop is like [FSEventStreamUnscheduleFromRunLoop] but returns an error
 // instead of panicking if FSEventStreamUnscheduleFromRunLoop is unavailable at run time.
 func TryFSEventStreamUnscheduleFromRunLoop(streamRef FSEventStreamRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
-	if _fSEventStreamUnscheduleFromRunLoopSymbol == 0 {
+	if _fSEventStreamUnscheduleFromRunLoop == nil {
 		return symbolCallError("FSEventStreamUnscheduleFromRunLoop", "10.5", _fSEventStreamUnscheduleFromRunLoopErr)
 	}
-	appleffi.Call3(_fSEventStreamUnscheduleFromRunLoopSymbol, uintptr(streamRef), uintptr(runLoop), uintptr(runLoopMode))
+	_fSEventStreamUnscheduleFromRunLoop(streamRef, runLoop, runLoopMode)
 	return nil
 }
 
@@ -10858,16 +11115,17 @@ func FSExchangeObjects(ref *FSRef, destRef *FSRef) int16 {
 	return result
 }
 
-var _fSFileOperationCancel func(fileOp FSFileOperationRef) int32
+var _fSFileOperationCancelSymbol uintptr
 var _fSFileOperationCancelErr error
 
 // TryFSFileOperationCancel is like [FSFileOperationCancel] but returns an error
 // instead of panicking if FSFileOperationCancel is unavailable at run time.
 func TryFSFileOperationCancel(fileOp FSFileOperationRef) (int32, error) {
-	if _fSFileOperationCancel == nil {
+	if _fSFileOperationCancelSymbol == 0 {
 		return 0, symbolCallError("FSFileOperationCancel", "10.4", _fSFileOperationCancelErr)
 	}
-	return _fSFileOperationCancel(fileOp), nil
+	_r1 := appleffi.Call1(_fSFileOperationCancelSymbol, uintptr(fileOp))
+	return int32(_r1), nil
 }
 
 // FSFileOperationCancel.
@@ -10888,16 +11146,17 @@ func FSFileOperationCancel(fileOp FSFileOperationRef) int32 {
 	return result
 }
 
-var _fSFileOperationCopyStatus func(fileOp FSFileOperationRef, currentItem *FSRef, stage *FSFileOperationStage, err *int32, statusDictionary *corefoundation.CFDictionaryRef, info unsafe.Pointer) int32
+var _fSFileOperationCopyStatusSymbol uintptr
 var _fSFileOperationCopyStatusErr error
 
 // TryFSFileOperationCopyStatus is like [FSFileOperationCopyStatus] but returns an error
 // instead of panicking if FSFileOperationCopyStatus is unavailable at run time.
 func TryFSFileOperationCopyStatus(fileOp FSFileOperationRef, currentItem *FSRef, stage *FSFileOperationStage, err *int32, statusDictionary *corefoundation.CFDictionaryRef, info unsafe.Pointer) (int32, error) {
-	if _fSFileOperationCopyStatus == nil {
+	if _fSFileOperationCopyStatusSymbol == 0 {
 		return 0, symbolCallError("FSFileOperationCopyStatus", "10.4", _fSFileOperationCopyStatusErr)
 	}
-	return _fSFileOperationCopyStatus(fileOp, currentItem, stage, err, statusDictionary, info), nil
+	_r1 := appleffi.Call6(_fSFileOperationCopyStatusSymbol, uintptr(fileOp), uintptr(unsafe.Pointer(currentItem)), uintptr(unsafe.Pointer(stage)), uintptr(unsafe.Pointer(err)), uintptr(unsafe.Pointer(statusDictionary)), uintptr(info))
+	return int32(_r1), nil
 }
 
 // FSFileOperationCopyStatus.
@@ -10918,16 +11177,17 @@ func FSFileOperationCopyStatus(fileOp FSFileOperationRef, currentItem *FSRef, st
 	return result
 }
 
-var _fSFileOperationCreate func(alloc corefoundation.CFAllocatorRef) FSFileOperationRef
+var _fSFileOperationCreateSymbol uintptr
 var _fSFileOperationCreateErr error
 
 // TryFSFileOperationCreate is like [FSFileOperationCreate] but returns an error
 // instead of panicking if FSFileOperationCreate is unavailable at run time.
 func TryFSFileOperationCreate(alloc corefoundation.CFAllocatorRef) (FSFileOperationRef, error) {
-	if _fSFileOperationCreate == nil {
+	if _fSFileOperationCreateSymbol == 0 {
 		return *new(FSFileOperationRef), symbolCallError("FSFileOperationCreate", "10.4", _fSFileOperationCreateErr)
 	}
-	return _fSFileOperationCreate(alloc), nil
+	_r1 := appleffi.Call1(_fSFileOperationCreateSymbol, uintptr(alloc))
+	return FSFileOperationRef(_r1), nil
 }
 
 // FSFileOperationCreate.
@@ -10979,16 +11239,17 @@ func FSFileOperationGetTypeID() uint {
 	return result
 }
 
-var _fSFileOperationScheduleWithRunLoop func(fileOp FSFileOperationRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) int32
+var _fSFileOperationScheduleWithRunLoopSymbol uintptr
 var _fSFileOperationScheduleWithRunLoopErr error
 
 // TryFSFileOperationScheduleWithRunLoop is like [FSFileOperationScheduleWithRunLoop] but returns an error
 // instead of panicking if FSFileOperationScheduleWithRunLoop is unavailable at run time.
 func TryFSFileOperationScheduleWithRunLoop(fileOp FSFileOperationRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (int32, error) {
-	if _fSFileOperationScheduleWithRunLoop == nil {
+	if _fSFileOperationScheduleWithRunLoopSymbol == 0 {
 		return 0, symbolCallError("FSFileOperationScheduleWithRunLoop", "10.4", _fSFileOperationScheduleWithRunLoopErr)
 	}
-	return _fSFileOperationScheduleWithRunLoop(fileOp, runLoop, runLoopMode), nil
+	_r1 := appleffi.Call3(_fSFileOperationScheduleWithRunLoopSymbol, uintptr(fileOp), uintptr(runLoop), uintptr(runLoopMode))
+	return int32(_r1), nil
 }
 
 // FSFileOperationScheduleWithRunLoop.
@@ -11009,16 +11270,17 @@ func FSFileOperationScheduleWithRunLoop(fileOp FSFileOperationRef, runLoop coref
 	return result
 }
 
-var _fSFileOperationUnscheduleFromRunLoop func(fileOp FSFileOperationRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) int32
+var _fSFileOperationUnscheduleFromRunLoopSymbol uintptr
 var _fSFileOperationUnscheduleFromRunLoopErr error
 
 // TryFSFileOperationUnscheduleFromRunLoop is like [FSFileOperationUnscheduleFromRunLoop] but returns an error
 // instead of panicking if FSFileOperationUnscheduleFromRunLoop is unavailable at run time.
 func TryFSFileOperationUnscheduleFromRunLoop(fileOp FSFileOperationRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (int32, error) {
-	if _fSFileOperationUnscheduleFromRunLoop == nil {
+	if _fSFileOperationUnscheduleFromRunLoopSymbol == 0 {
 		return 0, symbolCallError("FSFileOperationUnscheduleFromRunLoop", "10.4", _fSFileOperationUnscheduleFromRunLoopErr)
 	}
-	return _fSFileOperationUnscheduleFromRunLoop(fileOp, runLoop, runLoopMode), nil
+	_r1 := appleffi.Call3(_fSFileOperationUnscheduleFromRunLoopSymbol, uintptr(fileOp), uintptr(runLoop), uintptr(runLoopMode))
+	return int32(_r1), nil
 }
 
 // FSFileOperationUnscheduleFromRunLoop.
@@ -11039,16 +11301,17 @@ func FSFileOperationUnscheduleFromRunLoop(fileOp FSFileOperationRef, runLoop cor
 	return result
 }
 
-var _fSFileSecurityCopyAccessControlList func(fileSec FSFileSecurityRef, accessControlList unsafe.Pointer) int32
+var _fSFileSecurityCopyAccessControlListSymbol uintptr
 var _fSFileSecurityCopyAccessControlListErr error
 
 // TryFSFileSecurityCopyAccessControlList is like [FSFileSecurityCopyAccessControlList] but returns an error
 // instead of panicking if FSFileSecurityCopyAccessControlList is unavailable at run time.
 func TryFSFileSecurityCopyAccessControlList(fileSec FSFileSecurityRef, accessControlList unsafe.Pointer) (int32, error) {
-	if _fSFileSecurityCopyAccessControlList == nil {
+	if _fSFileSecurityCopyAccessControlListSymbol == 0 {
 		return 0, symbolCallError("FSFileSecurityCopyAccessControlList", "10.4", _fSFileSecurityCopyAccessControlListErr)
 	}
-	return _fSFileSecurityCopyAccessControlList(fileSec, accessControlList), nil
+	_r1 := appleffi.Call2(_fSFileSecurityCopyAccessControlListSymbol, uintptr(fileSec), uintptr(accessControlList))
+	return int32(_r1), nil
 }
 
 // FSFileSecurityCopyAccessControlList.
@@ -11069,16 +11332,17 @@ func FSFileSecurityCopyAccessControlList(fileSec FSFileSecurityRef, accessContro
 	return result
 }
 
-var _fSFileSecurityCreate func(alloc corefoundation.CFAllocatorRef) FSFileSecurityRef
+var _fSFileSecurityCreateSymbol uintptr
 var _fSFileSecurityCreateErr error
 
 // TryFSFileSecurityCreate is like [FSFileSecurityCreate] but returns an error
 // instead of panicking if FSFileSecurityCreate is unavailable at run time.
 func TryFSFileSecurityCreate(alloc corefoundation.CFAllocatorRef) (FSFileSecurityRef, error) {
-	if _fSFileSecurityCreate == nil {
+	if _fSFileSecurityCreateSymbol == 0 {
 		return *new(FSFileSecurityRef), symbolCallError("FSFileSecurityCreate", "10.4", _fSFileSecurityCreateErr)
 	}
-	return _fSFileSecurityCreate(alloc), nil
+	_r1 := appleffi.Call1(_fSFileSecurityCreateSymbol, uintptr(alloc))
+	return FSFileSecurityRef(_r1), nil
 }
 
 // FSFileSecurityCreate.
@@ -11099,16 +11363,17 @@ func FSFileSecurityCreate(alloc corefoundation.CFAllocatorRef) FSFileSecurityRef
 	return result
 }
 
-var _fSFileSecurityCreateWithFSPermissionInfo func(alloc corefoundation.CFAllocatorRef, permissions *FSPermissionInfo) FSFileSecurityRef
+var _fSFileSecurityCreateWithFSPermissionInfoSymbol uintptr
 var _fSFileSecurityCreateWithFSPermissionInfoErr error
 
 // TryFSFileSecurityCreateWithFSPermissionInfo is like [FSFileSecurityCreateWithFSPermissionInfo] but returns an error
 // instead of panicking if FSFileSecurityCreateWithFSPermissionInfo is unavailable at run time.
 func TryFSFileSecurityCreateWithFSPermissionInfo(alloc corefoundation.CFAllocatorRef, permissions *FSPermissionInfo) (FSFileSecurityRef, error) {
-	if _fSFileSecurityCreateWithFSPermissionInfo == nil {
+	if _fSFileSecurityCreateWithFSPermissionInfoSymbol == 0 {
 		return *new(FSFileSecurityRef), symbolCallError("FSFileSecurityCreateWithFSPermissionInfo", "10.4", _fSFileSecurityCreateWithFSPermissionInfoErr)
 	}
-	return _fSFileSecurityCreateWithFSPermissionInfo(alloc, permissions), nil
+	_r1 := appleffi.Call2(_fSFileSecurityCreateWithFSPermissionInfoSymbol, uintptr(alloc), uintptr(unsafe.Pointer(permissions)))
+	return FSFileSecurityRef(_r1), nil
 }
 
 // FSFileSecurityCreateWithFSPermissionInfo.
@@ -11129,16 +11394,17 @@ func FSFileSecurityCreateWithFSPermissionInfo(alloc corefoundation.CFAllocatorRe
 	return result
 }
 
-var _fSFileSecurityGetGroup func(fileSec FSFileSecurityRef, group *uint32) int32
+var _fSFileSecurityGetGroupSymbol uintptr
 var _fSFileSecurityGetGroupErr error
 
 // TryFSFileSecurityGetGroup is like [FSFileSecurityGetGroup] but returns an error
 // instead of panicking if FSFileSecurityGetGroup is unavailable at run time.
 func TryFSFileSecurityGetGroup(fileSec FSFileSecurityRef, group *uint32) (int32, error) {
-	if _fSFileSecurityGetGroup == nil {
+	if _fSFileSecurityGetGroupSymbol == 0 {
 		return 0, symbolCallError("FSFileSecurityGetGroup", "10.4", _fSFileSecurityGetGroupErr)
 	}
-	return _fSFileSecurityGetGroup(fileSec, group), nil
+	_r1 := appleffi.Call2(_fSFileSecurityGetGroupSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(group)))
+	return int32(_r1), nil
 }
 
 // FSFileSecurityGetGroup.
@@ -11159,16 +11425,17 @@ func FSFileSecurityGetGroup(fileSec FSFileSecurityRef, group *uint32) int32 {
 	return result
 }
 
-var _fSFileSecurityGetGroupUUID func(fileSec FSFileSecurityRef, group *corefoundation.CFUUIDBytes) int32
+var _fSFileSecurityGetGroupUUIDSymbol uintptr
 var _fSFileSecurityGetGroupUUIDErr error
 
 // TryFSFileSecurityGetGroupUUID is like [FSFileSecurityGetGroupUUID] but returns an error
 // instead of panicking if FSFileSecurityGetGroupUUID is unavailable at run time.
 func TryFSFileSecurityGetGroupUUID(fileSec FSFileSecurityRef, group *corefoundation.CFUUIDBytes) (int32, error) {
-	if _fSFileSecurityGetGroupUUID == nil {
+	if _fSFileSecurityGetGroupUUIDSymbol == 0 {
 		return 0, symbolCallError("FSFileSecurityGetGroupUUID", "10.4", _fSFileSecurityGetGroupUUIDErr)
 	}
-	return _fSFileSecurityGetGroupUUID(fileSec, group), nil
+	_r1 := appleffi.Call2(_fSFileSecurityGetGroupUUIDSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(group)))
+	return int32(_r1), nil
 }
 
 // FSFileSecurityGetGroupUUID.
@@ -11189,16 +11456,17 @@ func FSFileSecurityGetGroupUUID(fileSec FSFileSecurityRef, group *corefoundation
 	return result
 }
 
-var _fSFileSecurityGetMode func(fileSec FSFileSecurityRef, mode *uint16) int32
+var _fSFileSecurityGetModeSymbol uintptr
 var _fSFileSecurityGetModeErr error
 
 // TryFSFileSecurityGetMode is like [FSFileSecurityGetMode] but returns an error
 // instead of panicking if FSFileSecurityGetMode is unavailable at run time.
 func TryFSFileSecurityGetMode(fileSec FSFileSecurityRef, mode *uint16) (int32, error) {
-	if _fSFileSecurityGetMode == nil {
+	if _fSFileSecurityGetModeSymbol == 0 {
 		return 0, symbolCallError("FSFileSecurityGetMode", "10.4", _fSFileSecurityGetModeErr)
 	}
-	return _fSFileSecurityGetMode(fileSec, mode), nil
+	_r1 := appleffi.Call2(_fSFileSecurityGetModeSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(mode)))
+	return int32(_r1), nil
 }
 
 // FSFileSecurityGetMode.
@@ -11219,16 +11487,17 @@ func FSFileSecurityGetMode(fileSec FSFileSecurityRef, mode *uint16) int32 {
 	return result
 }
 
-var _fSFileSecurityGetOwner func(fileSec FSFileSecurityRef, owner *uint32) int32
+var _fSFileSecurityGetOwnerSymbol uintptr
 var _fSFileSecurityGetOwnerErr error
 
 // TryFSFileSecurityGetOwner is like [FSFileSecurityGetOwner] but returns an error
 // instead of panicking if FSFileSecurityGetOwner is unavailable at run time.
 func TryFSFileSecurityGetOwner(fileSec FSFileSecurityRef, owner *uint32) (int32, error) {
-	if _fSFileSecurityGetOwner == nil {
+	if _fSFileSecurityGetOwnerSymbol == 0 {
 		return 0, symbolCallError("FSFileSecurityGetOwner", "10.4", _fSFileSecurityGetOwnerErr)
 	}
-	return _fSFileSecurityGetOwner(fileSec, owner), nil
+	_r1 := appleffi.Call2(_fSFileSecurityGetOwnerSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(owner)))
+	return int32(_r1), nil
 }
 
 // FSFileSecurityGetOwner.
@@ -11249,16 +11518,17 @@ func FSFileSecurityGetOwner(fileSec FSFileSecurityRef, owner *uint32) int32 {
 	return result
 }
 
-var _fSFileSecurityGetOwnerUUID func(fileSec FSFileSecurityRef, owner *corefoundation.CFUUIDBytes) int32
+var _fSFileSecurityGetOwnerUUIDSymbol uintptr
 var _fSFileSecurityGetOwnerUUIDErr error
 
 // TryFSFileSecurityGetOwnerUUID is like [FSFileSecurityGetOwnerUUID] but returns an error
 // instead of panicking if FSFileSecurityGetOwnerUUID is unavailable at run time.
 func TryFSFileSecurityGetOwnerUUID(fileSec FSFileSecurityRef, owner *corefoundation.CFUUIDBytes) (int32, error) {
-	if _fSFileSecurityGetOwnerUUID == nil {
+	if _fSFileSecurityGetOwnerUUIDSymbol == 0 {
 		return 0, symbolCallError("FSFileSecurityGetOwnerUUID", "10.4", _fSFileSecurityGetOwnerUUIDErr)
 	}
-	return _fSFileSecurityGetOwnerUUID(fileSec, owner), nil
+	_r1 := appleffi.Call2(_fSFileSecurityGetOwnerUUIDSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(owner)))
+	return int32(_r1), nil
 }
 
 // FSFileSecurityGetOwnerUUID.
@@ -11310,16 +11580,17 @@ func FSFileSecurityGetTypeID() uint {
 	return result
 }
 
-var _fSFileSecurityRefCreateCopy func(alloc corefoundation.CFAllocatorRef, fileSec FSFileSecurityRef) FSFileSecurityRef
+var _fSFileSecurityRefCreateCopySymbol uintptr
 var _fSFileSecurityRefCreateCopyErr error
 
 // TryFSFileSecurityRefCreateCopy is like [FSFileSecurityRefCreateCopy] but returns an error
 // instead of panicking if FSFileSecurityRefCreateCopy is unavailable at run time.
 func TryFSFileSecurityRefCreateCopy(alloc corefoundation.CFAllocatorRef, fileSec FSFileSecurityRef) (FSFileSecurityRef, error) {
-	if _fSFileSecurityRefCreateCopy == nil {
+	if _fSFileSecurityRefCreateCopySymbol == 0 {
 		return *new(FSFileSecurityRef), symbolCallError("FSFileSecurityRefCreateCopy", "10.4", _fSFileSecurityRefCreateCopyErr)
 	}
-	return _fSFileSecurityRefCreateCopy(alloc, fileSec), nil
+	_r1 := appleffi.Call2(_fSFileSecurityRefCreateCopySymbol, uintptr(alloc), uintptr(fileSec))
+	return FSFileSecurityRef(_r1), nil
 }
 
 // FSFileSecurityRefCreateCopy.
@@ -11340,16 +11611,17 @@ func FSFileSecurityRefCreateCopy(alloc corefoundation.CFAllocatorRef, fileSec FS
 	return result
 }
 
-var _fSFileSecuritySetAccessControlList func(fileSec FSFileSecurityRef, accessControlList unsafe.Pointer) int32
+var _fSFileSecuritySetAccessControlListSymbol uintptr
 var _fSFileSecuritySetAccessControlListErr error
 
 // TryFSFileSecuritySetAccessControlList is like [FSFileSecuritySetAccessControlList] but returns an error
 // instead of panicking if FSFileSecuritySetAccessControlList is unavailable at run time.
 func TryFSFileSecuritySetAccessControlList(fileSec FSFileSecurityRef, accessControlList unsafe.Pointer) (int32, error) {
-	if _fSFileSecuritySetAccessControlList == nil {
+	if _fSFileSecuritySetAccessControlListSymbol == 0 {
 		return 0, symbolCallError("FSFileSecuritySetAccessControlList", "10.4", _fSFileSecuritySetAccessControlListErr)
 	}
-	return _fSFileSecuritySetAccessControlList(fileSec, accessControlList), nil
+	_r1 := appleffi.Call2(_fSFileSecuritySetAccessControlListSymbol, uintptr(fileSec), uintptr(accessControlList))
+	return int32(_r1), nil
 }
 
 // FSFileSecuritySetAccessControlList.
@@ -11370,16 +11642,17 @@ func FSFileSecuritySetAccessControlList(fileSec FSFileSecurityRef, accessControl
 	return result
 }
 
-var _fSFileSecuritySetGroup func(fileSec FSFileSecurityRef, group uint32) int32
+var _fSFileSecuritySetGroupSymbol uintptr
 var _fSFileSecuritySetGroupErr error
 
 // TryFSFileSecuritySetGroup is like [FSFileSecuritySetGroup] but returns an error
 // instead of panicking if FSFileSecuritySetGroup is unavailable at run time.
 func TryFSFileSecuritySetGroup(fileSec FSFileSecurityRef, group uint32) (int32, error) {
-	if _fSFileSecuritySetGroup == nil {
+	if _fSFileSecuritySetGroupSymbol == 0 {
 		return 0, symbolCallError("FSFileSecuritySetGroup", "10.4", _fSFileSecuritySetGroupErr)
 	}
-	return _fSFileSecuritySetGroup(fileSec, group), nil
+	_r1 := appleffi.Call2(_fSFileSecuritySetGroupSymbol, uintptr(fileSec), uintptr(group))
+	return int32(_r1), nil
 }
 
 // FSFileSecuritySetGroup.
@@ -11400,16 +11673,17 @@ func FSFileSecuritySetGroup(fileSec FSFileSecurityRef, group uint32) int32 {
 	return result
 }
 
-var _fSFileSecuritySetGroupUUID func(fileSec FSFileSecurityRef, group *corefoundation.CFUUIDBytes) int32
+var _fSFileSecuritySetGroupUUIDSymbol uintptr
 var _fSFileSecuritySetGroupUUIDErr error
 
 // TryFSFileSecuritySetGroupUUID is like [FSFileSecuritySetGroupUUID] but returns an error
 // instead of panicking if FSFileSecuritySetGroupUUID is unavailable at run time.
 func TryFSFileSecuritySetGroupUUID(fileSec FSFileSecurityRef, group *corefoundation.CFUUIDBytes) (int32, error) {
-	if _fSFileSecuritySetGroupUUID == nil {
+	if _fSFileSecuritySetGroupUUIDSymbol == 0 {
 		return 0, symbolCallError("FSFileSecuritySetGroupUUID", "10.4", _fSFileSecuritySetGroupUUIDErr)
 	}
-	return _fSFileSecuritySetGroupUUID(fileSec, group), nil
+	_r1 := appleffi.Call2(_fSFileSecuritySetGroupUUIDSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(group)))
+	return int32(_r1), nil
 }
 
 // FSFileSecuritySetGroupUUID.
@@ -11430,16 +11704,17 @@ func FSFileSecuritySetGroupUUID(fileSec FSFileSecurityRef, group *corefoundation
 	return result
 }
 
-var _fSFileSecuritySetMode func(fileSec FSFileSecurityRef, mode uint16) int32
+var _fSFileSecuritySetModeSymbol uintptr
 var _fSFileSecuritySetModeErr error
 
 // TryFSFileSecuritySetMode is like [FSFileSecuritySetMode] but returns an error
 // instead of panicking if FSFileSecuritySetMode is unavailable at run time.
 func TryFSFileSecuritySetMode(fileSec FSFileSecurityRef, mode uint16) (int32, error) {
-	if _fSFileSecuritySetMode == nil {
+	if _fSFileSecuritySetModeSymbol == 0 {
 		return 0, symbolCallError("FSFileSecuritySetMode", "10.4", _fSFileSecuritySetModeErr)
 	}
-	return _fSFileSecuritySetMode(fileSec, mode), nil
+	_r1 := appleffi.Call2(_fSFileSecuritySetModeSymbol, uintptr(fileSec), uintptr(mode))
+	return int32(_r1), nil
 }
 
 // FSFileSecuritySetMode.
@@ -11460,16 +11735,17 @@ func FSFileSecuritySetMode(fileSec FSFileSecurityRef, mode uint16) int32 {
 	return result
 }
 
-var _fSFileSecuritySetOwner func(fileSec FSFileSecurityRef, owner uint32) int32
+var _fSFileSecuritySetOwnerSymbol uintptr
 var _fSFileSecuritySetOwnerErr error
 
 // TryFSFileSecuritySetOwner is like [FSFileSecuritySetOwner] but returns an error
 // instead of panicking if FSFileSecuritySetOwner is unavailable at run time.
 func TryFSFileSecuritySetOwner(fileSec FSFileSecurityRef, owner uint32) (int32, error) {
-	if _fSFileSecuritySetOwner == nil {
+	if _fSFileSecuritySetOwnerSymbol == 0 {
 		return 0, symbolCallError("FSFileSecuritySetOwner", "10.4", _fSFileSecuritySetOwnerErr)
 	}
-	return _fSFileSecuritySetOwner(fileSec, owner), nil
+	_r1 := appleffi.Call2(_fSFileSecuritySetOwnerSymbol, uintptr(fileSec), uintptr(owner))
+	return int32(_r1), nil
 }
 
 // FSFileSecuritySetOwner.
@@ -11490,16 +11766,17 @@ func FSFileSecuritySetOwner(fileSec FSFileSecurityRef, owner uint32) int32 {
 	return result
 }
 
-var _fSFileSecuritySetOwnerUUID func(fileSec FSFileSecurityRef, owner *corefoundation.CFUUIDBytes) int32
+var _fSFileSecuritySetOwnerUUIDSymbol uintptr
 var _fSFileSecuritySetOwnerUUIDErr error
 
 // TryFSFileSecuritySetOwnerUUID is like [FSFileSecuritySetOwnerUUID] but returns an error
 // instead of panicking if FSFileSecuritySetOwnerUUID is unavailable at run time.
 func TryFSFileSecuritySetOwnerUUID(fileSec FSFileSecurityRef, owner *corefoundation.CFUUIDBytes) (int32, error) {
-	if _fSFileSecuritySetOwnerUUID == nil {
+	if _fSFileSecuritySetOwnerUUIDSymbol == 0 {
 		return 0, symbolCallError("FSFileSecuritySetOwnerUUID", "10.4", _fSFileSecuritySetOwnerUUIDErr)
 	}
-	return _fSFileSecuritySetOwnerUUID(fileSec, owner), nil
+	_r1 := appleffi.Call2(_fSFileSecuritySetOwnerUUIDSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(owner)))
+	return int32(_r1), nil
 }
 
 // FSFileSecuritySetOwnerUUID.
@@ -11613,16 +11890,17 @@ func FSFlushVolume(vRefNum FSVolumeRefNum) int32 {
 	return result
 }
 
-var _fSFollowFinderAlias func(fromFile *FSRef, alias AliasHandle, logon bool, target *FSRef, wasChanged *bool) int16
+var _fSFollowFinderAliasSymbol uintptr
 var _fSFollowFinderAliasErr error
 
 // TryFSFollowFinderAlias is like [FSFollowFinderAlias] but returns an error
 // instead of panicking if FSFollowFinderAlias is unavailable at run time.
 func TryFSFollowFinderAlias(fromFile *FSRef, alias AliasHandle, logon bool, target *FSRef, wasChanged *bool) (int16, error) {
-	if _fSFollowFinderAlias == nil {
+	if _fSFollowFinderAliasSymbol == 0 {
 		return 0, symbolCallError("FSFollowFinderAlias", "10.0", _fSFollowFinderAliasErr)
 	}
-	return _fSFollowFinderAlias(fromFile, alias, logon, target, wasChanged), nil
+	_r1 := appleffi.Call5(_fSFollowFinderAliasSymbol, uintptr(unsafe.Pointer(fromFile)), uintptr(unsafe.Pointer(alias)), ffiBoolToUintptr(logon), uintptr(unsafe.Pointer(target)), uintptr(unsafe.Pointer(wasChanged)))
+	return int16(_r1), nil
 }
 
 // FSFollowFinderAlias resolves an alias record obtained from a Finder alias file.
@@ -11643,16 +11921,17 @@ func FSFollowFinderAlias(fromFile *FSRef, alias AliasHandle, logon bool, target 
 	return result
 }
 
-var _fSGetAsyncEjectStatus func(volumeOp FSVolumeOperation, status *FSEjectStatus, volumeOpStatus *int32, volumeRefNum *FSVolumeRefNum, dissenter *int32, clientData unsafe.Pointer) int32
+var _fSGetAsyncEjectStatusSymbol uintptr
 var _fSGetAsyncEjectStatusErr error
 
 // TryFSGetAsyncEjectStatus is like [FSGetAsyncEjectStatus] but returns an error
 // instead of panicking if FSGetAsyncEjectStatus is unavailable at run time.
 func TryFSGetAsyncEjectStatus(volumeOp FSVolumeOperation, status *FSEjectStatus, volumeOpStatus *int32, volumeRefNum *FSVolumeRefNum, dissenter *int32, clientData unsafe.Pointer) (int32, error) {
-	if _fSGetAsyncEjectStatus == nil {
+	if _fSGetAsyncEjectStatusSymbol == 0 {
 		return 0, symbolCallError("FSGetAsyncEjectStatus", "10.2", _fSGetAsyncEjectStatusErr)
 	}
-	return _fSGetAsyncEjectStatus(volumeOp, status, volumeOpStatus, volumeRefNum, dissenter, clientData), nil
+	_r1 := appleffi.Call6(_fSGetAsyncEjectStatusSymbol, uintptr(volumeOp), uintptr(unsafe.Pointer(status)), uintptr(unsafe.Pointer(volumeOpStatus)), uintptr(unsafe.Pointer(volumeRefNum)), uintptr(unsafe.Pointer(dissenter)), uintptr(clientData))
+	return int32(_r1), nil
 }
 
 // FSGetAsyncEjectStatus.
@@ -11673,16 +11952,17 @@ func FSGetAsyncEjectStatus(volumeOp FSVolumeOperation, status *FSEjectStatus, vo
 	return result
 }
 
-var _fSGetAsyncMountStatus func(volumeOp FSVolumeOperation, status *FSMountStatus, volumeOpStatus *int32, mountedVolumeRefNum *FSVolumeRefNum, clientData unsafe.Pointer) int32
+var _fSGetAsyncMountStatusSymbol uintptr
 var _fSGetAsyncMountStatusErr error
 
 // TryFSGetAsyncMountStatus is like [FSGetAsyncMountStatus] but returns an error
 // instead of panicking if FSGetAsyncMountStatus is unavailable at run time.
 func TryFSGetAsyncMountStatus(volumeOp FSVolumeOperation, status *FSMountStatus, volumeOpStatus *int32, mountedVolumeRefNum *FSVolumeRefNum, clientData unsafe.Pointer) (int32, error) {
-	if _fSGetAsyncMountStatus == nil {
+	if _fSGetAsyncMountStatusSymbol == 0 {
 		return 0, symbolCallError("FSGetAsyncMountStatus", "10.2", _fSGetAsyncMountStatusErr)
 	}
-	return _fSGetAsyncMountStatus(volumeOp, status, volumeOpStatus, mountedVolumeRefNum, clientData), nil
+	_r1 := appleffi.Call5(_fSGetAsyncMountStatusSymbol, uintptr(volumeOp), uintptr(unsafe.Pointer(status)), uintptr(unsafe.Pointer(volumeOpStatus)), uintptr(unsafe.Pointer(mountedVolumeRefNum)), uintptr(clientData))
+	return int32(_r1), nil
 }
 
 // FSGetAsyncMountStatus.
@@ -11703,16 +11983,17 @@ func FSGetAsyncMountStatus(volumeOp FSVolumeOperation, status *FSMountStatus, vo
 	return result
 }
 
-var _fSGetAsyncUnmountStatus func(volumeOp FSVolumeOperation, status *FSUnmountStatus, volumeOpStatus *int32, volumeRefNum *FSVolumeRefNum, dissenter *int32, clientData unsafe.Pointer) int32
+var _fSGetAsyncUnmountStatusSymbol uintptr
 var _fSGetAsyncUnmountStatusErr error
 
 // TryFSGetAsyncUnmountStatus is like [FSGetAsyncUnmountStatus] but returns an error
 // instead of panicking if FSGetAsyncUnmountStatus is unavailable at run time.
 func TryFSGetAsyncUnmountStatus(volumeOp FSVolumeOperation, status *FSUnmountStatus, volumeOpStatus *int32, volumeRefNum *FSVolumeRefNum, dissenter *int32, clientData unsafe.Pointer) (int32, error) {
-	if _fSGetAsyncUnmountStatus == nil {
+	if _fSGetAsyncUnmountStatusSymbol == 0 {
 		return 0, symbolCallError("FSGetAsyncUnmountStatus", "10.2", _fSGetAsyncUnmountStatusErr)
 	}
-	return _fSGetAsyncUnmountStatus(volumeOp, status, volumeOpStatus, volumeRefNum, dissenter, clientData), nil
+	_r1 := appleffi.Call6(_fSGetAsyncUnmountStatusSymbol, uintptr(volumeOp), uintptr(unsafe.Pointer(status)), uintptr(unsafe.Pointer(volumeOpStatus)), uintptr(unsafe.Pointer(volumeRefNum)), uintptr(unsafe.Pointer(dissenter)), uintptr(clientData))
+	return int32(_r1), nil
 }
 
 // FSGetAsyncUnmountStatus.
@@ -11733,16 +12014,17 @@ func FSGetAsyncUnmountStatus(volumeOp FSVolumeOperation, status *FSUnmountStatus
 	return result
 }
 
-var _fSGetCatalogInfo func(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *uintptr, fsSpec FSSpecPtr, parentRef *FSRef) int16
+var _fSGetCatalogInfoSymbol uintptr
 var _fSGetCatalogInfoErr error
 
 // TryFSGetCatalogInfo is like [FSGetCatalogInfo] but returns an error
 // instead of panicking if FSGetCatalogInfo is unavailable at run time.
-func TryFSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *uintptr, fsSpec FSSpecPtr, parentRef *FSRef) (int16, error) {
-	if _fSGetCatalogInfo == nil {
+func TryFSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *kernel.HFSUniStr255, fsSpec FSSpecPtr, parentRef *FSRef) (int16, error) {
+	if _fSGetCatalogInfoSymbol == 0 {
 		return 0, symbolCallError("FSGetCatalogInfo", "10.0", _fSGetCatalogInfoErr)
 	}
-	return _fSGetCatalogInfo(ref, whichInfo, catalogInfo, outName, fsSpec, parentRef), nil
+	_r1 := appleffi.Call6(_fSGetCatalogInfoSymbol, uintptr(unsafe.Pointer(ref)), uintptr(whichInfo), uintptr(unsafe.Pointer(catalogInfo)), uintptr(unsafe.Pointer(outName)), uintptr(unsafe.Pointer(fsSpec)), uintptr(unsafe.Pointer(parentRef)))
+	return int16(_r1), nil
 }
 
 // FSGetCatalogInfo.
@@ -11755,7 +12037,7 @@ func TryFSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo 
 // Deprecated: Deprecated since macOS 10.8. In macOS 10.8 and later, use [resourceValues(forKeys:)](<https://developer.apple.com/documentation/Foundation/NSURL/resourceValues(forKeys:)>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565356-fsgetcataloginfo
-func FSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *uintptr, fsSpec FSSpecPtr, parentRef *FSRef) int16 {
+func FSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FSCatalogInfo, outName *kernel.HFSUniStr255, fsSpec FSSpecPtr, parentRef *FSRef) int16 {
 	result, callErr := TryFSGetCatalogInfo(ref, whichInfo, catalogInfo, outName, fsSpec, parentRef)
 	if callErr != nil {
 		panic(callErr)
@@ -11763,16 +12045,47 @@ func FSGetCatalogInfo(ref *FSRef, whichInfo FSCatalogInfoBitmap, catalogInfo *FS
 	return result
 }
 
-var _fSGetCatalogInfoBulk func(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) int16
+var _fSGetCatalogInfoBulkSymbol uintptr
 var _fSGetCatalogInfoBulkErr error
 
 // TryFSGetCatalogInfoBulk is like [FSGetCatalogInfoBulk] but returns an error
 // instead of panicking if FSGetCatalogInfoBulk is unavailable at run time.
-func TryFSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) (int16, error) {
-	if _fSGetCatalogInfoBulk == nil {
+func TryFSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) (int16, error) {
+	if _fSGetCatalogInfoBulkSymbol == 0 {
 		return 0, symbolCallError("FSGetCatalogInfoBulk", "10.0", _fSGetCatalogInfoBulkErr)
 	}
-	return _fSGetCatalogInfoBulk(iterator, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if actualObjects != nil {
+		_pinner.Pin(actualObjects)
+	}
+	if containerChanged != nil {
+		_pinner.Pin(containerChanged)
+	}
+	if catalogInfos != nil {
+		_pinner.Pin(catalogInfos)
+	}
+	if refs != nil {
+		_pinner.Pin(refs)
+	}
+	if specs != nil {
+		_pinner.Pin(specs)
+	}
+	if names != nil {
+		_pinner.Pin(names)
+	}
+	_args[0] = uintptr(iterator)
+	_args[1] = uintptr(maximumObjects)
+	_args[2] = uintptr(unsafe.Pointer(actualObjects))
+	_args[3] = uintptr(unsafe.Pointer(containerChanged))
+	_args[4] = uintptr(whichInfo)
+	_args[5] = uintptr(unsafe.Pointer(catalogInfos))
+	_args[6] = uintptr(unsafe.Pointer(refs))
+	_args[7] = uintptr(unsafe.Pointer(specs))
+	_args[8] = uintptr(unsafe.Pointer(names))
+	_r1, _, _ := appleffi.Call(_fSGetCatalogInfoBulkSymbol, 9, &_args, 0)
+	return int16(_r1), nil
 }
 
 // FSGetCatalogInfoBulk.
@@ -11785,7 +12098,7 @@ func TryFSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObj
 // Deprecated: Deprecated since macOS 10.8. In macOS 10.8 and later, use [contentsOfDirectory(at:includingPropertiesForKeys:options:)](<https://developer.apple.com/documentation/Foundation/FileManager/contentsOfDirectory(at:includingPropertiesForKeys:options:)>) or [enumerator(atPath:)](<https://developer.apple.com/documentation/Foundation/FileManager/enumerator(atPath:)>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566447-fsgetcataloginfobulk
-func FSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *uintptr) int16 {
+func FSGetCatalogInfoBulk(iterator FSIterator, maximumObjects uint, actualObjects *uint, containerChanged *bool, whichInfo FSCatalogInfoBitmap, catalogInfos *FSCatalogInfo, refs *FSRef, specs FSSpecPtr, names *kernel.HFSUniStr255) int16 {
 	result, callErr := TryFSGetCatalogInfoBulk(iterator, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names)
 	if callErr != nil {
 		panic(callErr)
@@ -11798,7 +12111,7 @@ var _fSGetDataForkNameErr error
 
 // TryFSGetDataForkName is like [FSGetDataForkName] but returns an error
 // instead of panicking if FSGetDataForkName is unavailable at run time.
-func TryFSGetDataForkName(dataForkName *uintptr) (int16, error) {
+func TryFSGetDataForkName(dataForkName *kernel.HFSUniStr255) (int16, error) {
 	if _fSGetDataForkNameSymbol == 0 {
 		return 0, symbolCallError("FSGetDataForkName", "10.0", _fSGetDataForkNameErr)
 	}
@@ -11816,7 +12129,7 @@ func TryFSGetDataForkName(dataForkName *uintptr) (int16, error) {
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566760-fsgetdataforkname
-func FSGetDataForkName(dataForkName *uintptr) int16 {
+func FSGetDataForkName(dataForkName *kernel.HFSUniStr255) int16 {
 	result, callErr := TryFSGetDataForkName(dataForkName)
 	if callErr != nil {
 		panic(callErr)
@@ -11829,7 +12142,7 @@ var _fSGetForkCBInfoErr error
 
 // TryFSGetForkCBInfo is like [FSGetForkCBInfo] but returns an error
 // instead of panicking if FSGetForkCBInfo is unavailable at run time.
-func TryFSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterator *int16, actualRefNum *FSIORefNum, forkInfo *FSForkInfo, ref *FSRef, outForkName *uintptr) (int16, error) {
+func TryFSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterator *int16, actualRefNum *FSIORefNum, forkInfo *FSForkInfo, ref *FSRef, outForkName *kernel.HFSUniStr255) (int16, error) {
 	if _fSGetForkCBInfoSymbol == 0 {
 		return 0, symbolCallError("FSGetForkCBInfo", "10.0", _fSGetForkCBInfoErr)
 	}
@@ -11847,7 +12160,7 @@ func TryFSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterato
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565345-fsgetforkcbinfo
-func FSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterator *int16, actualRefNum *FSIORefNum, forkInfo *FSForkInfo, ref *FSRef, outForkName *uintptr) int16 {
+func FSGetForkCBInfo(desiredRefNum FSIORefNum, volume FSVolumeRefNum, iterator *int16, actualRefNum *FSIORefNum, forkInfo *FSForkInfo, ref *FSRef, outForkName *kernel.HFSUniStr255) int16 {
 	result, callErr := TryFSGetForkCBInfo(desiredRefNum, volume, iterator, actualRefNum, forkInfo, ref, outForkName)
 	if callErr != nil {
 		panic(callErr)
@@ -11922,7 +12235,7 @@ var _fSGetHFSUniStrFromStringErr error
 
 // TryFSGetHFSUniStrFromString is like [FSGetHFSUniStrFromString] but returns an error
 // instead of panicking if FSGetHFSUniStrFromString is unavailable at run time.
-func TryFSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *uintptr) (int32, error) {
+func TryFSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *kernel.HFSUniStr255) (int32, error) {
 	if _fSGetHFSUniStrFromStringSymbol == 0 {
 		return 0, symbolCallError("FSGetHFSUniStrFromString", "10.4", _fSGetHFSUniStrFromStringErr)
 	}
@@ -11940,7 +12253,7 @@ func TryFSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *u
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565877-fsgethfsunistrfromstring
-func FSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *uintptr) int32 {
+func FSGetHFSUniStrFromString(theString corefoundation.CFStringRef, uniStr *kernel.HFSUniStr255) int32 {
 	result, callErr := TryFSGetHFSUniStrFromString(theString, uniStr)
 	if callErr != nil {
 		panic(callErr)
@@ -11953,7 +12266,7 @@ var _fSGetResourceForkNameErr error
 
 // TryFSGetResourceForkName is like [FSGetResourceForkName] but returns an error
 // instead of panicking if FSGetResourceForkName is unavailable at run time.
-func TryFSGetResourceForkName(resourceForkName *uintptr) (int16, error) {
+func TryFSGetResourceForkName(resourceForkName *kernel.HFSUniStr255) (int16, error) {
 	if _fSGetResourceForkNameSymbol == 0 {
 		return 0, symbolCallError("FSGetResourceForkName", "10.0", _fSGetResourceForkNameErr)
 	}
@@ -11971,7 +12284,7 @@ func TryFSGetResourceForkName(resourceForkName *uintptr) (int16, error) {
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566158-fsgetresourceforkname
-func FSGetResourceForkName(resourceForkName *uintptr) int16 {
+func FSGetResourceForkName(resourceForkName *kernel.HFSUniStr255) int16 {
 	result, callErr := TryFSGetResourceForkName(resourceForkName)
 	if callErr != nil {
 		panic(callErr)
@@ -12077,7 +12390,7 @@ var _fSGetVolumeInfoErr error
 
 // TryFSGetVolumeInfo is like [FSGetVolumeInfo] but returns an error
 // instead of panicking if FSGetVolumeInfo is unavailable at run time.
-func TryFSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *FSVolumeRefNum, whichInfo FSVolumeInfoBitmap, info *FSVolumeInfo, volumeName *uintptr, rootDirectory *FSRef) (int16, error) {
+func TryFSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *FSVolumeRefNum, whichInfo FSVolumeInfoBitmap, info *FSVolumeInfo, volumeName *kernel.HFSUniStr255, rootDirectory *FSRef) (int16, error) {
 	if _fSGetVolumeInfoSymbol == 0 {
 		return 0, symbolCallError("FSGetVolumeInfo", "10.0", _fSGetVolumeInfoErr)
 	}
@@ -12095,7 +12408,7 @@ func TryFSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *F
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1566350-fsgetvolumeinfo
-func FSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *FSVolumeRefNum, whichInfo FSVolumeInfoBitmap, info *FSVolumeInfo, volumeName *uintptr, rootDirectory *FSRef) int16 {
+func FSGetVolumeInfo(volume FSVolumeRefNum, volumeIndex uint, actualVolume *FSVolumeRefNum, whichInfo FSVolumeInfoBitmap, info *FSVolumeInfo, volumeName *kernel.HFSUniStr255, rootDirectory *FSRef) int16 {
 	result, callErr := TryFSGetVolumeInfo(volume, volumeIndex, actualVolume, whichInfo, info, volumeName, rootDirectory)
 	if callErr != nil {
 		panic(callErr)
@@ -12263,7 +12576,7 @@ var _fSIterateForksErr error
 
 // TryFSIterateForks is like [FSIterateForks] but returns an error
 // instead of panicking if FSIterateForks is unavailable at run time.
-func TryFSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *uintptr, forkSize *int64, forkPhysicalSize *uint64) (int16, error) {
+func TryFSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *kernel.HFSUniStr255, forkSize *int64, forkPhysicalSize *uint64) (int16, error) {
 	if _fSIterateForksSymbol == 0 {
 		return 0, symbolCallError("FSIterateForks", "10.0", _fSIterateForksErr)
 	}
@@ -12281,7 +12594,7 @@ func TryFSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *uintp
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1565757-fsiterateforks
-func FSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *uintptr, forkSize *int64, forkPhysicalSize *uint64) int16 {
+func FSIterateForks(ref *FSRef, forkIterator *CatPositionRec, forkName *kernel.HFSUniStr255, forkSize *int64, forkPhysicalSize *uint64) int16 {
 	result, callErr := TryFSIterateForks(ref, forkIterator, forkName, forkSize, forkPhysicalSize)
 	if callErr != nil {
 		panic(callErr)
@@ -12350,16 +12663,17 @@ func FSMakeFSRefUnicode(parentRef *FSRef, nameLength uint, name *uint16, textEnc
 	return result
 }
 
-var _fSMatchAliasBulk func(fromFile *FSRef, rulesMask uint, inAlias AliasHandle, aliasCount *int16, aliasList *FSRef, needsUpdate *bool, aliasFilter unsafe.Pointer, yourDataPtr unsafe.Pointer) int32
+var _fSMatchAliasBulkSymbol uintptr
 var _fSMatchAliasBulkErr error
 
 // TryFSMatchAliasBulk is like [FSMatchAliasBulk] but returns an error
 // instead of panicking if FSMatchAliasBulk is unavailable at run time.
 func TryFSMatchAliasBulk(fromFile *FSRef, rulesMask uint, inAlias AliasHandle, aliasCount *int16, aliasList *FSRef, needsUpdate *bool, aliasFilter unsafe.Pointer, yourDataPtr unsafe.Pointer) (int32, error) {
-	if _fSMatchAliasBulk == nil {
+	if _fSMatchAliasBulkSymbol == 0 {
 		return 0, symbolCallError("FSMatchAliasBulk", "10.5", _fSMatchAliasBulkErr)
 	}
-	return _fSMatchAliasBulk(fromFile, rulesMask, inAlias, aliasCount, aliasList, needsUpdate, aliasFilter, yourDataPtr), nil
+	_r1 := appleffi.Call8(_fSMatchAliasBulkSymbol, uintptr(unsafe.Pointer(fromFile)), uintptr(rulesMask), uintptr(unsafe.Pointer(inAlias)), uintptr(unsafe.Pointer(aliasCount)), uintptr(unsafe.Pointer(aliasList)), uintptr(unsafe.Pointer(needsUpdate)), uintptr(aliasFilter), uintptr(yourDataPtr))
+	return int32(_r1), nil
 }
 
 // FSMatchAliasBulk identifies a list of possible matches for an alias.
@@ -13024,16 +13338,17 @@ func FSPathCopyObjectSync(sourcePath string, destDirPath string, destName corefo
 	return result
 }
 
-var _fSPathFileOperationCopyStatus func(fileOp FSFileOperationRef, currentItem **byte, stage *FSFileOperationStage, err *int32, statusDictionary *corefoundation.CFDictionaryRef, info unsafe.Pointer) int32
+var _fSPathFileOperationCopyStatusSymbol uintptr
 var _fSPathFileOperationCopyStatusErr error
 
 // TryFSPathFileOperationCopyStatus is like [FSPathFileOperationCopyStatus] but returns an error
 // instead of panicking if FSPathFileOperationCopyStatus is unavailable at run time.
 func TryFSPathFileOperationCopyStatus(fileOp FSFileOperationRef, currentItem **byte, stage *FSFileOperationStage, err *int32, statusDictionary *corefoundation.CFDictionaryRef, info unsafe.Pointer) (int32, error) {
-	if _fSPathFileOperationCopyStatus == nil {
+	if _fSPathFileOperationCopyStatusSymbol == 0 {
 		return 0, symbolCallError("FSPathFileOperationCopyStatus", "10.4", _fSPathFileOperationCopyStatusErr)
 	}
-	return _fSPathFileOperationCopyStatus(fileOp, currentItem, stage, err, statusDictionary, info), nil
+	_r1 := appleffi.Call6(_fSPathFileOperationCopyStatusSymbol, uintptr(fileOp), uintptr(unsafe.Pointer(currentItem)), uintptr(unsafe.Pointer(stage)), uintptr(unsafe.Pointer(err)), uintptr(unsafe.Pointer(statusDictionary)), uintptr(info))
+	return int32(_r1), nil
 }
 
 // FSPathFileOperationCopyStatus.
@@ -13416,16 +13731,17 @@ func FSReplaceObject(originalObject *FSRef, replacementObject *FSRef, newName co
 	return result
 }
 
-var _fSResolveAlias func(fromFile *FSRef, alias AliasHandle, target *FSRef, wasChanged *bool) int16
+var _fSResolveAliasSymbol uintptr
 var _fSResolveAliasErr error
 
 // TryFSResolveAlias is like [FSResolveAlias] but returns an error
 // instead of panicking if FSResolveAlias is unavailable at run time.
 func TryFSResolveAlias(fromFile *FSRef, alias AliasHandle, target *FSRef, wasChanged *bool) (int16, error) {
-	if _fSResolveAlias == nil {
+	if _fSResolveAliasSymbol == 0 {
 		return 0, symbolCallError("FSResolveAlias", "10.0", _fSResolveAliasErr)
 	}
-	return _fSResolveAlias(fromFile, alias, target, wasChanged), nil
+	_r1 := appleffi.Call4(_fSResolveAliasSymbol, uintptr(unsafe.Pointer(fromFile)), uintptr(unsafe.Pointer(alias)), uintptr(unsafe.Pointer(target)), uintptr(unsafe.Pointer(wasChanged)))
+	return int16(_r1), nil
 }
 
 // FSResolveAlias returns an [FSRef] to the single most likely target of an alias record.
@@ -13508,16 +13824,17 @@ func FSResolveAliasFileWithMountFlags(theRef *FSRef, resolveAliasChains bool, ta
 	return result
 }
 
-var _fSResolveAliasWithMountFlags func(fromFile *FSRef, inAlias AliasHandle, target *FSRef, wasChanged *bool, mountFlags uint) int16
+var _fSResolveAliasWithMountFlagsSymbol uintptr
 var _fSResolveAliasWithMountFlagsErr error
 
 // TryFSResolveAliasWithMountFlags is like [FSResolveAliasWithMountFlags] but returns an error
 // instead of panicking if FSResolveAliasWithMountFlags is unavailable at run time.
 func TryFSResolveAliasWithMountFlags(fromFile *FSRef, inAlias AliasHandle, target *FSRef, wasChanged *bool, mountFlags uint) (int16, error) {
-	if _fSResolveAliasWithMountFlags == nil {
+	if _fSResolveAliasWithMountFlagsSymbol == 0 {
 		return 0, symbolCallError("FSResolveAliasWithMountFlags", "10.0", _fSResolveAliasWithMountFlagsErr)
 	}
-	return _fSResolveAliasWithMountFlags(fromFile, inAlias, target, wasChanged, mountFlags), nil
+	_r1 := appleffi.Call5(_fSResolveAliasWithMountFlagsSymbol, uintptr(unsafe.Pointer(fromFile)), uintptr(unsafe.Pointer(inAlias)), uintptr(unsafe.Pointer(target)), uintptr(unsafe.Pointer(wasChanged)), uintptr(mountFlags))
+	return int16(_r1), nil
 }
 
 // FSResolveAliasWithMountFlags returns an [FSRef] to the target of an alias.
@@ -13538,16 +13855,17 @@ func FSResolveAliasWithMountFlags(fromFile *FSRef, inAlias AliasHandle, target *
 	return result
 }
 
-var _fSResolveNodeID func(volume FSVolumeRefNum, nodeID uint32, newRef FSRefPtr) int32
+var _fSResolveNodeIDSymbol uintptr
 var _fSResolveNodeIDErr error
 
 // TryFSResolveNodeID is like [FSResolveNodeID] but returns an error
 // instead of panicking if FSResolveNodeID is unavailable at run time.
 func TryFSResolveNodeID(volume FSVolumeRefNum, nodeID uint32, newRef FSRefPtr) (int32, error) {
-	if _fSResolveNodeID == nil {
+	if _fSResolveNodeIDSymbol == 0 {
 		return 0, symbolCallError("FSResolveNodeID", "10.5", _fSResolveNodeIDErr)
 	}
-	return _fSResolveNodeID(volume, nodeID, newRef), nil
+	_r1 := appleffi.Call3(_fSResolveNodeIDSymbol, uintptr(volume), uintptr(nodeID), uintptr(unsafe.Pointer(newRef)))
+	return int32(_r1), nil
 }
 
 // FSResolveNodeID.
@@ -13846,16 +14164,17 @@ func FSUnmountVolumeSync(vRefNum FSVolumeRefNum, flags uint32, dissenter *int32)
 	return result
 }
 
-var _fSUpdateAlias func(fromFile *FSRef, target *FSRef, alias AliasHandle, wasChanged *bool) int16
+var _fSUpdateAliasSymbol uintptr
 var _fSUpdateAliasErr error
 
 // TryFSUpdateAlias is like [FSUpdateAlias] but returns an error
 // instead of panicking if FSUpdateAlias is unavailable at run time.
 func TryFSUpdateAlias(fromFile *FSRef, target *FSRef, alias AliasHandle, wasChanged *bool) (int16, error) {
-	if _fSUpdateAlias == nil {
+	if _fSUpdateAliasSymbol == 0 {
 		return 0, symbolCallError("FSUpdateAlias", "10.0", _fSUpdateAliasErr)
 	}
-	return _fSUpdateAlias(fromFile, target, alias, wasChanged), nil
+	_r1 := appleffi.Call4(_fSUpdateAliasSymbol, uintptr(unsafe.Pointer(fromFile)), uintptr(unsafe.Pointer(target)), uintptr(unsafe.Pointer(alias)), uintptr(unsafe.Pointer(wasChanged)))
+	return int16(_r1), nil
 }
 
 // FSUpdateAlias updates an alias record for a specified target.
@@ -14709,16 +15028,17 @@ func Get1Resource(theType uint32, theID ResID) kernel.Handle {
 	return result
 }
 
-var _getAliasSize func(alias AliasHandle) int
+var _getAliasSizeSymbol uintptr
 var _getAliasSizeErr error
 
 // TryGetAliasSize is like [GetAliasSize] but returns an error
 // instead of panicking if GetAliasSize is unavailable at run time.
 func TryGetAliasSize(alias AliasHandle) (int, error) {
-	if _getAliasSize == nil {
+	if _getAliasSizeSymbol == 0 {
 		return 0, symbolCallError("GetAliasSize", "10.4", _getAliasSizeErr)
 	}
-	return _getAliasSize(alias), nil
+	_r1 := appleffi.Call1(_getAliasSizeSymbol, uintptr(unsafe.Pointer(alias)))
+	return int(_r1), nil
 }
 
 // GetAliasSize gets the size of an alias record referenced by a handle.
@@ -14770,16 +15090,17 @@ func GetAliasSizeFromPtr(alias *AliasRecord) int {
 	return result
 }
 
-var _getAliasUserType func(alias AliasHandle) uint32
+var _getAliasUserTypeSymbol uintptr
 var _getAliasUserTypeErr error
 
 // TryGetAliasUserType is like [GetAliasUserType] but returns an error
 // instead of panicking if GetAliasUserType is unavailable at run time.
 func TryGetAliasUserType(alias AliasHandle) (uint32, error) {
-	if _getAliasUserType == nil {
+	if _getAliasUserTypeSymbol == 0 {
 		return 0, symbolCallError("GetAliasUserType", "10.4", _getAliasUserTypeErr)
 	}
-	return _getAliasUserType(alias), nil
+	_r1 := appleffi.Call1(_getAliasUserTypeSymbol, uintptr(unsafe.Pointer(alias)))
+	return uint32(_r1), nil
 }
 
 // GetAliasUserType gets the user type for an alias record referenced by a handle.
@@ -15046,17 +15367,16 @@ func GetCollectionRetainCount(c Collection) uint {
 	return result
 }
 
-var _getComponentIndStringSymbol uintptr
+var _getComponentIndString func(aComponent Component, theString unsafe.Pointer, strListID int16, index int16) int16
 var _getComponentIndStringErr error
 
 // TryGetComponentIndString is like [GetComponentIndString] but returns an error
 // instead of panicking if GetComponentIndString is unavailable at run time.
 func TryGetComponentIndString(aComponent Component, theString unsafe.Pointer, strListID int16, index int16) (int16, error) {
-	if _getComponentIndStringSymbol == 0 {
+	if _getComponentIndString == nil {
 		return 0, symbolCallError("GetComponentIndString", "10.0", _getComponentIndStringErr)
 	}
-	_r1 := appleffi.Call4(_getComponentIndStringSymbol, uintptr(aComponent), uintptr(theString), uintptr(strListID), uintptr(index))
-	return int16(_r1), nil
+	return _getComponentIndString(aComponent, theString, strListID, index), nil
 }
 
 // GetComponentIndString.
@@ -15107,16 +15427,17 @@ func GetComponentInfo(aComponent Component, cd *ComponentDescription, componentN
 	return result
 }
 
-var _getComponentInstanceError func(aComponentInstance ComponentInstance) int16
+var _getComponentInstanceErrorSymbol uintptr
 var _getComponentInstanceErrorErr error
 
 // TryGetComponentInstanceError is like [GetComponentInstanceError] but returns an error
 // instead of panicking if GetComponentInstanceError is unavailable at run time.
 func TryGetComponentInstanceError(aComponentInstance ComponentInstance) (int16, error) {
-	if _getComponentInstanceError == nil {
+	if _getComponentInstanceErrorSymbol == 0 {
 		return 0, symbolCallError("GetComponentInstanceError", "10.0", _getComponentInstanceErrorErr)
 	}
-	return _getComponentInstanceError(aComponentInstance), nil
+	_r1 := appleffi.Call1(_getComponentInstanceErrorSymbol, uintptr(unsafe.Pointer(aComponentInstance)))
+	return int16(_r1), nil
 }
 
 // GetComponentInstanceError returns to your application the last error generated by a specific connection to a component.
@@ -15198,17 +15519,16 @@ func GetComponentListModSeed() int32 {
 	return result
 }
 
-var _getComponentPublicIndStringSymbol uintptr
+var _getComponentPublicIndString func(aComponent Component, theString unsafe.Pointer, strListID int16, index int16) int16
 var _getComponentPublicIndStringErr error
 
 // TryGetComponentPublicIndString is like [GetComponentPublicIndString] but returns an error
 // instead of panicking if GetComponentPublicIndString is unavailable at run time.
 func TryGetComponentPublicIndString(aComponent Component, theString unsafe.Pointer, strListID int16, index int16) (int16, error) {
-	if _getComponentPublicIndStringSymbol == 0 {
+	if _getComponentPublicIndString == nil {
 		return 0, symbolCallError("GetComponentPublicIndString", "10.0", _getComponentPublicIndStringErr)
 	}
-	_r1 := appleffi.Call4(_getComponentPublicIndStringSymbol, uintptr(aComponent), uintptr(theString), uintptr(strListID), uintptr(index))
-	return int16(_r1), nil
+	return _getComponentPublicIndString(aComponent, theString, strListID, index), nil
 }
 
 // GetComponentPublicIndString.
@@ -15419,11 +15739,11 @@ var _getCustomIconsEnabledErr error
 
 // TryGetCustomIconsEnabled is like [GetCustomIconsEnabled] but returns an error
 // instead of panicking if GetCustomIconsEnabled is unavailable at run time.
-func TryGetCustomIconsEnabled(vRefNum int16, customIconsEnabled unsafe.Pointer) (int16, error) {
+func TryGetCustomIconsEnabled(vRefNum int16, customIconsEnabled *bool) (int16, error) {
 	if _getCustomIconsEnabledSymbol == 0 {
 		return 0, symbolCallError("GetCustomIconsEnabled", "10.0", _getCustomIconsEnabledErr)
 	}
-	_r1 := appleffi.Call2(_getCustomIconsEnabledSymbol, uintptr(vRefNum), uintptr(customIconsEnabled))
+	_r1 := appleffi.Call2(_getCustomIconsEnabledSymbol, uintptr(vRefNum), uintptr(unsafe.Pointer(customIconsEnabled)))
 	return int16(_r1), nil
 }
 
@@ -15437,7 +15757,7 @@ func TryGetCustomIconsEnabled(vRefNum int16, customIconsEnabled unsafe.Pointer) 
 // Deprecated: Deprecated since macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/coreservices/1442255-getcustomiconsenabled
-func GetCustomIconsEnabled(vRefNum int16, customIconsEnabled unsafe.Pointer) int16 {
+func GetCustomIconsEnabled(vRefNum int16, customIconsEnabled *bool) int16 {
 	result, callErr := TryGetCustomIconsEnabled(vRefNum, customIconsEnabled)
 	if callErr != nil {
 		panic(callErr)
@@ -15445,17 +15765,16 @@ func GetCustomIconsEnabled(vRefNum int16, customIconsEnabled unsafe.Pointer) int
 	return result
 }
 
-var _getDebugComponentInfoSymbol uintptr
+var _getDebugComponentInfo func(itemIndex uint32, componentSignature *uint32, componentName unsafe.Pointer) int32
 var _getDebugComponentInfoErr error
 
 // TryGetDebugComponentInfo is like [GetDebugComponentInfo] but returns an error
 // instead of panicking if GetDebugComponentInfo is unavailable at run time.
 func TryGetDebugComponentInfo(itemIndex uint32, componentSignature *uint32, componentName unsafe.Pointer) (int32, error) {
-	if _getDebugComponentInfoSymbol == 0 {
+	if _getDebugComponentInfo == nil {
 		return 0, symbolCallError("GetDebugComponentInfo", "10.0", _getDebugComponentInfoErr)
 	}
-	_r1 := appleffi.Call3(_getDebugComponentInfoSymbol, uintptr(itemIndex), uintptr(unsafe.Pointer(componentSignature)), uintptr(componentName))
-	return int32(_r1), nil
+	return _getDebugComponentInfo(itemIndex, componentSignature, componentName), nil
 }
 
 // GetDebugComponentInfo.
@@ -15476,17 +15795,16 @@ func GetDebugComponentInfo(itemIndex uint32, componentSignature *uint32, compone
 	return result
 }
 
-var _getDebugOptionInfoSymbol uintptr
+var _getDebugOptionInfo func(itemIndex uint32, componentSignature uint32, optionSelectorNum *int32, optionName unsafe.Pointer, optionSetting *bool) int32
 var _getDebugOptionInfoErr error
 
 // TryGetDebugOptionInfo is like [GetDebugOptionInfo] but returns an error
 // instead of panicking if GetDebugOptionInfo is unavailable at run time.
 func TryGetDebugOptionInfo(itemIndex uint32, componentSignature uint32, optionSelectorNum *int32, optionName unsafe.Pointer, optionSetting *bool) (int32, error) {
-	if _getDebugOptionInfoSymbol == 0 {
+	if _getDebugOptionInfo == nil {
 		return 0, symbolCallError("GetDebugOptionInfo", "10.0", _getDebugOptionInfoErr)
 	}
-	_r1 := appleffi.Call5(_getDebugOptionInfoSymbol, uintptr(itemIndex), uintptr(componentSignature), uintptr(unsafe.Pointer(optionSelectorNum)), uintptr(optionName), uintptr(unsafe.Pointer(optionSetting)))
-	return int32(_r1), nil
+	return _getDebugOptionInfo(itemIndex, componentSignature, optionSelectorNum, optionName, optionSetting), nil
 }
 
 // GetDebugOptionInfo.
@@ -15543,7 +15861,7 @@ var _getFolderNameUnicodeErr error
 
 // TryGetFolderNameUnicode is like [GetFolderNameUnicode] but returns an error
 // instead of panicking if GetFolderNameUnicode is unavailable at run time.
-func TryGetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefNum *FSVolumeRefNum, name *uintptr) (int32, error) {
+func TryGetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefNum *FSVolumeRefNum, name *kernel.HFSUniStr255) (int32, error) {
 	if _getFolderNameUnicodeSymbol == 0 {
 		return 0, symbolCallError("GetFolderNameUnicode", "10.5", _getFolderNameUnicodeErr)
 	}
@@ -15561,7 +15879,7 @@ func TryGetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefN
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1389375-getfoldernameunicode
-func GetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefNum *FSVolumeRefNum, name *uintptr) int32 {
+func GetFolderNameUnicode(vRefNum FSVolumeRefNum, foldType uint32, foundVRefNum *FSVolumeRefNum, name *kernel.HFSUniStr255) int32 {
 	result, callErr := TryGetFolderNameUnicode(vRefNum, foldType, foundVRefNum, name)
 	if callErr != nil {
 		panic(callErr)
@@ -15697,11 +16015,11 @@ var _getIconRefFromFileInfoErr error
 
 // TryGetIconRefFromFileInfo is like [GetIconRefFromFileInfo] but returns an error
 // instead of panicking if GetIconRefFromFileInfo is unavailable at run time.
-func TryGetIconRefFromFileInfo(inRef unsafe.Pointer, inFileNameLength unsafe.Pointer, inFileName *uint16, inWhichInfo FSCatalogInfoBitmap, inCatalogInfo unsafe.Pointer, inUsageFlags uint32, outIconRef *IconRef, outLabel int16) (int32, error) {
+func TryGetIconRefFromFileInfo(inRef *FSRef, inFileNameLength uint, inFileName *uint16, inWhichInfo FSCatalogInfoBitmap, inCatalogInfo *FSCatalogInfo, inUsageFlags uint32, outIconRef *IconRef, outLabel *int16) (int32, error) {
 	if _getIconRefFromFileInfoSymbol == 0 {
 		return 0, symbolCallError("GetIconRefFromFileInfo", "10.1", _getIconRefFromFileInfoErr)
 	}
-	_r1 := appleffi.Call8(_getIconRefFromFileInfoSymbol, uintptr(inRef), uintptr(inFileNameLength), uintptr(unsafe.Pointer(inFileName)), uintptr(inWhichInfo), uintptr(inCatalogInfo), uintptr(inUsageFlags), uintptr(unsafe.Pointer(outIconRef)), uintptr(outLabel))
+	_r1 := appleffi.Call8(_getIconRefFromFileInfoSymbol, uintptr(unsafe.Pointer(inRef)), uintptr(inFileNameLength), uintptr(unsafe.Pointer(inFileName)), uintptr(inWhichInfo), uintptr(unsafe.Pointer(inCatalogInfo)), uintptr(inUsageFlags), uintptr(unsafe.Pointer(outIconRef)), uintptr(unsafe.Pointer(outLabel)))
 	return int32(_r1), nil
 }
 
@@ -15715,7 +16033,7 @@ func TryGetIconRefFromFileInfo(inRef unsafe.Pointer, inFileNameLength unsafe.Poi
 // Deprecated: Deprecated since macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447966-geticonreffromfileinfo
-func GetIconRefFromFileInfo(inRef unsafe.Pointer, inFileNameLength unsafe.Pointer, inFileName *uint16, inWhichInfo FSCatalogInfoBitmap, inCatalogInfo unsafe.Pointer, inUsageFlags uint32, outIconRef *IconRef, outLabel int16) int32 {
+func GetIconRefFromFileInfo(inRef *FSRef, inFileNameLength uint, inFileName *uint16, inWhichInfo FSCatalogInfoBitmap, inCatalogInfo *FSCatalogInfo, inUsageFlags uint32, outIconRef *IconRef, outLabel *int16) int32 {
 	result, callErr := TryGetIconRefFromFileInfo(inRef, inFileNameLength, inFileName, inWhichInfo, inCatalogInfo, inUsageFlags, outIconRef, outLabel)
 	if callErr != nil {
 		panic(callErr)
@@ -15759,11 +16077,11 @@ var _getIconRefFromIconFamilyPtrErr error
 
 // TryGetIconRefFromIconFamilyPtr is like [GetIconRefFromIconFamilyPtr] but returns an error
 // instead of panicking if GetIconRefFromIconFamilyPtr is unavailable at run time.
-func TryGetIconRefFromIconFamilyPtr(inIconFamilyPtr unsafe.Pointer, inSize int, outIconRef *IconRef) (int32, error) {
+func TryGetIconRefFromIconFamilyPtr(inIconFamilyPtr *IconFamilyResource, inSize int, outIconRef *IconRef) (int32, error) {
 	if _getIconRefFromIconFamilyPtrSymbol == 0 {
 		return 0, symbolCallError("GetIconRefFromIconFamilyPtr", "10.3", _getIconRefFromIconFamilyPtrErr)
 	}
-	_r1 := appleffi.Call3(_getIconRefFromIconFamilyPtrSymbol, uintptr(inIconFamilyPtr), uintptr(inSize), uintptr(unsafe.Pointer(outIconRef)))
+	_r1 := appleffi.Call3(_getIconRefFromIconFamilyPtrSymbol, uintptr(unsafe.Pointer(inIconFamilyPtr)), uintptr(inSize), uintptr(unsafe.Pointer(outIconRef)))
 	return int32(_r1), nil
 }
 
@@ -15777,7 +16095,7 @@ func TryGetIconRefFromIconFamilyPtr(inIconFamilyPtr unsafe.Pointer, inSize int, 
 // Deprecated: Deprecated since macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/coreservices/1443251-geticonreffromiconfamilyptr
-func GetIconRefFromIconFamilyPtr(inIconFamilyPtr unsafe.Pointer, inSize int, outIconRef *IconRef) int32 {
+func GetIconRefFromIconFamilyPtr(inIconFamilyPtr *IconFamilyResource, inSize int, outIconRef *IconRef) int32 {
 	result, callErr := TryGetIconRefFromIconFamilyPtr(inIconFamilyPtr, inSize, outIconRef)
 	if callErr != nil {
 		panic(callErr)
@@ -15816,17 +16134,16 @@ func GetIconRefFromTypeInfo(inCreator uint32, inType uint32, inExtension corefou
 	return result
 }
 
-var _getIconRefOwnersSymbol uintptr
+var _getIconRefOwners func(theIconRef IconRef, owners *uint16) int16
 var _getIconRefOwnersErr error
 
 // TryGetIconRefOwners is like [GetIconRefOwners] but returns an error
 // instead of panicking if GetIconRefOwners is unavailable at run time.
 func TryGetIconRefOwners(theIconRef IconRef, owners *uint16) (int16, error) {
-	if _getIconRefOwnersSymbol == 0 {
+	if _getIconRefOwners == nil {
 		return 0, symbolCallError("GetIconRefOwners", "10.0", _getIconRefOwnersErr)
 	}
-	_r1 := appleffi.Call2(_getIconRefOwnersSymbol, uintptr(theIconRef), uintptr(unsafe.Pointer(owners)))
-	return int16(_r1), nil
+	return _getIconRefOwners(theIconRef, owners), nil
 }
 
 // GetIconRefOwners.
@@ -17224,16 +17541,16 @@ func IncrementAtomic8(address *int8) int8 {
 	return result
 }
 
-var _insTime func(tmTaskPtr QElemPtr)
+var _insTimeSymbol uintptr
 var _insTimeErr error
 
 // TryInsTime is like [InsTime] but returns an error
 // instead of panicking if InsTime is unavailable at run time.
 func TryInsTime(tmTaskPtr QElemPtr) error {
-	if _insTime == nil {
+	if _insTimeSymbol == 0 {
 		return symbolCallError("InsTime", "10.0", _insTimeErr)
 	}
-	_insTime(tmTaskPtr)
+	appleffi.Call1(_insTimeSymbol, uintptr(unsafe.Pointer(tmTaskPtr)))
 	return nil
 }
 
@@ -17253,16 +17570,16 @@ func InsTime(tmTaskPtr QElemPtr) {
 	}
 }
 
-var _insXTime func(tmTaskPtr QElemPtr)
+var _insXTimeSymbol uintptr
 var _insXTimeErr error
 
 // TryInsXTime is like [InsXTime] but returns an error
 // instead of panicking if InsXTime is unavailable at run time.
 func TryInsXTime(tmTaskPtr QElemPtr) error {
-	if _insXTime == nil {
+	if _insXTimeSymbol == 0 {
 		return symbolCallError("InsXTime", "10.0", _insXTimeErr)
 	}
-	_insXTime(tmTaskPtr)
+	appleffi.Call1(_insXTimeSymbol, uintptr(unsafe.Pointer(tmTaskPtr)))
 	return nil
 }
 
@@ -17372,16 +17689,17 @@ func InstallExceptionHandler(theHandler ExceptionHandlerTPP) ExceptionHandlerTPP
 	return result
 }
 
-var _installTimeTask func(tmTaskPtr QElemPtr) int16
+var _installTimeTaskSymbol uintptr
 var _installTimeTaskErr error
 
 // TryInstallTimeTask is like [InstallTimeTask] but returns an error
 // instead of panicking if InstallTimeTask is unavailable at run time.
 func TryInstallTimeTask(tmTaskPtr QElemPtr) (int16, error) {
-	if _installTimeTask == nil {
+	if _installTimeTaskSymbol == 0 {
 		return 0, symbolCallError("InstallTimeTask", "10.0", _installTimeTaskErr)
 	}
-	return _installTimeTask(tmTaskPtr), nil
+	_r1 := appleffi.Call1(_installTimeTaskSymbol, uintptr(unsafe.Pointer(tmTaskPtr)))
+	return int16(_r1), nil
 }
 
 // InstallTimeTask.
@@ -17402,16 +17720,17 @@ func InstallTimeTask(tmTaskPtr QElemPtr) int16 {
 	return result
 }
 
-var _installXTimeTask func(tmTaskPtr QElemPtr) int16
+var _installXTimeTaskSymbol uintptr
 var _installXTimeTaskErr error
 
 // TryInstallXTimeTask is like [InstallXTimeTask] but returns an error
 // instead of panicking if InstallXTimeTask is unavailable at run time.
 func TryInstallXTimeTask(tmTaskPtr QElemPtr) (int16, error) {
-	if _installXTimeTask == nil {
+	if _installXTimeTaskSymbol == 0 {
 		return 0, symbolCallError("InstallXTimeTask", "10.0", _installXTimeTaskErr)
 	}
-	return _installXTimeTask(tmTaskPtr), nil
+	_r1 := appleffi.Call1(_installXTimeTaskSymbol, uintptr(unsafe.Pointer(tmTaskPtr)))
+	return int16(_r1), nil
 }
 
 // InstallXTimeTask.
@@ -17463,12 +17782,12 @@ func InvalidateFolderDescriptorCache(vRefNum FSVolumeRefNum, dirID int32) int16 
 	return result
 }
 
-var _invokeAECoerceDescUPP func(fromDesc unsafe.Pointer, toType DescType, handlerRefcon uintptr, toDesc unsafe.Pointer, userUPP AECoerceDescUPP) int16
+var _invokeAECoerceDescUPP func(fromDesc *AEDesc, toType DescType, handlerRefcon uintptr, toDesc *AEDesc, userUPP AECoerceDescUPP) int16
 var _invokeAECoerceDescUPPErr error
 
 // TryInvokeAECoerceDescUPP is like [InvokeAECoerceDescUPP] but returns an error
 // instead of panicking if InvokeAECoerceDescUPP is unavailable at run time.
-func TryInvokeAECoerceDescUPP(fromDesc unsafe.Pointer, toType DescType, handlerRefcon uintptr, toDesc unsafe.Pointer, userUPP AECoerceDescUPP) (int16, error) {
+func TryInvokeAECoerceDescUPP(fromDesc *AEDesc, toType DescType, handlerRefcon uintptr, toDesc *AEDesc, userUPP AECoerceDescUPP) (int16, error) {
 	if _invokeAECoerceDescUPP == nil {
 		return 0, symbolCallError("InvokeAECoerceDescUPP", "10.0", _invokeAECoerceDescUPPErr)
 	}
@@ -17483,7 +17802,7 @@ func TryInvokeAECoerceDescUPP(fromDesc unsafe.Pointer, toType DescType, handlerR
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445450-invokeaecoercedescupp
-func InvokeAECoerceDescUPP(fromDesc unsafe.Pointer, toType DescType, handlerRefcon uintptr, toDesc unsafe.Pointer, userUPP AECoerceDescUPP) int16 {
+func InvokeAECoerceDescUPP(fromDesc *AEDesc, toType DescType, handlerRefcon uintptr, toDesc *AEDesc, userUPP AECoerceDescUPP) int16 {
 	result, callErr := TryInvokeAECoerceDescUPP(fromDesc, toType, handlerRefcon, toDesc, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -17491,12 +17810,12 @@ func InvokeAECoerceDescUPP(fromDesc unsafe.Pointer, toType DescType, handlerRefc
 	return result
 }
 
-var _invokeAECoercePtrUPP func(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, handlerRefcon uintptr, result unsafe.Pointer, userUPP AECoercePtrUPP) int16
+var _invokeAECoercePtrUPP func(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, handlerRefcon uintptr, result *AEDesc, userUPP AECoercePtrUPP) int16
 var _invokeAECoercePtrUPPErr error
 
 // TryInvokeAECoercePtrUPP is like [InvokeAECoercePtrUPP] but returns an error
 // instead of panicking if InvokeAECoercePtrUPP is unavailable at run time.
-func TryInvokeAECoercePtrUPP(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, handlerRefcon uintptr, result unsafe.Pointer, userUPP AECoercePtrUPP) (int16, error) {
+func TryInvokeAECoercePtrUPP(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, handlerRefcon uintptr, result *AEDesc, userUPP AECoercePtrUPP) (int16, error) {
 	if _invokeAECoercePtrUPP == nil {
 		return 0, symbolCallError("InvokeAECoercePtrUPP", "10.0", _invokeAECoercePtrUPPErr)
 	}
@@ -17511,7 +17830,7 @@ func TryInvokeAECoercePtrUPP(typeCode DescType, dataPtr unsafe.Pointer, dataSize
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447079-invokeaecoerceptrupp
-func InvokeAECoercePtrUPP(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, handlerRefcon uintptr, result unsafe.Pointer, userUPP AECoercePtrUPP) int16 {
+func InvokeAECoercePtrUPP(typeCode DescType, dataPtr unsafe.Pointer, dataSize int, toType DescType, handlerRefcon uintptr, result *AEDesc, userUPP AECoercePtrUPP) int16 {
 	result0, callErr := TryInvokeAECoercePtrUPP(typeCode, dataPtr, dataSize, toType, handlerRefcon, result, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -18162,12 +18481,12 @@ func InvokeKCCallbackUPP(keychainEvent KCEvent, info *KCCallbackInfo, userContex
 	return result
 }
 
-var _invokeOSLAccessorUPP func(desiredClass DescType, container unsafe.Pointer, containerClass DescType, form DescType, selectionData unsafe.Pointer, value unsafe.Pointer, accessorRefcon uintptr, userUPP OSLAccessorUPP) int16
+var _invokeOSLAccessorUPP func(desiredClass DescType, container *AEDesc, containerClass DescType, form DescType, selectionData *AEDesc, value *AEDesc, accessorRefcon uintptr, userUPP OSLAccessorUPP) int16
 var _invokeOSLAccessorUPPErr error
 
 // TryInvokeOSLAccessorUPP is like [InvokeOSLAccessorUPP] but returns an error
 // instead of panicking if InvokeOSLAccessorUPP is unavailable at run time.
-func TryInvokeOSLAccessorUPP(desiredClass DescType, container unsafe.Pointer, containerClass DescType, form DescType, selectionData unsafe.Pointer, value unsafe.Pointer, accessorRefcon uintptr, userUPP OSLAccessorUPP) (int16, error) {
+func TryInvokeOSLAccessorUPP(desiredClass DescType, container *AEDesc, containerClass DescType, form DescType, selectionData *AEDesc, value *AEDesc, accessorRefcon uintptr, userUPP OSLAccessorUPP) (int16, error) {
 	if _invokeOSLAccessorUPP == nil {
 		return 0, symbolCallError("InvokeOSLAccessorUPP", "10.0", _invokeOSLAccessorUPPErr)
 	}
@@ -18182,7 +18501,7 @@ func TryInvokeOSLAccessorUPP(desiredClass DescType, container unsafe.Pointer, co
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448978-invokeoslaccessorupp
-func InvokeOSLAccessorUPP(desiredClass DescType, container unsafe.Pointer, containerClass DescType, form DescType, selectionData unsafe.Pointer, value unsafe.Pointer, accessorRefcon uintptr, userUPP OSLAccessorUPP) int16 {
+func InvokeOSLAccessorUPP(desiredClass DescType, container *AEDesc, containerClass DescType, form DescType, selectionData *AEDesc, value *AEDesc, accessorRefcon uintptr, userUPP OSLAccessorUPP) int16 {
 	result, callErr := TryInvokeOSLAccessorUPP(desiredClass, container, containerClass, form, selectionData, value, accessorRefcon, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -18190,12 +18509,12 @@ func InvokeOSLAccessorUPP(desiredClass DescType, container unsafe.Pointer, conta
 	return result
 }
 
-var _invokeOSLAdjustMarksUPP func(newStart unsafe.Pointer, newStop unsafe.Pointer, markToken unsafe.Pointer, userUPP OSLAdjustMarksUPP) int16
+var _invokeOSLAdjustMarksUPP func(newStart int, newStop int, markToken *AEDesc, userUPP OSLAdjustMarksUPP) int16
 var _invokeOSLAdjustMarksUPPErr error
 
 // TryInvokeOSLAdjustMarksUPP is like [InvokeOSLAdjustMarksUPP] but returns an error
 // instead of panicking if InvokeOSLAdjustMarksUPP is unavailable at run time.
-func TryInvokeOSLAdjustMarksUPP(newStart unsafe.Pointer, newStop unsafe.Pointer, markToken unsafe.Pointer, userUPP OSLAdjustMarksUPP) (int16, error) {
+func TryInvokeOSLAdjustMarksUPP(newStart int, newStop int, markToken *AEDesc, userUPP OSLAdjustMarksUPP) (int16, error) {
 	if _invokeOSLAdjustMarksUPP == nil {
 		return 0, symbolCallError("InvokeOSLAdjustMarksUPP", "10.0", _invokeOSLAdjustMarksUPPErr)
 	}
@@ -18210,7 +18529,7 @@ func TryInvokeOSLAdjustMarksUPP(newStart unsafe.Pointer, newStop unsafe.Pointer,
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448506-invokeosladjustmarksupp
-func InvokeOSLAdjustMarksUPP(newStart unsafe.Pointer, newStop unsafe.Pointer, markToken unsafe.Pointer, userUPP OSLAdjustMarksUPP) int16 {
+func InvokeOSLAdjustMarksUPP(newStart int, newStop int, markToken *AEDesc, userUPP OSLAdjustMarksUPP) int16 {
 	result, callErr := TryInvokeOSLAdjustMarksUPP(newStart, newStop, markToken, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -18218,12 +18537,12 @@ func InvokeOSLAdjustMarksUPP(newStart unsafe.Pointer, newStop unsafe.Pointer, ma
 	return result
 }
 
-var _invokeOSLCompareUPP func(oper DescType, obj1 unsafe.Pointer, obj2 unsafe.Pointer, result unsafe.Pointer, userUPP OSLCompareUPP) int16
+var _invokeOSLCompareUPP func(oper DescType, obj1 *AEDesc, obj2 *AEDesc, result *bool, userUPP OSLCompareUPP) int16
 var _invokeOSLCompareUPPErr error
 
 // TryInvokeOSLCompareUPP is like [InvokeOSLCompareUPP] but returns an error
 // instead of panicking if InvokeOSLCompareUPP is unavailable at run time.
-func TryInvokeOSLCompareUPP(oper DescType, obj1 unsafe.Pointer, obj2 unsafe.Pointer, result unsafe.Pointer, userUPP OSLCompareUPP) (int16, error) {
+func TryInvokeOSLCompareUPP(oper DescType, obj1 *AEDesc, obj2 *AEDesc, result *bool, userUPP OSLCompareUPP) (int16, error) {
 	if _invokeOSLCompareUPP == nil {
 		return 0, symbolCallError("InvokeOSLCompareUPP", "10.0", _invokeOSLCompareUPPErr)
 	}
@@ -18238,7 +18557,7 @@ func TryInvokeOSLCompareUPP(oper DescType, obj1 unsafe.Pointer, obj2 unsafe.Poin
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1443110-invokeoslcompareupp
-func InvokeOSLCompareUPP(oper DescType, obj1 unsafe.Pointer, obj2 unsafe.Pointer, result unsafe.Pointer, userUPP OSLCompareUPP) int16 {
+func InvokeOSLCompareUPP(oper DescType, obj1 *AEDesc, obj2 *AEDesc, result *bool, userUPP OSLCompareUPP) int16 {
 	result0, callErr := TryInvokeOSLCompareUPP(oper, obj1, obj2, result, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -18246,12 +18565,12 @@ func InvokeOSLCompareUPP(oper DescType, obj1 unsafe.Pointer, obj2 unsafe.Pointer
 	return result0
 }
 
-var _invokeOSLCountUPP func(desiredType DescType, containerClass DescType, container unsafe.Pointer, result unsafe.Pointer, userUPP OSLCountUPP) int16
+var _invokeOSLCountUPP func(desiredType DescType, containerClass DescType, container *AEDesc, result *int, userUPP OSLCountUPP) int16
 var _invokeOSLCountUPPErr error
 
 // TryInvokeOSLCountUPP is like [InvokeOSLCountUPP] but returns an error
 // instead of panicking if InvokeOSLCountUPP is unavailable at run time.
-func TryInvokeOSLCountUPP(desiredType DescType, containerClass DescType, container unsafe.Pointer, result unsafe.Pointer, userUPP OSLCountUPP) (int16, error) {
+func TryInvokeOSLCountUPP(desiredType DescType, containerClass DescType, container *AEDesc, result *int, userUPP OSLCountUPP) (int16, error) {
 	if _invokeOSLCountUPP == nil {
 		return 0, symbolCallError("InvokeOSLCountUPP", "10.0", _invokeOSLCountUPPErr)
 	}
@@ -18266,7 +18585,7 @@ func TryInvokeOSLCountUPP(desiredType DescType, containerClass DescType, contain
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448030-invokeoslcountupp
-func InvokeOSLCountUPP(desiredType DescType, containerClass DescType, container unsafe.Pointer, result unsafe.Pointer, userUPP OSLCountUPP) int16 {
+func InvokeOSLCountUPP(desiredType DescType, containerClass DescType, container *AEDesc, result *int, userUPP OSLCountUPP) int16 {
 	result0, callErr := TryInvokeOSLCountUPP(desiredType, containerClass, container, result, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -18274,12 +18593,12 @@ func InvokeOSLCountUPP(desiredType DescType, containerClass DescType, container 
 	return result0
 }
 
-var _invokeOSLDisposeTokenUPP func(unneededToken unsafe.Pointer, userUPP OSLDisposeTokenUPP) int16
+var _invokeOSLDisposeTokenUPP func(unneededToken *AEDesc, userUPP OSLDisposeTokenUPP) int16
 var _invokeOSLDisposeTokenUPPErr error
 
 // TryInvokeOSLDisposeTokenUPP is like [InvokeOSLDisposeTokenUPP] but returns an error
 // instead of panicking if InvokeOSLDisposeTokenUPP is unavailable at run time.
-func TryInvokeOSLDisposeTokenUPP(unneededToken unsafe.Pointer, userUPP OSLDisposeTokenUPP) (int16, error) {
+func TryInvokeOSLDisposeTokenUPP(unneededToken *AEDesc, userUPP OSLDisposeTokenUPP) (int16, error) {
 	if _invokeOSLDisposeTokenUPP == nil {
 		return 0, symbolCallError("InvokeOSLDisposeTokenUPP", "10.0", _invokeOSLDisposeTokenUPPErr)
 	}
@@ -18294,7 +18613,7 @@ func TryInvokeOSLDisposeTokenUPP(unneededToken unsafe.Pointer, userUPP OSLDispos
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1443963-invokeosldisposetokenupp
-func InvokeOSLDisposeTokenUPP(unneededToken unsafe.Pointer, userUPP OSLDisposeTokenUPP) int16 {
+func InvokeOSLDisposeTokenUPP(unneededToken *AEDesc, userUPP OSLDisposeTokenUPP) int16 {
 	result, callErr := TryInvokeOSLDisposeTokenUPP(unneededToken, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -18302,12 +18621,12 @@ func InvokeOSLDisposeTokenUPP(unneededToken unsafe.Pointer, userUPP OSLDisposeTo
 	return result
 }
 
-var _invokeOSLGetErrDescUPP func(appDescPtr unsafe.Pointer, userUPP OSLGetErrDescUPP) int16
+var _invokeOSLGetErrDescUPP func(appDescPtr **AEDesc, userUPP OSLGetErrDescUPP) int16
 var _invokeOSLGetErrDescUPPErr error
 
 // TryInvokeOSLGetErrDescUPP is like [InvokeOSLGetErrDescUPP] but returns an error
 // instead of panicking if InvokeOSLGetErrDescUPP is unavailable at run time.
-func TryInvokeOSLGetErrDescUPP(appDescPtr unsafe.Pointer, userUPP OSLGetErrDescUPP) (int16, error) {
+func TryInvokeOSLGetErrDescUPP(appDescPtr **AEDesc, userUPP OSLGetErrDescUPP) (int16, error) {
 	if _invokeOSLGetErrDescUPP == nil {
 		return 0, symbolCallError("InvokeOSLGetErrDescUPP", "10.0", _invokeOSLGetErrDescUPPErr)
 	}
@@ -18322,7 +18641,7 @@ func TryInvokeOSLGetErrDescUPP(appDescPtr unsafe.Pointer, userUPP OSLGetErrDescU
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448420-invokeoslgeterrdescupp
-func InvokeOSLGetErrDescUPP(appDescPtr unsafe.Pointer, userUPP OSLGetErrDescUPP) int16 {
+func InvokeOSLGetErrDescUPP(appDescPtr **AEDesc, userUPP OSLGetErrDescUPP) int16 {
 	result, callErr := TryInvokeOSLGetErrDescUPP(appDescPtr, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -18330,12 +18649,12 @@ func InvokeOSLGetErrDescUPP(appDescPtr unsafe.Pointer, userUPP OSLGetErrDescUPP)
 	return result
 }
 
-var _invokeOSLGetMarkTokenUPP func(dContainerToken unsafe.Pointer, containerClass DescType, result unsafe.Pointer, userUPP OSLGetMarkTokenUPP) int16
+var _invokeOSLGetMarkTokenUPP func(dContainerToken *AEDesc, containerClass DescType, result *AEDesc, userUPP OSLGetMarkTokenUPP) int16
 var _invokeOSLGetMarkTokenUPPErr error
 
 // TryInvokeOSLGetMarkTokenUPP is like [InvokeOSLGetMarkTokenUPP] but returns an error
 // instead of panicking if InvokeOSLGetMarkTokenUPP is unavailable at run time.
-func TryInvokeOSLGetMarkTokenUPP(dContainerToken unsafe.Pointer, containerClass DescType, result unsafe.Pointer, userUPP OSLGetMarkTokenUPP) (int16, error) {
+func TryInvokeOSLGetMarkTokenUPP(dContainerToken *AEDesc, containerClass DescType, result *AEDesc, userUPP OSLGetMarkTokenUPP) (int16, error) {
 	if _invokeOSLGetMarkTokenUPP == nil {
 		return 0, symbolCallError("InvokeOSLGetMarkTokenUPP", "10.0", _invokeOSLGetMarkTokenUPPErr)
 	}
@@ -18350,7 +18669,7 @@ func TryInvokeOSLGetMarkTokenUPP(dContainerToken unsafe.Pointer, containerClass 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1441894-invokeoslgetmarktokenupp
-func InvokeOSLGetMarkTokenUPP(dContainerToken unsafe.Pointer, containerClass DescType, result unsafe.Pointer, userUPP OSLGetMarkTokenUPP) int16 {
+func InvokeOSLGetMarkTokenUPP(dContainerToken *AEDesc, containerClass DescType, result *AEDesc, userUPP OSLGetMarkTokenUPP) int16 {
 	result0, callErr := TryInvokeOSLGetMarkTokenUPP(dContainerToken, containerClass, result, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -18358,12 +18677,12 @@ func InvokeOSLGetMarkTokenUPP(dContainerToken unsafe.Pointer, containerClass Des
 	return result0
 }
 
-var _invokeOSLMarkUPP func(dToken unsafe.Pointer, markToken unsafe.Pointer, index unsafe.Pointer, userUPP OSLMarkUPP) int16
+var _invokeOSLMarkUPP func(dToken *AEDesc, markToken *AEDesc, index int, userUPP OSLMarkUPP) int16
 var _invokeOSLMarkUPPErr error
 
 // TryInvokeOSLMarkUPP is like [InvokeOSLMarkUPP] but returns an error
 // instead of panicking if InvokeOSLMarkUPP is unavailable at run time.
-func TryInvokeOSLMarkUPP(dToken unsafe.Pointer, markToken unsafe.Pointer, index unsafe.Pointer, userUPP OSLMarkUPP) (int16, error) {
+func TryInvokeOSLMarkUPP(dToken *AEDesc, markToken *AEDesc, index int, userUPP OSLMarkUPP) (int16, error) {
 	if _invokeOSLMarkUPP == nil {
 		return 0, symbolCallError("InvokeOSLMarkUPP", "10.0", _invokeOSLMarkUPPErr)
 	}
@@ -18378,7 +18697,7 @@ func TryInvokeOSLMarkUPP(dToken unsafe.Pointer, markToken unsafe.Pointer, index 
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447444-invokeoslmarkupp
-func InvokeOSLMarkUPP(dToken unsafe.Pointer, markToken unsafe.Pointer, index unsafe.Pointer, userUPP OSLMarkUPP) int16 {
+func InvokeOSLMarkUPP(dToken *AEDesc, markToken *AEDesc, index int, userUPP OSLMarkUPP) int16 {
 	result, callErr := TryInvokeOSLMarkUPP(dToken, markToken, index, userUPP)
 	if callErr != nil {
 		panic(callErr)
@@ -18650,17 +18969,16 @@ func InvokeUnicodeToTextFallbackUPP(iSrcUniStr *uint16, iSrcUniStrLen uint, oSrc
 	return result
 }
 
-var _isDataAvailableInIconRefSymbol uintptr
+var _isDataAvailableInIconRef func(inIconKind uint32, inIconRef IconRef) bool
 var _isDataAvailableInIconRefErr error
 
 // TryIsDataAvailableInIconRef is like [IsDataAvailableInIconRef] but returns an error
 // instead of panicking if IsDataAvailableInIconRef is unavailable at run time.
 func TryIsDataAvailableInIconRef(inIconKind uint32, inIconRef IconRef) (bool, error) {
-	if _isDataAvailableInIconRefSymbol == 0 {
+	if _isDataAvailableInIconRef == nil {
 		return false, symbolCallError("IsDataAvailableInIconRef", "10.3", _isDataAvailableInIconRefErr)
 	}
-	_r1 := appleffi.Call2(_isDataAvailableInIconRefSymbol, uintptr(inIconKind), uintptr(inIconRef))
-	return byte(_r1) != 0, nil
+	return _isDataAvailableInIconRef(inIconKind, inIconRef), nil
 }
 
 // IsDataAvailableInIconRef.
@@ -18742,17 +19060,16 @@ func IsHeapValid() bool {
 	return result
 }
 
-var _isIconRefCompositeSymbol uintptr
+var _isIconRefComposite func(compositeIconRef IconRef, backgroundIconRef *IconRef, foregroundIconRef *IconRef) int16
 var _isIconRefCompositeErr error
 
 // TryIsIconRefComposite is like [IsIconRefComposite] but returns an error
 // instead of panicking if IsIconRefComposite is unavailable at run time.
 func TryIsIconRefComposite(compositeIconRef IconRef, backgroundIconRef *IconRef, foregroundIconRef *IconRef) (int16, error) {
-	if _isIconRefCompositeSymbol == 0 {
+	if _isIconRefComposite == nil {
 		return 0, symbolCallError("IsIconRefComposite", "10.0", _isIconRefCompositeErr)
 	}
-	_r1 := appleffi.Call3(_isIconRefCompositeSymbol, uintptr(compositeIconRef), uintptr(unsafe.Pointer(backgroundIconRef)), uintptr(unsafe.Pointer(foregroundIconRef)))
-	return int16(_r1), nil
+	return _isIconRefComposite(compositeIconRef, backgroundIconRef, foregroundIconRef), nil
 }
 
 // IsIconRefComposite.
@@ -18835,17 +19152,16 @@ func IsPointerValid(p unsafe.Pointer) bool {
 	return result
 }
 
-var _isValidIconRefSymbol uintptr
+var _isValidIconRef func(theIconRef IconRef) bool
 var _isValidIconRefErr error
 
 // TryIsValidIconRef is like [IsValidIconRef] but returns an error
 // instead of panicking if IsValidIconRef is unavailable at run time.
 func TryIsValidIconRef(theIconRef IconRef) (bool, error) {
-	if _isValidIconRefSymbol == 0 {
+	if _isValidIconRef == nil {
 		return false, symbolCallError("IsValidIconRef", "10.0", _isValidIconRefErr)
 	}
-	_r1 := appleffi.Call1(_isValidIconRefSymbol, uintptr(theIconRef))
-	return byte(_r1) != 0, nil
+	return _isValidIconRef(theIconRef), nil
 }
 
 // IsValidIconRef.
@@ -19617,16 +19933,17 @@ func KCMakeAliasFromKCRef(keychain KCRef, keychainAlias *AliasHandle) int32 {
 	return result
 }
 
-var _kCMakeKCRefFromAlias func(keychainAlias AliasHandle, keychain *KCRef) int32
+var _kCMakeKCRefFromAliasSymbol uintptr
 var _kCMakeKCRefFromAliasErr error
 
 // TryKCMakeKCRefFromAlias is like [KCMakeKCRefFromAlias] but returns an error
 // instead of panicking if KCMakeKCRefFromAlias is unavailable at run time.
 func TryKCMakeKCRefFromAlias(keychainAlias AliasHandle, keychain *KCRef) (int32, error) {
-	if _kCMakeKCRefFromAlias == nil {
+	if _kCMakeKCRefFromAliasSymbol == 0 {
 		return 0, symbolCallError("KCMakeKCRefFromAlias", "10.0", _kCMakeKCRefFromAliasErr)
 	}
-	return _kCMakeKCRefFromAlias(keychainAlias, keychain), nil
+	_r1 := appleffi.Call2(_kCMakeKCRefFromAliasSymbol, uintptr(unsafe.Pointer(keychainAlias)), uintptr(unsafe.Pointer(keychain)))
+	return int32(_r1), nil
 }
 
 // KCMakeKCRefFromAlias.
@@ -20561,11 +20878,11 @@ var _lSCanRefAcceptItemErr error
 
 // TryLSCanRefAcceptItem is like [LSCanRefAcceptItem] but returns an error
 // instead of panicking if LSCanRefAcceptItem is unavailable at run time.
-func TryLSCanRefAcceptItem(inItemFSRef unsafe.Pointer, inTargetRef unsafe.Pointer, inRoleMask LSRolesMask, inFlags LSAcceptanceFlags, outAcceptsItem unsafe.Pointer) (int32, error) {
+func TryLSCanRefAcceptItem(inItemFSRef *FSRef, inTargetRef *FSRef, inRoleMask LSRolesMask, inFlags LSAcceptanceFlags, outAcceptsItem *bool) (int32, error) {
 	if _lSCanRefAcceptItemSymbol == 0 {
 		return 0, symbolCallError("LSCanRefAcceptItem", "10.0", _lSCanRefAcceptItemErr)
 	}
-	_r1 := appleffi.Call5(_lSCanRefAcceptItemSymbol, uintptr(inItemFSRef), uintptr(inTargetRef), uintptr(inRoleMask), uintptr(inFlags), uintptr(outAcceptsItem))
+	_r1 := appleffi.Call5(_lSCanRefAcceptItemSymbol, uintptr(unsafe.Pointer(inItemFSRef)), uintptr(unsafe.Pointer(inTargetRef)), uintptr(inRoleMask), uintptr(inFlags), uintptr(unsafe.Pointer(outAcceptsItem)))
 	return int32(_r1), nil
 }
 
@@ -20579,7 +20896,7 @@ func TryLSCanRefAcceptItem(inItemFSRef unsafe.Pointer, inTargetRef unsafe.Pointe
 // Deprecated: Deprecated since macOS 10.10. Use [LSCanURLAcceptURL(_:_:_:_:_:)](<https://developer.apple.com/documentation/coreservices/1441854-lscanurlaccepturl>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1442183-lscanrefacceptitem
-func LSCanRefAcceptItem(inItemFSRef unsafe.Pointer, inTargetRef unsafe.Pointer, inRoleMask LSRolesMask, inFlags LSAcceptanceFlags, outAcceptsItem unsafe.Pointer) int32 {
+func LSCanRefAcceptItem(inItemFSRef *FSRef, inTargetRef *FSRef, inRoleMask LSRolesMask, inFlags LSAcceptanceFlags, outAcceptsItem *bool) int32 {
 	result, callErr := TryLSCanRefAcceptItem(inItemFSRef, inTargetRef, inRoleMask, inFlags, outAcceptsItem)
 	if callErr != nil {
 		panic(callErr)
@@ -20592,11 +20909,11 @@ var _lSCanURLAcceptURLErr error
 
 // TryLSCanURLAcceptURL is like [LSCanURLAcceptURL] but returns an error
 // instead of panicking if LSCanURLAcceptURL is unavailable at run time.
-func TryLSCanURLAcceptURL(inItemURL corefoundation.CFURLRef, inTargetURL corefoundation.CFURLRef, inRoleMask LSRolesMask, inFlags LSAcceptanceFlags, outAcceptsItem unsafe.Pointer) (int32, error) {
+func TryLSCanURLAcceptURL(inItemURL corefoundation.CFURLRef, inTargetURL corefoundation.CFURLRef, inRoleMask LSRolesMask, inFlags LSAcceptanceFlags, outAcceptsItem *bool) (int32, error) {
 	if _lSCanURLAcceptURLSymbol == 0 {
 		return 0, symbolCallError("LSCanURLAcceptURL", "10.0", _lSCanURLAcceptURLErr)
 	}
-	_r1 := appleffi.Call5(_lSCanURLAcceptURLSymbol, uintptr(inItemURL), uintptr(inTargetURL), uintptr(inRoleMask), uintptr(inFlags), uintptr(outAcceptsItem))
+	_r1 := appleffi.Call5(_lSCanURLAcceptURLSymbol, uintptr(inItemURL), uintptr(inTargetURL), uintptr(inRoleMask), uintptr(inFlags), uintptr(unsafe.Pointer(outAcceptsItem)))
 	return int32(_r1), nil
 }
 
@@ -20608,7 +20925,7 @@ func TryLSCanURLAcceptURL(inItemURL corefoundation.CFURLRef, inTargetURL corefou
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1441854-lscanurlaccepturl
-func LSCanURLAcceptURL(inItemURL corefoundation.CFURLRef, inTargetURL corefoundation.CFURLRef, inRoleMask LSRolesMask, inFlags LSAcceptanceFlags, outAcceptsItem unsafe.Pointer) int32 {
+func LSCanURLAcceptURL(inItemURL corefoundation.CFURLRef, inTargetURL corefoundation.CFURLRef, inRoleMask LSRolesMask, inFlags LSAcceptanceFlags, outAcceptsItem *bool) int32 {
 	result, callErr := TryLSCanURLAcceptURL(inItemURL, inTargetURL, inRoleMask, inFlags, outAcceptsItem)
 	if callErr != nil {
 		panic(callErr)
@@ -20900,11 +21217,11 @@ var _lSCopyDisplayNameForRefErr error
 
 // TryLSCopyDisplayNameForRef is like [LSCopyDisplayNameForRef] but returns an error
 // instead of panicking if LSCopyDisplayNameForRef is unavailable at run time.
-func TryLSCopyDisplayNameForRef(inRef unsafe.Pointer, outDisplayName *corefoundation.CFStringRef) (int32, error) {
+func TryLSCopyDisplayNameForRef(inRef *FSRef, outDisplayName *corefoundation.CFStringRef) (int32, error) {
 	if _lSCopyDisplayNameForRefSymbol == 0 {
 		return 0, symbolCallError("LSCopyDisplayNameForRef", "10.1", _lSCopyDisplayNameForRefErr)
 	}
-	_r1 := appleffi.Call2(_lSCopyDisplayNameForRefSymbol, uintptr(inRef), uintptr(unsafe.Pointer(outDisplayName)))
+	_r1 := appleffi.Call2(_lSCopyDisplayNameForRefSymbol, uintptr(unsafe.Pointer(inRef)), uintptr(unsafe.Pointer(outDisplayName)))
 	return int32(_r1), nil
 }
 
@@ -20918,7 +21235,7 @@ func TryLSCopyDisplayNameForRef(inRef unsafe.Pointer, outDisplayName *corefounda
 // Deprecated: Deprecated since macOS 10.10. Use [LSCopyDisplayNameForURL(_:_:)](<https://developer.apple.com/documentation/coreservices/1446850-lscopydisplaynameforurl>) or the URL resource property [kCFURLLocalizedNameKey](<https://developer.apple.com/documentation/CoreFoundation/kCFURLLocalizedNameKey>)/[localizedNameKey](<https://developer.apple.com/documentation/Foundation/URLResourceKey/localizedNameKey>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1442576-lscopydisplaynameforref
-func LSCopyDisplayNameForRef(inRef unsafe.Pointer, outDisplayName *corefoundation.CFStringRef) int32 {
+func LSCopyDisplayNameForRef(inRef *FSRef, outDisplayName *corefoundation.CFStringRef) int32 {
 	result, callErr := TryLSCopyDisplayNameForRef(inRef, outDisplayName)
 	if callErr != nil {
 		panic(callErr)
@@ -20962,11 +21279,11 @@ var _lSCopyItemAttributeErr error
 
 // TryLSCopyItemAttribute is like [LSCopyItemAttribute] but returns an error
 // instead of panicking if LSCopyItemAttribute is unavailable at run time.
-func TryLSCopyItemAttribute(inItem unsafe.Pointer, inRoles LSRolesMask, inAttributeName corefoundation.CFStringRef, outValue *corefoundation.CFTypeRef) (int32, error) {
+func TryLSCopyItemAttribute(inItem *FSRef, inRoles LSRolesMask, inAttributeName corefoundation.CFStringRef, outValue *corefoundation.CFTypeRef) (int32, error) {
 	if _lSCopyItemAttributeSymbol == 0 {
 		return 0, symbolCallError("LSCopyItemAttribute", "10.4", _lSCopyItemAttributeErr)
 	}
-	_r1 := appleffi.Call4(_lSCopyItemAttributeSymbol, uintptr(inItem), uintptr(inRoles), uintptr(inAttributeName), uintptr(unsafe.Pointer(outValue)))
+	_r1 := appleffi.Call4(_lSCopyItemAttributeSymbol, uintptr(unsafe.Pointer(inItem)), uintptr(inRoles), uintptr(inAttributeName), uintptr(unsafe.Pointer(outValue)))
 	return int32(_r1), nil
 }
 
@@ -20980,7 +21297,7 @@ func TryLSCopyItemAttribute(inItem unsafe.Pointer, inRoles LSRolesMask, inAttrib
 // Deprecated: Deprecated since macOS 10.10. Use [CFURLCopyResourcePropertyForKey(_:_:_:_:)](<https://developer.apple.com/documentation/CoreFoundation/CFURLCopyResourcePropertyForKey(_:_:_:_:)>) or [getResourceValue(_:forKey:)](<https://developer.apple.com/documentation/Foundation/NSURL/getResourceValue(_:forKey:)>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445023-lscopyitemattribute
-func LSCopyItemAttribute(inItem unsafe.Pointer, inRoles LSRolesMask, inAttributeName corefoundation.CFStringRef, outValue *corefoundation.CFTypeRef) int32 {
+func LSCopyItemAttribute(inItem *FSRef, inRoles LSRolesMask, inAttributeName corefoundation.CFStringRef, outValue *corefoundation.CFTypeRef) int32 {
 	result, callErr := TryLSCopyItemAttribute(inItem, inRoles, inAttributeName, outValue)
 	if callErr != nil {
 		panic(callErr)
@@ -20993,11 +21310,11 @@ var _lSCopyItemAttributesErr error
 
 // TryLSCopyItemAttributes is like [LSCopyItemAttributes] but returns an error
 // instead of panicking if LSCopyItemAttributes is unavailable at run time.
-func TryLSCopyItemAttributes(inItem unsafe.Pointer, inRoles LSRolesMask, inAttributeNames corefoundation.CFArrayRef, outValues *corefoundation.CFDictionaryRef) (int32, error) {
+func TryLSCopyItemAttributes(inItem *FSRef, inRoles LSRolesMask, inAttributeNames corefoundation.CFArrayRef, outValues *corefoundation.CFDictionaryRef) (int32, error) {
 	if _lSCopyItemAttributesSymbol == 0 {
 		return 0, symbolCallError("LSCopyItemAttributes", "10.4", _lSCopyItemAttributesErr)
 	}
-	_r1 := appleffi.Call4(_lSCopyItemAttributesSymbol, uintptr(inItem), uintptr(inRoles), uintptr(inAttributeNames), uintptr(unsafe.Pointer(outValues)))
+	_r1 := appleffi.Call4(_lSCopyItemAttributesSymbol, uintptr(unsafe.Pointer(inItem)), uintptr(inRoles), uintptr(inAttributeNames), uintptr(unsafe.Pointer(outValues)))
 	return int32(_r1), nil
 }
 
@@ -21011,7 +21328,7 @@ func TryLSCopyItemAttributes(inItem unsafe.Pointer, inRoles LSRolesMask, inAttri
 // Deprecated: Deprecated since macOS 10.10. Use [CFURLCopyResourcePropertiesForKeys(_:_:_:)](<https://developer.apple.com/documentation/CoreFoundation/CFURLCopyResourcePropertiesForKeys(_:_:_:)>) or [resourceValues(forKeys:)](<https://developer.apple.com/documentation/Foundation/NSURL/resourceValues(forKeys:)>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446078-lscopyitemattributes
-func LSCopyItemAttributes(inItem unsafe.Pointer, inRoles LSRolesMask, inAttributeNames corefoundation.CFArrayRef, outValues *corefoundation.CFDictionaryRef) int32 {
+func LSCopyItemAttributes(inItem *FSRef, inRoles LSRolesMask, inAttributeNames corefoundation.CFArrayRef, outValues *corefoundation.CFDictionaryRef) int32 {
 	result, callErr := TryLSCopyItemAttributes(inItem, inRoles, inAttributeNames, outValues)
 	if callErr != nil {
 		panic(callErr)
@@ -21024,11 +21341,11 @@ var _lSCopyItemInfoForRefErr error
 
 // TryLSCopyItemInfoForRef is like [LSCopyItemInfoForRef] but returns an error
 // instead of panicking if LSCopyItemInfoForRef is unavailable at run time.
-func TryLSCopyItemInfoForRef(inItemRef unsafe.Pointer, inWhichInfo LSRequestedInfo, outItemInfo unsafe.Pointer) (int32, error) {
+func TryLSCopyItemInfoForRef(inItemRef *FSRef, inWhichInfo LSRequestedInfo, outItemInfo *LSItemInfoRecord) (int32, error) {
 	if _lSCopyItemInfoForRefSymbol == 0 {
 		return 0, symbolCallError("LSCopyItemInfoForRef", "10.0", _lSCopyItemInfoForRefErr)
 	}
-	_r1 := appleffi.Call3(_lSCopyItemInfoForRefSymbol, uintptr(inItemRef), uintptr(inWhichInfo), uintptr(outItemInfo))
+	_r1 := appleffi.Call3(_lSCopyItemInfoForRefSymbol, uintptr(unsafe.Pointer(inItemRef)), uintptr(inWhichInfo), uintptr(unsafe.Pointer(outItemInfo)))
 	return int32(_r1), nil
 }
 
@@ -21042,7 +21359,7 @@ func TryLSCopyItemInfoForRef(inItemRef unsafe.Pointer, inWhichInfo LSRequestedIn
 // Deprecated: Deprecated since macOS 10.10. Use [LSCopyItemInfoForURL(_:_:_:)](<https://developer.apple.com/documentation/coreservices/1445685-lscopyiteminfoforurl>) or URL resource properties instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445227-lscopyiteminfoforref
-func LSCopyItemInfoForRef(inItemRef unsafe.Pointer, inWhichInfo LSRequestedInfo, outItemInfo unsafe.Pointer) int32 {
+func LSCopyItemInfoForRef(inItemRef *FSRef, inWhichInfo LSRequestedInfo, outItemInfo *LSItemInfoRecord) int32 {
 	result, callErr := TryLSCopyItemInfoForRef(inItemRef, inWhichInfo, outItemInfo)
 	if callErr != nil {
 		panic(callErr)
@@ -21055,11 +21372,11 @@ var _lSCopyItemInfoForURLErr error
 
 // TryLSCopyItemInfoForURL is like [LSCopyItemInfoForURL] but returns an error
 // instead of panicking if LSCopyItemInfoForURL is unavailable at run time.
-func TryLSCopyItemInfoForURL(inURL corefoundation.CFURLRef, inWhichInfo LSRequestedInfo, outItemInfo unsafe.Pointer) (int32, error) {
+func TryLSCopyItemInfoForURL(inURL corefoundation.CFURLRef, inWhichInfo LSRequestedInfo, outItemInfo *LSItemInfoRecord) (int32, error) {
 	if _lSCopyItemInfoForURLSymbol == 0 {
 		return 0, symbolCallError("LSCopyItemInfoForURL", "10.0", _lSCopyItemInfoForURLErr)
 	}
-	_r1 := appleffi.Call3(_lSCopyItemInfoForURLSymbol, uintptr(inURL), uintptr(inWhichInfo), uintptr(outItemInfo))
+	_r1 := appleffi.Call3(_lSCopyItemInfoForURLSymbol, uintptr(inURL), uintptr(inWhichInfo), uintptr(unsafe.Pointer(outItemInfo)))
 	return int32(_r1), nil
 }
 
@@ -21073,7 +21390,7 @@ func TryLSCopyItemInfoForURL(inURL corefoundation.CFURLRef, inWhichInfo LSReques
 // Deprecated: Deprecated since macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445685-lscopyiteminfoforurl
-func LSCopyItemInfoForURL(inURL corefoundation.CFURLRef, inWhichInfo LSRequestedInfo, outItemInfo unsafe.Pointer) int32 {
+func LSCopyItemInfoForURL(inURL corefoundation.CFURLRef, inWhichInfo LSRequestedInfo, outItemInfo *LSItemInfoRecord) int32 {
 	result, callErr := TryLSCopyItemInfoForURL(inURL, inWhichInfo, outItemInfo)
 	if callErr != nil {
 		panic(callErr)
@@ -21117,11 +21434,11 @@ var _lSCopyKindStringForRefErr error
 
 // TryLSCopyKindStringForRef is like [LSCopyKindStringForRef] but returns an error
 // instead of panicking if LSCopyKindStringForRef is unavailable at run time.
-func TryLSCopyKindStringForRef(inFSRef unsafe.Pointer, outKindString *corefoundation.CFStringRef) (int32, error) {
+func TryLSCopyKindStringForRef(inFSRef *FSRef, outKindString *corefoundation.CFStringRef) (int32, error) {
 	if _lSCopyKindStringForRefSymbol == 0 {
 		return 0, symbolCallError("LSCopyKindStringForRef", "10.0", _lSCopyKindStringForRefErr)
 	}
-	_r1 := appleffi.Call2(_lSCopyKindStringForRefSymbol, uintptr(inFSRef), uintptr(unsafe.Pointer(outKindString)))
+	_r1 := appleffi.Call2(_lSCopyKindStringForRefSymbol, uintptr(unsafe.Pointer(inFSRef)), uintptr(unsafe.Pointer(outKindString)))
 	return int32(_r1), nil
 }
 
@@ -21135,7 +21452,7 @@ func TryLSCopyKindStringForRef(inFSRef unsafe.Pointer, outKindString *corefounda
 // Deprecated: Deprecated since macOS 10.10. Use [LSCopyKindStringForURL(_:_:)](<https://developer.apple.com/documentation/coreservices/1447481-lscopykindstringforurl>) or the URL resource property [kCFURLLocalizedTypeDescriptionKey](<https://developer.apple.com/documentation/CoreFoundation/kCFURLLocalizedTypeDescriptionKey>)/[localizedTypeDescriptionKey](<https://developer.apple.com/documentation/Foundation/URLResourceKey/localizedTypeDescriptionKey>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448593-lscopykindstringforref
-func LSCopyKindStringForRef(inFSRef unsafe.Pointer, outKindString *corefoundation.CFStringRef) int32 {
+func LSCopyKindStringForRef(inFSRef *FSRef, outKindString *corefoundation.CFStringRef) int32 {
 	result, callErr := TryLSCopyKindStringForRef(inFSRef, outKindString)
 	if callErr != nil {
 		panic(callErr)
@@ -21210,11 +21527,11 @@ var _lSFindApplicationForInfoErr error
 
 // TryLSFindApplicationForInfo is like [LSFindApplicationForInfo] but returns an error
 // instead of panicking if LSFindApplicationForInfo is unavailable at run time.
-func TryLSFindApplicationForInfo(inCreator uint32, inBundleID corefoundation.CFStringRef, inName corefoundation.CFStringRef, outAppRef unsafe.Pointer, outAppURL *corefoundation.CFURLRef) (int32, error) {
+func TryLSFindApplicationForInfo(inCreator uint32, inBundleID corefoundation.CFStringRef, inName corefoundation.CFStringRef, outAppRef *FSRef, outAppURL *corefoundation.CFURLRef) (int32, error) {
 	if _lSFindApplicationForInfoSymbol == 0 {
 		return 0, symbolCallError("LSFindApplicationForInfo", "10.0", _lSFindApplicationForInfoErr)
 	}
-	_r1 := appleffi.Call5(_lSFindApplicationForInfoSymbol, uintptr(inCreator), uintptr(inBundleID), uintptr(inName), uintptr(outAppRef), uintptr(unsafe.Pointer(outAppURL)))
+	_r1 := appleffi.Call5(_lSFindApplicationForInfoSymbol, uintptr(inCreator), uintptr(inBundleID), uintptr(inName), uintptr(unsafe.Pointer(outAppRef)), uintptr(unsafe.Pointer(outAppURL)))
 	return int32(_r1), nil
 }
 
@@ -21228,7 +21545,7 @@ func TryLSFindApplicationForInfo(inCreator uint32, inBundleID corefoundation.CFS
 // Deprecated: Deprecated since macOS 10.10. Use [LSCopyApplicationURLsForBundleIdentifier(_:_:)](<https://developer.apple.com/documentation/coreservices/1449290-lscopyapplicationurlsforbundleid>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449588-lsfindapplicationforinfo
-func LSFindApplicationForInfo(inCreator uint32, inBundleID corefoundation.CFStringRef, inName corefoundation.CFStringRef, outAppRef unsafe.Pointer, outAppURL *corefoundation.CFURLRef) int32 {
+func LSFindApplicationForInfo(inCreator uint32, inBundleID corefoundation.CFStringRef, inName corefoundation.CFStringRef, outAppRef *FSRef, outAppURL *corefoundation.CFURLRef) int32 {
 	result, callErr := TryLSFindApplicationForInfo(inCreator, inBundleID, inName, outAppRef, outAppURL)
 	if callErr != nil {
 		panic(callErr)
@@ -21241,11 +21558,11 @@ var _lSGetApplicationForInfoErr error
 
 // TryLSGetApplicationForInfo is like [LSGetApplicationForInfo] but returns an error
 // instead of panicking if LSGetApplicationForInfo is unavailable at run time.
-func TryLSGetApplicationForInfo(inType uint32, inCreator uint32, inExtension corefoundation.CFStringRef, inRoleMask LSRolesMask, outAppRef unsafe.Pointer, outAppURL *corefoundation.CFURLRef) (int32, error) {
+func TryLSGetApplicationForInfo(inType uint32, inCreator uint32, inExtension corefoundation.CFStringRef, inRoleMask LSRolesMask, outAppRef *FSRef, outAppURL *corefoundation.CFURLRef) (int32, error) {
 	if _lSGetApplicationForInfoSymbol == 0 {
 		return 0, symbolCallError("LSGetApplicationForInfo", "10.0", _lSGetApplicationForInfoErr)
 	}
-	_r1 := appleffi.Call6(_lSGetApplicationForInfoSymbol, uintptr(inType), uintptr(inCreator), uintptr(inExtension), uintptr(inRoleMask), uintptr(outAppRef), uintptr(unsafe.Pointer(outAppURL)))
+	_r1 := appleffi.Call6(_lSGetApplicationForInfoSymbol, uintptr(inType), uintptr(inCreator), uintptr(inExtension), uintptr(inRoleMask), uintptr(unsafe.Pointer(outAppRef)), uintptr(unsafe.Pointer(outAppURL)))
 	return int32(_r1), nil
 }
 
@@ -21259,7 +21576,7 @@ func TryLSGetApplicationForInfo(inType uint32, inCreator uint32, inExtension cor
 // Deprecated: Deprecated since macOS 10.10. Use [LSCopyDefaultApplicationURLForContentType(_:_:_:)](<https://developer.apple.com/documentation/coreservices/1447734-lscopydefaultapplicationurlforco>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449928-lsgetapplicationforinfo
-func LSGetApplicationForInfo(inType uint32, inCreator uint32, inExtension corefoundation.CFStringRef, inRoleMask LSRolesMask, outAppRef unsafe.Pointer, outAppURL *corefoundation.CFURLRef) int32 {
+func LSGetApplicationForInfo(inType uint32, inCreator uint32, inExtension corefoundation.CFStringRef, inRoleMask LSRolesMask, outAppRef *FSRef, outAppURL *corefoundation.CFURLRef) int32 {
 	result, callErr := TryLSGetApplicationForInfo(inType, inCreator, inExtension, inRoleMask, outAppRef, outAppURL)
 	if callErr != nil {
 		panic(callErr)
@@ -21272,11 +21589,11 @@ var _lSGetApplicationForItemErr error
 
 // TryLSGetApplicationForItem is like [LSGetApplicationForItem] but returns an error
 // instead of panicking if LSGetApplicationForItem is unavailable at run time.
-func TryLSGetApplicationForItem(inItemRef unsafe.Pointer, inRoleMask LSRolesMask, outAppRef unsafe.Pointer, outAppURL *corefoundation.CFURLRef) (int32, error) {
+func TryLSGetApplicationForItem(inItemRef *FSRef, inRoleMask LSRolesMask, outAppRef *FSRef, outAppURL *corefoundation.CFURLRef) (int32, error) {
 	if _lSGetApplicationForItemSymbol == 0 {
 		return 0, symbolCallError("LSGetApplicationForItem", "10.0", _lSGetApplicationForItemErr)
 	}
-	_r1 := appleffi.Call4(_lSGetApplicationForItemSymbol, uintptr(inItemRef), uintptr(inRoleMask), uintptr(outAppRef), uintptr(unsafe.Pointer(outAppURL)))
+	_r1 := appleffi.Call4(_lSGetApplicationForItemSymbol, uintptr(unsafe.Pointer(inItemRef)), uintptr(inRoleMask), uintptr(unsafe.Pointer(outAppRef)), uintptr(unsafe.Pointer(outAppURL)))
 	return int32(_r1), nil
 }
 
@@ -21290,7 +21607,7 @@ func TryLSGetApplicationForItem(inItemRef unsafe.Pointer, inRoleMask LSRolesMask
 // Deprecated: Deprecated since macOS 10.10. Use [LSCopyDefaultApplicationURLForURL(_:_:_:)](<https://developer.apple.com/documentation/coreservices/1448824-lscopydefaultapplicationurlforur>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446185-lsgetapplicationforitem
-func LSGetApplicationForItem(inItemRef unsafe.Pointer, inRoleMask LSRolesMask, outAppRef unsafe.Pointer, outAppURL *corefoundation.CFURLRef) int32 {
+func LSGetApplicationForItem(inItemRef *FSRef, inRoleMask LSRolesMask, outAppRef *FSRef, outAppURL *corefoundation.CFURLRef) int32 {
 	result, callErr := TryLSGetApplicationForItem(inItemRef, inRoleMask, outAppRef, outAppURL)
 	if callErr != nil {
 		panic(callErr)
@@ -21303,11 +21620,11 @@ var _lSGetApplicationForURLErr error
 
 // TryLSGetApplicationForURL is like [LSGetApplicationForURL] but returns an error
 // instead of panicking if LSGetApplicationForURL is unavailable at run time.
-func TryLSGetApplicationForURL(inURL corefoundation.CFURLRef, inRoleMask LSRolesMask, outAppRef unsafe.Pointer, outAppURL *corefoundation.CFURLRef) (int32, error) {
+func TryLSGetApplicationForURL(inURL corefoundation.CFURLRef, inRoleMask LSRolesMask, outAppRef *FSRef, outAppURL *corefoundation.CFURLRef) (int32, error) {
 	if _lSGetApplicationForURLSymbol == 0 {
 		return 0, symbolCallError("LSGetApplicationForURL", "10.0", _lSGetApplicationForURLErr)
 	}
-	_r1 := appleffi.Call4(_lSGetApplicationForURLSymbol, uintptr(inURL), uintptr(inRoleMask), uintptr(outAppRef), uintptr(unsafe.Pointer(outAppURL)))
+	_r1 := appleffi.Call4(_lSGetApplicationForURLSymbol, uintptr(inURL), uintptr(inRoleMask), uintptr(unsafe.Pointer(outAppRef)), uintptr(unsafe.Pointer(outAppURL)))
 	return int32(_r1), nil
 }
 
@@ -21321,7 +21638,7 @@ func TryLSGetApplicationForURL(inURL corefoundation.CFURLRef, inRoleMask LSRoles
 // Deprecated: Deprecated since macOS 10.10. Use [LSCopyDefaultApplicationURLForURL(_:_:_:)](<https://developer.apple.com/documentation/coreservices/1448824-lscopydefaultapplicationurlforur>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445210-lsgetapplicationforurl
-func LSGetApplicationForURL(inURL corefoundation.CFURLRef, inRoleMask LSRolesMask, outAppRef unsafe.Pointer, outAppURL *corefoundation.CFURLRef) int32 {
+func LSGetApplicationForURL(inURL corefoundation.CFURLRef, inRoleMask LSRolesMask, outAppRef *FSRef, outAppURL *corefoundation.CFURLRef) int32 {
 	result, callErr := TryLSGetApplicationForURL(inURL, inRoleMask, outAppRef, outAppURL)
 	if callErr != nil {
 		panic(callErr)
@@ -21334,11 +21651,11 @@ var _lSGetExtensionInfoErr error
 
 // TryLSGetExtensionInfo is like [LSGetExtensionInfo] but returns an error
 // instead of panicking if LSGetExtensionInfo is unavailable at run time.
-func TryLSGetExtensionInfo(inNameLen unsafe.Pointer, inNameBuffer *uint16, outExtStartIndex unsafe.Pointer) (int32, error) {
+func TryLSGetExtensionInfo(inNameLen uint, inNameBuffer *uint16, outExtStartIndex *uint) (int32, error) {
 	if _lSGetExtensionInfoSymbol == 0 {
 		return 0, symbolCallError("LSGetExtensionInfo", "10.1", _lSGetExtensionInfoErr)
 	}
-	_r1 := appleffi.Call3(_lSGetExtensionInfoSymbol, uintptr(inNameLen), uintptr(unsafe.Pointer(inNameBuffer)), uintptr(outExtStartIndex))
+	_r1 := appleffi.Call3(_lSGetExtensionInfoSymbol, uintptr(inNameLen), uintptr(unsafe.Pointer(inNameBuffer)), uintptr(unsafe.Pointer(outExtStartIndex)))
 	return int32(_r1), nil
 }
 
@@ -21352,7 +21669,7 @@ func TryLSGetExtensionInfo(inNameLen unsafe.Pointer, inNameBuffer *uint16, outEx
 // Deprecated: Deprecated since macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446043-lsgetextensioninfo
-func LSGetExtensionInfo(inNameLen unsafe.Pointer, inNameBuffer *uint16, outExtStartIndex unsafe.Pointer) int32 {
+func LSGetExtensionInfo(inNameLen uint, inNameBuffer *uint16, outExtStartIndex *uint) int32 {
 	result, callErr := TryLSGetExtensionInfo(inNameLen, inNameBuffer, outExtStartIndex)
 	if callErr != nil {
 		panic(callErr)
@@ -21396,11 +21713,11 @@ var _lSOpenApplicationErr error
 
 // TryLSOpenApplication is like [LSOpenApplication] but returns an error
 // instead of panicking if LSOpenApplication is unavailable at run time.
-func TryLSOpenApplication(appParams unsafe.Pointer, outPSN unsafe.Pointer) (int32, error) {
+func TryLSOpenApplication(appParams *LSApplicationParameters, outPSN unsafe.Pointer) (int32, error) {
 	if _lSOpenApplicationSymbol == 0 {
 		return 0, symbolCallError("LSOpenApplication", "10.4", _lSOpenApplicationErr)
 	}
-	_r1 := appleffi.Call2(_lSOpenApplicationSymbol, uintptr(appParams), uintptr(outPSN))
+	_r1 := appleffi.Call2(_lSOpenApplicationSymbol, uintptr(unsafe.Pointer(appParams)), uintptr(outPSN))
 	return int32(_r1), nil
 }
 
@@ -21414,7 +21731,7 @@ func TryLSOpenApplication(appParams unsafe.Pointer, outPSN unsafe.Pointer) (int3
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447930-lsopenapplication
-func LSOpenApplication(appParams unsafe.Pointer, outPSN unsafe.Pointer) int32 {
+func LSOpenApplication(appParams *LSApplicationParameters, outPSN unsafe.Pointer) int32 {
 	result, callErr := TryLSOpenApplication(appParams, outPSN)
 	if callErr != nil {
 		panic(callErr)
@@ -21456,11 +21773,11 @@ var _lSOpenFSRefErr error
 
 // TryLSOpenFSRef is like [LSOpenFSRef] but returns an error
 // instead of panicking if LSOpenFSRef is unavailable at run time.
-func TryLSOpenFSRef(inRef unsafe.Pointer, outLaunchedRef unsafe.Pointer) (int32, error) {
+func TryLSOpenFSRef(inRef *FSRef, outLaunchedRef *FSRef) (int32, error) {
 	if _lSOpenFSRefSymbol == 0 {
 		return 0, symbolCallError("LSOpenFSRef", "10.0", _lSOpenFSRefErr)
 	}
-	_r1 := appleffi.Call2(_lSOpenFSRefSymbol, uintptr(inRef), uintptr(outLaunchedRef))
+	_r1 := appleffi.Call2(_lSOpenFSRefSymbol, uintptr(unsafe.Pointer(inRef)), uintptr(unsafe.Pointer(outLaunchedRef)))
 	return int32(_r1), nil
 }
 
@@ -21474,7 +21791,7 @@ func TryLSOpenFSRef(inRef unsafe.Pointer, outLaunchedRef unsafe.Pointer) (int32,
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/coreservices/1445663-lsopenfsref
-func LSOpenFSRef(inRef unsafe.Pointer, outLaunchedRef unsafe.Pointer) int32 {
+func LSOpenFSRef(inRef *FSRef, outLaunchedRef *FSRef) int32 {
 	result, callErr := TryLSOpenFSRef(inRef, outLaunchedRef)
 	if callErr != nil {
 		panic(callErr)
@@ -21487,11 +21804,11 @@ var _lSOpenFromRefSpecErr error
 
 // TryLSOpenFromRefSpec is like [LSOpenFromRefSpec] but returns an error
 // instead of panicking if LSOpenFromRefSpec is unavailable at run time.
-func TryLSOpenFromRefSpec(inLaunchSpec unsafe.Pointer, outLaunchedRef unsafe.Pointer) (int32, error) {
+func TryLSOpenFromRefSpec(inLaunchSpec *LSLaunchFSRefSpec, outLaunchedRef *FSRef) (int32, error) {
 	if _lSOpenFromRefSpecSymbol == 0 {
 		return 0, symbolCallError("LSOpenFromRefSpec", "10.0", _lSOpenFromRefSpecErr)
 	}
-	_r1 := appleffi.Call2(_lSOpenFromRefSpecSymbol, uintptr(inLaunchSpec), uintptr(outLaunchedRef))
+	_r1 := appleffi.Call2(_lSOpenFromRefSpecSymbol, uintptr(unsafe.Pointer(inLaunchSpec)), uintptr(unsafe.Pointer(outLaunchedRef)))
 	return int32(_r1), nil
 }
 
@@ -21505,7 +21822,7 @@ func TryLSOpenFromRefSpec(inLaunchSpec unsafe.Pointer, outLaunchedRef unsafe.Poi
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444466-lsopenfromrefspec
-func LSOpenFromRefSpec(inLaunchSpec unsafe.Pointer, outLaunchedRef unsafe.Pointer) int32 {
+func LSOpenFromRefSpec(inLaunchSpec *LSLaunchFSRefSpec, outLaunchedRef *FSRef) int32 {
 	result, callErr := TryLSOpenFromRefSpec(inLaunchSpec, outLaunchedRef)
 	if callErr != nil {
 		panic(callErr)
@@ -21518,11 +21835,11 @@ var _lSOpenFromURLSpecErr error
 
 // TryLSOpenFromURLSpec is like [LSOpenFromURLSpec] but returns an error
 // instead of panicking if LSOpenFromURLSpec is unavailable at run time.
-func TryLSOpenFromURLSpec(inLaunchSpec unsafe.Pointer, outLaunchedURL *corefoundation.CFURLRef) (int32, error) {
+func TryLSOpenFromURLSpec(inLaunchSpec *LSLaunchURLSpec, outLaunchedURL *corefoundation.CFURLRef) (int32, error) {
 	if _lSOpenFromURLSpecSymbol == 0 {
 		return 0, symbolCallError("LSOpenFromURLSpec", "10.0", _lSOpenFromURLSpecErr)
 	}
-	_r1 := appleffi.Call2(_lSOpenFromURLSpecSymbol, uintptr(inLaunchSpec), uintptr(unsafe.Pointer(outLaunchedURL)))
+	_r1 := appleffi.Call2(_lSOpenFromURLSpecSymbol, uintptr(unsafe.Pointer(inLaunchSpec)), uintptr(unsafe.Pointer(outLaunchedURL)))
 	return int32(_r1), nil
 }
 
@@ -21534,7 +21851,7 @@ func TryLSOpenFromURLSpec(inLaunchSpec unsafe.Pointer, outLaunchedURL *corefound
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1441986-lsopenfromurlspec
-func LSOpenFromURLSpec(inLaunchSpec unsafe.Pointer, outLaunchedURL *corefoundation.CFURLRef) int32 {
+func LSOpenFromURLSpec(inLaunchSpec *LSLaunchURLSpec, outLaunchedURL *corefoundation.CFURLRef) int32 {
 	result, callErr := TryLSOpenFromURLSpec(inLaunchSpec, outLaunchedURL)
 	if callErr != nil {
 		panic(callErr)
@@ -21547,11 +21864,11 @@ var _lSOpenItemsWithRoleErr error
 
 // TryLSOpenItemsWithRole is like [LSOpenItemsWithRole] but returns an error
 // instead of panicking if LSOpenItemsWithRole is unavailable at run time.
-func TryLSOpenItemsWithRole(inItems unsafe.Pointer, inItemCount int, inRole LSRolesMask, inAEParam unsafe.Pointer, inAppParams unsafe.Pointer, outPSNs unsafe.Pointer, inMaxPSNCount int) (int32, error) {
+func TryLSOpenItemsWithRole(inItems *FSRef, inItemCount int, inRole LSRolesMask, inAEParam *AEKeyDesc, inAppParams *LSApplicationParameters, outPSNs unsafe.Pointer, inMaxPSNCount int) (int32, error) {
 	if _lSOpenItemsWithRoleSymbol == 0 {
 		return 0, symbolCallError("LSOpenItemsWithRole", "10.4", _lSOpenItemsWithRoleErr)
 	}
-	_r1 := appleffi.Call7(_lSOpenItemsWithRoleSymbol, uintptr(inItems), uintptr(inItemCount), uintptr(inRole), uintptr(inAEParam), uintptr(inAppParams), uintptr(outPSNs), uintptr(inMaxPSNCount))
+	_r1 := appleffi.Call7(_lSOpenItemsWithRoleSymbol, uintptr(unsafe.Pointer(inItems)), uintptr(inItemCount), uintptr(inRole), uintptr(unsafe.Pointer(inAEParam)), uintptr(unsafe.Pointer(inAppParams)), uintptr(outPSNs), uintptr(inMaxPSNCount))
 	return int32(_r1), nil
 }
 
@@ -21565,7 +21882,7 @@ func TryLSOpenItemsWithRole(inItems unsafe.Pointer, inItemCount int, inRole LSRo
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449783-lsopenitemswithrole
-func LSOpenItemsWithRole(inItems unsafe.Pointer, inItemCount int, inRole LSRolesMask, inAEParam unsafe.Pointer, inAppParams unsafe.Pointer, outPSNs unsafe.Pointer, inMaxPSNCount int) int32 {
+func LSOpenItemsWithRole(inItems *FSRef, inItemCount int, inRole LSRolesMask, inAEParam *AEKeyDesc, inAppParams *LSApplicationParameters, outPSNs unsafe.Pointer, inMaxPSNCount int) int32 {
 	result, callErr := TryLSOpenItemsWithRole(inItems, inItemCount, inRole, inAEParam, inAppParams, outPSNs, inMaxPSNCount)
 	if callErr != nil {
 		panic(callErr)
@@ -21578,11 +21895,11 @@ var _lSOpenURLsWithRoleErr error
 
 // TryLSOpenURLsWithRole is like [LSOpenURLsWithRole] but returns an error
 // instead of panicking if LSOpenURLsWithRole is unavailable at run time.
-func TryLSOpenURLsWithRole(inURLs corefoundation.CFArrayRef, inRole LSRolesMask, inAEParam unsafe.Pointer, inAppParams unsafe.Pointer, outPSNs unsafe.Pointer, inMaxPSNCount int) (int32, error) {
+func TryLSOpenURLsWithRole(inURLs corefoundation.CFArrayRef, inRole LSRolesMask, inAEParam *AEKeyDesc, inAppParams *LSApplicationParameters, outPSNs unsafe.Pointer, inMaxPSNCount int) (int32, error) {
 	if _lSOpenURLsWithRoleSymbol == 0 {
 		return 0, symbolCallError("LSOpenURLsWithRole", "10.4", _lSOpenURLsWithRoleErr)
 	}
-	_r1 := appleffi.Call6(_lSOpenURLsWithRoleSymbol, uintptr(inURLs), uintptr(inRole), uintptr(inAEParam), uintptr(inAppParams), uintptr(outPSNs), uintptr(inMaxPSNCount))
+	_r1 := appleffi.Call6(_lSOpenURLsWithRoleSymbol, uintptr(inURLs), uintptr(inRole), uintptr(unsafe.Pointer(inAEParam)), uintptr(unsafe.Pointer(inAppParams)), uintptr(outPSNs), uintptr(inMaxPSNCount))
 	return int32(_r1), nil
 }
 
@@ -21596,7 +21913,7 @@ func TryLSOpenURLsWithRole(inURLs corefoundation.CFArrayRef, inRole LSRolesMask,
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448184-lsopenurlswithrole
-func LSOpenURLsWithRole(inURLs corefoundation.CFArrayRef, inRole LSRolesMask, inAEParam unsafe.Pointer, inAppParams unsafe.Pointer, outPSNs unsafe.Pointer, inMaxPSNCount int) int32 {
+func LSOpenURLsWithRole(inURLs corefoundation.CFArrayRef, inRole LSRolesMask, inAEParam *AEKeyDesc, inAppParams *LSApplicationParameters, outPSNs unsafe.Pointer, inMaxPSNCount int) int32 {
 	result, callErr := TryLSOpenURLsWithRole(inURLs, inRole, inAEParam, inAppParams, outPSNs, inMaxPSNCount)
 	if callErr != nil {
 		panic(callErr)
@@ -21609,11 +21926,11 @@ var _lSRegisterFSRefErr error
 
 // TryLSRegisterFSRef is like [LSRegisterFSRef] but returns an error
 // instead of panicking if LSRegisterFSRef is unavailable at run time.
-func TryLSRegisterFSRef(inRef unsafe.Pointer, inUpdate unsafe.Pointer) (int32, error) {
+func TryLSRegisterFSRef(inRef *FSRef, inUpdate bool) (int32, error) {
 	if _lSRegisterFSRefSymbol == 0 {
 		return 0, symbolCallError("LSRegisterFSRef", "10.3", _lSRegisterFSRefErr)
 	}
-	_r1 := appleffi.Call2(_lSRegisterFSRefSymbol, uintptr(inRef), uintptr(inUpdate))
+	_r1 := appleffi.Call2(_lSRegisterFSRefSymbol, uintptr(unsafe.Pointer(inRef)), ffiBoolToUintptr(inUpdate))
 	return int32(_r1), nil
 }
 
@@ -21627,7 +21944,7 @@ func TryLSRegisterFSRef(inRef unsafe.Pointer, inUpdate unsafe.Pointer) (int32, e
 // Deprecated: Deprecated since macOS 10.10. Use [LSRegisterURL(_:_:)](<https://developer.apple.com/documentation/coreservices/1446350-lsregisterurl>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444582-lsregisterfsref
-func LSRegisterFSRef(inRef unsafe.Pointer, inUpdate unsafe.Pointer) int32 {
+func LSRegisterFSRef(inRef *FSRef, inUpdate bool) int32 {
 	result, callErr := TryLSRegisterFSRef(inRef, inUpdate)
 	if callErr != nil {
 		panic(callErr)
@@ -21640,11 +21957,11 @@ var _lSRegisterURLErr error
 
 // TryLSRegisterURL is like [LSRegisterURL] but returns an error
 // instead of panicking if LSRegisterURL is unavailable at run time.
-func TryLSRegisterURL(inURL corefoundation.CFURLRef, inUpdate unsafe.Pointer) (int32, error) {
+func TryLSRegisterURL(inURL corefoundation.CFURLRef, inUpdate bool) (int32, error) {
 	if _lSRegisterURLSymbol == 0 {
 		return 0, symbolCallError("LSRegisterURL", "10.3", _lSRegisterURLErr)
 	}
-	_r1 := appleffi.Call2(_lSRegisterURLSymbol, uintptr(inURL), uintptr(inUpdate))
+	_r1 := appleffi.Call2(_lSRegisterURLSymbol, uintptr(inURL), ffiBoolToUintptr(inUpdate))
 	return int32(_r1), nil
 }
 
@@ -21656,7 +21973,7 @@ func TryLSRegisterURL(inURL corefoundation.CFURLRef, inUpdate unsafe.Pointer) (i
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446350-lsregisterurl
-func LSRegisterURL(inURL corefoundation.CFURLRef, inUpdate unsafe.Pointer) int32 {
+func LSRegisterURL(inURL corefoundation.CFURLRef, inUpdate bool) int32 {
 	result, callErr := TryLSRegisterURL(inURL, inUpdate)
 	if callErr != nil {
 		panic(callErr)
@@ -21731,11 +22048,11 @@ var _lSSetExtensionHiddenForRefErr error
 
 // TryLSSetExtensionHiddenForRef is like [LSSetExtensionHiddenForRef] but returns an error
 // instead of panicking if LSSetExtensionHiddenForRef is unavailable at run time.
-func TryLSSetExtensionHiddenForRef(inRef unsafe.Pointer, inHide unsafe.Pointer) (int32, error) {
+func TryLSSetExtensionHiddenForRef(inRef *FSRef, inHide bool) (int32, error) {
 	if _lSSetExtensionHiddenForRefSymbol == 0 {
 		return 0, symbolCallError("LSSetExtensionHiddenForRef", "10.1", _lSSetExtensionHiddenForRefErr)
 	}
-	_r1 := appleffi.Call2(_lSSetExtensionHiddenForRefSymbol, uintptr(inRef), uintptr(inHide))
+	_r1 := appleffi.Call2(_lSSetExtensionHiddenForRefSymbol, uintptr(unsafe.Pointer(inRef)), ffiBoolToUintptr(inHide))
 	return int32(_r1), nil
 }
 
@@ -21749,7 +22066,7 @@ func TryLSSetExtensionHiddenForRef(inRef unsafe.Pointer, inHide unsafe.Pointer) 
 // Deprecated: Deprecated since macOS 10.10. Use [LSSetExtensionHiddenForURL(_:_:)](<https://developer.apple.com/documentation/coreservices/1443948-lssetextensionhiddenforurl>) or the URL resource property [kCFURLHasHiddenExtensionKey](<https://developer.apple.com/documentation/CoreFoundation/kCFURLHasHiddenExtensionKey>)/[hasHiddenExtensionKey](<https://developer.apple.com/documentation/Foundation/URLResourceKey/hasHiddenExtensionKey>) instead.
 //
 // See: https://developer.apple.com/documentation/coreservices/1442766-lssetextensionhiddenforref
-func LSSetExtensionHiddenForRef(inRef unsafe.Pointer, inHide unsafe.Pointer) int32 {
+func LSSetExtensionHiddenForRef(inRef *FSRef, inHide bool) int32 {
 	result, callErr := TryLSSetExtensionHiddenForRef(inRef, inHide)
 	if callErr != nil {
 		panic(callErr)
@@ -21762,11 +22079,11 @@ var _lSSetExtensionHiddenForURLErr error
 
 // TryLSSetExtensionHiddenForURL is like [LSSetExtensionHiddenForURL] but returns an error
 // instead of panicking if LSSetExtensionHiddenForURL is unavailable at run time.
-func TryLSSetExtensionHiddenForURL(inURL corefoundation.CFURLRef, inHide unsafe.Pointer) (int32, error) {
+func TryLSSetExtensionHiddenForURL(inURL corefoundation.CFURLRef, inHide bool) (int32, error) {
 	if _lSSetExtensionHiddenForURLSymbol == 0 {
 		return 0, symbolCallError("LSSetExtensionHiddenForURL", "10.1", _lSSetExtensionHiddenForURLErr)
 	}
-	_r1 := appleffi.Call2(_lSSetExtensionHiddenForURLSymbol, uintptr(inURL), uintptr(inHide))
+	_r1 := appleffi.Call2(_lSSetExtensionHiddenForURLSymbol, uintptr(inURL), ffiBoolToUintptr(inHide))
 	return int32(_r1), nil
 }
 
@@ -21780,7 +22097,7 @@ func TryLSSetExtensionHiddenForURL(inURL corefoundation.CFURLRef, inHide unsafe.
 // Deprecated: Deprecated since macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/coreservices/1443948-lssetextensionhiddenforurl
-func LSSetExtensionHiddenForURL(inURL corefoundation.CFURLRef, inHide unsafe.Pointer) int32 {
+func LSSetExtensionHiddenForURL(inURL corefoundation.CFURLRef, inHide bool) int32 {
 	result, callErr := TryLSSetExtensionHiddenForURL(inURL, inHide)
 	if callErr != nil {
 		panic(callErr)
@@ -21819,17 +22136,16 @@ func LSSetHandlerOptionsForContentType(inContentType corefoundation.CFStringRef,
 	return result
 }
 
-var _lSSetItemAttributeSymbol uintptr
+var _lSSetItemAttribute func(inItem *FSRef, inRoles LSRolesMask, inAttributeName corefoundation.CFStringRef, inValue corefoundation.CFTypeRef) int32
 var _lSSetItemAttributeErr error
 
 // TryLSSetItemAttribute is like [LSSetItemAttribute] but returns an error
 // instead of panicking if LSSetItemAttribute is unavailable at run time.
-func TryLSSetItemAttribute(inItem unsafe.Pointer, inRoles LSRolesMask, inAttributeName corefoundation.CFStringRef, inValue corefoundation.CFTypeRef) (int32, error) {
-	if _lSSetItemAttributeSymbol == 0 {
+func TryLSSetItemAttribute(inItem *FSRef, inRoles LSRolesMask, inAttributeName corefoundation.CFStringRef, inValue corefoundation.CFTypeRef) (int32, error) {
+	if _lSSetItemAttribute == nil {
 		return 0, symbolCallError("LSSetItemAttribute", "10.5", _lSSetItemAttributeErr)
 	}
-	_r1 := appleffi.Call4(_lSSetItemAttributeSymbol, uintptr(inItem), uintptr(inRoles), uintptr(inAttributeName), uintptr(inValue))
-	return int32(_r1), nil
+	return _lSSetItemAttribute(inItem, inRoles, inAttributeName, inValue), nil
 }
 
 // LSSetItemAttribute.
@@ -21842,7 +22158,7 @@ func TryLSSetItemAttribute(inItem unsafe.Pointer, inRoles LSRolesMask, inAttribu
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446733-lssetitemattribute
-func LSSetItemAttribute(inItem unsafe.Pointer, inRoles LSRolesMask, inAttributeName corefoundation.CFStringRef, inValue corefoundation.CFTypeRef) int32 {
+func LSSetItemAttribute(inItem *FSRef, inRoles LSRolesMask, inAttributeName corefoundation.CFStringRef, inValue corefoundation.CFTypeRef) int32 {
 	result, callErr := TryLSSetItemAttribute(inItem, inRoles, inAttributeName, inValue)
 	if callErr != nil {
 		panic(callErr)
@@ -21914,16 +22230,17 @@ func LSSharedFileListCopyProperty(inList LSSharedFileListRef, inPropertyName cor
 	return result
 }
 
-var _lSSharedFileListCopySnapshot func(inList LSSharedFileListRef, outSnapshotSeed *uint32) corefoundation.CFArrayRef
+var _lSSharedFileListCopySnapshotSymbol uintptr
 var _lSSharedFileListCopySnapshotErr error
 
 // TryLSSharedFileListCopySnapshot is like [LSSharedFileListCopySnapshot] but returns an error
 // instead of panicking if LSSharedFileListCopySnapshot is unavailable at run time.
 func TryLSSharedFileListCopySnapshot(inList LSSharedFileListRef, outSnapshotSeed *uint32) (corefoundation.CFArrayRef, error) {
-	if _lSSharedFileListCopySnapshot == nil {
+	if _lSSharedFileListCopySnapshotSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("LSSharedFileListCopySnapshot", "10.5", _lSSharedFileListCopySnapshotErr)
 	}
-	return _lSSharedFileListCopySnapshot(inList, outSnapshotSeed), nil
+	_r1 := appleffi.Call2(_lSSharedFileListCopySnapshotSymbol, uintptr(inList), uintptr(unsafe.Pointer(outSnapshotSeed)))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // LSSharedFileListCopySnapshot.
@@ -21974,16 +22291,17 @@ func LSSharedFileListCreate(inAllocator corefoundation.CFAllocatorRef, inListTyp
 	return result
 }
 
-var _lSSharedFileListGetSeedValue func(inList LSSharedFileListRef) uint32
+var _lSSharedFileListGetSeedValueSymbol uintptr
 var _lSSharedFileListGetSeedValueErr error
 
 // TryLSSharedFileListGetSeedValue is like [LSSharedFileListGetSeedValue] but returns an error
 // instead of panicking if LSSharedFileListGetSeedValue is unavailable at run time.
 func TryLSSharedFileListGetSeedValue(inList LSSharedFileListRef) (uint32, error) {
-	if _lSSharedFileListGetSeedValue == nil {
+	if _lSSharedFileListGetSeedValueSymbol == 0 {
 		return 0, symbolCallError("LSSharedFileListGetSeedValue", "10.5", _lSSharedFileListGetSeedValueErr)
 	}
-	return _lSSharedFileListGetSeedValue(inList), nil
+	_r1 := appleffi.Call1(_lSSharedFileListGetSeedValueSymbol, uintptr(inList))
+	return uint32(_r1), nil
 }
 
 // LSSharedFileListGetSeedValue.
@@ -22035,12 +22353,12 @@ func LSSharedFileListGetTypeID() uint {
 	return result
 }
 
-var _lSSharedFileListInsertItemFSRef func(inList LSSharedFileListRef, insertAfterThisItem LSSharedFileListItemRef, inDisplayName corefoundation.CFStringRef, inIconRef IconRef, inFSRef unsafe.Pointer, inPropertiesToSet corefoundation.CFDictionaryRef, inPropertiesToClear corefoundation.CFArrayRef) LSSharedFileListItemRef
+var _lSSharedFileListInsertItemFSRef func(inList LSSharedFileListRef, insertAfterThisItem LSSharedFileListItemRef, inDisplayName corefoundation.CFStringRef, inIconRef IconRef, inFSRef *FSRef, inPropertiesToSet corefoundation.CFDictionaryRef, inPropertiesToClear corefoundation.CFArrayRef) LSSharedFileListItemRef
 var _lSSharedFileListInsertItemFSRefErr error
 
 // TryLSSharedFileListInsertItemFSRef is like [LSSharedFileListInsertItemFSRef] but returns an error
 // instead of panicking if LSSharedFileListInsertItemFSRef is unavailable at run time.
-func TryLSSharedFileListInsertItemFSRef(inList LSSharedFileListRef, insertAfterThisItem LSSharedFileListItemRef, inDisplayName corefoundation.CFStringRef, inIconRef IconRef, inFSRef unsafe.Pointer, inPropertiesToSet corefoundation.CFDictionaryRef, inPropertiesToClear corefoundation.CFArrayRef) (LSSharedFileListItemRef, error) {
+func TryLSSharedFileListInsertItemFSRef(inList LSSharedFileListRef, insertAfterThisItem LSSharedFileListItemRef, inDisplayName corefoundation.CFStringRef, inIconRef IconRef, inFSRef *FSRef, inPropertiesToSet corefoundation.CFDictionaryRef, inPropertiesToClear corefoundation.CFArrayRef) (LSSharedFileListItemRef, error) {
 	if _lSSharedFileListInsertItemFSRef == nil {
 		return *new(LSSharedFileListItemRef), symbolCallError("LSSharedFileListInsertItemFSRef", "10.5", _lSSharedFileListInsertItemFSRefErr)
 	}
@@ -22057,7 +22375,7 @@ func TryLSSharedFileListInsertItemFSRef(inList LSSharedFileListRef, insertAfterT
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449884-lssharedfilelistinsertitemfsref
-func LSSharedFileListInsertItemFSRef(inList LSSharedFileListRef, insertAfterThisItem LSSharedFileListItemRef, inDisplayName corefoundation.CFStringRef, inIconRef IconRef, inFSRef unsafe.Pointer, inPropertiesToSet corefoundation.CFDictionaryRef, inPropertiesToClear corefoundation.CFArrayRef) LSSharedFileListItemRef {
+func LSSharedFileListInsertItemFSRef(inList LSSharedFileListRef, insertAfterThisItem LSSharedFileListItemRef, inDisplayName corefoundation.CFStringRef, inIconRef IconRef, inFSRef *FSRef, inPropertiesToSet corefoundation.CFDictionaryRef, inPropertiesToClear corefoundation.CFArrayRef) LSSharedFileListItemRef {
 	result, callErr := TryLSSharedFileListInsertItemFSRef(inList, insertAfterThisItem, inDisplayName, inIconRef, inFSRef, inPropertiesToSet, inPropertiesToClear)
 	if callErr != nil {
 		panic(callErr)
@@ -22095,16 +22413,17 @@ func LSSharedFileListInsertItemURL(inList LSSharedFileListRef, insertAfterThisIt
 	return result
 }
 
-var _lSSharedFileListItemCopyDisplayName func(inItem LSSharedFileListItemRef) corefoundation.CFStringRef
+var _lSSharedFileListItemCopyDisplayNameSymbol uintptr
 var _lSSharedFileListItemCopyDisplayNameErr error
 
 // TryLSSharedFileListItemCopyDisplayName is like [LSSharedFileListItemCopyDisplayName] but returns an error
 // instead of panicking if LSSharedFileListItemCopyDisplayName is unavailable at run time.
 func TryLSSharedFileListItemCopyDisplayName(inItem LSSharedFileListItemRef) (corefoundation.CFStringRef, error) {
-	if _lSSharedFileListItemCopyDisplayName == nil {
+	if _lSSharedFileListItemCopyDisplayNameSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("LSSharedFileListItemCopyDisplayName", "10.5", _lSSharedFileListItemCopyDisplayNameErr)
 	}
-	return _lSSharedFileListItemCopyDisplayName(inItem), nil
+	_r1 := appleffi.Call1(_lSSharedFileListItemCopyDisplayNameSymbol, uintptr(inItem))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // LSSharedFileListItemCopyDisplayName.
@@ -22185,16 +22504,17 @@ func LSSharedFileListItemCopyProperty(inItem LSSharedFileListItemRef, inProperty
 	return result
 }
 
-var _lSSharedFileListItemCopyResolvedURL func(inItem LSSharedFileListItemRef, inFlags LSSharedFileListResolutionFlags, outError *corefoundation.CFErrorRef) corefoundation.CFURLRef
+var _lSSharedFileListItemCopyResolvedURLSymbol uintptr
 var _lSSharedFileListItemCopyResolvedURLErr error
 
 // TryLSSharedFileListItemCopyResolvedURL is like [LSSharedFileListItemCopyResolvedURL] but returns an error
 // instead of panicking if LSSharedFileListItemCopyResolvedURL is unavailable at run time.
 func TryLSSharedFileListItemCopyResolvedURL(inItem LSSharedFileListItemRef, inFlags LSSharedFileListResolutionFlags, outError *corefoundation.CFErrorRef) (corefoundation.CFURLRef, error) {
-	if _lSSharedFileListItemCopyResolvedURL == nil {
+	if _lSSharedFileListItemCopyResolvedURLSymbol == 0 {
 		return *new(corefoundation.CFURLRef), symbolCallError("LSSharedFileListItemCopyResolvedURL", "10.10", _lSSharedFileListItemCopyResolvedURLErr)
 	}
-	return _lSSharedFileListItemCopyResolvedURL(inItem, inFlags, outError), nil
+	_r1 := appleffi.Call3(_lSSharedFileListItemCopyResolvedURLSymbol, uintptr(inItem), uintptr(inFlags), uintptr(unsafe.Pointer(outError)))
+	return corefoundation.CFURLRef(_r1), nil
 }
 
 // LSSharedFileListItemCopyResolvedURL.
@@ -22215,16 +22535,17 @@ func LSSharedFileListItemCopyResolvedURL(inItem LSSharedFileListItemRef, inFlags
 	return result
 }
 
-var _lSSharedFileListItemGetID func(inItem LSSharedFileListItemRef) uint32
+var _lSSharedFileListItemGetIDSymbol uintptr
 var _lSSharedFileListItemGetIDErr error
 
 // TryLSSharedFileListItemGetID is like [LSSharedFileListItemGetID] but returns an error
 // instead of panicking if LSSharedFileListItemGetID is unavailable at run time.
 func TryLSSharedFileListItemGetID(inItem LSSharedFileListItemRef) (uint32, error) {
-	if _lSSharedFileListItemGetID == nil {
+	if _lSSharedFileListItemGetIDSymbol == 0 {
 		return 0, symbolCallError("LSSharedFileListItemGetID", "10.5", _lSSharedFileListItemGetIDErr)
 	}
-	return _lSSharedFileListItemGetID(inItem), nil
+	_r1 := appleffi.Call1(_lSSharedFileListItemGetIDSymbol, uintptr(inItem))
+	return uint32(_r1), nil
 }
 
 // LSSharedFileListItemGetID.
@@ -22276,16 +22597,17 @@ func LSSharedFileListItemGetTypeID() uint {
 	return result
 }
 
-var _lSSharedFileListItemMove func(inList LSSharedFileListRef, inItem LSSharedFileListItemRef, inMoveAfterItem LSSharedFileListItemRef) int32
+var _lSSharedFileListItemMoveSymbol uintptr
 var _lSSharedFileListItemMoveErr error
 
 // TryLSSharedFileListItemMove is like [LSSharedFileListItemMove] but returns an error
 // instead of panicking if LSSharedFileListItemMove is unavailable at run time.
 func TryLSSharedFileListItemMove(inList LSSharedFileListRef, inItem LSSharedFileListItemRef, inMoveAfterItem LSSharedFileListItemRef) (int32, error) {
-	if _lSSharedFileListItemMove == nil {
+	if _lSSharedFileListItemMoveSymbol == 0 {
 		return 0, symbolCallError("LSSharedFileListItemMove", "10.5", _lSSharedFileListItemMoveErr)
 	}
-	return _lSSharedFileListItemMove(inList, inItem, inMoveAfterItem), nil
+	_r1 := appleffi.Call3(_lSSharedFileListItemMoveSymbol, uintptr(inList), uintptr(inItem), uintptr(inMoveAfterItem))
+	return int32(_r1), nil
 }
 
 // LSSharedFileListItemMove.
@@ -22306,16 +22628,17 @@ func LSSharedFileListItemMove(inList LSSharedFileListRef, inItem LSSharedFileLis
 	return result
 }
 
-var _lSSharedFileListItemRemove func(inList LSSharedFileListRef, inItem LSSharedFileListItemRef) int32
+var _lSSharedFileListItemRemoveSymbol uintptr
 var _lSSharedFileListItemRemoveErr error
 
 // TryLSSharedFileListItemRemove is like [LSSharedFileListItemRemove] but returns an error
 // instead of panicking if LSSharedFileListItemRemove is unavailable at run time.
 func TryLSSharedFileListItemRemove(inList LSSharedFileListRef, inItem LSSharedFileListItemRef) (int32, error) {
-	if _lSSharedFileListItemRemove == nil {
+	if _lSSharedFileListItemRemoveSymbol == 0 {
 		return 0, symbolCallError("LSSharedFileListItemRemove", "10.5", _lSSharedFileListItemRemoveErr)
 	}
-	return _lSSharedFileListItemRemove(inList, inItem), nil
+	_r1 := appleffi.Call2(_lSSharedFileListItemRemoveSymbol, uintptr(inList), uintptr(inItem))
+	return int32(_r1), nil
 }
 
 // LSSharedFileListItemRemove.
@@ -22336,16 +22659,17 @@ func LSSharedFileListItemRemove(inList LSSharedFileListRef, inItem LSSharedFileL
 	return result
 }
 
-var _lSSharedFileListItemResolve func(inItem LSSharedFileListItemRef, inFlags LSSharedFileListResolutionFlags, outURL *corefoundation.CFURLRef, outRef unsafe.Pointer) int32
+var _lSSharedFileListItemResolveSymbol uintptr
 var _lSSharedFileListItemResolveErr error
 
 // TryLSSharedFileListItemResolve is like [LSSharedFileListItemResolve] but returns an error
 // instead of panicking if LSSharedFileListItemResolve is unavailable at run time.
-func TryLSSharedFileListItemResolve(inItem LSSharedFileListItemRef, inFlags LSSharedFileListResolutionFlags, outURL *corefoundation.CFURLRef, outRef unsafe.Pointer) (int32, error) {
-	if _lSSharedFileListItemResolve == nil {
+func TryLSSharedFileListItemResolve(inItem LSSharedFileListItemRef, inFlags LSSharedFileListResolutionFlags, outURL *corefoundation.CFURLRef, outRef *FSRef) (int32, error) {
+	if _lSSharedFileListItemResolveSymbol == 0 {
 		return 0, symbolCallError("LSSharedFileListItemResolve", "10.5", _lSSharedFileListItemResolveErr)
 	}
-	return _lSSharedFileListItemResolve(inItem, inFlags, outURL, outRef), nil
+	_r1 := appleffi.Call4(_lSSharedFileListItemResolveSymbol, uintptr(inItem), uintptr(inFlags), uintptr(unsafe.Pointer(outURL)), uintptr(unsafe.Pointer(outRef)))
+	return int32(_r1), nil
 }
 
 // LSSharedFileListItemResolve.
@@ -22358,7 +22682,7 @@ func TryLSSharedFileListItemResolve(inItem LSSharedFileListItemRef, inFlags LSSh
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/coreservices/1447347-lssharedfilelistitemresolve
-func LSSharedFileListItemResolve(inItem LSSharedFileListItemRef, inFlags LSSharedFileListResolutionFlags, outURL *corefoundation.CFURLRef, outRef unsafe.Pointer) int32 {
+func LSSharedFileListItemResolve(inItem LSSharedFileListItemRef, inFlags LSSharedFileListResolutionFlags, outURL *corefoundation.CFURLRef, outRef *FSRef) int32 {
 	result, callErr := TryLSSharedFileListItemResolve(inItem, inFlags, outURL, outRef)
 	if callErr != nil {
 		panic(callErr)
@@ -22396,16 +22720,17 @@ func LSSharedFileListItemSetProperty(inItem LSSharedFileListItemRef, inPropertyN
 	return result
 }
 
-var _lSSharedFileListRemoveAllItems func(inList LSSharedFileListRef) int32
+var _lSSharedFileListRemoveAllItemsSymbol uintptr
 var _lSSharedFileListRemoveAllItemsErr error
 
 // TryLSSharedFileListRemoveAllItems is like [LSSharedFileListRemoveAllItems] but returns an error
 // instead of panicking if LSSharedFileListRemoveAllItems is unavailable at run time.
 func TryLSSharedFileListRemoveAllItems(inList LSSharedFileListRef) (int32, error) {
-	if _lSSharedFileListRemoveAllItems == nil {
+	if _lSSharedFileListRemoveAllItemsSymbol == 0 {
 		return 0, symbolCallError("LSSharedFileListRemoveAllItems", "10.5", _lSSharedFileListRemoveAllItemsErr)
 	}
-	return _lSSharedFileListRemoveAllItems(inList), nil
+	_r1 := appleffi.Call1(_lSSharedFileListRemoveAllItemsSymbol, uintptr(inList))
+	return int32(_r1), nil
 }
 
 // LSSharedFileListRemoveAllItems.
@@ -22460,16 +22785,17 @@ func LSSharedFileListRemoveObserver(inList LSSharedFileListRef, inRunloop corefo
 	}
 }
 
-var _lSSharedFileListSetAuthorization func(inList LSSharedFileListRef, inAuthorization security.AuthorizationRef) int32
+var _lSSharedFileListSetAuthorizationSymbol uintptr
 var _lSSharedFileListSetAuthorizationErr error
 
 // TryLSSharedFileListSetAuthorization is like [LSSharedFileListSetAuthorization] but returns an error
 // instead of panicking if LSSharedFileListSetAuthorization is unavailable at run time.
 func TryLSSharedFileListSetAuthorization(inList LSSharedFileListRef, inAuthorization security.AuthorizationRef) (int32, error) {
-	if _lSSharedFileListSetAuthorization == nil {
+	if _lSSharedFileListSetAuthorizationSymbol == 0 {
 		return 0, symbolCallError("LSSharedFileListSetAuthorization", "10.5", _lSSharedFileListSetAuthorizationErr)
 	}
-	return _lSSharedFileListSetAuthorization(inList, inAuthorization), nil
+	_r1 := appleffi.Call2(_lSSharedFileListSetAuthorizationSymbol, uintptr(inList), uintptr(inAuthorization))
+	return int32(_r1), nil
 }
 
 // LSSharedFileListSetAuthorization.
@@ -22549,16 +22875,17 @@ func LoadResource(theResource kernel.Handle) {
 	}
 }
 
-var _localeCountNames func(locale LocaleRef, opVariant LocaleOperationVariant, nameMask LocaleNameMask, nameCount *uint) int32
+var _localeCountNamesSymbol uintptr
 var _localeCountNamesErr error
 
 // TryLocaleCountNames is like [LocaleCountNames] but returns an error
 // instead of panicking if LocaleCountNames is unavailable at run time.
 func TryLocaleCountNames(locale LocaleRef, opVariant LocaleOperationVariant, nameMask LocaleNameMask, nameCount *uint) (int32, error) {
-	if _localeCountNames == nil {
+	if _localeCountNamesSymbol == 0 {
 		return 0, symbolCallError("LocaleCountNames", "10.0", _localeCountNamesErr)
 	}
-	return _localeCountNames(locale, opVariant, nameMask, nameCount), nil
+	_r1 := appleffi.Call4(_localeCountNamesSymbol, uintptr(locale), uintptr(opVariant), uintptr(nameMask), uintptr(unsafe.Pointer(nameCount)))
+	return int32(_r1), nil
 }
 
 // LocaleCountNames.
@@ -22579,16 +22906,17 @@ func LocaleCountNames(locale LocaleRef, opVariant LocaleOperationVariant, nameMa
 	return result
 }
 
-var _localeGetIndName func(locale LocaleRef, opVariant LocaleOperationVariant, nameMask LocaleNameMask, nameIndex uint, maxNameLen uint, actualNameLen *uint, displayName *uint16, displayLocale *LocaleRef) int32
+var _localeGetIndNameSymbol uintptr
 var _localeGetIndNameErr error
 
 // TryLocaleGetIndName is like [LocaleGetIndName] but returns an error
 // instead of panicking if LocaleGetIndName is unavailable at run time.
 func TryLocaleGetIndName(locale LocaleRef, opVariant LocaleOperationVariant, nameMask LocaleNameMask, nameIndex uint, maxNameLen uint, actualNameLen *uint, displayName *uint16, displayLocale *LocaleRef) (int32, error) {
-	if _localeGetIndName == nil {
+	if _localeGetIndNameSymbol == 0 {
 		return 0, symbolCallError("LocaleGetIndName", "10.0", _localeGetIndNameErr)
 	}
-	return _localeGetIndName(locale, opVariant, nameMask, nameIndex, maxNameLen, actualNameLen, displayName, displayLocale), nil
+	_r1 := appleffi.Call8(_localeGetIndNameSymbol, uintptr(locale), uintptr(opVariant), uintptr(nameMask), uintptr(nameIndex), uintptr(maxNameLen), uintptr(unsafe.Pointer(actualNameLen)), uintptr(unsafe.Pointer(displayName)), uintptr(unsafe.Pointer(displayLocale)))
+	return int32(_r1), nil
 }
 
 // LocaleGetIndName.
@@ -22609,16 +22937,17 @@ func LocaleGetIndName(locale LocaleRef, opVariant LocaleOperationVariant, nameMa
 	return result
 }
 
-var _localeGetName func(locale LocaleRef, opVariant LocaleOperationVariant, nameMask LocaleNameMask, displayLocale LocaleRef, maxNameLen uint, actualNameLen *uint, displayName *uint16) int32
+var _localeGetNameSymbol uintptr
 var _localeGetNameErr error
 
 // TryLocaleGetName is like [LocaleGetName] but returns an error
 // instead of panicking if LocaleGetName is unavailable at run time.
 func TryLocaleGetName(locale LocaleRef, opVariant LocaleOperationVariant, nameMask LocaleNameMask, displayLocale LocaleRef, maxNameLen uint, actualNameLen *uint, displayName *uint16) (int32, error) {
-	if _localeGetName == nil {
+	if _localeGetNameSymbol == 0 {
 		return 0, symbolCallError("LocaleGetName", "10.0", _localeGetNameErr)
 	}
-	return _localeGetName(locale, opVariant, nameMask, displayLocale, maxNameLen, actualNameLen, displayName), nil
+	_r1 := appleffi.Call7(_localeGetNameSymbol, uintptr(locale), uintptr(opVariant), uintptr(nameMask), uintptr(displayLocale), uintptr(maxNameLen), uintptr(unsafe.Pointer(actualNameLen)), uintptr(unsafe.Pointer(displayName)))
+	return int32(_r1), nil
 }
 
 // LocaleGetName.
@@ -22759,16 +23088,17 @@ func LocaleOperationGetLocales(opClass LocaleOperationClass, maxLocaleCount uint
 	return result
 }
 
-var _localeOperationGetName func(opClass LocaleOperationClass, displayLocale LocaleRef, maxNameLen uint, actualNameLen *uint, displayName *uint16) int32
+var _localeOperationGetNameSymbol uintptr
 var _localeOperationGetNameErr error
 
 // TryLocaleOperationGetName is like [LocaleOperationGetName] but returns an error
 // instead of panicking if LocaleOperationGetName is unavailable at run time.
 func TryLocaleOperationGetName(opClass LocaleOperationClass, displayLocale LocaleRef, maxNameLen uint, actualNameLen *uint, displayName *uint16) (int32, error) {
-	if _localeOperationGetName == nil {
+	if _localeOperationGetNameSymbol == 0 {
 		return 0, symbolCallError("LocaleOperationGetName", "10.0", _localeOperationGetNameErr)
 	}
-	return _localeOperationGetName(opClass, displayLocale, maxNameLen, actualNameLen, displayName), nil
+	_r1 := appleffi.Call5(_localeOperationGetNameSymbol, uintptr(opClass), uintptr(displayLocale), uintptr(maxNameLen), uintptr(unsafe.Pointer(actualNameLen)), uintptr(unsafe.Pointer(displayName)))
+	return int32(_r1), nil
 }
 
 // LocaleOperationGetName.
@@ -22844,12 +23174,12 @@ func LocaleRefFromLocaleString(localeString string, locale *LocaleRef) int32 {
 	return result
 }
 
-var _localeRefGetPartString func(locale LocaleRef, partMask LocalePartMask, maxStringLen uint, partString *byte) int32
+var _localeRefGetPartString func(locale LocaleRef, partMask LocalePartMask, maxStringLen uint, partString string) int32
 var _localeRefGetPartStringErr error
 
 // TryLocaleRefGetPartString is like [LocaleRefGetPartString] but returns an error
 // instead of panicking if LocaleRefGetPartString is unavailable at run time.
-func TryLocaleRefGetPartString(locale LocaleRef, partMask LocalePartMask, maxStringLen uint, partString *byte) (int32, error) {
+func TryLocaleRefGetPartString(locale LocaleRef, partMask LocalePartMask, maxStringLen uint, partString string) (int32, error) {
 	if _localeRefGetPartString == nil {
 		return 0, symbolCallError("LocaleRefGetPartString", "10.0", _localeRefGetPartStringErr)
 	}
@@ -22864,7 +23194,7 @@ func TryLocaleRefGetPartString(locale LocaleRef, partMask LocalePartMask, maxStr
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1580273-localerefgetpartstring
-func LocaleRefGetPartString(locale LocaleRef, partMask LocalePartMask, maxStringLen uint, partString *byte) int32 {
+func LocaleRefGetPartString(locale LocaleRef, partMask LocalePartMask, maxStringLen uint, partString string) int32 {
 	result, callErr := TryLocaleRefGetPartString(locale, partMask, maxStringLen, partString)
 	if callErr != nil {
 		panic(callErr)
@@ -22960,16 +23290,17 @@ func MDCopyLabelKinds() corefoundation.CFArrayRef {
 	return result
 }
 
-var _mDCopyLabelWithUUID func(labelUUID corefoundation.CFUUIDRef) MDLabelRef
+var _mDCopyLabelWithUUIDSymbol uintptr
 var _mDCopyLabelWithUUIDErr error
 
 // TryMDCopyLabelWithUUID is like [MDCopyLabelWithUUID] but returns an error
 // instead of panicking if MDCopyLabelWithUUID is unavailable at run time.
 func TryMDCopyLabelWithUUID(labelUUID corefoundation.CFUUIDRef) (MDLabelRef, error) {
-	if _mDCopyLabelWithUUID == nil {
+	if _mDCopyLabelWithUUIDSymbol == 0 {
 		return *new(MDLabelRef), symbolCallError("MDCopyLabelWithUUID", "10.7", _mDCopyLabelWithUUIDErr)
 	}
-	return _mDCopyLabelWithUUID(labelUUID), nil
+	_r1 := appleffi.Call1(_mDCopyLabelWithUUIDSymbol, uintptr(labelUUID))
+	return MDLabelRef(_r1), nil
 }
 
 // MDCopyLabelWithUUID.
@@ -23214,6 +23545,33 @@ func MDItemCreateWithURL(allocator corefoundation.CFAllocatorRef, url corefounda
 	return result
 }
 
+var _mDItemGetCacheFileDescriptors func(items corefoundation.CFArrayRef, completionHandler func(unsafe.Pointer))
+var _mDItemGetCacheFileDescriptorsErr error
+
+// TryMDItemGetCacheFileDescriptors is like [MDItemGetCacheFileDescriptors] but returns an error
+// instead of panicking if MDItemGetCacheFileDescriptors is unavailable at run time.
+func TryMDItemGetCacheFileDescriptors(items corefoundation.CFArrayRef, completionHandler func(unsafe.Pointer)) error {
+	if _mDItemGetCacheFileDescriptors == nil {
+		return symbolCallError("MDItemGetCacheFileDescriptors", "15.2", _mDItemGetCacheFileDescriptorsErr)
+	}
+	_mDItemGetCacheFileDescriptors(items, completionHandler)
+	return nil
+}
+
+// MDItemGetCacheFileDescriptors.
+//
+// It panics if MDItemGetCacheFileDescriptors is unavailable at run time;
+// use [TryMDItemGetCacheFileDescriptors] to get an error instead.
+//
+// Introduced in macOS 15.2.
+//
+// See: https://developer.apple.com/documentation/coreservices/4485578-mditemgetcachefiledescriptors
+func MDItemGetCacheFileDescriptors(items corefoundation.CFArrayRef, completionHandler func(unsafe.Pointer)) {
+	if callErr := TryMDItemGetCacheFileDescriptors(items, completionHandler); callErr != nil {
+		panic(callErr)
+	}
+}
+
 var _mDItemGetTypeIDSymbol uintptr
 var _mDItemGetTypeIDErr error
 
@@ -23385,16 +23743,17 @@ func MDLabelCopyAttribute(label MDLabelRef, name corefoundation.CFStringRef) cor
 	return result
 }
 
-var _mDLabelCopyAttributeName func(label MDLabelRef) corefoundation.CFStringRef
+var _mDLabelCopyAttributeNameSymbol uintptr
 var _mDLabelCopyAttributeNameErr error
 
 // TryMDLabelCopyAttributeName is like [MDLabelCopyAttributeName] but returns an error
 // instead of panicking if MDLabelCopyAttributeName is unavailable at run time.
 func TryMDLabelCopyAttributeName(label MDLabelRef) (corefoundation.CFStringRef, error) {
-	if _mDLabelCopyAttributeName == nil {
+	if _mDLabelCopyAttributeNameSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("MDLabelCopyAttributeName", "10.7", _mDLabelCopyAttributeNameErr)
 	}
-	return _mDLabelCopyAttributeName(label), nil
+	_r1 := appleffi.Call1(_mDLabelCopyAttributeNameSymbol, uintptr(label))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // MDLabelCopyAttributeName.
@@ -23413,16 +23772,17 @@ func MDLabelCopyAttributeName(label MDLabelRef) corefoundation.CFStringRef {
 	return result
 }
 
-var _mDLabelCreate func(allocator corefoundation.CFAllocatorRef, displayName corefoundation.CFStringRef, kind corefoundation.CFStringRef, domain MDLabelDomain) MDLabelRef
+var _mDLabelCreateSymbol uintptr
 var _mDLabelCreateErr error
 
 // TryMDLabelCreate is like [MDLabelCreate] but returns an error
 // instead of panicking if MDLabelCreate is unavailable at run time.
 func TryMDLabelCreate(allocator corefoundation.CFAllocatorRef, displayName corefoundation.CFStringRef, kind corefoundation.CFStringRef, domain MDLabelDomain) (MDLabelRef, error) {
-	if _mDLabelCreate == nil {
+	if _mDLabelCreateSymbol == 0 {
 		return *new(MDLabelRef), symbolCallError("MDLabelCreate", "10.7", _mDLabelCreateErr)
 	}
-	return _mDLabelCreate(allocator, displayName, kind, domain), nil
+	_r1 := appleffi.Call4(_mDLabelCreateSymbol, uintptr(allocator), uintptr(displayName), uintptr(kind), uintptr(domain))
+	return MDLabelRef(_r1), nil
 }
 
 // MDLabelCreate.
@@ -23441,16 +23801,17 @@ func MDLabelCreate(allocator corefoundation.CFAllocatorRef, displayName corefoun
 	return result
 }
 
-var _mDLabelDelete func(label MDLabelRef) bool
+var _mDLabelDeleteSymbol uintptr
 var _mDLabelDeleteErr error
 
 // TryMDLabelDelete is like [MDLabelDelete] but returns an error
 // instead of panicking if MDLabelDelete is unavailable at run time.
 func TryMDLabelDelete(label MDLabelRef) (bool, error) {
-	if _mDLabelDelete == nil {
+	if _mDLabelDeleteSymbol == 0 {
 		return false, symbolCallError("MDLabelDelete", "10.7", _mDLabelDeleteErr)
 	}
-	return _mDLabelDelete(label), nil
+	_r1 := appleffi.Call1(_mDLabelDeleteSymbol, uintptr(label))
+	return byte(_r1) != 0, nil
 }
 
 // MDLabelDelete.
@@ -23498,16 +23859,17 @@ func MDLabelGetTypeID() uint {
 	return result
 }
 
-var _mDLabelSetAttributes func(label MDLabelRef, attrs corefoundation.CFDictionaryRef) bool
+var _mDLabelSetAttributesSymbol uintptr
 var _mDLabelSetAttributesErr error
 
 // TryMDLabelSetAttributes is like [MDLabelSetAttributes] but returns an error
 // instead of panicking if MDLabelSetAttributes is unavailable at run time.
 func TryMDLabelSetAttributes(label MDLabelRef, attrs corefoundation.CFDictionaryRef) (bool, error) {
-	if _mDLabelSetAttributes == nil {
+	if _mDLabelSetAttributesSymbol == 0 {
 		return false, symbolCallError("MDLabelSetAttributes", "10.7", _mDLabelSetAttributesErr)
 	}
-	return _mDLabelSetAttributes(label, attrs), nil
+	_r1 := appleffi.Call2(_mDLabelSetAttributesSymbol, uintptr(label), uintptr(attrs))
+	return byte(_r1) != 0, nil
 }
 
 // MDLabelSetAttributes.
@@ -24029,12 +24391,12 @@ func MDQueryIsGatheringComplete(query MDQueryRef) bool {
 	return result
 }
 
-var _mDQuerySetBatchingParameters func(query MDQueryRef, params unsafe.Pointer)
+var _mDQuerySetBatchingParameters func(query MDQueryRef, params MDQueryBatchingParams)
 var _mDQuerySetBatchingParametersErr error
 
 // TryMDQuerySetBatchingParameters is like [MDQuerySetBatchingParameters] but returns an error
 // instead of panicking if MDQuerySetBatchingParameters is unavailable at run time.
-func TryMDQuerySetBatchingParameters(query MDQueryRef, params unsafe.Pointer) error {
+func TryMDQuerySetBatchingParameters(query MDQueryRef, params MDQueryBatchingParams) error {
 	if _mDQuerySetBatchingParameters == nil {
 		return symbolCallError("MDQuerySetBatchingParameters", "10.4", _mDQuerySetBatchingParametersErr)
 	}
@@ -24050,18 +24412,18 @@ func TryMDQuerySetBatchingParameters(query MDQueryRef, params unsafe.Pointer) er
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/coreservices/1413103-mdquerysetbatchingparameters
-func MDQuerySetBatchingParameters(query MDQueryRef, params unsafe.Pointer) {
+func MDQuerySetBatchingParameters(query MDQueryRef, params MDQueryBatchingParams) {
 	if callErr := TryMDQuerySetBatchingParameters(query, params); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _mDQuerySetCreateResultFunction func(query MDQueryRef, func_ unsafe.Pointer, context unsafe.Pointer, cb unsafe.Pointer)
+var _mDQuerySetCreateResultFunction func(query MDQueryRef, func_ unsafe.Pointer, context unsafe.Pointer, cb *corefoundation.CFArrayCallBacks)
 var _mDQuerySetCreateResultFunctionErr error
 
 // TryMDQuerySetCreateResultFunction is like [MDQuerySetCreateResultFunction] but returns an error
 // instead of panicking if MDQuerySetCreateResultFunction is unavailable at run time.
-func TryMDQuerySetCreateResultFunction(query MDQueryRef, func_ MDQueryCreateResultFunction, context unsafe.Pointer, cb unsafe.Pointer) error {
+func TryMDQuerySetCreateResultFunction(query MDQueryRef, func_ MDQueryCreateResultFunction, context unsafe.Pointer, cb *corefoundation.CFArrayCallBacks) error {
 	if _mDQuerySetCreateResultFunction == nil {
 		return symbolCallError("MDQuerySetCreateResultFunction", "10.4", _mDQuerySetCreateResultFunctionErr)
 	}
@@ -24082,18 +24444,18 @@ func TryMDQuerySetCreateResultFunction(query MDQueryRef, func_ MDQueryCreateResu
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/coreservices/1413064-mdquerysetcreateresultfunction
-func MDQuerySetCreateResultFunction(query MDQueryRef, func_ MDQueryCreateResultFunction, context unsafe.Pointer, cb unsafe.Pointer) {
+func MDQuerySetCreateResultFunction(query MDQueryRef, func_ MDQueryCreateResultFunction, context unsafe.Pointer, cb *corefoundation.CFArrayCallBacks) {
 	if callErr := TryMDQuerySetCreateResultFunction(query, func_, context, cb); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _mDQuerySetCreateValueFunction func(query MDQueryRef, func_ unsafe.Pointer, context unsafe.Pointer, cb unsafe.Pointer)
+var _mDQuerySetCreateValueFunction func(query MDQueryRef, func_ unsafe.Pointer, context unsafe.Pointer, cb *corefoundation.CFArrayCallBacks)
 var _mDQuerySetCreateValueFunctionErr error
 
 // TryMDQuerySetCreateValueFunction is like [MDQuerySetCreateValueFunction] but returns an error
 // instead of panicking if MDQuerySetCreateValueFunction is unavailable at run time.
-func TryMDQuerySetCreateValueFunction(query MDQueryRef, func_ MDQueryCreateValueFunction, context unsafe.Pointer, cb unsafe.Pointer) error {
+func TryMDQuerySetCreateValueFunction(query MDQueryRef, func_ MDQueryCreateValueFunction, context unsafe.Pointer, cb *corefoundation.CFArrayCallBacks) error {
 	if _mDQuerySetCreateValueFunction == nil {
 		return symbolCallError("MDQuerySetCreateValueFunction", "10.4", _mDQuerySetCreateValueFunctionErr)
 	}
@@ -24114,7 +24476,7 @@ func TryMDQuerySetCreateValueFunction(query MDQueryRef, func_ MDQueryCreateValue
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/coreservices/1413017-mdquerysetcreatevaluefunction
-func MDQuerySetCreateValueFunction(query MDQueryRef, func_ MDQueryCreateValueFunction, context unsafe.Pointer, cb unsafe.Pointer) {
+func MDQuerySetCreateValueFunction(query MDQueryRef, func_ MDQueryCreateValueFunction, context unsafe.Pointer, cb *corefoundation.CFArrayCallBacks) {
 	if callErr := TryMDQuerySetCreateValueFunction(query, func_, context, cb); callErr != nil {
 		panic(callErr)
 	}
@@ -24233,16 +24595,17 @@ func MDQuerySetSortComparator(query MDQueryRef, comparator MDQuerySortComparator
 	}
 }
 
-var _mDQuerySetSortComparatorBlock func(query MDQueryRef, comparator *corefoundation.CFTypeRef, arg2 *corefoundation.CFTypeRef) corefoundation.CFComparisonResult
+var _mDQuerySetSortComparatorBlock func(query MDQueryRef, comparator func(*corefoundation.CFTypeRef, *corefoundation.CFTypeRef) unsafe.Pointer)
 var _mDQuerySetSortComparatorBlockErr error
 
 // TryMDQuerySetSortComparatorBlock is like [MDQuerySetSortComparatorBlock] but returns an error
 // instead of panicking if MDQuerySetSortComparatorBlock is unavailable at run time.
-func TryMDQuerySetSortComparatorBlock(query MDQueryRef, comparator *corefoundation.CFTypeRef, arg2 *corefoundation.CFTypeRef) (corefoundation.CFComparisonResult, error) {
+func TryMDQuerySetSortComparatorBlock(query MDQueryRef, comparator func(*corefoundation.CFTypeRef, *corefoundation.CFTypeRef) unsafe.Pointer) error {
 	if _mDQuerySetSortComparatorBlock == nil {
-		return *new(corefoundation.CFComparisonResult), symbolCallError("MDQuerySetSortComparatorBlock", "10.6", _mDQuerySetSortComparatorBlockErr)
+		return symbolCallError("MDQuerySetSortComparatorBlock", "10.6", _mDQuerySetSortComparatorBlockErr)
 	}
-	return _mDQuerySetSortComparatorBlock(query, comparator, arg2), nil
+	_mDQuerySetSortComparatorBlock(query, comparator)
+	return nil
 }
 
 // MDQuerySetSortComparatorBlock sets the block used to sort the results of an MDQuery.
@@ -24253,12 +24616,10 @@ func TryMDQuerySetSortComparatorBlock(query MDQueryRef, comparator *corefoundati
 // Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/coreservices/1413021-mdquerysetsortcomparatorblock
-func MDQuerySetSortComparatorBlock(query MDQueryRef, comparator *corefoundation.CFTypeRef, arg2 *corefoundation.CFTypeRef) corefoundation.CFComparisonResult {
-	result, callErr := TryMDQuerySetSortComparatorBlock(query, comparator, arg2)
-	if callErr != nil {
+func MDQuerySetSortComparatorBlock(query MDQueryRef, comparator func(*corefoundation.CFTypeRef, *corefoundation.CFTypeRef) unsafe.Pointer) {
+	if callErr := TryMDQuerySetSortComparatorBlock(query, comparator); callErr != nil {
 		panic(callErr)
 	}
-	return result
 }
 
 var _mDQuerySetSortOptionFlagsForAttribute func(query MDQueryRef, fieldName corefoundation.CFStringRef, flags uint32) bool
@@ -24582,16 +24943,17 @@ func MPAllocateTaskStorageIndex(taskIndex *TaskStorageIndex) int32 {
 	return result
 }
 
-var _mPArmTimer func(timerID MPTimerID, expirationTime *uint64, options uint32) int32
+var _mPArmTimerSymbol uintptr
 var _mPArmTimerErr error
 
 // TryMPArmTimer is like [MPArmTimer] but returns an error
 // instead of panicking if MPArmTimer is unavailable at run time.
 func TryMPArmTimer(timerID MPTimerID, expirationTime *uint64, options uint32) (int32, error) {
-	if _mPArmTimer == nil {
+	if _mPArmTimerSymbol == 0 {
 		return 0, symbolCallError("MPArmTimer", "10.0", _mPArmTimerErr)
 	}
-	return _mPArmTimer(timerID, expirationTime, options), nil
+	_r1 := appleffi.Call3(_mPArmTimerSymbol, uintptr(timerID), uintptr(unsafe.Pointer(expirationTime)), uintptr(options))
+	return int32(_r1), nil
 }
 
 // MPArmTimer arms the timer to expire at a given time.
@@ -24670,16 +25032,17 @@ func MPBlockCopy(source unsafe.Pointer, destination unsafe.Pointer, size uint) {
 	}
 }
 
-var _mPCancelTimer func(timerID MPTimerID, timeRemaining *uint64) int32
+var _mPCancelTimerSymbol uintptr
 var _mPCancelTimerErr error
 
 // TryMPCancelTimer is like [MPCancelTimer] but returns an error
 // instead of panicking if MPCancelTimer is unavailable at run time.
 func TryMPCancelTimer(timerID MPTimerID, timeRemaining *uint64) (int32, error) {
-	if _mPCancelTimer == nil {
+	if _mPCancelTimerSymbol == 0 {
 		return 0, symbolCallError("MPCancelTimer", "10.0", _mPCancelTimerErr)
 	}
-	return _mPCancelTimer(timerID, timeRemaining), nil
+	_r1 := appleffi.Call2(_mPCancelTimerSymbol, uintptr(timerID), uintptr(unsafe.Pointer(timeRemaining)))
+	return int32(_r1), nil
 }
 
 // MPCancelTimer cancels an armed timer.
@@ -24700,16 +25063,17 @@ func MPCancelTimer(timerID MPTimerID, timeRemaining *uint64) int32 {
 	return result
 }
 
-var _mPCauseNotification func(notificationID MPNotificationID) int32
+var _mPCauseNotificationSymbol uintptr
 var _mPCauseNotificationErr error
 
 // TryMPCauseNotification is like [MPCauseNotification] but returns an error
 // instead of panicking if MPCauseNotification is unavailable at run time.
 func TryMPCauseNotification(notificationID MPNotificationID) (int32, error) {
-	if _mPCauseNotification == nil {
+	if _mPCauseNotificationSymbol == 0 {
 		return 0, symbolCallError("MPCauseNotification", "10.0", _mPCauseNotificationErr)
 	}
-	return _mPCauseNotification(notificationID), nil
+	_r1 := appleffi.Call1(_mPCauseNotificationSymbol, uintptr(notificationID))
+	return int32(_r1), nil
 }
 
 // MPCauseNotification signals a kernel notification.
@@ -24885,16 +25249,17 @@ func MPCreateSemaphore(maximumValue MPSemaphoreCount, initialValue MPSemaphoreCo
 	return result
 }
 
-var _mPCreateTask func(entryPoint unsafe.Pointer, parameter unsafe.Pointer, stackSize uint, notifyQueue MPQueueID, terminationParameter1 unsafe.Pointer, terminationParameter2 unsafe.Pointer, options MPTaskOptions, task *MPTaskID) int32
+var _mPCreateTaskSymbol uintptr
 var _mPCreateTaskErr error
 
 // TryMPCreateTask is like [MPCreateTask] but returns an error
 // instead of panicking if MPCreateTask is unavailable at run time.
 func TryMPCreateTask(entryPoint unsafe.Pointer, parameter unsafe.Pointer, stackSize uint, notifyQueue MPQueueID, terminationParameter1 unsafe.Pointer, terminationParameter2 unsafe.Pointer, options MPTaskOptions, task *MPTaskID) (int32, error) {
-	if _mPCreateTask == nil {
+	if _mPCreateTaskSymbol == 0 {
 		return 0, symbolCallError("MPCreateTask", "10.0", _mPCreateTaskErr)
 	}
-	return _mPCreateTask(entryPoint, parameter, stackSize, notifyQueue, terminationParameter1, terminationParameter2, options, task), nil
+	_r1 := appleffi.Call8(_mPCreateTaskSymbol, uintptr(entryPoint), uintptr(parameter), uintptr(stackSize), uintptr(notifyQueue), uintptr(terminationParameter1), uintptr(terminationParameter2), uintptr(options), uintptr(unsafe.Pointer(task)))
+	return int32(_r1), nil
 }
 
 // MPCreateTask creates a preemptive task.
@@ -24946,16 +25311,17 @@ func MPCreateTimer(timerID *MPTimerID) int32 {
 	return result
 }
 
-var _mPCurrentTaskID func() MPTaskID
+var _mPCurrentTaskIDSymbol uintptr
 var _mPCurrentTaskIDErr error
 
 // TryMPCurrentTaskID is like [MPCurrentTaskID] but returns an error
 // instead of panicking if MPCurrentTaskID is unavailable at run time.
 func TryMPCurrentTaskID() (MPTaskID, error) {
-	if _mPCurrentTaskID == nil {
+	if _mPCurrentTaskIDSymbol == 0 {
 		return *new(MPTaskID), symbolCallError("MPCurrentTaskID", "10.0", _mPCurrentTaskIDErr)
 	}
-	return _mPCurrentTaskID(), nil
+	_r1 := appleffi.Call0(_mPCurrentTaskIDSymbol)
+	return MPTaskID(_r1), nil
 }
 
 // MPCurrentTaskID obtains the task ID of the currently-executing preemptive task
@@ -25038,16 +25404,17 @@ func MPDelayUntil(expirationTime *uint64) int32 {
 	return result
 }
 
-var _mPDeleteCriticalRegion func(criticalRegion MPCriticalRegionID) int32
+var _mPDeleteCriticalRegionSymbol uintptr
 var _mPDeleteCriticalRegionErr error
 
 // TryMPDeleteCriticalRegion is like [MPDeleteCriticalRegion] but returns an error
 // instead of panicking if MPDeleteCriticalRegion is unavailable at run time.
 func TryMPDeleteCriticalRegion(criticalRegion MPCriticalRegionID) (int32, error) {
-	if _mPDeleteCriticalRegion == nil {
+	if _mPDeleteCriticalRegionSymbol == 0 {
 		return 0, symbolCallError("MPDeleteCriticalRegion", "10.0", _mPDeleteCriticalRegionErr)
 	}
-	return _mPDeleteCriticalRegion(criticalRegion), nil
+	_r1 := appleffi.Call1(_mPDeleteCriticalRegionSymbol, uintptr(criticalRegion))
+	return int32(_r1), nil
 }
 
 // MPDeleteCriticalRegion removes the specified critical region object.
@@ -25068,16 +25435,17 @@ func MPDeleteCriticalRegion(criticalRegion MPCriticalRegionID) int32 {
 	return result
 }
 
-var _mPDeleteEvent func(event MPEventID) int32
+var _mPDeleteEventSymbol uintptr
 var _mPDeleteEventErr error
 
 // TryMPDeleteEvent is like [MPDeleteEvent] but returns an error
 // instead of panicking if MPDeleteEvent is unavailable at run time.
 func TryMPDeleteEvent(event MPEventID) (int32, error) {
-	if _mPDeleteEvent == nil {
+	if _mPDeleteEventSymbol == 0 {
 		return 0, symbolCallError("MPDeleteEvent", "10.0", _mPDeleteEventErr)
 	}
-	return _mPDeleteEvent(event), nil
+	_r1 := appleffi.Call1(_mPDeleteEventSymbol, uintptr(event))
+	return int32(_r1), nil
 }
 
 // MPDeleteEvent removes an event group.
@@ -25098,16 +25466,17 @@ func MPDeleteEvent(event MPEventID) int32 {
 	return result
 }
 
-var _mPDeleteNotification func(notificationID MPNotificationID) int32
+var _mPDeleteNotificationSymbol uintptr
 var _mPDeleteNotificationErr error
 
 // TryMPDeleteNotification is like [MPDeleteNotification] but returns an error
 // instead of panicking if MPDeleteNotification is unavailable at run time.
 func TryMPDeleteNotification(notificationID MPNotificationID) (int32, error) {
-	if _mPDeleteNotification == nil {
+	if _mPDeleteNotificationSymbol == 0 {
 		return 0, symbolCallError("MPDeleteNotification", "10.0", _mPDeleteNotificationErr)
 	}
-	return _mPDeleteNotification(notificationID), nil
+	_r1 := appleffi.Call1(_mPDeleteNotificationSymbol, uintptr(notificationID))
+	return int32(_r1), nil
 }
 
 // MPDeleteNotification removes a kernel notification.
@@ -25128,16 +25497,17 @@ func MPDeleteNotification(notificationID MPNotificationID) int32 {
 	return result
 }
 
-var _mPDeleteQueue func(queue MPQueueID) int32
+var _mPDeleteQueueSymbol uintptr
 var _mPDeleteQueueErr error
 
 // TryMPDeleteQueue is like [MPDeleteQueue] but returns an error
 // instead of panicking if MPDeleteQueue is unavailable at run time.
 func TryMPDeleteQueue(queue MPQueueID) (int32, error) {
-	if _mPDeleteQueue == nil {
+	if _mPDeleteQueueSymbol == 0 {
 		return 0, symbolCallError("MPDeleteQueue", "10.0", _mPDeleteQueueErr)
 	}
-	return _mPDeleteQueue(queue), nil
+	_r1 := appleffi.Call1(_mPDeleteQueueSymbol, uintptr(queue))
+	return int32(_r1), nil
 }
 
 // MPDeleteQueue deletes a message queue.
@@ -25158,16 +25528,17 @@ func MPDeleteQueue(queue MPQueueID) int32 {
 	return result
 }
 
-var _mPDeleteSemaphore func(semaphore MPSemaphoreID) int32
+var _mPDeleteSemaphoreSymbol uintptr
 var _mPDeleteSemaphoreErr error
 
 // TryMPDeleteSemaphore is like [MPDeleteSemaphore] but returns an error
 // instead of panicking if MPDeleteSemaphore is unavailable at run time.
 func TryMPDeleteSemaphore(semaphore MPSemaphoreID) (int32, error) {
-	if _mPDeleteSemaphore == nil {
+	if _mPDeleteSemaphoreSymbol == 0 {
 		return 0, symbolCallError("MPDeleteSemaphore", "10.0", _mPDeleteSemaphoreErr)
 	}
-	return _mPDeleteSemaphore(semaphore), nil
+	_r1 := appleffi.Call1(_mPDeleteSemaphoreSymbol, uintptr(semaphore))
+	return int32(_r1), nil
 }
 
 // MPDeleteSemaphore removes a semaphore.
@@ -25188,16 +25559,17 @@ func MPDeleteSemaphore(semaphore MPSemaphoreID) int32 {
 	return result
 }
 
-var _mPDeleteTimer func(timerID MPTimerID) int32
+var _mPDeleteTimerSymbol uintptr
 var _mPDeleteTimerErr error
 
 // TryMPDeleteTimer is like [MPDeleteTimer] but returns an error
 // instead of panicking if MPDeleteTimer is unavailable at run time.
 func TryMPDeleteTimer(timerID MPTimerID) (int32, error) {
-	if _mPDeleteTimer == nil {
+	if _mPDeleteTimerSymbol == 0 {
 		return 0, symbolCallError("MPDeleteTimer", "10.0", _mPDeleteTimerErr)
 	}
-	return _mPDeleteTimer(timerID), nil
+	_r1 := appleffi.Call1(_mPDeleteTimerSymbol, uintptr(timerID))
+	return int32(_r1), nil
 }
 
 // MPDeleteTimer removes a timer.
@@ -25218,16 +25590,17 @@ func MPDeleteTimer(timerID MPTimerID) int32 {
 	return result
 }
 
-var _mPDisposeTaskException func(task MPTaskID, action uint32) int32
+var _mPDisposeTaskExceptionSymbol uintptr
 var _mPDisposeTaskExceptionErr error
 
 // TryMPDisposeTaskException is like [MPDisposeTaskException] but returns an error
 // instead of panicking if MPDisposeTaskException is unavailable at run time.
 func TryMPDisposeTaskException(task MPTaskID, action uint32) (int32, error) {
-	if _mPDisposeTaskException == nil {
+	if _mPDisposeTaskExceptionSymbol == 0 {
 		return 0, symbolCallError("MPDisposeTaskException", "10.0", _mPDisposeTaskExceptionErr)
 	}
-	return _mPDisposeTaskException(task, action), nil
+	_r1 := appleffi.Call2(_mPDisposeTaskExceptionSymbol, uintptr(task), uintptr(action))
+	return int32(_r1), nil
 }
 
 // MPDisposeTaskException removes a task exception.
@@ -25248,16 +25621,17 @@ func MPDisposeTaskException(task MPTaskID, action uint32) int32 {
 	return result
 }
 
-var _mPEnterCriticalRegion func(criticalRegion MPCriticalRegionID, timeout int32) int32
+var _mPEnterCriticalRegionSymbol uintptr
 var _mPEnterCriticalRegionErr error
 
 // TryMPEnterCriticalRegion is like [MPEnterCriticalRegion] but returns an error
 // instead of panicking if MPEnterCriticalRegion is unavailable at run time.
 func TryMPEnterCriticalRegion(criticalRegion MPCriticalRegionID, timeout int32) (int32, error) {
-	if _mPEnterCriticalRegion == nil {
+	if _mPEnterCriticalRegionSymbol == 0 {
 		return 0, symbolCallError("MPEnterCriticalRegion", "10.0", _mPEnterCriticalRegionErr)
 	}
-	return _mPEnterCriticalRegion(criticalRegion, timeout), nil
+	_r1 := appleffi.Call2(_mPEnterCriticalRegionSymbol, uintptr(criticalRegion), uintptr(timeout))
+	return int32(_r1), nil
 }
 
 // MPEnterCriticalRegion attempts to enter a critical region.
@@ -25307,16 +25681,17 @@ func MPExit(status int32) {
 	}
 }
 
-var _mPExitCriticalRegion func(criticalRegion MPCriticalRegionID) int32
+var _mPExitCriticalRegionSymbol uintptr
 var _mPExitCriticalRegionErr error
 
 // TryMPExitCriticalRegion is like [MPExitCriticalRegion] but returns an error
 // instead of panicking if MPExitCriticalRegion is unavailable at run time.
 func TryMPExitCriticalRegion(criticalRegion MPCriticalRegionID) (int32, error) {
-	if _mPExitCriticalRegion == nil {
+	if _mPExitCriticalRegionSymbol == 0 {
 		return 0, symbolCallError("MPExitCriticalRegion", "10.0", _mPExitCriticalRegionErr)
 	}
-	return _mPExitCriticalRegion(criticalRegion), nil
+	_r1 := appleffi.Call1(_mPExitCriticalRegionSymbol, uintptr(criticalRegion))
+	return int32(_r1), nil
 }
 
 // MPExitCriticalRegion exits a critical region.
@@ -25337,16 +25712,17 @@ func MPExitCriticalRegion(criticalRegion MPCriticalRegionID) int32 {
 	return result
 }
 
-var _mPExtractTaskState func(task MPTaskID, kind MPTaskStateKind, info unsafe.Pointer) int32
+var _mPExtractTaskStateSymbol uintptr
 var _mPExtractTaskStateErr error
 
 // TryMPExtractTaskState is like [MPExtractTaskState] but returns an error
 // instead of panicking if MPExtractTaskState is unavailable at run time.
 func TryMPExtractTaskState(task MPTaskID, kind MPTaskStateKind, info unsafe.Pointer) (int32, error) {
-	if _mPExtractTaskState == nil {
+	if _mPExtractTaskStateSymbol == 0 {
 		return 0, symbolCallError("MPExtractTaskState", "10.0", _mPExtractTaskStateErr)
 	}
-	return _mPExtractTaskState(task, kind, info), nil
+	_r1 := appleffi.Call3(_mPExtractTaskStateSymbol, uintptr(task), uintptr(kind), uintptr(info))
+	return int32(_r1), nil
 }
 
 // MPExtractTaskState extracts state information from a suspended task.
@@ -25427,16 +25803,17 @@ func MPGetAllocatedBlockSize(object unsafe.Pointer) uint {
 	return result
 }
 
-var _mPGetNextCpuID func(owningCoherenceID MPCoherenceID, cpuID *MPCpuID) int32
+var _mPGetNextCpuIDSymbol uintptr
 var _mPGetNextCpuIDErr error
 
 // TryMPGetNextCpuID is like [MPGetNextCpuID] but returns an error
 // instead of panicking if MPGetNextCpuID is unavailable at run time.
 func TryMPGetNextCpuID(owningCoherenceID MPCoherenceID, cpuID *MPCpuID) (int32, error) {
-	if _mPGetNextCpuID == nil {
+	if _mPGetNextCpuIDSymbol == 0 {
 		return 0, symbolCallError("MPGetNextCpuID", "10.4", _mPGetNextCpuIDErr)
 	}
-	return _mPGetNextCpuID(owningCoherenceID, cpuID), nil
+	_r1 := appleffi.Call2(_mPGetNextCpuIDSymbol, uintptr(owningCoherenceID), uintptr(unsafe.Pointer(cpuID)))
+	return int32(_r1), nil
 }
 
 // MPGetNextCpuID obtains the next CPU ID in the list of physical processors of the specified memory coherence group.
@@ -25457,16 +25834,17 @@ func MPGetNextCpuID(owningCoherenceID MPCoherenceID, cpuID *MPCpuID) int32 {
 	return result
 }
 
-var _mPGetNextTaskID func(owningProcessID MPProcessID, taskID *MPTaskID) int32
+var _mPGetNextTaskIDSymbol uintptr
 var _mPGetNextTaskIDErr error
 
 // TryMPGetNextTaskID is like [MPGetNextTaskID] but returns an error
 // instead of panicking if MPGetNextTaskID is unavailable at run time.
 func TryMPGetNextTaskID(owningProcessID MPProcessID, taskID *MPTaskID) (int32, error) {
-	if _mPGetNextTaskID == nil {
+	if _mPGetNextTaskIDSymbol == 0 {
 		return 0, symbolCallError("MPGetNextTaskID", "10.4", _mPGetNextTaskIDErr)
 	}
-	return _mPGetNextTaskID(owningProcessID, taskID), nil
+	_r1 := appleffi.Call2(_mPGetNextTaskIDSymbol, uintptr(owningProcessID), uintptr(unsafe.Pointer(taskID)))
+	return int32(_r1), nil
 }
 
 // MPGetNextTaskID obtains the next task ID in the list of available tasks.
@@ -25517,16 +25895,17 @@ func MPGetTaskStorageValue(taskIndex TaskStorageIndex) TaskStorageValue {
 	return result
 }
 
-var _mPModifyNotification func(notificationID MPNotificationID, anID MPOpaqueID, notifyParam1 unsafe.Pointer, notifyParam2 unsafe.Pointer, notifyParam3 unsafe.Pointer) int32
+var _mPModifyNotificationSymbol uintptr
 var _mPModifyNotificationErr error
 
 // TryMPModifyNotification is like [MPModifyNotification] but returns an error
 // instead of panicking if MPModifyNotification is unavailable at run time.
 func TryMPModifyNotification(notificationID MPNotificationID, anID MPOpaqueID, notifyParam1 unsafe.Pointer, notifyParam2 unsafe.Pointer, notifyParam3 unsafe.Pointer) (int32, error) {
-	if _mPModifyNotification == nil {
+	if _mPModifyNotificationSymbol == 0 {
 		return 0, symbolCallError("MPModifyNotification", "10.0", _mPModifyNotificationErr)
 	}
-	return _mPModifyNotification(notificationID, anID, notifyParam1, notifyParam2, notifyParam3), nil
+	_r1 := appleffi.Call5(_mPModifyNotificationSymbol, uintptr(notificationID), uintptr(anID), uintptr(notifyParam1), uintptr(notifyParam2), uintptr(notifyParam3))
+	return int32(_r1), nil
 }
 
 // MPModifyNotification adds a simple notification to a kernel notification.
@@ -25547,16 +25926,17 @@ func MPModifyNotification(notificationID MPNotificationID, anID MPOpaqueID, noti
 	return result
 }
 
-var _mPModifyNotificationParameters func(notificationID MPNotificationID, kind MPOpaqueIDClass, notifyParam1 unsafe.Pointer, notifyParam2 unsafe.Pointer, notifyParam3 unsafe.Pointer) int32
+var _mPModifyNotificationParametersSymbol uintptr
 var _mPModifyNotificationParametersErr error
 
 // TryMPModifyNotificationParameters is like [MPModifyNotificationParameters] but returns an error
 // instead of panicking if MPModifyNotificationParameters is unavailable at run time.
 func TryMPModifyNotificationParameters(notificationID MPNotificationID, kind MPOpaqueIDClass, notifyParam1 unsafe.Pointer, notifyParam2 unsafe.Pointer, notifyParam3 unsafe.Pointer) (int32, error) {
-	if _mPModifyNotificationParameters == nil {
+	if _mPModifyNotificationParametersSymbol == 0 {
 		return 0, symbolCallError("MPModifyNotificationParameters", "10.1", _mPModifyNotificationParametersErr)
 	}
-	return _mPModifyNotificationParameters(notificationID, kind, notifyParam1, notifyParam2, notifyParam3), nil
+	_r1 := appleffi.Call5(_mPModifyNotificationParametersSymbol, uintptr(notificationID), uintptr(kind), uintptr(notifyParam1), uintptr(notifyParam2), uintptr(notifyParam3))
+	return int32(_r1), nil
 }
 
 // MPModifyNotificationParameters.
@@ -25577,16 +25957,17 @@ func MPModifyNotificationParameters(notificationID MPNotificationID, kind MPOpaq
 	return result
 }
 
-var _mPNotifyQueue func(queue MPQueueID, param1 unsafe.Pointer, param2 unsafe.Pointer, param3 unsafe.Pointer) int32
+var _mPNotifyQueueSymbol uintptr
 var _mPNotifyQueueErr error
 
 // TryMPNotifyQueue is like [MPNotifyQueue] but returns an error
 // instead of panicking if MPNotifyQueue is unavailable at run time.
 func TryMPNotifyQueue(queue MPQueueID, param1 unsafe.Pointer, param2 unsafe.Pointer, param3 unsafe.Pointer) (int32, error) {
-	if _mPNotifyQueue == nil {
+	if _mPNotifyQueueSymbol == 0 {
 		return 0, symbolCallError("MPNotifyQueue", "10.0", _mPNotifyQueueErr)
 	}
-	return _mPNotifyQueue(queue, param1, param2, param3), nil
+	_r1 := appleffi.Call4(_mPNotifyQueueSymbol, uintptr(queue), uintptr(param1), uintptr(param2), uintptr(param3))
+	return int32(_r1), nil
 }
 
 // MPNotifyQueue sends a message to the specified message queue.
@@ -25669,16 +26050,17 @@ func MPProcessorsScheduled() uint {
 	return result
 }
 
-var _mPRegisterDebugger func(queue MPQueueID, level MPDebuggerLevel) int32
+var _mPRegisterDebuggerSymbol uintptr
 var _mPRegisterDebuggerErr error
 
 // TryMPRegisterDebugger is like [MPRegisterDebugger] but returns an error
 // instead of panicking if MPRegisterDebugger is unavailable at run time.
 func TryMPRegisterDebugger(queue MPQueueID, level MPDebuggerLevel) (int32, error) {
-	if _mPRegisterDebugger == nil {
+	if _mPRegisterDebuggerSymbol == 0 {
 		return 0, symbolCallError("MPRegisterDebugger", "10.0", _mPRegisterDebuggerErr)
 	}
-	return _mPRegisterDebugger(queue, level), nil
+	_r1 := appleffi.Call2(_mPRegisterDebuggerSymbol, uintptr(queue), uintptr(level))
+	return int32(_r1), nil
 }
 
 // MPRegisterDebugger registers a debugger.
@@ -25761,16 +26143,17 @@ func MPRemoteCallCFM(remoteProc unsafe.Pointer, parameter unsafe.Pointer, contex
 	return result
 }
 
-var _mPSetEvent func(event MPEventID, flags MPEventFlags) int32
+var _mPSetEventSymbol uintptr
 var _mPSetEventErr error
 
 // TryMPSetEvent is like [MPSetEvent] but returns an error
 // instead of panicking if MPSetEvent is unavailable at run time.
 func TryMPSetEvent(event MPEventID, flags MPEventFlags) (int32, error) {
-	if _mPSetEvent == nil {
+	if _mPSetEventSymbol == 0 {
 		return 0, symbolCallError("MPSetEvent", "10.0", _mPSetEventErr)
 	}
-	return _mPSetEvent(event, flags), nil
+	_r1 := appleffi.Call2(_mPSetEventSymbol, uintptr(event), uintptr(flags))
+	return int32(_r1), nil
 }
 
 // MPSetEvent merges event flags into a specified event group.
@@ -25791,16 +26174,17 @@ func MPSetEvent(event MPEventID, flags MPEventFlags) int32 {
 	return result
 }
 
-var _mPSetExceptionHandler func(task MPTaskID, exceptionQ MPQueueID) int32
+var _mPSetExceptionHandlerSymbol uintptr
 var _mPSetExceptionHandlerErr error
 
 // TryMPSetExceptionHandler is like [MPSetExceptionHandler] but returns an error
 // instead of panicking if MPSetExceptionHandler is unavailable at run time.
 func TryMPSetExceptionHandler(task MPTaskID, exceptionQ MPQueueID) (int32, error) {
-	if _mPSetExceptionHandler == nil {
+	if _mPSetExceptionHandlerSymbol == 0 {
 		return 0, symbolCallError("MPSetExceptionHandler", "10.0", _mPSetExceptionHandlerErr)
 	}
-	return _mPSetExceptionHandler(task, exceptionQ), nil
+	_r1 := appleffi.Call2(_mPSetExceptionHandlerSymbol, uintptr(task), uintptr(exceptionQ))
+	return int32(_r1), nil
 }
 
 // MPSetExceptionHandler sets an exception handler for a task.
@@ -25821,16 +26205,17 @@ func MPSetExceptionHandler(task MPTaskID, exceptionQ MPQueueID) int32 {
 	return result
 }
 
-var _mPSetQueueReserve func(queue MPQueueID, count uint) int32
+var _mPSetQueueReserveSymbol uintptr
 var _mPSetQueueReserveErr error
 
 // TryMPSetQueueReserve is like [MPSetQueueReserve] but returns an error
 // instead of panicking if MPSetQueueReserve is unavailable at run time.
 func TryMPSetQueueReserve(queue MPQueueID, count uint) (int32, error) {
-	if _mPSetQueueReserve == nil {
+	if _mPSetQueueReserveSymbol == 0 {
 		return 0, symbolCallError("MPSetQueueReserve", "10.0", _mPSetQueueReserveErr)
 	}
-	return _mPSetQueueReserve(queue, count), nil
+	_r1 := appleffi.Call2(_mPSetQueueReserveSymbol, uintptr(queue), uintptr(count))
+	return int32(_r1), nil
 }
 
 // MPSetQueueReserve reserves space for messages on a specified message queue.
@@ -25851,16 +26236,17 @@ func MPSetQueueReserve(queue MPQueueID, count uint) int32 {
 	return result
 }
 
-var _mPSetTaskState func(task MPTaskID, kind MPTaskStateKind, info unsafe.Pointer) int32
+var _mPSetTaskStateSymbol uintptr
 var _mPSetTaskStateErr error
 
 // TryMPSetTaskState is like [MPSetTaskState] but returns an error
 // instead of panicking if MPSetTaskState is unavailable at run time.
 func TryMPSetTaskState(task MPTaskID, kind MPTaskStateKind, info unsafe.Pointer) (int32, error) {
-	if _mPSetTaskState == nil {
+	if _mPSetTaskStateSymbol == 0 {
 		return 0, symbolCallError("MPSetTaskState", "10.0", _mPSetTaskStateErr)
 	}
-	return _mPSetTaskState(task, kind, info), nil
+	_r1 := appleffi.Call3(_mPSetTaskStateSymbol, uintptr(task), uintptr(kind), uintptr(info))
+	return int32(_r1), nil
 }
 
 // MPSetTaskState sets state information for a suspended task.
@@ -25911,16 +26297,17 @@ func MPSetTaskStorageValue(taskIndex TaskStorageIndex, value TaskStorageValue) i
 	return result
 }
 
-var _mPSetTaskType func(task MPTaskID, taskType uint32) int32
+var _mPSetTaskTypeSymbol uintptr
 var _mPSetTaskTypeErr error
 
 // TryMPSetTaskType is like [MPSetTaskType] but returns an error
 // instead of panicking if MPSetTaskType is unavailable at run time.
 func TryMPSetTaskType(task MPTaskID, taskType uint32) (int32, error) {
-	if _mPSetTaskType == nil {
+	if _mPSetTaskTypeSymbol == 0 {
 		return 0, symbolCallError("MPSetTaskType", "10.0", _mPSetTaskTypeErr)
 	}
-	return _mPSetTaskType(task, taskType), nil
+	_r1 := appleffi.Call2(_mPSetTaskTypeSymbol, uintptr(task), uintptr(taskType))
+	return int32(_r1), nil
 }
 
 // MPSetTaskType sets the type of the task.
@@ -25941,16 +26328,17 @@ func MPSetTaskType(task MPTaskID, taskType uint32) int32 {
 	return result
 }
 
-var _mPSetTaskWeight func(task MPTaskID, weight MPTaskWeight) int32
+var _mPSetTaskWeightSymbol uintptr
 var _mPSetTaskWeightErr error
 
 // TryMPSetTaskWeight is like [MPSetTaskWeight] but returns an error
 // instead of panicking if MPSetTaskWeight is unavailable at run time.
 func TryMPSetTaskWeight(task MPTaskID, weight MPTaskWeight) (int32, error) {
-	if _mPSetTaskWeight == nil {
+	if _mPSetTaskWeightSymbol == 0 {
 		return 0, symbolCallError("MPSetTaskWeight", "10.0", _mPSetTaskWeightErr)
 	}
-	return _mPSetTaskWeight(task, weight), nil
+	_r1 := appleffi.Call2(_mPSetTaskWeightSymbol, uintptr(task), uintptr(weight))
+	return int32(_r1), nil
 }
 
 // MPSetTaskWeight assigns a relative weight to a task, indicating how much processor time it should receive compared to other available tasks.
@@ -25971,16 +26359,17 @@ func MPSetTaskWeight(task MPTaskID, weight MPTaskWeight) int32 {
 	return result
 }
 
-var _mPSetTimerNotify func(timerID MPTimerID, anID MPOpaqueID, notifyParam1 unsafe.Pointer, notifyParam2 unsafe.Pointer, notifyParam3 unsafe.Pointer) int32
+var _mPSetTimerNotifySymbol uintptr
 var _mPSetTimerNotifyErr error
 
 // TryMPSetTimerNotify is like [MPSetTimerNotify] but returns an error
 // instead of panicking if MPSetTimerNotify is unavailable at run time.
 func TryMPSetTimerNotify(timerID MPTimerID, anID MPOpaqueID, notifyParam1 unsafe.Pointer, notifyParam2 unsafe.Pointer, notifyParam3 unsafe.Pointer) (int32, error) {
-	if _mPSetTimerNotify == nil {
+	if _mPSetTimerNotifySymbol == 0 {
 		return 0, symbolCallError("MPSetTimerNotify", "10.0", _mPSetTimerNotifyErr)
 	}
-	return _mPSetTimerNotify(timerID, anID, notifyParam1, notifyParam2, notifyParam3), nil
+	_r1 := appleffi.Call5(_mPSetTimerNotifySymbol, uintptr(timerID), uintptr(anID), uintptr(notifyParam1), uintptr(notifyParam2), uintptr(notifyParam3))
+	return int32(_r1), nil
 }
 
 // MPSetTimerNotify sets the notification information associated with a timer.
@@ -26001,16 +26390,17 @@ func MPSetTimerNotify(timerID MPTimerID, anID MPOpaqueID, notifyParam1 unsafe.Po
 	return result
 }
 
-var _mPSignalSemaphore func(semaphore MPSemaphoreID) int32
+var _mPSignalSemaphoreSymbol uintptr
 var _mPSignalSemaphoreErr error
 
 // TryMPSignalSemaphore is like [MPSignalSemaphore] but returns an error
 // instead of panicking if MPSignalSemaphore is unavailable at run time.
 func TryMPSignalSemaphore(semaphore MPSemaphoreID) (int32, error) {
-	if _mPSignalSemaphore == nil {
+	if _mPSignalSemaphoreSymbol == 0 {
 		return 0, symbolCallError("MPSignalSemaphore", "10.0", _mPSignalSemaphoreErr)
 	}
-	return _mPSignalSemaphore(semaphore), nil
+	_r1 := appleffi.Call1(_mPSignalSemaphoreSymbol, uintptr(semaphore))
+	return int32(_r1), nil
 }
 
 // MPSignalSemaphore signals a semaphore.
@@ -26031,16 +26421,17 @@ func MPSignalSemaphore(semaphore MPSemaphoreID) int32 {
 	return result
 }
 
-var _mPTaskIsPreemptive func(taskID MPTaskID) bool
+var _mPTaskIsPreemptiveSymbol uintptr
 var _mPTaskIsPreemptiveErr error
 
 // TryMPTaskIsPreemptive is like [MPTaskIsPreemptive] but returns an error
 // instead of panicking if MPTaskIsPreemptive is unavailable at run time.
 func TryMPTaskIsPreemptive(taskID MPTaskID) (bool, error) {
-	if _mPTaskIsPreemptive == nil {
+	if _mPTaskIsPreemptiveSymbol == 0 {
 		return false, symbolCallError("MPTaskIsPreemptive", "10.0", _mPTaskIsPreemptiveErr)
 	}
-	return _mPTaskIsPreemptive(taskID), nil
+	_r1 := appleffi.Call1(_mPTaskIsPreemptiveSymbol, uintptr(taskID))
+	return byte(_r1) != 0, nil
 }
 
 // MPTaskIsPreemptive determines whether a task is preemptively scheduled.
@@ -26061,16 +26452,17 @@ func MPTaskIsPreemptive(taskID MPTaskID) bool {
 	return result
 }
 
-var _mPTerminateTask func(task MPTaskID, terminationStatus int32) int32
+var _mPTerminateTaskSymbol uintptr
 var _mPTerminateTaskErr error
 
 // TryMPTerminateTask is like [MPTerminateTask] but returns an error
 // instead of panicking if MPTerminateTask is unavailable at run time.
 func TryMPTerminateTask(task MPTaskID, terminationStatus int32) (int32, error) {
-	if _mPTerminateTask == nil {
+	if _mPTerminateTaskSymbol == 0 {
 		return 0, symbolCallError("MPTerminateTask", "10.0", _mPTerminateTaskErr)
 	}
-	return _mPTerminateTask(task, terminationStatus), nil
+	_r1 := appleffi.Call2(_mPTerminateTaskSymbol, uintptr(task), uintptr(terminationStatus))
+	return int32(_r1), nil
 }
 
 // MPTerminateTask terminates an existing task.
@@ -26091,16 +26483,17 @@ func MPTerminateTask(task MPTaskID, terminationStatus int32) int32 {
 	return result
 }
 
-var _mPThrowException func(task MPTaskID, kind MPExceptionKind) int32
+var _mPThrowExceptionSymbol uintptr
 var _mPThrowExceptionErr error
 
 // TryMPThrowException is like [MPThrowException] but returns an error
 // instead of panicking if MPThrowException is unavailable at run time.
 func TryMPThrowException(task MPTaskID, kind MPExceptionKind) (int32, error) {
-	if _mPThrowException == nil {
+	if _mPThrowExceptionSymbol == 0 {
 		return 0, symbolCallError("MPThrowException", "10.0", _mPThrowExceptionErr)
 	}
-	return _mPThrowException(task, kind), nil
+	_r1 := appleffi.Call2(_mPThrowExceptionSymbol, uintptr(task), uintptr(kind))
+	return int32(_r1), nil
 }
 
 // MPThrowException throws an exception to a specified task.
@@ -26121,16 +26514,17 @@ func MPThrowException(task MPTaskID, kind MPExceptionKind) int32 {
 	return result
 }
 
-var _mPUnregisterDebugger func(queue MPQueueID) int32
+var _mPUnregisterDebuggerSymbol uintptr
 var _mPUnregisterDebuggerErr error
 
 // TryMPUnregisterDebugger is like [MPUnregisterDebugger] but returns an error
 // instead of panicking if MPUnregisterDebugger is unavailable at run time.
 func TryMPUnregisterDebugger(queue MPQueueID) (int32, error) {
-	if _mPUnregisterDebugger == nil {
+	if _mPUnregisterDebuggerSymbol == 0 {
 		return 0, symbolCallError("MPUnregisterDebugger", "10.0", _mPUnregisterDebuggerErr)
 	}
-	return _mPUnregisterDebugger(queue), nil
+	_r1 := appleffi.Call1(_mPUnregisterDebuggerSymbol, uintptr(queue))
+	return int32(_r1), nil
 }
 
 // MPUnregisterDebugger unregisters a debugger.
@@ -26151,16 +26545,17 @@ func MPUnregisterDebugger(queue MPQueueID) int32 {
 	return result
 }
 
-var _mPWaitForEvent func(event MPEventID, flags *MPEventFlags, timeout int32) int32
+var _mPWaitForEventSymbol uintptr
 var _mPWaitForEventErr error
 
 // TryMPWaitForEvent is like [MPWaitForEvent] but returns an error
 // instead of panicking if MPWaitForEvent is unavailable at run time.
 func TryMPWaitForEvent(event MPEventID, flags *MPEventFlags, timeout int32) (int32, error) {
-	if _mPWaitForEvent == nil {
+	if _mPWaitForEventSymbol == 0 {
 		return 0, symbolCallError("MPWaitForEvent", "10.0", _mPWaitForEventErr)
 	}
-	return _mPWaitForEvent(event, flags, timeout), nil
+	_r1 := appleffi.Call3(_mPWaitForEventSymbol, uintptr(event), uintptr(unsafe.Pointer(flags)), uintptr(timeout))
+	return int32(_r1), nil
 }
 
 // MPWaitForEvent retrieves event flags from a specified event group.
@@ -26181,16 +26576,17 @@ func MPWaitForEvent(event MPEventID, flags *MPEventFlags, timeout int32) int32 {
 	return result
 }
 
-var _mPWaitOnQueue func(queue MPQueueID, param1 unsafe.Pointer, param2 unsafe.Pointer, param3 unsafe.Pointer, timeout int32) int32
+var _mPWaitOnQueueSymbol uintptr
 var _mPWaitOnQueueErr error
 
 // TryMPWaitOnQueue is like [MPWaitOnQueue] but returns an error
 // instead of panicking if MPWaitOnQueue is unavailable at run time.
 func TryMPWaitOnQueue(queue MPQueueID, param1 unsafe.Pointer, param2 unsafe.Pointer, param3 unsafe.Pointer, timeout int32) (int32, error) {
-	if _mPWaitOnQueue == nil {
+	if _mPWaitOnQueueSymbol == 0 {
 		return 0, symbolCallError("MPWaitOnQueue", "10.0", _mPWaitOnQueueErr)
 	}
-	return _mPWaitOnQueue(queue, param1, param2, param3, timeout), nil
+	_r1 := appleffi.Call5(_mPWaitOnQueueSymbol, uintptr(queue), uintptr(param1), uintptr(param2), uintptr(param3), uintptr(timeout))
+	return int32(_r1), nil
 }
 
 // MPWaitOnQueue obtains a message from a specified message queue.
@@ -26211,16 +26607,17 @@ func MPWaitOnQueue(queue MPQueueID, param1 unsafe.Pointer, param2 unsafe.Pointer
 	return result
 }
 
-var _mPWaitOnSemaphore func(semaphore MPSemaphoreID, timeout int32) int32
+var _mPWaitOnSemaphoreSymbol uintptr
 var _mPWaitOnSemaphoreErr error
 
 // TryMPWaitOnSemaphore is like [MPWaitOnSemaphore] but returns an error
 // instead of panicking if MPWaitOnSemaphore is unavailable at run time.
 func TryMPWaitOnSemaphore(semaphore MPSemaphoreID, timeout int32) (int32, error) {
-	if _mPWaitOnSemaphore == nil {
+	if _mPWaitOnSemaphoreSymbol == 0 {
 		return 0, symbolCallError("MPWaitOnSemaphore", "10.0", _mPWaitOnSemaphoreErr)
 	}
-	return _mPWaitOnSemaphore(semaphore, timeout), nil
+	_r1 := appleffi.Call2(_mPWaitOnSemaphoreSymbol, uintptr(semaphore), uintptr(timeout))
+	return int32(_r1), nil
 }
 
 // MPWaitOnSemaphore waits on a semaphore
@@ -26337,7 +26734,7 @@ var _microsecondsErr error
 
 // TryMicroseconds is like [Microseconds] but returns an error
 // instead of panicking if Microseconds is unavailable at run time.
-func TryMicroseconds(microTickCount *uint64) error {
+func TryMicroseconds(microTickCount *kernel.UnsignedWide) error {
 	if _microsecondsSymbol == 0 {
 		return symbolCallError("Microseconds", "10.0", _microsecondsErr)
 	}
@@ -26355,7 +26752,7 @@ func TryMicroseconds(microTickCount *uint64) error {
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1550773-microseconds
-func Microseconds(microTickCount *uint64) {
+func Microseconds(microTickCount *kernel.UnsignedWide) {
 	if callErr := TryMicroseconds(microTickCount); callErr != nil {
 		panic(callErr)
 	}
@@ -26422,17 +26819,16 @@ func Munger(h kernel.Handle, offset int, ptr1 unsafe.Pointer, len1 int, ptr2 uns
 	return result
 }
 
-var _nanosecondsToAbsoluteSymbol uintptr
+var _nanosecondsToAbsolute func(nanoseconds uint64) uint64
 var _nanosecondsToAbsoluteErr error
 
 // TryNanosecondsToAbsolute is like [NanosecondsToAbsolute] but returns an error
 // instead of panicking if NanosecondsToAbsolute is unavailable at run time.
 func TryNanosecondsToAbsolute(nanoseconds uint64) (uint64, error) {
-	if _nanosecondsToAbsoluteSymbol == 0 {
+	if _nanosecondsToAbsolute == nil {
 		return 0, symbolCallError("NanosecondsToAbsolute", "10.0", _nanosecondsToAbsoluteErr)
 	}
-	_r1 := appleffi.Call1(_nanosecondsToAbsoluteSymbol, uintptr(nanoseconds))
-	return uint64(_r1), nil
+	return _nanosecondsToAbsolute(nanoseconds), nil
 }
 
 // NanosecondsToAbsolute.
@@ -26453,17 +26849,16 @@ func NanosecondsToAbsolute(nanoseconds uint64) uint64 {
 	return result
 }
 
-var _nanosecondsToDurationSymbol uintptr
+var _nanosecondsToDuration func(theNanoseconds uint64) int32
 var _nanosecondsToDurationErr error
 
 // TryNanosecondsToDuration is like [NanosecondsToDuration] but returns an error
 // instead of panicking if NanosecondsToDuration is unavailable at run time.
 func TryNanosecondsToDuration(theNanoseconds uint64) (int32, error) {
-	if _nanosecondsToDurationSymbol == 0 {
+	if _nanosecondsToDuration == nil {
 		return 0, symbolCallError("NanosecondsToDuration", "10.0", _nanosecondsToDurationErr)
 	}
-	_r1 := appleffi.Call1(_nanosecondsToDurationSymbol, uintptr(theNanoseconds))
-	return int32(_r1), nil
+	return _nanosecondsToDuration(theNanoseconds), nil
 }
 
 // NanosecondsToDuration.
@@ -28203,16 +28598,17 @@ func OpenADefaultComponent(componentType uint32, componentSubType uint32, ci *Co
 	return result
 }
 
-var _openComponent func(aComponent Component) ComponentInstance
+var _openComponentSymbol uintptr
 var _openComponentErr error
 
 // TryOpenComponent is like [OpenComponent] but returns an error
 // instead of panicking if OpenComponent is unavailable at run time.
 func TryOpenComponent(aComponent Component) (ComponentInstance, error) {
-	if _openComponent == nil {
+	if _openComponentSymbol == 0 {
 		return *new(ComponentInstance), symbolCallError("OpenComponent", "10.0", _openComponentErr)
 	}
-	return _openComponent(aComponent), nil
+	_r1 := appleffi.Call1(_openComponentSymbol, uintptr(aComponent))
+	return *(*(ComponentInstance))(unsafe.Pointer(&_r1)), nil
 }
 
 // OpenComponent opens a connection to the component with the component identifier specified by your application.
@@ -28264,16 +28660,17 @@ func OpenComponentResFile(aComponent Component) ResFileRefNum {
 	return result
 }
 
-var _openDefaultComponent func(componentType uint32, componentSubType uint32) ComponentInstance
+var _openDefaultComponentSymbol uintptr
 var _openDefaultComponentErr error
 
 // TryOpenDefaultComponent is like [OpenDefaultComponent] but returns an error
 // instead of panicking if OpenDefaultComponent is unavailable at run time.
 func TryOpenDefaultComponent(componentType uint32, componentSubType uint32) (ComponentInstance, error) {
-	if _openDefaultComponent == nil {
+	if _openDefaultComponentSymbol == 0 {
 		return *new(ComponentInstance), symbolCallError("OpenDefaultComponent", "10.0", _openDefaultComponentErr)
 	}
-	return _openDefaultComponent(componentType, componentSubType), nil
+	_r1 := appleffi.Call2(_openDefaultComponentSymbol, uintptr(componentType), uintptr(componentSubType))
+	return *(*(ComponentInstance))(unsafe.Pointer(&_r1)), nil
 }
 
 // OpenDefaultComponent opens a connection to a registered component of the component type and subtype specified by your application.
@@ -28294,17 +28691,16 @@ func OpenDefaultComponent(componentType uint32, componentSubType uint32) Compone
 	return result
 }
 
-var _overrideIconRefSymbol uintptr
+var _overrideIconRef func(oldIconRef IconRef, newIconRef IconRef) int16
 var _overrideIconRefErr error
 
 // TryOverrideIconRef is like [OverrideIconRef] but returns an error
 // instead of panicking if OverrideIconRef is unavailable at run time.
 func TryOverrideIconRef(oldIconRef IconRef, newIconRef IconRef) (int16, error) {
-	if _overrideIconRefSymbol == 0 {
+	if _overrideIconRef == nil {
 		return 0, symbolCallError("OverrideIconRef", "10.0", _overrideIconRefErr)
 	}
-	_r1 := appleffi.Call2(_overrideIconRefSymbol, uintptr(oldIconRef), uintptr(newIconRef))
-	return int16(_r1), nil
+	return _overrideIconRef(oldIconRef, newIconRef), nil
 }
 
 // OverrideIconRef.
@@ -28685,16 +29081,16 @@ func PBCreateDirectoryUnicodeSync(paramBlock *FSRefParam) int16 {
 	return result
 }
 
-var _pBCreateFileAndOpenForkUnicodeAsync func(paramBlock FSRefForkIOParamPtr)
+var _pBCreateFileAndOpenForkUnicodeAsyncSymbol uintptr
 var _pBCreateFileAndOpenForkUnicodeAsyncErr error
 
 // TryPBCreateFileAndOpenForkUnicodeAsync is like [PBCreateFileAndOpenForkUnicodeAsync] but returns an error
 // instead of panicking if PBCreateFileAndOpenForkUnicodeAsync is unavailable at run time.
 func TryPBCreateFileAndOpenForkUnicodeAsync(paramBlock FSRefForkIOParamPtr) error {
-	if _pBCreateFileAndOpenForkUnicodeAsync == nil {
+	if _pBCreateFileAndOpenForkUnicodeAsyncSymbol == 0 {
 		return symbolCallError("PBCreateFileAndOpenForkUnicodeAsync", "10.4", _pBCreateFileAndOpenForkUnicodeAsyncErr)
 	}
-	_pBCreateFileAndOpenForkUnicodeAsync(paramBlock)
+	appleffi.Call1(_pBCreateFileAndOpenForkUnicodeAsyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
 	return nil
 }
 
@@ -28714,16 +29110,17 @@ func PBCreateFileAndOpenForkUnicodeAsync(paramBlock FSRefForkIOParamPtr) {
 	}
 }
 
-var _pBCreateFileAndOpenForkUnicodeSync func(paramBlock FSRefForkIOParamPtr) int32
+var _pBCreateFileAndOpenForkUnicodeSyncSymbol uintptr
 var _pBCreateFileAndOpenForkUnicodeSyncErr error
 
 // TryPBCreateFileAndOpenForkUnicodeSync is like [PBCreateFileAndOpenForkUnicodeSync] but returns an error
 // instead of panicking if PBCreateFileAndOpenForkUnicodeSync is unavailable at run time.
 func TryPBCreateFileAndOpenForkUnicodeSync(paramBlock FSRefForkIOParamPtr) (int32, error) {
-	if _pBCreateFileAndOpenForkUnicodeSync == nil {
+	if _pBCreateFileAndOpenForkUnicodeSyncSymbol == 0 {
 		return 0, symbolCallError("PBCreateFileAndOpenForkUnicodeSync", "10.4", _pBCreateFileAndOpenForkUnicodeSyncErr)
 	}
-	return _pBCreateFileAndOpenForkUnicodeSync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBCreateFileAndOpenForkUnicodeSyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBCreateFileAndOpenForkUnicodeSync.
@@ -29044,16 +29441,17 @@ func PBExchangeObjectsSync(paramBlock *FSRefParam) int16 {
 	return result
 }
 
-var _pBFSCopyFileAsync func(paramBlock FSRefParamPtr) int32
+var _pBFSCopyFileAsyncSymbol uintptr
 var _pBFSCopyFileAsyncErr error
 
 // TryPBFSCopyFileAsync is like [PBFSCopyFileAsync] but returns an error
 // instead of panicking if PBFSCopyFileAsync is unavailable at run time.
 func TryPBFSCopyFileAsync(paramBlock FSRefParamPtr) (int32, error) {
-	if _pBFSCopyFileAsync == nil {
+	if _pBFSCopyFileAsyncSymbol == 0 {
 		return 0, symbolCallError("PBFSCopyFileAsync", "10.5", _pBFSCopyFileAsyncErr)
 	}
-	return _pBFSCopyFileAsync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBFSCopyFileAsyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBFSCopyFileAsync.
@@ -29074,16 +29472,17 @@ func PBFSCopyFileAsync(paramBlock FSRefParamPtr) int32 {
 	return result
 }
 
-var _pBFSCopyFileSync func(paramBlock FSRefParamPtr) int32
+var _pBFSCopyFileSyncSymbol uintptr
 var _pBFSCopyFileSyncErr error
 
 // TryPBFSCopyFileSync is like [PBFSCopyFileSync] but returns an error
 // instead of panicking if PBFSCopyFileSync is unavailable at run time.
 func TryPBFSCopyFileSync(paramBlock FSRefParamPtr) (int32, error) {
-	if _pBFSCopyFileSync == nil {
+	if _pBFSCopyFileSyncSymbol == 0 {
 		return 0, symbolCallError("PBFSCopyFileSync", "10.5", _pBFSCopyFileSyncErr)
 	}
-	return _pBFSCopyFileSync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBFSCopyFileSyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBFSCopyFileSync.
@@ -29104,16 +29503,17 @@ func PBFSCopyFileSync(paramBlock FSRefParamPtr) int32 {
 	return result
 }
 
-var _pBFSResolveNodeIDAsync func(paramBlock FSRefParamPtr) int32
+var _pBFSResolveNodeIDAsyncSymbol uintptr
 var _pBFSResolveNodeIDAsyncErr error
 
 // TryPBFSResolveNodeIDAsync is like [PBFSResolveNodeIDAsync] but returns an error
 // instead of panicking if PBFSResolveNodeIDAsync is unavailable at run time.
 func TryPBFSResolveNodeIDAsync(paramBlock FSRefParamPtr) (int32, error) {
-	if _pBFSResolveNodeIDAsync == nil {
+	if _pBFSResolveNodeIDAsyncSymbol == 0 {
 		return 0, symbolCallError("PBFSResolveNodeIDAsync", "10.5", _pBFSResolveNodeIDAsyncErr)
 	}
-	return _pBFSResolveNodeIDAsync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBFSResolveNodeIDAsyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBFSResolveNodeIDAsync.
@@ -29134,16 +29534,17 @@ func PBFSResolveNodeIDAsync(paramBlock FSRefParamPtr) int32 {
 	return result
 }
 
-var _pBFSResolveNodeIDSync func(paramBlock FSRefParamPtr) int32
+var _pBFSResolveNodeIDSyncSymbol uintptr
 var _pBFSResolveNodeIDSyncErr error
 
 // TryPBFSResolveNodeIDSync is like [PBFSResolveNodeIDSync] but returns an error
 // instead of panicking if PBFSResolveNodeIDSync is unavailable at run time.
 func TryPBFSResolveNodeIDSync(paramBlock FSRefParamPtr) (int32, error) {
-	if _pBFSResolveNodeIDSync == nil {
+	if _pBFSResolveNodeIDSyncSymbol == 0 {
 		return 0, symbolCallError("PBFSResolveNodeIDSync", "10.5", _pBFSResolveNodeIDSyncErr)
 	}
-	return _pBFSResolveNodeIDSync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBFSResolveNodeIDSyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBFSResolveNodeIDSync.
@@ -29224,16 +29625,17 @@ func PBFlushForkSync(paramBlock *FSForkIOParam) int16 {
 	return result
 }
 
-var _pBFlushVolumeAsync func(paramBlock FSRefParamPtr) int32
+var _pBFlushVolumeAsyncSymbol uintptr
 var _pBFlushVolumeAsyncErr error
 
 // TryPBFlushVolumeAsync is like [PBFlushVolumeAsync] but returns an error
 // instead of panicking if PBFlushVolumeAsync is unavailable at run time.
 func TryPBFlushVolumeAsync(paramBlock FSRefParamPtr) (int32, error) {
-	if _pBFlushVolumeAsync == nil {
+	if _pBFlushVolumeAsyncSymbol == 0 {
 		return 0, symbolCallError("PBFlushVolumeAsync", "10.5", _pBFlushVolumeAsyncErr)
 	}
-	return _pBFlushVolumeAsync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBFlushVolumeAsyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBFlushVolumeAsync.
@@ -29254,16 +29656,17 @@ func PBFlushVolumeAsync(paramBlock FSRefParamPtr) int32 {
 	return result
 }
 
-var _pBFlushVolumeSync func(paramBlock FSRefParamPtr) int32
+var _pBFlushVolumeSyncSymbol uintptr
 var _pBFlushVolumeSyncErr error
 
 // TryPBFlushVolumeSync is like [PBFlushVolumeSync] but returns an error
 // instead of panicking if PBFlushVolumeSync is unavailable at run time.
 func TryPBFlushVolumeSync(paramBlock FSRefParamPtr) (int32, error) {
-	if _pBFlushVolumeSync == nil {
+	if _pBFlushVolumeSyncSymbol == 0 {
 		return 0, symbolCallError("PBFlushVolumeSync", "10.5", _pBFlushVolumeSyncErr)
 	}
-	return _pBFlushVolumeSync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBFlushVolumeSyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBFlushVolumeSync.
@@ -30424,16 +30827,17 @@ func PBWriteForkSync(paramBlock *FSForkIOParam) int16 {
 	return result
 }
 
-var _pBXLockRangeAsync func(paramBlock FSRangeLockParamPtr) int32
+var _pBXLockRangeAsyncSymbol uintptr
 var _pBXLockRangeAsyncErr error
 
 // TryPBXLockRangeAsync is like [PBXLockRangeAsync] but returns an error
 // instead of panicking if PBXLockRangeAsync is unavailable at run time.
 func TryPBXLockRangeAsync(paramBlock FSRangeLockParamPtr) (int32, error) {
-	if _pBXLockRangeAsync == nil {
+	if _pBXLockRangeAsyncSymbol == 0 {
 		return 0, symbolCallError("PBXLockRangeAsync", "10.4", _pBXLockRangeAsyncErr)
 	}
-	return _pBXLockRangeAsync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBXLockRangeAsyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBXLockRangeAsync.
@@ -30454,16 +30858,17 @@ func PBXLockRangeAsync(paramBlock FSRangeLockParamPtr) int32 {
 	return result
 }
 
-var _pBXLockRangeSync func(paramBlock FSRangeLockParamPtr) int32
+var _pBXLockRangeSyncSymbol uintptr
 var _pBXLockRangeSyncErr error
 
 // TryPBXLockRangeSync is like [PBXLockRangeSync] but returns an error
 // instead of panicking if PBXLockRangeSync is unavailable at run time.
 func TryPBXLockRangeSync(paramBlock FSRangeLockParamPtr) (int32, error) {
-	if _pBXLockRangeSync == nil {
+	if _pBXLockRangeSyncSymbol == 0 {
 		return 0, symbolCallError("PBXLockRangeSync", "10.4", _pBXLockRangeSyncErr)
 	}
-	return _pBXLockRangeSync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBXLockRangeSyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBXLockRangeSync.
@@ -30484,16 +30889,17 @@ func PBXLockRangeSync(paramBlock FSRangeLockParamPtr) int32 {
 	return result
 }
 
-var _pBXUnlockRangeAsync func(paramBlock FSRangeLockParamPtr) int32
+var _pBXUnlockRangeAsyncSymbol uintptr
 var _pBXUnlockRangeAsyncErr error
 
 // TryPBXUnlockRangeAsync is like [PBXUnlockRangeAsync] but returns an error
 // instead of panicking if PBXUnlockRangeAsync is unavailable at run time.
 func TryPBXUnlockRangeAsync(paramBlock FSRangeLockParamPtr) (int32, error) {
-	if _pBXUnlockRangeAsync == nil {
+	if _pBXUnlockRangeAsyncSymbol == 0 {
 		return 0, symbolCallError("PBXUnlockRangeAsync", "10.4", _pBXUnlockRangeAsyncErr)
 	}
-	return _pBXUnlockRangeAsync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBXUnlockRangeAsyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBXUnlockRangeAsync.
@@ -30514,16 +30920,17 @@ func PBXUnlockRangeAsync(paramBlock FSRangeLockParamPtr) int32 {
 	return result
 }
 
-var _pBXUnlockRangeSync func(paramBlock FSRangeLockParamPtr) int32
+var _pBXUnlockRangeSyncSymbol uintptr
 var _pBXUnlockRangeSyncErr error
 
 // TryPBXUnlockRangeSync is like [PBXUnlockRangeSync] but returns an error
 // instead of panicking if PBXUnlockRangeSync is unavailable at run time.
 func TryPBXUnlockRangeSync(paramBlock FSRangeLockParamPtr) (int32, error) {
-	if _pBXUnlockRangeSync == nil {
+	if _pBXUnlockRangeSyncSymbol == 0 {
 		return 0, symbolCallError("PBXUnlockRangeSync", "10.4", _pBXUnlockRangeSyncErr)
 	}
-	return _pBXUnlockRangeSync(paramBlock), nil
+	_r1 := appleffi.Call1(_pBXUnlockRangeSyncSymbol, uintptr(unsafe.Pointer(paramBlock)))
+	return int32(_r1), nil
 }
 
 // PBXUnlockRangeSync.
@@ -30945,16 +31352,16 @@ func PLstrstr(str1 unsafe.Pointer, searchStr unsafe.Pointer) unsafe.Pointer {
 	return result
 }
 
-var _primeTime func(tmTaskPtr QElemPtr, count int)
+var _primeTimeSymbol uintptr
 var _primeTimeErr error
 
 // TryPrimeTime is like [PrimeTime] but returns an error
 // instead of panicking if PrimeTime is unavailable at run time.
 func TryPrimeTime(tmTaskPtr QElemPtr, count int) error {
-	if _primeTime == nil {
+	if _primeTimeSymbol == 0 {
 		return symbolCallError("PrimeTime", "10.0", _primeTimeErr)
 	}
-	_primeTime(tmTaskPtr, count)
+	appleffi.Call2(_primeTimeSymbol, uintptr(unsafe.Pointer(tmTaskPtr)), uintptr(count))
 	return nil
 }
 
@@ -30974,16 +31381,17 @@ func PrimeTime(tmTaskPtr QElemPtr, count int) {
 	}
 }
 
-var _primeTimeTask func(tmTaskPtr QElemPtr, count int) int16
+var _primeTimeTaskSymbol uintptr
 var _primeTimeTaskErr error
 
 // TryPrimeTimeTask is like [PrimeTimeTask] but returns an error
 // instead of panicking if PrimeTimeTask is unavailable at run time.
 func TryPrimeTimeTask(tmTaskPtr QElemPtr, count int) (int16, error) {
-	if _primeTimeTask == nil {
+	if _primeTimeTaskSymbol == 0 {
 		return 0, symbolCallError("PrimeTimeTask", "10.0", _primeTimeTaskErr)
 	}
-	return _primeTimeTask(tmTaskPtr, count), nil
+	_r1 := appleffi.Call2(_primeTimeTaskSymbol, uintptr(unsafe.Pointer(tmTaskPtr)), uintptr(count))
+	return int16(_r1), nil
 }
 
 // PrimeTimeTask.
@@ -31153,16 +31561,17 @@ func PurgeCollectionTag(c Collection, tag CollectionTag) {
 	}
 }
 
-var _queryUnicodeMappings func(iFilter uint32, iFindMapping ConstUnicodeMappingPtr, iMaxCount uint, oActualCount *uint, oReturnedMappings *UnicodeMapping) int32
+var _queryUnicodeMappingsSymbol uintptr
 var _queryUnicodeMappingsErr error
 
 // TryQueryUnicodeMappings is like [QueryUnicodeMappings] but returns an error
 // instead of panicking if QueryUnicodeMappings is unavailable at run time.
 func TryQueryUnicodeMappings(iFilter uint32, iFindMapping ConstUnicodeMappingPtr, iMaxCount uint, oActualCount *uint, oReturnedMappings *UnicodeMapping) (int32, error) {
-	if _queryUnicodeMappings == nil {
+	if _queryUnicodeMappingsSymbol == 0 {
 		return 0, symbolCallError("QueryUnicodeMappings", "10.0", _queryUnicodeMappingsErr)
 	}
-	return _queryUnicodeMappings(iFilter, iFindMapping, iMaxCount, oActualCount, oReturnedMappings), nil
+	_r1 := appleffi.Call5(_queryUnicodeMappingsSymbol, uintptr(iFilter), uintptr(unsafe.Pointer(iFindMapping)), uintptr(iMaxCount), uintptr(unsafe.Pointer(oActualCount)), uintptr(unsafe.Pointer(oReturnedMappings)))
+	return int32(_r1), nil
 }
 
 // QueryUnicodeMappings returns a list of the conversion mappings available onthe system that meet specified matching criteria and returns thenumber of mappings found.
@@ -31186,11 +31595,11 @@ var _readIconFromFSRefErr error
 
 // TryReadIconFromFSRef is like [ReadIconFromFSRef] but returns an error
 // instead of panicking if ReadIconFromFSRef is unavailable at run time.
-func TryReadIconFromFSRef(ref unsafe.Pointer, iconFamily *IconFamilyHandle) (int32, error) {
+func TryReadIconFromFSRef(ref *FSRef, iconFamily *IconFamilyHandle) (int32, error) {
 	if _readIconFromFSRefSymbol == 0 {
 		return 0, symbolCallError("ReadIconFromFSRef", "10.1", _readIconFromFSRefErr)
 	}
-	_r1 := appleffi.Call2(_readIconFromFSRefSymbol, uintptr(ref), uintptr(unsafe.Pointer(iconFamily)))
+	_r1 := appleffi.Call2(_readIconFromFSRefSymbol, uintptr(unsafe.Pointer(ref)), uintptr(unsafe.Pointer(iconFamily)))
 	return int32(_r1), nil
 }
 
@@ -31204,7 +31613,7 @@ func TryReadIconFromFSRef(ref unsafe.Pointer, iconFamily *IconFamilyHandle) (int
 // Deprecated: Deprecated since macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444939-readiconfromfsref
-func ReadIconFromFSRef(ref unsafe.Pointer, iconFamily *IconFamilyHandle) int32 {
+func ReadIconFromFSRef(ref *FSRef, iconFamily *IconFamilyHandle) int32 {
 	result, callErr := TryReadIconFromFSRef(ref, iconFamily)
 	if callErr != nil {
 		panic(callErr)
@@ -31421,16 +31830,17 @@ func RegisterComponentFileRefEntries(ref *FSRef, global int16, toRegister *Compo
 	return result
 }
 
-var _registerComponentResource func(cr ComponentResourceHandle, global int16) Component
+var _registerComponentResourceSymbol uintptr
 var _registerComponentResourceErr error
 
 // TryRegisterComponentResource is like [RegisterComponentResource] but returns an error
 // instead of panicking if RegisterComponentResource is unavailable at run time.
 func TryRegisterComponentResource(cr ComponentResourceHandle, global int16) (Component, error) {
-	if _registerComponentResource == nil {
+	if _registerComponentResourceSymbol == 0 {
 		return *new(Component), symbolCallError("RegisterComponentResource", "10.0", _registerComponentResourceErr)
 	}
-	return _registerComponentResource(cr, global), nil
+	_r1 := appleffi.Call2(_registerComponentResourceSymbol, uintptr(unsafe.Pointer(cr)), uintptr(global))
+	return Component(_r1), nil
 }
 
 // RegisterComponentResource registers a component stored in a resource file.
@@ -31487,11 +31897,11 @@ var _registerIconRefFromFSRefErr error
 
 // TryRegisterIconRefFromFSRef is like [RegisterIconRefFromFSRef] but returns an error
 // instead of panicking if RegisterIconRefFromFSRef is unavailable at run time.
-func TryRegisterIconRefFromFSRef(creator uint32, iconType uint32, iconFile unsafe.Pointer, theIconRef *IconRef) (int32, error) {
+func TryRegisterIconRefFromFSRef(creator uint32, iconType uint32, iconFile *FSRef, theIconRef *IconRef) (int32, error) {
 	if _registerIconRefFromFSRefSymbol == 0 {
 		return 0, symbolCallError("RegisterIconRefFromFSRef", "10.1", _registerIconRefFromFSRefErr)
 	}
-	_r1 := appleffi.Call4(_registerIconRefFromFSRefSymbol, uintptr(creator), uintptr(iconType), uintptr(iconFile), uintptr(unsafe.Pointer(theIconRef)))
+	_r1 := appleffi.Call4(_registerIconRefFromFSRefSymbol, uintptr(creator), uintptr(iconType), uintptr(unsafe.Pointer(iconFile)), uintptr(unsafe.Pointer(theIconRef)))
 	return int32(_r1), nil
 }
 
@@ -31505,7 +31915,7 @@ func TryRegisterIconRefFromFSRef(creator uint32, iconType uint32, iconFile unsaf
 // Deprecated: Deprecated since macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446795-registericonreffromfsref
-func RegisterIconRefFromFSRef(creator uint32, iconType uint32, iconFile unsafe.Pointer, theIconRef *IconRef) int32 {
+func RegisterIconRefFromFSRef(creator uint32, iconType uint32, iconFile *FSRef, theIconRef *IconRef) int32 {
 	result, callErr := TryRegisterIconRefFromFSRef(creator, iconType, iconFile, theIconRef)
 	if callErr != nil {
 		panic(callErr)
@@ -31513,16 +31923,17 @@ func RegisterIconRefFromFSRef(creator uint32, iconType uint32, iconFile unsafe.P
 	return result
 }
 
-var _registerIconRefFromIconFamily func(creator uint32, iconType uint32, iconFamily IconFamilyHandle, theIconRef *IconRef) int16
+var _registerIconRefFromIconFamilySymbol uintptr
 var _registerIconRefFromIconFamilyErr error
 
 // TryRegisterIconRefFromIconFamily is like [RegisterIconRefFromIconFamily] but returns an error
 // instead of panicking if RegisterIconRefFromIconFamily is unavailable at run time.
 func TryRegisterIconRefFromIconFamily(creator uint32, iconType uint32, iconFamily IconFamilyHandle, theIconRef *IconRef) (int16, error) {
-	if _registerIconRefFromIconFamily == nil {
+	if _registerIconRefFromIconFamilySymbol == 0 {
 		return 0, symbolCallError("RegisterIconRefFromIconFamily", "10.0", _registerIconRefFromIconFamilyErr)
 	}
-	return _registerIconRefFromIconFamily(creator, iconType, iconFamily, theIconRef), nil
+	_r1 := appleffi.Call4(_registerIconRefFromIconFamilySymbol, uintptr(creator), uintptr(iconType), uintptr(unsafe.Pointer(iconFamily)), uintptr(unsafe.Pointer(theIconRef)))
+	return int16(_r1), nil
 }
 
 // RegisterIconRefFromIconFamily.
@@ -31605,17 +32016,16 @@ func ReleaseFolder(vRefNum FSVolumeRefNum, folderType uint32) int16 {
 	return result
 }
 
-var _releaseIconRefSymbol uintptr
+var _releaseIconRef func(theIconRef IconRef) int16
 var _releaseIconRefErr error
 
 // TryReleaseIconRef is like [ReleaseIconRef] but returns an error
 // instead of panicking if ReleaseIconRef is unavailable at run time.
 func TryReleaseIconRef(theIconRef IconRef) (int16, error) {
-	if _releaseIconRefSymbol == 0 {
+	if _releaseIconRef == nil {
 		return 0, symbolCallError("ReleaseIconRef", "10.0", _releaseIconRefErr)
 	}
-	_r1 := appleffi.Call1(_releaseIconRefSymbol, uintptr(theIconRef))
-	return int16(_r1), nil
+	return _releaseIconRef(theIconRef), nil
 }
 
 // ReleaseIconRef.
@@ -31727,17 +32137,16 @@ func RemoveFolderDescriptor(foldType FolderType) int16 {
 	return result
 }
 
-var _removeIconRefOverrideSymbol uintptr
+var _removeIconRefOverride func(theIconRef IconRef) int16
 var _removeIconRefOverrideErr error
 
 // TryRemoveIconRefOverride is like [RemoveIconRefOverride] but returns an error
 // instead of panicking if RemoveIconRefOverride is unavailable at run time.
 func TryRemoveIconRefOverride(theIconRef IconRef) (int16, error) {
-	if _removeIconRefOverrideSymbol == 0 {
+	if _removeIconRefOverride == nil {
 		return 0, symbolCallError("RemoveIconRefOverride", "10.0", _removeIconRefOverrideErr)
 	}
-	_r1 := appleffi.Call1(_removeIconRefOverrideSymbol, uintptr(theIconRef))
-	return int16(_r1), nil
+	return _removeIconRefOverride(theIconRef), nil
 }
 
 // RemoveIconRefOverride.
@@ -31818,16 +32227,17 @@ func RemoveResource(theResource kernel.Handle) {
 	}
 }
 
-var _removeTimeTask func(tmTaskPtr QElemPtr) int16
+var _removeTimeTaskSymbol uintptr
 var _removeTimeTaskErr error
 
 // TryRemoveTimeTask is like [RemoveTimeTask] but returns an error
 // instead of panicking if RemoveTimeTask is unavailable at run time.
 func TryRemoveTimeTask(tmTaskPtr QElemPtr) (int16, error) {
-	if _removeTimeTask == nil {
+	if _removeTimeTaskSymbol == 0 {
 		return 0, symbolCallError("RemoveTimeTask", "10.0", _removeTimeTaskErr)
 	}
-	return _removeTimeTask(tmTaskPtr), nil
+	_r1 := appleffi.Call1(_removeTimeTaskSymbol, uintptr(unsafe.Pointer(tmTaskPtr)))
+	return int16(_r1), nil
 }
 
 // RemoveTimeTask.
@@ -31971,16 +32381,17 @@ func ResError() int16 {
 	return result
 }
 
-var _resetTextToUnicodeInfo func(ioTextToUnicodeInfo TextToUnicodeInfo) int32
+var _resetTextToUnicodeInfoSymbol uintptr
 var _resetTextToUnicodeInfoErr error
 
 // TryResetTextToUnicodeInfo is like [ResetTextToUnicodeInfo] but returns an error
 // instead of panicking if ResetTextToUnicodeInfo is unavailable at run time.
 func TryResetTextToUnicodeInfo(ioTextToUnicodeInfo TextToUnicodeInfo) (int32, error) {
-	if _resetTextToUnicodeInfo == nil {
+	if _resetTextToUnicodeInfoSymbol == 0 {
 		return 0, symbolCallError("ResetTextToUnicodeInfo", "10.0", _resetTextToUnicodeInfoErr)
 	}
-	return _resetTextToUnicodeInfo(ioTextToUnicodeInfo), nil
+	_r1 := appleffi.Call1(_resetTextToUnicodeInfoSymbol, uintptr(ioTextToUnicodeInfo))
+	return int32(_r1), nil
 }
 
 // ResetTextToUnicodeInfo reinitializes all state information kept by the contextobjects.
@@ -31999,16 +32410,17 @@ func ResetTextToUnicodeInfo(ioTextToUnicodeInfo TextToUnicodeInfo) int32 {
 	return result
 }
 
-var _resetUnicodeToTextInfo func(ioUnicodeToTextInfo UnicodeToTextInfo) int32
+var _resetUnicodeToTextInfoSymbol uintptr
 var _resetUnicodeToTextInfoErr error
 
 // TryResetUnicodeToTextInfo is like [ResetUnicodeToTextInfo] but returns an error
 // instead of panicking if ResetUnicodeToTextInfo is unavailable at run time.
 func TryResetUnicodeToTextInfo(ioUnicodeToTextInfo UnicodeToTextInfo) (int32, error) {
-	if _resetUnicodeToTextInfo == nil {
+	if _resetUnicodeToTextInfoSymbol == 0 {
 		return 0, symbolCallError("ResetUnicodeToTextInfo", "10.0", _resetUnicodeToTextInfoErr)
 	}
-	return _resetUnicodeToTextInfo(ioUnicodeToTextInfo), nil
+	_r1 := appleffi.Call1(_resetUnicodeToTextInfoSymbol, uintptr(ioUnicodeToTextInfo))
+	return int32(_r1), nil
 }
 
 // ResetUnicodeToTextInfo reinitializes all state information kept by a Unicodeconverter object.
@@ -32027,16 +32439,17 @@ func ResetUnicodeToTextInfo(ioUnicodeToTextInfo UnicodeToTextInfo) int32 {
 	return result
 }
 
-var _resetUnicodeToTextRunInfo func(ioUnicodeToTextRunInfo UnicodeToTextRunInfo) int32
+var _resetUnicodeToTextRunInfoSymbol uintptr
 var _resetUnicodeToTextRunInfoErr error
 
 // TryResetUnicodeToTextRunInfo is like [ResetUnicodeToTextRunInfo] but returns an error
 // instead of panicking if ResetUnicodeToTextRunInfo is unavailable at run time.
 func TryResetUnicodeToTextRunInfo(ioUnicodeToTextRunInfo UnicodeToTextRunInfo) (int32, error) {
-	if _resetUnicodeToTextRunInfo == nil {
+	if _resetUnicodeToTextRunInfoSymbol == 0 {
 		return 0, symbolCallError("ResetUnicodeToTextRunInfo", "10.0", _resetUnicodeToTextRunInfoErr)
 	}
-	return _resetUnicodeToTextRunInfo(ioUnicodeToTextRunInfo), nil
+	_r1 := appleffi.Call1(_resetUnicodeToTextRunInfoSymbol, uintptr(ioUnicodeToTextRunInfo))
+	return int32(_r1), nil
 }
 
 // ResetUnicodeToTextRunInfo reinitializes all state information kept by the contextobjects in TextRun conversions.
@@ -32173,16 +32586,16 @@ func RevertTextEncodingToScriptInfo(iEncoding kernel.TextEncoding, oTextScriptID
 	return result
 }
 
-var _rmvTime func(tmTaskPtr QElemPtr)
+var _rmvTimeSymbol uintptr
 var _rmvTimeErr error
 
 // TryRmvTime is like [RmvTime] but returns an error
 // instead of panicking if RmvTime is unavailable at run time.
 func TryRmvTime(tmTaskPtr QElemPtr) error {
-	if _rmvTime == nil {
+	if _rmvTimeSymbol == 0 {
 		return symbolCallError("RmvTime", "10.0", _rmvTimeErr)
 	}
-	_rmvTime(tmTaskPtr)
+	appleffi.Call1(_rmvTimeSymbol, uintptr(unsafe.Pointer(tmTaskPtr)))
 	return nil
 }
 
@@ -32231,17 +32644,16 @@ func S64Absolute(value int64) int64 {
 	return result
 }
 
-var _sKDocumentCopyURLSymbol uintptr
+var _sKDocumentCopyURL func(inDocument SKDocumentRef) corefoundation.CFURLRef
 var _sKDocumentCopyURLErr error
 
 // TrySKDocumentCopyURL is like [SKDocumentCopyURL] but returns an error
 // instead of panicking if SKDocumentCopyURL is unavailable at run time.
 func TrySKDocumentCopyURL(inDocument SKDocumentRef) (corefoundation.CFURLRef, error) {
-	if _sKDocumentCopyURLSymbol == 0 {
+	if _sKDocumentCopyURL == nil {
 		return *new(corefoundation.CFURLRef), symbolCallError("SKDocumentCopyURL", "10.3", _sKDocumentCopyURLErr)
 	}
-	_r1 := appleffi.Call1(_sKDocumentCopyURLSymbol, uintptr(inDocument))
-	return corefoundation.CFURLRef(_r1), nil
+	return _sKDocumentCopyURL(inDocument), nil
 }
 
 // SKDocumentCopyURL builds a CFURL object from a document URL object (of type SKDocument).
@@ -32260,17 +32672,16 @@ func SKDocumentCopyURL(inDocument SKDocumentRef) corefoundation.CFURLRef {
 	return result
 }
 
-var _sKDocumentCreateSymbol uintptr
+var _sKDocumentCreate func(inScheme corefoundation.CFStringRef, inParent SKDocumentRef, inName corefoundation.CFStringRef) SKDocumentRef
 var _sKDocumentCreateErr error
 
 // TrySKDocumentCreate is like [SKDocumentCreate] but returns an error
 // instead of panicking if SKDocumentCreate is unavailable at run time.
 func TrySKDocumentCreate(inScheme corefoundation.CFStringRef, inParent SKDocumentRef, inName corefoundation.CFStringRef) (SKDocumentRef, error) {
-	if _sKDocumentCreateSymbol == 0 {
+	if _sKDocumentCreate == nil {
 		return *new(SKDocumentRef), symbolCallError("SKDocumentCreate", "10.3", _sKDocumentCreateErr)
 	}
-	_r1 := appleffi.Call3(_sKDocumentCreateSymbol, uintptr(inScheme), uintptr(inParent), uintptr(inName))
-	return SKDocumentRef(_r1), nil
+	return _sKDocumentCreate(inScheme, inParent, inName), nil
 }
 
 // SKDocumentCreate creates a document URL object (of type SKDocument) based on a scheme, parent, and name.
@@ -32289,17 +32700,16 @@ func SKDocumentCreate(inScheme corefoundation.CFStringRef, inParent SKDocumentRe
 	return result
 }
 
-var _sKDocumentCreateWithURLSymbol uintptr
+var _sKDocumentCreateWithURL func(inURL corefoundation.CFURLRef) SKDocumentRef
 var _sKDocumentCreateWithURLErr error
 
 // TrySKDocumentCreateWithURL is like [SKDocumentCreateWithURL] but returns an error
 // instead of panicking if SKDocumentCreateWithURL is unavailable at run time.
 func TrySKDocumentCreateWithURL(inURL corefoundation.CFURLRef) (SKDocumentRef, error) {
-	if _sKDocumentCreateWithURLSymbol == 0 {
+	if _sKDocumentCreateWithURL == nil {
 		return *new(SKDocumentRef), symbolCallError("SKDocumentCreateWithURL", "10.3", _sKDocumentCreateWithURLErr)
 	}
-	_r1 := appleffi.Call1(_sKDocumentCreateWithURLSymbol, uintptr(inURL))
-	return SKDocumentRef(_r1), nil
+	return _sKDocumentCreateWithURL(inURL), nil
 }
 
 // SKDocumentCreateWithURL creates a document URL object (of type SKDocument) from a CFURL object.
@@ -32318,17 +32728,16 @@ func SKDocumentCreateWithURL(inURL corefoundation.CFURLRef) SKDocumentRef {
 	return result
 }
 
-var _sKDocumentGetNameSymbol uintptr
+var _sKDocumentGetName func(inDocument SKDocumentRef) corefoundation.CFStringRef
 var _sKDocumentGetNameErr error
 
 // TrySKDocumentGetName is like [SKDocumentGetName] but returns an error
 // instead of panicking if SKDocumentGetName is unavailable at run time.
 func TrySKDocumentGetName(inDocument SKDocumentRef) (corefoundation.CFStringRef, error) {
-	if _sKDocumentGetNameSymbol == 0 {
+	if _sKDocumentGetName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SKDocumentGetName", "10.3", _sKDocumentGetNameErr)
 	}
-	_r1 := appleffi.Call1(_sKDocumentGetNameSymbol, uintptr(inDocument))
-	return corefoundation.CFStringRef(_r1), nil
+	return _sKDocumentGetName(inDocument), nil
 }
 
 // SKDocumentGetName gets the name of a document URL object (of type SKDocument).
@@ -32347,17 +32756,16 @@ func SKDocumentGetName(inDocument SKDocumentRef) corefoundation.CFStringRef {
 	return result
 }
 
-var _sKDocumentGetParentSymbol uintptr
+var _sKDocumentGetParent func(inDocument SKDocumentRef) SKDocumentRef
 var _sKDocumentGetParentErr error
 
 // TrySKDocumentGetParent is like [SKDocumentGetParent] but returns an error
 // instead of panicking if SKDocumentGetParent is unavailable at run time.
 func TrySKDocumentGetParent(inDocument SKDocumentRef) (SKDocumentRef, error) {
-	if _sKDocumentGetParentSymbol == 0 {
+	if _sKDocumentGetParent == nil {
 		return *new(SKDocumentRef), symbolCallError("SKDocumentGetParent", "10.3", _sKDocumentGetParentErr)
 	}
-	_r1 := appleffi.Call1(_sKDocumentGetParentSymbol, uintptr(inDocument))
-	return SKDocumentRef(_r1), nil
+	return _sKDocumentGetParent(inDocument), nil
 }
 
 // SKDocumentGetParent gets the parent of a document URL object (of type SKDocument).
@@ -32376,17 +32784,16 @@ func SKDocumentGetParent(inDocument SKDocumentRef) SKDocumentRef {
 	return result
 }
 
-var _sKDocumentGetSchemeNameSymbol uintptr
+var _sKDocumentGetSchemeName func(inDocument SKDocumentRef) corefoundation.CFStringRef
 var _sKDocumentGetSchemeNameErr error
 
 // TrySKDocumentGetSchemeName is like [SKDocumentGetSchemeName] but returns an error
 // instead of panicking if SKDocumentGetSchemeName is unavailable at run time.
 func TrySKDocumentGetSchemeName(inDocument SKDocumentRef) (corefoundation.CFStringRef, error) {
-	if _sKDocumentGetSchemeNameSymbol == 0 {
+	if _sKDocumentGetSchemeName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SKDocumentGetSchemeName", "10.3", _sKDocumentGetSchemeNameErr)
 	}
-	_r1 := appleffi.Call1(_sKDocumentGetSchemeNameSymbol, uintptr(inDocument))
-	return corefoundation.CFStringRef(_r1), nil
+	return _sKDocumentGetSchemeName(inDocument), nil
 }
 
 // SKDocumentGetSchemeName gets the scheme name for a document URL object (of type SKDocument).
@@ -32434,12 +32841,12 @@ func SKDocumentGetTypeID() uint {
 	return result
 }
 
-var _sKIndexAddDocument func(inIndex SKIndexRef, inDocument SKDocumentRef, inMIMETypeHint corefoundation.CFStringRef, inCanReplace unsafe.Pointer) bool
+var _sKIndexAddDocument func(inIndex SKIndexRef, inDocument SKDocumentRef, inMIMETypeHint corefoundation.CFStringRef, inCanReplace bool) bool
 var _sKIndexAddDocumentErr error
 
 // TrySKIndexAddDocument is like [SKIndexAddDocument] but returns an error
 // instead of panicking if SKIndexAddDocument is unavailable at run time.
-func TrySKIndexAddDocument(inIndex SKIndexRef, inDocument SKDocumentRef, inMIMETypeHint corefoundation.CFStringRef, inCanReplace unsafe.Pointer) (bool, error) {
+func TrySKIndexAddDocument(inIndex SKIndexRef, inDocument SKDocumentRef, inMIMETypeHint corefoundation.CFStringRef, inCanReplace bool) (bool, error) {
 	if _sKIndexAddDocument == nil {
 		return false, symbolCallError("SKIndexAddDocument", "10.3", _sKIndexAddDocumentErr)
 	}
@@ -32454,7 +32861,7 @@ func TrySKIndexAddDocument(inIndex SKIndexRef, inDocument SKDocumentRef, inMIMET
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444897-skindexadddocument
-func SKIndexAddDocument(inIndex SKIndexRef, inDocument SKDocumentRef, inMIMETypeHint corefoundation.CFStringRef, inCanReplace unsafe.Pointer) bool {
+func SKIndexAddDocument(inIndex SKIndexRef, inDocument SKDocumentRef, inMIMETypeHint corefoundation.CFStringRef, inCanReplace bool) bool {
 	result, callErr := TrySKIndexAddDocument(inIndex, inDocument, inMIMETypeHint, inCanReplace)
 	if callErr != nil {
 		panic(callErr)
@@ -32462,12 +32869,12 @@ func SKIndexAddDocument(inIndex SKIndexRef, inDocument SKDocumentRef, inMIMEType
 	return result
 }
 
-var _sKIndexAddDocumentWithText func(inIndex SKIndexRef, inDocument SKDocumentRef, inDocumentText corefoundation.CFStringRef, inCanReplace unsafe.Pointer) bool
+var _sKIndexAddDocumentWithText func(inIndex SKIndexRef, inDocument SKDocumentRef, inDocumentText corefoundation.CFStringRef, inCanReplace bool) bool
 var _sKIndexAddDocumentWithTextErr error
 
 // TrySKIndexAddDocumentWithText is like [SKIndexAddDocumentWithText] but returns an error
 // instead of panicking if SKIndexAddDocumentWithText is unavailable at run time.
-func TrySKIndexAddDocumentWithText(inIndex SKIndexRef, inDocument SKDocumentRef, inDocumentText corefoundation.CFStringRef, inCanReplace unsafe.Pointer) (bool, error) {
+func TrySKIndexAddDocumentWithText(inIndex SKIndexRef, inDocument SKDocumentRef, inDocumentText corefoundation.CFStringRef, inCanReplace bool) (bool, error) {
 	if _sKIndexAddDocumentWithText == nil {
 		return false, symbolCallError("SKIndexAddDocumentWithText", "10.3", _sKIndexAddDocumentWithTextErr)
 	}
@@ -32482,7 +32889,7 @@ func TrySKIndexAddDocumentWithText(inIndex SKIndexRef, inDocument SKDocumentRef,
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/coreservices/1444518-skindexadddocumentwithtext
-func SKIndexAddDocumentWithText(inIndex SKIndexRef, inDocument SKDocumentRef, inDocumentText corefoundation.CFStringRef, inCanReplace unsafe.Pointer) bool {
+func SKIndexAddDocumentWithText(inIndex SKIndexRef, inDocument SKDocumentRef, inDocumentText corefoundation.CFStringRef, inCanReplace bool) bool {
 	result, callErr := TrySKIndexAddDocumentWithText(inIndex, inDocument, inDocumentText, inCanReplace)
 	if callErr != nil {
 		panic(callErr)
@@ -32490,16 +32897,16 @@ func SKIndexAddDocumentWithText(inIndex SKIndexRef, inDocument SKDocumentRef, in
 	return result
 }
 
-var _sKIndexClose func(inIndex SKIndexRef)
+var _sKIndexCloseSymbol uintptr
 var _sKIndexCloseErr error
 
 // TrySKIndexClose is like [SKIndexClose] but returns an error
 // instead of panicking if SKIndexClose is unavailable at run time.
 func TrySKIndexClose(inIndex SKIndexRef) error {
-	if _sKIndexClose == nil {
+	if _sKIndexCloseSymbol == 0 {
 		return symbolCallError("SKIndexClose", "10.4", _sKIndexCloseErr)
 	}
-	_sKIndexClose(inIndex)
+	appleffi.Call1(_sKIndexCloseSymbol, uintptr(inIndex))
 	return nil
 }
 
@@ -32517,16 +32924,17 @@ func SKIndexClose(inIndex SKIndexRef) {
 	}
 }
 
-var _sKIndexCompact func(inIndex SKIndexRef) bool
+var _sKIndexCompactSymbol uintptr
 var _sKIndexCompactErr error
 
 // TrySKIndexCompact is like [SKIndexCompact] but returns an error
 // instead of panicking if SKIndexCompact is unavailable at run time.
 func TrySKIndexCompact(inIndex SKIndexRef) (bool, error) {
-	if _sKIndexCompact == nil {
+	if _sKIndexCompactSymbol == 0 {
 		return false, symbolCallError("SKIndexCompact", "10.3", _sKIndexCompactErr)
 	}
-	return _sKIndexCompact(inIndex), nil
+	_r1 := appleffi.Call1(_sKIndexCompactSymbol, uintptr(inIndex))
+	return byte(_r1) != 0, nil
 }
 
 // SKIndexCompact invokes all pending updates associated with an index, compacts the index if compaction is needed, and commits all changes to backing store.
@@ -32573,16 +32981,17 @@ func SKIndexCopyDocumentForDocumentID(inIndex SKIndexRef, inDocumentID SKDocumen
 	return result
 }
 
-var _sKIndexCopyDocumentIDArrayForTermID func(inIndex SKIndexRef, inTermID int) corefoundation.CFArrayRef
+var _sKIndexCopyDocumentIDArrayForTermIDSymbol uintptr
 var _sKIndexCopyDocumentIDArrayForTermIDErr error
 
 // TrySKIndexCopyDocumentIDArrayForTermID is like [SKIndexCopyDocumentIDArrayForTermID] but returns an error
 // instead of panicking if SKIndexCopyDocumentIDArrayForTermID is unavailable at run time.
 func TrySKIndexCopyDocumentIDArrayForTermID(inIndex SKIndexRef, inTermID int) (corefoundation.CFArrayRef, error) {
-	if _sKIndexCopyDocumentIDArrayForTermID == nil {
+	if _sKIndexCopyDocumentIDArrayForTermIDSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SKIndexCopyDocumentIDArrayForTermID", "10.3", _sKIndexCopyDocumentIDArrayForTermIDErr)
 	}
-	return _sKIndexCopyDocumentIDArrayForTermID(inIndex, inTermID), nil
+	_r1 := appleffi.Call2(_sKIndexCopyDocumentIDArrayForTermIDSymbol, uintptr(inIndex), uintptr(inTermID))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // SKIndexCopyDocumentIDArrayForTermID obtains document IDs for documents that contain a given term.
@@ -32629,16 +33038,16 @@ func SKIndexCopyDocumentProperties(inIndex SKIndexRef, inDocument SKDocumentRef)
 	return result
 }
 
-var _sKIndexCopyDocumentRefsForDocumentIDs func(inIndex SKIndexRef, inCount int, inDocumentIDsArray *SKDocumentID, outDocumentRefsArray *SKDocumentRef)
+var _sKIndexCopyDocumentRefsForDocumentIDsSymbol uintptr
 var _sKIndexCopyDocumentRefsForDocumentIDsErr error
 
 // TrySKIndexCopyDocumentRefsForDocumentIDs is like [SKIndexCopyDocumentRefsForDocumentIDs] but returns an error
 // instead of panicking if SKIndexCopyDocumentRefsForDocumentIDs is unavailable at run time.
 func TrySKIndexCopyDocumentRefsForDocumentIDs(inIndex SKIndexRef, inCount int, inDocumentIDsArray *SKDocumentID, outDocumentRefsArray *SKDocumentRef) error {
-	if _sKIndexCopyDocumentRefsForDocumentIDs == nil {
+	if _sKIndexCopyDocumentRefsForDocumentIDsSymbol == 0 {
 		return symbolCallError("SKIndexCopyDocumentRefsForDocumentIDs", "10.4", _sKIndexCopyDocumentRefsForDocumentIDsErr)
 	}
-	_sKIndexCopyDocumentRefsForDocumentIDs(inIndex, inCount, inDocumentIDsArray, outDocumentRefsArray)
+	appleffi.Call4(_sKIndexCopyDocumentRefsForDocumentIDsSymbol, uintptr(inIndex), uintptr(inCount), uintptr(unsafe.Pointer(inDocumentIDsArray)), uintptr(unsafe.Pointer(outDocumentRefsArray)))
 	return nil
 }
 
@@ -32656,16 +33065,16 @@ func SKIndexCopyDocumentRefsForDocumentIDs(inIndex SKIndexRef, inCount int, inDo
 	}
 }
 
-var _sKIndexCopyDocumentURLsForDocumentIDs func(inIndex SKIndexRef, inCount int, inDocumentIDsArray *SKDocumentID, outDocumentURLsArray *corefoundation.CFURLRef)
+var _sKIndexCopyDocumentURLsForDocumentIDsSymbol uintptr
 var _sKIndexCopyDocumentURLsForDocumentIDsErr error
 
 // TrySKIndexCopyDocumentURLsForDocumentIDs is like [SKIndexCopyDocumentURLsForDocumentIDs] but returns an error
 // instead of panicking if SKIndexCopyDocumentURLsForDocumentIDs is unavailable at run time.
 func TrySKIndexCopyDocumentURLsForDocumentIDs(inIndex SKIndexRef, inCount int, inDocumentIDsArray *SKDocumentID, outDocumentURLsArray *corefoundation.CFURLRef) error {
-	if _sKIndexCopyDocumentURLsForDocumentIDs == nil {
+	if _sKIndexCopyDocumentURLsForDocumentIDsSymbol == 0 {
 		return symbolCallError("SKIndexCopyDocumentURLsForDocumentIDs", "10.4", _sKIndexCopyDocumentURLsForDocumentIDsErr)
 	}
-	_sKIndexCopyDocumentURLsForDocumentIDs(inIndex, inCount, inDocumentIDsArray, outDocumentURLsArray)
+	appleffi.Call4(_sKIndexCopyDocumentURLsForDocumentIDsSymbol, uintptr(inIndex), uintptr(inCount), uintptr(unsafe.Pointer(inDocumentIDsArray)), uintptr(unsafe.Pointer(outDocumentURLsArray)))
 	return nil
 }
 
@@ -32683,16 +33092,16 @@ func SKIndexCopyDocumentURLsForDocumentIDs(inIndex SKIndexRef, inCount int, inDo
 	}
 }
 
-var _sKIndexCopyInfoForDocumentIDs func(inIndex SKIndexRef, inCount int, inDocumentIDsArray *SKDocumentID, outNamesArray *corefoundation.CFStringRef, outParentIDsArray *SKDocumentID)
+var _sKIndexCopyInfoForDocumentIDsSymbol uintptr
 var _sKIndexCopyInfoForDocumentIDsErr error
 
 // TrySKIndexCopyInfoForDocumentIDs is like [SKIndexCopyInfoForDocumentIDs] but returns an error
 // instead of panicking if SKIndexCopyInfoForDocumentIDs is unavailable at run time.
 func TrySKIndexCopyInfoForDocumentIDs(inIndex SKIndexRef, inCount int, inDocumentIDsArray *SKDocumentID, outNamesArray *corefoundation.CFStringRef, outParentIDsArray *SKDocumentID) error {
-	if _sKIndexCopyInfoForDocumentIDs == nil {
+	if _sKIndexCopyInfoForDocumentIDsSymbol == 0 {
 		return symbolCallError("SKIndexCopyInfoForDocumentIDs", "10.4", _sKIndexCopyInfoForDocumentIDsErr)
 	}
-	_sKIndexCopyInfoForDocumentIDs(inIndex, inCount, inDocumentIDsArray, outNamesArray, outParentIDsArray)
+	appleffi.Call5(_sKIndexCopyInfoForDocumentIDsSymbol, uintptr(inIndex), uintptr(inCount), uintptr(unsafe.Pointer(inDocumentIDsArray)), uintptr(unsafe.Pointer(outNamesArray)), uintptr(unsafe.Pointer(outParentIDsArray)))
 	return nil
 }
 
@@ -32710,16 +33119,17 @@ func SKIndexCopyInfoForDocumentIDs(inIndex SKIndexRef, inCount int, inDocumentID
 	}
 }
 
-var _sKIndexCopyTermIDArrayForDocumentID func(inIndex SKIndexRef, inDocumentID SKDocumentID) corefoundation.CFArrayRef
+var _sKIndexCopyTermIDArrayForDocumentIDSymbol uintptr
 var _sKIndexCopyTermIDArrayForDocumentIDErr error
 
 // TrySKIndexCopyTermIDArrayForDocumentID is like [SKIndexCopyTermIDArrayForDocumentID] but returns an error
 // instead of panicking if SKIndexCopyTermIDArrayForDocumentID is unavailable at run time.
 func TrySKIndexCopyTermIDArrayForDocumentID(inIndex SKIndexRef, inDocumentID SKDocumentID) (corefoundation.CFArrayRef, error) {
-	if _sKIndexCopyTermIDArrayForDocumentID == nil {
+	if _sKIndexCopyTermIDArrayForDocumentIDSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SKIndexCopyTermIDArrayForDocumentID", "10.3", _sKIndexCopyTermIDArrayForDocumentIDErr)
 	}
-	return _sKIndexCopyTermIDArrayForDocumentID(inIndex, inDocumentID), nil
+	_r1 := appleffi.Call2(_sKIndexCopyTermIDArrayForDocumentIDSymbol, uintptr(inIndex), uintptr(inDocumentID))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // SKIndexCopyTermIDArrayForDocumentID obtains the IDs for the terms of an indexed document.
@@ -32738,16 +33148,17 @@ func SKIndexCopyTermIDArrayForDocumentID(inIndex SKIndexRef, inDocumentID SKDocu
 	return result
 }
 
-var _sKIndexCopyTermStringForTermID func(inIndex SKIndexRef, inTermID int) corefoundation.CFStringRef
+var _sKIndexCopyTermStringForTermIDSymbol uintptr
 var _sKIndexCopyTermStringForTermIDErr error
 
 // TrySKIndexCopyTermStringForTermID is like [SKIndexCopyTermStringForTermID] but returns an error
 // instead of panicking if SKIndexCopyTermStringForTermID is unavailable at run time.
 func TrySKIndexCopyTermStringForTermID(inIndex SKIndexRef, inTermID int) (corefoundation.CFStringRef, error) {
-	if _sKIndexCopyTermStringForTermID == nil {
+	if _sKIndexCopyTermStringForTermIDSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("SKIndexCopyTermStringForTermID", "10.3", _sKIndexCopyTermStringForTermIDErr)
 	}
-	return _sKIndexCopyTermStringForTermID(inIndex, inTermID), nil
+	_r1 := appleffi.Call2(_sKIndexCopyTermStringForTermIDSymbol, uintptr(inIndex), uintptr(inTermID))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // SKIndexCopyTermStringForTermID obtains a term, specified by ID, from an index.
@@ -32766,16 +33177,17 @@ func SKIndexCopyTermStringForTermID(inIndex SKIndexRef, inTermID int) corefounda
 	return result
 }
 
-var _sKIndexCreateWithMutableData func(inData corefoundation.CFMutableDataRef, inIndexName corefoundation.CFStringRef, inIndexType SKIndexType, inAnalysisProperties corefoundation.CFDictionaryRef) SKIndexRef
+var _sKIndexCreateWithMutableDataSymbol uintptr
 var _sKIndexCreateWithMutableDataErr error
 
 // TrySKIndexCreateWithMutableData is like [SKIndexCreateWithMutableData] but returns an error
 // instead of panicking if SKIndexCreateWithMutableData is unavailable at run time.
 func TrySKIndexCreateWithMutableData(inData corefoundation.CFMutableDataRef, inIndexName corefoundation.CFStringRef, inIndexType SKIndexType, inAnalysisProperties corefoundation.CFDictionaryRef) (SKIndexRef, error) {
-	if _sKIndexCreateWithMutableData == nil {
+	if _sKIndexCreateWithMutableDataSymbol == 0 {
 		return *new(SKIndexRef), symbolCallError("SKIndexCreateWithMutableData", "10.3", _sKIndexCreateWithMutableDataErr)
 	}
-	return _sKIndexCreateWithMutableData(inData, inIndexName, inIndexType, inAnalysisProperties), nil
+	_r1 := appleffi.Call4(_sKIndexCreateWithMutableDataSymbol, uintptr(inData), uintptr(inIndexName), uintptr(inIndexType), uintptr(inAnalysisProperties))
+	return SKIndexRef(_r1), nil
 }
 
 // SKIndexCreateWithMutableData creates a named index stored in a [CFMutableDataRef] object.
@@ -32794,16 +33206,17 @@ func SKIndexCreateWithMutableData(inData corefoundation.CFMutableDataRef, inInde
 	return result
 }
 
-var _sKIndexCreateWithURL func(inURL corefoundation.CFURLRef, inIndexName corefoundation.CFStringRef, inIndexType SKIndexType, inAnalysisProperties corefoundation.CFDictionaryRef) SKIndexRef
+var _sKIndexCreateWithURLSymbol uintptr
 var _sKIndexCreateWithURLErr error
 
 // TrySKIndexCreateWithURL is like [SKIndexCreateWithURL] but returns an error
 // instead of panicking if SKIndexCreateWithURL is unavailable at run time.
 func TrySKIndexCreateWithURL(inURL corefoundation.CFURLRef, inIndexName corefoundation.CFStringRef, inIndexType SKIndexType, inAnalysisProperties corefoundation.CFDictionaryRef) (SKIndexRef, error) {
-	if _sKIndexCreateWithURL == nil {
+	if _sKIndexCreateWithURLSymbol == 0 {
 		return *new(SKIndexRef), symbolCallError("SKIndexCreateWithURL", "10.3", _sKIndexCreateWithURLErr)
 	}
-	return _sKIndexCreateWithURL(inURL, inIndexName, inIndexType, inAnalysisProperties), nil
+	_r1 := appleffi.Call4(_sKIndexCreateWithURLSymbol, uintptr(inURL), uintptr(inIndexName), uintptr(inIndexType), uintptr(inAnalysisProperties))
+	return SKIndexRef(_r1), nil
 }
 
 // SKIndexCreateWithURL creates a named index in a file whose location is specified with a CFURL object.
@@ -32907,16 +33320,17 @@ func SKIndexDocumentIteratorGetTypeID() uint {
 	return result
 }
 
-var _sKIndexFlush func(inIndex SKIndexRef) bool
+var _sKIndexFlushSymbol uintptr
 var _sKIndexFlushErr error
 
 // TrySKIndexFlush is like [SKIndexFlush] but returns an error
 // instead of panicking if SKIndexFlush is unavailable at run time.
 func TrySKIndexFlush(inIndex SKIndexRef) (bool, error) {
-	if _sKIndexFlush == nil {
+	if _sKIndexFlushSymbol == 0 {
 		return false, symbolCallError("SKIndexFlush", "10.3", _sKIndexFlushErr)
 	}
-	return _sKIndexFlush(inIndex), nil
+	_r1 := appleffi.Call1(_sKIndexFlushSymbol, uintptr(inIndex))
+	return byte(_r1) != 0, nil
 }
 
 // SKIndexFlush invokes all pending updates associated with an index and commits them to backing store.
@@ -32935,16 +33349,17 @@ func SKIndexFlush(inIndex SKIndexRef) bool {
 	return result
 }
 
-var _sKIndexGetAnalysisProperties func(inIndex SKIndexRef) corefoundation.CFDictionaryRef
+var _sKIndexGetAnalysisPropertiesSymbol uintptr
 var _sKIndexGetAnalysisPropertiesErr error
 
 // TrySKIndexGetAnalysisProperties is like [SKIndexGetAnalysisProperties] but returns an error
 // instead of panicking if SKIndexGetAnalysisProperties is unavailable at run time.
 func TrySKIndexGetAnalysisProperties(inIndex SKIndexRef) (corefoundation.CFDictionaryRef, error) {
-	if _sKIndexGetAnalysisProperties == nil {
+	if _sKIndexGetAnalysisPropertiesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SKIndexGetAnalysisProperties", "10.3", _sKIndexGetAnalysisPropertiesErr)
 	}
-	return _sKIndexGetAnalysisProperties(inIndex), nil
+	_r1 := appleffi.Call1(_sKIndexGetAnalysisPropertiesSymbol, uintptr(inIndex))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // SKIndexGetAnalysisProperties gets the text analysis properties of an index.
@@ -32963,16 +33378,17 @@ func SKIndexGetAnalysisProperties(inIndex SKIndexRef) corefoundation.CFDictionar
 	return result
 }
 
-var _sKIndexGetDocumentCount func(inIndex SKIndexRef) int
+var _sKIndexGetDocumentCountSymbol uintptr
 var _sKIndexGetDocumentCountErr error
 
 // TrySKIndexGetDocumentCount is like [SKIndexGetDocumentCount] but returns an error
 // instead of panicking if SKIndexGetDocumentCount is unavailable at run time.
 func TrySKIndexGetDocumentCount(inIndex SKIndexRef) (int, error) {
-	if _sKIndexGetDocumentCount == nil {
+	if _sKIndexGetDocumentCountSymbol == 0 {
 		return 0, symbolCallError("SKIndexGetDocumentCount", "10.3", _sKIndexGetDocumentCountErr)
 	}
-	return _sKIndexGetDocumentCount(inIndex), nil
+	_r1 := appleffi.Call1(_sKIndexGetDocumentCountSymbol, uintptr(inIndex))
+	return int(_r1), nil
 }
 
 // SKIndexGetDocumentCount gets the total number of documents represented in an index.
@@ -33047,16 +33463,17 @@ func SKIndexGetDocumentState(inIndex SKIndexRef, inDocument SKDocumentRef) SKDoc
 	return result
 }
 
-var _sKIndexGetDocumentTermCount func(inIndex SKIndexRef, inDocumentID SKDocumentID) int
+var _sKIndexGetDocumentTermCountSymbol uintptr
 var _sKIndexGetDocumentTermCountErr error
 
 // TrySKIndexGetDocumentTermCount is like [SKIndexGetDocumentTermCount] but returns an error
 // instead of panicking if SKIndexGetDocumentTermCount is unavailable at run time.
 func TrySKIndexGetDocumentTermCount(inIndex SKIndexRef, inDocumentID SKDocumentID) (int, error) {
-	if _sKIndexGetDocumentTermCount == nil {
+	if _sKIndexGetDocumentTermCountSymbol == 0 {
 		return 0, symbolCallError("SKIndexGetDocumentTermCount", "10.3", _sKIndexGetDocumentTermCountErr)
 	}
-	return _sKIndexGetDocumentTermCount(inIndex, inDocumentID), nil
+	_r1 := appleffi.Call2(_sKIndexGetDocumentTermCountSymbol, uintptr(inIndex), uintptr(inDocumentID))
+	return int(_r1), nil
 }
 
 // SKIndexGetDocumentTermCount gets the number of terms for a document in an index.
@@ -33075,16 +33492,17 @@ func SKIndexGetDocumentTermCount(inIndex SKIndexRef, inDocumentID SKDocumentID) 
 	return result
 }
 
-var _sKIndexGetDocumentTermFrequency func(inIndex SKIndexRef, inDocumentID SKDocumentID, inTermID int) int
+var _sKIndexGetDocumentTermFrequencySymbol uintptr
 var _sKIndexGetDocumentTermFrequencyErr error
 
 // TrySKIndexGetDocumentTermFrequency is like [SKIndexGetDocumentTermFrequency] but returns an error
 // instead of panicking if SKIndexGetDocumentTermFrequency is unavailable at run time.
 func TrySKIndexGetDocumentTermFrequency(inIndex SKIndexRef, inDocumentID SKDocumentID, inTermID int) (int, error) {
-	if _sKIndexGetDocumentTermFrequency == nil {
+	if _sKIndexGetDocumentTermFrequencySymbol == 0 {
 		return 0, symbolCallError("SKIndexGetDocumentTermFrequency", "10.3", _sKIndexGetDocumentTermFrequencyErr)
 	}
-	return _sKIndexGetDocumentTermFrequency(inIndex, inDocumentID, inTermID), nil
+	_r1 := appleffi.Call3(_sKIndexGetDocumentTermFrequencySymbol, uintptr(inIndex), uintptr(inDocumentID), uintptr(inTermID))
+	return int(_r1), nil
 }
 
 // SKIndexGetDocumentTermFrequency gets the number of occurrences of a term in a document.
@@ -33103,16 +33521,17 @@ func SKIndexGetDocumentTermFrequency(inIndex SKIndexRef, inDocumentID SKDocument
 	return result
 }
 
-var _sKIndexGetIndexType func(inIndex SKIndexRef) SKIndexType
+var _sKIndexGetIndexTypeSymbol uintptr
 var _sKIndexGetIndexTypeErr error
 
 // TrySKIndexGetIndexType is like [SKIndexGetIndexType] but returns an error
 // instead of panicking if SKIndexGetIndexType is unavailable at run time.
 func TrySKIndexGetIndexType(inIndex SKIndexRef) (SKIndexType, error) {
-	if _sKIndexGetIndexType == nil {
+	if _sKIndexGetIndexTypeSymbol == 0 {
 		return *new(SKIndexType), symbolCallError("SKIndexGetIndexType", "10.3", _sKIndexGetIndexTypeErr)
 	}
-	return _sKIndexGetIndexType(inIndex), nil
+	_r1 := appleffi.Call1(_sKIndexGetIndexTypeSymbol, uintptr(inIndex))
+	return SKIndexType(_r1), nil
 }
 
 // SKIndexGetIndexType gets the category of an index.
@@ -33131,16 +33550,17 @@ func SKIndexGetIndexType(inIndex SKIndexRef) SKIndexType {
 	return result
 }
 
-var _sKIndexGetMaximumBytesBeforeFlush func(inIndex SKIndexRef) int
+var _sKIndexGetMaximumBytesBeforeFlushSymbol uintptr
 var _sKIndexGetMaximumBytesBeforeFlushErr error
 
 // TrySKIndexGetMaximumBytesBeforeFlush is like [SKIndexGetMaximumBytesBeforeFlush] but returns an error
 // instead of panicking if SKIndexGetMaximumBytesBeforeFlush is unavailable at run time.
 func TrySKIndexGetMaximumBytesBeforeFlush(inIndex SKIndexRef) (int, error) {
-	if _sKIndexGetMaximumBytesBeforeFlush == nil {
+	if _sKIndexGetMaximumBytesBeforeFlushSymbol == 0 {
 		return 0, symbolCallError("SKIndexGetMaximumBytesBeforeFlush", "10.3", _sKIndexGetMaximumBytesBeforeFlushErr)
 	}
-	return _sKIndexGetMaximumBytesBeforeFlush(inIndex), nil
+	_r1 := appleffi.Call1(_sKIndexGetMaximumBytesBeforeFlushSymbol, uintptr(inIndex))
+	return int(_r1), nil
 }
 
 // SKIndexGetMaximumBytesBeforeFlush not recommended.
@@ -33159,16 +33579,17 @@ func SKIndexGetMaximumBytesBeforeFlush(inIndex SKIndexRef) int {
 	return result
 }
 
-var _sKIndexGetMaximumDocumentID func(inIndex SKIndexRef) SKDocumentID
+var _sKIndexGetMaximumDocumentIDSymbol uintptr
 var _sKIndexGetMaximumDocumentIDErr error
 
 // TrySKIndexGetMaximumDocumentID is like [SKIndexGetMaximumDocumentID] but returns an error
 // instead of panicking if SKIndexGetMaximumDocumentID is unavailable at run time.
 func TrySKIndexGetMaximumDocumentID(inIndex SKIndexRef) (SKDocumentID, error) {
-	if _sKIndexGetMaximumDocumentID == nil {
+	if _sKIndexGetMaximumDocumentIDSymbol == 0 {
 		return *new(SKDocumentID), symbolCallError("SKIndexGetMaximumDocumentID", "10.3", _sKIndexGetMaximumDocumentIDErr)
 	}
-	return _sKIndexGetMaximumDocumentID(inIndex), nil
+	_r1 := appleffi.Call1(_sKIndexGetMaximumDocumentIDSymbol, uintptr(inIndex))
+	return SKDocumentID(_r1), nil
 }
 
 // SKIndexGetMaximumDocumentID gets the highest-numbered document ID in an index.
@@ -33187,16 +33608,17 @@ func SKIndexGetMaximumDocumentID(inIndex SKIndexRef) SKDocumentID {
 	return result
 }
 
-var _sKIndexGetMaximumTermID func(inIndex SKIndexRef) int
+var _sKIndexGetMaximumTermIDSymbol uintptr
 var _sKIndexGetMaximumTermIDErr error
 
 // TrySKIndexGetMaximumTermID is like [SKIndexGetMaximumTermID] but returns an error
 // instead of panicking if SKIndexGetMaximumTermID is unavailable at run time.
 func TrySKIndexGetMaximumTermID(inIndex SKIndexRef) (int, error) {
-	if _sKIndexGetMaximumTermID == nil {
+	if _sKIndexGetMaximumTermIDSymbol == 0 {
 		return 0, symbolCallError("SKIndexGetMaximumTermID", "10.3", _sKIndexGetMaximumTermIDErr)
 	}
-	return _sKIndexGetMaximumTermID(inIndex), nil
+	_r1 := appleffi.Call1(_sKIndexGetMaximumTermIDSymbol, uintptr(inIndex))
+	return int(_r1), nil
 }
 
 // SKIndexGetMaximumTermID gets the highest-numbered term ID in an index.
@@ -33215,16 +33637,17 @@ func SKIndexGetMaximumTermID(inIndex SKIndexRef) int {
 	return result
 }
 
-var _sKIndexGetTermDocumentCount func(inIndex SKIndexRef, inTermID int) int
+var _sKIndexGetTermDocumentCountSymbol uintptr
 var _sKIndexGetTermDocumentCountErr error
 
 // TrySKIndexGetTermDocumentCount is like [SKIndexGetTermDocumentCount] but returns an error
 // instead of panicking if SKIndexGetTermDocumentCount is unavailable at run time.
 func TrySKIndexGetTermDocumentCount(inIndex SKIndexRef, inTermID int) (int, error) {
-	if _sKIndexGetTermDocumentCount == nil {
+	if _sKIndexGetTermDocumentCountSymbol == 0 {
 		return 0, symbolCallError("SKIndexGetTermDocumentCount", "10.3", _sKIndexGetTermDocumentCountErr)
 	}
-	return _sKIndexGetTermDocumentCount(inIndex, inTermID), nil
+	_r1 := appleffi.Call2(_sKIndexGetTermDocumentCountSymbol, uintptr(inIndex), uintptr(inTermID))
+	return int(_r1), nil
 }
 
 // SKIndexGetTermDocumentCount gets the number of documents containing a given term represented in an index.
@@ -33243,16 +33666,17 @@ func SKIndexGetTermDocumentCount(inIndex SKIndexRef, inTermID int) int {
 	return result
 }
 
-var _sKIndexGetTermIDForTermString func(inIndex SKIndexRef, inTermString corefoundation.CFStringRef) int
+var _sKIndexGetTermIDForTermStringSymbol uintptr
 var _sKIndexGetTermIDForTermStringErr error
 
 // TrySKIndexGetTermIDForTermString is like [SKIndexGetTermIDForTermString] but returns an error
 // instead of panicking if SKIndexGetTermIDForTermString is unavailable at run time.
 func TrySKIndexGetTermIDForTermString(inIndex SKIndexRef, inTermString corefoundation.CFStringRef) (int, error) {
-	if _sKIndexGetTermIDForTermString == nil {
+	if _sKIndexGetTermIDForTermStringSymbol == 0 {
 		return 0, symbolCallError("SKIndexGetTermIDForTermString", "10.3", _sKIndexGetTermIDForTermStringErr)
 	}
-	return _sKIndexGetTermIDForTermString(inIndex, inTermString), nil
+	_r1 := appleffi.Call2(_sKIndexGetTermIDForTermStringSymbol, uintptr(inIndex), uintptr(inTermString))
+	return int(_r1), nil
 }
 
 // SKIndexGetTermIDForTermString gets the ID for a term in an index.
@@ -33328,16 +33752,17 @@ func SKIndexMoveDocument(inIndex SKIndexRef, inDocument SKDocumentRef, inNewPare
 	return result
 }
 
-var _sKIndexOpenWithData func(inData corefoundation.CFDataRef, inIndexName corefoundation.CFStringRef) SKIndexRef
+var _sKIndexOpenWithDataSymbol uintptr
 var _sKIndexOpenWithDataErr error
 
 // TrySKIndexOpenWithData is like [SKIndexOpenWithData] but returns an error
 // instead of panicking if SKIndexOpenWithData is unavailable at run time.
 func TrySKIndexOpenWithData(inData corefoundation.CFDataRef, inIndexName corefoundation.CFStringRef) (SKIndexRef, error) {
-	if _sKIndexOpenWithData == nil {
+	if _sKIndexOpenWithDataSymbol == 0 {
 		return *new(SKIndexRef), symbolCallError("SKIndexOpenWithData", "10.3", _sKIndexOpenWithDataErr)
 	}
-	return _sKIndexOpenWithData(inData, inIndexName), nil
+	_r1 := appleffi.Call2(_sKIndexOpenWithDataSymbol, uintptr(inData), uintptr(inIndexName))
+	return SKIndexRef(_r1), nil
 }
 
 // SKIndexOpenWithData opens an existing, named index for searching only.
@@ -33356,16 +33781,17 @@ func SKIndexOpenWithData(inData corefoundation.CFDataRef, inIndexName corefounda
 	return result
 }
 
-var _sKIndexOpenWithMutableData func(inData corefoundation.CFMutableDataRef, inIndexName corefoundation.CFStringRef) SKIndexRef
+var _sKIndexOpenWithMutableDataSymbol uintptr
 var _sKIndexOpenWithMutableDataErr error
 
 // TrySKIndexOpenWithMutableData is like [SKIndexOpenWithMutableData] but returns an error
 // instead of panicking if SKIndexOpenWithMutableData is unavailable at run time.
 func TrySKIndexOpenWithMutableData(inData corefoundation.CFMutableDataRef, inIndexName corefoundation.CFStringRef) (SKIndexRef, error) {
-	if _sKIndexOpenWithMutableData == nil {
+	if _sKIndexOpenWithMutableDataSymbol == 0 {
 		return *new(SKIndexRef), symbolCallError("SKIndexOpenWithMutableData", "10.3", _sKIndexOpenWithMutableDataErr)
 	}
-	return _sKIndexOpenWithMutableData(inData, inIndexName), nil
+	_r1 := appleffi.Call2(_sKIndexOpenWithMutableDataSymbol, uintptr(inData), uintptr(inIndexName))
+	return SKIndexRef(_r1), nil
 }
 
 // SKIndexOpenWithMutableData opens an existing, named index for searching and updating.
@@ -33384,16 +33810,17 @@ func SKIndexOpenWithMutableData(inData corefoundation.CFMutableDataRef, inIndexN
 	return result
 }
 
-var _sKIndexOpenWithURL func(inURL corefoundation.CFURLRef, inIndexName corefoundation.CFStringRef, inWriteAccess unsafe.Pointer) SKIndexRef
+var _sKIndexOpenWithURLSymbol uintptr
 var _sKIndexOpenWithURLErr error
 
 // TrySKIndexOpenWithURL is like [SKIndexOpenWithURL] but returns an error
 // instead of panicking if SKIndexOpenWithURL is unavailable at run time.
-func TrySKIndexOpenWithURL(inURL corefoundation.CFURLRef, inIndexName corefoundation.CFStringRef, inWriteAccess unsafe.Pointer) (SKIndexRef, error) {
-	if _sKIndexOpenWithURL == nil {
+func TrySKIndexOpenWithURL(inURL corefoundation.CFURLRef, inIndexName corefoundation.CFStringRef, inWriteAccess bool) (SKIndexRef, error) {
+	if _sKIndexOpenWithURLSymbol == 0 {
 		return *new(SKIndexRef), symbolCallError("SKIndexOpenWithURL", "10.3", _sKIndexOpenWithURLErr)
 	}
-	return _sKIndexOpenWithURL(inURL, inIndexName, inWriteAccess), nil
+	_r1 := appleffi.Call3(_sKIndexOpenWithURLSymbol, uintptr(inURL), uintptr(inIndexName), ffiBoolToUintptr(inWriteAccess))
+	return SKIndexRef(_r1), nil
 }
 
 // SKIndexOpenWithURL opens an existing, named index stored in a file whose location is specified with a CFURL object.
@@ -33404,7 +33831,7 @@ func TrySKIndexOpenWithURL(inURL corefoundation.CFURLRef, inIndexName corefounda
 // Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449017-skindexopenwithurl
-func SKIndexOpenWithURL(inURL corefoundation.CFURLRef, inIndexName corefoundation.CFStringRef, inWriteAccess unsafe.Pointer) SKIndexRef {
+func SKIndexOpenWithURL(inURL corefoundation.CFURLRef, inIndexName corefoundation.CFStringRef, inWriteAccess bool) SKIndexRef {
 	result, callErr := TrySKIndexOpenWithURL(inURL, inIndexName, inWriteAccess)
 	if callErr != nil {
 		panic(callErr)
@@ -33495,16 +33922,16 @@ func SKIndexSetDocumentProperties(inIndex SKIndexRef, inDocument SKDocumentRef, 
 	}
 }
 
-var _sKIndexSetMaximumBytesBeforeFlush func(inIndex SKIndexRef, inBytesForUpdate int)
+var _sKIndexSetMaximumBytesBeforeFlushSymbol uintptr
 var _sKIndexSetMaximumBytesBeforeFlushErr error
 
 // TrySKIndexSetMaximumBytesBeforeFlush is like [SKIndexSetMaximumBytesBeforeFlush] but returns an error
 // instead of panicking if SKIndexSetMaximumBytesBeforeFlush is unavailable at run time.
 func TrySKIndexSetMaximumBytesBeforeFlush(inIndex SKIndexRef, inBytesForUpdate int) error {
-	if _sKIndexSetMaximumBytesBeforeFlush == nil {
+	if _sKIndexSetMaximumBytesBeforeFlushSymbol == 0 {
 		return symbolCallError("SKIndexSetMaximumBytesBeforeFlush", "10.3", _sKIndexSetMaximumBytesBeforeFlushErr)
 	}
-	_sKIndexSetMaximumBytesBeforeFlush(inIndex, inBytesForUpdate)
+	appleffi.Call2(_sKIndexSetMaximumBytesBeforeFlushSymbol, uintptr(inIndex), uintptr(inBytesForUpdate))
 	return nil
 }
 
@@ -33549,16 +33976,16 @@ func SKLoadDefaultExtractorPlugIns() {
 	}
 }
 
-var _sKSearchCancel func(inSearch SKSearchRef)
+var _sKSearchCancelSymbol uintptr
 var _sKSearchCancelErr error
 
 // TrySKSearchCancel is like [SKSearchCancel] but returns an error
 // instead of panicking if SKSearchCancel is unavailable at run time.
 func TrySKSearchCancel(inSearch SKSearchRef) error {
-	if _sKSearchCancel == nil {
+	if _sKSearchCancelSymbol == 0 {
 		return symbolCallError("SKSearchCancel", "10.4", _sKSearchCancelErr)
 	}
-	_sKSearchCancel(inSearch)
+	appleffi.Call1(_sKSearchCancelSymbol, uintptr(inSearch))
 	return nil
 }
 
@@ -33576,16 +34003,17 @@ func SKSearchCancel(inSearch SKSearchRef) {
 	}
 }
 
-var _sKSearchCreate func(inIndex SKIndexRef, inQuery corefoundation.CFStringRef, inSearchOptions SKSearchOptions) SKSearchRef
+var _sKSearchCreateSymbol uintptr
 var _sKSearchCreateErr error
 
 // TrySKSearchCreate is like [SKSearchCreate] but returns an error
 // instead of panicking if SKSearchCreate is unavailable at run time.
 func TrySKSearchCreate(inIndex SKIndexRef, inQuery corefoundation.CFStringRef, inSearchOptions SKSearchOptions) (SKSearchRef, error) {
-	if _sKSearchCreate == nil {
+	if _sKSearchCreateSymbol == 0 {
 		return *new(SKSearchRef), symbolCallError("SKSearchCreate", "10.4", _sKSearchCreateErr)
 	}
-	return _sKSearchCreate(inIndex, inQuery, inSearchOptions), nil
+	_r1 := appleffi.Call3(_sKSearchCreateSymbol, uintptr(inIndex), uintptr(inQuery), uintptr(inSearchOptions))
+	return SKSearchRef(_r1), nil
 }
 
 // SKSearchCreate creates an asynchronous search object for querying an index, and initiates search.
@@ -33604,16 +34032,16 @@ func SKSearchCreate(inIndex SKIndexRef, inQuery corefoundation.CFStringRef, inSe
 	return result
 }
 
-var _sKSearchFindMatches func(inSearch SKSearchRef, inMaximumCount int, outDocumentIDsArray *SKDocumentID, outScoresArray unsafe.Pointer, maximumTime corefoundation.CFTimeInterval, outFoundCount *int) bool
+var _sKSearchFindMatches func(inSearch SKSearchRef, inMaximumCount int, outDocumentIDsArray *SKDocumentID, outScoresArray *float32, maximumTime corefoundation.CFTimeInterval, outFoundCount *int) bool
 var _sKSearchFindMatchesErr error
 
 // TrySKSearchFindMatches is like [SKSearchFindMatches] but returns an error
 // instead of panicking if SKSearchFindMatches is unavailable at run time.
-func TrySKSearchFindMatches(inSearch SKSearchRef, inMaximumCount int, outDocumentIDsArray *SKDocumentID, outScoresArray unsafe.Pointer, maximumTime corefoundation.CFTimeInterval, outFoundCount *int) (bool, error) {
+func TrySKSearchFindMatches(inSearch SKSearchRef, inMaximumCount int, outDocumentIDsArray *SKDocumentID, outScoresArray []float32, maximumTime corefoundation.CFTimeInterval, outFoundCount *int) (bool, error) {
 	if _sKSearchFindMatches == nil {
 		return false, symbolCallError("SKSearchFindMatches", "10.4", _sKSearchFindMatchesErr)
 	}
-	return _sKSearchFindMatches(inSearch, inMaximumCount, outDocumentIDsArray, outScoresArray, maximumTime, outFoundCount), nil
+	return _sKSearchFindMatches(inSearch, inMaximumCount, outDocumentIDsArray, unsafe.SliceData(outScoresArray), maximumTime, outFoundCount), nil
 }
 
 // SKSearchFindMatches extracts search result information from a search object.
@@ -33624,7 +34052,7 @@ func TrySKSearchFindMatches(inSearch SKSearchRef, inMaximumCount int, outDocumen
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448608-sksearchfindmatches
-func SKSearchFindMatches(inSearch SKSearchRef, inMaximumCount int, outDocumentIDsArray *SKDocumentID, outScoresArray unsafe.Pointer, maximumTime corefoundation.CFTimeInterval, outFoundCount *int) bool {
+func SKSearchFindMatches(inSearch SKSearchRef, inMaximumCount int, outDocumentIDsArray *SKDocumentID, outScoresArray []float32, maximumTime corefoundation.CFTimeInterval, outFoundCount *int) bool {
 	result, callErr := TrySKSearchFindMatches(inSearch, inMaximumCount, outDocumentIDsArray, outScoresArray, maximumTime, outFoundCount)
 	if callErr != nil {
 		panic(callErr)
@@ -33661,16 +34089,17 @@ func SKSearchGetTypeID() uint {
 	return result
 }
 
-var _sKSearchGroupCopyIndexes func(inSearchGroup SKSearchGroupRef) corefoundation.CFArrayRef
+var _sKSearchGroupCopyIndexesSymbol uintptr
 var _sKSearchGroupCopyIndexesErr error
 
 // TrySKSearchGroupCopyIndexes is like [SKSearchGroupCopyIndexes] but returns an error
 // instead of panicking if SKSearchGroupCopyIndexes is unavailable at run time.
 func TrySKSearchGroupCopyIndexes(inSearchGroup SKSearchGroupRef) (corefoundation.CFArrayRef, error) {
-	if _sKSearchGroupCopyIndexes == nil {
+	if _sKSearchGroupCopyIndexesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SKSearchGroupCopyIndexes", "10.3", _sKSearchGroupCopyIndexesErr)
 	}
-	return _sKSearchGroupCopyIndexes(inSearchGroup), nil
+	_r1 := appleffi.Call1(_sKSearchGroupCopyIndexesSymbol, uintptr(inSearchGroup))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // SKSearchGroupCopyIndexes obtains the indexes for a search group.
@@ -33691,16 +34120,17 @@ func SKSearchGroupCopyIndexes(inSearchGroup SKSearchGroupRef) corefoundation.CFA
 	return result
 }
 
-var _sKSearchGroupCreate func(inArrayOfInIndexes corefoundation.CFArrayRef) SKSearchGroupRef
+var _sKSearchGroupCreateSymbol uintptr
 var _sKSearchGroupCreateErr error
 
 // TrySKSearchGroupCreate is like [SKSearchGroupCreate] but returns an error
 // instead of panicking if SKSearchGroupCreate is unavailable at run time.
 func TrySKSearchGroupCreate(inArrayOfInIndexes corefoundation.CFArrayRef) (SKSearchGroupRef, error) {
-	if _sKSearchGroupCreate == nil {
+	if _sKSearchGroupCreateSymbol == 0 {
 		return *new(SKSearchGroupRef), symbolCallError("SKSearchGroupCreate", "10.3", _sKSearchGroupCreateErr)
 	}
-	return _sKSearchGroupCreate(inArrayOfInIndexes), nil
+	_r1 := appleffi.Call1(_sKSearchGroupCreateSymbol, uintptr(inArrayOfInIndexes))
+	return SKSearchGroupRef(_r1), nil
 }
 
 // SKSearchGroupCreate creates a search group as an array of references to indexes.
@@ -33752,16 +34182,17 @@ func SKSearchGroupGetTypeID() uint {
 	return result
 }
 
-var _sKSearchResultsCopyMatchingTerms func(inSearchResults SKSearchResultsRef, inItem int) corefoundation.CFArrayRef
+var _sKSearchResultsCopyMatchingTermsSymbol uintptr
 var _sKSearchResultsCopyMatchingTermsErr error
 
 // TrySKSearchResultsCopyMatchingTerms is like [SKSearchResultsCopyMatchingTerms] but returns an error
 // instead of panicking if SKSearchResultsCopyMatchingTerms is unavailable at run time.
 func TrySKSearchResultsCopyMatchingTerms(inSearchResults SKSearchResultsRef, inItem int) (corefoundation.CFArrayRef, error) {
-	if _sKSearchResultsCopyMatchingTerms == nil {
+	if _sKSearchResultsCopyMatchingTermsSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SKSearchResultsCopyMatchingTerms", "10.3", _sKSearchResultsCopyMatchingTermsErr)
 	}
-	return _sKSearchResultsCopyMatchingTerms(inSearchResults, inItem), nil
+	_r1 := appleffi.Call2(_sKSearchResultsCopyMatchingTermsSymbol, uintptr(inSearchResults), uintptr(inItem))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // SKSearchResultsCopyMatchingTerms obtains the terms in a document that match a query.
@@ -33842,16 +34273,17 @@ func SKSearchResultsCreateWithQuery(inSearchGroup SKSearchGroupRef, inQuery core
 	return result
 }
 
-var _sKSearchResultsGetCount func(inSearchResults SKSearchResultsRef) int
+var _sKSearchResultsGetCountSymbol uintptr
 var _sKSearchResultsGetCountErr error
 
 // TrySKSearchResultsGetCount is like [SKSearchResultsGetCount] but returns an error
 // instead of panicking if SKSearchResultsGetCount is unavailable at run time.
 func TrySKSearchResultsGetCount(inSearchResults SKSearchResultsRef) (int, error) {
-	if _sKSearchResultsGetCount == nil {
+	if _sKSearchResultsGetCountSymbol == 0 {
 		return 0, symbolCallError("SKSearchResultsGetCount", "10.3", _sKSearchResultsGetCountErr)
 	}
-	return _sKSearchResultsGetCount(inSearchResults), nil
+	_r1 := appleffi.Call1(_sKSearchResultsGetCountSymbol, uintptr(inSearchResults))
+	return int(_r1), nil
 }
 
 // SKSearchResultsGetCount gets the total number of found items in a search.
@@ -33933,16 +34365,17 @@ func SKSearchResultsGetTypeID() uint {
 	return result
 }
 
-var _sKSummaryCopyParagraphAtIndex func(summary SKSummaryRef, i int) corefoundation.CFStringRef
+var _sKSummaryCopyParagraphAtIndexSymbol uintptr
 var _sKSummaryCopyParagraphAtIndexErr error
 
 // TrySKSummaryCopyParagraphAtIndex is like [SKSummaryCopyParagraphAtIndex] but returns an error
 // instead of panicking if SKSummaryCopyParagraphAtIndex is unavailable at run time.
 func TrySKSummaryCopyParagraphAtIndex(summary SKSummaryRef, i int) (corefoundation.CFStringRef, error) {
-	if _sKSummaryCopyParagraphAtIndex == nil {
+	if _sKSummaryCopyParagraphAtIndexSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("SKSummaryCopyParagraphAtIndex", "10.4", _sKSummaryCopyParagraphAtIndexErr)
 	}
-	return _sKSummaryCopyParagraphAtIndex(summary, i), nil
+	_r1 := appleffi.Call2(_sKSummaryCopyParagraphAtIndexSymbol, uintptr(summary), uintptr(i))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // SKSummaryCopyParagraphAtIndex gets a specified paragraph from the text in a summarization object.
@@ -33961,16 +34394,17 @@ func SKSummaryCopyParagraphAtIndex(summary SKSummaryRef, i int) corefoundation.C
 	return result
 }
 
-var _sKSummaryCopyParagraphSummaryString func(summary SKSummaryRef, numParagraphs int) corefoundation.CFStringRef
+var _sKSummaryCopyParagraphSummaryStringSymbol uintptr
 var _sKSummaryCopyParagraphSummaryStringErr error
 
 // TrySKSummaryCopyParagraphSummaryString is like [SKSummaryCopyParagraphSummaryString] but returns an error
 // instead of panicking if SKSummaryCopyParagraphSummaryString is unavailable at run time.
 func TrySKSummaryCopyParagraphSummaryString(summary SKSummaryRef, numParagraphs int) (corefoundation.CFStringRef, error) {
-	if _sKSummaryCopyParagraphSummaryString == nil {
+	if _sKSummaryCopyParagraphSummaryStringSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("SKSummaryCopyParagraphSummaryString", "10.4", _sKSummaryCopyParagraphSummaryStringErr)
 	}
-	return _sKSummaryCopyParagraphSummaryString(summary, numParagraphs), nil
+	_r1 := appleffi.Call2(_sKSummaryCopyParagraphSummaryStringSymbol, uintptr(summary), uintptr(numParagraphs))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // SKSummaryCopyParagraphSummaryString gets a text string consisting of a summary with, at most, the requested number of paragraphs.
@@ -33989,16 +34423,17 @@ func SKSummaryCopyParagraphSummaryString(summary SKSummaryRef, numParagraphs int
 	return result
 }
 
-var _sKSummaryCopySentenceAtIndex func(summary SKSummaryRef, i int) corefoundation.CFStringRef
+var _sKSummaryCopySentenceAtIndexSymbol uintptr
 var _sKSummaryCopySentenceAtIndexErr error
 
 // TrySKSummaryCopySentenceAtIndex is like [SKSummaryCopySentenceAtIndex] but returns an error
 // instead of panicking if SKSummaryCopySentenceAtIndex is unavailable at run time.
 func TrySKSummaryCopySentenceAtIndex(summary SKSummaryRef, i int) (corefoundation.CFStringRef, error) {
-	if _sKSummaryCopySentenceAtIndex == nil {
+	if _sKSummaryCopySentenceAtIndexSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("SKSummaryCopySentenceAtIndex", "10.4", _sKSummaryCopySentenceAtIndexErr)
 	}
-	return _sKSummaryCopySentenceAtIndex(summary, i), nil
+	_r1 := appleffi.Call2(_sKSummaryCopySentenceAtIndexSymbol, uintptr(summary), uintptr(i))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // SKSummaryCopySentenceAtIndex gets a specified sentence from the text in a summarization object.
@@ -34017,16 +34452,17 @@ func SKSummaryCopySentenceAtIndex(summary SKSummaryRef, i int) corefoundation.CF
 	return result
 }
 
-var _sKSummaryCopySentenceSummaryString func(summary SKSummaryRef, numSentences int) corefoundation.CFStringRef
+var _sKSummaryCopySentenceSummaryStringSymbol uintptr
 var _sKSummaryCopySentenceSummaryStringErr error
 
 // TrySKSummaryCopySentenceSummaryString is like [SKSummaryCopySentenceSummaryString] but returns an error
 // instead of panicking if SKSummaryCopySentenceSummaryString is unavailable at run time.
 func TrySKSummaryCopySentenceSummaryString(summary SKSummaryRef, numSentences int) (corefoundation.CFStringRef, error) {
-	if _sKSummaryCopySentenceSummaryString == nil {
+	if _sKSummaryCopySentenceSummaryStringSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("SKSummaryCopySentenceSummaryString", "10.4", _sKSummaryCopySentenceSummaryStringErr)
 	}
-	return _sKSummaryCopySentenceSummaryString(summary, numSentences), nil
+	_r1 := appleffi.Call2(_sKSummaryCopySentenceSummaryStringSymbol, uintptr(summary), uintptr(numSentences))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // SKSummaryCopySentenceSummaryString gets a text string consisting of a summary with, at most, the requested number of sentences.
@@ -34045,16 +34481,17 @@ func SKSummaryCopySentenceSummaryString(summary SKSummaryRef, numSentences int) 
 	return result
 }
 
-var _sKSummaryCreateWithString func(inString corefoundation.CFStringRef) SKSummaryRef
+var _sKSummaryCreateWithStringSymbol uintptr
 var _sKSummaryCreateWithStringErr error
 
 // TrySKSummaryCreateWithString is like [SKSummaryCreateWithString] but returns an error
 // instead of panicking if SKSummaryCreateWithString is unavailable at run time.
 func TrySKSummaryCreateWithString(inString corefoundation.CFStringRef) (SKSummaryRef, error) {
-	if _sKSummaryCreateWithString == nil {
+	if _sKSummaryCreateWithStringSymbol == 0 {
 		return *new(SKSummaryRef), symbolCallError("SKSummaryCreateWithString", "10.4", _sKSummaryCreateWithStringErr)
 	}
-	return _sKSummaryCreateWithString(inString), nil
+	_r1 := appleffi.Call1(_sKSummaryCreateWithStringSymbol, uintptr(inString))
+	return SKSummaryRef(_r1), nil
 }
 
 // SKSummaryCreateWithString creates a summary object based on a text string.
@@ -34073,16 +34510,17 @@ func SKSummaryCreateWithString(inString corefoundation.CFStringRef) SKSummaryRef
 	return result
 }
 
-var _sKSummaryGetParagraphCount func(summary SKSummaryRef) int
+var _sKSummaryGetParagraphCountSymbol uintptr
 var _sKSummaryGetParagraphCountErr error
 
 // TrySKSummaryGetParagraphCount is like [SKSummaryGetParagraphCount] but returns an error
 // instead of panicking if SKSummaryGetParagraphCount is unavailable at run time.
 func TrySKSummaryGetParagraphCount(summary SKSummaryRef) (int, error) {
-	if _sKSummaryGetParagraphCount == nil {
+	if _sKSummaryGetParagraphCountSymbol == 0 {
 		return 0, symbolCallError("SKSummaryGetParagraphCount", "10.4", _sKSummaryGetParagraphCountErr)
 	}
-	return _sKSummaryGetParagraphCount(summary), nil
+	_r1 := appleffi.Call1(_sKSummaryGetParagraphCountSymbol, uintptr(summary))
+	return int(_r1), nil
 }
 
 // SKSummaryGetParagraphCount gets the number of paragraphs in a summarization object.
@@ -34101,16 +34539,17 @@ func SKSummaryGetParagraphCount(summary SKSummaryRef) int {
 	return result
 }
 
-var _sKSummaryGetParagraphSummaryInfo func(summary SKSummaryRef, numParagraphsInSummary int, outRankOrderOfParagraphs *int, outParagraphIndexOfParagraphs *int) int
+var _sKSummaryGetParagraphSummaryInfoSymbol uintptr
 var _sKSummaryGetParagraphSummaryInfoErr error
 
 // TrySKSummaryGetParagraphSummaryInfo is like [SKSummaryGetParagraphSummaryInfo] but returns an error
 // instead of panicking if SKSummaryGetParagraphSummaryInfo is unavailable at run time.
 func TrySKSummaryGetParagraphSummaryInfo(summary SKSummaryRef, numParagraphsInSummary int, outRankOrderOfParagraphs *int, outParagraphIndexOfParagraphs *int) (int, error) {
-	if _sKSummaryGetParagraphSummaryInfo == nil {
+	if _sKSummaryGetParagraphSummaryInfoSymbol == 0 {
 		return 0, symbolCallError("SKSummaryGetParagraphSummaryInfo", "10.4", _sKSummaryGetParagraphSummaryInfoErr)
 	}
-	return _sKSummaryGetParagraphSummaryInfo(summary, numParagraphsInSummary, outRankOrderOfParagraphs, outParagraphIndexOfParagraphs), nil
+	_r1 := appleffi.Call4(_sKSummaryGetParagraphSummaryInfoSymbol, uintptr(summary), uintptr(numParagraphsInSummary), uintptr(unsafe.Pointer(outRankOrderOfParagraphs)), uintptr(unsafe.Pointer(outParagraphIndexOfParagraphs)))
+	return int(_r1), nil
 }
 
 // SKSummaryGetParagraphSummaryInfo gets detailed information about a body of text for constructing a custom paragraph-based summary string.
@@ -34129,16 +34568,17 @@ func SKSummaryGetParagraphSummaryInfo(summary SKSummaryRef, numParagraphsInSumma
 	return result
 }
 
-var _sKSummaryGetSentenceCount func(summary SKSummaryRef) int
+var _sKSummaryGetSentenceCountSymbol uintptr
 var _sKSummaryGetSentenceCountErr error
 
 // TrySKSummaryGetSentenceCount is like [SKSummaryGetSentenceCount] but returns an error
 // instead of panicking if SKSummaryGetSentenceCount is unavailable at run time.
 func TrySKSummaryGetSentenceCount(summary SKSummaryRef) (int, error) {
-	if _sKSummaryGetSentenceCount == nil {
+	if _sKSummaryGetSentenceCountSymbol == 0 {
 		return 0, symbolCallError("SKSummaryGetSentenceCount", "10.4", _sKSummaryGetSentenceCountErr)
 	}
-	return _sKSummaryGetSentenceCount(summary), nil
+	_r1 := appleffi.Call1(_sKSummaryGetSentenceCountSymbol, uintptr(summary))
+	return int(_r1), nil
 }
 
 // SKSummaryGetSentenceCount gets the number of sentences in a summarization object.
@@ -34157,16 +34597,17 @@ func SKSummaryGetSentenceCount(summary SKSummaryRef) int {
 	return result
 }
 
-var _sKSummaryGetSentenceSummaryInfo func(summary SKSummaryRef, numSentencesInSummary int, outRankOrderOfSentences *int, outSentenceIndexOfSentences *int, outParagraphIndexOfSentences *int) int
+var _sKSummaryGetSentenceSummaryInfoSymbol uintptr
 var _sKSummaryGetSentenceSummaryInfoErr error
 
 // TrySKSummaryGetSentenceSummaryInfo is like [SKSummaryGetSentenceSummaryInfo] but returns an error
 // instead of panicking if SKSummaryGetSentenceSummaryInfo is unavailable at run time.
 func TrySKSummaryGetSentenceSummaryInfo(summary SKSummaryRef, numSentencesInSummary int, outRankOrderOfSentences *int, outSentenceIndexOfSentences *int, outParagraphIndexOfSentences *int) (int, error) {
-	if _sKSummaryGetSentenceSummaryInfo == nil {
+	if _sKSummaryGetSentenceSummaryInfoSymbol == 0 {
 		return 0, symbolCallError("SKSummaryGetSentenceSummaryInfo", "10.4", _sKSummaryGetSentenceSummaryInfoErr)
 	}
-	return _sKSummaryGetSentenceSummaryInfo(summary, numSentencesInSummary, outRankOrderOfSentences, outSentenceIndexOfSentences, outParagraphIndexOfSentences), nil
+	_r1 := appleffi.Call5(_sKSummaryGetSentenceSummaryInfoSymbol, uintptr(summary), uintptr(numSentencesInSummary), uintptr(unsafe.Pointer(outRankOrderOfSentences)), uintptr(unsafe.Pointer(outSentenceIndexOfSentences)), uintptr(unsafe.Pointer(outParagraphIndexOfSentences)))
+	return int(_r1), nil
 }
 
 // SKSummaryGetSentenceSummaryInfo gets detailed information about a body of text for constructing a custom sentence-based summary string.
@@ -34214,16 +34655,16 @@ func SKSummaryGetTypeID() uint {
 	return result
 }
 
-var _setAliasUserType func(alias AliasHandle, userType uint32)
+var _setAliasUserTypeSymbol uintptr
 var _setAliasUserTypeErr error
 
 // TrySetAliasUserType is like [SetAliasUserType] but returns an error
 // instead of panicking if SetAliasUserType is unavailable at run time.
 func TrySetAliasUserType(alias AliasHandle, userType uint32) error {
-	if _setAliasUserType == nil {
+	if _setAliasUserTypeSymbol == 0 {
 		return symbolCallError("SetAliasUserType", "10.4", _setAliasUserTypeErr)
 	}
-	_setAliasUserType(alias, userType)
+	appleffi.Call2(_setAliasUserTypeSymbol, uintptr(unsafe.Pointer(alias)), uintptr(userType))
 	return nil
 }
 
@@ -34243,16 +34684,16 @@ func SetAliasUserType(alias AliasHandle, userType uint32) {
 	}
 }
 
-var _setAliasUserTypeWithPtr func(alias AliasPtr, userType uint32)
+var _setAliasUserTypeWithPtrSymbol uintptr
 var _setAliasUserTypeWithPtrErr error
 
 // TrySetAliasUserTypeWithPtr is like [SetAliasUserTypeWithPtr] but returns an error
 // instead of panicking if SetAliasUserTypeWithPtr is unavailable at run time.
 func TrySetAliasUserTypeWithPtr(alias AliasPtr, userType uint32) error {
-	if _setAliasUserTypeWithPtr == nil {
+	if _setAliasUserTypeWithPtrSymbol == 0 {
 		return symbolCallError("SetAliasUserTypeWithPtr", "10.4", _setAliasUserTypeWithPtrErr)
 	}
-	_setAliasUserTypeWithPtr(alias, userType)
+	appleffi.Call2(_setAliasUserTypeWithPtrSymbol, uintptr(unsafe.Pointer(alias)), uintptr(userType))
 	return nil
 }
 
@@ -34361,16 +34802,16 @@ func SetCollectionItemInfo(c Collection, tag CollectionTag, id int32, whichAttri
 	return result
 }
 
-var _setComponentInstanceError func(aComponentInstance ComponentInstance, theError int16)
+var _setComponentInstanceErrorSymbol uintptr
 var _setComponentInstanceErrorErr error
 
 // TrySetComponentInstanceError is like [SetComponentInstanceError] but returns an error
 // instead of panicking if SetComponentInstanceError is unavailable at run time.
 func TrySetComponentInstanceError(aComponentInstance ComponentInstance, theError int16) error {
-	if _setComponentInstanceError == nil {
+	if _setComponentInstanceErrorSymbol == 0 {
 		return symbolCallError("SetComponentInstanceError", "10.0", _setComponentInstanceErrorErr)
 	}
-	_setComponentInstanceError(aComponentInstance, theError)
+	appleffi.Call2(_setComponentInstanceErrorSymbol, uintptr(unsafe.Pointer(aComponentInstance)), uintptr(theError))
 	return nil
 }
 
@@ -34453,11 +34894,11 @@ var _setCustomIconsEnabledErr error
 
 // TrySetCustomIconsEnabled is like [SetCustomIconsEnabled] but returns an error
 // instead of panicking if SetCustomIconsEnabled is unavailable at run time.
-func TrySetCustomIconsEnabled(vRefNum int16, enableCustomIcons unsafe.Pointer) (int16, error) {
+func TrySetCustomIconsEnabled(vRefNum int16, enableCustomIcons bool) (int16, error) {
 	if _setCustomIconsEnabledSymbol == 0 {
 		return 0, symbolCallError("SetCustomIconsEnabled", "10.0", _setCustomIconsEnabledErr)
 	}
-	_r1 := appleffi.Call2(_setCustomIconsEnabledSymbol, uintptr(vRefNum), uintptr(enableCustomIcons))
+	_r1 := appleffi.Call2(_setCustomIconsEnabledSymbol, uintptr(vRefNum), ffiBoolToUintptr(enableCustomIcons))
 	return int16(_r1), nil
 }
 
@@ -34471,7 +34912,7 @@ func TrySetCustomIconsEnabled(vRefNum int16, enableCustomIcons unsafe.Pointer) (
 // Deprecated: Deprecated since macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/coreservices/1449302-setcustomiconsenabled
-func SetCustomIconsEnabled(vRefNum int16, enableCustomIcons unsafe.Pointer) int16 {
+func SetCustomIconsEnabled(vRefNum int16, enableCustomIcons bool) int16 {
 	result, callErr := TrySetCustomIconsEnabled(vRefNum, enableCustomIcons)
 	if callErr != nil {
 		panic(callErr)
@@ -35132,16 +35573,16 @@ func SetThreadTerminator(thread ThreadID, threadTerminator ThreadTerminationTPP,
 	return result
 }
 
-var _sleepQInstall func(qRecPtr SleepQRecPtr)
+var _sleepQInstallSymbol uintptr
 var _sleepQInstallErr error
 
 // TrySleepQInstall is like [SleepQInstall] but returns an error
 // instead of panicking if SleepQInstall is unavailable at run time.
 func TrySleepQInstall(qRecPtr SleepQRecPtr) error {
-	if _sleepQInstall == nil {
+	if _sleepQInstallSymbol == 0 {
 		return symbolCallError("SleepQInstall", "10.0", _sleepQInstallErr)
 	}
-	_sleepQInstall(qRecPtr)
+	appleffi.Call1(_sleepQInstallSymbol, uintptr(unsafe.Pointer(qRecPtr)))
 	return nil
 }
 
@@ -35161,16 +35602,16 @@ func SleepQInstall(qRecPtr SleepQRecPtr) {
 	}
 }
 
-var _sleepQRemove func(qRecPtr SleepQRecPtr)
+var _sleepQRemoveSymbol uintptr
 var _sleepQRemoveErr error
 
 // TrySleepQRemove is like [SleepQRemove] but returns an error
 // instead of panicking if SleepQRemove is unavailable at run time.
 func TrySleepQRemove(qRecPtr SleepQRecPtr) error {
-	if _sleepQRemove == nil {
+	if _sleepQRemoveSymbol == 0 {
 		return symbolCallError("SleepQRemove", "10.0", _sleepQRemoveErr)
 	}
-	_sleepQRemove(qRecPtr)
+	appleffi.Call1(_sleepQRemoveSymbol, uintptr(unsafe.Pointer(qRecPtr)))
 	return nil
 }
 
@@ -35190,17 +35631,16 @@ func SleepQRemove(qRecPtr SleepQRecPtr) {
 	}
 }
 
-var _subAbsoluteFromAbsoluteSymbol uintptr
+var _subAbsoluteFromAbsolute func(leftAbsoluteTime uint64, rightAbsoluteTime uint64) uint64
 var _subAbsoluteFromAbsoluteErr error
 
 // TrySubAbsoluteFromAbsolute is like [SubAbsoluteFromAbsolute] but returns an error
 // instead of panicking if SubAbsoluteFromAbsolute is unavailable at run time.
 func TrySubAbsoluteFromAbsolute(leftAbsoluteTime uint64, rightAbsoluteTime uint64) (uint64, error) {
-	if _subAbsoluteFromAbsoluteSymbol == 0 {
+	if _subAbsoluteFromAbsolute == nil {
 		return 0, symbolCallError("SubAbsoluteFromAbsolute", "10.0", _subAbsoluteFromAbsoluteErr)
 	}
-	_r1 := appleffi.Call2(_subAbsoluteFromAbsoluteSymbol, uintptr(leftAbsoluteTime), uintptr(rightAbsoluteTime))
-	return uint64(_r1), nil
+	return _subAbsoluteFromAbsolute(leftAbsoluteTime, rightAbsoluteTime), nil
 }
 
 // SubAbsoluteFromAbsolute.
@@ -35221,17 +35661,16 @@ func SubAbsoluteFromAbsolute(leftAbsoluteTime uint64, rightAbsoluteTime uint64) 
 	return result
 }
 
-var _subDurationFromAbsoluteSymbol uintptr
+var _subDurationFromAbsolute func(duration int32, absoluteTime uint64) uint64
 var _subDurationFromAbsoluteErr error
 
 // TrySubDurationFromAbsolute is like [SubDurationFromAbsolute] but returns an error
 // instead of panicking if SubDurationFromAbsolute is unavailable at run time.
 func TrySubDurationFromAbsolute(duration int32, absoluteTime uint64) (uint64, error) {
-	if _subDurationFromAbsoluteSymbol == 0 {
+	if _subDurationFromAbsolute == nil {
 		return 0, symbolCallError("SubDurationFromAbsolute", "10.0", _subDurationFromAbsoluteErr)
 	}
-	_r1 := appleffi.Call2(_subDurationFromAbsoluteSymbol, uintptr(duration), uintptr(absoluteTime))
-	return uint64(_r1), nil
+	return _subDurationFromAbsolute(duration, absoluteTime), nil
 }
 
 // SubDurationFromAbsolute.
@@ -35252,17 +35691,16 @@ func SubDurationFromAbsolute(duration int32, absoluteTime uint64) uint64 {
 	return result
 }
 
-var _subNanosecondsFromAbsoluteSymbol uintptr
+var _subNanosecondsFromAbsolute func(nanoseconds uint64, absoluteTime uint64) uint64
 var _subNanosecondsFromAbsoluteErr error
 
 // TrySubNanosecondsFromAbsolute is like [SubNanosecondsFromAbsolute] but returns an error
 // instead of panicking if SubNanosecondsFromAbsolute is unavailable at run time.
 func TrySubNanosecondsFromAbsolute(nanoseconds uint64, absoluteTime uint64) (uint64, error) {
-	if _subNanosecondsFromAbsoluteSymbol == 0 {
+	if _subNanosecondsFromAbsolute == nil {
 		return 0, symbolCallError("SubNanosecondsFromAbsolute", "10.0", _subNanosecondsFromAbsoluteErr)
 	}
-	_r1 := appleffi.Call2(_subNanosecondsFromAbsoluteSymbol, uintptr(nanoseconds), uintptr(absoluteTime))
-	return uint64(_r1), nil
+	return _subNanosecondsFromAbsolute(nanoseconds, absoluteTime), nil
 }
 
 // SubNanosecondsFromAbsolute.
@@ -35312,16 +35750,17 @@ func SysError(errorCode int16) {
 	}
 }
 
-var _tECClearConverterContextInfo func(encodingConverter TECObjectRef) int32
+var _tECClearConverterContextInfoSymbol uintptr
 var _tECClearConverterContextInfoErr error
 
 // TryTECClearConverterContextInfo is like [TECClearConverterContextInfo] but returns an error
 // instead of panicking if TECClearConverterContextInfo is unavailable at run time.
 func TryTECClearConverterContextInfo(encodingConverter TECObjectRef) (int32, error) {
-	if _tECClearConverterContextInfo == nil {
+	if _tECClearConverterContextInfoSymbol == 0 {
 		return 0, symbolCallError("TECClearConverterContextInfo", "10.0", _tECClearConverterContextInfoErr)
 	}
-	return _tECClearConverterContextInfo(encodingConverter), nil
+	_r1 := appleffi.Call1(_tECClearConverterContextInfoSymbol, uintptr(encodingConverter))
+	return int32(_r1), nil
 }
 
 // TECClearConverterContextInfo resets a converter object to its initial state so youcan reuse it.
@@ -35340,16 +35779,17 @@ func TECClearConverterContextInfo(encodingConverter TECObjectRef) int32 {
 	return result
 }
 
-var _tECClearSnifferContextInfo func(encodingSniffer TECSnifferObjectRef) int32
+var _tECClearSnifferContextInfoSymbol uintptr
 var _tECClearSnifferContextInfoErr error
 
 // TryTECClearSnifferContextInfo is like [TECClearSnifferContextInfo] but returns an error
 // instead of panicking if TECClearSnifferContextInfo is unavailable at run time.
 func TryTECClearSnifferContextInfo(encodingSniffer TECSnifferObjectRef) (int32, error) {
-	if _tECClearSnifferContextInfo == nil {
+	if _tECClearSnifferContextInfoSymbol == 0 {
 		return 0, symbolCallError("TECClearSnifferContextInfo", "10.0", _tECClearSnifferContextInfoErr)
 	}
-	return _tECClearSnifferContextInfo(encodingSniffer), nil
+	_r1 := appleffi.Call1(_tECClearSnifferContextInfoSymbol, uintptr(encodingSniffer))
+	return int32(_r1), nil
 }
 
 // TECClearSnifferContextInfo resets a sniffer object to its initial settings so youcan reuse it.
@@ -35368,16 +35808,17 @@ func TECClearSnifferContextInfo(encodingSniffer TECSnifferObjectRef) int32 {
 	return result
 }
 
-var _tECConvertText func(encodingConverter TECObjectRef, inputBuffer ConstTextPtr, inputBufferLength uint, actualInputLength *uint, outputBuffer TextPtr, outputBufferLength uint, actualOutputLength *uint) int32
+var _tECConvertTextSymbol uintptr
 var _tECConvertTextErr error
 
 // TryTECConvertText is like [TECConvertText] but returns an error
 // instead of panicking if TECConvertText is unavailable at run time.
 func TryTECConvertText(encodingConverter TECObjectRef, inputBuffer ConstTextPtr, inputBufferLength uint, actualInputLength *uint, outputBuffer TextPtr, outputBufferLength uint, actualOutputLength *uint) (int32, error) {
-	if _tECConvertText == nil {
+	if _tECConvertTextSymbol == 0 {
 		return 0, symbolCallError("TECConvertText", "10.0", _tECConvertTextErr)
 	}
-	return _tECConvertText(encodingConverter, inputBuffer, inputBufferLength, actualInputLength, outputBuffer, outputBufferLength, actualOutputLength), nil
+	_r1 := appleffi.Call7(_tECConvertTextSymbol, uintptr(encodingConverter), uintptr(unsafe.Pointer(inputBuffer)), uintptr(inputBufferLength), uintptr(unsafe.Pointer(actualInputLength)), uintptr(unsafe.Pointer(outputBuffer)), uintptr(outputBufferLength), uintptr(unsafe.Pointer(actualOutputLength)))
+	return int32(_r1), nil
 }
 
 // TECConvertText converts a stream of text from a source encoding to adestination encoding.
@@ -35396,16 +35837,48 @@ func TECConvertText(encodingConverter TECObjectRef, inputBuffer ConstTextPtr, in
 	return result
 }
 
-var _tECConvertTextToMultipleEncodings func(encodingConverter TECObjectRef, inputBuffer ConstTextPtr, inputBufferLength uint, actualInputLength *uint, outputBuffer TextPtr, outputBufferLength uint, actualOutputLength *uint, outEncodingsBuffer *TextEncodingRun, maxOutEncodingRuns uint, actualOutEncodingRuns *uint) int32
+var _tECConvertTextToMultipleEncodingsSymbol uintptr
 var _tECConvertTextToMultipleEncodingsErr error
 
 // TryTECConvertTextToMultipleEncodings is like [TECConvertTextToMultipleEncodings] but returns an error
 // instead of panicking if TECConvertTextToMultipleEncodings is unavailable at run time.
 func TryTECConvertTextToMultipleEncodings(encodingConverter TECObjectRef, inputBuffer ConstTextPtr, inputBufferLength uint, actualInputLength *uint, outputBuffer TextPtr, outputBufferLength uint, actualOutputLength *uint, outEncodingsBuffer *TextEncodingRun, maxOutEncodingRuns uint, actualOutEncodingRuns *uint) (int32, error) {
-	if _tECConvertTextToMultipleEncodings == nil {
+	if _tECConvertTextToMultipleEncodingsSymbol == 0 {
 		return 0, symbolCallError("TECConvertTextToMultipleEncodings", "10.0", _tECConvertTextToMultipleEncodingsErr)
 	}
-	return _tECConvertTextToMultipleEncodings(encodingConverter, inputBuffer, inputBufferLength, actualInputLength, outputBuffer, outputBufferLength, actualOutputLength, outEncodingsBuffer, maxOutEncodingRuns, actualOutEncodingRuns), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inputBuffer != nil {
+		_pinner.Pin(inputBuffer)
+	}
+	if actualInputLength != nil {
+		_pinner.Pin(actualInputLength)
+	}
+	if outputBuffer != nil {
+		_pinner.Pin(outputBuffer)
+	}
+	if actualOutputLength != nil {
+		_pinner.Pin(actualOutputLength)
+	}
+	if outEncodingsBuffer != nil {
+		_pinner.Pin(outEncodingsBuffer)
+	}
+	if actualOutEncodingRuns != nil {
+		_pinner.Pin(actualOutEncodingRuns)
+	}
+	_args[0] = uintptr(encodingConverter)
+	_args[1] = uintptr(unsafe.Pointer(inputBuffer))
+	_args[2] = uintptr(inputBufferLength)
+	_args[3] = uintptr(unsafe.Pointer(actualInputLength))
+	_args[4] = uintptr(unsafe.Pointer(outputBuffer))
+	_args[5] = uintptr(outputBufferLength)
+	_args[6] = uintptr(unsafe.Pointer(actualOutputLength))
+	_args[7] = uintptr(unsafe.Pointer(outEncodingsBuffer))
+	_args[8] = uintptr(maxOutEncodingRuns)
+	_args[9] = uintptr(unsafe.Pointer(actualOutEncodingRuns))
+	_r1, _, _ := appleffi.Call(_tECConvertTextToMultipleEncodingsSymbol, 10, &_args, 0)
+	return int32(_r1), nil
 }
 
 // TECConvertTextToMultipleEncodings converts text in the source encoding to runs of text inmultiple destination encodings.
@@ -35767,16 +36240,17 @@ func TECCreateSniffer(encodingSniffer *TECSnifferObjectRef, testEncodings *kerne
 	return result
 }
 
-var _tECDisposeConverter func(newEncodingConverter TECObjectRef) int32
+var _tECDisposeConverterSymbol uintptr
 var _tECDisposeConverterErr error
 
 // TryTECDisposeConverter is like [TECDisposeConverter] but returns an error
 // instead of panicking if TECDisposeConverter is unavailable at run time.
 func TryTECDisposeConverter(newEncodingConverter TECObjectRef) (int32, error) {
-	if _tECDisposeConverter == nil {
+	if _tECDisposeConverterSymbol == 0 {
 		return 0, symbolCallError("TECDisposeConverter", "10.0", _tECDisposeConverterErr)
 	}
-	return _tECDisposeConverter(newEncodingConverter), nil
+	_r1 := appleffi.Call1(_tECDisposeConverterSymbol, uintptr(newEncodingConverter))
+	return int32(_r1), nil
 }
 
 // TECDisposeConverter disposes of a converter object.
@@ -35795,16 +36269,17 @@ func TECDisposeConverter(newEncodingConverter TECObjectRef) int32 {
 	return result
 }
 
-var _tECDisposeSniffer func(encodingSniffer TECSnifferObjectRef) int32
+var _tECDisposeSnifferSymbol uintptr
 var _tECDisposeSnifferErr error
 
 // TryTECDisposeSniffer is like [TECDisposeSniffer] but returns an error
 // instead of panicking if TECDisposeSniffer is unavailable at run time.
 func TryTECDisposeSniffer(encodingSniffer TECSnifferObjectRef) (int32, error) {
-	if _tECDisposeSniffer == nil {
+	if _tECDisposeSnifferSymbol == 0 {
 		return 0, symbolCallError("TECDisposeSniffer", "10.0", _tECDisposeSnifferErr)
 	}
-	return _tECDisposeSniffer(encodingSniffer), nil
+	_r1 := appleffi.Call1(_tECDisposeSnifferSymbol, uintptr(encodingSniffer))
+	return int32(_r1), nil
 }
 
 // TECDisposeSniffer disposes of a sniffer object.
@@ -35823,16 +36298,17 @@ func TECDisposeSniffer(encodingSniffer TECSnifferObjectRef) int32 {
 	return result
 }
 
-var _tECFlushMultipleEncodings func(encodingConverter TECObjectRef, outputBuffer TextPtr, outputBufferLength uint, actualOutputLength *uint, outEncodingsBuffer *TextEncodingRun, maxOutEncodingRuns uint, actualOutEncodingRuns *uint) int32
+var _tECFlushMultipleEncodingsSymbol uintptr
 var _tECFlushMultipleEncodingsErr error
 
 // TryTECFlushMultipleEncodings is like [TECFlushMultipleEncodings] but returns an error
 // instead of panicking if TECFlushMultipleEncodings is unavailable at run time.
 func TryTECFlushMultipleEncodings(encodingConverter TECObjectRef, outputBuffer TextPtr, outputBufferLength uint, actualOutputLength *uint, outEncodingsBuffer *TextEncodingRun, maxOutEncodingRuns uint, actualOutEncodingRuns *uint) (int32, error) {
-	if _tECFlushMultipleEncodings == nil {
+	if _tECFlushMultipleEncodingsSymbol == 0 {
 		return 0, symbolCallError("TECFlushMultipleEncodings", "10.0", _tECFlushMultipleEncodingsErr)
 	}
-	return _tECFlushMultipleEncodings(encodingConverter, outputBuffer, outputBufferLength, actualOutputLength, outEncodingsBuffer, maxOutEncodingRuns, actualOutEncodingRuns), nil
+	_r1 := appleffi.Call7(_tECFlushMultipleEncodingsSymbol, uintptr(encodingConverter), uintptr(unsafe.Pointer(outputBuffer)), uintptr(outputBufferLength), uintptr(unsafe.Pointer(actualOutputLength)), uintptr(unsafe.Pointer(outEncodingsBuffer)), uintptr(maxOutEncodingRuns), uintptr(unsafe.Pointer(actualOutEncodingRuns)))
+	return int32(_r1), nil
 }
 
 // TECFlushMultipleEncodings flushes out any encodings that may be stored in a converterobject’s temporary buffers and shifts encodings back to theirdefault state, if any.
@@ -35851,16 +36327,17 @@ func TECFlushMultipleEncodings(encodingConverter TECObjectRef, outputBuffer Text
 	return result
 }
 
-var _tECFlushText func(encodingConverter TECObjectRef, outputBuffer TextPtr, outputBufferLength uint, actualOutputLength *uint) int32
+var _tECFlushTextSymbol uintptr
 var _tECFlushTextErr error
 
 // TryTECFlushText is like [TECFlushText] but returns an error
 // instead of panicking if TECFlushText is unavailable at run time.
 func TryTECFlushText(encodingConverter TECObjectRef, outputBuffer TextPtr, outputBufferLength uint, actualOutputLength *uint) (int32, error) {
-	if _tECFlushText == nil {
+	if _tECFlushTextSymbol == 0 {
 		return 0, symbolCallError("TECFlushText", "10.0", _tECFlushTextErr)
 	}
-	return _tECFlushText(encodingConverter, outputBuffer, outputBufferLength, actualOutputLength), nil
+	_r1 := appleffi.Call4(_tECFlushTextSymbol, uintptr(encodingConverter), uintptr(unsafe.Pointer(outputBuffer)), uintptr(outputBufferLength), uintptr(unsafe.Pointer(actualOutputLength)))
+	return int32(_r1), nil
 }
 
 // TECFlushText flushes out any data in a converter object’s temporarybuffers and resets the converter object.
@@ -35994,16 +36471,17 @@ func TECGetDirectTextEncodingConversions(availableConversions *TECConversionInfo
 	return result
 }
 
-var _tECGetEncodingList func(encodingConverter TECObjectRef, numEncodings *uint, encodingList *kernel.Handle) int32
+var _tECGetEncodingListSymbol uintptr
 var _tECGetEncodingListErr error
 
 // TryTECGetEncodingList is like [TECGetEncodingList] but returns an error
 // instead of panicking if TECGetEncodingList is unavailable at run time.
 func TryTECGetEncodingList(encodingConverter TECObjectRef, numEncodings *uint, encodingList *kernel.Handle) (int32, error) {
-	if _tECGetEncodingList == nil {
+	if _tECGetEncodingListSymbol == 0 {
 		return 0, symbolCallError("TECGetEncodingList", "10.0", _tECGetEncodingListErr)
 	}
-	return _tECGetEncodingList(encodingConverter, numEncodings, encodingList), nil
+	_r1 := appleffi.Call3(_tECGetEncodingListSymbol, uintptr(encodingConverter), uintptr(unsafe.Pointer(numEncodings)), uintptr(unsafe.Pointer(encodingList)))
+	return int32(_r1), nil
 }
 
 // TECGetEncodingList gets the list of destination encodings from a converterobject.
@@ -36223,16 +36701,17 @@ func TECGetWebTextEncodings(locale int16, availableEncodings *kernel.TextEncodin
 	return result
 }
 
-var _tECSetBasicOptions func(encodingConverter TECObjectRef, controlFlags uint32) int32
+var _tECSetBasicOptionsSymbol uintptr
 var _tECSetBasicOptionsErr error
 
 // TryTECSetBasicOptions is like [TECSetBasicOptions] but returns an error
 // instead of panicking if TECSetBasicOptions is unavailable at run time.
 func TryTECSetBasicOptions(encodingConverter TECObjectRef, controlFlags uint32) (int32, error) {
-	if _tECSetBasicOptions == nil {
+	if _tECSetBasicOptionsSymbol == 0 {
 		return 0, symbolCallError("TECSetBasicOptions", "10.3", _tECSetBasicOptionsErr)
 	}
-	return _tECSetBasicOptions(encodingConverter, controlFlags), nil
+	_r1 := appleffi.Call2(_tECSetBasicOptionsSymbol, uintptr(encodingConverter), uintptr(controlFlags))
+	return int32(_r1), nil
 }
 
 // TECSetBasicOptions.
@@ -36251,16 +36730,41 @@ func TECSetBasicOptions(encodingConverter TECObjectRef, controlFlags uint32) int
 	return result
 }
 
-var _tECSniffTextEncoding func(encodingSniffer TECSnifferObjectRef, inputBuffer ConstTextPtr, inputBufferLength uint, testEncodings *kernel.TextEncoding, numTextEncodings uint, numErrsArray *uint, maxErrs uint, numFeaturesArray *uint, maxFeatures uint) int32
+var _tECSniffTextEncodingSymbol uintptr
 var _tECSniffTextEncodingErr error
 
 // TryTECSniffTextEncoding is like [TECSniffTextEncoding] but returns an error
 // instead of panicking if TECSniffTextEncoding is unavailable at run time.
 func TryTECSniffTextEncoding(encodingSniffer TECSnifferObjectRef, inputBuffer ConstTextPtr, inputBufferLength uint, testEncodings *kernel.TextEncoding, numTextEncodings uint, numErrsArray *uint, maxErrs uint, numFeaturesArray *uint, maxFeatures uint) (int32, error) {
-	if _tECSniffTextEncoding == nil {
+	if _tECSniffTextEncodingSymbol == 0 {
 		return 0, symbolCallError("TECSniffTextEncoding", "10.0", _tECSniffTextEncodingErr)
 	}
-	return _tECSniffTextEncoding(encodingSniffer, inputBuffer, inputBufferLength, testEncodings, numTextEncodings, numErrsArray, maxErrs, numFeaturesArray, maxFeatures), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if inputBuffer != nil {
+		_pinner.Pin(inputBuffer)
+	}
+	if testEncodings != nil {
+		_pinner.Pin(testEncodings)
+	}
+	if numErrsArray != nil {
+		_pinner.Pin(numErrsArray)
+	}
+	if numFeaturesArray != nil {
+		_pinner.Pin(numFeaturesArray)
+	}
+	_args[0] = uintptr(encodingSniffer)
+	_args[1] = uintptr(unsafe.Pointer(inputBuffer))
+	_args[2] = uintptr(inputBufferLength)
+	_args[3] = uintptr(unsafe.Pointer(testEncodings))
+	_args[4] = uintptr(numTextEncodings)
+	_args[5] = uintptr(unsafe.Pointer(numErrsArray))
+	_args[6] = uintptr(maxErrs)
+	_args[7] = uintptr(unsafe.Pointer(numFeaturesArray))
+	_args[8] = uintptr(maxFeatures)
+	_r1, _, _ := appleffi.Call(_tECSniffTextEncodingSymbol, 9, &_args, 0)
+	return int32(_r1), nil
 }
 
 // TECSniffTextEncoding analyzes a text stream and returns the probable encodingsin a ranked list, based on an array of possible encodings you supply.It also returns the number of errors and features for each encoding.
@@ -36524,16 +37028,17 @@ func TickCount() uint32 {
 	return result
 }
 
-var _truncateForTextToUnicode func(iTextToUnicodeInfo ConstTextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iMaxLen uint, oTruncatedLen *uint) int32
+var _truncateForTextToUnicodeSymbol uintptr
 var _truncateForTextToUnicodeErr error
 
 // TryTruncateForTextToUnicode is like [TruncateForTextToUnicode] but returns an error
 // instead of panicking if TruncateForTextToUnicode is unavailable at run time.
 func TryTruncateForTextToUnicode(iTextToUnicodeInfo ConstTextToUnicodeInfo, iSourceLen uint, iSourceStr unsafe.Pointer, iMaxLen uint, oTruncatedLen *uint) (int32, error) {
-	if _truncateForTextToUnicode == nil {
+	if _truncateForTextToUnicodeSymbol == 0 {
 		return 0, symbolCallError("TruncateForTextToUnicode", "10.0", _truncateForTextToUnicodeErr)
 	}
-	return _truncateForTextToUnicode(iTextToUnicodeInfo, iSourceLen, iSourceStr, iMaxLen, oTruncatedLen), nil
+	_r1 := appleffi.Call5(_truncateForTextToUnicodeSymbol, uintptr(iTextToUnicodeInfo), uintptr(iSourceLen), uintptr(iSourceStr), uintptr(iMaxLen), uintptr(unsafe.Pointer(oTruncatedLen)))
+	return int32(_r1), nil
 }
 
 // TruncateForTextToUnicode identifies where your application can safely break a multibytestring to be converted to Unicode so that the string is not brokenin the middle of a multibyte character.
@@ -36552,16 +37057,17 @@ func TruncateForTextToUnicode(iTextToUnicodeInfo ConstTextToUnicodeInfo, iSource
 	return result
 }
 
-var _truncateForUnicodeToText func(iUnicodeToTextInfo ConstUnicodeToTextInfo, iSourceLen uint, iSourceStr *uint16, iControlFlags uint32, iMaxLen uint, oTruncatedLen *uint) int32
+var _truncateForUnicodeToTextSymbol uintptr
 var _truncateForUnicodeToTextErr error
 
 // TryTruncateForUnicodeToText is like [TruncateForUnicodeToText] but returns an error
 // instead of panicking if TruncateForUnicodeToText is unavailable at run time.
 func TryTruncateForUnicodeToText(iUnicodeToTextInfo ConstUnicodeToTextInfo, iSourceLen uint, iSourceStr *uint16, iControlFlags uint32, iMaxLen uint, oTruncatedLen *uint) (int32, error) {
-	if _truncateForUnicodeToText == nil {
+	if _truncateForUnicodeToTextSymbol == 0 {
 		return 0, symbolCallError("TruncateForUnicodeToText", "10.0", _truncateForUnicodeToTextErr)
 	}
-	return _truncateForUnicodeToText(iUnicodeToTextInfo, iSourceLen, iSourceStr, iControlFlags, iMaxLen, oTruncatedLen), nil
+	_r1 := appleffi.Call6(_truncateForUnicodeToTextSymbol, uintptr(iUnicodeToTextInfo), uintptr(iSourceLen), uintptr(unsafe.Pointer(iSourceStr)), uintptr(iControlFlags), uintptr(iMaxLen), uintptr(unsafe.Pointer(oTruncatedLen)))
+	return int32(_r1), nil
 }
 
 // TruncateForUnicodeToText identifies where your application can safely break a Unicodestring to be converted to any encoding so that the string is brokenin a way that preserves the text element integrity.
@@ -36616,11 +37122,11 @@ var _uCCompareCollationKeysErr error
 
 // TryUCCompareCollationKeys is like [UCCompareCollationKeys] but returns an error
 // instead of panicking if UCCompareCollationKeys is unavailable at run time.
-func TryUCCompareCollationKeys(key1Ptr *UCCollationValue, key1Length unsafe.Pointer, key2Ptr *UCCollationValue, key2Length unsafe.Pointer, equivalent unsafe.Pointer, order int32) (int32, error) {
+func TryUCCompareCollationKeys(key1Ptr *UCCollationValue, key1Length uint, key2Ptr *UCCollationValue, key2Length uint, equivalent *bool, order *int32) (int32, error) {
 	if _uCCompareCollationKeysSymbol == 0 {
 		return 0, symbolCallError("UCCompareCollationKeys", "10.0", _uCCompareCollationKeysErr)
 	}
-	_r1 := appleffi.Call6(_uCCompareCollationKeysSymbol, uintptr(unsafe.Pointer(key1Ptr)), uintptr(key1Length), uintptr(unsafe.Pointer(key2Ptr)), uintptr(key2Length), uintptr(equivalent), uintptr(order))
+	_r1 := appleffi.Call6(_uCCompareCollationKeysSymbol, uintptr(unsafe.Pointer(key1Ptr)), uintptr(key1Length), uintptr(unsafe.Pointer(key2Ptr)), uintptr(key2Length), uintptr(unsafe.Pointer(equivalent)), uintptr(unsafe.Pointer(order)))
 	return int32(_r1), nil
 }
 
@@ -36632,7 +37138,7 @@ func TryUCCompareCollationKeys(key1Ptr *UCCollationValue, key1Length unsafe.Poin
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1390378-uccomparecollationkeys
-func UCCompareCollationKeys(key1Ptr *UCCollationValue, key1Length unsafe.Pointer, key2Ptr *UCCollationValue, key2Length unsafe.Pointer, equivalent unsafe.Pointer, order int32) int32 {
+func UCCompareCollationKeys(key1Ptr *UCCollationValue, key1Length uint, key2Ptr *UCCollationValue, key2Length uint, equivalent *bool, order *int32) int32 {
 	result, callErr := TryUCCompareCollationKeys(key1Ptr, key1Length, key2Ptr, key2Length, equivalent, order)
 	if callErr != nil {
 		panic(callErr)
@@ -36640,17 +37146,16 @@ func UCCompareCollationKeys(key1Ptr *UCCollationValue, key1Length unsafe.Pointer
 	return result
 }
 
-var _uCCompareTextSymbol uintptr
+var _uCCompareText func(collatorRef CollatorRef, text1Ptr *uint16, text1Length uint, text2Ptr *uint16, text2Length uint, equivalent *bool, order *int32) int32
 var _uCCompareTextErr error
 
 // TryUCCompareText is like [UCCompareText] but returns an error
 // instead of panicking if UCCompareText is unavailable at run time.
-func TryUCCompareText(collatorRef CollatorRef, text1Ptr *uint16, text1Length unsafe.Pointer, text2Ptr *uint16, text2Length unsafe.Pointer, equivalent unsafe.Pointer, order int32) (int32, error) {
-	if _uCCompareTextSymbol == 0 {
+func TryUCCompareText(collatorRef CollatorRef, text1Ptr *uint16, text1Length uint, text2Ptr *uint16, text2Length uint, equivalent *bool, order *int32) (int32, error) {
+	if _uCCompareText == nil {
 		return 0, symbolCallError("UCCompareText", "10.0", _uCCompareTextErr)
 	}
-	_r1 := appleffi.Call7(_uCCompareTextSymbol, uintptr(collatorRef), uintptr(unsafe.Pointer(text1Ptr)), uintptr(text1Length), uintptr(unsafe.Pointer(text2Ptr)), uintptr(text2Length), uintptr(equivalent), uintptr(order))
-	return int32(_r1), nil
+	return _uCCompareText(collatorRef, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order), nil
 }
 
 // UCCompareText uses locale-specific collation information to compare Unicode strings.
@@ -36661,7 +37166,7 @@ func TryUCCompareText(collatorRef CollatorRef, text1Ptr *uint16, text1Length uns
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1390642-uccomparetext
-func UCCompareText(collatorRef CollatorRef, text1Ptr *uint16, text1Length unsafe.Pointer, text2Ptr *uint16, text2Length unsafe.Pointer, equivalent unsafe.Pointer, order int32) int32 {
+func UCCompareText(collatorRef CollatorRef, text1Ptr *uint16, text1Length uint, text2Ptr *uint16, text2Length uint, equivalent *bool, order *int32) int32 {
 	result, callErr := TryUCCompareText(collatorRef, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order)
 	if callErr != nil {
 		panic(callErr)
@@ -36674,11 +37179,11 @@ var _uCCompareTextDefaultErr error
 
 // TryUCCompareTextDefault is like [UCCompareTextDefault] but returns an error
 // instead of panicking if UCCompareTextDefault is unavailable at run time.
-func TryUCCompareTextDefault(options UCCollateOptions, text1Ptr *uint16, text1Length unsafe.Pointer, text2Ptr *uint16, text2Length unsafe.Pointer, equivalent unsafe.Pointer, order int32) (int32, error) {
+func TryUCCompareTextDefault(options UCCollateOptions, text1Ptr *uint16, text1Length uint, text2Ptr *uint16, text2Length uint, equivalent *bool, order *int32) (int32, error) {
 	if _uCCompareTextDefaultSymbol == 0 {
 		return 0, symbolCallError("UCCompareTextDefault", "10.0", _uCCompareTextDefaultErr)
 	}
-	_r1 := appleffi.Call7(_uCCompareTextDefaultSymbol, uintptr(options), uintptr(unsafe.Pointer(text1Ptr)), uintptr(text1Length), uintptr(unsafe.Pointer(text2Ptr)), uintptr(text2Length), uintptr(equivalent), uintptr(order))
+	_r1 := appleffi.Call7(_uCCompareTextDefaultSymbol, uintptr(options), uintptr(unsafe.Pointer(text1Ptr)), uintptr(text1Length), uintptr(unsafe.Pointer(text2Ptr)), uintptr(text2Length), uintptr(unsafe.Pointer(equivalent)), uintptr(unsafe.Pointer(order)))
 	return int32(_r1), nil
 }
 
@@ -36690,7 +37195,7 @@ func TryUCCompareTextDefault(options UCCollateOptions, text1Ptr *uint16, text1Le
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1390472-uccomparetextdefault
-func UCCompareTextDefault(options UCCollateOptions, text1Ptr *uint16, text1Length unsafe.Pointer, text2Ptr *uint16, text2Length unsafe.Pointer, equivalent unsafe.Pointer, order int32) int32 {
+func UCCompareTextDefault(options UCCollateOptions, text1Ptr *uint16, text1Length uint, text2Ptr *uint16, text2Length uint, equivalent *bool, order *int32) int32 {
 	result, callErr := TryUCCompareTextDefault(options, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order)
 	if callErr != nil {
 		panic(callErr)
@@ -36703,11 +37208,11 @@ var _uCCompareTextNoLocaleErr error
 
 // TryUCCompareTextNoLocale is like [UCCompareTextNoLocale] but returns an error
 // instead of panicking if UCCompareTextNoLocale is unavailable at run time.
-func TryUCCompareTextNoLocale(options UCCollateOptions, text1Ptr *uint16, text1Length unsafe.Pointer, text2Ptr *uint16, text2Length unsafe.Pointer, equivalent unsafe.Pointer, order int32) (int32, error) {
+func TryUCCompareTextNoLocale(options UCCollateOptions, text1Ptr *uint16, text1Length uint, text2Ptr *uint16, text2Length uint, equivalent *bool, order *int32) (int32, error) {
 	if _uCCompareTextNoLocaleSymbol == 0 {
 		return 0, symbolCallError("UCCompareTextNoLocale", "10.0", _uCCompareTextNoLocaleErr)
 	}
-	_r1 := appleffi.Call7(_uCCompareTextNoLocaleSymbol, uintptr(options), uintptr(unsafe.Pointer(text1Ptr)), uintptr(text1Length), uintptr(unsafe.Pointer(text2Ptr)), uintptr(text2Length), uintptr(equivalent), uintptr(order))
+	_r1 := appleffi.Call7(_uCCompareTextNoLocaleSymbol, uintptr(options), uintptr(unsafe.Pointer(text1Ptr)), uintptr(text1Length), uintptr(unsafe.Pointer(text2Ptr)), uintptr(text2Length), uintptr(unsafe.Pointer(equivalent)), uintptr(unsafe.Pointer(order)))
 	return int32(_r1), nil
 }
 
@@ -36719,7 +37224,7 @@ func TryUCCompareTextNoLocale(options UCCollateOptions, text1Ptr *uint16, text1L
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1390513-uccomparetextnolocale
-func UCCompareTextNoLocale(options UCCollateOptions, text1Ptr *uint16, text1Length unsafe.Pointer, text2Ptr *uint16, text2Length unsafe.Pointer, equivalent unsafe.Pointer, order int32) int32 {
+func UCCompareTextNoLocale(options UCCollateOptions, text1Ptr *uint16, text1Length uint, text2Ptr *uint16, text2Length uint, equivalent *bool, order *int32) int32 {
 	result, callErr := TryUCCompareTextNoLocale(options, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order)
 	if callErr != nil {
 		panic(callErr)
@@ -36898,16 +37403,17 @@ func UCConvertUTCDateTimeToCFAbsoluteTime(iUTCDate *UTCDateTime, oCFTime *corefo
 	return result
 }
 
-var _uCCreateCollator func(locale LocaleRef, opVariant LocaleOperationVariant, options UCCollateOptions, collatorRef *CollatorRef) int32
+var _uCCreateCollatorSymbol uintptr
 var _uCCreateCollatorErr error
 
 // TryUCCreateCollator is like [UCCreateCollator] but returns an error
 // instead of panicking if UCCreateCollator is unavailable at run time.
 func TryUCCreateCollator(locale LocaleRef, opVariant LocaleOperationVariant, options UCCollateOptions, collatorRef *CollatorRef) (int32, error) {
-	if _uCCreateCollator == nil {
+	if _uCCreateCollatorSymbol == 0 {
 		return 0, symbolCallError("UCCreateCollator", "10.0", _uCCreateCollatorErr)
 	}
-	return _uCCreateCollator(locale, opVariant, options, collatorRef), nil
+	_r1 := appleffi.Call4(_uCCreateCollatorSymbol, uintptr(locale), uintptr(opVariant), uintptr(options), uintptr(unsafe.Pointer(collatorRef)))
+	return int32(_r1), nil
 }
 
 // UCCreateCollator creates an object encapsulating locale and collation information, for the purpose of performing Unicode string comparison.
@@ -36926,16 +37432,17 @@ func UCCreateCollator(locale LocaleRef, opVariant LocaleOperationVariant, option
 	return result
 }
 
-var _uCCreateTextBreakLocator func(locale LocaleRef, opVariant LocaleOperationVariant, breakTypes UCTextBreakType, breakRef *TextBreakLocatorRef) int32
+var _uCCreateTextBreakLocatorSymbol uintptr
 var _uCCreateTextBreakLocatorErr error
 
 // TryUCCreateTextBreakLocator is like [UCCreateTextBreakLocator] but returns an error
 // instead of panicking if UCCreateTextBreakLocator is unavailable at run time.
 func TryUCCreateTextBreakLocator(locale LocaleRef, opVariant LocaleOperationVariant, breakTypes UCTextBreakType, breakRef *TextBreakLocatorRef) (int32, error) {
-	if _uCCreateTextBreakLocator == nil {
+	if _uCCreateTextBreakLocatorSymbol == 0 {
 		return 0, symbolCallError("UCCreateTextBreakLocator", "10.0", _uCCreateTextBreakLocatorErr)
 	}
-	return _uCCreateTextBreakLocator(locale, opVariant, breakTypes, breakRef), nil
+	_r1 := appleffi.Call4(_uCCreateTextBreakLocatorSymbol, uintptr(locale), uintptr(opVariant), uintptr(breakTypes), uintptr(unsafe.Pointer(breakRef)))
+	return int32(_r1), nil
 }
 
 // UCCreateTextBreakLocator creates an object encapsulating locale and text-break information, for the purpose of finding boundaries in Unicode text.
@@ -37016,17 +37523,16 @@ func UCDisposeTextBreakLocator(breakRef *TextBreakLocatorRef) int32 {
 	return result
 }
 
-var _uCFindTextBreakSymbol uintptr
+var _uCFindTextBreak func(breakRef TextBreakLocatorRef, breakType UCTextBreakType, options UCTextBreakOptions, textPtr *uint16, textLength uint, startOffset UniCharArrayOffset, breakOffset *UniCharArrayOffset) int32
 var _uCFindTextBreakErr error
 
 // TryUCFindTextBreak is like [UCFindTextBreak] but returns an error
 // instead of panicking if UCFindTextBreak is unavailable at run time.
 func TryUCFindTextBreak(breakRef TextBreakLocatorRef, breakType UCTextBreakType, options UCTextBreakOptions, textPtr *uint16, textLength uint, startOffset UniCharArrayOffset, breakOffset *UniCharArrayOffset) (int32, error) {
-	if _uCFindTextBreakSymbol == 0 {
+	if _uCFindTextBreak == nil {
 		return 0, symbolCallError("UCFindTextBreak", "10.0", _uCFindTextBreakErr)
 	}
-	_r1 := appleffi.Call7(_uCFindTextBreakSymbol, uintptr(breakRef), uintptr(breakType), uintptr(options), uintptr(unsafe.Pointer(textPtr)), uintptr(textLength), uintptr(startOffset), uintptr(unsafe.Pointer(breakOffset)))
-	return int32(_r1), nil
+	return _uCFindTextBreak(breakRef, breakType, options, textPtr, textLength, startOffset, breakOffset), nil
 }
 
 // UCFindTextBreak uses locale-specific text-break information to find boundaries in Unicode text.
@@ -37076,17 +37582,16 @@ func UCGetCharProperty(charPtr *uint16, textLength uint, propType UCCharProperty
 	return result
 }
 
-var _uCGetCollationKeySymbol uintptr
+var _uCGetCollationKey func(collatorRef CollatorRef, textPtr *uint16, textLength uint, maxKeySize uint, actualKeySize *uint, collationKey *UCCollationValue) int32
 var _uCGetCollationKeyErr error
 
 // TryUCGetCollationKey is like [UCGetCollationKey] but returns an error
 // instead of panicking if UCGetCollationKey is unavailable at run time.
-func TryUCGetCollationKey(collatorRef CollatorRef, textPtr *uint16, textLength unsafe.Pointer, maxKeySize unsafe.Pointer, actualKeySize unsafe.Pointer, collationKey *UCCollationValue) (int32, error) {
-	if _uCGetCollationKeySymbol == 0 {
+func TryUCGetCollationKey(collatorRef CollatorRef, textPtr *uint16, textLength uint, maxKeySize uint, actualKeySize *uint, collationKey *UCCollationValue) (int32, error) {
+	if _uCGetCollationKey == nil {
 		return 0, symbolCallError("UCGetCollationKey", "10.0", _uCGetCollationKeyErr)
 	}
-	_r1 := appleffi.Call6(_uCGetCollationKeySymbol, uintptr(collatorRef), uintptr(unsafe.Pointer(textPtr)), uintptr(textLength), uintptr(maxKeySize), uintptr(actualKeySize), uintptr(unsafe.Pointer(collationKey)))
-	return int32(_r1), nil
+	return _uCGetCollationKey(collatorRef, textPtr, textLength, maxKeySize, actualKeySize, collationKey), nil
 }
 
 // UCGetCollationKey uses locale-specific collation information to generate a collation key for a Unicode string.
@@ -37097,7 +37602,7 @@ func TryUCGetCollationKey(collatorRef CollatorRef, textPtr *uint16, textLength u
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1390468-ucgetcollationkey
-func UCGetCollationKey(collatorRef CollatorRef, textPtr *uint16, textLength unsafe.Pointer, maxKeySize unsafe.Pointer, actualKeySize unsafe.Pointer, collationKey *UCCollationValue) int32 {
+func UCGetCollationKey(collatorRef CollatorRef, textPtr *uint16, textLength uint, maxKeySize uint, actualKeySize *uint, collationKey *UCCollationValue) int32 {
 	result, callErr := TryUCGetCollationKey(collatorRef, textPtr, textLength, maxKeySize, actualKeySize, collationKey)
 	if callErr != nil {
 		panic(callErr)
@@ -37110,7 +37615,7 @@ var _uCKeyTranslateErr error
 
 // TryUCKeyTranslate is like [UCKeyTranslate] but returns an error
 // instead of panicking if UCKeyTranslate is unavailable at run time.
-func TryUCKeyTranslate(keyLayoutPtr unsafe.Pointer, virtualKeyCode uint16, keyAction uint16, modifierKeyState uint32, keyboardType uint32, keyTranslateOptions uint32, deadKeyState *uint32, maxStringLength unsafe.Pointer, actualStringLength unsafe.Pointer, unicodeString *uint16) (int32, error) {
+func TryUCKeyTranslate(keyLayoutPtr *UCKeyboardLayout, virtualKeyCode uint16, keyAction uint16, modifierKeyState uint32, keyboardType uint32, keyTranslateOptions uint32, deadKeyState *uint32, maxStringLength uint, actualStringLength *uint, unicodeString *uint16) (int32, error) {
 	if _uCKeyTranslateSymbol == 0 {
 		return 0, symbolCallError("UCKeyTranslate", "10.0", _uCKeyTranslateErr)
 	}
@@ -37123,16 +37628,13 @@ func TryUCKeyTranslate(keyLayoutPtr unsafe.Pointer, virtualKeyCode uint16, keyAc
 	if deadKeyState != nil {
 		_pinner.Pin(deadKeyState)
 	}
-	if maxStringLength != nil {
-		_pinner.Pin(maxStringLength)
-	}
 	if actualStringLength != nil {
 		_pinner.Pin(actualStringLength)
 	}
 	if unicodeString != nil {
 		_pinner.Pin(unicodeString)
 	}
-	_args[0] = uintptr(keyLayoutPtr)
+	_args[0] = uintptr(unsafe.Pointer(keyLayoutPtr))
 	_args[1] = uintptr(virtualKeyCode)
 	_args[2] = uintptr(keyAction)
 	_args[3] = uintptr(modifierKeyState)
@@ -37140,7 +37642,7 @@ func TryUCKeyTranslate(keyLayoutPtr unsafe.Pointer, virtualKeyCode uint16, keyAc
 	_args[5] = uintptr(keyTranslateOptions)
 	_args[6] = uintptr(unsafe.Pointer(deadKeyState))
 	_args[7] = uintptr(maxStringLength)
-	_args[8] = uintptr(actualStringLength)
+	_args[8] = uintptr(unsafe.Pointer(actualStringLength))
 	_args[9] = uintptr(unsafe.Pointer(unicodeString))
 	_r1, _, _ := appleffi.Call(_uCKeyTranslateSymbol, 10, &_args, 0)
 	return int32(_r1), nil
@@ -37154,7 +37656,7 @@ func TryUCKeyTranslate(keyLayoutPtr unsafe.Pointer, virtualKeyCode uint16, keyAc
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1390584-uckeytranslate
-func UCKeyTranslate(keyLayoutPtr unsafe.Pointer, virtualKeyCode uint16, keyAction uint16, modifierKeyState uint32, keyboardType uint32, keyTranslateOptions uint32, deadKeyState *uint32, maxStringLength unsafe.Pointer, actualStringLength unsafe.Pointer, unicodeString *uint16) int32 {
+func UCKeyTranslate(keyLayoutPtr *UCKeyboardLayout, virtualKeyCode uint16, keyAction uint16, modifierKeyState uint32, keyboardType uint32, keyTranslateOptions uint32, deadKeyState *uint32, maxStringLength uint, actualStringLength *uint, unicodeString *uint16) int32 {
 	result, callErr := TryUCKeyTranslate(keyLayoutPtr, virtualKeyCode, keyAction, modifierKeyState, keyboardType, keyTranslateOptions, deadKeyState, maxStringLength, actualStringLength, unicodeString)
 	if callErr != nil {
 		panic(callErr)
@@ -37162,17 +37664,16 @@ func UCKeyTranslate(keyLayoutPtr unsafe.Pointer, virtualKeyCode uint16, keyActio
 	return result
 }
 
-var _uCTypeSelectAddKeyToSelectorSymbol uintptr
+var _uCTypeSelectAddKeyToSelector func(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime float64, updateFlag *bool) int32
 var _uCTypeSelectAddKeyToSelectorErr error
 
 // TryUCTypeSelectAddKeyToSelector is like [UCTypeSelectAddKeyToSelector] but returns an error
 // instead of panicking if UCTypeSelectAddKeyToSelector is unavailable at run time.
-func TryUCTypeSelectAddKeyToSelector(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime unsafe.Pointer, updateFlag unsafe.Pointer) (int32, error) {
-	if _uCTypeSelectAddKeyToSelectorSymbol == 0 {
+func TryUCTypeSelectAddKeyToSelector(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime float64, updateFlag *bool) (int32, error) {
+	if _uCTypeSelectAddKeyToSelector == nil {
 		return 0, symbolCallError("UCTypeSelectAddKeyToSelector", "10.4", _uCTypeSelectAddKeyToSelectorErr)
 	}
-	_r1 := appleffi.Call4(_uCTypeSelectAddKeyToSelectorSymbol, uintptr(inRef), uintptr(inText), uintptr(inEventTime), uintptr(updateFlag))
-	return int32(_r1), nil
+	return _uCTypeSelectAddKeyToSelector(inRef, inText, inEventTime, updateFlag), nil
 }
 
 // UCTypeSelectAddKeyToSelector.
@@ -37183,7 +37684,7 @@ func TryUCTypeSelectAddKeyToSelector(inRef UCTypeSelectRef, inText corefoundatio
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/coreservices/1390517-uctypeselectaddkeytoselector
-func UCTypeSelectAddKeyToSelector(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime unsafe.Pointer, updateFlag unsafe.Pointer) int32 {
+func UCTypeSelectAddKeyToSelector(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime float64, updateFlag *bool) int32 {
 	result, callErr := TryUCTypeSelectAddKeyToSelector(inRef, inText, inEventTime, updateFlag)
 	if callErr != nil {
 		panic(callErr)
@@ -37191,17 +37692,16 @@ func UCTypeSelectAddKeyToSelector(inRef UCTypeSelectRef, inText corefoundation.C
 	return result
 }
 
-var _uCTypeSelectCompareSymbol uintptr
+var _uCTypeSelectCompare func(ref UCTypeSelectRef, inText corefoundation.CFStringRef, result *UCTypeSelectCompareResult) int32
 var _uCTypeSelectCompareErr error
 
 // TryUCTypeSelectCompare is like [UCTypeSelectCompare] but returns an error
 // instead of panicking if UCTypeSelectCompare is unavailable at run time.
 func TryUCTypeSelectCompare(ref UCTypeSelectRef, inText corefoundation.CFStringRef, result *UCTypeSelectCompareResult) (int32, error) {
-	if _uCTypeSelectCompareSymbol == 0 {
+	if _uCTypeSelectCompare == nil {
 		return 0, symbolCallError("UCTypeSelectCompare", "10.4", _uCTypeSelectCompareErr)
 	}
-	_r1 := appleffi.Call3(_uCTypeSelectCompareSymbol, uintptr(ref), uintptr(inText), uintptr(unsafe.Pointer(result)))
-	return int32(_r1), nil
+	return _uCTypeSelectCompare(ref, inText, result), nil
 }
 
 // UCTypeSelectCompare.
@@ -37220,16 +37720,17 @@ func UCTypeSelectCompare(ref UCTypeSelectRef, inText corefoundation.CFStringRef,
 	return result0
 }
 
-var _uCTypeSelectCreateSelector func(locale LocaleRef, opVariant LocaleOperationVariant, options UCCollateOptions, newSelector *UCTypeSelectRef) int32
+var _uCTypeSelectCreateSelectorSymbol uintptr
 var _uCTypeSelectCreateSelectorErr error
 
 // TryUCTypeSelectCreateSelector is like [UCTypeSelectCreateSelector] but returns an error
 // instead of panicking if UCTypeSelectCreateSelector is unavailable at run time.
 func TryUCTypeSelectCreateSelector(locale LocaleRef, opVariant LocaleOperationVariant, options UCCollateOptions, newSelector *UCTypeSelectRef) (int32, error) {
-	if _uCTypeSelectCreateSelector == nil {
+	if _uCTypeSelectCreateSelectorSymbol == 0 {
 		return 0, symbolCallError("UCTypeSelectCreateSelector", "10.4", _uCTypeSelectCreateSelectorErr)
 	}
-	return _uCTypeSelectCreateSelector(locale, opVariant, options, newSelector), nil
+	_r1 := appleffi.Call4(_uCTypeSelectCreateSelectorSymbol, uintptr(locale), uintptr(opVariant), uintptr(options), uintptr(unsafe.Pointer(newSelector)))
+	return int32(_r1), nil
 }
 
 // UCTypeSelectCreateSelector.
@@ -37276,17 +37777,16 @@ func UCTypeSelectFindItem(ref UCTypeSelectRef, listSize uint32, listDataPtr unsa
 	return result
 }
 
-var _uCTypeSelectFlushSelectorDataSymbol uintptr
+var _uCTypeSelectFlushSelectorData func(ref UCTypeSelectRef) int32
 var _uCTypeSelectFlushSelectorDataErr error
 
 // TryUCTypeSelectFlushSelectorData is like [UCTypeSelectFlushSelectorData] but returns an error
 // instead of panicking if UCTypeSelectFlushSelectorData is unavailable at run time.
 func TryUCTypeSelectFlushSelectorData(ref UCTypeSelectRef) (int32, error) {
-	if _uCTypeSelectFlushSelectorDataSymbol == 0 {
+	if _uCTypeSelectFlushSelectorData == nil {
 		return 0, symbolCallError("UCTypeSelectFlushSelectorData", "10.4", _uCTypeSelectFlushSelectorDataErr)
 	}
-	_r1 := appleffi.Call1(_uCTypeSelectFlushSelectorDataSymbol, uintptr(ref))
-	return int32(_r1), nil
+	return _uCTypeSelectFlushSelectorData(ref), nil
 }
 
 // UCTypeSelectFlushSelectorData.
@@ -37362,17 +37862,16 @@ func UCTypeSelectWalkList(ref UCTypeSelectRef, currSelect corefoundation.CFStrin
 	return result
 }
 
-var _uCTypeSelectWouldResetBufferSymbol uintptr
+var _uCTypeSelectWouldResetBuffer func(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime float64) bool
 var _uCTypeSelectWouldResetBufferErr error
 
 // TryUCTypeSelectWouldResetBuffer is like [UCTypeSelectWouldResetBuffer] but returns an error
 // instead of panicking if UCTypeSelectWouldResetBuffer is unavailable at run time.
-func TryUCTypeSelectWouldResetBuffer(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime unsafe.Pointer) (bool, error) {
-	if _uCTypeSelectWouldResetBufferSymbol == 0 {
+func TryUCTypeSelectWouldResetBuffer(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime float64) (bool, error) {
+	if _uCTypeSelectWouldResetBuffer == nil {
 		return false, symbolCallError("UCTypeSelectWouldResetBuffer", "10.4", _uCTypeSelectWouldResetBufferErr)
 	}
-	_r1 := appleffi.Call3(_uCTypeSelectWouldResetBufferSymbol, uintptr(inRef), uintptr(inText), uintptr(inEventTime))
-	return byte(_r1) != 0, nil
+	return _uCTypeSelectWouldResetBuffer(inRef, inText, inEventTime), nil
 }
 
 // UCTypeSelectWouldResetBuffer.
@@ -37383,7 +37882,7 @@ func TryUCTypeSelectWouldResetBuffer(inRef UCTypeSelectRef, inText corefoundatio
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/coreservices/1390538-uctypeselectwouldresetbuffer
-func UCTypeSelectWouldResetBuffer(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime unsafe.Pointer) bool {
+func UCTypeSelectWouldResetBuffer(inRef UCTypeSelectRef, inText corefoundation.CFStringRef, inEventTime float64) bool {
 	result, callErr := TryUCTypeSelectWouldResetBuffer(inRef, inText, inEventTime)
 	if callErr != nil {
 		panic(callErr)
@@ -38040,17 +38539,16 @@ func UnsignedFixedMulDiv(value uint32, multiplier uint32, divisor uint32) uint32
 	return result
 }
 
-var _upTimeSymbol uintptr
+var _upTime func() uint64
 var _upTimeErr error
 
 // TryUpTime is like [UpTime] but returns an error
 // instead of panicking if UpTime is unavailable at run time.
 func TryUpTime() (uint64, error) {
-	if _upTimeSymbol == 0 {
+	if _upTime == nil {
 		return 0, symbolCallError("UpTime", "10.0", _upTimeErr)
 	}
-	_r1 := appleffi.Call0(_upTimeSymbol)
-	return uint64(_r1), nil
+	return _upTime(), nil
 }
 
 // UpTime.
@@ -38071,17 +38569,16 @@ func UpTime() uint64 {
 	return result
 }
 
-var _updateIconRefSymbol uintptr
+var _updateIconRef func(theIconRef IconRef) int16
 var _updateIconRefErr error
 
 // TryUpdateIconRef is like [UpdateIconRef] but returns an error
 // instead of panicking if UpdateIconRef is unavailable at run time.
 func TryUpdateIconRef(theIconRef IconRef) (int16, error) {
-	if _updateIconRefSymbol == 0 {
+	if _updateIconRef == nil {
 		return 0, symbolCallError("UpdateIconRef", "10.0", _updateIconRefErr)
 	}
-	_r1 := appleffi.Call1(_updateIconRefSymbol, uintptr(theIconRef))
-	return int16(_r1), nil
+	return _updateIconRef(theIconRef), nil
 }
 
 // UpdateIconRef.
@@ -38251,17 +38748,16 @@ func WSGetCFTypeIDFromWSTypeID(typeID int32) uint {
 	return result
 }
 
-var _wSGetWSTypeIDFromCFTypeSymbol uintptr
+var _wSGetWSTypeIDFromCFType func(ref corefoundation.CFTypeRef) int32
 var _wSGetWSTypeIDFromCFTypeErr error
 
 // TryWSGetWSTypeIDFromCFType is like [WSGetWSTypeIDFromCFType] but returns an error
 // instead of panicking if WSGetWSTypeIDFromCFType is unavailable at run time.
 func TryWSGetWSTypeIDFromCFType(ref corefoundation.CFTypeRef) (int32, error) {
-	if _wSGetWSTypeIDFromCFTypeSymbol == 0 {
+	if _wSGetWSTypeIDFromCFType == nil {
 		return 0, symbolCallError("WSGetWSTypeIDFromCFType", "10.2", _wSGetWSTypeIDFromCFTypeErr)
 	}
-	_r1 := appleffi.Call1(_wSGetWSTypeIDFromCFTypeSymbol, uintptr(ref))
-	return int32(_r1), nil
+	return _wSGetWSTypeIDFromCFType(ref), nil
 }
 
 // WSGetWSTypeIDFromCFType returns the [WSTypeID] associated with a given [CFTypeRef].
@@ -38282,16 +38778,16 @@ func WSGetWSTypeIDFromCFType(ref corefoundation.CFTypeRef) int32 {
 	return result
 }
 
-var _wSMethodInvocationAddDeserializationOverride func(invocation WSMethodInvocationRef, typeNamespace corefoundation.CFStringRef, typeName corefoundation.CFStringRef, deserializationProc unsafe.Pointer, context *WSClientContext)
+var _wSMethodInvocationAddDeserializationOverrideSymbol uintptr
 var _wSMethodInvocationAddDeserializationOverrideErr error
 
 // TryWSMethodInvocationAddDeserializationOverride is like [WSMethodInvocationAddDeserializationOverride] but returns an error
 // instead of panicking if WSMethodInvocationAddDeserializationOverride is unavailable at run time.
 func TryWSMethodInvocationAddDeserializationOverride(invocation WSMethodInvocationRef, typeNamespace corefoundation.CFStringRef, typeName corefoundation.CFStringRef, deserializationProc unsafe.Pointer, context *WSClientContext) error {
-	if _wSMethodInvocationAddDeserializationOverride == nil {
+	if _wSMethodInvocationAddDeserializationOverrideSymbol == 0 {
 		return symbolCallError("WSMethodInvocationAddDeserializationOverride", "10.2", _wSMethodInvocationAddDeserializationOverrideErr)
 	}
-	_wSMethodInvocationAddDeserializationOverride(invocation, typeNamespace, typeName, deserializationProc, context)
+	appleffi.Call5(_wSMethodInvocationAddDeserializationOverrideSymbol, uintptr(invocation), uintptr(typeNamespace), uintptr(typeName), uintptr(deserializationProc), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -38311,16 +38807,16 @@ func WSMethodInvocationAddDeserializationOverride(invocation WSMethodInvocationR
 	}
 }
 
-var _wSMethodInvocationAddSerializationOverride func(invocation WSMethodInvocationRef, objType uint, serializationProc unsafe.Pointer, context *WSClientContext)
+var _wSMethodInvocationAddSerializationOverrideSymbol uintptr
 var _wSMethodInvocationAddSerializationOverrideErr error
 
 // TryWSMethodInvocationAddSerializationOverride is like [WSMethodInvocationAddSerializationOverride] but returns an error
 // instead of panicking if WSMethodInvocationAddSerializationOverride is unavailable at run time.
 func TryWSMethodInvocationAddSerializationOverride(invocation WSMethodInvocationRef, objType uint, serializationProc unsafe.Pointer, context *WSClientContext) error {
-	if _wSMethodInvocationAddSerializationOverride == nil {
+	if _wSMethodInvocationAddSerializationOverrideSymbol == 0 {
 		return symbolCallError("WSMethodInvocationAddSerializationOverride", "10.2", _wSMethodInvocationAddSerializationOverrideErr)
 	}
-	_wSMethodInvocationAddSerializationOverride(invocation, objType, serializationProc, context)
+	appleffi.Call4(_wSMethodInvocationAddSerializationOverrideSymbol, uintptr(invocation), uintptr(objType), uintptr(serializationProc), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -38340,16 +38836,17 @@ func WSMethodInvocationAddSerializationOverride(invocation WSMethodInvocationRef
 	}
 }
 
-var _wSMethodInvocationCopyParameters func(invocation WSMethodInvocationRef, parameterOrder *corefoundation.CFArrayRef) corefoundation.CFDictionaryRef
+var _wSMethodInvocationCopyParametersSymbol uintptr
 var _wSMethodInvocationCopyParametersErr error
 
 // TryWSMethodInvocationCopyParameters is like [WSMethodInvocationCopyParameters] but returns an error
 // instead of panicking if WSMethodInvocationCopyParameters is unavailable at run time.
 func TryWSMethodInvocationCopyParameters(invocation WSMethodInvocationRef, parameterOrder *corefoundation.CFArrayRef) (corefoundation.CFDictionaryRef, error) {
-	if _wSMethodInvocationCopyParameters == nil {
+	if _wSMethodInvocationCopyParametersSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("WSMethodInvocationCopyParameters", "10.2", _wSMethodInvocationCopyParametersErr)
 	}
-	return _wSMethodInvocationCopyParameters(invocation, parameterOrder), nil
+	_r1 := appleffi.Call2(_wSMethodInvocationCopyParametersSymbol, uintptr(invocation), uintptr(unsafe.Pointer(parameterOrder)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // WSMethodInvocationCopyParameters creates a copy of the parameters dictionary and sets the order in an array.
@@ -38400,16 +38897,17 @@ func WSMethodInvocationCopyProperty(invocation WSMethodInvocationRef, propertyNa
 	return result
 }
 
-var _wSMethodInvocationCopySerialization func(invocation WSMethodInvocationRef) corefoundation.CFDataRef
+var _wSMethodInvocationCopySerializationSymbol uintptr
 var _wSMethodInvocationCopySerializationErr error
 
 // TryWSMethodInvocationCopySerialization is like [WSMethodInvocationCopySerialization] but returns an error
 // instead of panicking if WSMethodInvocationCopySerialization is unavailable at run time.
 func TryWSMethodInvocationCopySerialization(invocation WSMethodInvocationRef) (corefoundation.CFDataRef, error) {
-	if _wSMethodInvocationCopySerialization == nil {
+	if _wSMethodInvocationCopySerializationSymbol == 0 {
 		return *new(corefoundation.CFDataRef), symbolCallError("WSMethodInvocationCopySerialization", "10.2", _wSMethodInvocationCopySerializationErr)
 	}
-	return _wSMethodInvocationCopySerialization(invocation), nil
+	_r1 := appleffi.Call1(_wSMethodInvocationCopySerializationSymbol, uintptr(invocation))
+	return corefoundation.CFDataRef(_r1), nil
 }
 
 // WSMethodInvocationCopySerialization creates an XML serialization of a method invocation.
@@ -38430,16 +38928,17 @@ func WSMethodInvocationCopySerialization(invocation WSMethodInvocationRef) coref
 	return result
 }
 
-var _wSMethodInvocationCreate func(url corefoundation.CFURLRef, methodName corefoundation.CFStringRef, protocol_ corefoundation.CFStringRef) WSMethodInvocationRef
+var _wSMethodInvocationCreateSymbol uintptr
 var _wSMethodInvocationCreateErr error
 
 // TryWSMethodInvocationCreate is like [WSMethodInvocationCreate] but returns an error
 // instead of panicking if WSMethodInvocationCreate is unavailable at run time.
 func TryWSMethodInvocationCreate(url corefoundation.CFURLRef, methodName corefoundation.CFStringRef, protocol_ corefoundation.CFStringRef) (WSMethodInvocationRef, error) {
-	if _wSMethodInvocationCreate == nil {
+	if _wSMethodInvocationCreateSymbol == 0 {
 		return *new(WSMethodInvocationRef), symbolCallError("WSMethodInvocationCreate", "10.2", _wSMethodInvocationCreateErr)
 	}
-	return _wSMethodInvocationCreate(url, methodName, protocol_), nil
+	_r1 := appleffi.Call3(_wSMethodInvocationCreateSymbol, uintptr(url), uintptr(methodName), uintptr(protocol_))
+	return WSMethodInvocationRef(_r1), nil
 }
 
 // WSMethodInvocationCreate creates a reference to a method invocation, containing the URL of the service, the operation name, and the protocol.
@@ -38460,16 +38959,17 @@ func WSMethodInvocationCreate(url corefoundation.CFURLRef, methodName corefounda
 	return result
 }
 
-var _wSMethodInvocationCreateFromSerialization func(contract corefoundation.CFDataRef) WSMethodInvocationRef
+var _wSMethodInvocationCreateFromSerializationSymbol uintptr
 var _wSMethodInvocationCreateFromSerializationErr error
 
 // TryWSMethodInvocationCreateFromSerialization is like [WSMethodInvocationCreateFromSerialization] but returns an error
 // instead of panicking if WSMethodInvocationCreateFromSerialization is unavailable at run time.
 func TryWSMethodInvocationCreateFromSerialization(contract corefoundation.CFDataRef) (WSMethodInvocationRef, error) {
-	if _wSMethodInvocationCreateFromSerialization == nil {
+	if _wSMethodInvocationCreateFromSerializationSymbol == 0 {
 		return *new(WSMethodInvocationRef), symbolCallError("WSMethodInvocationCreateFromSerialization", "10.2", _wSMethodInvocationCreateFromSerializationErr)
 	}
-	return _wSMethodInvocationCreateFromSerialization(contract), nil
+	_r1 := appleffi.Call1(_wSMethodInvocationCreateFromSerializationSymbol, uintptr(contract))
+	return WSMethodInvocationRef(_r1), nil
 }
 
 // WSMethodInvocationCreateFromSerialization creates a method invocation object from an XML serialization.
@@ -38521,16 +39021,17 @@ func WSMethodInvocationGetTypeID() uint {
 	return result
 }
 
-var _wSMethodInvocationInvoke func(invocation WSMethodInvocationRef) corefoundation.CFDictionaryRef
+var _wSMethodInvocationInvokeSymbol uintptr
 var _wSMethodInvocationInvokeErr error
 
 // TryWSMethodInvocationInvoke is like [WSMethodInvocationInvoke] but returns an error
 // instead of panicking if WSMethodInvocationInvoke is unavailable at run time.
 func TryWSMethodInvocationInvoke(invocation WSMethodInvocationRef) (corefoundation.CFDictionaryRef, error) {
-	if _wSMethodInvocationInvoke == nil {
+	if _wSMethodInvocationInvokeSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("WSMethodInvocationInvoke", "10.2", _wSMethodInvocationInvokeErr)
 	}
-	return _wSMethodInvocationInvoke(invocation), nil
+	_r1 := appleffi.Call1(_wSMethodInvocationInvokeSymbol, uintptr(invocation))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // WSMethodInvocationInvoke invokes an web services operation synchronously.
@@ -38551,16 +39052,16 @@ func WSMethodInvocationInvoke(invocation WSMethodInvocationRef) corefoundation.C
 	return result
 }
 
-var _wSMethodInvocationScheduleWithRunLoop func(invocation WSMethodInvocationRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
+var _wSMethodInvocationScheduleWithRunLoopSymbol uintptr
 var _wSMethodInvocationScheduleWithRunLoopErr error
 
 // TryWSMethodInvocationScheduleWithRunLoop is like [WSMethodInvocationScheduleWithRunLoop] but returns an error
 // instead of panicking if WSMethodInvocationScheduleWithRunLoop is unavailable at run time.
 func TryWSMethodInvocationScheduleWithRunLoop(invocation WSMethodInvocationRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
-	if _wSMethodInvocationScheduleWithRunLoop == nil {
+	if _wSMethodInvocationScheduleWithRunLoopSymbol == 0 {
 		return symbolCallError("WSMethodInvocationScheduleWithRunLoop", "10.2", _wSMethodInvocationScheduleWithRunLoopErr)
 	}
-	_wSMethodInvocationScheduleWithRunLoop(invocation, runLoop, runLoopMode)
+	appleffi.Call3(_wSMethodInvocationScheduleWithRunLoopSymbol, uintptr(invocation), uintptr(runLoop), uintptr(runLoopMode))
 	return nil
 }
 
@@ -38580,16 +39081,16 @@ func WSMethodInvocationScheduleWithRunLoop(invocation WSMethodInvocationRef, run
 	}
 }
 
-var _wSMethodInvocationSetCallBack func(invocation WSMethodInvocationRef, clientCB unsafe.Pointer, context *WSClientContext)
+var _wSMethodInvocationSetCallBackSymbol uintptr
 var _wSMethodInvocationSetCallBackErr error
 
 // TryWSMethodInvocationSetCallBack is like [WSMethodInvocationSetCallBack] but returns an error
 // instead of panicking if WSMethodInvocationSetCallBack is unavailable at run time.
 func TryWSMethodInvocationSetCallBack(invocation WSMethodInvocationRef, clientCB unsafe.Pointer, context *WSClientContext) error {
-	if _wSMethodInvocationSetCallBack == nil {
+	if _wSMethodInvocationSetCallBackSymbol == 0 {
 		return symbolCallError("WSMethodInvocationSetCallBack", "10.2", _wSMethodInvocationSetCallBackErr)
 	}
-	_wSMethodInvocationSetCallBack(invocation, clientCB, context)
+	appleffi.Call3(_wSMethodInvocationSetCallBackSymbol, uintptr(invocation), uintptr(clientCB), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -38609,16 +39110,16 @@ func WSMethodInvocationSetCallBack(invocation WSMethodInvocationRef, clientCB un
 	}
 }
 
-var _wSMethodInvocationSetParameters func(invocation WSMethodInvocationRef, parameters corefoundation.CFDictionaryRef, parameterOrder corefoundation.CFArrayRef)
+var _wSMethodInvocationSetParametersSymbol uintptr
 var _wSMethodInvocationSetParametersErr error
 
 // TryWSMethodInvocationSetParameters is like [WSMethodInvocationSetParameters] but returns an error
 // instead of panicking if WSMethodInvocationSetParameters is unavailable at run time.
 func TryWSMethodInvocationSetParameters(invocation WSMethodInvocationRef, parameters corefoundation.CFDictionaryRef, parameterOrder corefoundation.CFArrayRef) error {
-	if _wSMethodInvocationSetParameters == nil {
+	if _wSMethodInvocationSetParametersSymbol == 0 {
 		return symbolCallError("WSMethodInvocationSetParameters", "10.2", _wSMethodInvocationSetParametersErr)
 	}
-	_wSMethodInvocationSetParameters(invocation, parameters, parameterOrder)
+	appleffi.Call3(_wSMethodInvocationSetParametersSymbol, uintptr(invocation), uintptr(parameters), uintptr(parameterOrder))
 	return nil
 }
 
@@ -38667,16 +39168,16 @@ func WSMethodInvocationSetProperty(invocation WSMethodInvocationRef, propertyNam
 	}
 }
 
-var _wSMethodInvocationUnscheduleFromRunLoop func(invocation WSMethodInvocationRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
+var _wSMethodInvocationUnscheduleFromRunLoopSymbol uintptr
 var _wSMethodInvocationUnscheduleFromRunLoopErr error
 
 // TryWSMethodInvocationUnscheduleFromRunLoop is like [WSMethodInvocationUnscheduleFromRunLoop] but returns an error
 // instead of panicking if WSMethodInvocationUnscheduleFromRunLoop is unavailable at run time.
 func TryWSMethodInvocationUnscheduleFromRunLoop(invocation WSMethodInvocationRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
-	if _wSMethodInvocationUnscheduleFromRunLoop == nil {
+	if _wSMethodInvocationUnscheduleFromRunLoopSymbol == 0 {
 		return symbolCallError("WSMethodInvocationUnscheduleFromRunLoop", "10.2", _wSMethodInvocationUnscheduleFromRunLoopErr)
 	}
-	_wSMethodInvocationUnscheduleFromRunLoop(invocation, runLoop, runLoopMode)
+	appleffi.Call3(_wSMethodInvocationUnscheduleFromRunLoopSymbol, uintptr(invocation), uintptr(runLoop), uintptr(runLoopMode))
 	return nil
 }
 
@@ -38727,16 +39228,17 @@ func WSMethodResultIsFault(methodResult corefoundation.CFDictionaryRef) bool {
 	return result
 }
 
-var _wSProtocolHandlerCopyFaultDocument func(ref WSProtocolHandlerRef, methodContext corefoundation.CFDictionaryRef, faultDict corefoundation.CFDictionaryRef) corefoundation.CFDataRef
+var _wSProtocolHandlerCopyFaultDocumentSymbol uintptr
 var _wSProtocolHandlerCopyFaultDocumentErr error
 
 // TryWSProtocolHandlerCopyFaultDocument is like [WSProtocolHandlerCopyFaultDocument] but returns an error
 // instead of panicking if WSProtocolHandlerCopyFaultDocument is unavailable at run time.
 func TryWSProtocolHandlerCopyFaultDocument(ref WSProtocolHandlerRef, methodContext corefoundation.CFDictionaryRef, faultDict corefoundation.CFDictionaryRef) (corefoundation.CFDataRef, error) {
-	if _wSProtocolHandlerCopyFaultDocument == nil {
+	if _wSProtocolHandlerCopyFaultDocumentSymbol == 0 {
 		return *new(corefoundation.CFDataRef), symbolCallError("WSProtocolHandlerCopyFaultDocument", "10.3", _wSProtocolHandlerCopyFaultDocumentErr)
 	}
-	return _wSProtocolHandlerCopyFaultDocument(ref, methodContext, faultDict), nil
+	_r1 := appleffi.Call3(_wSProtocolHandlerCopyFaultDocumentSymbol, uintptr(ref), uintptr(methodContext), uintptr(faultDict))
+	return corefoundation.CFDataRef(_r1), nil
 }
 
 // WSProtocolHandlerCopyFaultDocument creates a Fault XML response for a given WSProtocolHandler and fault details dictionary.
@@ -38787,16 +39289,17 @@ func WSProtocolHandlerCopyProperty(ref WSProtocolHandlerRef, propertyName corefo
 	return result
 }
 
-var _wSProtocolHandlerCopyReplyDictionary func(ref WSProtocolHandlerRef, methodName corefoundation.CFStringRef, data corefoundation.CFDataRef) corefoundation.CFDictionaryRef
+var _wSProtocolHandlerCopyReplyDictionarySymbol uintptr
 var _wSProtocolHandlerCopyReplyDictionaryErr error
 
 // TryWSProtocolHandlerCopyReplyDictionary is like [WSProtocolHandlerCopyReplyDictionary] but returns an error
 // instead of panicking if WSProtocolHandlerCopyReplyDictionary is unavailable at run time.
 func TryWSProtocolHandlerCopyReplyDictionary(ref WSProtocolHandlerRef, methodName corefoundation.CFStringRef, data corefoundation.CFDataRef) (corefoundation.CFDictionaryRef, error) {
-	if _wSProtocolHandlerCopyReplyDictionary == nil {
+	if _wSProtocolHandlerCopyReplyDictionarySymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("WSProtocolHandlerCopyReplyDictionary", "10.3", _wSProtocolHandlerCopyReplyDictionaryErr)
 	}
-	return _wSProtocolHandlerCopyReplyDictionary(ref, methodName, data), nil
+	_r1 := appleffi.Call3(_wSProtocolHandlerCopyReplyDictionarySymbol, uintptr(ref), uintptr(methodName), uintptr(data))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // WSProtocolHandlerCopyReplyDictionary parses an incoming XML document as if it were the reply of a method.
@@ -38847,16 +39350,17 @@ func WSProtocolHandlerCopyReplyDocument(ref WSProtocolHandlerRef, methodContext 
 	return result
 }
 
-var _wSProtocolHandlerCopyRequestDictionary func(ref WSProtocolHandlerRef, data corefoundation.CFDataRef) corefoundation.CFDictionaryRef
+var _wSProtocolHandlerCopyRequestDictionarySymbol uintptr
 var _wSProtocolHandlerCopyRequestDictionaryErr error
 
 // TryWSProtocolHandlerCopyRequestDictionary is like [WSProtocolHandlerCopyRequestDictionary] but returns an error
 // instead of panicking if WSProtocolHandlerCopyRequestDictionary is unavailable at run time.
 func TryWSProtocolHandlerCopyRequestDictionary(ref WSProtocolHandlerRef, data corefoundation.CFDataRef) (corefoundation.CFDictionaryRef, error) {
-	if _wSProtocolHandlerCopyRequestDictionary == nil {
+	if _wSProtocolHandlerCopyRequestDictionarySymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("WSProtocolHandlerCopyRequestDictionary", "10.3", _wSProtocolHandlerCopyRequestDictionaryErr)
 	}
-	return _wSProtocolHandlerCopyRequestDictionary(ref, data), nil
+	_r1 := appleffi.Call2(_wSProtocolHandlerCopyRequestDictionarySymbol, uintptr(ref), uintptr(data))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // WSProtocolHandlerCopyRequestDictionary parses an incoming XML document for the method name and parameters.
@@ -38877,16 +39381,17 @@ func WSProtocolHandlerCopyRequestDictionary(ref WSProtocolHandlerRef, data coref
 	return result
 }
 
-var _wSProtocolHandlerCopyRequestDocument func(ref WSProtocolHandlerRef, methodName corefoundation.CFStringRef, methodParams corefoundation.CFDictionaryRef, methodParamOrder corefoundation.CFArrayRef, methodExtras corefoundation.CFDictionaryRef) corefoundation.CFDataRef
+var _wSProtocolHandlerCopyRequestDocumentSymbol uintptr
 var _wSProtocolHandlerCopyRequestDocumentErr error
 
 // TryWSProtocolHandlerCopyRequestDocument is like [WSProtocolHandlerCopyRequestDocument] but returns an error
 // instead of panicking if WSProtocolHandlerCopyRequestDocument is unavailable at run time.
 func TryWSProtocolHandlerCopyRequestDocument(ref WSProtocolHandlerRef, methodName corefoundation.CFStringRef, methodParams corefoundation.CFDictionaryRef, methodParamOrder corefoundation.CFArrayRef, methodExtras corefoundation.CFDictionaryRef) (corefoundation.CFDataRef, error) {
-	if _wSProtocolHandlerCopyRequestDocument == nil {
+	if _wSProtocolHandlerCopyRequestDocumentSymbol == 0 {
 		return *new(corefoundation.CFDataRef), symbolCallError("WSProtocolHandlerCopyRequestDocument", "10.3", _wSProtocolHandlerCopyRequestDocumentErr)
 	}
-	return _wSProtocolHandlerCopyRequestDocument(ref, methodName, methodParams, methodParamOrder, methodExtras), nil
+	_r1 := appleffi.Call5(_wSProtocolHandlerCopyRequestDocumentSymbol, uintptr(ref), uintptr(methodName), uintptr(methodParams), uintptr(methodParamOrder), uintptr(methodExtras))
+	return corefoundation.CFDataRef(_r1), nil
 }
 
 // WSProtocolHandlerCopyRequestDocument creates an XML request for a given [WSProtocolHandler] and parameter list.
@@ -38907,16 +39412,17 @@ func WSProtocolHandlerCopyRequestDocument(ref WSProtocolHandlerRef, methodName c
 	return result
 }
 
-var _wSProtocolHandlerCreate func(allocator corefoundation.CFAllocatorRef, protocol_ corefoundation.CFStringRef) WSProtocolHandlerRef
+var _wSProtocolHandlerCreateSymbol uintptr
 var _wSProtocolHandlerCreateErr error
 
 // TryWSProtocolHandlerCreate is like [WSProtocolHandlerCreate] but returns an error
 // instead of panicking if WSProtocolHandlerCreate is unavailable at run time.
 func TryWSProtocolHandlerCreate(allocator corefoundation.CFAllocatorRef, protocol_ corefoundation.CFStringRef) (WSProtocolHandlerRef, error) {
-	if _wSProtocolHandlerCreate == nil {
+	if _wSProtocolHandlerCreateSymbol == 0 {
 		return *new(WSProtocolHandlerRef), symbolCallError("WSProtocolHandlerCreate", "10.3", _wSProtocolHandlerCreateErr)
 	}
-	return _wSProtocolHandlerCreate(allocator, protocol_), nil
+	_r1 := appleffi.Call2(_wSProtocolHandlerCreateSymbol, uintptr(allocator), uintptr(protocol_))
+	return WSProtocolHandlerRef(_r1), nil
 }
 
 // WSProtocolHandlerCreate creates a [WSProtocolHandlerRef] for use in translating an XML document.
@@ -38968,16 +39474,16 @@ func WSProtocolHandlerGetTypeID() uint {
 	return result
 }
 
-var _wSProtocolHandlerSetDeserializationOverride func(protocol_ WSProtocolHandlerRef, typeNamespace corefoundation.CFStringRef, typeName corefoundation.CFStringRef, deserializationProc unsafe.Pointer, context *WSClientContext)
+var _wSProtocolHandlerSetDeserializationOverrideSymbol uintptr
 var _wSProtocolHandlerSetDeserializationOverrideErr error
 
 // TryWSProtocolHandlerSetDeserializationOverride is like [WSProtocolHandlerSetDeserializationOverride] but returns an error
 // instead of panicking if WSProtocolHandlerSetDeserializationOverride is unavailable at run time.
 func TryWSProtocolHandlerSetDeserializationOverride(protocol_ WSProtocolHandlerRef, typeNamespace corefoundation.CFStringRef, typeName corefoundation.CFStringRef, deserializationProc unsafe.Pointer, context *WSClientContext) error {
-	if _wSProtocolHandlerSetDeserializationOverride == nil {
+	if _wSProtocolHandlerSetDeserializationOverrideSymbol == 0 {
 		return symbolCallError("WSProtocolHandlerSetDeserializationOverride", "10.3", _wSProtocolHandlerSetDeserializationOverrideErr)
 	}
-	_wSProtocolHandlerSetDeserializationOverride(protocol_, typeNamespace, typeName, deserializationProc, context)
+	appleffi.Call5(_wSProtocolHandlerSetDeserializationOverrideSymbol, uintptr(protocol_), uintptr(typeNamespace), uintptr(typeName), uintptr(deserializationProc), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -39026,16 +39532,16 @@ func WSProtocolHandlerSetProperty(ref WSProtocolHandlerRef, propertyName corefou
 	}
 }
 
-var _wSProtocolHandlerSetSerializationOverride func(protocol_ WSProtocolHandlerRef, objType uint, serializationProc unsafe.Pointer, context *WSClientContext)
+var _wSProtocolHandlerSetSerializationOverrideSymbol uintptr
 var _wSProtocolHandlerSetSerializationOverrideErr error
 
 // TryWSProtocolHandlerSetSerializationOverride is like [WSProtocolHandlerSetSerializationOverride] but returns an error
 // instead of panicking if WSProtocolHandlerSetSerializationOverride is unavailable at run time.
 func TryWSProtocolHandlerSetSerializationOverride(protocol_ WSProtocolHandlerRef, objType uint, serializationProc unsafe.Pointer, context *WSClientContext) error {
-	if _wSProtocolHandlerSetSerializationOverride == nil {
+	if _wSProtocolHandlerSetSerializationOverrideSymbol == 0 {
 		return symbolCallError("WSProtocolHandlerSetSerializationOverride", "10.3", _wSProtocolHandlerSetSerializationOverrideErr)
 	}
-	_wSProtocolHandlerSetSerializationOverride(protocol_, objType, serializationProc, context)
+	appleffi.Call4(_wSProtocolHandlerSetSerializationOverrideSymbol, uintptr(protocol_), uintptr(objType), uintptr(serializationProc), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -39726,42 +40232,6 @@ func Dec2num(d *Decimal) float64 {
 	return result
 }
 
-var _dec2numlSymbol uintptr
-var _dec2numlErr error
-
-// TryDec2numl is like [Dec2numl] but returns an error
-// instead of panicking if dec2numl is unavailable at run time.
-func TryDec2numl(d *Decimal) (float64, error) {
-	if _dec2numlSymbol == 0 {
-		return 0.0, symbolCallError("dec2numl", "10.0", _dec2numlErr)
-	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if d != nil {
-		_pinner.Pin(d)
-	}
-	_args[0] = uintptr(unsafe.Pointer(d))
-	_, _rf1 := appleffi.CallFloat(_dec2numlSymbol, 1, &_args, 0)
-	return math.Float64frombits(uint64(_rf1)), nil
-}
-
-// Dec2numl.
-//
-// It panics if dec2numl is unavailable at run time;
-// use [TryDec2numl] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/coreservices/1492631-dec2numl
-func Dec2numl(d *Decimal) float64 {
-	result, callErr := TryDec2numl(d)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _dec2sSymbol uintptr
 var _dec2sErr error
 
@@ -40175,45 +40645,6 @@ func Num2dec(f *Decform, x float64, d *Decimal) {
 	}
 }
 
-var _num2declSymbol uintptr
-var _num2declErr error
-
-// TryNum2decl is like [Num2decl] but returns an error
-// instead of panicking if num2decl is unavailable at run time.
-func TryNum2decl(f *Decform, x float64, d *Decimal) error {
-	if _num2declSymbol == 0 {
-		return symbolCallError("num2decl", "10.0", _num2declErr)
-	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if f != nil {
-		_pinner.Pin(f)
-	}
-	if d != nil {
-		_pinner.Pin(d)
-	}
-	_args[0] = uintptr(unsafe.Pointer(f))
-	_args[1] = uintptr(math.Float64bits(x))
-	_args[2] = uintptr(unsafe.Pointer(d))
-	appleffi.Call(_num2declSymbol, 3, &_args, 0x2)
-	return nil
-}
-
-// Num2decl.
-//
-// It panics if num2decl is unavailable at run time;
-// use [TryNum2decl] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/coreservices/1492642-num2decl
-func Num2decl(f *Decform, x float64, d *Decimal) {
-	if callErr := TryNum2decl(f, x, d); callErr != nil {
-		panic(callErr)
-	}
-}
-
 var _numtostring func(theNum int, theString string)
 var _numtostringErr error
 
@@ -40315,38 +40746,6 @@ func Relation(x float64, y float64) Relop {
 	return result
 }
 
-var _relationlSymbol uintptr
-var _relationlErr error
-
-// TryRelationl is like [Relationl] but returns an error
-// instead of panicking if relationl is unavailable at run time.
-func TryRelationl(x float64, y float64) (Relop, error) {
-	if _relationlSymbol == 0 {
-		return *new(Relop), symbolCallError("relationl", "10.0", _relationlErr)
-	}
-	var _args [appleffi.MaxArgs]uintptr
-	_args[0] = uintptr(math.Float64bits(x))
-	_args[1] = uintptr(math.Float64bits(y))
-	_r1, _, _ := appleffi.Call(_relationlSymbol, 2, &_args, 0x3)
-	return Relop(_r1), nil
-}
-
-// Relationl.
-//
-// It panics if relationl is unavailable at run time;
-// use [TryRelationl] to get an error instead.
-//
-// Introduced in macOS 10.0.
-//
-// See: https://developer.apple.com/documentation/coreservices/1492627-relationl
-func Relationl(x float64, y float64) Relop {
-	result, callErr := TryRelationl(x, y)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _str2dec func(s string, ix *int16, d *Decimal, vp *int16)
 var _str2decErr error
 
@@ -40376,12 +40775,12 @@ func Str2dec(s string, ix *int16, d *Decimal, vp *int16) {
 	}
 }
 
-var _vAEBuildAppleEvent func(theClass AEEventClass, theID AEEventID, addressType DescType, addressData unsafe.Pointer, addressLength int, returnID int16, transactionID int32, resultEvt *AEDesc, err unsafe.Pointer, paramsFmt string, args unsafe.Pointer) int32
+var _vAEBuildAppleEvent func(theClass AEEventClass, theID AEEventID, addressType DescType, addressData unsafe.Pointer, addressLength int, returnID int16, transactionID int32, resultEvt *AEDesc, err *AEBuildError, paramsFmt string, args kernel.Va_list) int32
 var _vAEBuildAppleEventErr error
 
 // TryVAEBuildAppleEvent is like [VAEBuildAppleEvent] but returns an error
 // instead of panicking if vAEBuildAppleEvent is unavailable at run time.
-func TryVAEBuildAppleEvent(theClass AEEventClass, theID AEEventID, addressType DescType, addressData unsafe.Pointer, addressLength int, returnID int16, transactionID int32, resultEvt *AEDesc, err unsafe.Pointer, paramsFmt string, args unsafe.Pointer) (int32, error) {
+func TryVAEBuildAppleEvent(theClass AEEventClass, theID AEEventID, addressType DescType, addressData unsafe.Pointer, addressLength int, returnID int16, transactionID int32, resultEvt *AEDesc, err *AEBuildError, paramsFmt string, args kernel.Va_list) (int32, error) {
 	if _vAEBuildAppleEvent == nil {
 		return 0, symbolCallError("vAEBuildAppleEvent", "10.0", _vAEBuildAppleEventErr)
 	}
@@ -40396,7 +40795,7 @@ func TryVAEBuildAppleEvent(theClass AEEventClass, theID AEEventID, addressType D
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1441729-vaebuildappleevent
-func VAEBuildAppleEvent(theClass AEEventClass, theID AEEventID, addressType DescType, addressData unsafe.Pointer, addressLength int, returnID int16, transactionID int32, resultEvt *AEDesc, err unsafe.Pointer, paramsFmt string, args unsafe.Pointer) int32 {
+func VAEBuildAppleEvent(theClass AEEventClass, theID AEEventID, addressType DescType, addressData unsafe.Pointer, addressLength int, returnID int16, transactionID int32, resultEvt *AEDesc, err *AEBuildError, paramsFmt string, args kernel.Va_list) int32 {
 	result, callErr := TryVAEBuildAppleEvent(theClass, theID, addressType, addressData, addressLength, returnID, transactionID, resultEvt, err, paramsFmt, args)
 	if callErr != nil {
 		panic(callErr)
@@ -40404,12 +40803,12 @@ func VAEBuildAppleEvent(theClass AEEventClass, theID AEEventID, addressType Desc
 	return result
 }
 
-var _vAEBuildDesc func(dst unsafe.Pointer, err unsafe.Pointer, src string, args unsafe.Pointer) int32
+var _vAEBuildDesc func(dst *AEDesc, err *AEBuildError, src string, args kernel.Va_list) int32
 var _vAEBuildDescErr error
 
 // TryVAEBuildDesc is like [VAEBuildDesc] but returns an error
 // instead of panicking if vAEBuildDesc is unavailable at run time.
-func TryVAEBuildDesc(dst unsafe.Pointer, err unsafe.Pointer, src string, args unsafe.Pointer) (int32, error) {
+func TryVAEBuildDesc(dst *AEDesc, err *AEBuildError, src string, args kernel.Va_list) (int32, error) {
 	if _vAEBuildDesc == nil {
 		return 0, symbolCallError("vAEBuildDesc", "10.0", _vAEBuildDescErr)
 	}
@@ -40424,7 +40823,7 @@ func TryVAEBuildDesc(dst unsafe.Pointer, err unsafe.Pointer, src string, args un
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1446775-vaebuilddesc
-func VAEBuildDesc(dst unsafe.Pointer, err unsafe.Pointer, src string, args unsafe.Pointer) int32 {
+func VAEBuildDesc(dst *AEDesc, err *AEBuildError, src string, args kernel.Va_list) int32 {
 	result, callErr := TryVAEBuildDesc(dst, err, src, args)
 	if callErr != nil {
 		panic(callErr)
@@ -40432,12 +40831,12 @@ func VAEBuildDesc(dst unsafe.Pointer, err unsafe.Pointer, src string, args unsaf
 	return result
 }
 
-var _vAEBuildParameters func(event *AEDesc, err unsafe.Pointer, format string, args unsafe.Pointer) int32
+var _vAEBuildParameters func(event *AEDesc, err *AEBuildError, format string, args kernel.Va_list) int32
 var _vAEBuildParametersErr error
 
 // TryVAEBuildParameters is like [VAEBuildParameters] but returns an error
 // instead of panicking if vAEBuildParameters is unavailable at run time.
-func TryVAEBuildParameters(event *AEDesc, err unsafe.Pointer, format string, args unsafe.Pointer) (int32, error) {
+func TryVAEBuildParameters(event *AEDesc, err *AEBuildError, format string, args kernel.Va_list) (int32, error) {
 	if _vAEBuildParameters == nil {
 		return 0, symbolCallError("vAEBuildParameters", "10.0", _vAEBuildParametersErr)
 	}
@@ -40452,7 +40851,7 @@ func TryVAEBuildParameters(event *AEDesc, err unsafe.Pointer, format string, arg
 // Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/coreservices/1448040-vaebuildparameters
-func VAEBuildParameters(event *AEDesc, err unsafe.Pointer, format string, args unsafe.Pointer) int32 {
+func VAEBuildParameters(event *AEDesc, err *AEBuildError, format string, args kernel.Va_list) int32 {
 	result, callErr := TryVAEBuildParameters(event, err, format, args)
 	if callErr != nil {
 		panic(callErr)
@@ -40539,17 +40938,17 @@ func init() {
 	registerSymbol(&_aECreateDescSymbol, &_aECreateDescErr, frameworkHandle, "AECreateDesc", "10.0")
 	registerFunc(&_aECreateDescFromExternalPtr, &_aECreateDescFromExternalPtrErr, frameworkHandle, "AECreateDescFromExternalPtr", "10.2")
 	registerSymbol(&_aECreateListSymbol, &_aECreateListErr, frameworkHandle, "AECreateList", "10.0")
-	registerSymbol(&_aECreateRemoteProcessResolverSymbol, &_aECreateRemoteProcessResolverErr, frameworkHandle, "AECreateRemoteProcessResolver", "10.3")
+	registerFunc(&_aECreateRemoteProcessResolver, &_aECreateRemoteProcessResolverErr, frameworkHandle, "AECreateRemoteProcessResolver", "10.3")
 	registerSymbol(&_aEDecodeMessageSymbol, &_aEDecodeMessageErr, frameworkHandle, "AEDecodeMessage", "10.0")
 	registerSymbol(&_aEDeleteItemSymbol, &_aEDeleteItemErr, frameworkHandle, "AEDeleteItem", "10.0")
 	registerSymbol(&_aEDeleteParamSymbol, &_aEDeleteParamErr, frameworkHandle, "AEDeleteParam", "10.0")
 	registerSymbol(&_aEDeterminePermissionToAutomateTargetSymbol, &_aEDeterminePermissionToAutomateTargetErr, frameworkHandle, "AEDeterminePermissionToAutomateTarget", "10.14")
 	registerSymbol(&_aEDisposeDescSymbol, &_aEDisposeDescErr, frameworkHandle, "AEDisposeDesc", "10.0")
-	registerSymbol(&_aEDisposeRemoteProcessResolverSymbol, &_aEDisposeRemoteProcessResolverErr, frameworkHandle, "AEDisposeRemoteProcessResolver", "10.3")
+	registerFunc(&_aEDisposeRemoteProcessResolver, &_aEDisposeRemoteProcessResolverErr, frameworkHandle, "AEDisposeRemoteProcessResolver", "10.3")
 	registerSymbol(&_aEDisposeTokenSymbol, &_aEDisposeTokenErr, frameworkHandle, "AEDisposeToken", "10.0")
 	registerSymbol(&_aEDuplicateDescSymbol, &_aEDuplicateDescErr, frameworkHandle, "AEDuplicateDesc", "10.0")
 	registerSymbol(&_aEFlattenDescSymbol, &_aEFlattenDescErr, frameworkHandle, "AEFlattenDesc", "10.0")
-	registerFunc(&_aEGetArray, &_aEGetArrayErr, frameworkHandle, "AEGetArray", "10.0")
+	registerSymbol(&_aEGetArraySymbol, &_aEGetArrayErr, frameworkHandle, "AEGetArray", "10.0")
 	registerSymbol(&_aEGetAttributeDescSymbol, &_aEGetAttributeDescErr, frameworkHandle, "AEGetAttributeDesc", "10.0")
 	registerSymbol(&_aEGetAttributePtrSymbol, &_aEGetAttributePtrErr, frameworkHandle, "AEGetAttributePtr", "10.0")
 	registerSymbol(&_aEGetCoercionHandlerSymbol, &_aEGetCoercionHandlerErr, frameworkHandle, "AEGetCoercionHandler", "10.0")
@@ -40580,7 +40979,7 @@ func init() {
 	registerSymbol(&_aEPutParamDescSymbol, &_aEPutParamDescErr, frameworkHandle, "AEPutParamDesc", "10.0")
 	registerSymbol(&_aEPutParamPtrSymbol, &_aEPutParamPtrErr, frameworkHandle, "AEPutParamPtr", "10.0")
 	registerSymbol(&_aEPutPtrSymbol, &_aEPutPtrErr, frameworkHandle, "AEPutPtr", "10.0")
-	registerSymbol(&_aERemoteProcessResolverGetProcessesSymbol, &_aERemoteProcessResolverGetProcessesErr, frameworkHandle, "AERemoteProcessResolverGetProcesses", "10.3")
+	registerFunc(&_aERemoteProcessResolverGetProcesses, &_aERemoteProcessResolverGetProcessesErr, frameworkHandle, "AERemoteProcessResolverGetProcesses", "10.3")
 	registerFunc(&_aERemoteProcessResolverScheduleWithRunLoop, &_aERemoteProcessResolverScheduleWithRunLoopErr, frameworkHandle, "AERemoteProcessResolverScheduleWithRunLoop", "10.3")
 	registerFunc(&_aERemoveCoercionHandler, &_aERemoveCoercionHandlerErr, frameworkHandle, "AERemoveCoercionHandler", "10.0")
 	registerFunc(&_aERemoveEventHandler, &_aERemoveEventHandlerErr, frameworkHandle, "AERemoveEventHandler", "10.0")
@@ -40594,40 +40993,40 @@ func init() {
 	registerSymbol(&_aESizeOfFlattenedDescSymbol, &_aESizeOfFlattenedDescErr, frameworkHandle, "AESizeOfFlattenedDesc", "10.0")
 	registerSymbol(&_aESizeOfNthItemSymbol, &_aESizeOfNthItemErr, frameworkHandle, "AESizeOfNthItem", "10.0")
 	registerSymbol(&_aESizeOfParamSymbol, &_aESizeOfParamErr, frameworkHandle, "AESizeOfParam", "10.0")
-	registerSymbol(&_aEStreamCloseSymbol, &_aEStreamCloseErr, frameworkHandle, "AEStreamClose", "10.0")
-	registerSymbol(&_aEStreamCloseDescSymbol, &_aEStreamCloseDescErr, frameworkHandle, "AEStreamCloseDesc", "10.0")
-	registerSymbol(&_aEStreamCloseListSymbol, &_aEStreamCloseListErr, frameworkHandle, "AEStreamCloseList", "10.0")
-	registerSymbol(&_aEStreamCloseRecordSymbol, &_aEStreamCloseRecordErr, frameworkHandle, "AEStreamCloseRecord", "10.0")
-	registerSymbol(&_aEStreamCreateEventSymbol, &_aEStreamCreateEventErr, frameworkHandle, "AEStreamCreateEvent", "10.0")
-	registerSymbol(&_aEStreamOpenSymbol, &_aEStreamOpenErr, frameworkHandle, "AEStreamOpen", "10.0")
-	registerSymbol(&_aEStreamOpenDescSymbol, &_aEStreamOpenDescErr, frameworkHandle, "AEStreamOpenDesc", "10.0")
-	registerSymbol(&_aEStreamOpenEventSymbol, &_aEStreamOpenEventErr, frameworkHandle, "AEStreamOpenEvent", "10.0")
-	registerSymbol(&_aEStreamOpenKeyDescSymbol, &_aEStreamOpenKeyDescErr, frameworkHandle, "AEStreamOpenKeyDesc", "10.0")
-	registerSymbol(&_aEStreamOpenListSymbol, &_aEStreamOpenListErr, frameworkHandle, "AEStreamOpenList", "10.0")
-	registerSymbol(&_aEStreamOpenRecordSymbol, &_aEStreamOpenRecordErr, frameworkHandle, "AEStreamOpenRecord", "10.0")
-	registerSymbol(&_aEStreamOptionalParamSymbol, &_aEStreamOptionalParamErr, frameworkHandle, "AEStreamOptionalParam", "10.0")
-	registerSymbol(&_aEStreamSetRecordTypeSymbol, &_aEStreamSetRecordTypeErr, frameworkHandle, "AEStreamSetRecordType", "10.0")
-	registerSymbol(&_aEStreamWriteAEDescSymbol, &_aEStreamWriteAEDescErr, frameworkHandle, "AEStreamWriteAEDesc", "10.0")
-	registerSymbol(&_aEStreamWriteDataSymbol, &_aEStreamWriteDataErr, frameworkHandle, "AEStreamWriteData", "10.0")
-	registerSymbol(&_aEStreamWriteDescSymbol, &_aEStreamWriteDescErr, frameworkHandle, "AEStreamWriteDesc", "10.0")
-	registerSymbol(&_aEStreamWriteKeySymbol, &_aEStreamWriteKeyErr, frameworkHandle, "AEStreamWriteKey", "10.0")
-	registerSymbol(&_aEStreamWriteKeyDescSymbol, &_aEStreamWriteKeyDescErr, frameworkHandle, "AEStreamWriteKeyDesc", "10.0")
+	registerFunc(&_aEStreamClose, &_aEStreamCloseErr, frameworkHandle, "AEStreamClose", "10.0")
+	registerFunc(&_aEStreamCloseDesc, &_aEStreamCloseDescErr, frameworkHandle, "AEStreamCloseDesc", "10.0")
+	registerFunc(&_aEStreamCloseList, &_aEStreamCloseListErr, frameworkHandle, "AEStreamCloseList", "10.0")
+	registerFunc(&_aEStreamCloseRecord, &_aEStreamCloseRecordErr, frameworkHandle, "AEStreamCloseRecord", "10.0")
+	registerFunc(&_aEStreamCreateEvent, &_aEStreamCreateEventErr, frameworkHandle, "AEStreamCreateEvent", "10.0")
+	registerFunc(&_aEStreamOpen, &_aEStreamOpenErr, frameworkHandle, "AEStreamOpen", "10.0")
+	registerFunc(&_aEStreamOpenDesc, &_aEStreamOpenDescErr, frameworkHandle, "AEStreamOpenDesc", "10.0")
+	registerFunc(&_aEStreamOpenEvent, &_aEStreamOpenEventErr, frameworkHandle, "AEStreamOpenEvent", "10.0")
+	registerFunc(&_aEStreamOpenKeyDesc, &_aEStreamOpenKeyDescErr, frameworkHandle, "AEStreamOpenKeyDesc", "10.0")
+	registerFunc(&_aEStreamOpenList, &_aEStreamOpenListErr, frameworkHandle, "AEStreamOpenList", "10.0")
+	registerFunc(&_aEStreamOpenRecord, &_aEStreamOpenRecordErr, frameworkHandle, "AEStreamOpenRecord", "10.0")
+	registerFunc(&_aEStreamOptionalParam, &_aEStreamOptionalParamErr, frameworkHandle, "AEStreamOptionalParam", "10.0")
+	registerFunc(&_aEStreamSetRecordType, &_aEStreamSetRecordTypeErr, frameworkHandle, "AEStreamSetRecordType", "10.0")
+	registerFunc(&_aEStreamWriteAEDesc, &_aEStreamWriteAEDescErr, frameworkHandle, "AEStreamWriteAEDesc", "10.0")
+	registerFunc(&_aEStreamWriteData, &_aEStreamWriteDataErr, frameworkHandle, "AEStreamWriteData", "10.0")
+	registerFunc(&_aEStreamWriteDesc, &_aEStreamWriteDescErr, frameworkHandle, "AEStreamWriteDesc", "10.0")
+	registerFunc(&_aEStreamWriteKey, &_aEStreamWriteKeyErr, frameworkHandle, "AEStreamWriteKey", "10.0")
+	registerFunc(&_aEStreamWriteKeyDesc, &_aEStreamWriteKeyDescErr, frameworkHandle, "AEStreamWriteKeyDesc", "10.0")
 	registerSymbol(&_aEUnflattenDescSymbol, &_aEUnflattenDescErr, frameworkHandle, "AEUnflattenDesc", "10.0")
 	registerSymbol(&_aEUnflattenDescFromBytesSymbol, &_aEUnflattenDescFromBytesErr, frameworkHandle, "AEUnflattenDescFromBytes", "11.0")
-	registerSymbol(&_absoluteDeltaToDurationSymbol, &_absoluteDeltaToDurationErr, frameworkHandle, "AbsoluteDeltaToDuration", "10.0")
-	registerSymbol(&_absoluteDeltaToNanosecondsSymbol, &_absoluteDeltaToNanosecondsErr, frameworkHandle, "AbsoluteDeltaToNanoseconds", "10.0")
-	registerSymbol(&_absoluteToDurationSymbol, &_absoluteToDurationErr, frameworkHandle, "AbsoluteToDuration", "10.0")
-	registerSymbol(&_absoluteToNanosecondsSymbol, &_absoluteToNanosecondsErr, frameworkHandle, "AbsoluteToNanoseconds", "10.0")
-	registerSymbol(&_acquireIconRefSymbol, &_acquireIconRefErr, frameworkHandle, "AcquireIconRef", "10.0")
-	registerSymbol(&_addAbsoluteToAbsoluteSymbol, &_addAbsoluteToAbsoluteErr, frameworkHandle, "AddAbsoluteToAbsolute", "10.0")
+	registerFunc(&_absoluteDeltaToDuration, &_absoluteDeltaToDurationErr, frameworkHandle, "AbsoluteDeltaToDuration", "10.0")
+	registerFunc(&_absoluteDeltaToNanoseconds, &_absoluteDeltaToNanosecondsErr, frameworkHandle, "AbsoluteDeltaToNanoseconds", "10.0")
+	registerFunc(&_absoluteToDuration, &_absoluteToDurationErr, frameworkHandle, "AbsoluteToDuration", "10.0")
+	registerFunc(&_absoluteToNanoseconds, &_absoluteToNanosecondsErr, frameworkHandle, "AbsoluteToNanoseconds", "10.0")
+	registerFunc(&_acquireIconRef, &_acquireIconRefErr, frameworkHandle, "AcquireIconRef", "10.0")
+	registerFunc(&_addAbsoluteToAbsolute, &_addAbsoluteToAbsoluteErr, frameworkHandle, "AddAbsoluteToAbsolute", "10.0")
 	registerSymbol(&_addAtomicSymbol, &_addAtomicErr, frameworkHandle, "AddAtomic", "10.0")
 	registerSymbol(&_addAtomic16Symbol, &_addAtomic16Err, frameworkHandle, "AddAtomic16", "10.0")
 	registerSymbol(&_addAtomic8Symbol, &_addAtomic8Err, frameworkHandle, "AddAtomic8", "10.0")
 	registerSymbol(&_addCollectionItemSymbol, &_addCollectionItemErr, frameworkHandle, "AddCollectionItem", "10.0")
 	registerFunc(&_addCollectionItemHdl, &_addCollectionItemHdlErr, frameworkHandle, "AddCollectionItemHdl", "10.0")
-	registerSymbol(&_addDurationToAbsoluteSymbol, &_addDurationToAbsoluteErr, frameworkHandle, "AddDurationToAbsolute", "10.0")
+	registerFunc(&_addDurationToAbsolute, &_addDurationToAbsoluteErr, frameworkHandle, "AddDurationToAbsolute", "10.0")
 	registerSymbol(&_addFolderDescriptorSymbol, &_addFolderDescriptorErr, frameworkHandle, "AddFolderDescriptor", "10.0")
-	registerSymbol(&_addNanosecondsToAbsoluteSymbol, &_addNanosecondsToAbsoluteErr, frameworkHandle, "AddNanosecondsToAbsolute", "10.0")
+	registerFunc(&_addNanosecondsToAbsolute, &_addNanosecondsToAbsoluteErr, frameworkHandle, "AddNanosecondsToAbsolute", "10.0")
 	registerFunc(&_addResource, &_addResourceErr, frameworkHandle, "AddResource", "10.0")
 	registerSymbol(&_batteryCountSymbol, &_batteryCountErr, frameworkHandle, "BatteryCount", "10.0")
 	registerSymbol(&_bitAndSymbol, &_bitAndErr, frameworkHandle, "BitAnd", "10.0")
@@ -40655,90 +41054,90 @@ func init() {
 	registerSymbol(&_cSDiskSpaceGetRecoveryEstimateSymbol, &_cSDiskSpaceGetRecoveryEstimateErr, frameworkHandle, "CSDiskSpaceGetRecoveryEstimate", "10.7")
 	registerFunc(&_cSDiskSpaceStartRecovery, &_cSDiskSpaceStartRecoveryErr, frameworkHandle, "CSDiskSpaceStartRecovery", "10.7")
 	registerSymbol(&_cSGetComponentsThreadModeSymbol, &_cSGetComponentsThreadModeErr, frameworkHandle, "CSGetComponentsThreadMode", "10.3")
-	registerFunc(&_cSGetDefaultIdentityAuthority, &_cSGetDefaultIdentityAuthorityErr, frameworkHandle, "CSGetDefaultIdentityAuthority", "10.5")
-	registerFunc(&_cSGetLocalIdentityAuthority, &_cSGetLocalIdentityAuthorityErr, frameworkHandle, "CSGetLocalIdentityAuthority", "10.5")
-	registerFunc(&_cSGetManagedIdentityAuthority, &_cSGetManagedIdentityAuthorityErr, frameworkHandle, "CSGetManagedIdentityAuthority", "10.5")
-	registerFunc(&_cSIdentityAddAlias, &_cSIdentityAddAliasErr, frameworkHandle, "CSIdentityAddAlias", "10.5")
-	registerFunc(&_cSIdentityAddMember, &_cSIdentityAddMemberErr, frameworkHandle, "CSIdentityAddMember", "10.5")
-	registerFunc(&_cSIdentityAuthenticateUsingPassword, &_cSIdentityAuthenticateUsingPasswordErr, frameworkHandle, "CSIdentityAuthenticateUsingPassword", "10.5")
-	registerFunc(&_cSIdentityAuthorityCopyLocalizedName, &_cSIdentityAuthorityCopyLocalizedNameErr, frameworkHandle, "CSIdentityAuthorityCopyLocalizedName", "10.5")
+	registerSymbol(&_cSGetDefaultIdentityAuthoritySymbol, &_cSGetDefaultIdentityAuthorityErr, frameworkHandle, "CSGetDefaultIdentityAuthority", "10.5")
+	registerSymbol(&_cSGetLocalIdentityAuthoritySymbol, &_cSGetLocalIdentityAuthorityErr, frameworkHandle, "CSGetLocalIdentityAuthority", "10.5")
+	registerSymbol(&_cSGetManagedIdentityAuthoritySymbol, &_cSGetManagedIdentityAuthorityErr, frameworkHandle, "CSGetManagedIdentityAuthority", "10.5")
+	registerSymbol(&_cSIdentityAddAliasSymbol, &_cSIdentityAddAliasErr, frameworkHandle, "CSIdentityAddAlias", "10.5")
+	registerSymbol(&_cSIdentityAddMemberSymbol, &_cSIdentityAddMemberErr, frameworkHandle, "CSIdentityAddMember", "10.5")
+	registerSymbol(&_cSIdentityAuthenticateUsingPasswordSymbol, &_cSIdentityAuthenticateUsingPasswordErr, frameworkHandle, "CSIdentityAuthenticateUsingPassword", "10.5")
+	registerSymbol(&_cSIdentityAuthorityCopyLocalizedNameSymbol, &_cSIdentityAuthorityCopyLocalizedNameErr, frameworkHandle, "CSIdentityAuthorityCopyLocalizedName", "10.5")
 	registerSymbol(&_cSIdentityAuthorityGetTypeIDSymbol, &_cSIdentityAuthorityGetTypeIDErr, frameworkHandle, "CSIdentityAuthorityGetTypeID", "10.5")
-	registerFunc(&_cSIdentityCommit, &_cSIdentityCommitErr, frameworkHandle, "CSIdentityCommit", "10.5")
-	registerFunc(&_cSIdentityCommitAsynchronously, &_cSIdentityCommitAsynchronouslyErr, frameworkHandle, "CSIdentityCommitAsynchronously", "10.5")
-	registerFunc(&_cSIdentityCreate, &_cSIdentityCreateErr, frameworkHandle, "CSIdentityCreate", "10.5")
-	registerFunc(&_cSIdentityCreateCopy, &_cSIdentityCreateCopyErr, frameworkHandle, "CSIdentityCreateCopy", "10.5")
-	registerFunc(&_cSIdentityCreateGroupMembershipQuery, &_cSIdentityCreateGroupMembershipQueryErr, frameworkHandle, "CSIdentityCreateGroupMembershipQuery", "10.5")
-	registerFunc(&_cSIdentityCreatePersistentReference, &_cSIdentityCreatePersistentReferenceErr, frameworkHandle, "CSIdentityCreatePersistentReference", "10.5")
-	registerFunc(&_cSIdentityDelete, &_cSIdentityDeleteErr, frameworkHandle, "CSIdentityDelete", "10.5")
-	registerFunc(&_cSIdentityGetAliases, &_cSIdentityGetAliasesErr, frameworkHandle, "CSIdentityGetAliases", "10.5")
-	registerFunc(&_cSIdentityGetAuthority, &_cSIdentityGetAuthorityErr, frameworkHandle, "CSIdentityGetAuthority", "10.5")
-	registerFunc(&_cSIdentityGetCertificate, &_cSIdentityGetCertificateErr, frameworkHandle, "CSIdentityGetCertificate", "10.5")
-	registerFunc(&_cSIdentityGetClass, &_cSIdentityGetClassErr, frameworkHandle, "CSIdentityGetClass", "10.5")
-	registerFunc(&_cSIdentityGetEmailAddress, &_cSIdentityGetEmailAddressErr, frameworkHandle, "CSIdentityGetEmailAddress", "10.5")
-	registerFunc(&_cSIdentityGetFullName, &_cSIdentityGetFullNameErr, frameworkHandle, "CSIdentityGetFullName", "10.5")
-	registerFunc(&_cSIdentityGetImageData, &_cSIdentityGetImageDataErr, frameworkHandle, "CSIdentityGetImageData", "10.5")
-	registerFunc(&_cSIdentityGetImageDataType, &_cSIdentityGetImageDataTypeErr, frameworkHandle, "CSIdentityGetImageDataType", "10.5")
-	registerFunc(&_cSIdentityGetImageURL, &_cSIdentityGetImageURLErr, frameworkHandle, "CSIdentityGetImageURL", "10.5")
-	registerFunc(&_cSIdentityGetPosixID, &_cSIdentityGetPosixIDErr, frameworkHandle, "CSIdentityGetPosixID", "10.5")
-	registerFunc(&_cSIdentityGetPosixName, &_cSIdentityGetPosixNameErr, frameworkHandle, "CSIdentityGetPosixName", "10.5")
+	registerSymbol(&_cSIdentityCommitSymbol, &_cSIdentityCommitErr, frameworkHandle, "CSIdentityCommit", "10.5")
+	registerSymbol(&_cSIdentityCommitAsynchronouslySymbol, &_cSIdentityCommitAsynchronouslyErr, frameworkHandle, "CSIdentityCommitAsynchronously", "10.5")
+	registerSymbol(&_cSIdentityCreateSymbol, &_cSIdentityCreateErr, frameworkHandle, "CSIdentityCreate", "10.5")
+	registerSymbol(&_cSIdentityCreateCopySymbol, &_cSIdentityCreateCopyErr, frameworkHandle, "CSIdentityCreateCopy", "10.5")
+	registerSymbol(&_cSIdentityCreateGroupMembershipQuerySymbol, &_cSIdentityCreateGroupMembershipQueryErr, frameworkHandle, "CSIdentityCreateGroupMembershipQuery", "10.5")
+	registerSymbol(&_cSIdentityCreatePersistentReferenceSymbol, &_cSIdentityCreatePersistentReferenceErr, frameworkHandle, "CSIdentityCreatePersistentReference", "10.5")
+	registerSymbol(&_cSIdentityDeleteSymbol, &_cSIdentityDeleteErr, frameworkHandle, "CSIdentityDelete", "10.5")
+	registerSymbol(&_cSIdentityGetAliasesSymbol, &_cSIdentityGetAliasesErr, frameworkHandle, "CSIdentityGetAliases", "10.5")
+	registerSymbol(&_cSIdentityGetAuthoritySymbol, &_cSIdentityGetAuthorityErr, frameworkHandle, "CSIdentityGetAuthority", "10.5")
+	registerSymbol(&_cSIdentityGetCertificateSymbol, &_cSIdentityGetCertificateErr, frameworkHandle, "CSIdentityGetCertificate", "10.5")
+	registerSymbol(&_cSIdentityGetClassSymbol, &_cSIdentityGetClassErr, frameworkHandle, "CSIdentityGetClass", "10.5")
+	registerSymbol(&_cSIdentityGetEmailAddressSymbol, &_cSIdentityGetEmailAddressErr, frameworkHandle, "CSIdentityGetEmailAddress", "10.5")
+	registerSymbol(&_cSIdentityGetFullNameSymbol, &_cSIdentityGetFullNameErr, frameworkHandle, "CSIdentityGetFullName", "10.5")
+	registerSymbol(&_cSIdentityGetImageDataSymbol, &_cSIdentityGetImageDataErr, frameworkHandle, "CSIdentityGetImageData", "10.5")
+	registerSymbol(&_cSIdentityGetImageDataTypeSymbol, &_cSIdentityGetImageDataTypeErr, frameworkHandle, "CSIdentityGetImageDataType", "10.5")
+	registerSymbol(&_cSIdentityGetImageURLSymbol, &_cSIdentityGetImageURLErr, frameworkHandle, "CSIdentityGetImageURL", "10.5")
+	registerSymbol(&_cSIdentityGetPosixIDSymbol, &_cSIdentityGetPosixIDErr, frameworkHandle, "CSIdentityGetPosixID", "10.5")
+	registerSymbol(&_cSIdentityGetPosixNameSymbol, &_cSIdentityGetPosixNameErr, frameworkHandle, "CSIdentityGetPosixName", "10.5")
 	registerSymbol(&_cSIdentityGetTypeIDSymbol, &_cSIdentityGetTypeIDErr, frameworkHandle, "CSIdentityGetTypeID", "10.5")
-	registerFunc(&_cSIdentityGetUUID, &_cSIdentityGetUUIDErr, frameworkHandle, "CSIdentityGetUUID", "10.5")
-	registerFunc(&_cSIdentityIsCommitting, &_cSIdentityIsCommittingErr, frameworkHandle, "CSIdentityIsCommitting", "10.5")
-	registerFunc(&_cSIdentityIsEnabled, &_cSIdentityIsEnabledErr, frameworkHandle, "CSIdentityIsEnabled", "10.5")
-	registerFunc(&_cSIdentityIsHidden, &_cSIdentityIsHiddenErr, frameworkHandle, "CSIdentityIsHidden", "10.5")
-	registerFunc(&_cSIdentityIsMemberOfGroup, &_cSIdentityIsMemberOfGroupErr, frameworkHandle, "CSIdentityIsMemberOfGroup", "10.5")
-	registerFunc(&_cSIdentityQueryCopyResults, &_cSIdentityQueryCopyResultsErr, frameworkHandle, "CSIdentityQueryCopyResults", "10.5")
-	registerFunc(&_cSIdentityQueryCreate, &_cSIdentityQueryCreateErr, frameworkHandle, "CSIdentityQueryCreate", "10.5")
-	registerFunc(&_cSIdentityQueryCreateForCurrentUser, &_cSIdentityQueryCreateForCurrentUserErr, frameworkHandle, "CSIdentityQueryCreateForCurrentUser", "10.5")
-	registerFunc(&_cSIdentityQueryCreateForName, &_cSIdentityQueryCreateForNameErr, frameworkHandle, "CSIdentityQueryCreateForName", "10.5")
-	registerFunc(&_cSIdentityQueryCreateForPersistentReference, &_cSIdentityQueryCreateForPersistentReferenceErr, frameworkHandle, "CSIdentityQueryCreateForPersistentReference", "10.5")
-	registerFunc(&_cSIdentityQueryCreateForPosixID, &_cSIdentityQueryCreateForPosixIDErr, frameworkHandle, "CSIdentityQueryCreateForPosixID", "10.5")
-	registerFunc(&_cSIdentityQueryCreateForUUID, &_cSIdentityQueryCreateForUUIDErr, frameworkHandle, "CSIdentityQueryCreateForUUID", "10.5")
-	registerFunc(&_cSIdentityQueryExecute, &_cSIdentityQueryExecuteErr, frameworkHandle, "CSIdentityQueryExecute", "10.5")
-	registerFunc(&_cSIdentityQueryExecuteAsynchronously, &_cSIdentityQueryExecuteAsynchronouslyErr, frameworkHandle, "CSIdentityQueryExecuteAsynchronously", "10.5")
+	registerSymbol(&_cSIdentityGetUUIDSymbol, &_cSIdentityGetUUIDErr, frameworkHandle, "CSIdentityGetUUID", "10.5")
+	registerSymbol(&_cSIdentityIsCommittingSymbol, &_cSIdentityIsCommittingErr, frameworkHandle, "CSIdentityIsCommitting", "10.5")
+	registerSymbol(&_cSIdentityIsEnabledSymbol, &_cSIdentityIsEnabledErr, frameworkHandle, "CSIdentityIsEnabled", "10.5")
+	registerSymbol(&_cSIdentityIsHiddenSymbol, &_cSIdentityIsHiddenErr, frameworkHandle, "CSIdentityIsHidden", "10.5")
+	registerSymbol(&_cSIdentityIsMemberOfGroupSymbol, &_cSIdentityIsMemberOfGroupErr, frameworkHandle, "CSIdentityIsMemberOfGroup", "10.5")
+	registerSymbol(&_cSIdentityQueryCopyResultsSymbol, &_cSIdentityQueryCopyResultsErr, frameworkHandle, "CSIdentityQueryCopyResults", "10.5")
+	registerSymbol(&_cSIdentityQueryCreateSymbol, &_cSIdentityQueryCreateErr, frameworkHandle, "CSIdentityQueryCreate", "10.5")
+	registerSymbol(&_cSIdentityQueryCreateForCurrentUserSymbol, &_cSIdentityQueryCreateForCurrentUserErr, frameworkHandle, "CSIdentityQueryCreateForCurrentUser", "10.5")
+	registerSymbol(&_cSIdentityQueryCreateForNameSymbol, &_cSIdentityQueryCreateForNameErr, frameworkHandle, "CSIdentityQueryCreateForName", "10.5")
+	registerSymbol(&_cSIdentityQueryCreateForPersistentReferenceSymbol, &_cSIdentityQueryCreateForPersistentReferenceErr, frameworkHandle, "CSIdentityQueryCreateForPersistentReference", "10.5")
+	registerSymbol(&_cSIdentityQueryCreateForPosixIDSymbol, &_cSIdentityQueryCreateForPosixIDErr, frameworkHandle, "CSIdentityQueryCreateForPosixID", "10.5")
+	registerSymbol(&_cSIdentityQueryCreateForUUIDSymbol, &_cSIdentityQueryCreateForUUIDErr, frameworkHandle, "CSIdentityQueryCreateForUUID", "10.5")
+	registerSymbol(&_cSIdentityQueryExecuteSymbol, &_cSIdentityQueryExecuteErr, frameworkHandle, "CSIdentityQueryExecute", "10.5")
+	registerSymbol(&_cSIdentityQueryExecuteAsynchronouslySymbol, &_cSIdentityQueryExecuteAsynchronouslyErr, frameworkHandle, "CSIdentityQueryExecuteAsynchronously", "10.5")
 	registerSymbol(&_cSIdentityQueryGetTypeIDSymbol, &_cSIdentityQueryGetTypeIDErr, frameworkHandle, "CSIdentityQueryGetTypeID", "10.5")
-	registerFunc(&_cSIdentityQueryStop, &_cSIdentityQueryStopErr, frameworkHandle, "CSIdentityQueryStop", "10.5")
-	registerFunc(&_cSIdentityRemoveAlias, &_cSIdentityRemoveAliasErr, frameworkHandle, "CSIdentityRemoveAlias", "10.5")
-	registerFunc(&_cSIdentityRemoveClient, &_cSIdentityRemoveClientErr, frameworkHandle, "CSIdentityRemoveClient", "10.5")
-	registerFunc(&_cSIdentityRemoveMember, &_cSIdentityRemoveMemberErr, frameworkHandle, "CSIdentityRemoveMember", "10.5")
-	registerFunc(&_cSIdentitySetCertificate, &_cSIdentitySetCertificateErr, frameworkHandle, "CSIdentitySetCertificate", "10.5")
-	registerFunc(&_cSIdentitySetEmailAddress, &_cSIdentitySetEmailAddressErr, frameworkHandle, "CSIdentitySetEmailAddress", "10.5")
-	registerFunc(&_cSIdentitySetFullName, &_cSIdentitySetFullNameErr, frameworkHandle, "CSIdentitySetFullName", "10.5")
-	registerFunc(&_cSIdentitySetImageData, &_cSIdentitySetImageDataErr, frameworkHandle, "CSIdentitySetImageData", "10.5")
-	registerFunc(&_cSIdentitySetImageURL, &_cSIdentitySetImageURLErr, frameworkHandle, "CSIdentitySetImageURL", "10.5")
-	registerFunc(&_cSIdentitySetIsEnabled, &_cSIdentitySetIsEnabledErr, frameworkHandle, "CSIdentitySetIsEnabled", "10.5")
-	registerFunc(&_cSIdentitySetPassword, &_cSIdentitySetPasswordErr, frameworkHandle, "CSIdentitySetPassword", "10.5")
+	registerSymbol(&_cSIdentityQueryStopSymbol, &_cSIdentityQueryStopErr, frameworkHandle, "CSIdentityQueryStop", "10.5")
+	registerSymbol(&_cSIdentityRemoveAliasSymbol, &_cSIdentityRemoveAliasErr, frameworkHandle, "CSIdentityRemoveAlias", "10.5")
+	registerSymbol(&_cSIdentityRemoveClientSymbol, &_cSIdentityRemoveClientErr, frameworkHandle, "CSIdentityRemoveClient", "10.5")
+	registerSymbol(&_cSIdentityRemoveMemberSymbol, &_cSIdentityRemoveMemberErr, frameworkHandle, "CSIdentityRemoveMember", "10.5")
+	registerSymbol(&_cSIdentitySetCertificateSymbol, &_cSIdentitySetCertificateErr, frameworkHandle, "CSIdentitySetCertificate", "10.5")
+	registerSymbol(&_cSIdentitySetEmailAddressSymbol, &_cSIdentitySetEmailAddressErr, frameworkHandle, "CSIdentitySetEmailAddress", "10.5")
+	registerSymbol(&_cSIdentitySetFullNameSymbol, &_cSIdentitySetFullNameErr, frameworkHandle, "CSIdentitySetFullName", "10.5")
+	registerSymbol(&_cSIdentitySetImageDataSymbol, &_cSIdentitySetImageDataErr, frameworkHandle, "CSIdentitySetImageData", "10.5")
+	registerSymbol(&_cSIdentitySetImageURLSymbol, &_cSIdentitySetImageURLErr, frameworkHandle, "CSIdentitySetImageURL", "10.5")
+	registerSymbol(&_cSIdentitySetIsEnabledSymbol, &_cSIdentitySetIsEnabledErr, frameworkHandle, "CSIdentitySetIsEnabled", "10.5")
+	registerSymbol(&_cSIdentitySetPasswordSymbol, &_cSIdentitySetPasswordErr, frameworkHandle, "CSIdentitySetPassword", "10.5")
 	registerSymbol(&_cSSetComponentsThreadModeSymbol, &_cSSetComponentsThreadModeErr, frameworkHandle, "CSSetComponentsThreadMode", "10.3")
-	registerFunc(&_callComponentCanDo, &_callComponentCanDoErr, frameworkHandle, "CallComponentCanDo", "10.0")
-	registerFunc(&_callComponentClose, &_callComponentCloseErr, frameworkHandle, "CallComponentClose", "10.0")
+	registerSymbol(&_callComponentCanDoSymbol, &_callComponentCanDoErr, frameworkHandle, "CallComponentCanDo", "10.0")
+	registerSymbol(&_callComponentCloseSymbol, &_callComponentCloseErr, frameworkHandle, "CallComponentClose", "10.0")
 	registerSymbol(&_callComponentDispatchSymbol, &_callComponentDispatchErr, frameworkHandle, "CallComponentDispatch", "10.0")
 	registerFunc(&_callComponentFunction, &_callComponentFunctionErr, frameworkHandle, "CallComponentFunction", "10.0")
 	registerFunc(&_callComponentFunctionWithStorage, &_callComponentFunctionWithStorageErr, frameworkHandle, "CallComponentFunctionWithStorage", "10.0")
 	registerFunc(&_callComponentFunctionWithStorageProcInfo, &_callComponentFunctionWithStorageProcInfoErr, frameworkHandle, "CallComponentFunctionWithStorageProcInfo", "10.0")
-	registerFunc(&_callComponentGetMPWorkFunction, &_callComponentGetMPWorkFunctionErr, frameworkHandle, "CallComponentGetMPWorkFunction", "10.0")
-	registerFunc(&_callComponentGetPublicResource, &_callComponentGetPublicResourceErr, frameworkHandle, "CallComponentGetPublicResource", "10.0")
-	registerFunc(&_callComponentOpen, &_callComponentOpenErr, frameworkHandle, "CallComponentOpen", "10.0")
-	registerFunc(&_callComponentRegister, &_callComponentRegisterErr, frameworkHandle, "CallComponentRegister", "10.0")
-	registerFunc(&_callComponentTarget, &_callComponentTargetErr, frameworkHandle, "CallComponentTarget", "10.0")
-	registerFunc(&_callComponentUnregister, &_callComponentUnregisterErr, frameworkHandle, "CallComponentUnregister", "10.0")
-	registerFunc(&_callComponentVersion, &_callComponentVersionErr, frameworkHandle, "CallComponentVersion", "10.0")
+	registerSymbol(&_callComponentGetMPWorkFunctionSymbol, &_callComponentGetMPWorkFunctionErr, frameworkHandle, "CallComponentGetMPWorkFunction", "10.0")
+	registerSymbol(&_callComponentGetPublicResourceSymbol, &_callComponentGetPublicResourceErr, frameworkHandle, "CallComponentGetPublicResource", "10.0")
+	registerSymbol(&_callComponentOpenSymbol, &_callComponentOpenErr, frameworkHandle, "CallComponentOpen", "10.0")
+	registerSymbol(&_callComponentRegisterSymbol, &_callComponentRegisterErr, frameworkHandle, "CallComponentRegister", "10.0")
+	registerSymbol(&_callComponentTargetSymbol, &_callComponentTargetErr, frameworkHandle, "CallComponentTarget", "10.0")
+	registerSymbol(&_callComponentUnregisterSymbol, &_callComponentUnregisterErr, frameworkHandle, "CallComponentUnregister", "10.0")
+	registerSymbol(&_callComponentVersionSymbol, &_callComponentVersionErr, frameworkHandle, "CallComponentVersion", "10.0")
 	registerSymbol(&_captureComponentSymbol, &_captureComponentErr, frameworkHandle, "CaptureComponent", "10.0")
-	registerFunc(&_changeTextToUnicodeInfo, &_changeTextToUnicodeInfoErr, frameworkHandle, "ChangeTextToUnicodeInfo", "10.0")
-	registerFunc(&_changeUnicodeToTextInfo, &_changeUnicodeToTextInfoErr, frameworkHandle, "ChangeUnicodeToTextInfo", "10.0")
+	registerSymbol(&_changeTextToUnicodeInfoSymbol, &_changeTextToUnicodeInfoErr, frameworkHandle, "ChangeTextToUnicodeInfo", "10.0")
+	registerSymbol(&_changeUnicodeToTextInfoSymbol, &_changeUnicodeToTextInfoErr, frameworkHandle, "ChangeUnicodeToTextInfo", "10.0")
 	registerFunc(&_changedResource, &_changedResourceErr, frameworkHandle, "ChangedResource", "10.0")
 	registerSymbol(&_cloneCollectionSymbol, &_cloneCollectionErr, frameworkHandle, "CloneCollection", "10.0")
-	registerFunc(&_closeComponent, &_closeComponentErr, frameworkHandle, "CloseComponent", "10.0")
+	registerSymbol(&_closeComponentSymbol, &_closeComponentErr, frameworkHandle, "CloseComponent", "10.0")
 	registerSymbol(&_closeComponentResFileSymbol, &_closeComponentResFileErr, frameworkHandle, "CloseComponentResFile", "10.0")
 	registerSymbol(&_closeResFileSymbol, &_closeResFileErr, frameworkHandle, "CloseResFile", "10.0")
 	registerSymbol(&_collectionTagExistsSymbol, &_collectionTagExistsErr, frameworkHandle, "CollectionTagExists", "10.0")
 	registerSymbol(&_compareAndSwapSymbol, &_compareAndSwapErr, frameworkHandle, "CompareAndSwap", "10.0")
-	registerSymbol(&_compositeIconRefSymbol, &_compositeIconRefErr, frameworkHandle, "CompositeIconRef", "10.0")
-	registerFunc(&_convertFromPStringToUnicode, &_convertFromPStringToUnicodeErr, frameworkHandle, "ConvertFromPStringToUnicode", "10.0")
-	registerFunc(&_convertFromTextToUnicode, &_convertFromTextToUnicodeErr, frameworkHandle, "ConvertFromTextToUnicode", "10.0")
+	registerFunc(&_compositeIconRef, &_compositeIconRefErr, frameworkHandle, "CompositeIconRef", "10.0")
+	registerSymbol(&_convertFromPStringToUnicodeSymbol, &_convertFromPStringToUnicodeErr, frameworkHandle, "ConvertFromPStringToUnicode", "10.0")
+	registerSymbol(&_convertFromTextToUnicodeSymbol, &_convertFromTextToUnicodeErr, frameworkHandle, "ConvertFromTextToUnicode", "10.0")
 	registerFunc(&_convertFromUnicodeToPString, &_convertFromUnicodeToPStringErr, frameworkHandle, "ConvertFromUnicodeToPString", "10.0")
-	registerFunc(&_convertFromUnicodeToScriptCodeRun, &_convertFromUnicodeToScriptCodeRunErr, frameworkHandle, "ConvertFromUnicodeToScriptCodeRun", "10.0")
-	registerFunc(&_convertFromUnicodeToText, &_convertFromUnicodeToTextErr, frameworkHandle, "ConvertFromUnicodeToText", "10.0")
-	registerFunc(&_convertFromUnicodeToTextRun, &_convertFromUnicodeToTextRunErr, frameworkHandle, "ConvertFromUnicodeToTextRun", "10.0")
+	registerSymbol(&_convertFromUnicodeToScriptCodeRunSymbol, &_convertFromUnicodeToScriptCodeRunErr, frameworkHandle, "ConvertFromUnicodeToScriptCodeRun", "10.0")
+	registerSymbol(&_convertFromUnicodeToTextSymbol, &_convertFromUnicodeToTextErr, frameworkHandle, "ConvertFromUnicodeToText", "10.0")
+	registerSymbol(&_convertFromUnicodeToTextRunSymbol, &_convertFromUnicodeToTextRunErr, frameworkHandle, "ConvertFromUnicodeToTextRun", "10.0")
 	registerSymbol(&_copyCollectionSymbol, &_copyCollectionErr, frameworkHandle, "CopyCollection", "10.0")
 	registerSymbol(&_coreEndianFlipDataSymbol, &_coreEndianFlipDataErr, frameworkHandle, "CoreEndianFlipData", "10.3")
 	registerSymbol(&_coreEndianGetFlipperSymbol, &_coreEndianGetFlipperErr, frameworkHandle, "CoreEndianGetFlipper", "10.3")
@@ -40753,17 +41152,17 @@ func init() {
 	registerSymbol(&_countResourcesSymbol, &_countResourcesErr, frameworkHandle, "CountResources", "10.0")
 	registerSymbol(&_countTaggedCollectionItemsSymbol, &_countTaggedCollectionItemsErr, frameworkHandle, "CountTaggedCollectionItems", "10.0")
 	registerSymbol(&_countTypesSymbol, &_countTypesErr, frameworkHandle, "CountTypes", "10.0")
-	registerFunc(&_countUnicodeMappings, &_countUnicodeMappingsErr, frameworkHandle, "CountUnicodeMappings", "10.0")
+	registerSymbol(&_countUnicodeMappingsSymbol, &_countUnicodeMappingsErr, frameworkHandle, "CountUnicodeMappings", "10.0")
 	registerSymbol(&_createCompDescriptorSymbol, &_createCompDescriptorErr, frameworkHandle, "CreateCompDescriptor", "10.0")
 	registerSymbol(&_createLogicalDescriptorSymbol, &_createLogicalDescriptorErr, frameworkHandle, "CreateLogicalDescriptor", "10.0")
 	registerSymbol(&_createObjSpecifierSymbol, &_createObjSpecifierErr, frameworkHandle, "CreateObjSpecifier", "10.0")
 	registerSymbol(&_createOffsetDescriptorSymbol, &_createOffsetDescriptorErr, frameworkHandle, "CreateOffsetDescriptor", "10.0")
 	registerSymbol(&_createRangeDescriptorSymbol, &_createRangeDescriptorErr, frameworkHandle, "CreateRangeDescriptor", "10.0")
 	registerFunc(&_createTextEncoding, &_createTextEncodingErr, frameworkHandle, "CreateTextEncoding", "10.0")
-	registerFunc(&_createTextToUnicodeInfo, &_createTextToUnicodeInfoErr, frameworkHandle, "CreateTextToUnicodeInfo", "10.0")
+	registerSymbol(&_createTextToUnicodeInfoSymbol, &_createTextToUnicodeInfoErr, frameworkHandle, "CreateTextToUnicodeInfo", "10.0")
 	registerFunc(&_createTextToUnicodeInfoByEncoding, &_createTextToUnicodeInfoByEncodingErr, frameworkHandle, "CreateTextToUnicodeInfoByEncoding", "10.0")
 	registerSymbol(&_createThreadPoolSymbol, &_createThreadPoolErr, frameworkHandle, "CreateThreadPool", "10.0")
-	registerFunc(&_createUnicodeToTextInfo, &_createUnicodeToTextInfoErr, frameworkHandle, "CreateUnicodeToTextInfo", "10.0")
+	registerSymbol(&_createUnicodeToTextInfoSymbol, &_createUnicodeToTextInfoErr, frameworkHandle, "CreateUnicodeToTextInfo", "10.0")
 	registerFunc(&_createUnicodeToTextInfoByEncoding, &_createUnicodeToTextInfoByEncodingErr, frameworkHandle, "CreateUnicodeToTextInfoByEncoding", "10.0")
 	registerSymbol(&_createUnicodeToTextRunInfoSymbol, &_createUnicodeToTextRunInfoErr, frameworkHandle, "CreateUnicodeToTextRunInfo", "10.0")
 	registerSymbol(&_createUnicodeToTextRunInfoByEncodingSymbol, &_createUnicodeToTextRunInfoByEncodingErr, frameworkHandle, "CreateUnicodeToTextRunInfoByEncoding", "10.0")
@@ -40777,9 +41176,9 @@ func init() {
 	registerSymbol(&_decrementAtomic16Symbol, &_decrementAtomic16Err, frameworkHandle, "DecrementAtomic16", "10.0")
 	registerSymbol(&_decrementAtomic8Symbol, &_decrementAtomic8Err, frameworkHandle, "DecrementAtomic8", "10.0")
 	registerSymbol(&_delaySymbol, &_delayErr, frameworkHandle, "Delay", "10.0")
-	registerFunc(&_delegateComponentCall, &_delegateComponentCallErr, frameworkHandle, "DelegateComponentCall", "10.0")
+	registerSymbol(&_delegateComponentCallSymbol, &_delegateComponentCallErr, frameworkHandle, "DelegateComponentCall", "10.0")
 	registerSymbol(&_deleteGestaltValueSymbol, &_deleteGestaltValueErr, frameworkHandle, "DeleteGestaltValue", "10.0")
-	registerFunc(&_dequeue, &_dequeueErr, frameworkHandle, "Dequeue", "10.0")
+	registerSymbol(&_dequeueSymbol, &_dequeueErr, frameworkHandle, "Dequeue", "10.0")
 	registerFunc(&_detachResource, &_detachResourceErr, frameworkHandle, "DetachResource", "10.0")
 	registerSymbol(&_detachResourceFileSymbol, &_detachResourceFileErr, frameworkHandle, "DetachResourceFile", "10.0")
 	registerFunc(&_determineIfPathIsEnclosedByFolder, &_determineIfPathIsEnclosedByFolderErr, frameworkHandle, "DetermineIfPathIsEnclosedByFolder", "10.4")
@@ -40833,99 +41232,99 @@ func init() {
 	registerFunc(&_disposeUnicodeToTextFallbackUPP, &_disposeUnicodeToTextFallbackUPPErr, frameworkHandle, "DisposeUnicodeToTextFallbackUPP", "10.0")
 	registerSymbol(&_disposeUnicodeToTextInfoSymbol, &_disposeUnicodeToTextInfoErr, frameworkHandle, "DisposeUnicodeToTextInfo", "10.0")
 	registerSymbol(&_disposeUnicodeToTextRunInfoSymbol, &_disposeUnicodeToTextRunInfoErr, frameworkHandle, "DisposeUnicodeToTextRunInfo", "10.0")
-	registerSymbol(&_durationToAbsoluteSymbol, &_durationToAbsoluteErr, frameworkHandle, "DurationToAbsolute", "10.0")
-	registerSymbol(&_durationToNanosecondsSymbol, &_durationToNanosecondsErr, frameworkHandle, "DurationToNanoseconds", "10.0")
+	registerFunc(&_durationToAbsolute, &_durationToAbsoluteErr, frameworkHandle, "DurationToAbsolute", "10.0")
+	registerFunc(&_durationToNanoseconds, &_durationToNanosecondsErr, frameworkHandle, "DurationToNanoseconds", "10.0")
 	registerSymbol(&_emptyCollectionSymbol, &_emptyCollectionErr, frameworkHandle, "EmptyCollection", "10.0")
 	registerFunc(&_emptyHandle, &_emptyHandleErr, frameworkHandle, "EmptyHandle", "10.0")
-	registerFunc(&_enqueue, &_enqueueErr, frameworkHandle, "Enqueue", "10.0")
-	registerFunc(&_fNGetDirectoryForSubscription, &_fNGetDirectoryForSubscriptionErr, frameworkHandle, "FNGetDirectoryForSubscription", "10.1")
+	registerSymbol(&_enqueueSymbol, &_enqueueErr, frameworkHandle, "Enqueue", "10.0")
+	registerSymbol(&_fNGetDirectoryForSubscriptionSymbol, &_fNGetDirectoryForSubscriptionErr, frameworkHandle, "FNGetDirectoryForSubscription", "10.1")
 	registerSymbol(&_fNNotifySymbol, &_fNNotifyErr, frameworkHandle, "FNNotify", "10.0")
 	registerSymbol(&_fNNotifyAllSymbol, &_fNNotifyAllErr, frameworkHandle, "FNNotifyAll", "10.0")
 	registerFunc(&_fNNotifyByPath, &_fNNotifyByPathErr, frameworkHandle, "FNNotifyByPath", "10.0")
 	registerFunc(&_fNSubscribe, &_fNSubscribeErr, frameworkHandle, "FNSubscribe", "10.1")
 	registerFunc(&_fNSubscribeByPath, &_fNSubscribeByPathErr, frameworkHandle, "FNSubscribeByPath", "10.1")
-	registerFunc(&_fNUnsubscribe, &_fNUnsubscribeErr, frameworkHandle, "FNUnsubscribe", "10.1")
+	registerSymbol(&_fNUnsubscribeSymbol, &_fNUnsubscribeErr, frameworkHandle, "FNUnsubscribe", "10.1")
 	registerSymbol(&_fSAllocateForkSymbol, &_fSAllocateForkErr, frameworkHandle, "FSAllocateFork", "10.0")
-	registerFunc(&_fSCancelVolumeOperation, &_fSCancelVolumeOperationErr, frameworkHandle, "FSCancelVolumeOperation", "10.2")
-	registerFunc(&_fSCatalogSearch, &_fSCatalogSearchErr, frameworkHandle, "FSCatalogSearch", "10.0")
+	registerSymbol(&_fSCancelVolumeOperationSymbol, &_fSCancelVolumeOperationErr, frameworkHandle, "FSCancelVolumeOperation", "10.2")
+	registerSymbol(&_fSCatalogSearchSymbol, &_fSCatalogSearchErr, frameworkHandle, "FSCatalogSearch", "10.0")
 	registerSymbol(&_fSCloseForkSymbol, &_fSCloseForkErr, frameworkHandle, "FSCloseFork", "10.0")
-	registerFunc(&_fSCloseIterator, &_fSCloseIteratorErr, frameworkHandle, "FSCloseIterator", "10.0")
+	registerSymbol(&_fSCloseIteratorSymbol, &_fSCloseIteratorErr, frameworkHandle, "FSCloseIterator", "10.0")
 	registerSymbol(&_fSCompareFSRefsSymbol, &_fSCompareFSRefsErr, frameworkHandle, "FSCompareFSRefs", "10.0")
-	registerFunc(&_fSCopyAliasInfo, &_fSCopyAliasInfoErr, frameworkHandle, "FSCopyAliasInfo", "10.2")
+	registerSymbol(&_fSCopyAliasInfoSymbol, &_fSCopyAliasInfoErr, frameworkHandle, "FSCopyAliasInfo", "10.2")
 	registerSymbol(&_fSCopyDADiskForVolumeSymbol, &_fSCopyDADiskForVolumeErr, frameworkHandle, "FSCopyDADiskForVolume", "10.4")
 	registerSymbol(&_fSCopyDiskIDForVolumeSymbol, &_fSCopyDiskIDForVolumeErr, frameworkHandle, "FSCopyDiskIDForVolume", "10.2")
 	registerFunc(&_fSCopyObjectAsync, &_fSCopyObjectAsyncErr, frameworkHandle, "FSCopyObjectAsync", "10.4")
 	registerSymbol(&_fSCopyObjectSyncSymbol, &_fSCopyObjectSyncErr, frameworkHandle, "FSCopyObjectSync", "10.4")
 	registerSymbol(&_fSCopyURLForVolumeSymbol, &_fSCopyURLForVolumeErr, frameworkHandle, "FSCopyURLForVolume", "10.3")
-	registerFunc(&_fSCreateDirectoryUnicode, &_fSCreateDirectoryUnicodeErr, frameworkHandle, "FSCreateDirectoryUnicode", "10.0")
+	registerSymbol(&_fSCreateDirectoryUnicodeSymbol, &_fSCreateDirectoryUnicodeErr, frameworkHandle, "FSCreateDirectoryUnicode", "10.0")
 	registerSymbol(&_fSCreateFileAndOpenForkUnicodeSymbol, &_fSCreateFileAndOpenForkUnicodeErr, frameworkHandle, "FSCreateFileAndOpenForkUnicode", "10.4")
-	registerFunc(&_fSCreateFileUnicode, &_fSCreateFileUnicodeErr, frameworkHandle, "FSCreateFileUnicode", "10.0")
+	registerSymbol(&_fSCreateFileUnicodeSymbol, &_fSCreateFileUnicodeErr, frameworkHandle, "FSCreateFileUnicode", "10.0")
 	registerSymbol(&_fSCreateForkSymbol, &_fSCreateForkErr, frameworkHandle, "FSCreateFork", "10.0")
-	registerFunc(&_fSCreateResFile, &_fSCreateResFileErr, frameworkHandle, "FSCreateResFile", "10.0")
-	registerFunc(&_fSCreateResourceFile, &_fSCreateResourceFileErr, frameworkHandle, "FSCreateResourceFile", "10.0")
+	registerSymbol(&_fSCreateResFileSymbol, &_fSCreateResFileErr, frameworkHandle, "FSCreateResFile", "10.0")
+	registerSymbol(&_fSCreateResourceFileSymbol, &_fSCreateResourceFileErr, frameworkHandle, "FSCreateResourceFile", "10.0")
 	registerSymbol(&_fSCreateResourceForkSymbol, &_fSCreateResourceForkErr, frameworkHandle, "FSCreateResourceFork", "10.2")
 	registerSymbol(&_fSCreateStringFromHFSUniStrSymbol, &_fSCreateStringFromHFSUniStrErr, frameworkHandle, "FSCreateStringFromHFSUniStr", "10.4")
 	registerSymbol(&_fSCreateVolumeOperationSymbol, &_fSCreateVolumeOperationErr, frameworkHandle, "FSCreateVolumeOperation", "10.2")
 	registerSymbol(&_fSDeleteForkSymbol, &_fSDeleteForkErr, frameworkHandle, "FSDeleteFork", "10.0")
 	registerSymbol(&_fSDeleteObjectSymbol, &_fSDeleteObjectErr, frameworkHandle, "FSDeleteObject", "10.0")
 	registerSymbol(&_fSDetermineIfRefIsEnclosedByFolderSymbol, &_fSDetermineIfRefIsEnclosedByFolderErr, frameworkHandle, "FSDetermineIfRefIsEnclosedByFolder", "10.4")
-	registerFunc(&_fSDisposeVolumeOperation, &_fSDisposeVolumeOperationErr, frameworkHandle, "FSDisposeVolumeOperation", "10.2")
+	registerSymbol(&_fSDisposeVolumeOperationSymbol, &_fSDisposeVolumeOperationErr, frameworkHandle, "FSDisposeVolumeOperation", "10.2")
 	registerFunc(&_fSEjectVolumeAsync, &_fSEjectVolumeAsyncErr, frameworkHandle, "FSEjectVolumeAsync", "10.2")
 	registerSymbol(&_fSEjectVolumeSyncSymbol, &_fSEjectVolumeSyncErr, frameworkHandle, "FSEjectVolumeSync", "10.2")
-	registerSymbol(&_fSEventStreamCopyDescriptionSymbol, &_fSEventStreamCopyDescriptionErr, frameworkHandle, "FSEventStreamCopyDescription", "10.5")
-	registerSymbol(&_fSEventStreamCopyPathsBeingWatchedSymbol, &_fSEventStreamCopyPathsBeingWatchedErr, frameworkHandle, "FSEventStreamCopyPathsBeingWatched", "10.5")
+	registerFunc(&_fSEventStreamCopyDescription, &_fSEventStreamCopyDescriptionErr, frameworkHandle, "FSEventStreamCopyDescription", "10.5")
+	registerFunc(&_fSEventStreamCopyPathsBeingWatched, &_fSEventStreamCopyPathsBeingWatchedErr, frameworkHandle, "FSEventStreamCopyPathsBeingWatched", "10.5")
 	registerFunc(&_fSEventStreamCreate, &_fSEventStreamCreateErr, frameworkHandle, "FSEventStreamCreate", "10.5")
 	registerFunc(&_fSEventStreamCreateRelativeToDevice, &_fSEventStreamCreateRelativeToDeviceErr, frameworkHandle, "FSEventStreamCreateRelativeToDevice", "10.5")
-	registerSymbol(&_fSEventStreamFlushAsyncSymbol, &_fSEventStreamFlushAsyncErr, frameworkHandle, "FSEventStreamFlushAsync", "10.5")
-	registerSymbol(&_fSEventStreamFlushSyncSymbol, &_fSEventStreamFlushSyncErr, frameworkHandle, "FSEventStreamFlushSync", "10.5")
-	registerSymbol(&_fSEventStreamGetDeviceBeingWatchedSymbol, &_fSEventStreamGetDeviceBeingWatchedErr, frameworkHandle, "FSEventStreamGetDeviceBeingWatched", "10.5")
-	registerSymbol(&_fSEventStreamGetLatestEventIdSymbol, &_fSEventStreamGetLatestEventIdErr, frameworkHandle, "FSEventStreamGetLatestEventId", "10.5")
-	registerSymbol(&_fSEventStreamInvalidateSymbol, &_fSEventStreamInvalidateErr, frameworkHandle, "FSEventStreamInvalidate", "10.5")
-	registerSymbol(&_fSEventStreamReleaseSymbol, &_fSEventStreamReleaseErr, frameworkHandle, "FSEventStreamRelease", "10.5")
-	registerSymbol(&_fSEventStreamRetainSymbol, &_fSEventStreamRetainErr, frameworkHandle, "FSEventStreamRetain", "10.5")
-	registerSymbol(&_fSEventStreamScheduleWithRunLoopSymbol, &_fSEventStreamScheduleWithRunLoopErr, frameworkHandle, "FSEventStreamScheduleWithRunLoop", "10.5")
+	registerFunc(&_fSEventStreamFlushAsync, &_fSEventStreamFlushAsyncErr, frameworkHandle, "FSEventStreamFlushAsync", "10.5")
+	registerFunc(&_fSEventStreamFlushSync, &_fSEventStreamFlushSyncErr, frameworkHandle, "FSEventStreamFlushSync", "10.5")
+	registerFunc(&_fSEventStreamGetDeviceBeingWatched, &_fSEventStreamGetDeviceBeingWatchedErr, frameworkHandle, "FSEventStreamGetDeviceBeingWatched", "10.5")
+	registerFunc(&_fSEventStreamGetLatestEventId, &_fSEventStreamGetLatestEventIdErr, frameworkHandle, "FSEventStreamGetLatestEventId", "10.5")
+	registerFunc(&_fSEventStreamInvalidate, &_fSEventStreamInvalidateErr, frameworkHandle, "FSEventStreamInvalidate", "10.5")
+	registerFunc(&_fSEventStreamRelease, &_fSEventStreamReleaseErr, frameworkHandle, "FSEventStreamRelease", "10.5")
+	registerFunc(&_fSEventStreamRetain, &_fSEventStreamRetainErr, frameworkHandle, "FSEventStreamRetain", "10.5")
+	registerFunc(&_fSEventStreamScheduleWithRunLoop, &_fSEventStreamScheduleWithRunLoopErr, frameworkHandle, "FSEventStreamScheduleWithRunLoop", "10.5")
 	registerFunc(&_fSEventStreamSetDispatchQueue, &_fSEventStreamSetDispatchQueueErr, frameworkHandle, "FSEventStreamSetDispatchQueue", "10.6")
-	registerSymbol(&_fSEventStreamSetExclusionPathsSymbol, &_fSEventStreamSetExclusionPathsErr, frameworkHandle, "FSEventStreamSetExclusionPaths", "10.9")
-	registerSymbol(&_fSEventStreamShowSymbol, &_fSEventStreamShowErr, frameworkHandle, "FSEventStreamShow", "10.5")
-	registerSymbol(&_fSEventStreamStartSymbol, &_fSEventStreamStartErr, frameworkHandle, "FSEventStreamStart", "10.5")
-	registerSymbol(&_fSEventStreamStopSymbol, &_fSEventStreamStopErr, frameworkHandle, "FSEventStreamStop", "10.5")
-	registerSymbol(&_fSEventStreamUnscheduleFromRunLoopSymbol, &_fSEventStreamUnscheduleFromRunLoopErr, frameworkHandle, "FSEventStreamUnscheduleFromRunLoop", "10.5")
+	registerFunc(&_fSEventStreamSetExclusionPaths, &_fSEventStreamSetExclusionPathsErr, frameworkHandle, "FSEventStreamSetExclusionPaths", "10.9")
+	registerFunc(&_fSEventStreamShow, &_fSEventStreamShowErr, frameworkHandle, "FSEventStreamShow", "10.5")
+	registerFunc(&_fSEventStreamStart, &_fSEventStreamStartErr, frameworkHandle, "FSEventStreamStart", "10.5")
+	registerFunc(&_fSEventStreamStop, &_fSEventStreamStopErr, frameworkHandle, "FSEventStreamStop", "10.5")
+	registerFunc(&_fSEventStreamUnscheduleFromRunLoop, &_fSEventStreamUnscheduleFromRunLoopErr, frameworkHandle, "FSEventStreamUnscheduleFromRunLoop", "10.5")
 	registerSymbol(&_fSEventsCopyUUIDForDeviceSymbol, &_fSEventsCopyUUIDForDeviceErr, frameworkHandle, "FSEventsCopyUUIDForDevice", "10.5")
 	registerSymbol(&_fSEventsGetCurrentEventIdSymbol, &_fSEventsGetCurrentEventIdErr, frameworkHandle, "FSEventsGetCurrentEventId", "10.5")
 	registerFunc(&_fSEventsGetLastEventIdForDeviceBeforeTime, &_fSEventsGetLastEventIdForDeviceBeforeTimeErr, frameworkHandle, "FSEventsGetLastEventIdForDeviceBeforeTime", "10.5")
 	registerSymbol(&_fSEventsPurgeEventsForDeviceUpToEventIdSymbol, &_fSEventsPurgeEventsForDeviceUpToEventIdErr, frameworkHandle, "FSEventsPurgeEventsForDeviceUpToEventId", "10.5")
 	registerSymbol(&_fSExchangeObjectsSymbol, &_fSExchangeObjectsErr, frameworkHandle, "FSExchangeObjects", "10.0")
-	registerFunc(&_fSFileOperationCancel, &_fSFileOperationCancelErr, frameworkHandle, "FSFileOperationCancel", "10.4")
-	registerFunc(&_fSFileOperationCopyStatus, &_fSFileOperationCopyStatusErr, frameworkHandle, "FSFileOperationCopyStatus", "10.4")
-	registerFunc(&_fSFileOperationCreate, &_fSFileOperationCreateErr, frameworkHandle, "FSFileOperationCreate", "10.4")
+	registerSymbol(&_fSFileOperationCancelSymbol, &_fSFileOperationCancelErr, frameworkHandle, "FSFileOperationCancel", "10.4")
+	registerSymbol(&_fSFileOperationCopyStatusSymbol, &_fSFileOperationCopyStatusErr, frameworkHandle, "FSFileOperationCopyStatus", "10.4")
+	registerSymbol(&_fSFileOperationCreateSymbol, &_fSFileOperationCreateErr, frameworkHandle, "FSFileOperationCreate", "10.4")
 	registerSymbol(&_fSFileOperationGetTypeIDSymbol, &_fSFileOperationGetTypeIDErr, frameworkHandle, "FSFileOperationGetTypeID", "10.4")
-	registerFunc(&_fSFileOperationScheduleWithRunLoop, &_fSFileOperationScheduleWithRunLoopErr, frameworkHandle, "FSFileOperationScheduleWithRunLoop", "10.4")
-	registerFunc(&_fSFileOperationUnscheduleFromRunLoop, &_fSFileOperationUnscheduleFromRunLoopErr, frameworkHandle, "FSFileOperationUnscheduleFromRunLoop", "10.4")
-	registerFunc(&_fSFileSecurityCopyAccessControlList, &_fSFileSecurityCopyAccessControlListErr, frameworkHandle, "FSFileSecurityCopyAccessControlList", "10.4")
-	registerFunc(&_fSFileSecurityCreate, &_fSFileSecurityCreateErr, frameworkHandle, "FSFileSecurityCreate", "10.4")
-	registerFunc(&_fSFileSecurityCreateWithFSPermissionInfo, &_fSFileSecurityCreateWithFSPermissionInfoErr, frameworkHandle, "FSFileSecurityCreateWithFSPermissionInfo", "10.4")
-	registerFunc(&_fSFileSecurityGetGroup, &_fSFileSecurityGetGroupErr, frameworkHandle, "FSFileSecurityGetGroup", "10.4")
-	registerFunc(&_fSFileSecurityGetGroupUUID, &_fSFileSecurityGetGroupUUIDErr, frameworkHandle, "FSFileSecurityGetGroupUUID", "10.4")
-	registerFunc(&_fSFileSecurityGetMode, &_fSFileSecurityGetModeErr, frameworkHandle, "FSFileSecurityGetMode", "10.4")
-	registerFunc(&_fSFileSecurityGetOwner, &_fSFileSecurityGetOwnerErr, frameworkHandle, "FSFileSecurityGetOwner", "10.4")
-	registerFunc(&_fSFileSecurityGetOwnerUUID, &_fSFileSecurityGetOwnerUUIDErr, frameworkHandle, "FSFileSecurityGetOwnerUUID", "10.4")
+	registerSymbol(&_fSFileOperationScheduleWithRunLoopSymbol, &_fSFileOperationScheduleWithRunLoopErr, frameworkHandle, "FSFileOperationScheduleWithRunLoop", "10.4")
+	registerSymbol(&_fSFileOperationUnscheduleFromRunLoopSymbol, &_fSFileOperationUnscheduleFromRunLoopErr, frameworkHandle, "FSFileOperationUnscheduleFromRunLoop", "10.4")
+	registerSymbol(&_fSFileSecurityCopyAccessControlListSymbol, &_fSFileSecurityCopyAccessControlListErr, frameworkHandle, "FSFileSecurityCopyAccessControlList", "10.4")
+	registerSymbol(&_fSFileSecurityCreateSymbol, &_fSFileSecurityCreateErr, frameworkHandle, "FSFileSecurityCreate", "10.4")
+	registerSymbol(&_fSFileSecurityCreateWithFSPermissionInfoSymbol, &_fSFileSecurityCreateWithFSPermissionInfoErr, frameworkHandle, "FSFileSecurityCreateWithFSPermissionInfo", "10.4")
+	registerSymbol(&_fSFileSecurityGetGroupSymbol, &_fSFileSecurityGetGroupErr, frameworkHandle, "FSFileSecurityGetGroup", "10.4")
+	registerSymbol(&_fSFileSecurityGetGroupUUIDSymbol, &_fSFileSecurityGetGroupUUIDErr, frameworkHandle, "FSFileSecurityGetGroupUUID", "10.4")
+	registerSymbol(&_fSFileSecurityGetModeSymbol, &_fSFileSecurityGetModeErr, frameworkHandle, "FSFileSecurityGetMode", "10.4")
+	registerSymbol(&_fSFileSecurityGetOwnerSymbol, &_fSFileSecurityGetOwnerErr, frameworkHandle, "FSFileSecurityGetOwner", "10.4")
+	registerSymbol(&_fSFileSecurityGetOwnerUUIDSymbol, &_fSFileSecurityGetOwnerUUIDErr, frameworkHandle, "FSFileSecurityGetOwnerUUID", "10.4")
 	registerSymbol(&_fSFileSecurityGetTypeIDSymbol, &_fSFileSecurityGetTypeIDErr, frameworkHandle, "FSFileSecurityGetTypeID", "10.4")
-	registerFunc(&_fSFileSecurityRefCreateCopy, &_fSFileSecurityRefCreateCopyErr, frameworkHandle, "FSFileSecurityRefCreateCopy", "10.4")
-	registerFunc(&_fSFileSecuritySetAccessControlList, &_fSFileSecuritySetAccessControlListErr, frameworkHandle, "FSFileSecuritySetAccessControlList", "10.4")
-	registerFunc(&_fSFileSecuritySetGroup, &_fSFileSecuritySetGroupErr, frameworkHandle, "FSFileSecuritySetGroup", "10.4")
-	registerFunc(&_fSFileSecuritySetGroupUUID, &_fSFileSecuritySetGroupUUIDErr, frameworkHandle, "FSFileSecuritySetGroupUUID", "10.4")
-	registerFunc(&_fSFileSecuritySetMode, &_fSFileSecuritySetModeErr, frameworkHandle, "FSFileSecuritySetMode", "10.4")
-	registerFunc(&_fSFileSecuritySetOwner, &_fSFileSecuritySetOwnerErr, frameworkHandle, "FSFileSecuritySetOwner", "10.4")
-	registerFunc(&_fSFileSecuritySetOwnerUUID, &_fSFileSecuritySetOwnerUUIDErr, frameworkHandle, "FSFileSecuritySetOwnerUUID", "10.4")
+	registerSymbol(&_fSFileSecurityRefCreateCopySymbol, &_fSFileSecurityRefCreateCopyErr, frameworkHandle, "FSFileSecurityRefCreateCopy", "10.4")
+	registerSymbol(&_fSFileSecuritySetAccessControlListSymbol, &_fSFileSecuritySetAccessControlListErr, frameworkHandle, "FSFileSecuritySetAccessControlList", "10.4")
+	registerSymbol(&_fSFileSecuritySetGroupSymbol, &_fSFileSecuritySetGroupErr, frameworkHandle, "FSFileSecuritySetGroup", "10.4")
+	registerSymbol(&_fSFileSecuritySetGroupUUIDSymbol, &_fSFileSecuritySetGroupUUIDErr, frameworkHandle, "FSFileSecuritySetGroupUUID", "10.4")
+	registerSymbol(&_fSFileSecuritySetModeSymbol, &_fSFileSecuritySetModeErr, frameworkHandle, "FSFileSecuritySetMode", "10.4")
+	registerSymbol(&_fSFileSecuritySetOwnerSymbol, &_fSFileSecuritySetOwnerErr, frameworkHandle, "FSFileSecuritySetOwner", "10.4")
+	registerSymbol(&_fSFileSecuritySetOwnerUUIDSymbol, &_fSFileSecuritySetOwnerUUIDErr, frameworkHandle, "FSFileSecuritySetOwnerUUID", "10.4")
 	registerSymbol(&_fSFindFolderSymbol, &_fSFindFolderErr, frameworkHandle, "FSFindFolder", "10.0")
 	registerSymbol(&_fSFlushForkSymbol, &_fSFlushForkErr, frameworkHandle, "FSFlushFork", "10.0")
 	registerSymbol(&_fSFlushVolumeSymbol, &_fSFlushVolumeErr, frameworkHandle, "FSFlushVolume", "10.5")
-	registerFunc(&_fSFollowFinderAlias, &_fSFollowFinderAliasErr, frameworkHandle, "FSFollowFinderAlias", "10.0")
-	registerFunc(&_fSGetAsyncEjectStatus, &_fSGetAsyncEjectStatusErr, frameworkHandle, "FSGetAsyncEjectStatus", "10.2")
-	registerFunc(&_fSGetAsyncMountStatus, &_fSGetAsyncMountStatusErr, frameworkHandle, "FSGetAsyncMountStatus", "10.2")
-	registerFunc(&_fSGetAsyncUnmountStatus, &_fSGetAsyncUnmountStatusErr, frameworkHandle, "FSGetAsyncUnmountStatus", "10.2")
-	registerFunc(&_fSGetCatalogInfo, &_fSGetCatalogInfoErr, frameworkHandle, "FSGetCatalogInfo", "10.0")
-	registerFunc(&_fSGetCatalogInfoBulk, &_fSGetCatalogInfoBulkErr, frameworkHandle, "FSGetCatalogInfoBulk", "10.0")
+	registerSymbol(&_fSFollowFinderAliasSymbol, &_fSFollowFinderAliasErr, frameworkHandle, "FSFollowFinderAlias", "10.0")
+	registerSymbol(&_fSGetAsyncEjectStatusSymbol, &_fSGetAsyncEjectStatusErr, frameworkHandle, "FSGetAsyncEjectStatus", "10.2")
+	registerSymbol(&_fSGetAsyncMountStatusSymbol, &_fSGetAsyncMountStatusErr, frameworkHandle, "FSGetAsyncMountStatus", "10.2")
+	registerSymbol(&_fSGetAsyncUnmountStatusSymbol, &_fSGetAsyncUnmountStatusErr, frameworkHandle, "FSGetAsyncUnmountStatus", "10.2")
+	registerSymbol(&_fSGetCatalogInfoSymbol, &_fSGetCatalogInfoErr, frameworkHandle, "FSGetCatalogInfo", "10.0")
+	registerSymbol(&_fSGetCatalogInfoBulkSymbol, &_fSGetCatalogInfoBulkErr, frameworkHandle, "FSGetCatalogInfoBulk", "10.0")
 	registerSymbol(&_fSGetDataForkNameSymbol, &_fSGetDataForkNameErr, frameworkHandle, "FSGetDataForkName", "10.0")
 	registerSymbol(&_fSGetForkCBInfoSymbol, &_fSGetForkCBInfoErr, frameworkHandle, "FSGetForkCBInfo", "10.0")
 	registerSymbol(&_fSGetForkPositionSymbol, &_fSGetForkPositionErr, frameworkHandle, "FSGetForkPosition", "10.0")
@@ -40944,7 +41343,7 @@ func init() {
 	registerSymbol(&_fSIterateForksSymbol, &_fSIterateForksErr, frameworkHandle, "FSIterateForks", "10.0")
 	registerSymbol(&_fSLockRangeSymbol, &_fSLockRangeErr, frameworkHandle, "FSLockRange", "10.4")
 	registerFunc(&_fSMakeFSRefUnicode, &_fSMakeFSRefUnicodeErr, frameworkHandle, "FSMakeFSRefUnicode", "10.0")
-	registerFunc(&_fSMatchAliasBulk, &_fSMatchAliasBulkErr, frameworkHandle, "FSMatchAliasBulk", "10.5")
+	registerSymbol(&_fSMatchAliasBulkSymbol, &_fSMatchAliasBulkErr, frameworkHandle, "FSMatchAliasBulk", "10.5")
 	registerFunc(&_fSMountLocalVolumeAsync, &_fSMountLocalVolumeAsyncErr, frameworkHandle, "FSMountLocalVolumeAsync", "10.2")
 	registerSymbol(&_fSMountLocalVolumeSyncSymbol, &_fSMountLocalVolumeSyncErr, frameworkHandle, "FSMountLocalVolumeSync", "10.2")
 	registerFunc(&_fSMountServerVolumeAsync, &_fSMountServerVolumeAsyncErr, frameworkHandle, "FSMountServerVolumeAsync", "10.2")
@@ -40966,7 +41365,7 @@ func init() {
 	registerSymbol(&_fSOpenResourceFileSymbol, &_fSOpenResourceFileErr, frameworkHandle, "FSOpenResourceFile", "10.0")
 	registerFunc(&_fSPathCopyObjectAsync, &_fSPathCopyObjectAsyncErr, frameworkHandle, "FSPathCopyObjectAsync", "10.4")
 	registerFunc(&_fSPathCopyObjectSync, &_fSPathCopyObjectSyncErr, frameworkHandle, "FSPathCopyObjectSync", "10.4")
-	registerFunc(&_fSPathFileOperationCopyStatus, &_fSPathFileOperationCopyStatusErr, frameworkHandle, "FSPathFileOperationCopyStatus", "10.4")
+	registerSymbol(&_fSPathFileOperationCopyStatusSymbol, &_fSPathFileOperationCopyStatusErr, frameworkHandle, "FSPathFileOperationCopyStatus", "10.4")
 	registerFunc(&_fSPathGetTemporaryDirectoryForReplaceObject, &_fSPathGetTemporaryDirectoryForReplaceObjectErr, frameworkHandle, "FSPathGetTemporaryDirectoryForReplaceObject", "10.5")
 	registerFunc(&_fSPathMakeRef, &_fSPathMakeRefErr, frameworkHandle, "FSPathMakeRef", "10.0")
 	registerFunc(&_fSPathMakeRefWithOptions, &_fSPathMakeRefWithOptionsErr, frameworkHandle, "FSPathMakeRefWithOptions", "10.4")
@@ -40979,11 +41378,11 @@ func init() {
 	registerFunc(&_fSRefMakePath, &_fSRefMakePathErr, frameworkHandle, "FSRefMakePath", "10.0")
 	registerFunc(&_fSRenameUnicode, &_fSRenameUnicodeErr, frameworkHandle, "FSRenameUnicode", "10.0")
 	registerSymbol(&_fSReplaceObjectSymbol, &_fSReplaceObjectErr, frameworkHandle, "FSReplaceObject", "10.5")
-	registerFunc(&_fSResolveAlias, &_fSResolveAliasErr, frameworkHandle, "FSResolveAlias", "10.0")
+	registerSymbol(&_fSResolveAliasSymbol, &_fSResolveAliasErr, frameworkHandle, "FSResolveAlias", "10.0")
 	registerSymbol(&_fSResolveAliasFileSymbol, &_fSResolveAliasFileErr, frameworkHandle, "FSResolveAliasFile", "10.0")
 	registerSymbol(&_fSResolveAliasFileWithMountFlagsSymbol, &_fSResolveAliasFileWithMountFlagsErr, frameworkHandle, "FSResolveAliasFileWithMountFlags", "10.0")
-	registerFunc(&_fSResolveAliasWithMountFlags, &_fSResolveAliasWithMountFlagsErr, frameworkHandle, "FSResolveAliasWithMountFlags", "10.0")
-	registerFunc(&_fSResolveNodeID, &_fSResolveNodeIDErr, frameworkHandle, "FSResolveNodeID", "10.5")
+	registerSymbol(&_fSResolveAliasWithMountFlagsSymbol, &_fSResolveAliasWithMountFlagsErr, frameworkHandle, "FSResolveAliasWithMountFlags", "10.0")
+	registerSymbol(&_fSResolveNodeIDSymbol, &_fSResolveNodeIDErr, frameworkHandle, "FSResolveNodeID", "10.5")
 	registerSymbol(&_fSResourceFileAlreadyOpenSymbol, &_fSResourceFileAlreadyOpenErr, frameworkHandle, "FSResourceFileAlreadyOpen", "10.0")
 	registerSymbol(&_fSSetCatalogInfoSymbol, &_fSSetCatalogInfoErr, frameworkHandle, "FSSetCatalogInfo", "10.0")
 	registerSymbol(&_fSSetForkPositionSymbol, &_fSSetForkPositionErr, frameworkHandle, "FSSetForkPosition", "10.0")
@@ -40993,7 +41392,7 @@ func init() {
 	registerSymbol(&_fSUnlockRangeSymbol, &_fSUnlockRangeErr, frameworkHandle, "FSUnlockRange", "10.4")
 	registerFunc(&_fSUnmountVolumeAsync, &_fSUnmountVolumeAsyncErr, frameworkHandle, "FSUnmountVolumeAsync", "10.2")
 	registerSymbol(&_fSUnmountVolumeSyncSymbol, &_fSUnmountVolumeSyncErr, frameworkHandle, "FSUnmountVolumeSync", "10.2")
-	registerFunc(&_fSUpdateAlias, &_fSUpdateAliasErr, frameworkHandle, "FSUpdateAlias", "10.0")
+	registerSymbol(&_fSUpdateAliasSymbol, &_fSUpdateAliasErr, frameworkHandle, "FSUpdateAlias", "10.0")
 	registerSymbol(&_fSVolumeMountSymbol, &_fSVolumeMountErr, frameworkHandle, "FSVolumeMount", "10.5")
 	registerSymbol(&_fSWriteForkSymbol, &_fSWriteForkErr, frameworkHandle, "FSWriteFork", "10.0")
 	registerSymbol(&_findFolderSymbol, &_findFolderErr, frameworkHandle, "FindFolder", "10.0")
@@ -41021,9 +41420,9 @@ func init() {
 	registerSymbol(&_get1IndTypeSymbol, &_get1IndTypeErr, frameworkHandle, "Get1IndType", "10.0")
 	registerFunc(&_get1NamedResource, &_get1NamedResourceErr, frameworkHandle, "Get1NamedResource", "10.0")
 	registerFunc(&_get1Resource, &_get1ResourceErr, frameworkHandle, "Get1Resource", "10.0")
-	registerFunc(&_getAliasSize, &_getAliasSizeErr, frameworkHandle, "GetAliasSize", "10.4")
+	registerSymbol(&_getAliasSizeSymbol, &_getAliasSizeErr, frameworkHandle, "GetAliasSize", "10.4")
 	registerSymbol(&_getAliasSizeFromPtrSymbol, &_getAliasSizeFromPtrErr, frameworkHandle, "GetAliasSizeFromPtr", "10.4")
-	registerFunc(&_getAliasUserType, &_getAliasUserTypeErr, frameworkHandle, "GetAliasUserType", "10.4")
+	registerSymbol(&_getAliasUserTypeSymbol, &_getAliasUserTypeErr, frameworkHandle, "GetAliasUserType", "10.4")
 	registerSymbol(&_getAliasUserTypeFromPtrSymbol, &_getAliasUserTypeFromPtrErr, frameworkHandle, "GetAliasUserTypeFromPtr", "10.4")
 	registerSymbol(&_getCPUSpeedSymbol, &_getCPUSpeedErr, frameworkHandle, "GetCPUSpeed", "10.0")
 	registerSymbol(&_getCollectionDefaultAttributesSymbol, &_getCollectionDefaultAttributesErr, frameworkHandle, "GetCollectionDefaultAttributes", "10.0")
@@ -41032,12 +41431,12 @@ func init() {
 	registerFunc(&_getCollectionItemHdl, &_getCollectionItemHdlErr, frameworkHandle, "GetCollectionItemHdl", "10.0")
 	registerSymbol(&_getCollectionItemInfoSymbol, &_getCollectionItemInfoErr, frameworkHandle, "GetCollectionItemInfo", "10.0")
 	registerSymbol(&_getCollectionRetainCountSymbol, &_getCollectionRetainCountErr, frameworkHandle, "GetCollectionRetainCount", "10.1")
-	registerSymbol(&_getComponentIndStringSymbol, &_getComponentIndStringErr, frameworkHandle, "GetComponentIndString", "10.0")
+	registerFunc(&_getComponentIndString, &_getComponentIndStringErr, frameworkHandle, "GetComponentIndString", "10.0")
 	registerFunc(&_getComponentInfo, &_getComponentInfoErr, frameworkHandle, "GetComponentInfo", "10.0")
-	registerFunc(&_getComponentInstanceError, &_getComponentInstanceErrorErr, frameworkHandle, "GetComponentInstanceError", "10.0")
+	registerSymbol(&_getComponentInstanceErrorSymbol, &_getComponentInstanceErrorErr, frameworkHandle, "GetComponentInstanceError", "10.0")
 	registerFunc(&_getComponentInstanceStorage, &_getComponentInstanceStorageErr, frameworkHandle, "GetComponentInstanceStorage", "10.0")
 	registerSymbol(&_getComponentListModSeedSymbol, &_getComponentListModSeedErr, frameworkHandle, "GetComponentListModSeed", "10.0")
-	registerSymbol(&_getComponentPublicIndStringSymbol, &_getComponentPublicIndStringErr, frameworkHandle, "GetComponentPublicIndString", "10.0")
+	registerFunc(&_getComponentPublicIndString, &_getComponentPublicIndStringErr, frameworkHandle, "GetComponentPublicIndString", "10.0")
 	registerSymbol(&_getComponentPublicResourceSymbol, &_getComponentPublicResourceErr, frameworkHandle, "GetComponentPublicResource", "10.0")
 	registerFunc(&_getComponentPublicResourceList, &_getComponentPublicResourceListErr, frameworkHandle, "GetComponentPublicResourceList", "10.0")
 	registerSymbol(&_getComponentRefconSymbol, &_getComponentRefconErr, frameworkHandle, "GetComponentRefcon", "10.0")
@@ -41045,8 +41444,8 @@ func init() {
 	registerSymbol(&_getComponentTypeModSeedSymbol, &_getComponentTypeModSeedErr, frameworkHandle, "GetComponentTypeModSeed", "10.0")
 	registerSymbol(&_getCurrentThreadSymbol, &_getCurrentThreadErr, frameworkHandle, "GetCurrentThread", "10.0")
 	registerSymbol(&_getCustomIconsEnabledSymbol, &_getCustomIconsEnabledErr, frameworkHandle, "GetCustomIconsEnabled", "10.0")
-	registerSymbol(&_getDebugComponentInfoSymbol, &_getDebugComponentInfoErr, frameworkHandle, "GetDebugComponentInfo", "10.0")
-	registerSymbol(&_getDebugOptionInfoSymbol, &_getDebugOptionInfoErr, frameworkHandle, "GetDebugOptionInfo", "10.0")
+	registerFunc(&_getDebugComponentInfo, &_getDebugComponentInfoErr, frameworkHandle, "GetDebugComponentInfo", "10.0")
+	registerFunc(&_getDebugOptionInfo, &_getDebugOptionInfoErr, frameworkHandle, "GetDebugOptionInfo", "10.0")
 	registerSymbol(&_getDefaultThreadStackSizeSymbol, &_getDefaultThreadStackSizeErr, frameworkHandle, "GetDefaultThreadStackSize", "10.0")
 	registerSymbol(&_getFolderNameUnicodeSymbol, &_getFolderNameUnicodeErr, frameworkHandle, "GetFolderNameUnicode", "10.5")
 	registerSymbol(&_getFolderTypesSymbol, &_getFolderTypesErr, frameworkHandle, "GetFolderTypes", "10.0")
@@ -41057,7 +41456,7 @@ func init() {
 	registerSymbol(&_getIconRefFromFolderSymbol, &_getIconRefFromFolderErr, frameworkHandle, "GetIconRefFromFolder", "10.0")
 	registerSymbol(&_getIconRefFromIconFamilyPtrSymbol, &_getIconRefFromIconFamilyPtrErr, frameworkHandle, "GetIconRefFromIconFamilyPtr", "10.3")
 	registerSymbol(&_getIconRefFromTypeInfoSymbol, &_getIconRefFromTypeInfoErr, frameworkHandle, "GetIconRefFromTypeInfo", "10.3")
-	registerSymbol(&_getIconRefOwnersSymbol, &_getIconRefOwnersErr, frameworkHandle, "GetIconRefOwners", "10.0")
+	registerFunc(&_getIconRefOwners, &_getIconRefOwnersErr, frameworkHandle, "GetIconRefOwners", "10.0")
 	registerFunc(&_getIndResource, &_getIndResourceErr, frameworkHandle, "GetIndResource", "10.0")
 	registerSymbol(&_getIndTypeSymbol, &_getIndTypeErr, frameworkHandle, "GetIndType", "10.0")
 	registerSymbol(&_getIndexedCollectionItemSymbol, &_getIndexedCollectionItemErr, frameworkHandle, "GetIndexedCollectionItem", "10.0")
@@ -41104,13 +41503,13 @@ func init() {
 	registerSymbol(&_incrementAtomicSymbol, &_incrementAtomicErr, frameworkHandle, "IncrementAtomic", "10.0")
 	registerSymbol(&_incrementAtomic16Symbol, &_incrementAtomic16Err, frameworkHandle, "IncrementAtomic16", "10.0")
 	registerSymbol(&_incrementAtomic8Symbol, &_incrementAtomic8Err, frameworkHandle, "IncrementAtomic8", "10.0")
-	registerFunc(&_insTime, &_insTimeErr, frameworkHandle, "InsTime", "10.0")
-	registerFunc(&_insXTime, &_insXTimeErr, frameworkHandle, "InsXTime", "10.0")
+	registerSymbol(&_insTimeSymbol, &_insTimeErr, frameworkHandle, "InsTime", "10.0")
+	registerSymbol(&_insXTimeSymbol, &_insXTimeErr, frameworkHandle, "InsXTime", "10.0")
 	registerSymbol(&_insertResourceFileSymbol, &_insertResourceFileErr, frameworkHandle, "InsertResourceFile", "10.0")
 	registerFunc(&_installDebugAssertOutputHandler, &_installDebugAssertOutputHandlerErr, frameworkHandle, "InstallDebugAssertOutputHandler", "10.0")
 	registerFunc(&_installExceptionHandler, &_installExceptionHandlerErr, frameworkHandle, "InstallExceptionHandler", "10.0")
-	registerFunc(&_installTimeTask, &_installTimeTaskErr, frameworkHandle, "InstallTimeTask", "10.0")
-	registerFunc(&_installXTimeTask, &_installXTimeTaskErr, frameworkHandle, "InstallXTimeTask", "10.0")
+	registerSymbol(&_installTimeTaskSymbol, &_installTimeTaskErr, frameworkHandle, "InstallTimeTask", "10.0")
+	registerSymbol(&_installXTimeTaskSymbol, &_installXTimeTaskErr, frameworkHandle, "InstallXTimeTask", "10.0")
 	registerSymbol(&_invalidateFolderDescriptorCacheSymbol, &_invalidateFolderDescriptorCacheErr, frameworkHandle, "InvalidateFolderDescriptorCache", "10.0")
 	registerFunc(&_invokeAECoerceDescUPP, &_invokeAECoerceDescUPPErr, frameworkHandle, "InvokeAECoerceDescUPP", "10.0")
 	registerFunc(&_invokeAECoercePtrUPP, &_invokeAECoercePtrUPPErr, frameworkHandle, "InvokeAECoercePtrUPP", "10.0")
@@ -41153,13 +41552,13 @@ func init() {
 	registerFunc(&_invokeThreadTerminationUPP, &_invokeThreadTerminationUPPErr, frameworkHandle, "InvokeThreadTerminationUPP", "10.0")
 	registerFunc(&_invokeTimerUPP, &_invokeTimerUPPErr, frameworkHandle, "InvokeTimerUPP", "10.0")
 	registerFunc(&_invokeUnicodeToTextFallbackUPP, &_invokeUnicodeToTextFallbackUPPErr, frameworkHandle, "InvokeUnicodeToTextFallbackUPP", "10.0")
-	registerSymbol(&_isDataAvailableInIconRefSymbol, &_isDataAvailableInIconRefErr, frameworkHandle, "IsDataAvailableInIconRef", "10.3")
+	registerFunc(&_isDataAvailableInIconRef, &_isDataAvailableInIconRefErr, frameworkHandle, "IsDataAvailableInIconRef", "10.3")
 	registerFunc(&_isHandleValid, &_isHandleValidErr, frameworkHandle, "IsHandleValid", "10.0")
 	registerSymbol(&_isHeapValidSymbol, &_isHeapValidErr, frameworkHandle, "IsHeapValid", "10.0")
-	registerSymbol(&_isIconRefCompositeSymbol, &_isIconRefCompositeErr, frameworkHandle, "IsIconRefComposite", "10.0")
+	registerFunc(&_isIconRefComposite, &_isIconRefCompositeErr, frameworkHandle, "IsIconRefComposite", "10.0")
 	registerSymbol(&_isMetricSymbol, &_isMetricErr, frameworkHandle, "IsMetric", "10.0")
 	registerSymbol(&_isPointerValidSymbol, &_isPointerValidErr, frameworkHandle, "IsPointerValid", "10.0")
-	registerSymbol(&_isValidIconRefSymbol, &_isValidIconRefErr, frameworkHandle, "IsValidIconRef", "10.0")
+	registerFunc(&_isValidIconRef, &_isValidIconRefErr, frameworkHandle, "IsValidIconRef", "10.0")
 	registerFunc(&_kCAddCallback, &_kCAddCallbackErr, frameworkHandle, "KCAddCallback", "10.0")
 	registerSymbol(&_kCCopyItemSymbol, &_kCCopyItemErr, frameworkHandle, "KCCopyItem", "10.0")
 	registerSymbol(&_kCCountKeychainsSymbol, &_kCCountKeychainsErr, frameworkHandle, "KCCountKeychains", "10.0")
@@ -41181,7 +41580,7 @@ func init() {
 	registerSymbol(&_kCIsInteractionAllowedSymbol, &_kCIsInteractionAllowedErr, frameworkHandle, "KCIsInteractionAllowed", "10.0")
 	registerSymbol(&_kCLockSymbol, &_kCLockErr, frameworkHandle, "KCLock", "10.0")
 	registerSymbol(&_kCMakeAliasFromKCRefSymbol, &_kCMakeAliasFromKCRefErr, frameworkHandle, "KCMakeAliasFromKCRef", "10.0")
-	registerFunc(&_kCMakeKCRefFromAlias, &_kCMakeKCRefFromAliasErr, frameworkHandle, "KCMakeKCRefFromAlias", "10.0")
+	registerSymbol(&_kCMakeKCRefFromAliasSymbol, &_kCMakeKCRefFromAliasErr, frameworkHandle, "KCMakeKCRefFromAlias", "10.0")
 	registerSymbol(&_kCMakeKCRefFromFSRefSymbol, &_kCMakeKCRefFromFSRefErr, frameworkHandle, "KCMakeKCRefFromFSRef", "10.0")
 	registerSymbol(&_kCNewItemSymbol, &_kCNewItemErr, frameworkHandle, "KCNewItem", "10.0")
 	registerSymbol(&_kCReleaseItemSymbol, &_kCReleaseItemErr, frameworkHandle, "KCReleaseItem", "10.0")
@@ -41253,45 +41652,45 @@ func init() {
 	registerSymbol(&_lSSetExtensionHiddenForRefSymbol, &_lSSetExtensionHiddenForRefErr, frameworkHandle, "LSSetExtensionHiddenForRef", "10.1")
 	registerSymbol(&_lSSetExtensionHiddenForURLSymbol, &_lSSetExtensionHiddenForURLErr, frameworkHandle, "LSSetExtensionHiddenForURL", "10.1")
 	registerSymbol(&_lSSetHandlerOptionsForContentTypeSymbol, &_lSSetHandlerOptionsForContentTypeErr, frameworkHandle, "LSSetHandlerOptionsForContentType", "10.4")
-	registerSymbol(&_lSSetItemAttributeSymbol, &_lSSetItemAttributeErr, frameworkHandle, "LSSetItemAttribute", "10.5")
+	registerFunc(&_lSSetItemAttribute, &_lSSetItemAttributeErr, frameworkHandle, "LSSetItemAttribute", "10.5")
 	registerFunc(&_lSSharedFileListAddObserver, &_lSSharedFileListAddObserverErr, frameworkHandle, "LSSharedFileListAddObserver", "10.5")
 	registerFunc(&_lSSharedFileListCopyProperty, &_lSSharedFileListCopyPropertyErr, frameworkHandle, "LSSharedFileListCopyProperty", "10.5")
-	registerFunc(&_lSSharedFileListCopySnapshot, &_lSSharedFileListCopySnapshotErr, frameworkHandle, "LSSharedFileListCopySnapshot", "10.5")
+	registerSymbol(&_lSSharedFileListCopySnapshotSymbol, &_lSSharedFileListCopySnapshotErr, frameworkHandle, "LSSharedFileListCopySnapshot", "10.5")
 	registerFunc(&_lSSharedFileListCreate, &_lSSharedFileListCreateErr, frameworkHandle, "LSSharedFileListCreate", "10.5")
-	registerFunc(&_lSSharedFileListGetSeedValue, &_lSSharedFileListGetSeedValueErr, frameworkHandle, "LSSharedFileListGetSeedValue", "10.5")
+	registerSymbol(&_lSSharedFileListGetSeedValueSymbol, &_lSSharedFileListGetSeedValueErr, frameworkHandle, "LSSharedFileListGetSeedValue", "10.5")
 	registerSymbol(&_lSSharedFileListGetTypeIDSymbol, &_lSSharedFileListGetTypeIDErr, frameworkHandle, "LSSharedFileListGetTypeID", "10.5")
 	registerFunc(&_lSSharedFileListInsertItemFSRef, &_lSSharedFileListInsertItemFSRefErr, frameworkHandle, "LSSharedFileListInsertItemFSRef", "10.5")
 	registerFunc(&_lSSharedFileListInsertItemURL, &_lSSharedFileListInsertItemURLErr, frameworkHandle, "LSSharedFileListInsertItemURL", "10.5")
-	registerFunc(&_lSSharedFileListItemCopyDisplayName, &_lSSharedFileListItemCopyDisplayNameErr, frameworkHandle, "LSSharedFileListItemCopyDisplayName", "10.5")
+	registerSymbol(&_lSSharedFileListItemCopyDisplayNameSymbol, &_lSSharedFileListItemCopyDisplayNameErr, frameworkHandle, "LSSharedFileListItemCopyDisplayName", "10.5")
 	registerFunc(&_lSSharedFileListItemCopyIconRef, &_lSSharedFileListItemCopyIconRefErr, frameworkHandle, "LSSharedFileListItemCopyIconRef", "10.5")
 	registerFunc(&_lSSharedFileListItemCopyProperty, &_lSSharedFileListItemCopyPropertyErr, frameworkHandle, "LSSharedFileListItemCopyProperty", "10.5")
-	registerFunc(&_lSSharedFileListItemCopyResolvedURL, &_lSSharedFileListItemCopyResolvedURLErr, frameworkHandle, "LSSharedFileListItemCopyResolvedURL", "10.10")
-	registerFunc(&_lSSharedFileListItemGetID, &_lSSharedFileListItemGetIDErr, frameworkHandle, "LSSharedFileListItemGetID", "10.5")
+	registerSymbol(&_lSSharedFileListItemCopyResolvedURLSymbol, &_lSSharedFileListItemCopyResolvedURLErr, frameworkHandle, "LSSharedFileListItemCopyResolvedURL", "10.10")
+	registerSymbol(&_lSSharedFileListItemGetIDSymbol, &_lSSharedFileListItemGetIDErr, frameworkHandle, "LSSharedFileListItemGetID", "10.5")
 	registerSymbol(&_lSSharedFileListItemGetTypeIDSymbol, &_lSSharedFileListItemGetTypeIDErr, frameworkHandle, "LSSharedFileListItemGetTypeID", "10.5")
-	registerFunc(&_lSSharedFileListItemMove, &_lSSharedFileListItemMoveErr, frameworkHandle, "LSSharedFileListItemMove", "10.5")
-	registerFunc(&_lSSharedFileListItemRemove, &_lSSharedFileListItemRemoveErr, frameworkHandle, "LSSharedFileListItemRemove", "10.5")
-	registerFunc(&_lSSharedFileListItemResolve, &_lSSharedFileListItemResolveErr, frameworkHandle, "LSSharedFileListItemResolve", "10.5")
+	registerSymbol(&_lSSharedFileListItemMoveSymbol, &_lSSharedFileListItemMoveErr, frameworkHandle, "LSSharedFileListItemMove", "10.5")
+	registerSymbol(&_lSSharedFileListItemRemoveSymbol, &_lSSharedFileListItemRemoveErr, frameworkHandle, "LSSharedFileListItemRemove", "10.5")
+	registerSymbol(&_lSSharedFileListItemResolveSymbol, &_lSSharedFileListItemResolveErr, frameworkHandle, "LSSharedFileListItemResolve", "10.5")
 	registerFunc(&_lSSharedFileListItemSetProperty, &_lSSharedFileListItemSetPropertyErr, frameworkHandle, "LSSharedFileListItemSetProperty", "10.5")
-	registerFunc(&_lSSharedFileListRemoveAllItems, &_lSSharedFileListRemoveAllItemsErr, frameworkHandle, "LSSharedFileListRemoveAllItems", "10.5")
+	registerSymbol(&_lSSharedFileListRemoveAllItemsSymbol, &_lSSharedFileListRemoveAllItemsErr, frameworkHandle, "LSSharedFileListRemoveAllItems", "10.5")
 	registerFunc(&_lSSharedFileListRemoveObserver, &_lSSharedFileListRemoveObserverErr, frameworkHandle, "LSSharedFileListRemoveObserver", "10.5")
-	registerFunc(&_lSSharedFileListSetAuthorization, &_lSSharedFileListSetAuthorizationErr, frameworkHandle, "LSSharedFileListSetAuthorization", "10.5")
+	registerSymbol(&_lSSharedFileListSetAuthorizationSymbol, &_lSSharedFileListSetAuthorizationErr, frameworkHandle, "LSSharedFileListSetAuthorization", "10.5")
 	registerFunc(&_lSSharedFileListSetProperty, &_lSSharedFileListSetPropertyErr, frameworkHandle, "LSSharedFileListSetProperty", "10.5")
 	registerFunc(&_loadResource, &_loadResourceErr, frameworkHandle, "LoadResource", "10.0")
-	registerFunc(&_localeCountNames, &_localeCountNamesErr, frameworkHandle, "LocaleCountNames", "10.0")
-	registerFunc(&_localeGetIndName, &_localeGetIndNameErr, frameworkHandle, "LocaleGetIndName", "10.0")
-	registerFunc(&_localeGetName, &_localeGetNameErr, frameworkHandle, "LocaleGetName", "10.0")
+	registerSymbol(&_localeCountNamesSymbol, &_localeCountNamesErr, frameworkHandle, "LocaleCountNames", "10.0")
+	registerSymbol(&_localeGetIndNameSymbol, &_localeGetIndNameErr, frameworkHandle, "LocaleGetIndName", "10.0")
+	registerSymbol(&_localeGetNameSymbol, &_localeGetNameErr, frameworkHandle, "LocaleGetName", "10.0")
 	registerSymbol(&_localeOperationCountLocalesSymbol, &_localeOperationCountLocalesErr, frameworkHandle, "LocaleOperationCountLocales", "10.0")
 	registerSymbol(&_localeOperationCountNamesSymbol, &_localeOperationCountNamesErr, frameworkHandle, "LocaleOperationCountNames", "10.0")
 	registerSymbol(&_localeOperationGetIndNameSymbol, &_localeOperationGetIndNameErr, frameworkHandle, "LocaleOperationGetIndName", "10.0")
 	registerSymbol(&_localeOperationGetLocalesSymbol, &_localeOperationGetLocalesErr, frameworkHandle, "LocaleOperationGetLocales", "10.0")
-	registerFunc(&_localeOperationGetName, &_localeOperationGetNameErr, frameworkHandle, "LocaleOperationGetName", "10.0")
+	registerSymbol(&_localeOperationGetNameSymbol, &_localeOperationGetNameErr, frameworkHandle, "LocaleOperationGetName", "10.0")
 	registerSymbol(&_localeRefFromLangOrRegionCodeSymbol, &_localeRefFromLangOrRegionCodeErr, frameworkHandle, "LocaleRefFromLangOrRegionCode", "10.0")
 	registerFunc(&_localeRefFromLocaleString, &_localeRefFromLocaleStringErr, frameworkHandle, "LocaleRefFromLocaleString", "10.0")
 	registerFunc(&_localeRefGetPartString, &_localeRefGetPartStringErr, frameworkHandle, "LocaleRefGetPartString", "10.0")
 	registerFunc(&_localeStringToLangAndRegionCodes, &_localeStringToLangAndRegionCodesErr, frameworkHandle, "LocaleStringToLangAndRegionCodes", "10.0")
 	registerSymbol(&_long2FixSymbol, &_long2FixErr, frameworkHandle, "Long2Fix", "10.0")
 	registerSymbol(&_mDCopyLabelKindsSymbol, &_mDCopyLabelKindsErr, frameworkHandle, "MDCopyLabelKinds", "10.7")
-	registerFunc(&_mDCopyLabelWithUUID, &_mDCopyLabelWithUUIDErr, frameworkHandle, "MDCopyLabelWithUUID", "10.7")
+	registerSymbol(&_mDCopyLabelWithUUIDSymbol, &_mDCopyLabelWithUUIDErr, frameworkHandle, "MDCopyLabelWithUUID", "10.7")
 	registerSymbol(&_mDCopyLabelsMatchingExpressionSymbol, &_mDCopyLabelsMatchingExpressionErr, frameworkHandle, "MDCopyLabelsMatchingExpression", "10.7")
 	registerSymbol(&_mDCopyLabelsWithKindSymbol, &_mDCopyLabelsWithKindErr, frameworkHandle, "MDCopyLabelsWithKind", "10.7")
 	registerFunc(&_mDItemCopyAttribute, &_mDItemCopyAttributeErr, frameworkHandle, "MDItemCopyAttribute", "10.4")
@@ -41300,17 +41699,18 @@ func init() {
 	registerFunc(&_mDItemCopyLabels, &_mDItemCopyLabelsErr, frameworkHandle, "MDItemCopyLabels", "10.7")
 	registerFunc(&_mDItemCreate, &_mDItemCreateErr, frameworkHandle, "MDItemCreate", "10.4")
 	registerFunc(&_mDItemCreateWithURL, &_mDItemCreateWithURLErr, frameworkHandle, "MDItemCreateWithURL", "10.6")
+	registerFunc(&_mDItemGetCacheFileDescriptors, &_mDItemGetCacheFileDescriptorsErr, frameworkHandle, "MDItemGetCacheFileDescriptors", "15.2")
 	registerSymbol(&_mDItemGetTypeIDSymbol, &_mDItemGetTypeIDErr, frameworkHandle, "MDItemGetTypeID", "10.4")
 	registerFunc(&_mDItemRemoveLabel, &_mDItemRemoveLabelErr, frameworkHandle, "MDItemRemoveLabel", "10.7")
 	registerFunc(&_mDItemSetLabel, &_mDItemSetLabelErr, frameworkHandle, "MDItemSetLabel", "10.7")
 	registerSymbol(&_mDItemsCopyAttributesSymbol, &_mDItemsCopyAttributesErr, frameworkHandle, "MDItemsCopyAttributes", "10.12")
 	registerSymbol(&_mDItemsCreateWithURLsSymbol, &_mDItemsCreateWithURLsErr, frameworkHandle, "MDItemsCreateWithURLs", "10.7")
 	registerFunc(&_mDLabelCopyAttribute, &_mDLabelCopyAttributeErr, frameworkHandle, "MDLabelCopyAttribute", "10.7")
-	registerFunc(&_mDLabelCopyAttributeName, &_mDLabelCopyAttributeNameErr, frameworkHandle, "MDLabelCopyAttributeName", "10.7")
-	registerFunc(&_mDLabelCreate, &_mDLabelCreateErr, frameworkHandle, "MDLabelCreate", "10.7")
-	registerFunc(&_mDLabelDelete, &_mDLabelDeleteErr, frameworkHandle, "MDLabelDelete", "10.7")
+	registerSymbol(&_mDLabelCopyAttributeNameSymbol, &_mDLabelCopyAttributeNameErr, frameworkHandle, "MDLabelCopyAttributeName", "10.7")
+	registerSymbol(&_mDLabelCreateSymbol, &_mDLabelCreateErr, frameworkHandle, "MDLabelCreate", "10.7")
+	registerSymbol(&_mDLabelDeleteSymbol, &_mDLabelDeleteErr, frameworkHandle, "MDLabelDelete", "10.7")
 	registerSymbol(&_mDLabelGetTypeIDSymbol, &_mDLabelGetTypeIDErr, frameworkHandle, "MDLabelGetTypeID", "10.7")
-	registerFunc(&_mDLabelSetAttributes, &_mDLabelSetAttributesErr, frameworkHandle, "MDLabelSetAttributes", "10.7")
+	registerSymbol(&_mDLabelSetAttributesSymbol, &_mDLabelSetAttributesErr, frameworkHandle, "MDLabelSetAttributes", "10.7")
 	registerFunc(&_mDQueryCopyQueryString, &_mDQueryCopyQueryStringErr, frameworkHandle, "MDQueryCopyQueryString", "10.4")
 	registerFunc(&_mDQueryCopySortingAttributes, &_mDQueryCopySortingAttributesErr, frameworkHandle, "MDQueryCopySortingAttributes", "10.4")
 	registerFunc(&_mDQueryCopyValueListAttributes, &_mDQueryCopyValueListAttributesErr, frameworkHandle, "MDQueryCopyValueListAttributes", "10.4")
@@ -41348,69 +41748,69 @@ func init() {
 	registerSymbol(&_mPAllocateSymbol, &_mPAllocateErr, frameworkHandle, "MPAllocate", "10.0")
 	registerSymbol(&_mPAllocateAlignedSymbol, &_mPAllocateAlignedErr, frameworkHandle, "MPAllocateAligned", "10.0")
 	registerSymbol(&_mPAllocateTaskStorageIndexSymbol, &_mPAllocateTaskStorageIndexErr, frameworkHandle, "MPAllocateTaskStorageIndex", "10.0")
-	registerFunc(&_mPArmTimer, &_mPArmTimerErr, frameworkHandle, "MPArmTimer", "10.0")
+	registerSymbol(&_mPArmTimerSymbol, &_mPArmTimerErr, frameworkHandle, "MPArmTimer", "10.0")
 	registerSymbol(&_mPBlockClearSymbol, &_mPBlockClearErr, frameworkHandle, "MPBlockClear", "10.0")
 	registerSymbol(&_mPBlockCopySymbol, &_mPBlockCopyErr, frameworkHandle, "MPBlockCopy", "10.0")
-	registerFunc(&_mPCancelTimer, &_mPCancelTimerErr, frameworkHandle, "MPCancelTimer", "10.0")
-	registerFunc(&_mPCauseNotification, &_mPCauseNotificationErr, frameworkHandle, "MPCauseNotification", "10.0")
+	registerSymbol(&_mPCancelTimerSymbol, &_mPCancelTimerErr, frameworkHandle, "MPCancelTimer", "10.0")
+	registerSymbol(&_mPCauseNotificationSymbol, &_mPCauseNotificationErr, frameworkHandle, "MPCauseNotification", "10.0")
 	registerSymbol(&_mPCreateCriticalRegionSymbol, &_mPCreateCriticalRegionErr, frameworkHandle, "MPCreateCriticalRegion", "10.0")
 	registerSymbol(&_mPCreateEventSymbol, &_mPCreateEventErr, frameworkHandle, "MPCreateEvent", "10.0")
 	registerSymbol(&_mPCreateNotificationSymbol, &_mPCreateNotificationErr, frameworkHandle, "MPCreateNotification", "10.0")
 	registerSymbol(&_mPCreateQueueSymbol, &_mPCreateQueueErr, frameworkHandle, "MPCreateQueue", "10.0")
 	registerSymbol(&_mPCreateSemaphoreSymbol, &_mPCreateSemaphoreErr, frameworkHandle, "MPCreateSemaphore", "10.0")
-	registerFunc(&_mPCreateTask, &_mPCreateTaskErr, frameworkHandle, "MPCreateTask", "10.0")
+	registerSymbol(&_mPCreateTaskSymbol, &_mPCreateTaskErr, frameworkHandle, "MPCreateTask", "10.0")
 	registerSymbol(&_mPCreateTimerSymbol, &_mPCreateTimerErr, frameworkHandle, "MPCreateTimer", "10.0")
-	registerFunc(&_mPCurrentTaskID, &_mPCurrentTaskIDErr, frameworkHandle, "MPCurrentTaskID", "10.0")
+	registerSymbol(&_mPCurrentTaskIDSymbol, &_mPCurrentTaskIDErr, frameworkHandle, "MPCurrentTaskID", "10.0")
 	registerSymbol(&_mPDeallocateTaskStorageIndexSymbol, &_mPDeallocateTaskStorageIndexErr, frameworkHandle, "MPDeallocateTaskStorageIndex", "10.0")
 	registerSymbol(&_mPDelayUntilSymbol, &_mPDelayUntilErr, frameworkHandle, "MPDelayUntil", "10.0")
-	registerFunc(&_mPDeleteCriticalRegion, &_mPDeleteCriticalRegionErr, frameworkHandle, "MPDeleteCriticalRegion", "10.0")
-	registerFunc(&_mPDeleteEvent, &_mPDeleteEventErr, frameworkHandle, "MPDeleteEvent", "10.0")
-	registerFunc(&_mPDeleteNotification, &_mPDeleteNotificationErr, frameworkHandle, "MPDeleteNotification", "10.0")
-	registerFunc(&_mPDeleteQueue, &_mPDeleteQueueErr, frameworkHandle, "MPDeleteQueue", "10.0")
-	registerFunc(&_mPDeleteSemaphore, &_mPDeleteSemaphoreErr, frameworkHandle, "MPDeleteSemaphore", "10.0")
-	registerFunc(&_mPDeleteTimer, &_mPDeleteTimerErr, frameworkHandle, "MPDeleteTimer", "10.0")
-	registerFunc(&_mPDisposeTaskException, &_mPDisposeTaskExceptionErr, frameworkHandle, "MPDisposeTaskException", "10.0")
-	registerFunc(&_mPEnterCriticalRegion, &_mPEnterCriticalRegionErr, frameworkHandle, "MPEnterCriticalRegion", "10.0")
+	registerSymbol(&_mPDeleteCriticalRegionSymbol, &_mPDeleteCriticalRegionErr, frameworkHandle, "MPDeleteCriticalRegion", "10.0")
+	registerSymbol(&_mPDeleteEventSymbol, &_mPDeleteEventErr, frameworkHandle, "MPDeleteEvent", "10.0")
+	registerSymbol(&_mPDeleteNotificationSymbol, &_mPDeleteNotificationErr, frameworkHandle, "MPDeleteNotification", "10.0")
+	registerSymbol(&_mPDeleteQueueSymbol, &_mPDeleteQueueErr, frameworkHandle, "MPDeleteQueue", "10.0")
+	registerSymbol(&_mPDeleteSemaphoreSymbol, &_mPDeleteSemaphoreErr, frameworkHandle, "MPDeleteSemaphore", "10.0")
+	registerSymbol(&_mPDeleteTimerSymbol, &_mPDeleteTimerErr, frameworkHandle, "MPDeleteTimer", "10.0")
+	registerSymbol(&_mPDisposeTaskExceptionSymbol, &_mPDisposeTaskExceptionErr, frameworkHandle, "MPDisposeTaskException", "10.0")
+	registerSymbol(&_mPEnterCriticalRegionSymbol, &_mPEnterCriticalRegionErr, frameworkHandle, "MPEnterCriticalRegion", "10.0")
 	registerSymbol(&_mPExitSymbol, &_mPExitErr, frameworkHandle, "MPExit", "10.0")
-	registerFunc(&_mPExitCriticalRegion, &_mPExitCriticalRegionErr, frameworkHandle, "MPExitCriticalRegion", "10.0")
-	registerFunc(&_mPExtractTaskState, &_mPExtractTaskStateErr, frameworkHandle, "MPExtractTaskState", "10.0")
+	registerSymbol(&_mPExitCriticalRegionSymbol, &_mPExitCriticalRegionErr, frameworkHandle, "MPExitCriticalRegion", "10.0")
+	registerSymbol(&_mPExtractTaskStateSymbol, &_mPExtractTaskStateErr, frameworkHandle, "MPExtractTaskState", "10.0")
 	registerSymbol(&_mPFreeSymbol, &_mPFreeErr, frameworkHandle, "MPFree", "10.0")
 	registerSymbol(&_mPGetAllocatedBlockSizeSymbol, &_mPGetAllocatedBlockSizeErr, frameworkHandle, "MPGetAllocatedBlockSize", "10.0")
-	registerFunc(&_mPGetNextCpuID, &_mPGetNextCpuIDErr, frameworkHandle, "MPGetNextCpuID", "10.4")
-	registerFunc(&_mPGetNextTaskID, &_mPGetNextTaskIDErr, frameworkHandle, "MPGetNextTaskID", "10.4")
+	registerSymbol(&_mPGetNextCpuIDSymbol, &_mPGetNextCpuIDErr, frameworkHandle, "MPGetNextCpuID", "10.4")
+	registerSymbol(&_mPGetNextTaskIDSymbol, &_mPGetNextTaskIDErr, frameworkHandle, "MPGetNextTaskID", "10.4")
 	registerFunc(&_mPGetTaskStorageValue, &_mPGetTaskStorageValueErr, frameworkHandle, "MPGetTaskStorageValue", "10.0")
-	registerFunc(&_mPModifyNotification, &_mPModifyNotificationErr, frameworkHandle, "MPModifyNotification", "10.0")
-	registerFunc(&_mPModifyNotificationParameters, &_mPModifyNotificationParametersErr, frameworkHandle, "MPModifyNotificationParameters", "10.1")
-	registerFunc(&_mPNotifyQueue, &_mPNotifyQueueErr, frameworkHandle, "MPNotifyQueue", "10.0")
+	registerSymbol(&_mPModifyNotificationSymbol, &_mPModifyNotificationErr, frameworkHandle, "MPModifyNotification", "10.0")
+	registerSymbol(&_mPModifyNotificationParametersSymbol, &_mPModifyNotificationParametersErr, frameworkHandle, "MPModifyNotificationParameters", "10.1")
+	registerSymbol(&_mPNotifyQueueSymbol, &_mPNotifyQueueErr, frameworkHandle, "MPNotifyQueue", "10.0")
 	registerSymbol(&_mPProcessorsSymbol, &_mPProcessorsErr, frameworkHandle, "MPProcessors", "10.0")
 	registerSymbol(&_mPProcessorsScheduledSymbol, &_mPProcessorsScheduledErr, frameworkHandle, "MPProcessorsScheduled", "10.0")
-	registerFunc(&_mPRegisterDebugger, &_mPRegisterDebuggerErr, frameworkHandle, "MPRegisterDebugger", "10.0")
+	registerSymbol(&_mPRegisterDebuggerSymbol, &_mPRegisterDebuggerErr, frameworkHandle, "MPRegisterDebugger", "10.0")
 	registerSymbol(&_mPRemoteCallSymbol, &_mPRemoteCallErr, frameworkHandle, "MPRemoteCall", "10.0")
 	registerSymbol(&_mPRemoteCallCFMSymbol, &_mPRemoteCallCFMErr, frameworkHandle, "MPRemoteCallCFM", "10.0")
-	registerFunc(&_mPSetEvent, &_mPSetEventErr, frameworkHandle, "MPSetEvent", "10.0")
-	registerFunc(&_mPSetExceptionHandler, &_mPSetExceptionHandlerErr, frameworkHandle, "MPSetExceptionHandler", "10.0")
-	registerFunc(&_mPSetQueueReserve, &_mPSetQueueReserveErr, frameworkHandle, "MPSetQueueReserve", "10.0")
-	registerFunc(&_mPSetTaskState, &_mPSetTaskStateErr, frameworkHandle, "MPSetTaskState", "10.0")
+	registerSymbol(&_mPSetEventSymbol, &_mPSetEventErr, frameworkHandle, "MPSetEvent", "10.0")
+	registerSymbol(&_mPSetExceptionHandlerSymbol, &_mPSetExceptionHandlerErr, frameworkHandle, "MPSetExceptionHandler", "10.0")
+	registerSymbol(&_mPSetQueueReserveSymbol, &_mPSetQueueReserveErr, frameworkHandle, "MPSetQueueReserve", "10.0")
+	registerSymbol(&_mPSetTaskStateSymbol, &_mPSetTaskStateErr, frameworkHandle, "MPSetTaskState", "10.0")
 	registerFunc(&_mPSetTaskStorageValue, &_mPSetTaskStorageValueErr, frameworkHandle, "MPSetTaskStorageValue", "10.0")
-	registerFunc(&_mPSetTaskType, &_mPSetTaskTypeErr, frameworkHandle, "MPSetTaskType", "10.0")
-	registerFunc(&_mPSetTaskWeight, &_mPSetTaskWeightErr, frameworkHandle, "MPSetTaskWeight", "10.0")
-	registerFunc(&_mPSetTimerNotify, &_mPSetTimerNotifyErr, frameworkHandle, "MPSetTimerNotify", "10.0")
-	registerFunc(&_mPSignalSemaphore, &_mPSignalSemaphoreErr, frameworkHandle, "MPSignalSemaphore", "10.0")
-	registerFunc(&_mPTaskIsPreemptive, &_mPTaskIsPreemptiveErr, frameworkHandle, "MPTaskIsPreemptive", "10.0")
-	registerFunc(&_mPTerminateTask, &_mPTerminateTaskErr, frameworkHandle, "MPTerminateTask", "10.0")
-	registerFunc(&_mPThrowException, &_mPThrowExceptionErr, frameworkHandle, "MPThrowException", "10.0")
-	registerFunc(&_mPUnregisterDebugger, &_mPUnregisterDebuggerErr, frameworkHandle, "MPUnregisterDebugger", "10.0")
-	registerFunc(&_mPWaitForEvent, &_mPWaitForEventErr, frameworkHandle, "MPWaitForEvent", "10.0")
-	registerFunc(&_mPWaitOnQueue, &_mPWaitOnQueueErr, frameworkHandle, "MPWaitOnQueue", "10.0")
-	registerFunc(&_mPWaitOnSemaphore, &_mPWaitOnSemaphoreErr, frameworkHandle, "MPWaitOnSemaphore", "10.0")
+	registerSymbol(&_mPSetTaskTypeSymbol, &_mPSetTaskTypeErr, frameworkHandle, "MPSetTaskType", "10.0")
+	registerSymbol(&_mPSetTaskWeightSymbol, &_mPSetTaskWeightErr, frameworkHandle, "MPSetTaskWeight", "10.0")
+	registerSymbol(&_mPSetTimerNotifySymbol, &_mPSetTimerNotifyErr, frameworkHandle, "MPSetTimerNotify", "10.0")
+	registerSymbol(&_mPSignalSemaphoreSymbol, &_mPSignalSemaphoreErr, frameworkHandle, "MPSignalSemaphore", "10.0")
+	registerSymbol(&_mPTaskIsPreemptiveSymbol, &_mPTaskIsPreemptiveErr, frameworkHandle, "MPTaskIsPreemptive", "10.0")
+	registerSymbol(&_mPTerminateTaskSymbol, &_mPTerminateTaskErr, frameworkHandle, "MPTerminateTask", "10.0")
+	registerSymbol(&_mPThrowExceptionSymbol, &_mPThrowExceptionErr, frameworkHandle, "MPThrowException", "10.0")
+	registerSymbol(&_mPUnregisterDebuggerSymbol, &_mPUnregisterDebuggerErr, frameworkHandle, "MPUnregisterDebugger", "10.0")
+	registerSymbol(&_mPWaitForEventSymbol, &_mPWaitForEventErr, frameworkHandle, "MPWaitForEvent", "10.0")
+	registerSymbol(&_mPWaitOnQueueSymbol, &_mPWaitOnQueueErr, frameworkHandle, "MPWaitOnQueue", "10.0")
+	registerSymbol(&_mPWaitOnSemaphoreSymbol, &_mPWaitOnSemaphoreErr, frameworkHandle, "MPWaitOnSemaphore", "10.0")
 	registerSymbol(&_mPYieldSymbol, &_mPYieldErr, frameworkHandle, "MPYield", "10.0")
 	registerSymbol(&_maximumProcessorSpeedSymbol, &_maximumProcessorSpeedErr, frameworkHandle, "MaximumProcessorSpeed", "10.0")
 	registerSymbol(&_memErrorSymbol, &_memErrorErr, frameworkHandle, "MemError", "10.0")
 	registerSymbol(&_microsecondsSymbol, &_microsecondsErr, frameworkHandle, "Microseconds", "10.0")
 	registerSymbol(&_minimumProcessorSpeedSymbol, &_minimumProcessorSpeedErr, frameworkHandle, "MinimumProcessorSpeed", "10.1")
 	registerFunc(&_munger, &_mungerErr, frameworkHandle, "Munger", "10.0")
-	registerSymbol(&_nanosecondsToAbsoluteSymbol, &_nanosecondsToAbsoluteErr, frameworkHandle, "NanosecondsToAbsolute", "10.0")
-	registerSymbol(&_nanosecondsToDurationSymbol, &_nanosecondsToDurationErr, frameworkHandle, "NanosecondsToDuration", "10.0")
+	registerFunc(&_nanosecondsToAbsolute, &_nanosecondsToAbsoluteErr, frameworkHandle, "NanosecondsToAbsolute", "10.0")
+	registerFunc(&_nanosecondsToDuration, &_nanosecondsToDurationErr, frameworkHandle, "NanosecondsToDuration", "10.0")
 	registerFunc(&_nearestMacTextEncodings, &_nearestMacTextEncodingsErr, frameworkHandle, "NearestMacTextEncodings", "10.0")
 	registerFunc(&_newAECoerceDescUPP, &_newAECoerceDescUPPErr, frameworkHandle, "NewAECoerceDescUPP", "10.0")
 	registerFunc(&_newAECoercePtrUPP, &_newAECoercePtrUPPErr, frameworkHandle, "NewAECoercePtrUPP", "10.0")
@@ -41467,10 +41867,10 @@ func init() {
 	registerSymbol(&_openAComponentSymbol, &_openAComponentErr, frameworkHandle, "OpenAComponent", "10.0")
 	registerSymbol(&_openAComponentResFileSymbol, &_openAComponentResFileErr, frameworkHandle, "OpenAComponentResFile", "10.0")
 	registerSymbol(&_openADefaultComponentSymbol, &_openADefaultComponentErr, frameworkHandle, "OpenADefaultComponent", "10.0")
-	registerFunc(&_openComponent, &_openComponentErr, frameworkHandle, "OpenComponent", "10.0")
+	registerSymbol(&_openComponentSymbol, &_openComponentErr, frameworkHandle, "OpenComponent", "10.0")
 	registerSymbol(&_openComponentResFileSymbol, &_openComponentResFileErr, frameworkHandle, "OpenComponentResFile", "10.0")
-	registerFunc(&_openDefaultComponent, &_openDefaultComponentErr, frameworkHandle, "OpenDefaultComponent", "10.0")
-	registerSymbol(&_overrideIconRefSymbol, &_overrideIconRefErr, frameworkHandle, "OverrideIconRef", "10.0")
+	registerSymbol(&_openDefaultComponentSymbol, &_openDefaultComponentErr, frameworkHandle, "OpenDefaultComponent", "10.0")
+	registerFunc(&_overrideIconRef, &_overrideIconRefErr, frameworkHandle, "OverrideIconRef", "10.0")
 	registerSymbol(&_pBAllocateForkAsyncSymbol, &_pBAllocateForkAsyncErr, frameworkHandle, "PBAllocateForkAsync", "10.0")
 	registerSymbol(&_pBAllocateForkSyncSymbol, &_pBAllocateForkSyncErr, frameworkHandle, "PBAllocateForkSync", "10.0")
 	registerSymbol(&_pBCatalogSearchAsyncSymbol, &_pBCatalogSearchAsyncErr, frameworkHandle, "PBCatalogSearchAsync", "10.0")
@@ -41483,8 +41883,8 @@ func init() {
 	registerSymbol(&_pBCompareFSRefsSyncSymbol, &_pBCompareFSRefsSyncErr, frameworkHandle, "PBCompareFSRefsSync", "10.0")
 	registerSymbol(&_pBCreateDirectoryUnicodeAsyncSymbol, &_pBCreateDirectoryUnicodeAsyncErr, frameworkHandle, "PBCreateDirectoryUnicodeAsync", "10.0")
 	registerSymbol(&_pBCreateDirectoryUnicodeSyncSymbol, &_pBCreateDirectoryUnicodeSyncErr, frameworkHandle, "PBCreateDirectoryUnicodeSync", "10.0")
-	registerFunc(&_pBCreateFileAndOpenForkUnicodeAsync, &_pBCreateFileAndOpenForkUnicodeAsyncErr, frameworkHandle, "PBCreateFileAndOpenForkUnicodeAsync", "10.4")
-	registerFunc(&_pBCreateFileAndOpenForkUnicodeSync, &_pBCreateFileAndOpenForkUnicodeSyncErr, frameworkHandle, "PBCreateFileAndOpenForkUnicodeSync", "10.4")
+	registerSymbol(&_pBCreateFileAndOpenForkUnicodeAsyncSymbol, &_pBCreateFileAndOpenForkUnicodeAsyncErr, frameworkHandle, "PBCreateFileAndOpenForkUnicodeAsync", "10.4")
+	registerSymbol(&_pBCreateFileAndOpenForkUnicodeSyncSymbol, &_pBCreateFileAndOpenForkUnicodeSyncErr, frameworkHandle, "PBCreateFileAndOpenForkUnicodeSync", "10.4")
 	registerSymbol(&_pBCreateFileUnicodeAsyncSymbol, &_pBCreateFileUnicodeAsyncErr, frameworkHandle, "PBCreateFileUnicodeAsync", "10.0")
 	registerSymbol(&_pBCreateFileUnicodeSyncSymbol, &_pBCreateFileUnicodeSyncErr, frameworkHandle, "PBCreateFileUnicodeSync", "10.0")
 	registerSymbol(&_pBCreateForkAsyncSymbol, &_pBCreateForkAsyncErr, frameworkHandle, "PBCreateForkAsync", "10.0")
@@ -41495,14 +41895,14 @@ func init() {
 	registerSymbol(&_pBDeleteObjectSyncSymbol, &_pBDeleteObjectSyncErr, frameworkHandle, "PBDeleteObjectSync", "10.0")
 	registerSymbol(&_pBExchangeObjectsAsyncSymbol, &_pBExchangeObjectsAsyncErr, frameworkHandle, "PBExchangeObjectsAsync", "10.0")
 	registerSymbol(&_pBExchangeObjectsSyncSymbol, &_pBExchangeObjectsSyncErr, frameworkHandle, "PBExchangeObjectsSync", "10.0")
-	registerFunc(&_pBFSCopyFileAsync, &_pBFSCopyFileAsyncErr, frameworkHandle, "PBFSCopyFileAsync", "10.5")
-	registerFunc(&_pBFSCopyFileSync, &_pBFSCopyFileSyncErr, frameworkHandle, "PBFSCopyFileSync", "10.5")
-	registerFunc(&_pBFSResolveNodeIDAsync, &_pBFSResolveNodeIDAsyncErr, frameworkHandle, "PBFSResolveNodeIDAsync", "10.5")
-	registerFunc(&_pBFSResolveNodeIDSync, &_pBFSResolveNodeIDSyncErr, frameworkHandle, "PBFSResolveNodeIDSync", "10.5")
+	registerSymbol(&_pBFSCopyFileAsyncSymbol, &_pBFSCopyFileAsyncErr, frameworkHandle, "PBFSCopyFileAsync", "10.5")
+	registerSymbol(&_pBFSCopyFileSyncSymbol, &_pBFSCopyFileSyncErr, frameworkHandle, "PBFSCopyFileSync", "10.5")
+	registerSymbol(&_pBFSResolveNodeIDAsyncSymbol, &_pBFSResolveNodeIDAsyncErr, frameworkHandle, "PBFSResolveNodeIDAsync", "10.5")
+	registerSymbol(&_pBFSResolveNodeIDSyncSymbol, &_pBFSResolveNodeIDSyncErr, frameworkHandle, "PBFSResolveNodeIDSync", "10.5")
 	registerSymbol(&_pBFlushForkAsyncSymbol, &_pBFlushForkAsyncErr, frameworkHandle, "PBFlushForkAsync", "10.0")
 	registerSymbol(&_pBFlushForkSyncSymbol, &_pBFlushForkSyncErr, frameworkHandle, "PBFlushForkSync", "10.0")
-	registerFunc(&_pBFlushVolumeAsync, &_pBFlushVolumeAsyncErr, frameworkHandle, "PBFlushVolumeAsync", "10.5")
-	registerFunc(&_pBFlushVolumeSync, &_pBFlushVolumeSyncErr, frameworkHandle, "PBFlushVolumeSync", "10.5")
+	registerSymbol(&_pBFlushVolumeAsyncSymbol, &_pBFlushVolumeAsyncErr, frameworkHandle, "PBFlushVolumeAsync", "10.5")
+	registerSymbol(&_pBFlushVolumeSyncSymbol, &_pBFlushVolumeSyncErr, frameworkHandle, "PBFlushVolumeSync", "10.5")
 	registerSymbol(&_pBGetCatalogInfoAsyncSymbol, &_pBGetCatalogInfoAsyncErr, frameworkHandle, "PBGetCatalogInfoAsync", "10.0")
 	registerSymbol(&_pBGetCatalogInfoBulkAsyncSymbol, &_pBGetCatalogInfoBulkAsyncErr, frameworkHandle, "PBGetCatalogInfoBulkAsync", "10.0")
 	registerSymbol(&_pBGetCatalogInfoBulkSyncSymbol, &_pBGetCatalogInfoBulkSyncErr, frameworkHandle, "PBGetCatalogInfoBulkSync", "10.0")
@@ -41541,10 +41941,10 @@ func init() {
 	registerSymbol(&_pBUnlinkObjectSyncSymbol, &_pBUnlinkObjectSyncErr, frameworkHandle, "PBUnlinkObjectSync", "10.5")
 	registerSymbol(&_pBWriteForkAsyncSymbol, &_pBWriteForkAsyncErr, frameworkHandle, "PBWriteForkAsync", "10.0")
 	registerSymbol(&_pBWriteForkSyncSymbol, &_pBWriteForkSyncErr, frameworkHandle, "PBWriteForkSync", "10.0")
-	registerFunc(&_pBXLockRangeAsync, &_pBXLockRangeAsyncErr, frameworkHandle, "PBXLockRangeAsync", "10.4")
-	registerFunc(&_pBXLockRangeSync, &_pBXLockRangeSyncErr, frameworkHandle, "PBXLockRangeSync", "10.4")
-	registerFunc(&_pBXUnlockRangeAsync, &_pBXUnlockRangeAsyncErr, frameworkHandle, "PBXUnlockRangeAsync", "10.4")
-	registerFunc(&_pBXUnlockRangeSync, &_pBXUnlockRangeSyncErr, frameworkHandle, "PBXUnlockRangeSync", "10.4")
+	registerSymbol(&_pBXLockRangeAsyncSymbol, &_pBXLockRangeAsyncErr, frameworkHandle, "PBXLockRangeAsync", "10.4")
+	registerSymbol(&_pBXLockRangeSyncSymbol, &_pBXLockRangeSyncErr, frameworkHandle, "PBXLockRangeSync", "10.4")
+	registerSymbol(&_pBXUnlockRangeAsyncSymbol, &_pBXUnlockRangeAsyncErr, frameworkHandle, "PBXUnlockRangeAsync", "10.4")
+	registerSymbol(&_pBXUnlockRangeSyncSymbol, &_pBXUnlockRangeSyncErr, frameworkHandle, "PBXUnlockRangeSync", "10.4")
 	registerSymbol(&_pLposSymbol, &_pLposErr, frameworkHandle, "PLpos", "10.0")
 	registerFunc(&_pLstrcat, &_pLstrcatErr, frameworkHandle, "PLstrcat", "10.0")
 	registerSymbol(&_pLstrchrSymbol, &_pLstrchrErr, frameworkHandle, "PLstrchr", "10.0")
@@ -41558,14 +41958,14 @@ func init() {
 	registerSymbol(&_pLstrrchrSymbol, &_pLstrrchrErr, frameworkHandle, "PLstrrchr", "10.0")
 	registerSymbol(&_pLstrspnSymbol, &_pLstrspnErr, frameworkHandle, "PLstrspn", "10.0")
 	registerSymbol(&_pLstrstrSymbol, &_pLstrstrErr, frameworkHandle, "PLstrstr", "10.0")
-	registerFunc(&_primeTime, &_primeTimeErr, frameworkHandle, "PrimeTime", "10.0")
-	registerFunc(&_primeTimeTask, &_primeTimeTaskErr, frameworkHandle, "PrimeTimeTask", "10.0")
+	registerSymbol(&_primeTimeSymbol, &_primeTimeErr, frameworkHandle, "PrimeTime", "10.0")
+	registerSymbol(&_primeTimeTaskSymbol, &_primeTimeTaskErr, frameworkHandle, "PrimeTimeTask", "10.0")
 	registerFunc(&_ptrAndHand, &_ptrAndHandErr, frameworkHandle, "PtrAndHand", "10.0")
 	registerSymbol(&_ptrToHandSymbol, &_ptrToHandErr, frameworkHandle, "PtrToHand", "10.0")
 	registerFunc(&_ptrToXHand, &_ptrToXHandErr, frameworkHandle, "PtrToXHand", "10.0")
 	registerSymbol(&_purgeCollectionSymbol, &_purgeCollectionErr, frameworkHandle, "PurgeCollection", "10.0")
 	registerSymbol(&_purgeCollectionTagSymbol, &_purgeCollectionTagErr, frameworkHandle, "PurgeCollectionTag", "10.0")
-	registerFunc(&_queryUnicodeMappings, &_queryUnicodeMappingsErr, frameworkHandle, "QueryUnicodeMappings", "10.0")
+	registerSymbol(&_queryUnicodeMappingsSymbol, &_queryUnicodeMappingsErr, frameworkHandle, "QueryUnicodeMappings", "10.0")
 	registerSymbol(&_readIconFromFSRefSymbol, &_readIconFromFSRefErr, frameworkHandle, "ReadIconFromFSRef", "10.1")
 	registerSymbol(&_readLocationSymbol, &_readLocationErr, frameworkHandle, "ReadLocation", "10.0")
 	registerFunc(&_readPartialResource, &_readPartialResourceErr, frameworkHandle, "ReadPartialResource", "10.0")
@@ -41574,109 +41974,109 @@ func init() {
 	registerFunc(&_registerComponentFunc, &_registerComponentFuncErr, frameworkHandle, "RegisterComponent", "10.0")
 	registerSymbol(&_registerComponentFileRefSymbol, &_registerComponentFileRefErr, frameworkHandle, "RegisterComponentFileRef", "10.0")
 	registerSymbol(&_registerComponentFileRefEntriesSymbol, &_registerComponentFileRefEntriesErr, frameworkHandle, "RegisterComponentFileRefEntries", "10.0")
-	registerFunc(&_registerComponentResource, &_registerComponentResourceErr, frameworkHandle, "RegisterComponentResource", "10.0")
+	registerSymbol(&_registerComponentResourceSymbol, &_registerComponentResourceErr, frameworkHandle, "RegisterComponentResource", "10.0")
 	registerSymbol(&_registerComponentResourceFileSymbol, &_registerComponentResourceFileErr, frameworkHandle, "RegisterComponentResourceFile", "10.0")
 	registerSymbol(&_registerIconRefFromFSRefSymbol, &_registerIconRefFromFSRefErr, frameworkHandle, "RegisterIconRefFromFSRef", "10.1")
-	registerFunc(&_registerIconRefFromIconFamily, &_registerIconRefFromIconFamilyErr, frameworkHandle, "RegisterIconRefFromIconFamily", "10.0")
+	registerSymbol(&_registerIconRefFromIconFamilySymbol, &_registerIconRefFromIconFamilyErr, frameworkHandle, "RegisterIconRefFromIconFamily", "10.0")
 	registerSymbol(&_releaseCollectionSymbol, &_releaseCollectionErr, frameworkHandle, "ReleaseCollection", "10.1")
 	registerSymbol(&_releaseFolderSymbol, &_releaseFolderErr, frameworkHandle, "ReleaseFolder", "10.0")
-	registerSymbol(&_releaseIconRefSymbol, &_releaseIconRefErr, frameworkHandle, "ReleaseIconRef", "10.0")
+	registerFunc(&_releaseIconRef, &_releaseIconRefErr, frameworkHandle, "ReleaseIconRef", "10.0")
 	registerFunc(&_releaseResource, &_releaseResourceErr, frameworkHandle, "ReleaseResource", "10.0")
 	registerSymbol(&_removeCollectionItemSymbol, &_removeCollectionItemErr, frameworkHandle, "RemoveCollectionItem", "10.0")
 	registerSymbol(&_removeFolderDescriptorSymbol, &_removeFolderDescriptorErr, frameworkHandle, "RemoveFolderDescriptor", "10.0")
-	registerSymbol(&_removeIconRefOverrideSymbol, &_removeIconRefOverrideErr, frameworkHandle, "RemoveIconRefOverride", "10.0")
+	registerFunc(&_removeIconRefOverride, &_removeIconRefOverrideErr, frameworkHandle, "RemoveIconRefOverride", "10.0")
 	registerSymbol(&_removeIndexedCollectionItemSymbol, &_removeIndexedCollectionItemErr, frameworkHandle, "RemoveIndexedCollectionItem", "10.0")
 	registerFunc(&_removeResource, &_removeResourceErr, frameworkHandle, "RemoveResource", "10.0")
-	registerFunc(&_removeTimeTask, &_removeTimeTaskErr, frameworkHandle, "RemoveTimeTask", "10.0")
+	registerSymbol(&_removeTimeTaskSymbol, &_removeTimeTaskErr, frameworkHandle, "RemoveTimeTask", "10.0")
 	registerSymbol(&_replaceGestaltValueSymbol, &_replaceGestaltValueErr, frameworkHandle, "ReplaceGestaltValue", "10.0")
 	registerSymbol(&_replaceIndexedCollectionItemSymbol, &_replaceIndexedCollectionItemErr, frameworkHandle, "ReplaceIndexedCollectionItem", "10.0")
 	registerFunc(&_replaceIndexedCollectionItemHdl, &_replaceIndexedCollectionItemHdlErr, frameworkHandle, "ReplaceIndexedCollectionItemHdl", "10.0")
 	registerSymbol(&_resErrorSymbol, &_resErrorErr, frameworkHandle, "ResError", "10.0")
-	registerFunc(&_resetTextToUnicodeInfo, &_resetTextToUnicodeInfoErr, frameworkHandle, "ResetTextToUnicodeInfo", "10.0")
-	registerFunc(&_resetUnicodeToTextInfo, &_resetUnicodeToTextInfoErr, frameworkHandle, "ResetUnicodeToTextInfo", "10.0")
-	registerFunc(&_resetUnicodeToTextRunInfo, &_resetUnicodeToTextRunInfoErr, frameworkHandle, "ResetUnicodeToTextRunInfo", "10.0")
+	registerSymbol(&_resetTextToUnicodeInfoSymbol, &_resetTextToUnicodeInfoErr, frameworkHandle, "ResetTextToUnicodeInfo", "10.0")
+	registerSymbol(&_resetUnicodeToTextInfoSymbol, &_resetUnicodeToTextInfoErr, frameworkHandle, "ResetUnicodeToTextInfo", "10.0")
+	registerSymbol(&_resetUnicodeToTextRunInfoSymbol, &_resetUnicodeToTextRunInfoErr, frameworkHandle, "ResetUnicodeToTextRunInfo", "10.0")
 	registerSymbol(&_resolveComponentAliasSymbol, &_resolveComponentAliasErr, frameworkHandle, "ResolveComponentAlias", "10.0")
 	registerFunc(&_resolveDefaultTextEncoding, &_resolveDefaultTextEncodingErr, frameworkHandle, "ResolveDefaultTextEncoding", "10.0")
 	registerSymbol(&_retainCollectionSymbol, &_retainCollectionErr, frameworkHandle, "RetainCollection", "10.1")
 	registerFunc(&_revertTextEncodingToScriptInfo, &_revertTextEncodingToScriptInfoErr, frameworkHandle, "RevertTextEncodingToScriptInfo", "10.0")
-	registerFunc(&_rmvTime, &_rmvTimeErr, frameworkHandle, "RmvTime", "10.0")
+	registerSymbol(&_rmvTimeSymbol, &_rmvTimeErr, frameworkHandle, "RmvTime", "10.0")
 	registerSymbol(&_s64AbsoluteSymbol, &_s64AbsoluteErr, frameworkHandle, "S64Absolute", "15.0")
-	registerSymbol(&_sKDocumentCopyURLSymbol, &_sKDocumentCopyURLErr, frameworkHandle, "SKDocumentCopyURL", "10.3")
-	registerSymbol(&_sKDocumentCreateSymbol, &_sKDocumentCreateErr, frameworkHandle, "SKDocumentCreate", "10.3")
-	registerSymbol(&_sKDocumentCreateWithURLSymbol, &_sKDocumentCreateWithURLErr, frameworkHandle, "SKDocumentCreateWithURL", "10.3")
-	registerSymbol(&_sKDocumentGetNameSymbol, &_sKDocumentGetNameErr, frameworkHandle, "SKDocumentGetName", "10.3")
-	registerSymbol(&_sKDocumentGetParentSymbol, &_sKDocumentGetParentErr, frameworkHandle, "SKDocumentGetParent", "10.3")
-	registerSymbol(&_sKDocumentGetSchemeNameSymbol, &_sKDocumentGetSchemeNameErr, frameworkHandle, "SKDocumentGetSchemeName", "10.3")
+	registerFunc(&_sKDocumentCopyURL, &_sKDocumentCopyURLErr, frameworkHandle, "SKDocumentCopyURL", "10.3")
+	registerFunc(&_sKDocumentCreate, &_sKDocumentCreateErr, frameworkHandle, "SKDocumentCreate", "10.3")
+	registerFunc(&_sKDocumentCreateWithURL, &_sKDocumentCreateWithURLErr, frameworkHandle, "SKDocumentCreateWithURL", "10.3")
+	registerFunc(&_sKDocumentGetName, &_sKDocumentGetNameErr, frameworkHandle, "SKDocumentGetName", "10.3")
+	registerFunc(&_sKDocumentGetParent, &_sKDocumentGetParentErr, frameworkHandle, "SKDocumentGetParent", "10.3")
+	registerFunc(&_sKDocumentGetSchemeName, &_sKDocumentGetSchemeNameErr, frameworkHandle, "SKDocumentGetSchemeName", "10.3")
 	registerSymbol(&_sKDocumentGetTypeIDSymbol, &_sKDocumentGetTypeIDErr, frameworkHandle, "SKDocumentGetTypeID", "10.3")
 	registerFunc(&_sKIndexAddDocument, &_sKIndexAddDocumentErr, frameworkHandle, "SKIndexAddDocument", "10.3")
 	registerFunc(&_sKIndexAddDocumentWithText, &_sKIndexAddDocumentWithTextErr, frameworkHandle, "SKIndexAddDocumentWithText", "10.3")
-	registerFunc(&_sKIndexClose, &_sKIndexCloseErr, frameworkHandle, "SKIndexClose", "10.4")
-	registerFunc(&_sKIndexCompact, &_sKIndexCompactErr, frameworkHandle, "SKIndexCompact", "10.3")
+	registerSymbol(&_sKIndexCloseSymbol, &_sKIndexCloseErr, frameworkHandle, "SKIndexClose", "10.4")
+	registerSymbol(&_sKIndexCompactSymbol, &_sKIndexCompactErr, frameworkHandle, "SKIndexCompact", "10.3")
 	registerFunc(&_sKIndexCopyDocumentForDocumentID, &_sKIndexCopyDocumentForDocumentIDErr, frameworkHandle, "SKIndexCopyDocumentForDocumentID", "10.3")
-	registerFunc(&_sKIndexCopyDocumentIDArrayForTermID, &_sKIndexCopyDocumentIDArrayForTermIDErr, frameworkHandle, "SKIndexCopyDocumentIDArrayForTermID", "10.3")
+	registerSymbol(&_sKIndexCopyDocumentIDArrayForTermIDSymbol, &_sKIndexCopyDocumentIDArrayForTermIDErr, frameworkHandle, "SKIndexCopyDocumentIDArrayForTermID", "10.3")
 	registerFunc(&_sKIndexCopyDocumentProperties, &_sKIndexCopyDocumentPropertiesErr, frameworkHandle, "SKIndexCopyDocumentProperties", "10.3")
-	registerFunc(&_sKIndexCopyDocumentRefsForDocumentIDs, &_sKIndexCopyDocumentRefsForDocumentIDsErr, frameworkHandle, "SKIndexCopyDocumentRefsForDocumentIDs", "10.4")
-	registerFunc(&_sKIndexCopyDocumentURLsForDocumentIDs, &_sKIndexCopyDocumentURLsForDocumentIDsErr, frameworkHandle, "SKIndexCopyDocumentURLsForDocumentIDs", "10.4")
-	registerFunc(&_sKIndexCopyInfoForDocumentIDs, &_sKIndexCopyInfoForDocumentIDsErr, frameworkHandle, "SKIndexCopyInfoForDocumentIDs", "10.4")
-	registerFunc(&_sKIndexCopyTermIDArrayForDocumentID, &_sKIndexCopyTermIDArrayForDocumentIDErr, frameworkHandle, "SKIndexCopyTermIDArrayForDocumentID", "10.3")
-	registerFunc(&_sKIndexCopyTermStringForTermID, &_sKIndexCopyTermStringForTermIDErr, frameworkHandle, "SKIndexCopyTermStringForTermID", "10.3")
-	registerFunc(&_sKIndexCreateWithMutableData, &_sKIndexCreateWithMutableDataErr, frameworkHandle, "SKIndexCreateWithMutableData", "10.3")
-	registerFunc(&_sKIndexCreateWithURL, &_sKIndexCreateWithURLErr, frameworkHandle, "SKIndexCreateWithURL", "10.3")
+	registerSymbol(&_sKIndexCopyDocumentRefsForDocumentIDsSymbol, &_sKIndexCopyDocumentRefsForDocumentIDsErr, frameworkHandle, "SKIndexCopyDocumentRefsForDocumentIDs", "10.4")
+	registerSymbol(&_sKIndexCopyDocumentURLsForDocumentIDsSymbol, &_sKIndexCopyDocumentURLsForDocumentIDsErr, frameworkHandle, "SKIndexCopyDocumentURLsForDocumentIDs", "10.4")
+	registerSymbol(&_sKIndexCopyInfoForDocumentIDsSymbol, &_sKIndexCopyInfoForDocumentIDsErr, frameworkHandle, "SKIndexCopyInfoForDocumentIDs", "10.4")
+	registerSymbol(&_sKIndexCopyTermIDArrayForDocumentIDSymbol, &_sKIndexCopyTermIDArrayForDocumentIDErr, frameworkHandle, "SKIndexCopyTermIDArrayForDocumentID", "10.3")
+	registerSymbol(&_sKIndexCopyTermStringForTermIDSymbol, &_sKIndexCopyTermStringForTermIDErr, frameworkHandle, "SKIndexCopyTermStringForTermID", "10.3")
+	registerSymbol(&_sKIndexCreateWithMutableDataSymbol, &_sKIndexCreateWithMutableDataErr, frameworkHandle, "SKIndexCreateWithMutableData", "10.3")
+	registerSymbol(&_sKIndexCreateWithURLSymbol, &_sKIndexCreateWithURLErr, frameworkHandle, "SKIndexCreateWithURL", "10.3")
 	registerFunc(&_sKIndexDocumentIteratorCopyNext, &_sKIndexDocumentIteratorCopyNextErr, frameworkHandle, "SKIndexDocumentIteratorCopyNext", "10.3")
 	registerFunc(&_sKIndexDocumentIteratorCreate, &_sKIndexDocumentIteratorCreateErr, frameworkHandle, "SKIndexDocumentIteratorCreate", "10.3")
 	registerSymbol(&_sKIndexDocumentIteratorGetTypeIDSymbol, &_sKIndexDocumentIteratorGetTypeIDErr, frameworkHandle, "SKIndexDocumentIteratorGetTypeID", "10.3")
-	registerFunc(&_sKIndexFlush, &_sKIndexFlushErr, frameworkHandle, "SKIndexFlush", "10.3")
-	registerFunc(&_sKIndexGetAnalysisProperties, &_sKIndexGetAnalysisPropertiesErr, frameworkHandle, "SKIndexGetAnalysisProperties", "10.3")
-	registerFunc(&_sKIndexGetDocumentCount, &_sKIndexGetDocumentCountErr, frameworkHandle, "SKIndexGetDocumentCount", "10.3")
+	registerSymbol(&_sKIndexFlushSymbol, &_sKIndexFlushErr, frameworkHandle, "SKIndexFlush", "10.3")
+	registerSymbol(&_sKIndexGetAnalysisPropertiesSymbol, &_sKIndexGetAnalysisPropertiesErr, frameworkHandle, "SKIndexGetAnalysisProperties", "10.3")
+	registerSymbol(&_sKIndexGetDocumentCountSymbol, &_sKIndexGetDocumentCountErr, frameworkHandle, "SKIndexGetDocumentCount", "10.3")
 	registerFunc(&_sKIndexGetDocumentID, &_sKIndexGetDocumentIDErr, frameworkHandle, "SKIndexGetDocumentID", "10.3")
 	registerFunc(&_sKIndexGetDocumentState, &_sKIndexGetDocumentStateErr, frameworkHandle, "SKIndexGetDocumentState", "10.3")
-	registerFunc(&_sKIndexGetDocumentTermCount, &_sKIndexGetDocumentTermCountErr, frameworkHandle, "SKIndexGetDocumentTermCount", "10.3")
-	registerFunc(&_sKIndexGetDocumentTermFrequency, &_sKIndexGetDocumentTermFrequencyErr, frameworkHandle, "SKIndexGetDocumentTermFrequency", "10.3")
-	registerFunc(&_sKIndexGetIndexType, &_sKIndexGetIndexTypeErr, frameworkHandle, "SKIndexGetIndexType", "10.3")
-	registerFunc(&_sKIndexGetMaximumBytesBeforeFlush, &_sKIndexGetMaximumBytesBeforeFlushErr, frameworkHandle, "SKIndexGetMaximumBytesBeforeFlush", "10.3")
-	registerFunc(&_sKIndexGetMaximumDocumentID, &_sKIndexGetMaximumDocumentIDErr, frameworkHandle, "SKIndexGetMaximumDocumentID", "10.3")
-	registerFunc(&_sKIndexGetMaximumTermID, &_sKIndexGetMaximumTermIDErr, frameworkHandle, "SKIndexGetMaximumTermID", "10.3")
-	registerFunc(&_sKIndexGetTermDocumentCount, &_sKIndexGetTermDocumentCountErr, frameworkHandle, "SKIndexGetTermDocumentCount", "10.3")
-	registerFunc(&_sKIndexGetTermIDForTermString, &_sKIndexGetTermIDForTermStringErr, frameworkHandle, "SKIndexGetTermIDForTermString", "10.3")
+	registerSymbol(&_sKIndexGetDocumentTermCountSymbol, &_sKIndexGetDocumentTermCountErr, frameworkHandle, "SKIndexGetDocumentTermCount", "10.3")
+	registerSymbol(&_sKIndexGetDocumentTermFrequencySymbol, &_sKIndexGetDocumentTermFrequencyErr, frameworkHandle, "SKIndexGetDocumentTermFrequency", "10.3")
+	registerSymbol(&_sKIndexGetIndexTypeSymbol, &_sKIndexGetIndexTypeErr, frameworkHandle, "SKIndexGetIndexType", "10.3")
+	registerSymbol(&_sKIndexGetMaximumBytesBeforeFlushSymbol, &_sKIndexGetMaximumBytesBeforeFlushErr, frameworkHandle, "SKIndexGetMaximumBytesBeforeFlush", "10.3")
+	registerSymbol(&_sKIndexGetMaximumDocumentIDSymbol, &_sKIndexGetMaximumDocumentIDErr, frameworkHandle, "SKIndexGetMaximumDocumentID", "10.3")
+	registerSymbol(&_sKIndexGetMaximumTermIDSymbol, &_sKIndexGetMaximumTermIDErr, frameworkHandle, "SKIndexGetMaximumTermID", "10.3")
+	registerSymbol(&_sKIndexGetTermDocumentCountSymbol, &_sKIndexGetTermDocumentCountErr, frameworkHandle, "SKIndexGetTermDocumentCount", "10.3")
+	registerSymbol(&_sKIndexGetTermIDForTermStringSymbol, &_sKIndexGetTermIDForTermStringErr, frameworkHandle, "SKIndexGetTermIDForTermString", "10.3")
 	registerSymbol(&_sKIndexGetTypeIDSymbol, &_sKIndexGetTypeIDErr, frameworkHandle, "SKIndexGetTypeID", "10.3")
 	registerFunc(&_sKIndexMoveDocument, &_sKIndexMoveDocumentErr, frameworkHandle, "SKIndexMoveDocument", "10.3")
-	registerFunc(&_sKIndexOpenWithData, &_sKIndexOpenWithDataErr, frameworkHandle, "SKIndexOpenWithData", "10.3")
-	registerFunc(&_sKIndexOpenWithMutableData, &_sKIndexOpenWithMutableDataErr, frameworkHandle, "SKIndexOpenWithMutableData", "10.3")
-	registerFunc(&_sKIndexOpenWithURL, &_sKIndexOpenWithURLErr, frameworkHandle, "SKIndexOpenWithURL", "10.3")
+	registerSymbol(&_sKIndexOpenWithDataSymbol, &_sKIndexOpenWithDataErr, frameworkHandle, "SKIndexOpenWithData", "10.3")
+	registerSymbol(&_sKIndexOpenWithMutableDataSymbol, &_sKIndexOpenWithMutableDataErr, frameworkHandle, "SKIndexOpenWithMutableData", "10.3")
+	registerSymbol(&_sKIndexOpenWithURLSymbol, &_sKIndexOpenWithURLErr, frameworkHandle, "SKIndexOpenWithURL", "10.3")
 	registerFunc(&_sKIndexRemoveDocument, &_sKIndexRemoveDocumentErr, frameworkHandle, "SKIndexRemoveDocument", "10.3")
 	registerFunc(&_sKIndexRenameDocument, &_sKIndexRenameDocumentErr, frameworkHandle, "SKIndexRenameDocument", "10.3")
 	registerFunc(&_sKIndexSetDocumentProperties, &_sKIndexSetDocumentPropertiesErr, frameworkHandle, "SKIndexSetDocumentProperties", "10.3")
-	registerFunc(&_sKIndexSetMaximumBytesBeforeFlush, &_sKIndexSetMaximumBytesBeforeFlushErr, frameworkHandle, "SKIndexSetMaximumBytesBeforeFlush", "10.3")
+	registerSymbol(&_sKIndexSetMaximumBytesBeforeFlushSymbol, &_sKIndexSetMaximumBytesBeforeFlushErr, frameworkHandle, "SKIndexSetMaximumBytesBeforeFlush", "10.3")
 	registerSymbol(&_sKLoadDefaultExtractorPlugInsSymbol, &_sKLoadDefaultExtractorPlugInsErr, frameworkHandle, "SKLoadDefaultExtractorPlugIns", "10.3")
-	registerFunc(&_sKSearchCancel, &_sKSearchCancelErr, frameworkHandle, "SKSearchCancel", "10.4")
-	registerFunc(&_sKSearchCreate, &_sKSearchCreateErr, frameworkHandle, "SKSearchCreate", "10.4")
+	registerSymbol(&_sKSearchCancelSymbol, &_sKSearchCancelErr, frameworkHandle, "SKSearchCancel", "10.4")
+	registerSymbol(&_sKSearchCreateSymbol, &_sKSearchCreateErr, frameworkHandle, "SKSearchCreate", "10.4")
 	registerFunc(&_sKSearchFindMatches, &_sKSearchFindMatchesErr, frameworkHandle, "SKSearchFindMatches", "10.4")
 	registerSymbol(&_sKSearchGetTypeIDSymbol, &_sKSearchGetTypeIDErr, frameworkHandle, "SKSearchGetTypeID", "10.4")
-	registerFunc(&_sKSearchGroupCopyIndexes, &_sKSearchGroupCopyIndexesErr, frameworkHandle, "SKSearchGroupCopyIndexes", "10.3")
-	registerFunc(&_sKSearchGroupCreate, &_sKSearchGroupCreateErr, frameworkHandle, "SKSearchGroupCreate", "10.3")
+	registerSymbol(&_sKSearchGroupCopyIndexesSymbol, &_sKSearchGroupCopyIndexesErr, frameworkHandle, "SKSearchGroupCopyIndexes", "10.3")
+	registerSymbol(&_sKSearchGroupCreateSymbol, &_sKSearchGroupCreateErr, frameworkHandle, "SKSearchGroupCreate", "10.3")
 	registerSymbol(&_sKSearchGroupGetTypeIDSymbol, &_sKSearchGroupGetTypeIDErr, frameworkHandle, "SKSearchGroupGetTypeID", "10.3")
-	registerFunc(&_sKSearchResultsCopyMatchingTerms, &_sKSearchResultsCopyMatchingTermsErr, frameworkHandle, "SKSearchResultsCopyMatchingTerms", "10.3")
+	registerSymbol(&_sKSearchResultsCopyMatchingTermsSymbol, &_sKSearchResultsCopyMatchingTermsErr, frameworkHandle, "SKSearchResultsCopyMatchingTerms", "10.3")
 	registerFunc(&_sKSearchResultsCreateWithDocuments, &_sKSearchResultsCreateWithDocumentsErr, frameworkHandle, "SKSearchResultsCreateWithDocuments", "10.3")
 	registerFunc(&_sKSearchResultsCreateWithQuery, &_sKSearchResultsCreateWithQueryErr, frameworkHandle, "SKSearchResultsCreateWithQuery", "10.3")
-	registerFunc(&_sKSearchResultsGetCount, &_sKSearchResultsGetCountErr, frameworkHandle, "SKSearchResultsGetCount", "10.3")
+	registerSymbol(&_sKSearchResultsGetCountSymbol, &_sKSearchResultsGetCountErr, frameworkHandle, "SKSearchResultsGetCount", "10.3")
 	registerFunc(&_sKSearchResultsGetInfoInRange, &_sKSearchResultsGetInfoInRangeErr, frameworkHandle, "SKSearchResultsGetInfoInRange", "10.3")
 	registerSymbol(&_sKSearchResultsGetTypeIDSymbol, &_sKSearchResultsGetTypeIDErr, frameworkHandle, "SKSearchResultsGetTypeID", "10.3")
-	registerFunc(&_sKSummaryCopyParagraphAtIndex, &_sKSummaryCopyParagraphAtIndexErr, frameworkHandle, "SKSummaryCopyParagraphAtIndex", "10.4")
-	registerFunc(&_sKSummaryCopyParagraphSummaryString, &_sKSummaryCopyParagraphSummaryStringErr, frameworkHandle, "SKSummaryCopyParagraphSummaryString", "10.4")
-	registerFunc(&_sKSummaryCopySentenceAtIndex, &_sKSummaryCopySentenceAtIndexErr, frameworkHandle, "SKSummaryCopySentenceAtIndex", "10.4")
-	registerFunc(&_sKSummaryCopySentenceSummaryString, &_sKSummaryCopySentenceSummaryStringErr, frameworkHandle, "SKSummaryCopySentenceSummaryString", "10.4")
-	registerFunc(&_sKSummaryCreateWithString, &_sKSummaryCreateWithStringErr, frameworkHandle, "SKSummaryCreateWithString", "10.4")
-	registerFunc(&_sKSummaryGetParagraphCount, &_sKSummaryGetParagraphCountErr, frameworkHandle, "SKSummaryGetParagraphCount", "10.4")
-	registerFunc(&_sKSummaryGetParagraphSummaryInfo, &_sKSummaryGetParagraphSummaryInfoErr, frameworkHandle, "SKSummaryGetParagraphSummaryInfo", "10.4")
-	registerFunc(&_sKSummaryGetSentenceCount, &_sKSummaryGetSentenceCountErr, frameworkHandle, "SKSummaryGetSentenceCount", "10.4")
-	registerFunc(&_sKSummaryGetSentenceSummaryInfo, &_sKSummaryGetSentenceSummaryInfoErr, frameworkHandle, "SKSummaryGetSentenceSummaryInfo", "10.4")
+	registerSymbol(&_sKSummaryCopyParagraphAtIndexSymbol, &_sKSummaryCopyParagraphAtIndexErr, frameworkHandle, "SKSummaryCopyParagraphAtIndex", "10.4")
+	registerSymbol(&_sKSummaryCopyParagraphSummaryStringSymbol, &_sKSummaryCopyParagraphSummaryStringErr, frameworkHandle, "SKSummaryCopyParagraphSummaryString", "10.4")
+	registerSymbol(&_sKSummaryCopySentenceAtIndexSymbol, &_sKSummaryCopySentenceAtIndexErr, frameworkHandle, "SKSummaryCopySentenceAtIndex", "10.4")
+	registerSymbol(&_sKSummaryCopySentenceSummaryStringSymbol, &_sKSummaryCopySentenceSummaryStringErr, frameworkHandle, "SKSummaryCopySentenceSummaryString", "10.4")
+	registerSymbol(&_sKSummaryCreateWithStringSymbol, &_sKSummaryCreateWithStringErr, frameworkHandle, "SKSummaryCreateWithString", "10.4")
+	registerSymbol(&_sKSummaryGetParagraphCountSymbol, &_sKSummaryGetParagraphCountErr, frameworkHandle, "SKSummaryGetParagraphCount", "10.4")
+	registerSymbol(&_sKSummaryGetParagraphSummaryInfoSymbol, &_sKSummaryGetParagraphSummaryInfoErr, frameworkHandle, "SKSummaryGetParagraphSummaryInfo", "10.4")
+	registerSymbol(&_sKSummaryGetSentenceCountSymbol, &_sKSummaryGetSentenceCountErr, frameworkHandle, "SKSummaryGetSentenceCount", "10.4")
+	registerSymbol(&_sKSummaryGetSentenceSummaryInfoSymbol, &_sKSummaryGetSentenceSummaryInfoErr, frameworkHandle, "SKSummaryGetSentenceSummaryInfo", "10.4")
 	registerSymbol(&_sKSummaryGetTypeIDSymbol, &_sKSummaryGetTypeIDErr, frameworkHandle, "SKSummaryGetTypeID", "10.4")
-	registerFunc(&_setAliasUserType, &_setAliasUserTypeErr, frameworkHandle, "SetAliasUserType", "10.4")
-	registerFunc(&_setAliasUserTypeWithPtr, &_setAliasUserTypeWithPtrErr, frameworkHandle, "SetAliasUserTypeWithPtr", "10.4")
+	registerSymbol(&_setAliasUserTypeSymbol, &_setAliasUserTypeErr, frameworkHandle, "SetAliasUserType", "10.4")
+	registerSymbol(&_setAliasUserTypeWithPtrSymbol, &_setAliasUserTypeWithPtrErr, frameworkHandle, "SetAliasUserTypeWithPtr", "10.4")
 	registerSymbol(&_setCollectionDefaultAttributesSymbol, &_setCollectionDefaultAttributesErr, frameworkHandle, "SetCollectionDefaultAttributes", "10.0")
 	registerFunc(&_setCollectionExceptionProc, &_setCollectionExceptionProcErr, frameworkHandle, "SetCollectionExceptionProc", "10.0")
 	registerSymbol(&_setCollectionItemInfoSymbol, &_setCollectionItemInfoErr, frameworkHandle, "SetCollectionItemInfo", "10.0")
-	registerFunc(&_setComponentInstanceError, &_setComponentInstanceErrorErr, frameworkHandle, "SetComponentInstanceError", "10.0")
+	registerSymbol(&_setComponentInstanceErrorSymbol, &_setComponentInstanceErrorErr, frameworkHandle, "SetComponentInstanceError", "10.0")
 	registerFunc(&_setComponentInstanceStorage, &_setComponentInstanceStorageErr, frameworkHandle, "SetComponentInstanceStorage", "10.0")
 	registerSymbol(&_setComponentRefconSymbol, &_setComponentRefconErr, frameworkHandle, "SetComponentRefcon", "10.0")
 	registerSymbol(&_setCustomIconsEnabledSymbol, &_setCustomIconsEnabledErr, frameworkHandle, "SetCustomIconsEnabled", "10.0")
@@ -41702,16 +42102,16 @@ func init() {
 	registerFunc(&_setThreadStateEndCritical, &_setThreadStateEndCriticalErr, frameworkHandle, "SetThreadStateEndCritical", "10.0")
 	registerFunc(&_setThreadSwitcher, &_setThreadSwitcherErr, frameworkHandle, "SetThreadSwitcher", "10.0")
 	registerFunc(&_setThreadTerminator, &_setThreadTerminatorErr, frameworkHandle, "SetThreadTerminator", "10.0")
-	registerFunc(&_sleepQInstall, &_sleepQInstallErr, frameworkHandle, "SleepQInstall", "10.0")
-	registerFunc(&_sleepQRemove, &_sleepQRemoveErr, frameworkHandle, "SleepQRemove", "10.0")
-	registerSymbol(&_subAbsoluteFromAbsoluteSymbol, &_subAbsoluteFromAbsoluteErr, frameworkHandle, "SubAbsoluteFromAbsolute", "10.0")
-	registerSymbol(&_subDurationFromAbsoluteSymbol, &_subDurationFromAbsoluteErr, frameworkHandle, "SubDurationFromAbsolute", "10.0")
-	registerSymbol(&_subNanosecondsFromAbsoluteSymbol, &_subNanosecondsFromAbsoluteErr, frameworkHandle, "SubNanosecondsFromAbsolute", "10.0")
+	registerSymbol(&_sleepQInstallSymbol, &_sleepQInstallErr, frameworkHandle, "SleepQInstall", "10.0")
+	registerSymbol(&_sleepQRemoveSymbol, &_sleepQRemoveErr, frameworkHandle, "SleepQRemove", "10.0")
+	registerFunc(&_subAbsoluteFromAbsolute, &_subAbsoluteFromAbsoluteErr, frameworkHandle, "SubAbsoluteFromAbsolute", "10.0")
+	registerFunc(&_subDurationFromAbsolute, &_subDurationFromAbsoluteErr, frameworkHandle, "SubDurationFromAbsolute", "10.0")
+	registerFunc(&_subNanosecondsFromAbsolute, &_subNanosecondsFromAbsoluteErr, frameworkHandle, "SubNanosecondsFromAbsolute", "10.0")
 	registerSymbol(&_sysErrorSymbol, &_sysErrorErr, frameworkHandle, "SysError", "10.0")
-	registerFunc(&_tECClearConverterContextInfo, &_tECClearConverterContextInfoErr, frameworkHandle, "TECClearConverterContextInfo", "10.0")
-	registerFunc(&_tECClearSnifferContextInfo, &_tECClearSnifferContextInfoErr, frameworkHandle, "TECClearSnifferContextInfo", "10.0")
-	registerFunc(&_tECConvertText, &_tECConvertTextErr, frameworkHandle, "TECConvertText", "10.0")
-	registerFunc(&_tECConvertTextToMultipleEncodings, &_tECConvertTextToMultipleEncodingsErr, frameworkHandle, "TECConvertTextToMultipleEncodings", "10.0")
+	registerSymbol(&_tECClearConverterContextInfoSymbol, &_tECClearConverterContextInfoErr, frameworkHandle, "TECClearConverterContextInfo", "10.0")
+	registerSymbol(&_tECClearSnifferContextInfoSymbol, &_tECClearSnifferContextInfoErr, frameworkHandle, "TECClearSnifferContextInfo", "10.0")
+	registerSymbol(&_tECConvertTextSymbol, &_tECConvertTextErr, frameworkHandle, "TECConvertText", "10.0")
+	registerSymbol(&_tECConvertTextToMultipleEncodingsSymbol, &_tECConvertTextToMultipleEncodingsErr, frameworkHandle, "TECConvertTextToMultipleEncodings", "10.0")
 	registerFunc(&_tECCopyTextEncodingInternetNameAndMIB, &_tECCopyTextEncodingInternetNameAndMIBErr, frameworkHandle, "TECCopyTextEncodingInternetNameAndMIB", "10.3")
 	registerSymbol(&_tECCountAvailableSniffersSymbol, &_tECCountAvailableSniffersErr, frameworkHandle, "TECCountAvailableSniffers", "10.0")
 	registerSymbol(&_tECCountAvailableTextEncodingsSymbol, &_tECCountAvailableTextEncodingsErr, frameworkHandle, "TECCountAvailableTextEncodings", "10.0")
@@ -41724,15 +42124,15 @@ func init() {
 	registerSymbol(&_tECCreateConverterFromPathSymbol, &_tECCreateConverterFromPathErr, frameworkHandle, "TECCreateConverterFromPath", "10.0")
 	registerFunc(&_tECCreateOneToManyConverter, &_tECCreateOneToManyConverterErr, frameworkHandle, "TECCreateOneToManyConverter", "10.0")
 	registerSymbol(&_tECCreateSnifferSymbol, &_tECCreateSnifferErr, frameworkHandle, "TECCreateSniffer", "10.0")
-	registerFunc(&_tECDisposeConverter, &_tECDisposeConverterErr, frameworkHandle, "TECDisposeConverter", "10.0")
-	registerFunc(&_tECDisposeSniffer, &_tECDisposeSnifferErr, frameworkHandle, "TECDisposeSniffer", "10.0")
-	registerFunc(&_tECFlushMultipleEncodings, &_tECFlushMultipleEncodingsErr, frameworkHandle, "TECFlushMultipleEncodings", "10.0")
-	registerFunc(&_tECFlushText, &_tECFlushTextErr, frameworkHandle, "TECFlushText", "10.0")
+	registerSymbol(&_tECDisposeConverterSymbol, &_tECDisposeConverterErr, frameworkHandle, "TECDisposeConverter", "10.0")
+	registerSymbol(&_tECDisposeSnifferSymbol, &_tECDisposeSnifferErr, frameworkHandle, "TECDisposeSniffer", "10.0")
+	registerSymbol(&_tECFlushMultipleEncodingsSymbol, &_tECFlushMultipleEncodingsErr, frameworkHandle, "TECFlushMultipleEncodings", "10.0")
+	registerSymbol(&_tECFlushTextSymbol, &_tECFlushTextErr, frameworkHandle, "TECFlushText", "10.0")
 	registerSymbol(&_tECGetAvailableSniffersSymbol, &_tECGetAvailableSniffersErr, frameworkHandle, "TECGetAvailableSniffers", "10.0")
 	registerSymbol(&_tECGetAvailableTextEncodingsSymbol, &_tECGetAvailableTextEncodingsErr, frameworkHandle, "TECGetAvailableTextEncodings", "10.0")
 	registerFunc(&_tECGetDestinationTextEncodings, &_tECGetDestinationTextEncodingsErr, frameworkHandle, "TECGetDestinationTextEncodings", "10.0")
 	registerSymbol(&_tECGetDirectTextEncodingConversionsSymbol, &_tECGetDirectTextEncodingConversionsErr, frameworkHandle, "TECGetDirectTextEncodingConversions", "10.0")
-	registerFunc(&_tECGetEncodingList, &_tECGetEncodingListErr, frameworkHandle, "TECGetEncodingList", "10.0")
+	registerSymbol(&_tECGetEncodingListSymbol, &_tECGetEncodingListErr, frameworkHandle, "TECGetEncodingList", "10.0")
 	registerSymbol(&_tECGetInfoSymbol, &_tECGetInfoErr, frameworkHandle, "TECGetInfo", "10.0")
 	registerSymbol(&_tECGetMailTextEncodingsSymbol, &_tECGetMailTextEncodingsErr, frameworkHandle, "TECGetMailTextEncodings", "10.0")
 	registerFunc(&_tECGetSubTextEncodings, &_tECGetSubTextEncodingsErr, frameworkHandle, "TECGetSubTextEncodings", "10.0")
@@ -41740,8 +42140,8 @@ func init() {
 	registerSymbol(&_tECGetTextEncodingFromInternetNameOrMIBSymbol, &_tECGetTextEncodingFromInternetNameOrMIBErr, frameworkHandle, "TECGetTextEncodingFromInternetNameOrMIB", "10.3")
 	registerFunc(&_tECGetTextEncodingInternetName, &_tECGetTextEncodingInternetNameErr, frameworkHandle, "TECGetTextEncodingInternetName", "10.0")
 	registerSymbol(&_tECGetWebTextEncodingsSymbol, &_tECGetWebTextEncodingsErr, frameworkHandle, "TECGetWebTextEncodings", "10.0")
-	registerFunc(&_tECSetBasicOptions, &_tECSetBasicOptionsErr, frameworkHandle, "TECSetBasicOptions", "10.3")
-	registerFunc(&_tECSniffTextEncoding, &_tECSniffTextEncodingErr, frameworkHandle, "TECSniffTextEncoding", "10.0")
+	registerSymbol(&_tECSetBasicOptionsSymbol, &_tECSetBasicOptionsErr, frameworkHandle, "TECSetBasicOptions", "10.3")
+	registerSymbol(&_tECSniffTextEncodingSymbol, &_tECSniffTextEncodingErr, frameworkHandle, "TECSniffTextEncoding", "10.0")
 	registerSymbol(&_taskLevelSymbol, &_taskLevelErr, frameworkHandle, "TaskLevel", "10.0")
 	registerFunc(&_tempNewHandle, &_tempNewHandleErr, frameworkHandle, "TempNewHandle", "10.0")
 	registerFunc(&_testAndClear, &_testAndClearErr, frameworkHandle, "TestAndClear", "10.0")
@@ -41750,11 +42150,11 @@ func init() {
 	registerSymbol(&_threadCurrentStackSpaceSymbol, &_threadCurrentStackSpaceErr, frameworkHandle, "ThreadCurrentStackSpace", "10.0")
 	registerSymbol(&_threadEndCriticalSymbol, &_threadEndCriticalErr, frameworkHandle, "ThreadEndCritical", "10.0")
 	registerSymbol(&_tickCountSymbol, &_tickCountErr, frameworkHandle, "TickCount", "10.0")
-	registerFunc(&_truncateForTextToUnicode, &_truncateForTextToUnicodeErr, frameworkHandle, "TruncateForTextToUnicode", "10.0")
-	registerFunc(&_truncateForUnicodeToText, &_truncateForUnicodeToTextErr, frameworkHandle, "TruncateForUnicodeToText", "10.0")
+	registerSymbol(&_truncateForTextToUnicodeSymbol, &_truncateForTextToUnicodeErr, frameworkHandle, "TruncateForTextToUnicode", "10.0")
+	registerSymbol(&_truncateForUnicodeToTextSymbol, &_truncateForUnicodeToTextErr, frameworkHandle, "TruncateForUnicodeToText", "10.0")
 	registerSymbol(&_u64CompareSymbol, &_u64CompareErr, frameworkHandle, "U64Compare", "10.0")
 	registerSymbol(&_uCCompareCollationKeysSymbol, &_uCCompareCollationKeysErr, frameworkHandle, "UCCompareCollationKeys", "10.0")
-	registerSymbol(&_uCCompareTextSymbol, &_uCCompareTextErr, frameworkHandle, "UCCompareText", "10.0")
+	registerFunc(&_uCCompareText, &_uCCompareTextErr, frameworkHandle, "UCCompareText", "10.0")
 	registerSymbol(&_uCCompareTextDefaultSymbol, &_uCCompareTextDefaultErr, frameworkHandle, "UCCompareTextDefault", "10.0")
 	registerSymbol(&_uCCompareTextNoLocaleSymbol, &_uCCompareTextNoLocaleErr, frameworkHandle, "UCCompareTextNoLocale", "10.0")
 	registerFunc(&_uCConvertCFAbsoluteTimeToLongDateTime, &_uCConvertCFAbsoluteTimeToLongDateTimeErr, frameworkHandle, "UCConvertCFAbsoluteTimeToLongDateTime", "10.2")
@@ -41763,22 +42163,22 @@ func init() {
 	registerSymbol(&_uCConvertLongDateTimeToCFAbsoluteTimeSymbol, &_uCConvertLongDateTimeToCFAbsoluteTimeErr, frameworkHandle, "UCConvertLongDateTimeToCFAbsoluteTime", "10.2")
 	registerSymbol(&_uCConvertSecondsToCFAbsoluteTimeSymbol, &_uCConvertSecondsToCFAbsoluteTimeErr, frameworkHandle, "UCConvertSecondsToCFAbsoluteTime", "10.2")
 	registerSymbol(&_uCConvertUTCDateTimeToCFAbsoluteTimeSymbol, &_uCConvertUTCDateTimeToCFAbsoluteTimeErr, frameworkHandle, "UCConvertUTCDateTimeToCFAbsoluteTime", "10.2")
-	registerFunc(&_uCCreateCollator, &_uCCreateCollatorErr, frameworkHandle, "UCCreateCollator", "10.0")
-	registerFunc(&_uCCreateTextBreakLocator, &_uCCreateTextBreakLocatorErr, frameworkHandle, "UCCreateTextBreakLocator", "10.0")
+	registerSymbol(&_uCCreateCollatorSymbol, &_uCCreateCollatorErr, frameworkHandle, "UCCreateCollator", "10.0")
+	registerSymbol(&_uCCreateTextBreakLocatorSymbol, &_uCCreateTextBreakLocatorErr, frameworkHandle, "UCCreateTextBreakLocator", "10.0")
 	registerSymbol(&_uCDisposeCollatorSymbol, &_uCDisposeCollatorErr, frameworkHandle, "UCDisposeCollator", "10.0")
 	registerSymbol(&_uCDisposeTextBreakLocatorSymbol, &_uCDisposeTextBreakLocatorErr, frameworkHandle, "UCDisposeTextBreakLocator", "10.0")
-	registerSymbol(&_uCFindTextBreakSymbol, &_uCFindTextBreakErr, frameworkHandle, "UCFindTextBreak", "10.0")
+	registerFunc(&_uCFindTextBreak, &_uCFindTextBreakErr, frameworkHandle, "UCFindTextBreak", "10.0")
 	registerSymbol(&_uCGetCharPropertySymbol, &_uCGetCharPropertyErr, frameworkHandle, "UCGetCharProperty", "10.0")
-	registerSymbol(&_uCGetCollationKeySymbol, &_uCGetCollationKeyErr, frameworkHandle, "UCGetCollationKey", "10.0")
+	registerFunc(&_uCGetCollationKey, &_uCGetCollationKeyErr, frameworkHandle, "UCGetCollationKey", "10.0")
 	registerSymbol(&_uCKeyTranslateSymbol, &_uCKeyTranslateErr, frameworkHandle, "UCKeyTranslate", "10.0")
-	registerSymbol(&_uCTypeSelectAddKeyToSelectorSymbol, &_uCTypeSelectAddKeyToSelectorErr, frameworkHandle, "UCTypeSelectAddKeyToSelector", "10.4")
-	registerSymbol(&_uCTypeSelectCompareSymbol, &_uCTypeSelectCompareErr, frameworkHandle, "UCTypeSelectCompare", "10.4")
-	registerFunc(&_uCTypeSelectCreateSelector, &_uCTypeSelectCreateSelectorErr, frameworkHandle, "UCTypeSelectCreateSelector", "10.4")
+	registerFunc(&_uCTypeSelectAddKeyToSelector, &_uCTypeSelectAddKeyToSelectorErr, frameworkHandle, "UCTypeSelectAddKeyToSelector", "10.4")
+	registerFunc(&_uCTypeSelectCompare, &_uCTypeSelectCompareErr, frameworkHandle, "UCTypeSelectCompare", "10.4")
+	registerSymbol(&_uCTypeSelectCreateSelectorSymbol, &_uCTypeSelectCreateSelectorErr, frameworkHandle, "UCTypeSelectCreateSelector", "10.4")
 	registerFunc(&_uCTypeSelectFindItem, &_uCTypeSelectFindItemErr, frameworkHandle, "UCTypeSelectFindItem", "10.4")
-	registerSymbol(&_uCTypeSelectFlushSelectorDataSymbol, &_uCTypeSelectFlushSelectorDataErr, frameworkHandle, "UCTypeSelectFlushSelectorData", "10.4")
+	registerFunc(&_uCTypeSelectFlushSelectorData, &_uCTypeSelectFlushSelectorDataErr, frameworkHandle, "UCTypeSelectFlushSelectorData", "10.4")
 	registerSymbol(&_uCTypeSelectReleaseSelectorSymbol, &_uCTypeSelectReleaseSelectorErr, frameworkHandle, "UCTypeSelectReleaseSelector", "10.4")
 	registerFunc(&_uCTypeSelectWalkList, &_uCTypeSelectWalkListErr, frameworkHandle, "UCTypeSelectWalkList", "10.4")
-	registerSymbol(&_uCTypeSelectWouldResetBufferSymbol, &_uCTypeSelectWouldResetBufferErr, frameworkHandle, "UCTypeSelectWouldResetBuffer", "10.4")
+	registerFunc(&_uCTypeSelectWouldResetBuffer, &_uCTypeSelectWouldResetBufferErr, frameworkHandle, "UCTypeSelectWouldResetBuffer", "10.4")
 	registerSymbol(&_uTCreateStringForOSTypeSymbol, &_uTCreateStringForOSTypeErr, frameworkHandle, "UTCreateStringForOSType", "10.3")
 	registerSymbol(&_uTGetOSTypeFromStringSymbol, &_uTGetOSTypeFromStringErr, frameworkHandle, "UTGetOSTypeFromString", "10.3")
 	registerSymbol(&_uTTypeConformsToSymbol, &_uTTypeConformsToErr, frameworkHandle, "UTTypeConformsTo", "10.3")
@@ -41800,40 +42200,40 @@ func init() {
 	registerSymbol(&_unregisterComponentSymbol, &_unregisterComponentErr, frameworkHandle, "UnregisterComponent", "10.0")
 	registerSymbol(&_unregisterIconRefSymbol, &_unregisterIconRefErr, frameworkHandle, "UnregisterIconRef", "10.0")
 	registerSymbol(&_unsignedFixedMulDivSymbol, &_unsignedFixedMulDivErr, frameworkHandle, "UnsignedFixedMulDiv", "10.4")
-	registerSymbol(&_upTimeSymbol, &_upTimeErr, frameworkHandle, "UpTime", "10.0")
-	registerSymbol(&_updateIconRefSymbol, &_updateIconRefErr, frameworkHandle, "UpdateIconRef", "10.0")
+	registerFunc(&_upTime, &_upTimeErr, frameworkHandle, "UpTime", "10.0")
+	registerFunc(&_updateIconRef, &_updateIconRefErr, frameworkHandle, "UpdateIconRef", "10.0")
 	registerSymbol(&_updateResFileSymbol, &_updateResFileErr, frameworkHandle, "UpdateResFile", "10.0")
 	registerSymbol(&_updateSystemActivitySymbol, &_updateSystemActivityErr, frameworkHandle, "UpdateSystemActivity", "10.0")
 	registerSymbol(&_upgradeScriptInfoToTextEncodingSymbol, &_upgradeScriptInfoToTextEncodingErr, frameworkHandle, "UpgradeScriptInfoToTextEncoding", "10.0")
 	registerSymbol(&_useResFileSymbol, &_useResFileErr, frameworkHandle, "UseResFile", "10.0")
 	registerSymbol(&_wSGetCFTypeIDFromWSTypeIDSymbol, &_wSGetCFTypeIDFromWSTypeIDErr, frameworkHandle, "WSGetCFTypeIDFromWSTypeID", "10.2")
-	registerSymbol(&_wSGetWSTypeIDFromCFTypeSymbol, &_wSGetWSTypeIDFromCFTypeErr, frameworkHandle, "WSGetWSTypeIDFromCFType", "10.2")
-	registerFunc(&_wSMethodInvocationAddDeserializationOverride, &_wSMethodInvocationAddDeserializationOverrideErr, frameworkHandle, "WSMethodInvocationAddDeserializationOverride", "10.2")
-	registerFunc(&_wSMethodInvocationAddSerializationOverride, &_wSMethodInvocationAddSerializationOverrideErr, frameworkHandle, "WSMethodInvocationAddSerializationOverride", "10.2")
-	registerFunc(&_wSMethodInvocationCopyParameters, &_wSMethodInvocationCopyParametersErr, frameworkHandle, "WSMethodInvocationCopyParameters", "10.2")
+	registerFunc(&_wSGetWSTypeIDFromCFType, &_wSGetWSTypeIDFromCFTypeErr, frameworkHandle, "WSGetWSTypeIDFromCFType", "10.2")
+	registerSymbol(&_wSMethodInvocationAddDeserializationOverrideSymbol, &_wSMethodInvocationAddDeserializationOverrideErr, frameworkHandle, "WSMethodInvocationAddDeserializationOverride", "10.2")
+	registerSymbol(&_wSMethodInvocationAddSerializationOverrideSymbol, &_wSMethodInvocationAddSerializationOverrideErr, frameworkHandle, "WSMethodInvocationAddSerializationOverride", "10.2")
+	registerSymbol(&_wSMethodInvocationCopyParametersSymbol, &_wSMethodInvocationCopyParametersErr, frameworkHandle, "WSMethodInvocationCopyParameters", "10.2")
 	registerFunc(&_wSMethodInvocationCopyProperty, &_wSMethodInvocationCopyPropertyErr, frameworkHandle, "WSMethodInvocationCopyProperty", "10.2")
-	registerFunc(&_wSMethodInvocationCopySerialization, &_wSMethodInvocationCopySerializationErr, frameworkHandle, "WSMethodInvocationCopySerialization", "10.2")
-	registerFunc(&_wSMethodInvocationCreate, &_wSMethodInvocationCreateErr, frameworkHandle, "WSMethodInvocationCreate", "10.2")
-	registerFunc(&_wSMethodInvocationCreateFromSerialization, &_wSMethodInvocationCreateFromSerializationErr, frameworkHandle, "WSMethodInvocationCreateFromSerialization", "10.2")
+	registerSymbol(&_wSMethodInvocationCopySerializationSymbol, &_wSMethodInvocationCopySerializationErr, frameworkHandle, "WSMethodInvocationCopySerialization", "10.2")
+	registerSymbol(&_wSMethodInvocationCreateSymbol, &_wSMethodInvocationCreateErr, frameworkHandle, "WSMethodInvocationCreate", "10.2")
+	registerSymbol(&_wSMethodInvocationCreateFromSerializationSymbol, &_wSMethodInvocationCreateFromSerializationErr, frameworkHandle, "WSMethodInvocationCreateFromSerialization", "10.2")
 	registerSymbol(&_wSMethodInvocationGetTypeIDSymbol, &_wSMethodInvocationGetTypeIDErr, frameworkHandle, "WSMethodInvocationGetTypeID", "10.2")
-	registerFunc(&_wSMethodInvocationInvoke, &_wSMethodInvocationInvokeErr, frameworkHandle, "WSMethodInvocationInvoke", "10.2")
-	registerFunc(&_wSMethodInvocationScheduleWithRunLoop, &_wSMethodInvocationScheduleWithRunLoopErr, frameworkHandle, "WSMethodInvocationScheduleWithRunLoop", "10.2")
-	registerFunc(&_wSMethodInvocationSetCallBack, &_wSMethodInvocationSetCallBackErr, frameworkHandle, "WSMethodInvocationSetCallBack", "10.2")
-	registerFunc(&_wSMethodInvocationSetParameters, &_wSMethodInvocationSetParametersErr, frameworkHandle, "WSMethodInvocationSetParameters", "10.2")
+	registerSymbol(&_wSMethodInvocationInvokeSymbol, &_wSMethodInvocationInvokeErr, frameworkHandle, "WSMethodInvocationInvoke", "10.2")
+	registerSymbol(&_wSMethodInvocationScheduleWithRunLoopSymbol, &_wSMethodInvocationScheduleWithRunLoopErr, frameworkHandle, "WSMethodInvocationScheduleWithRunLoop", "10.2")
+	registerSymbol(&_wSMethodInvocationSetCallBackSymbol, &_wSMethodInvocationSetCallBackErr, frameworkHandle, "WSMethodInvocationSetCallBack", "10.2")
+	registerSymbol(&_wSMethodInvocationSetParametersSymbol, &_wSMethodInvocationSetParametersErr, frameworkHandle, "WSMethodInvocationSetParameters", "10.2")
 	registerFunc(&_wSMethodInvocationSetProperty, &_wSMethodInvocationSetPropertyErr, frameworkHandle, "WSMethodInvocationSetProperty", "10.2")
-	registerFunc(&_wSMethodInvocationUnscheduleFromRunLoop, &_wSMethodInvocationUnscheduleFromRunLoopErr, frameworkHandle, "WSMethodInvocationUnscheduleFromRunLoop", "10.2")
+	registerSymbol(&_wSMethodInvocationUnscheduleFromRunLoopSymbol, &_wSMethodInvocationUnscheduleFromRunLoopErr, frameworkHandle, "WSMethodInvocationUnscheduleFromRunLoop", "10.2")
 	registerSymbol(&_wSMethodResultIsFaultSymbol, &_wSMethodResultIsFaultErr, frameworkHandle, "WSMethodResultIsFault", "10.2")
-	registerFunc(&_wSProtocolHandlerCopyFaultDocument, &_wSProtocolHandlerCopyFaultDocumentErr, frameworkHandle, "WSProtocolHandlerCopyFaultDocument", "10.3")
+	registerSymbol(&_wSProtocolHandlerCopyFaultDocumentSymbol, &_wSProtocolHandlerCopyFaultDocumentErr, frameworkHandle, "WSProtocolHandlerCopyFaultDocument", "10.3")
 	registerFunc(&_wSProtocolHandlerCopyProperty, &_wSProtocolHandlerCopyPropertyErr, frameworkHandle, "WSProtocolHandlerCopyProperty", "10.3")
-	registerFunc(&_wSProtocolHandlerCopyReplyDictionary, &_wSProtocolHandlerCopyReplyDictionaryErr, frameworkHandle, "WSProtocolHandlerCopyReplyDictionary", "10.3")
+	registerSymbol(&_wSProtocolHandlerCopyReplyDictionarySymbol, &_wSProtocolHandlerCopyReplyDictionaryErr, frameworkHandle, "WSProtocolHandlerCopyReplyDictionary", "10.3")
 	registerFunc(&_wSProtocolHandlerCopyReplyDocument, &_wSProtocolHandlerCopyReplyDocumentErr, frameworkHandle, "WSProtocolHandlerCopyReplyDocument", "10.3")
-	registerFunc(&_wSProtocolHandlerCopyRequestDictionary, &_wSProtocolHandlerCopyRequestDictionaryErr, frameworkHandle, "WSProtocolHandlerCopyRequestDictionary", "10.3")
-	registerFunc(&_wSProtocolHandlerCopyRequestDocument, &_wSProtocolHandlerCopyRequestDocumentErr, frameworkHandle, "WSProtocolHandlerCopyRequestDocument", "10.3")
-	registerFunc(&_wSProtocolHandlerCreate, &_wSProtocolHandlerCreateErr, frameworkHandle, "WSProtocolHandlerCreate", "10.3")
+	registerSymbol(&_wSProtocolHandlerCopyRequestDictionarySymbol, &_wSProtocolHandlerCopyRequestDictionaryErr, frameworkHandle, "WSProtocolHandlerCopyRequestDictionary", "10.3")
+	registerSymbol(&_wSProtocolHandlerCopyRequestDocumentSymbol, &_wSProtocolHandlerCopyRequestDocumentErr, frameworkHandle, "WSProtocolHandlerCopyRequestDocument", "10.3")
+	registerSymbol(&_wSProtocolHandlerCreateSymbol, &_wSProtocolHandlerCreateErr, frameworkHandle, "WSProtocolHandlerCreate", "10.3")
 	registerSymbol(&_wSProtocolHandlerGetTypeIDSymbol, &_wSProtocolHandlerGetTypeIDErr, frameworkHandle, "WSProtocolHandlerGetTypeID", "10.3")
-	registerFunc(&_wSProtocolHandlerSetDeserializationOverride, &_wSProtocolHandlerSetDeserializationOverrideErr, frameworkHandle, "WSProtocolHandlerSetDeserializationOverride", "10.3")
+	registerSymbol(&_wSProtocolHandlerSetDeserializationOverrideSymbol, &_wSProtocolHandlerSetDeserializationOverrideErr, frameworkHandle, "WSProtocolHandlerSetDeserializationOverride", "10.3")
 	registerFunc(&_wSProtocolHandlerSetProperty, &_wSProtocolHandlerSetPropertyErr, frameworkHandle, "WSProtocolHandlerSetProperty", "10.3")
-	registerFunc(&_wSProtocolHandlerSetSerializationOverride, &_wSProtocolHandlerSetSerializationOverrideErr, frameworkHandle, "WSProtocolHandlerSetSerializationOverride", "10.3")
+	registerSymbol(&_wSProtocolHandlerSetSerializationOverrideSymbol, &_wSProtocolHandlerSetSerializationOverrideErr, frameworkHandle, "WSProtocolHandlerSetSerializationOverride", "10.3")
 	registerSymbol(&_wideAddSymbol, &_wideAddErr, frameworkHandle, "WideAdd", "10.0")
 	registerSymbol(&_wideBitShiftSymbol, &_wideBitShiftErr, frameworkHandle, "WideBitShift", "10.0")
 	registerSymbol(&_wideCompareSymbol, &_wideCompareErr, frameworkHandle, "WideCompare", "10.0")
@@ -41855,7 +42255,6 @@ func init() {
 	registerSymbol(&_dec2fSymbol, &_dec2fErr, frameworkHandle, "dec2f", "10.0")
 	registerSymbol(&_dec2lSymbol, &_dec2lErr, frameworkHandle, "dec2l", "10.0")
 	registerSymbol(&_dec2numSymbol, &_dec2numErr, frameworkHandle, "dec2num", "10.0")
-	registerSymbol(&_dec2numlSymbol, &_dec2numlErr, frameworkHandle, "dec2numl", "10.0")
 	registerSymbol(&_dec2sSymbol, &_dec2sErr, frameworkHandle, "dec2s", "10.0")
 	registerFunc(&_dec2str, &_dec2strErr, frameworkHandle, "dec2str", "10.0")
 	registerFunc(&_dtox80, &_dtox80Err, frameworkHandle, "dtox80", "10.0")
@@ -41866,11 +42265,9 @@ func init() {
 	registerFunc(&_kcgetkeychainname, &_kcgetkeychainnameErr, frameworkHandle, "kcgetkeychainname", "10.0")
 	registerFunc(&_ldtox80, &_ldtox80Err, frameworkHandle, "ldtox80", "10.4")
 	registerSymbol(&_num2decSymbol, &_num2decErr, frameworkHandle, "num2dec", "10.0")
-	registerSymbol(&_num2declSymbol, &_num2declErr, frameworkHandle, "num2decl", "10.0")
 	registerFunc(&_numtostring, &_numtostringErr, frameworkHandle, "numtostring", "10.4")
 	registerSymbol(&_randomxSymbol, &_randomxErr, frameworkHandle, "randomx", "10.0")
 	registerSymbol(&_relationSymbol, &_relationErr, frameworkHandle, "relation", "10.0")
-	registerSymbol(&_relationlSymbol, &_relationlErr, frameworkHandle, "relationl", "10.0")
 	registerFunc(&_str2dec, &_str2decErr, frameworkHandle, "str2dec", "10.0")
 	registerFunc(&_vAEBuildAppleEvent, &_vAEBuildAppleEventErr, frameworkHandle, "vAEBuildAppleEvent", "10.0")
 	registerFunc(&_vAEBuildDesc, &_vAEBuildDescErr, frameworkHandle, "vAEBuildDesc", "10.0")

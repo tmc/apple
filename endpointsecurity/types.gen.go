@@ -75,7 +75,7 @@ type EsEventAuthenticationOd struct {
 	Record_name      EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_authentication_od_t is a type alias for EsEventAuthenticationOd for use in objc.Send[T] calls.
@@ -103,7 +103,7 @@ type EsEventAuthenticationToken struct {
 	Pubkey_hash        EsStringToken
 	Token_id           EsStringToken
 	Kerberos_principal EsStringToken
-	Instigator_token   [32]byte
+	Instigator_token   struct{ Val [8]uint32 }
 }
 
 // Es_event_authentication_token_t is a type alias for EsEventAuthenticationToken for use in objc.Send[T] calls.
@@ -118,7 +118,7 @@ type EsEventAuthenticationTouchid struct {
 	Touchid_mode     EsTouchidMode
 	Has_uid          bool
 	Uid              [1]uint32
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_authentication_touchid_t is a type alias for EsEventAuthenticationTouchid for use in objc.Send[T] calls.
@@ -134,8 +134,8 @@ type EsEventAuthorizationJudgement struct {
 	Return_code      int32
 	Result_count     uintptr
 	Results          *EsAuthorizationResult
-	Instigator_token [32]byte
-	Petitioner_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
+	Petitioner_token struct{ Val [8]uint32 }
 }
 
 // Es_event_authorization_judgement_t is a type alias for EsEventAuthorizationJudgement for use in objc.Send[T] calls.
@@ -151,8 +151,8 @@ type EsEventAuthorizationPetition struct {
 	Flags            uint32
 	Right_count      uintptr
 	Rights           *EsStringToken
-	Instigator_token [32]byte
-	Petitioner_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
+	Petitioner_token struct{ Val [8]uint32 }
 }
 
 // Es_event_authorization_petition_t is a type alias for EsEventAuthorizationPetition for use in objc.Send[T] calls.
@@ -167,8 +167,8 @@ type EsEventBtmLaunchItemAdd struct {
 	App              *EsProcess
 	Item             *EsBtmLaunchItem
 	Executable_path  EsStringToken
-	Instigator_token *[32]byte
-	App_token        *[32]byte
+	Instigator_token *struct{ Val [8]uint32 }
+	App_token        *struct{ Val [8]uint32 }
 }
 
 // Es_event_btm_launch_item_add_t is a type alias for EsEventBtmLaunchItemAdd for use in objc.Send[T] calls.
@@ -182,8 +182,8 @@ type EsEventBtmLaunchItemRemove struct {
 	Instigator       *EsProcess
 	App              *EsProcess
 	Item             *EsBtmLaunchItem
-	Instigator_token *[32]byte
-	App_token        *[32]byte
+	Instigator_token *struct{ Val [8]uint32 }
+	App_token        *struct{ Val [8]uint32 }
 }
 
 // Es_event_btm_launch_item_remove_t is a type alias for EsEventBtmLaunchItemRemove for use in objc.Send[T] calls.
@@ -377,7 +377,7 @@ type EsEventFileProviderMaterialize struct {
 	Instigator       *EsProcess // The process that instigated the event.
 	Source           *EsFile    // The source file.
 	Target           *EsFile    // The target fle.
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 	Reserved         [32]uint8 // An unused field reserved for future use.
 
 }
@@ -754,7 +754,7 @@ type EsEventOdAttributeSet struct {
 	Attribute_values      *EsStringToken
 	Node_name             EsStringToken
 	Db_path               EsStringToken
-	Instigator_token      [32]byte
+	Instigator_token      struct{ Val [8]uint32 }
 }
 
 // Es_event_od_attribute_set_t is a type alias for EsEventOdAttributeSet for use in objc.Send[T] calls.
@@ -773,7 +773,7 @@ type EsEventOdAttributeValueAdd struct {
 	Attribute_value  EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_attribute_value_add_t is a type alias for EsEventOdAttributeValueAdd for use in objc.Send[T] calls.
@@ -792,7 +792,7 @@ type EsEventOdAttributeValueRemove struct {
 	Attribute_value  EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_attribute_value_remove_t is a type alias for EsEventOdAttributeValueRemove for use in objc.Send[T] calls.
@@ -808,7 +808,7 @@ type EsEventOdCreateGroup struct {
 	Group_name       EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_create_group_t is a type alias for EsEventOdCreateGroup for use in objc.Send[T] calls.
@@ -824,7 +824,7 @@ type EsEventOdCreateUser struct {
 	User_name        EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_create_user_t is a type alias for EsEventOdCreateUser for use in objc.Send[T] calls.
@@ -840,7 +840,7 @@ type EsEventOdDeleteGroup struct {
 	Group_name       EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_delete_group_t is a type alias for EsEventOdDeleteGroup for use in objc.Send[T] calls.
@@ -856,7 +856,7 @@ type EsEventOdDeleteUser struct {
 	User_name        EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_delete_user_t is a type alias for EsEventOdDeleteUser for use in objc.Send[T] calls.
@@ -872,7 +872,7 @@ type EsEventOdDisableUser struct {
 	User_name        EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_disable_user_t is a type alias for EsEventOdDisableUser for use in objc.Send[T] calls.
@@ -888,7 +888,7 @@ type EsEventOdEnableUser struct {
 	User_name        EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_enable_user_t is a type alias for EsEventOdEnableUser for use in objc.Send[T] calls.
@@ -905,7 +905,7 @@ type EsEventOdGroupAdd struct {
 	Member           *EsOdMemberID
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_group_add_t is a type alias for EsEventOdGroupAdd for use in objc.Send[T] calls.
@@ -922,7 +922,7 @@ type EsEventOdGroupRemove struct {
 	Member           *EsOdMemberID
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_group_remove_t is a type alias for EsEventOdGroupRemove for use in objc.Send[T] calls.
@@ -939,7 +939,7 @@ type EsEventOdGroupSet struct {
 	Members          *EsOdMemberIDArray
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_group_set_t is a type alias for EsEventOdGroupSet for use in objc.Send[T] calls.
@@ -956,7 +956,7 @@ type EsEventOdModifyPassword struct {
 	Account_name     EsStringToken
 	Node_name        EsStringToken
 	Db_path          EsStringToken
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_od_modify_password_t is a type alias for EsEventOdModifyPassword for use in objc.Send[T] calls.
@@ -1044,7 +1044,7 @@ type EsEventProfileAdd struct {
 	Instigator       *EsProcess
 	Is_update        bool
 	Profile          *EsProfile
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_profile_add_t is a type alias for EsEventProfileAdd for use in objc.Send[T] calls.
@@ -1057,7 +1057,7 @@ type Es_event_profile_add_t = EsEventProfileAdd
 type EsEventProfileRemove struct {
 	Instigator       *EsProcess
 	Profile          *EsProfile
-	Instigator_token [32]byte
+	Instigator_token struct{ Val [8]uint32 }
 }
 
 // Es_event_profile_remove_t is a type alias for EsEventProfileRemove for use in objc.Send[T] calls.
@@ -1462,9 +1462,9 @@ type EsEventTccModify struct {
 	Identity          EsStringToken
 	Identity_type     EsTccIdentityType // es_tcc_identity_type_t
 	Update_type       EsTccEventType
-	Instigator_token  [32]byte
+	Instigator_token  struct{ Val [8]uint32 }
 	Instigator        *EsProcess
-	Responsible_token *[32]byte
+	Responsible_token *struct{ Val [8]uint32 }
 	Responsible       *EsProcess
 	Right             EsTccAuthorizationRight  // ess_tcc_authorization_right_t
 	Reason            EsTccAuthorizationReason // ess_tcc_authorization_reason_t
@@ -1613,7 +1613,7 @@ type EsEventXpMalwareRemediated struct {
 	Success                        bool
 	Result_description             EsStringToken
 	Remediated_path                EsStringToken
-	Remediated_process_audit_token *[32]byte
+	Remediated_process_audit_token *struct{ Val [8]uint32 }
 }
 
 // Es_event_xp_malware_remediated_t is a type alias for EsEventXpMalwareRemediated for use in objc.Send[T] calls.
@@ -2261,6 +2261,18 @@ func (u *EsEvents) Tcc_modify() **EsEventTccModify {
 	return (**EsEventTccModify)(unsafe.Pointer(u))
 }
 
+// Bootstrap_check_in returns the union interpreted as *unsafe.Pointer.
+// The returned pointer aliases the receiver's memory.
+func (u *EsEvents) Bootstrap_check_in() *unsafe.Pointer {
+	return (*unsafe.Pointer)(unsafe.Pointer(u))
+}
+
+// Bootstrap_look_up returns the union interpreted as *unsafe.Pointer.
+// The returned pointer aliases the receiver's memory.
+func (u *EsEvents) Bootstrap_look_up() *unsafe.Pointer {
+	return (*unsafe.Pointer)(unsafe.Pointer(u))
+}
+
 // Es_events_t is a type alias for EsEvents for use in objc.Send[T] calls.
 type Es_events_t = EsEvents
 
@@ -2348,9 +2360,9 @@ type Es_muted_paths_t = EsMutedPaths
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/EndpointSecurity/es_muted_process_t
 type EsMutedProcess struct {
-	Audit_token [32]byte     // The audit token associated with a muted process.
-	Event_count uintptr      // The number of elements in the muted events array.
-	Events      *EsEventType // An array containing the muted event types.
+	Audit_token struct{ Val [8]uint32 } // The audit token associated with a muted process.
+	Event_count uintptr                 // The number of elements in the muted events array.
+	Events      *EsEventType            // An array containing the muted event types.
 
 }
 
@@ -2400,24 +2412,25 @@ type Es_od_member_id_t = EsOdMemberID
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/EndpointSecurity/es_process_t
 type EsProcess struct {
-	Audit_token             [32]byte               // A token for use with Basic Security Module auditing functions.
-	Ppid                    int32                  // The parent process identifier.
-	Original_ppid           int32                  // The original parent process ID.
-	Group_id                int32                  // The process group identifier.
-	Session_id              int32                  // The identifier of the session that contains the process group.
-	Codesigning_flags       uint32                 // The flags used to sign the process.
-	Is_platform_binary      bool                   // A Boolean value that indicates whether the process is a platform binary.
-	Is_es_client            bool                   // A Boolean value that indicates whether the process connects to the Endpoint Security subsystem.
-	Cdhash                  [20]uint8              // The code directory hash value.
-	Signing_id              EsStringToken          // The identifier used to sign the process.
-	Team_id                 EsStringToken          // The team identifier used to sign the process.
-	Executable              *EsFile                // The file containing the executed process.
-	Tty                     *EsFile                // The TTY associated with the process sending the message.
-	Start_time              kernel.Timeval         // The time the process started.
-	Responsible_audit_token [32]byte               // The audit token of the process responsible for this process.
-	Parent_audit_token      [32]byte               // The audit token of the parent process.
-	Cs_validation_category  EsCsValidationCategory // es_cs_validation_category
-
+	Audit_token             struct{ Val [8]uint32 } // A token for use with Basic Security Module auditing functions.
+	Ppid                    int32                   // The parent process identifier.
+	Original_ppid           int32                   // The original parent process ID.
+	Group_id                int32                   // The process group identifier.
+	Session_id              int32                   // The identifier of the session that contains the process group.
+	Codesigning_flags       uint32                  // The flags used to sign the process.
+	Is_platform_binary      bool                    // A Boolean value that indicates whether the process is a platform binary.
+	Is_es_client            bool                    // A Boolean value that indicates whether the process connects to the Endpoint Security subsystem.
+	Cdhash                  [20]uint8               // The code directory hash value.
+	Signing_id              EsStringToken           // The identifier used to sign the process.
+	Team_id                 EsStringToken           // The team identifier used to sign the process.
+	Executable              *EsFile                 // The file containing the executed process.
+	Tty                     *EsFile                 // The TTY associated with the process sending the message.
+	Start_time              kernel.Timeval          // The time the process started.
+	Responsible_audit_token struct{ Val [8]uint32 } // The audit token of the process responsible for this process.
+	Parent_audit_token      struct{ Val [8]uint32 } // The audit token of the parent process.
+	Cs_validation_category  EsCsValidationCategory  // es_cs_validation_category
+	Reserved                [16]uint8
+	Cdhash_full             EsToken
 }
 
 // Es_process_t is a type alias for EsProcess for use in objc.Send[T] calls.

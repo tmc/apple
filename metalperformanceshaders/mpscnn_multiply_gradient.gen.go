@@ -98,8 +98,12 @@ func NewMPSCNNMultiplyGradient() MPSCNNMultiplyGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNMultiplyGradient instead.
-var NewCNNMultiplyGradient = NewMPSCNNMultiplyGradient
+// Deprecated: Use [NewMPSCNNMultiplyGradient] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradient() MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNMultiplyGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiplyGradient {
@@ -108,8 +112,12 @@ func NewMPSCNNMultiplyGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNMult
 	return MPSCNNMultiplyGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNMultiplyGradientWithCoder instead.
-var NewCNNMultiplyGradientWithCoder = NewMPSCNNMultiplyGradientWithCoder
+// Deprecated: Use [NewMPSCNNMultiplyGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
 func NewMPSCNNMultiplyGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiplyGradient {
@@ -118,8 +126,12 @@ func NewMPSCNNMultiplyGradientWithCoderDevice(aDecoder foundation.INSCoder, devi
 	return MPSCNNMultiplyGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNMultiplyGradientWithCoderDevice instead.
-var NewCNNMultiplyGradientWithCoderDevice = NewMPSCNNMultiplyGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNMultiplyGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNMultiplyGradientWithDevice(device metal.MTLDevice) MPSCNNMultiplyGradient {
@@ -128,8 +140,12 @@ func NewMPSCNNMultiplyGradientWithDevice(device metal.MTLDevice) MPSCNNMultiplyG
 	return MPSCNNMultiplyGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNMultiplyGradientWithDevice instead.
-var NewCNNMultiplyGradientWithDevice = NewMPSCNNMultiplyGradientWithDevice
+// Deprecated: Use [NewMPSCNNMultiplyGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradientWithDevice(device metal.MTLDevice) MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiplyGradient/init(device:isSecondarySourceFilter:)
 func NewMPSCNNMultiplyGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNMultiplyGradient {
@@ -138,8 +154,12 @@ func NewMPSCNNMultiplyGradientWithDeviceIsSecondarySourceFilter(device metal.MTL
 	return MPSCNNMultiplyGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNMultiplyGradientWithDeviceIsSecondarySourceFilter instead.
-var NewCNNMultiplyGradientWithDeviceIsSecondarySourceFilter = NewMPSCNNMultiplyGradientWithDeviceIsSecondarySourceFilter
+// Deprecated: Use [NewMPSCNNMultiplyGradientWithDeviceIsSecondarySourceFilter] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradientWithDeviceIsSecondarySourceFilter(device, isSecondarySourceFilter)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiplyGradient/init(device:isSecondarySourceFilter:)
 func (c MPSCNNMultiplyGradient) InitWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNMultiplyGradient {

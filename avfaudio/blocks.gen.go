@@ -204,7 +204,17 @@ func NewAVAudioSequencerUserCallbackBlock(handler AVAudioSequencerUserCallback) 
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive AVMusicTrack, extra0 foundation.NSData, extra1 float64) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1 float64) {
+		var primitive AVMusicTrack
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = AVMusicTrackFromID(primitiveID)
+		}
+		var extra0 foundation.NSData
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSDataFromID(extra0ID)
+		}
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -411,7 +421,12 @@ func NewAVSpeechSynthesizerBufferCallbackBlock(handler AVSpeechSynthesizerBuffer
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal AVAudioBuffer) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal AVAudioBuffer
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = AVAudioBufferFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }

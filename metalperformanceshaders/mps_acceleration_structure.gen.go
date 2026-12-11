@@ -112,8 +112,12 @@ func NewMPSAccelerationStructure() MPSAccelerationStructure {
 	return rv
 }
 
-// Deprecated: use NewMPSAccelerationStructure instead.
-var NewAccelerationStructure = NewMPSAccelerationStructure
+// Deprecated: Use [NewMPSAccelerationStructure] instead.
+//
+//go:fix inline
+func NewAccelerationStructure() MPSAccelerationStructure {
+	return NewMPSAccelerationStructure()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSAccelerationStructureWithCoder(aDecoder foundation.INSCoder) MPSAccelerationStructure {
@@ -122,8 +126,12 @@ func NewMPSAccelerationStructureWithCoder(aDecoder foundation.INSCoder) MPSAccel
 	return MPSAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSAccelerationStructureWithCoder instead.
-var NewAccelerationStructureWithCoder = NewMPSAccelerationStructureWithCoder
+// Deprecated: Use [NewMPSAccelerationStructureWithCoder] instead.
+//
+//go:fix inline
+func NewAccelerationStructureWithCoder(aDecoder foundation.INSCoder) MPSAccelerationStructure {
+	return NewMPSAccelerationStructureWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(coder:device:)
 func NewMPSAccelerationStructureWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSAccelerationStructure {
@@ -132,8 +140,12 @@ func NewMPSAccelerationStructureWithCoderDevice(aDecoder foundation.INSCoder, de
 	return MPSAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSAccelerationStructureWithCoderDevice instead.
-var NewAccelerationStructureWithCoderDevice = NewMPSAccelerationStructureWithCoderDevice
+// Deprecated: Use [NewMPSAccelerationStructureWithCoderDevice] instead.
+//
+//go:fix inline
+func NewAccelerationStructureWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSAccelerationStructure {
+	return NewMPSAccelerationStructureWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(coder:group:)
 func NewMPSAccelerationStructureWithCoderGroup(aDecoder foundation.INSCoder, group IMPSAccelerationStructureGroup) MPSAccelerationStructure {
@@ -142,8 +154,12 @@ func NewMPSAccelerationStructureWithCoderGroup(aDecoder foundation.INSCoder, gro
 	return MPSAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSAccelerationStructureWithCoderGroup instead.
-var NewAccelerationStructureWithCoderGroup = NewMPSAccelerationStructureWithCoderGroup
+// Deprecated: Use [NewMPSAccelerationStructureWithCoderGroup] instead.
+//
+//go:fix inline
+func NewAccelerationStructureWithCoderGroup(aDecoder foundation.INSCoder, group IMPSAccelerationStructureGroup) MPSAccelerationStructure {
+	return NewMPSAccelerationStructureWithCoderGroup(aDecoder, group)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(device:)
 func NewMPSAccelerationStructureWithDevice(device metal.MTLDevice) MPSAccelerationStructure {
@@ -152,8 +168,12 @@ func NewMPSAccelerationStructureWithDevice(device metal.MTLDevice) MPSAccelerati
 	return MPSAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSAccelerationStructureWithDevice instead.
-var NewAccelerationStructureWithDevice = NewMPSAccelerationStructureWithDevice
+// Deprecated: Use [NewMPSAccelerationStructureWithDevice] instead.
+//
+//go:fix inline
+func NewAccelerationStructureWithDevice(device metal.MTLDevice) MPSAccelerationStructure {
+	return NewMPSAccelerationStructureWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/init(group:)
 func NewMPSAccelerationStructureWithGroup(group IMPSAccelerationStructureGroup) MPSAccelerationStructure {
@@ -162,8 +182,12 @@ func NewMPSAccelerationStructureWithGroup(group IMPSAccelerationStructureGroup) 
 	return MPSAccelerationStructureFromID(rv)
 }
 
-// Deprecated: use NewMPSAccelerationStructureWithGroup instead.
-var NewAccelerationStructureWithGroup = NewMPSAccelerationStructureWithGroup
+// Deprecated: Use [NewMPSAccelerationStructureWithGroup] instead.
+//
+//go:fix inline
+func NewAccelerationStructureWithGroup(group IMPSAccelerationStructureGroup) MPSAccelerationStructure {
+	return NewMPSAccelerationStructureWithGroup(group)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructure/boundingBox
 func (a MPSAccelerationStructure) BoundingBox() MPSAxisAlignedBoundingBox {

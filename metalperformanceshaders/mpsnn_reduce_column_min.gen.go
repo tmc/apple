@@ -88,8 +88,12 @@ func NewMPSNNReduceColumnMin() MPSNNReduceColumnMin {
 	return rv
 }
 
-// Deprecated: use NewMPSNNReduceColumnMin instead.
-var NewReduceColumnMin = NewMPSNNReduceColumnMin
+// Deprecated: Use [NewMPSNNReduceColumnMin] instead.
+//
+//go:fix inline
+func NewReduceColumnMin() MPSNNReduceColumnMin {
+	return NewMPSNNReduceColumnMin()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMin {
@@ -98,8 +102,12 @@ func NewMPSNNReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceC
 	return MPSNNReduceColumnMinFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceColumnMinWithCoder instead.
-var NewReduceColumnMinWithCoder = NewMPSNNReduceColumnMinWithCoder
+// Deprecated: Use [NewMPSNNReduceColumnMinWithCoder] instead.
+//
+//go:fix inline
+func NewReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMin {
+	return NewMPSNNReduceColumnMinWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMin/init(coder:device:)
 func NewMPSNNReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMin {
@@ -108,8 +116,12 @@ func NewMPSNNReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSNNReduceColumnMinFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceColumnMinWithCoderDevice instead.
-var NewReduceColumnMinWithCoderDevice = NewMPSNNReduceColumnMinWithCoderDevice
+// Deprecated: Use [NewMPSNNReduceColumnMinWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMin {
+	return NewMPSNNReduceColumnMinWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMin/init(device:)
 func NewMPSNNReduceColumnMinWithDevice(device metal.MTLDevice) MPSNNReduceColumnMin {
@@ -118,5 +130,9 @@ func NewMPSNNReduceColumnMinWithDevice(device metal.MTLDevice) MPSNNReduceColumn
 	return MPSNNReduceColumnMinFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceColumnMinWithDevice instead.
-var NewReduceColumnMinWithDevice = NewMPSNNReduceColumnMinWithDevice
+// Deprecated: Use [NewMPSNNReduceColumnMinWithDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMinWithDevice(device metal.MTLDevice) MPSNNReduceColumnMin {
+	return NewMPSNNReduceColumnMinWithDevice(device)
+}

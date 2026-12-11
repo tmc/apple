@@ -102,8 +102,12 @@ func NewMPSCNNNeuronNode() MPSCNNNeuronNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuronNode instead.
-var NewCNNNeuronNode = NewMPSCNNNeuronNode
+// Deprecated: Use [NewMPSCNNNeuronNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronNode() MPSCNNNeuronNode {
+	return NewMPSCNNNeuronNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
 func NewMPSCNNNeuronNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronNode {
@@ -111,8 +115,12 @@ func NewMPSCNNNeuronNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descrip
 	return MPSCNNNeuronNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronNodeWithSourceDescriptor instead.
-var NewCNNNeuronNodeWithSourceDescriptor = NewMPSCNNNeuronNodeWithSourceDescriptor
+// Deprecated: Use [NewMPSCNNNeuronNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronNode {
+	return NewMPSCNNNeuronNodeWithSourceDescriptor(sourceNode, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/a
 func (c MPSCNNNeuronNode) A() float32 {

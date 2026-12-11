@@ -154,8 +154,12 @@ func NewVNDetectRectanglesRequest() VNDetectRectanglesRequest {
 	return rv
 }
 
-// Deprecated: use NewVNDetectRectanglesRequest instead.
-var NewDetectRectanglesRequest = NewVNDetectRectanglesRequest
+// Deprecated: Use [NewVNDetectRectanglesRequest] instead.
+//
+//go:fix inline
+func NewDetectRectanglesRequest() VNDetectRectanglesRequest {
+	return NewVNDetectRectanglesRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -176,8 +180,12 @@ func NewVNDetectRectanglesRequestWithCompletionHandler(completionHandler VNReque
 	return VNDetectRectanglesRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectRectanglesRequestWithCompletionHandler instead.
-var NewDetectRectanglesRequestWithCompletionHandler = NewVNDetectRectanglesRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectRectanglesRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectRectanglesRequest {
+	return NewVNDetectRectanglesRequestWithCompletionHandler(completionHandler)
+}
 
 // A `float` specifying the minimum aspect ratio of the rectangle to detect,
 // defined as the shorter dimension over the longer dimension.

@@ -724,6 +724,19 @@ func (e KCMBlockBuffer) String() string {
 	}
 }
 
+// Error implements the error interface for [KCMBlockBuffer].
+func (e KCMBlockBuffer) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KCMBlockBufferNoErr], or e as a Go error otherwise.
+func (e KCMBlockBuffer) Err() error {
+	if e == KCMBlockBufferNoErr {
+		return nil
+	}
+	return e
+}
+
 type KCMBlockBufferCustomBlockSource uint32
 
 const (

@@ -86,8 +86,12 @@ func NewVNGenerateForegroundInstanceMaskRequest() VNGenerateForegroundInstanceMa
 	return rv
 }
 
-// Deprecated: use NewVNGenerateForegroundInstanceMaskRequest instead.
-var NewGenerateForegroundInstanceMaskRequest = NewVNGenerateForegroundInstanceMaskRequest
+// Deprecated: Use [NewVNGenerateForegroundInstanceMaskRequest] instead.
+//
+//go:fix inline
+func NewGenerateForegroundInstanceMaskRequest() VNGenerateForegroundInstanceMaskRequest {
+	return NewVNGenerateForegroundInstanceMaskRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -108,5 +112,9 @@ func NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler(completionH
 	return VNGenerateForegroundInstanceMaskRequestFromID(rv)
 }
 
-// Deprecated: use NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler instead.
-var NewGenerateForegroundInstanceMaskRequestWithCompletionHandler = NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler
+// Deprecated: Use [NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewGenerateForegroundInstanceMaskRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateForegroundInstanceMaskRequest {
+	return NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler(completionHandler)
+}

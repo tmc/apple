@@ -99,8 +99,12 @@ func NewMPSImageLanczosScale() MPSImageLanczosScale {
 	return rv
 }
 
-// Deprecated: use NewMPSImageLanczosScale instead.
-var NewImageLanczosScale = NewMPSImageLanczosScale
+// Deprecated: Use [NewMPSImageLanczosScale] instead.
+//
+//go:fix inline
+func NewImageLanczosScale() MPSImageLanczosScale {
+	return NewMPSImageLanczosScale()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageLanczosScaleWithCoder(aDecoder foundation.INSCoder) MPSImageLanczosScale {
@@ -109,8 +113,12 @@ func NewMPSImageLanczosScaleWithCoder(aDecoder foundation.INSCoder) MPSImageLanc
 	return MPSImageLanczosScaleFromID(rv)
 }
 
-// Deprecated: use NewMPSImageLanczosScaleWithCoder instead.
-var NewImageLanczosScaleWithCoder = NewMPSImageLanczosScaleWithCoder
+// Deprecated: Use [NewMPSImageLanczosScaleWithCoder] instead.
+//
+//go:fix inline
+func NewImageLanczosScaleWithCoder(aDecoder foundation.INSCoder) MPSImageLanczosScale {
+	return NewMPSImageLanczosScaleWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageLanczosScale/init(coder:device:)
 func NewMPSImageLanczosScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLanczosScale {
@@ -119,8 +127,12 @@ func NewMPSImageLanczosScaleWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSImageLanczosScaleFromID(rv)
 }
 
-// Deprecated: use NewMPSImageLanczosScaleWithCoderDevice instead.
-var NewImageLanczosScaleWithCoderDevice = NewMPSImageLanczosScaleWithCoderDevice
+// Deprecated: Use [NewMPSImageLanczosScaleWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageLanczosScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLanczosScale {
+	return NewMPSImageLanczosScaleWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageLanczosScale/init(device:)
 func NewMPSImageLanczosScaleWithDevice(device metal.MTLDevice) MPSImageLanczosScale {
@@ -129,5 +141,9 @@ func NewMPSImageLanczosScaleWithDevice(device metal.MTLDevice) MPSImageLanczosSc
 	return MPSImageLanczosScaleFromID(rv)
 }
 
-// Deprecated: use NewMPSImageLanczosScaleWithDevice instead.
-var NewImageLanczosScaleWithDevice = NewMPSImageLanczosScaleWithDevice
+// Deprecated: Use [NewMPSImageLanczosScaleWithDevice] instead.
+//
+//go:fix inline
+func NewImageLanczosScaleWithDevice(device metal.MTLDevice) MPSImageLanczosScale {
+	return NewMPSImageLanczosScaleWithDevice(device)
+}

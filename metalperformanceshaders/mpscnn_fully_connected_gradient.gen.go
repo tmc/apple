@@ -86,8 +86,12 @@ func NewMPSCNNFullyConnectedGradient() MPSCNNFullyConnectedGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNFullyConnectedGradient instead.
-var NewCNNFullyConnectedGradient = NewMPSCNNFullyConnectedGradient
+// Deprecated: Use [NewMPSCNNFullyConnectedGradient] instead.
+//
+//go:fix inline
+func NewCNNFullyConnectedGradient() MPSCNNFullyConnectedGradient {
+	return NewMPSCNNFullyConnectedGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNFullyConnectedGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNFullyConnectedGradient {
@@ -96,8 +100,12 @@ func NewMPSCNNFullyConnectedGradientWithCoder(aDecoder foundation.INSCoder) MPSC
 	return MPSCNNFullyConnectedGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNFullyConnectedGradientWithCoder instead.
-var NewCNNFullyConnectedGradientWithCoder = NewMPSCNNFullyConnectedGradientWithCoder
+// Deprecated: Use [NewMPSCNNFullyConnectedGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNFullyConnectedGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNFullyConnectedGradient {
+	return NewMPSCNNFullyConnectedGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNFullyConnectedGradient/init(coder:device:)
 func NewMPSCNNFullyConnectedGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNFullyConnectedGradient {
@@ -106,8 +114,12 @@ func NewMPSCNNFullyConnectedGradientWithCoderDevice(aDecoder foundation.INSCoder
 	return MPSCNNFullyConnectedGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNFullyConnectedGradientWithCoderDevice instead.
-var NewCNNFullyConnectedGradientWithCoderDevice = NewMPSCNNFullyConnectedGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNFullyConnectedGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNFullyConnectedGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNFullyConnectedGradient {
+	return NewMPSCNNFullyConnectedGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSCNNFullyConnectedGradient {
@@ -116,8 +128,12 @@ func NewMPSCNNFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSCNNFul
 	return MPSCNNFullyConnectedGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNFullyConnectedGradientWithDevice instead.
-var NewCNNFullyConnectedGradientWithDevice = NewMPSCNNFullyConnectedGradientWithDevice
+// Deprecated: Use [NewMPSCNNFullyConnectedGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSCNNFullyConnectedGradient {
+	return NewMPSCNNFullyConnectedGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNFullyConnectedGradient/init(device:weights:)
 func NewMPSCNNFullyConnectedGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNFullyConnectedGradient {
@@ -126,5 +142,9 @@ func NewMPSCNNFullyConnectedGradientWithDeviceWeights(device metal.MTLDevice, we
 	return MPSCNNFullyConnectedGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNFullyConnectedGradientWithDeviceWeights instead.
-var NewCNNFullyConnectedGradientWithDeviceWeights = NewMPSCNNFullyConnectedGradientWithDeviceWeights
+// Deprecated: Use [NewMPSCNNFullyConnectedGradientWithDeviceWeights] instead.
+//
+//go:fix inline
+func NewCNNFullyConnectedGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNFullyConnectedGradient {
+	return NewMPSCNNFullyConnectedGradientWithDeviceWeights(device, weights)
+}

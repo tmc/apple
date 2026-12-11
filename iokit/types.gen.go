@@ -3,6 +3,7 @@
 package iokit
 
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/tmc/apple/kernel"
@@ -99,7 +100,7 @@ type IORPCMessageErrorReturnContent struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/iokit/iorpcmessagemach
 type IORPCMessageMach struct {
-	Msgh      unsafe.Pointer
+	Msgh      kernel.MachMsgHeader
 	Msgh_body kernel.Mach_msg_body_t
 }
 
@@ -108,8 +109,39 @@ type IORPCMessageMach struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/iokit/ioserviceinterestcontent
 type IOServiceInterestContent struct {
-	MessageType     uint32
-	MessageArgument [1]unsafe.Pointer
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [12]byte
+}
+
+// MessageType returns the MessageType field from the record's packed storage.
+func (s *IOServiceInterestContent) MessageType() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetMessageType updates the MessageType field in the record's packed storage.
+func (s *IOServiceInterestContent) SetMessageType(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// MessageArgument returns the MessageArgument field from the record's packed storage.
+func (s *IOServiceInterestContent) MessageArgument() [1]unsafe.Pointer {
+	return *(*[1]unsafe.Pointer)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetMessageArgument updates the MessageArgument field in the record's packed storage.
+func (s *IOServiceInterestContent) SetMessageArgument(v [1]unsafe.Pointer) {
+	*(*[1]unsafe.Pointer)(unsafe.Pointer(&s.storage[4])) = v
 }
 
 // IOStreamBufferQueue

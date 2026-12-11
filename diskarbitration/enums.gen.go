@@ -161,3 +161,16 @@ func (e KDAReturn) String() string {
 		return fmt.Sprintf("KDAReturn(%d)", e)
 	}
 }
+
+// Error implements the error interface for [KDAReturn].
+func (e KDAReturn) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KDAReturnSuccess], or e as a Go error otherwise.
+func (e KDAReturn) Err() error {
+	if e == KDAReturnSuccess {
+		return nil
+	}
+	return e
+}

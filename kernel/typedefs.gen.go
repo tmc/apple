@@ -1456,10 +1456,18 @@ type CDTrackInfo [36]byte
 type CDTrackInfoAddressType = byte
 
 // See: https://developer.apple.com/documentation/kernel/complex
-type COMPLEX = unsafe.Pointer
+// COMPLEX is opaque storage with the size and alignment C gives COMPLEX:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type COMPLEX [2]uint32
 
 // See: https://developer.apple.com/documentation/kernel/complex_split
-type COMPLEX_SPLIT = unsafe.Pointer
+// COMPLEX_SPLIT is opaque storage with the size and alignment C gives COMPLEX_SPLIT:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type COMPLEX_SPLIT [2]uint64
 
 // See: https://developer.apple.com/documentation/kernel/csrnodeuniqueid
 type CSRNodeUniqueID = uint64
@@ -1639,10 +1647,18 @@ type DCLUpdateDCLListPtr = *DCLUpdateDCLList
 type DDMap [8]byte
 
 // See: https://developer.apple.com/documentation/kernel/double_complex
-type DOUBLE_COMPLEX = unsafe.Pointer
+// DOUBLE_COMPLEX is opaque storage with the size and alignment C gives DOUBLE_COMPLEX:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type DOUBLE_COMPLEX [2]uint64
 
 // See: https://developer.apple.com/documentation/kernel/double_complex_split
-type DOUBLE_COMPLEX_SPLIT = unsafe.Pointer
+// DOUBLE_COMPLEX_SPLIT is opaque storage with the size and alignment C gives DOUBLE_COMPLEX_SPLIT:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type DOUBLE_COMPLEX_SPLIT [2]uint64
 
 // See: https://developer.apple.com/documentation/kernel/dpme
 // DPME is opaque storage with the size and alignment C gives DPME:
@@ -1654,24 +1670,36 @@ type DPME [512]byte
 // DSPComplex is used to hold a complex value.
 //
 // See: https://developer.apple.com/documentation/kernel/dspcomplex
-// DSPComplex is an unresolved C aggregate typedef.
-type DSPComplex unsafe.Pointer
+// DSPComplex is opaque storage with the size and alignment C gives DSPComplex:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type DSPComplex [2]uint32
 
 // DSPDoubleComplex is used to hold a double-precision complex value.
 //
 // See: https://developer.apple.com/documentation/kernel/dspdoublecomplex
-// DSPDoubleComplex is an unresolved C aggregate typedef.
-type DSPDoubleComplex unsafe.Pointer
+// DSPDoubleComplex is opaque storage with the size and alignment C gives DSPDoubleComplex:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type DSPDoubleComplex [2]uint64
 
 // DSPDoubleSplitComplex is used to represent a double-precision complex number when the real and imaginary parts are stored in separate arrays.
 //
 // See: https://developer.apple.com/documentation/kernel/dspdoublesplitcomplex
-// DSPDoubleSplitComplex is an unresolved C aggregate typedef.
-type DSPDoubleSplitComplex unsafe.Pointer
+// DSPDoubleSplitComplex is opaque storage with the size and alignment C gives DSPDoubleSplitComplex:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type DSPDoubleSplitComplex [2]uint64
 
 // See: https://developer.apple.com/documentation/kernel/dspsplitcomplex
-// DSPSplitComplex is an unresolved C aggregate typedef.
-type DSPSplitComplex unsafe.Pointer
+// DSPSplitComplex is opaque storage with the size and alignment C gives DSPSplitComplex:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type DSPSplitComplex [2]uint64
 
 // See: https://developer.apple.com/documentation/kernel/dtentry
 type DTEntry = uintptr
@@ -2479,6 +2507,18 @@ type IOATARegPtr32 = *IOATAReg32
 // See: https://developer.apple.com/documentation/kernel/ioataregptr8
 type IOATARegPtr8 = *IOATAReg8
 
+// See: https://developer.apple.com/documentation/kernel/ioavccommandresponse
+type IOAVCCommandResponse = int
+
+// See: https://developer.apple.com/documentation/kernel/ioavcframefields
+type IOAVCFrameFields = int
+
+// See: https://developer.apple.com/documentation/kernel/ioavcopcodes
+type IOAVCOpcodes = int
+
+// See: https://developer.apple.com/documentation/kernel/ioavcunittypes
+type IOAVCUnitTypes = int
+
 // See: https://developer.apple.com/documentation/kernel/ioaccelbounds
 // IOAccelBounds is opaque storage with the size and alignment C gives IOAccelBounds:
 // 8 bytes. C declares a record here, not a handle, so a
@@ -2914,6 +2954,9 @@ type IOFWAVCPlugTypes = int
 // See: https://developer.apple.com/documentation/kernel/iofwavcsubunitplugmessages
 type IOFWAVCSubunitPlugMessages = int
 
+// See: https://developer.apple.com/documentation/kernel/iofwdclnotificationtype
+type IOFWDCLNotificationType = int
+
 // See: https://developer.apple.com/documentation/kernel/iofwduplicateguidrec
 // IOFWDuplicateGUIDRec is opaque storage with the size and alignment C gives IOFWDuplicateGUIDRec:
 // 24 bytes. C declares a record here, not a handle, so a
@@ -2921,8 +2964,17 @@ type IOFWAVCSubunitPlugMessages = int
 // 24 into.
 type IOFWDuplicateGUIDRec [3]uint64
 
+// See: https://developer.apple.com/documentation/kernel/iofwisochportoptions
+type IOFWIsochPortOptions = uint
+
+// See: https://developer.apple.com/documentation/kernel/iofwisochresourceflags
+type IOFWIsochResourceFlags = uint
+
 // See: https://developer.apple.com/documentation/kernel/iofwrequestrefcon
 type IOFWRequestRefCon = unsafe.Pointer
+
+// See: https://developer.apple.com/documentation/kernel/iofwspeed
+type IOFWSpeed = int
 
 // See: https://developer.apple.com/documentation/kernel/iofirewiresessionref
 type IOFireWireSessionRef uintptr
@@ -4336,6 +4388,9 @@ type NXEventSystemInfoType = *int32
 // 16 into.
 type NXKeyMapping [2]uint64
 
+// See: https://developer.apple.com/documentation/kernel/nxmousebutton
+type NXMouseButton = int
+
 // See: https://developer.apple.com/documentation/kernel/nxmousescaling
 // NXMouseScaling is opaque storage with the size and alignment C gives NXMouseScaling:
 // 84 bytes. C declares a record here, not a handle, so a
@@ -5151,6 +5206,11 @@ type USBDeviceInformationBits = int
 // See: https://developer.apple.com/documentation/kernel/usblowlatencybuffertype
 type USBLowLatencyBufferType = int
 
+// USBNotificationTypes is defines types of USB notifications.
+//
+// See: https://developer.apple.com/documentation/kernel/usbnotificationtypes
+type USBNotificationTypes = int
+
 // USBPhysicalAddress32 is a 32-bit USB physical address.
 //
 // See: https://developer.apple.com/documentation/kernel/usbphysicaladdress32
@@ -5160,6 +5220,11 @@ type USBPhysicalAddress32 = uint32
 //
 // See: https://developer.apple.com/documentation/kernel/usbpowerrequesttypes
 type USBPowerRequestTypes = int
+
+// USBReEnumerateOptions is options for reenumerating a device.
+//
+// See: https://developer.apple.com/documentation/kernel/usbreenumerateoptions
+type USBReEnumerateOptions = uint
 
 // USBStatus is the value of the USB device status.
 //
@@ -8082,6 +8147,9 @@ type Mach_thread_flavor_t = uint32
 // 8 into.
 type Mach_timebase_info_data_t [2]uint32
 
+// See: https://developer.apple.com/documentation/kernel/mach_timebase_info_t
+type Mach_timebase_info_t = uintptr
+
 // See: https://developer.apple.com/documentation/kernel/mach_timespec_t
 // Mach_timespec_t is opaque storage with the size and alignment C gives mach_timespec_t:
 // 8 bytes. C declares a record here, not a handle, so a
@@ -8917,6 +8985,9 @@ type Processor_basic_info_t = uintptr
 // 16 into.
 type Processor_cpu_load_info_data_t [4]uint32
 
+// See: https://developer.apple.com/documentation/kernel/processor_cpu_load_info_t
+type Processor_cpu_load_info_t = uintptr
+
 // See: https://developer.apple.com/documentation/kernel/processor_cpu_stat64_data_t
 // Processor_cpu_stat64_data_t is opaque storage with the size and alignment C gives processor_cpu_stat64_data_t:
 // 80 bytes. C declares a record here, not a handle, so a
@@ -9267,8 +9338,14 @@ type So_gen_t = uint64
 // See: https://developer.apple.com/documentation/kernel/sock_storage
 type Sock_storage = uint32
 
+// See: https://developer.apple.com/documentation/kernel/sockaddr_bptr_t
+type Sockaddr_bptr_t = uintptr
+
 // See: https://developer.apple.com/documentation/kernel/sockaddr_ptr_ref_t
 type Sockaddr_ptr_ref_t = uintptr
+
+// See: https://developer.apple.com/documentation/kernel/sockaddr_ptr_t
+type Sockaddr_ptr_t = uintptr
 
 // See: https://developer.apple.com/documentation/kernel/sockaddr_ref_ptr_t
 type Sockaddr_ref_ptr_t = uintptr
@@ -9280,8 +9357,14 @@ type Sockaddr_ref_ref_t = uintptr
 // Sockaddr_ref_t is an unresolved C aggregate typedef.
 type Sockaddr_ref_t unsafe.Pointer
 
+// See: https://developer.apple.com/documentation/kernel/sockaddr_storage_bptr_t
+type Sockaddr_storage_bptr_t = uintptr
+
 // See: https://developer.apple.com/documentation/kernel/sockaddr_storage_ptr_ref_t
 type Sockaddr_storage_ptr_ref_t = uintptr
+
+// See: https://developer.apple.com/documentation/kernel/sockaddr_storage_ptr_t
+type Sockaddr_storage_ptr_t = uintptr
 
 // See: https://developer.apple.com/documentation/kernel/sockaddr_storage_ref_ptr_t
 type Sockaddr_storage_ref_ptr_t = uintptr
@@ -10501,12 +10584,18 @@ type VDSP_biquadm_SetupD = uintptr
 // VDSP_int24 is a data structure that holds a 24-bit signed integer value.
 //
 // See: https://developer.apple.com/documentation/kernel/vdsp_int24
-// VDSP_int24 is an unresolved C aggregate typedef.
-type VDSP_int24 unsafe.Pointer
+// VDSP_int24 is opaque storage with the size and alignment C gives vDSP_int24:
+// 3 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 3 into.
+type VDSP_int24 [3]byte
 
 // See: https://developer.apple.com/documentation/kernel/vdsp_uint24
-// VDSP_uint24 is an unresolved C aggregate typedef.
-type VDSP_uint24 unsafe.Pointer
+// VDSP_uint24 is opaque storage with the size and alignment C gives vDSP_uint24:
+// 3 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 3 into.
+type VDSP_uint24 [3]byte
 
 // VDouble is a 128-bit vector packed with `double` values.
 //
@@ -10827,6 +10916,9 @@ type Vm_region_recurse_info_64_t = *int32
 // See: https://developer.apple.com/documentation/kernel/vm_region_recurse_info_t
 type Vm_region_recurse_info_t = *int32
 
+// See: https://developer.apple.com/documentation/kernel/vm_region_submap_info_64_t
+type Vm_region_submap_info_64_t = uintptr
+
 // See: https://developer.apple.com/documentation/kernel/vm_region_submap_info_data_64_t
 // Vm_region_submap_info_data_64_t is opaque storage with the size and alignment C gives vm_region_submap_info_data_64_t:
 // 84 bytes. C declares a record here, not a handle, so a
@@ -10843,6 +10935,9 @@ type Vm_region_submap_info_data_t [15]uint32
 
 // See: https://developer.apple.com/documentation/kernel/vm_region_submap_info_t
 type Vm_region_submap_info_t = uintptr
+
+// See: https://developer.apple.com/documentation/kernel/vm_region_submap_short_info_64_t
+type Vm_region_submap_short_info_64_t = uintptr
 
 // See: https://developer.apple.com/documentation/kernel/vm_region_submap_short_info_data_64_t
 // Vm_region_submap_short_info_data_64_t is opaque storage with the size and alignment C gives vm_region_submap_short_info_data_64_t:
@@ -12880,6 +12975,9 @@ type MachThreadFlavor = Mach_thread_flavor_t
 // MachTimebaseInfoData is a Go-name alias for Mach_timebase_info_data_t.
 type MachTimebaseInfoData = Mach_timebase_info_data_t
 
+// MachTimebaseInfo is a Go-name alias for Mach_timebase_info_t.
+type MachTimebaseInfo = Mach_timebase_info_t
+
 // MachTimespec is a Go-name alias for Mach_timespec_t.
 type MachTimespec = Mach_timespec_t
 
@@ -13504,6 +13602,9 @@ type ProcessorBasicInfo = Processor_basic_info_t
 // ProcessorCPULoadInfoData is a Go-name alias for Processor_cpu_load_info_data_t.
 type ProcessorCPULoadInfoData = Processor_cpu_load_info_data_t
 
+// ProcessorCPULoadInfo is a Go-name alias for Processor_cpu_load_info_t.
+type ProcessorCPULoadInfo = Processor_cpu_load_info_t
+
 // ProcessorCPUStat64Data is a Go-name alias for Processor_cpu_stat64_data_t.
 type ProcessorCPUStat64Data = Processor_cpu_stat64_data_t
 
@@ -13774,8 +13875,14 @@ type SoGen = So_gen_t
 // SockStorage is a Go-name alias for Sock_storage.
 type SockStorage = Sock_storage
 
+// SockaddrBptr is a Go-name alias for Sockaddr_bptr_t.
+type SockaddrBptr = Sockaddr_bptr_t
+
 // SockaddrPtrRef is a Go-name alias for Sockaddr_ptr_ref_t.
 type SockaddrPtrRef = Sockaddr_ptr_ref_t
+
+// SockaddrPtr is a Go-name alias for Sockaddr_ptr_t.
+type SockaddrPtr = Sockaddr_ptr_t
 
 // SockaddrRefPtr is a Go-name alias for Sockaddr_ref_ptr_t.
 type SockaddrRefPtr = Sockaddr_ref_ptr_t
@@ -13786,8 +13893,14 @@ type SockaddrRefRef = Sockaddr_ref_ref_t
 // SockaddrRef is a Go-name alias for Sockaddr_ref_t.
 type SockaddrRef = Sockaddr_ref_t
 
+// SockaddrStorageBptr is a Go-name alias for Sockaddr_storage_bptr_t.
+type SockaddrStorageBptr = Sockaddr_storage_bptr_t
+
 // SockaddrStoragePtrRef is a Go-name alias for Sockaddr_storage_ptr_ref_t.
 type SockaddrStoragePtrRef = Sockaddr_storage_ptr_ref_t
+
+// SockaddrStoragePtr is a Go-name alias for Sockaddr_storage_ptr_t.
+type SockaddrStoragePtr = Sockaddr_storage_ptr_t
 
 // SockaddrStorageRefPtr is a Go-name alias for Sockaddr_storage_ref_ptr_t.
 type SockaddrStorageRefPtr = Sockaddr_storage_ref_ptr_t
@@ -14878,6 +14991,9 @@ type VmRegionRecurseInfo64 = Vm_region_recurse_info_64_t
 // VmRegionRecurseInfo is a Go-name alias for Vm_region_recurse_info_t.
 type VmRegionRecurseInfo = Vm_region_recurse_info_t
 
+// VmRegionSubmapInfo64 is a Go-name alias for Vm_region_submap_info_64_t.
+type VmRegionSubmapInfo64 = Vm_region_submap_info_64_t
+
 // VmRegionSubmapInfoData64 is a Go-name alias for Vm_region_submap_info_data_64_t.
 type VmRegionSubmapInfoData64 = Vm_region_submap_info_data_64_t
 
@@ -14886,6 +15002,9 @@ type VmRegionSubmapInfoData = Vm_region_submap_info_data_t
 
 // VmRegionSubmapInfo is a Go-name alias for Vm_region_submap_info_t.
 type VmRegionSubmapInfo = Vm_region_submap_info_t
+
+// VmRegionSubmapShortInfo64 is a Go-name alias for Vm_region_submap_short_info_64_t.
+type VmRegionSubmapShortInfo64 = Vm_region_submap_short_info_64_t
 
 // VmRegionSubmapShortInfoData64 is a Go-name alias for Vm_region_submap_short_info_data_64_t.
 type VmRegionSubmapShortInfoData64 = Vm_region_submap_short_info_data_64_t

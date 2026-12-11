@@ -74,7 +74,7 @@ func TestHVVCPUConfigGetCCSIDR(t *testing.T) {
 	defer hypervisor.OSRelease(cfg)
 
 	var values [8]uint64
-	ret := hypervisor.HVVCPUConfigGetCcsidrEl1SysRegValues(cfg, hypervisor.HVCacheTypeData, &values[0])
+	ret := hypervisor.HVVCPUConfigGetCcsidrEl1SysRegValues(cfg, hypervisor.HVCacheTypeData, &values)
 	if ret != hypervisor.HVSuccess {
 		t.Fatalf("HVVCPUConfigGetCcsidrEl1SysRegValues(Data) = %v, want HVSuccess", ret)
 	}

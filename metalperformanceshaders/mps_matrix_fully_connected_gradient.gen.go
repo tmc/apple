@@ -134,8 +134,12 @@ func NewMPSMatrixFullyConnectedGradient() MPSMatrixFullyConnectedGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixFullyConnectedGradient instead.
-var NewMatrixFullyConnectedGradient = NewMPSMatrixFullyConnectedGradient
+// Deprecated: Use [NewMPSMatrixFullyConnectedGradient] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedGradient() MPSMatrixFullyConnectedGradient {
+	return NewMPSMatrixFullyConnectedGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixFullyConnectedGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnectedGradient {
@@ -144,8 +148,12 @@ func NewMPSMatrixFullyConnectedGradientWithCoder(aDecoder foundation.INSCoder) M
 	return MPSMatrixFullyConnectedGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixFullyConnectedGradientWithCoder instead.
-var NewMatrixFullyConnectedGradientWithCoder = NewMPSMatrixFullyConnectedGradientWithCoder
+// Deprecated: Use [NewMPSMatrixFullyConnectedGradientWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnectedGradient {
+	return NewMPSMatrixFullyConnectedGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnectedGradient/init(coder:device:)
 func NewMPSMatrixFullyConnectedGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
@@ -154,8 +162,12 @@ func NewMPSMatrixFullyConnectedGradientWithCoderDevice(aDecoder foundation.INSCo
 	return MPSMatrixFullyConnectedGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixFullyConnectedGradientWithCoderDevice instead.
-var NewMatrixFullyConnectedGradientWithCoderDevice = NewMPSMatrixFullyConnectedGradientWithCoderDevice
+// Deprecated: Use [NewMPSMatrixFullyConnectedGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
+	return NewMPSMatrixFullyConnectedGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnectedGradient/init(device:)
 func NewMPSMatrixFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
@@ -164,8 +176,12 @@ func NewMPSMatrixFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSMat
 	return MPSMatrixFullyConnectedGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixFullyConnectedGradientWithDevice instead.
-var NewMatrixFullyConnectedGradientWithDevice = NewMPSMatrixFullyConnectedGradientWithDevice
+// Deprecated: Use [NewMPSMatrixFullyConnectedGradientWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
+	return NewMPSMatrixFullyConnectedGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnectedGradient/encodeForData(to:gradientMatrix:weightMatrix:resultGradientForDataMatrix:)
 func (m MPSMatrixFullyConnectedGradient) EncodeGradientForDataToCommandBufferGradientMatrixWeightMatrixResultGradientForDataMatrix(commandBuffer metal.MTLCommandBuffer, gradientMatrix IMPSMatrix, weightMatrix IMPSMatrix, resultGradientForDataMatrix IMPSMatrix) {

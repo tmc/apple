@@ -149,8 +149,12 @@ func NewMPSImageGuidedFilter() MPSImageGuidedFilter {
 	return rv
 }
 
-// Deprecated: use NewMPSImageGuidedFilter instead.
-var NewImageGuidedFilter = NewMPSImageGuidedFilter
+// Deprecated: Use [NewMPSImageGuidedFilter] instead.
+//
+//go:fix inline
+func NewImageGuidedFilter() MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilter()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageGuidedFilterWithCoder(aDecoder foundation.INSCoder) MPSImageGuidedFilter {
@@ -159,8 +163,12 @@ func NewMPSImageGuidedFilterWithCoder(aDecoder foundation.INSCoder) MPSImageGuid
 	return MPSImageGuidedFilterFromID(rv)
 }
 
-// Deprecated: use NewMPSImageGuidedFilterWithCoder instead.
-var NewImageGuidedFilterWithCoder = NewMPSImageGuidedFilterWithCoder
+// Deprecated: Use [NewMPSImageGuidedFilterWithCoder] instead.
+//
+//go:fix inline
+func NewImageGuidedFilterWithCoder(aDecoder foundation.INSCoder) MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilterWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/init(coder:device:)
 func NewMPSImageGuidedFilterWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGuidedFilter {
@@ -169,8 +177,12 @@ func NewMPSImageGuidedFilterWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSImageGuidedFilterFromID(rv)
 }
 
-// Deprecated: use NewMPSImageGuidedFilterWithCoderDevice instead.
-var NewImageGuidedFilterWithCoderDevice = NewMPSImageGuidedFilterWithCoderDevice
+// Deprecated: Use [NewMPSImageGuidedFilterWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageGuidedFilterWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilterWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -193,8 +205,12 @@ func NewMPSImageGuidedFilterWithDevice(device metal.MTLDevice) MPSImageGuidedFil
 	return MPSImageGuidedFilterFromID(rv)
 }
 
-// Deprecated: use NewMPSImageGuidedFilterWithDevice instead.
-var NewImageGuidedFilterWithDevice = NewMPSImageGuidedFilterWithDevice
+// Deprecated: Use [NewMPSImageGuidedFilterWithDevice] instead.
+//
+//go:fix inline
+func NewImageGuidedFilterWithDevice(device metal.MTLDevice) MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilterWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/init(device:kernelDiameter:)
 func NewMPSImageGuidedFilterWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageGuidedFilter {
@@ -203,8 +219,12 @@ func NewMPSImageGuidedFilterWithDeviceKernelDiameter(device metal.MTLDevice, ker
 	return MPSImageGuidedFilterFromID(rv)
 }
 
-// Deprecated: use NewMPSImageGuidedFilterWithDeviceKernelDiameter instead.
-var NewImageGuidedFilterWithDeviceKernelDiameter = NewMPSImageGuidedFilterWithDeviceKernelDiameter
+// Deprecated: Use [NewMPSImageGuidedFilterWithDeviceKernelDiameter] instead.
+//
+//go:fix inline
+func NewImageGuidedFilterWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilterWithDeviceKernelDiameter(device, kernelDiameter)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/init(device:kernelDiameter:)
 func (i MPSImageGuidedFilter) InitWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageGuidedFilter {

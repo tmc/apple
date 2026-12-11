@@ -1940,8 +1940,6 @@ type SecACLRef uintptr
 
 // SecAFPServerSignature is represents a 16-byte Apple File Protocol server signature block.
 //
-// Deprecated: Use internet password items instead of AppleShare password items.
-//
 // See: https://developer.apple.com/documentation/Security/SecAFPServerSignature
 type SecAFPServerSignature = [16]uint8
 

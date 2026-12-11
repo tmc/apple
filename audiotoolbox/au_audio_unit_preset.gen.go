@@ -138,8 +138,12 @@ func NewAUAudioUnitPreset() AUAudioUnitPreset {
 	return rv
 }
 
-// Deprecated: use NewAUAudioUnitPreset instead.
-var NewAudioUnitPreset = NewAUAudioUnitPreset
+// Deprecated: Use [NewAUAudioUnitPreset] instead.
+//
+//go:fix inline
+func NewAudioUnitPreset() AUAudioUnitPreset {
+	return NewAUAudioUnitPreset()
+}
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitPreset/init(coder:)
 func NewAUAudioUnitPresetWithCoder(coder foundation.INSCoder) AUAudioUnitPreset {
@@ -148,8 +152,12 @@ func NewAUAudioUnitPresetWithCoder(coder foundation.INSCoder) AUAudioUnitPreset 
 	return AUAudioUnitPresetFromID(rv)
 }
 
-// Deprecated: use NewAUAudioUnitPresetWithCoder instead.
-var NewAudioUnitPresetWithCoder = NewAUAudioUnitPresetWithCoder
+// Deprecated: Use [NewAUAudioUnitPresetWithCoder] instead.
+//
+//go:fix inline
+func NewAudioUnitPresetWithCoder(coder foundation.INSCoder) AUAudioUnitPreset {
+	return NewAUAudioUnitPresetWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitPreset/init(coder:)
 func (a AUAudioUnitPreset) InitWithCoder(coder foundation.INSCoder) AUAudioUnitPreset {

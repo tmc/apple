@@ -128,8 +128,12 @@ func NewMPSCNNCrossChannelNormalizationGradient() MPSCNNCrossChannelNormalizatio
 	return rv
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalizationGradient instead.
-var NewCNNCrossChannelNormalizationGradient = NewMPSCNNCrossChannelNormalizationGradient
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationGradient] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationGradient() MPSCNNCrossChannelNormalizationGradient {
+	return NewMPSCNNCrossChannelNormalizationGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNCrossChannelNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNCrossChannelNormalizationGradient {
@@ -138,8 +142,12 @@ func NewMPSCNNCrossChannelNormalizationGradientWithCoder(aDecoder foundation.INS
 	return MPSCNNCrossChannelNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalizationGradientWithCoder instead.
-var NewCNNCrossChannelNormalizationGradientWithCoder = NewMPSCNNCrossChannelNormalizationGradientWithCoder
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNCrossChannelNormalizationGradient {
+	return NewMPSCNNCrossChannelNormalizationGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationGradient/init(coder:device:)
 func NewMPSCNNCrossChannelNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNCrossChannelNormalizationGradient {
@@ -148,8 +156,12 @@ func NewMPSCNNCrossChannelNormalizationGradientWithCoderDevice(aDecoder foundati
 	return MPSCNNCrossChannelNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalizationGradientWithCoderDevice instead.
-var NewCNNCrossChannelNormalizationGradientWithCoderDevice = NewMPSCNNCrossChannelNormalizationGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNCrossChannelNormalizationGradient {
+	return NewMPSCNNCrossChannelNormalizationGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNCrossChannelNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNCrossChannelNormalizationGradient {
@@ -158,8 +170,12 @@ func NewMPSCNNCrossChannelNormalizationGradientWithDevice(device metal.MTLDevice
 	return MPSCNNCrossChannelNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalizationGradientWithDevice instead.
-var NewCNNCrossChannelNormalizationGradientWithDevice = NewMPSCNNCrossChannelNormalizationGradientWithDevice
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNCrossChannelNormalizationGradient {
+	return NewMPSCNNCrossChannelNormalizationGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationGradient/init(device:kernelSize:)
 func NewMPSCNNCrossChannelNormalizationGradientWithDeviceKernelSize(device metal.MTLDevice, kernelSize uint) MPSCNNCrossChannelNormalizationGradient {
@@ -168,8 +184,12 @@ func NewMPSCNNCrossChannelNormalizationGradientWithDeviceKernelSize(device metal
 	return MPSCNNCrossChannelNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNCrossChannelNormalizationGradientWithDeviceKernelSize instead.
-var NewCNNCrossChannelNormalizationGradientWithDeviceKernelSize = NewMPSCNNCrossChannelNormalizationGradientWithDeviceKernelSize
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationGradientWithDeviceKernelSize] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationGradientWithDeviceKernelSize(device metal.MTLDevice, kernelSize uint) MPSCNNCrossChannelNormalizationGradient {
+	return NewMPSCNNCrossChannelNormalizationGradientWithDeviceKernelSize(device, kernelSize)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationGradient/init(device:kernelSize:)
 func (c MPSCNNCrossChannelNormalizationGradient) InitWithDeviceKernelSize(device metal.MTLDevice, kernelSize uint) MPSCNNCrossChannelNormalizationGradient {

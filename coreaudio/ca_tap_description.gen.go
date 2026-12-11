@@ -175,8 +175,12 @@ func NewCATapDescription() CATapDescription {
 	return rv
 }
 
-// Deprecated: use NewCATapDescription instead.
-var NewTapDescription = NewCATapDescription
+// Deprecated: Use [NewCATapDescription] instead.
+//
+//go:fix inline
+func NewTapDescription() CATapDescription {
+	return NewCATapDescription()
+}
 
 // processesObjectIDsToExcludeFromTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
 // process object to exclude from the tap. All other processes that output
@@ -200,8 +204,12 @@ func NewCATapDescriptionExcludingProcessesAndDeviceUIDWithStream(processesObject
 	return CATapDescriptionFromID(rv)
 }
 
-// Deprecated: use NewCATapDescriptionExcludingProcessesAndDeviceUIDWithStream instead.
-var NewTapDescriptionExcludingProcessesAndDeviceUIDWithStream = NewCATapDescriptionExcludingProcessesAndDeviceUIDWithStream
+// Deprecated: Use [NewCATapDescriptionExcludingProcessesAndDeviceUIDWithStream] instead.
+//
+//go:fix inline
+func NewTapDescriptionExcludingProcessesAndDeviceUIDWithStream(processesObjectIDsToExcludeFromTap []foundation.NSNumber, deviceUID string, stream int) CATapDescription {
+	return NewCATapDescriptionExcludingProcessesAndDeviceUIDWithStream(processesObjectIDsToExcludeFromTap, deviceUID, stream)
+}
 
 // processesObjectIDsToExcludeFromTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
 // process object to exclude from the tap. All other processes that output
@@ -218,8 +226,12 @@ func NewCATapDescriptionMonoGlobalTapButExcludeProcesses(processesObjectIDsToExc
 	return CATapDescriptionFromID(rv)
 }
 
-// Deprecated: use NewCATapDescriptionMonoGlobalTapButExcludeProcesses instead.
-var NewTapDescriptionMonoGlobalTapButExcludeProcesses = NewCATapDescriptionMonoGlobalTapButExcludeProcesses
+// Deprecated: Use [NewCATapDescriptionMonoGlobalTapButExcludeProcesses] instead.
+//
+//go:fix inline
+func NewTapDescriptionMonoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap []foundation.NSNumber) CATapDescription {
+	return NewCATapDescriptionMonoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap)
+}
 
 // processesObjectIDsToIncludeInTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
 // process object to include in the tap
@@ -235,8 +247,12 @@ func NewCATapDescriptionMonoMixdownOfProcesses(processesObjectIDsToIncludeInTap 
 	return CATapDescriptionFromID(rv)
 }
 
-// Deprecated: use NewCATapDescriptionMonoMixdownOfProcesses instead.
-var NewTapDescriptionMonoMixdownOfProcesses = NewCATapDescriptionMonoMixdownOfProcesses
+// Deprecated: Use [NewCATapDescriptionMonoMixdownOfProcesses] instead.
+//
+//go:fix inline
+func NewTapDescriptionMonoMixdownOfProcesses(processesObjectIDsToIncludeInTap []foundation.NSNumber) CATapDescription {
+	return NewCATapDescriptionMonoMixdownOfProcesses(processesObjectIDsToIncludeInTap)
+}
 
 // processesObjectIDsToExcludeFromTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
 // process object to exclude from the tap. All other processes that output
@@ -254,8 +270,12 @@ func NewCATapDescriptionStereoGlobalTapButExcludeProcesses(processesObjectIDsToE
 	return CATapDescriptionFromID(rv)
 }
 
-// Deprecated: use NewCATapDescriptionStereoGlobalTapButExcludeProcesses instead.
-var NewTapDescriptionStereoGlobalTapButExcludeProcesses = NewCATapDescriptionStereoGlobalTapButExcludeProcesses
+// Deprecated: Use [NewCATapDescriptionStereoGlobalTapButExcludeProcesses] instead.
+//
+//go:fix inline
+func NewTapDescriptionStereoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap []foundation.NSNumber) CATapDescription {
+	return NewCATapDescriptionStereoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap)
+}
 
 // processesObjectIDsToIncludeInTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
 // process object to include in the tap
@@ -272,8 +292,12 @@ func NewCATapDescriptionStereoMixdownOfProcesses(processesObjectIDsToIncludeInTa
 	return CATapDescriptionFromID(rv)
 }
 
-// Deprecated: use NewCATapDescriptionStereoMixdownOfProcesses instead.
-var NewTapDescriptionStereoMixdownOfProcesses = NewCATapDescriptionStereoMixdownOfProcesses
+// Deprecated: Use [NewCATapDescriptionStereoMixdownOfProcesses] instead.
+//
+//go:fix inline
+func NewTapDescriptionStereoMixdownOfProcesses(processesObjectIDsToIncludeInTap []foundation.NSNumber) CATapDescription {
+	return NewCATapDescriptionStereoMixdownOfProcesses(processesObjectIDsToIncludeInTap)
+}
 
 // processesObjectIDsToIncludeInTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
 // process object to exclude from the tap. All other processes that output
@@ -296,8 +320,12 @@ func NewCATapDescriptionWithProcessesAndDeviceUIDWithStream(processesObjectIDsTo
 	return CATapDescriptionFromID(rv)
 }
 
-// Deprecated: use NewCATapDescriptionWithProcessesAndDeviceUIDWithStream instead.
-var NewTapDescriptionWithProcessesAndDeviceUIDWithStream = NewCATapDescriptionWithProcessesAndDeviceUIDWithStream
+// Deprecated: Use [NewCATapDescriptionWithProcessesAndDeviceUIDWithStream] instead.
+//
+//go:fix inline
+func NewTapDescriptionWithProcessesAndDeviceUIDWithStream(processesObjectIDsToIncludeInTap []foundation.NSNumber, deviceUID string, stream int) CATapDescription {
+	return NewCATapDescriptionWithProcessesAndDeviceUIDWithStream(processesObjectIDsToIncludeInTap, deviceUID, stream)
+}
 
 // processesObjectIDsToExcludeFromTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
 // process object to exclude from the tap. All other processes that output

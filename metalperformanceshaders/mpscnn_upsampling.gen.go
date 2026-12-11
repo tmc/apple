@@ -118,8 +118,12 @@ func NewMPSCNNUpsampling() MPSCNNUpsampling {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNUpsampling instead.
-var NewCNNUpsampling = NewMPSCNNUpsampling
+// Deprecated: Use [NewMPSCNNUpsampling] instead.
+//
+//go:fix inline
+func NewCNNUpsampling() MPSCNNUpsampling {
+	return NewMPSCNNUpsampling()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNUpsamplingWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsampling {
@@ -128,8 +132,12 @@ func NewMPSCNNUpsamplingWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsampling
 	return MPSCNNUpsamplingFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingWithCoder instead.
-var NewCNNUpsamplingWithCoder = NewMPSCNNUpsamplingWithCoder
+// Deprecated: Use [NewMPSCNNUpsamplingWithCoder] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsampling {
+	return NewMPSCNNUpsamplingWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
 func NewMPSCNNUpsamplingWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsampling {
@@ -138,8 +146,12 @@ func NewMPSCNNUpsamplingWithCoderDevice(aDecoder foundation.INSCoder, device met
 	return MPSCNNUpsamplingFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingWithCoderDevice instead.
-var NewCNNUpsamplingWithCoderDevice = NewMPSCNNUpsamplingWithCoderDevice
+// Deprecated: Use [NewMPSCNNUpsamplingWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsampling {
+	return NewMPSCNNUpsamplingWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNUpsamplingWithDevice(device metal.MTLDevice) MPSCNNUpsampling {
@@ -148,8 +160,12 @@ func NewMPSCNNUpsamplingWithDevice(device metal.MTLDevice) MPSCNNUpsampling {
 	return MPSCNNUpsamplingFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingWithDevice instead.
-var NewCNNUpsamplingWithDevice = NewMPSCNNUpsamplingWithDevice
+// Deprecated: Use [NewMPSCNNUpsamplingWithDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingWithDevice(device metal.MTLDevice) MPSCNNUpsampling {
+	return NewMPSCNNUpsamplingWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsampling/scaleFactorX
 func (c MPSCNNUpsampling) ScaleFactorX() float64 {

@@ -483,33 +483,6 @@ func CFAllocatorCreate(allocator CFAllocatorRef, context *CFAllocatorContext) CF
 	return result
 }
 
-var _cFAllocatorCreateWithZoneSymbol uintptr
-var _cFAllocatorCreateWithZoneErr error
-
-// TryCFAllocatorCreateWithZone is like [CFAllocatorCreateWithZone] but returns an error
-// instead of panicking if CFAllocatorCreateWithZone is unavailable at run time.
-func TryCFAllocatorCreateWithZone(allocator CFAllocatorRef, zone unsafe.Pointer) (CFAllocatorRef, error) {
-	if _cFAllocatorCreateWithZoneSymbol == 0 {
-		return *new(CFAllocatorRef), symbolCallError("CFAllocatorCreateWithZone", "", _cFAllocatorCreateWithZoneErr)
-	}
-	_r1 := appleffi.Call2(_cFAllocatorCreateWithZoneSymbol, uintptr(allocator), uintptr(zone))
-	return CFAllocatorRef(_r1), nil
-}
-
-// CFAllocatorCreateWithZone.
-//
-// It panics if CFAllocatorCreateWithZone is unavailable at run time;
-// use [TryCFAllocatorCreateWithZone] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/CoreFoundation/CFAllocatorCreateWithZone
-func CFAllocatorCreateWithZone(allocator CFAllocatorRef, zone unsafe.Pointer) CFAllocatorRef {
-	result, callErr := TryCFAllocatorCreateWithZone(allocator, zone)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _cFAllocatorDeallocateSymbol uintptr
 var _cFAllocatorDeallocateErr error
 
@@ -776,16 +749,16 @@ func CFArrayAppendArray(theArray CFMutableArrayRef, otherArray CFArrayRef, other
 	}
 }
 
-var _cFArrayAppendValue func(theArray CFMutableArrayRef, value unsafe.Pointer)
+var _cFArrayAppendValueSymbol uintptr
 var _cFArrayAppendValueErr error
 
 // TryCFArrayAppendValue is like [CFArrayAppendValue] but returns an error
 // instead of panicking if CFArrayAppendValue is unavailable at run time.
 func TryCFArrayAppendValue(theArray CFMutableArrayRef, value unsafe.Pointer) error {
-	if _cFArrayAppendValue == nil {
+	if _cFArrayAppendValueSymbol == 0 {
 		return symbolCallError("CFArrayAppendValue", "", _cFArrayAppendValueErr)
 	}
-	_cFArrayAppendValue(theArray, value)
+	appleffi.Call2(_cFArrayAppendValueSymbol, uintptr(theArray), uintptr(value))
 	return nil
 }
 
@@ -932,16 +905,17 @@ func CFArrayCreateCopy(allocator CFAllocatorRef, theArray CFArrayRef) CFArrayRef
 	return result
 }
 
-var _cFArrayCreateMutable func(allocator CFAllocatorRef, capacity CFIndex, callBacks *CFArrayCallBacks) CFMutableArrayRef
+var _cFArrayCreateMutableSymbol uintptr
 var _cFArrayCreateMutableErr error
 
 // TryCFArrayCreateMutable is like [CFArrayCreateMutable] but returns an error
 // instead of panicking if CFArrayCreateMutable is unavailable at run time.
 func TryCFArrayCreateMutable(allocator CFAllocatorRef, capacity CFIndex, callBacks *CFArrayCallBacks) (CFMutableArrayRef, error) {
-	if _cFArrayCreateMutable == nil {
+	if _cFArrayCreateMutableSymbol == 0 {
 		return *new(CFMutableArrayRef), symbolCallError("CFArrayCreateMutable", "", _cFArrayCreateMutableErr)
 	}
-	return _cFArrayCreateMutable(allocator, capacity, callBacks), nil
+	_r1 := appleffi.Call3(_cFArrayCreateMutableSymbol, uintptr(allocator), uintptr(capacity), uintptr(unsafe.Pointer(callBacks)))
+	return CFMutableArrayRef(_r1), nil
 }
 
 // CFArrayCreateMutable creates a new empty mutable array.
@@ -958,16 +932,17 @@ func CFArrayCreateMutable(allocator CFAllocatorRef, capacity CFIndex, callBacks 
 	return result
 }
 
-var _cFArrayCreateMutableCopy func(allocator CFAllocatorRef, capacity CFIndex, theArray CFArrayRef) CFMutableArrayRef
+var _cFArrayCreateMutableCopySymbol uintptr
 var _cFArrayCreateMutableCopyErr error
 
 // TryCFArrayCreateMutableCopy is like [CFArrayCreateMutableCopy] but returns an error
 // instead of panicking if CFArrayCreateMutableCopy is unavailable at run time.
 func TryCFArrayCreateMutableCopy(allocator CFAllocatorRef, capacity CFIndex, theArray CFArrayRef) (CFMutableArrayRef, error) {
-	if _cFArrayCreateMutableCopy == nil {
+	if _cFArrayCreateMutableCopySymbol == 0 {
 		return *new(CFMutableArrayRef), symbolCallError("CFArrayCreateMutableCopy", "", _cFArrayCreateMutableCopyErr)
 	}
-	return _cFArrayCreateMutableCopy(allocator, capacity, theArray), nil
+	_r1 := appleffi.Call3(_cFArrayCreateMutableCopySymbol, uintptr(allocator), uintptr(capacity), uintptr(theArray))
+	return CFMutableArrayRef(_r1), nil
 }
 
 // CFArrayCreateMutableCopy creates a new mutable array with the values from another array.
@@ -984,16 +959,16 @@ func CFArrayCreateMutableCopy(allocator CFAllocatorRef, capacity CFIndex, theArr
 	return result
 }
 
-var _cFArrayExchangeValuesAtIndices func(theArray CFMutableArrayRef, idx1 CFIndex, idx2 CFIndex)
+var _cFArrayExchangeValuesAtIndicesSymbol uintptr
 var _cFArrayExchangeValuesAtIndicesErr error
 
 // TryCFArrayExchangeValuesAtIndices is like [CFArrayExchangeValuesAtIndices] but returns an error
 // instead of panicking if CFArrayExchangeValuesAtIndices is unavailable at run time.
 func TryCFArrayExchangeValuesAtIndices(theArray CFMutableArrayRef, idx1 CFIndex, idx2 CFIndex) error {
-	if _cFArrayExchangeValuesAtIndices == nil {
+	if _cFArrayExchangeValuesAtIndicesSymbol == 0 {
 		return symbolCallError("CFArrayExchangeValuesAtIndices", "", _cFArrayExchangeValuesAtIndicesErr)
 	}
-	_cFArrayExchangeValuesAtIndices(theArray, idx1, idx2)
+	appleffi.Call3(_cFArrayExchangeValuesAtIndicesSymbol, uintptr(theArray), uintptr(idx1), uintptr(idx2))
 	return nil
 }
 
@@ -1193,16 +1168,16 @@ func CFArrayGetValues(theArray CFArrayRef, range_ CFRange, values unsafe.Pointer
 	}
 }
 
-var _cFArrayInsertValueAtIndex func(theArray CFMutableArrayRef, idx CFIndex, value unsafe.Pointer)
+var _cFArrayInsertValueAtIndexSymbol uintptr
 var _cFArrayInsertValueAtIndexErr error
 
 // TryCFArrayInsertValueAtIndex is like [CFArrayInsertValueAtIndex] but returns an error
 // instead of panicking if CFArrayInsertValueAtIndex is unavailable at run time.
 func TryCFArrayInsertValueAtIndex(theArray CFMutableArrayRef, idx CFIndex, value unsafe.Pointer) error {
-	if _cFArrayInsertValueAtIndex == nil {
+	if _cFArrayInsertValueAtIndexSymbol == 0 {
 		return symbolCallError("CFArrayInsertValueAtIndex", "", _cFArrayInsertValueAtIndexErr)
 	}
-	_cFArrayInsertValueAtIndex(theArray, idx, value)
+	appleffi.Call3(_cFArrayInsertValueAtIndexSymbol, uintptr(theArray), uintptr(idx), uintptr(value))
 	return nil
 }
 
@@ -1218,16 +1193,16 @@ func CFArrayInsertValueAtIndex(theArray CFMutableArrayRef, idx CFIndex, value un
 	}
 }
 
-var _cFArrayRemoveAllValues func(theArray CFMutableArrayRef)
+var _cFArrayRemoveAllValuesSymbol uintptr
 var _cFArrayRemoveAllValuesErr error
 
 // TryCFArrayRemoveAllValues is like [CFArrayRemoveAllValues] but returns an error
 // instead of panicking if CFArrayRemoveAllValues is unavailable at run time.
 func TryCFArrayRemoveAllValues(theArray CFMutableArrayRef) error {
-	if _cFArrayRemoveAllValues == nil {
+	if _cFArrayRemoveAllValuesSymbol == 0 {
 		return symbolCallError("CFArrayRemoveAllValues", "", _cFArrayRemoveAllValuesErr)
 	}
-	_cFArrayRemoveAllValues(theArray)
+	appleffi.Call1(_cFArrayRemoveAllValuesSymbol, uintptr(theArray))
 	return nil
 }
 
@@ -1243,16 +1218,16 @@ func CFArrayRemoveAllValues(theArray CFMutableArrayRef) {
 	}
 }
 
-var _cFArrayRemoveValueAtIndex func(theArray CFMutableArrayRef, idx CFIndex)
+var _cFArrayRemoveValueAtIndexSymbol uintptr
 var _cFArrayRemoveValueAtIndexErr error
 
 // TryCFArrayRemoveValueAtIndex is like [CFArrayRemoveValueAtIndex] but returns an error
 // instead of panicking if CFArrayRemoveValueAtIndex is unavailable at run time.
 func TryCFArrayRemoveValueAtIndex(theArray CFMutableArrayRef, idx CFIndex) error {
-	if _cFArrayRemoveValueAtIndex == nil {
+	if _cFArrayRemoveValueAtIndexSymbol == 0 {
 		return symbolCallError("CFArrayRemoveValueAtIndex", "", _cFArrayRemoveValueAtIndexErr)
 	}
-	_cFArrayRemoveValueAtIndex(theArray, idx)
+	appleffi.Call2(_cFArrayRemoveValueAtIndexSymbol, uintptr(theArray), uintptr(idx))
 	return nil
 }
 
@@ -1293,16 +1268,16 @@ func CFArrayReplaceValues(theArray CFMutableArrayRef, range_ CFRange, newValues 
 	}
 }
 
-var _cFArraySetValueAtIndex func(theArray CFMutableArrayRef, idx CFIndex, value unsafe.Pointer)
+var _cFArraySetValueAtIndexSymbol uintptr
 var _cFArraySetValueAtIndexErr error
 
 // TryCFArraySetValueAtIndex is like [CFArraySetValueAtIndex] but returns an error
 // instead of panicking if CFArraySetValueAtIndex is unavailable at run time.
 func TryCFArraySetValueAtIndex(theArray CFMutableArrayRef, idx CFIndex, value unsafe.Pointer) error {
-	if _cFArraySetValueAtIndex == nil {
+	if _cFArraySetValueAtIndexSymbol == 0 {
 		return symbolCallError("CFArraySetValueAtIndex", "", _cFArraySetValueAtIndexErr)
 	}
-	_cFArraySetValueAtIndex(theArray, idx, value)
+	appleffi.Call3(_cFArraySetValueAtIndexSymbol, uintptr(theArray), uintptr(idx), uintptr(value))
 	return nil
 }
 
@@ -1343,16 +1318,16 @@ func CFArraySortValues(theArray CFMutableArrayRef, range_ CFRange, comparator CF
 	}
 }
 
-var _cFAttributedStringBeginEditing func(aStr CFMutableAttributedStringRef)
+var _cFAttributedStringBeginEditingSymbol uintptr
 var _cFAttributedStringBeginEditingErr error
 
 // TryCFAttributedStringBeginEditing is like [CFAttributedStringBeginEditing] but returns an error
 // instead of panicking if CFAttributedStringBeginEditing is unavailable at run time.
 func TryCFAttributedStringBeginEditing(aStr CFMutableAttributedStringRef) error {
-	if _cFAttributedStringBeginEditing == nil {
+	if _cFAttributedStringBeginEditingSymbol == 0 {
 		return symbolCallError("CFAttributedStringBeginEditing", "", _cFAttributedStringBeginEditingErr)
 	}
-	_cFAttributedStringBeginEditing(aStr)
+	appleffi.Call1(_cFAttributedStringBeginEditingSymbol, uintptr(aStr))
 	return nil
 }
 
@@ -1422,16 +1397,17 @@ func CFAttributedStringCreateCopy(alloc CFAllocatorRef, aStr CFAttributedStringR
 	return result
 }
 
-var _cFAttributedStringCreateMutable func(alloc CFAllocatorRef, maxLength CFIndex) CFMutableAttributedStringRef
+var _cFAttributedStringCreateMutableSymbol uintptr
 var _cFAttributedStringCreateMutableErr error
 
 // TryCFAttributedStringCreateMutable is like [CFAttributedStringCreateMutable] but returns an error
 // instead of panicking if CFAttributedStringCreateMutable is unavailable at run time.
 func TryCFAttributedStringCreateMutable(alloc CFAllocatorRef, maxLength CFIndex) (CFMutableAttributedStringRef, error) {
-	if _cFAttributedStringCreateMutable == nil {
+	if _cFAttributedStringCreateMutableSymbol == 0 {
 		return *new(CFMutableAttributedStringRef), symbolCallError("CFAttributedStringCreateMutable", "", _cFAttributedStringCreateMutableErr)
 	}
-	return _cFAttributedStringCreateMutable(alloc, maxLength), nil
+	_r1 := appleffi.Call2(_cFAttributedStringCreateMutableSymbol, uintptr(alloc), uintptr(maxLength))
+	return CFMutableAttributedStringRef(_r1), nil
 }
 
 // CFAttributedStringCreateMutable creates a mutable attributed string.
@@ -1448,16 +1424,17 @@ func CFAttributedStringCreateMutable(alloc CFAllocatorRef, maxLength CFIndex) CF
 	return result
 }
 
-var _cFAttributedStringCreateMutableCopy func(alloc CFAllocatorRef, maxLength CFIndex, aStr CFAttributedStringRef) CFMutableAttributedStringRef
+var _cFAttributedStringCreateMutableCopySymbol uintptr
 var _cFAttributedStringCreateMutableCopyErr error
 
 // TryCFAttributedStringCreateMutableCopy is like [CFAttributedStringCreateMutableCopy] but returns an error
 // instead of panicking if CFAttributedStringCreateMutableCopy is unavailable at run time.
 func TryCFAttributedStringCreateMutableCopy(alloc CFAllocatorRef, maxLength CFIndex, aStr CFAttributedStringRef) (CFMutableAttributedStringRef, error) {
-	if _cFAttributedStringCreateMutableCopy == nil {
+	if _cFAttributedStringCreateMutableCopySymbol == 0 {
 		return *new(CFMutableAttributedStringRef), symbolCallError("CFAttributedStringCreateMutableCopy", "", _cFAttributedStringCreateMutableCopyErr)
 	}
-	return _cFAttributedStringCreateMutableCopy(alloc, maxLength, aStr), nil
+	_r1 := appleffi.Call3(_cFAttributedStringCreateMutableCopySymbol, uintptr(alloc), uintptr(maxLength), uintptr(aStr))
+	return CFMutableAttributedStringRef(_r1), nil
 }
 
 // CFAttributedStringCreateMutableCopy creates a mutable copy of an attributed string.
@@ -1500,16 +1477,16 @@ func CFAttributedStringCreateWithSubstring(alloc CFAllocatorRef, aStr CFAttribut
 	return result
 }
 
-var _cFAttributedStringEndEditing func(aStr CFMutableAttributedStringRef)
+var _cFAttributedStringEndEditingSymbol uintptr
 var _cFAttributedStringEndEditingErr error
 
 // TryCFAttributedStringEndEditing is like [CFAttributedStringEndEditing] but returns an error
 // instead of panicking if CFAttributedStringEndEditing is unavailable at run time.
 func TryCFAttributedStringEndEditing(aStr CFMutableAttributedStringRef) error {
-	if _cFAttributedStringEndEditing == nil {
+	if _cFAttributedStringEndEditingSymbol == 0 {
 		return symbolCallError("CFAttributedStringEndEditing", "", _cFAttributedStringEndEditingErr)
 	}
-	_cFAttributedStringEndEditing(aStr)
+	appleffi.Call1(_cFAttributedStringEndEditingSymbol, uintptr(aStr))
 	return nil
 }
 
@@ -1683,16 +1660,17 @@ func CFAttributedStringGetLength(aStr CFAttributedStringRef) CFIndex {
 	return result
 }
 
-var _cFAttributedStringGetMutableString func(aStr CFMutableAttributedStringRef) CFMutableStringRef
+var _cFAttributedStringGetMutableStringSymbol uintptr
 var _cFAttributedStringGetMutableStringErr error
 
 // TryCFAttributedStringGetMutableString is like [CFAttributedStringGetMutableString] but returns an error
 // instead of panicking if CFAttributedStringGetMutableString is unavailable at run time.
 func TryCFAttributedStringGetMutableString(aStr CFMutableAttributedStringRef) (CFMutableStringRef, error) {
-	if _cFAttributedStringGetMutableString == nil {
+	if _cFAttributedStringGetMutableStringSymbol == 0 {
 		return *new(CFMutableStringRef), symbolCallError("CFAttributedStringGetMutableString", "", _cFAttributedStringGetMutableStringErr)
 	}
-	return _cFAttributedStringGetMutableString(aStr), nil
+	_r1 := appleffi.Call1(_cFAttributedStringGetMutableStringSymbol, uintptr(aStr))
+	return CFMutableStringRef(_r1), nil
 }
 
 // CFAttributedStringGetMutableString gets as a mutable string the string for an attributed string.
@@ -1944,16 +1922,16 @@ func CFAutorelease(arg CFTypeRef) CFTypeRef {
 	return result
 }
 
-var _cFBagAddValue func(theBag CFMutableBagRef, value unsafe.Pointer)
+var _cFBagAddValueSymbol uintptr
 var _cFBagAddValueErr error
 
 // TryCFBagAddValue is like [CFBagAddValue] but returns an error
 // instead of panicking if CFBagAddValue is unavailable at run time.
 func TryCFBagAddValue(theBag CFMutableBagRef, value unsafe.Pointer) error {
-	if _cFBagAddValue == nil {
+	if _cFBagAddValueSymbol == 0 {
 		return symbolCallError("CFBagAddValue", "", _cFBagAddValueErr)
 	}
-	_cFBagAddValue(theBag, value)
+	appleffi.Call2(_cFBagAddValueSymbol, uintptr(theBag), uintptr(value))
 	return nil
 }
 
@@ -2075,16 +2053,17 @@ func CFBagCreateCopy(allocator CFAllocatorRef, theBag CFBagRef) CFBagRef {
 	return result
 }
 
-var _cFBagCreateMutable func(allocator CFAllocatorRef, capacity CFIndex, callBacks *CFBagCallBacks) CFMutableBagRef
+var _cFBagCreateMutableSymbol uintptr
 var _cFBagCreateMutableErr error
 
 // TryCFBagCreateMutable is like [CFBagCreateMutable] but returns an error
 // instead of panicking if CFBagCreateMutable is unavailable at run time.
 func TryCFBagCreateMutable(allocator CFAllocatorRef, capacity CFIndex, callBacks *CFBagCallBacks) (CFMutableBagRef, error) {
-	if _cFBagCreateMutable == nil {
+	if _cFBagCreateMutableSymbol == 0 {
 		return *new(CFMutableBagRef), symbolCallError("CFBagCreateMutable", "", _cFBagCreateMutableErr)
 	}
-	return _cFBagCreateMutable(allocator, capacity, callBacks), nil
+	_r1 := appleffi.Call3(_cFBagCreateMutableSymbol, uintptr(allocator), uintptr(capacity), uintptr(unsafe.Pointer(callBacks)))
+	return CFMutableBagRef(_r1), nil
 }
 
 // CFBagCreateMutable creates a new empty mutable bag.
@@ -2101,16 +2080,17 @@ func CFBagCreateMutable(allocator CFAllocatorRef, capacity CFIndex, callBacks *C
 	return result
 }
 
-var _cFBagCreateMutableCopy func(allocator CFAllocatorRef, capacity CFIndex, theBag CFBagRef) CFMutableBagRef
+var _cFBagCreateMutableCopySymbol uintptr
 var _cFBagCreateMutableCopyErr error
 
 // TryCFBagCreateMutableCopy is like [CFBagCreateMutableCopy] but returns an error
 // instead of panicking if CFBagCreateMutableCopy is unavailable at run time.
 func TryCFBagCreateMutableCopy(allocator CFAllocatorRef, capacity CFIndex, theBag CFBagRef) (CFMutableBagRef, error) {
-	if _cFBagCreateMutableCopy == nil {
+	if _cFBagCreateMutableCopySymbol == 0 {
 		return *new(CFMutableBagRef), symbolCallError("CFBagCreateMutableCopy", "", _cFBagCreateMutableCopyErr)
 	}
-	return _cFBagCreateMutableCopy(allocator, capacity, theBag), nil
+	_r1 := appleffi.Call3(_cFBagCreateMutableCopySymbol, uintptr(allocator), uintptr(capacity), uintptr(theBag))
+	return CFMutableBagRef(_r1), nil
 }
 
 // CFBagCreateMutableCopy creates a new mutable bag with the values from another bag.
@@ -2287,16 +2267,16 @@ func CFBagGetValues(theBag CFBagRef, values unsafe.Pointer) {
 	}
 }
 
-var _cFBagRemoveAllValues func(theBag CFMutableBagRef)
+var _cFBagRemoveAllValuesSymbol uintptr
 var _cFBagRemoveAllValuesErr error
 
 // TryCFBagRemoveAllValues is like [CFBagRemoveAllValues] but returns an error
 // instead of panicking if CFBagRemoveAllValues is unavailable at run time.
 func TryCFBagRemoveAllValues(theBag CFMutableBagRef) error {
-	if _cFBagRemoveAllValues == nil {
+	if _cFBagRemoveAllValuesSymbol == 0 {
 		return symbolCallError("CFBagRemoveAllValues", "", _cFBagRemoveAllValuesErr)
 	}
-	_cFBagRemoveAllValues(theBag)
+	appleffi.Call1(_cFBagRemoveAllValuesSymbol, uintptr(theBag))
 	return nil
 }
 
@@ -2312,16 +2292,16 @@ func CFBagRemoveAllValues(theBag CFMutableBagRef) {
 	}
 }
 
-var _cFBagRemoveValue func(theBag CFMutableBagRef, value unsafe.Pointer)
+var _cFBagRemoveValueSymbol uintptr
 var _cFBagRemoveValueErr error
 
 // TryCFBagRemoveValue is like [CFBagRemoveValue] but returns an error
 // instead of panicking if CFBagRemoveValue is unavailable at run time.
 func TryCFBagRemoveValue(theBag CFMutableBagRef, value unsafe.Pointer) error {
-	if _cFBagRemoveValue == nil {
+	if _cFBagRemoveValueSymbol == 0 {
 		return symbolCallError("CFBagRemoveValue", "", _cFBagRemoveValueErr)
 	}
-	_cFBagRemoveValue(theBag, value)
+	appleffi.Call2(_cFBagRemoveValueSymbol, uintptr(theBag), uintptr(value))
 	return nil
 }
 
@@ -2337,16 +2317,16 @@ func CFBagRemoveValue(theBag CFMutableBagRef, value unsafe.Pointer) {
 	}
 }
 
-var _cFBagReplaceValue func(theBag CFMutableBagRef, value unsafe.Pointer)
+var _cFBagReplaceValueSymbol uintptr
 var _cFBagReplaceValueErr error
 
 // TryCFBagReplaceValue is like [CFBagReplaceValue] but returns an error
 // instead of panicking if CFBagReplaceValue is unavailable at run time.
 func TryCFBagReplaceValue(theBag CFMutableBagRef, value unsafe.Pointer) error {
-	if _cFBagReplaceValue == nil {
+	if _cFBagReplaceValueSymbol == 0 {
 		return symbolCallError("CFBagReplaceValue", "", _cFBagReplaceValueErr)
 	}
-	_cFBagReplaceValue(theBag, value)
+	appleffi.Call2(_cFBagReplaceValueSymbol, uintptr(theBag), uintptr(value))
 	return nil
 }
 
@@ -2362,16 +2342,16 @@ func CFBagReplaceValue(theBag CFMutableBagRef, value unsafe.Pointer) {
 	}
 }
 
-var _cFBagSetValue func(theBag CFMutableBagRef, value unsafe.Pointer)
+var _cFBagSetValueSymbol uintptr
 var _cFBagSetValueErr error
 
 // TryCFBagSetValue is like [CFBagSetValue] but returns an error
 // instead of panicking if CFBagSetValue is unavailable at run time.
 func TryCFBagSetValue(theBag CFMutableBagRef, value unsafe.Pointer) error {
-	if _cFBagSetValue == nil {
+	if _cFBagSetValueSymbol == 0 {
 		return symbolCallError("CFBagSetValue", "", _cFBagSetValueErr)
 	}
-	_cFBagSetValue(theBag, value)
+	appleffi.Call2(_cFBagSetValueSymbol, uintptr(theBag), uintptr(value))
 	return nil
 }
 
@@ -2387,16 +2367,16 @@ func CFBagSetValue(theBag CFMutableBagRef, value unsafe.Pointer) {
 	}
 }
 
-var _cFBinaryHeapAddValue func(heap CFBinaryHeapRef, value unsafe.Pointer)
+var _cFBinaryHeapAddValueSymbol uintptr
 var _cFBinaryHeapAddValueErr error
 
 // TryCFBinaryHeapAddValue is like [CFBinaryHeapAddValue] but returns an error
 // instead of panicking if CFBinaryHeapAddValue is unavailable at run time.
 func TryCFBinaryHeapAddValue(heap CFBinaryHeapRef, value unsafe.Pointer) error {
-	if _cFBinaryHeapAddValue == nil {
+	if _cFBinaryHeapAddValueSymbol == 0 {
 		return symbolCallError("CFBinaryHeapAddValue", "", _cFBinaryHeapAddValueErr)
 	}
-	_cFBinaryHeapAddValue(heap, value)
+	appleffi.Call2(_cFBinaryHeapAddValueSymbol, uintptr(heap), uintptr(value))
 	return nil
 }
 
@@ -2437,16 +2417,17 @@ func CFBinaryHeapApplyFunction(heap CFBinaryHeapRef, applier CFBinaryHeapApplier
 	}
 }
 
-var _cFBinaryHeapContainsValue func(heap CFBinaryHeapRef, value unsafe.Pointer) bool
+var _cFBinaryHeapContainsValueSymbol uintptr
 var _cFBinaryHeapContainsValueErr error
 
 // TryCFBinaryHeapContainsValue is like [CFBinaryHeapContainsValue] but returns an error
 // instead of panicking if CFBinaryHeapContainsValue is unavailable at run time.
 func TryCFBinaryHeapContainsValue(heap CFBinaryHeapRef, value unsafe.Pointer) (bool, error) {
-	if _cFBinaryHeapContainsValue == nil {
+	if _cFBinaryHeapContainsValueSymbol == 0 {
 		return false, symbolCallError("CFBinaryHeapContainsValue", "", _cFBinaryHeapContainsValueErr)
 	}
-	return _cFBinaryHeapContainsValue(heap, value), nil
+	_r1 := appleffi.Call2(_cFBinaryHeapContainsValueSymbol, uintptr(heap), uintptr(value))
+	return byte(_r1) != 0, nil
 }
 
 // CFBinaryHeapContainsValue returns whether a given value is in a binary heap.
@@ -2463,16 +2444,17 @@ func CFBinaryHeapContainsValue(heap CFBinaryHeapRef, value unsafe.Pointer) bool 
 	return result
 }
 
-var _cFBinaryHeapCreate func(allocator CFAllocatorRef, capacity CFIndex, callBacks *CFBinaryHeapCallBacks, compareContext *CFBinaryHeapCompareContext) CFBinaryHeapRef
+var _cFBinaryHeapCreateSymbol uintptr
 var _cFBinaryHeapCreateErr error
 
 // TryCFBinaryHeapCreate is like [CFBinaryHeapCreate] but returns an error
 // instead of panicking if CFBinaryHeapCreate is unavailable at run time.
 func TryCFBinaryHeapCreate(allocator CFAllocatorRef, capacity CFIndex, callBacks *CFBinaryHeapCallBacks, compareContext *CFBinaryHeapCompareContext) (CFBinaryHeapRef, error) {
-	if _cFBinaryHeapCreate == nil {
+	if _cFBinaryHeapCreateSymbol == 0 {
 		return *new(CFBinaryHeapRef), symbolCallError("CFBinaryHeapCreate", "", _cFBinaryHeapCreateErr)
 	}
-	return _cFBinaryHeapCreate(allocator, capacity, callBacks, compareContext), nil
+	_r1 := appleffi.Call4(_cFBinaryHeapCreateSymbol, uintptr(allocator), uintptr(capacity), uintptr(unsafe.Pointer(callBacks)), uintptr(unsafe.Pointer(compareContext)))
+	return CFBinaryHeapRef(_r1), nil
 }
 
 // CFBinaryHeapCreate creates a new mutable or fixed-mutable binary heap.
@@ -2489,16 +2471,17 @@ func CFBinaryHeapCreate(allocator CFAllocatorRef, capacity CFIndex, callBacks *C
 	return result
 }
 
-var _cFBinaryHeapCreateCopy func(allocator CFAllocatorRef, capacity CFIndex, heap CFBinaryHeapRef) CFBinaryHeapRef
+var _cFBinaryHeapCreateCopySymbol uintptr
 var _cFBinaryHeapCreateCopyErr error
 
 // TryCFBinaryHeapCreateCopy is like [CFBinaryHeapCreateCopy] but returns an error
 // instead of panicking if CFBinaryHeapCreateCopy is unavailable at run time.
 func TryCFBinaryHeapCreateCopy(allocator CFAllocatorRef, capacity CFIndex, heap CFBinaryHeapRef) (CFBinaryHeapRef, error) {
-	if _cFBinaryHeapCreateCopy == nil {
+	if _cFBinaryHeapCreateCopySymbol == 0 {
 		return *new(CFBinaryHeapRef), symbolCallError("CFBinaryHeapCreateCopy", "", _cFBinaryHeapCreateCopyErr)
 	}
-	return _cFBinaryHeapCreateCopy(allocator, capacity, heap), nil
+	_r1 := appleffi.Call3(_cFBinaryHeapCreateCopySymbol, uintptr(allocator), uintptr(capacity), uintptr(heap))
+	return CFBinaryHeapRef(_r1), nil
 }
 
 // CFBinaryHeapCreateCopy creates a new mutable or fixed-mutable binary heap with the values from a pre-existing binary heap.
@@ -2515,16 +2498,17 @@ func CFBinaryHeapCreateCopy(allocator CFAllocatorRef, capacity CFIndex, heap CFB
 	return result
 }
 
-var _cFBinaryHeapGetCount func(heap CFBinaryHeapRef) CFIndex
+var _cFBinaryHeapGetCountSymbol uintptr
 var _cFBinaryHeapGetCountErr error
 
 // TryCFBinaryHeapGetCount is like [CFBinaryHeapGetCount] but returns an error
 // instead of panicking if CFBinaryHeapGetCount is unavailable at run time.
 func TryCFBinaryHeapGetCount(heap CFBinaryHeapRef) (CFIndex, error) {
-	if _cFBinaryHeapGetCount == nil {
+	if _cFBinaryHeapGetCountSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFBinaryHeapGetCount", "", _cFBinaryHeapGetCountErr)
 	}
-	return _cFBinaryHeapGetCount(heap), nil
+	_r1 := appleffi.Call1(_cFBinaryHeapGetCountSymbol, uintptr(heap))
+	return CFIndex(_r1), nil
 }
 
 // CFBinaryHeapGetCount returns the number of values currently in a binary heap.
@@ -2541,16 +2525,17 @@ func CFBinaryHeapGetCount(heap CFBinaryHeapRef) CFIndex {
 	return result
 }
 
-var _cFBinaryHeapGetCountOfValue func(heap CFBinaryHeapRef, value unsafe.Pointer) CFIndex
+var _cFBinaryHeapGetCountOfValueSymbol uintptr
 var _cFBinaryHeapGetCountOfValueErr error
 
 // TryCFBinaryHeapGetCountOfValue is like [CFBinaryHeapGetCountOfValue] but returns an error
 // instead of panicking if CFBinaryHeapGetCountOfValue is unavailable at run time.
 func TryCFBinaryHeapGetCountOfValue(heap CFBinaryHeapRef, value unsafe.Pointer) (CFIndex, error) {
-	if _cFBinaryHeapGetCountOfValue == nil {
+	if _cFBinaryHeapGetCountOfValueSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFBinaryHeapGetCountOfValue", "", _cFBinaryHeapGetCountOfValueErr)
 	}
-	return _cFBinaryHeapGetCountOfValue(heap, value), nil
+	_r1 := appleffi.Call2(_cFBinaryHeapGetCountOfValueSymbol, uintptr(heap), uintptr(value))
+	return CFIndex(_r1), nil
 }
 
 // CFBinaryHeapGetCountOfValue counts the number of times a given value occurs in a binary heap.
@@ -2567,16 +2552,17 @@ func CFBinaryHeapGetCountOfValue(heap CFBinaryHeapRef, value unsafe.Pointer) CFI
 	return result
 }
 
-var _cFBinaryHeapGetMinimum func(heap CFBinaryHeapRef) unsafe.Pointer
+var _cFBinaryHeapGetMinimumSymbol uintptr
 var _cFBinaryHeapGetMinimumErr error
 
 // TryCFBinaryHeapGetMinimum is like [CFBinaryHeapGetMinimum] but returns an error
 // instead of panicking if CFBinaryHeapGetMinimum is unavailable at run time.
 func TryCFBinaryHeapGetMinimum(heap CFBinaryHeapRef) (unsafe.Pointer, error) {
-	if _cFBinaryHeapGetMinimum == nil {
+	if _cFBinaryHeapGetMinimumSymbol == 0 {
 		return nil, symbolCallError("CFBinaryHeapGetMinimum", "", _cFBinaryHeapGetMinimumErr)
 	}
-	return _cFBinaryHeapGetMinimum(heap), nil
+	_r1 := appleffi.Call1(_cFBinaryHeapGetMinimumSymbol, uintptr(heap))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // CFBinaryHeapGetMinimum returns the minimum value in a binary heap.
@@ -2593,16 +2579,17 @@ func CFBinaryHeapGetMinimum(heap CFBinaryHeapRef) unsafe.Pointer {
 	return result
 }
 
-var _cFBinaryHeapGetMinimumIfPresent func(heap CFBinaryHeapRef, value unsafe.Pointer) bool
+var _cFBinaryHeapGetMinimumIfPresentSymbol uintptr
 var _cFBinaryHeapGetMinimumIfPresentErr error
 
 // TryCFBinaryHeapGetMinimumIfPresent is like [CFBinaryHeapGetMinimumIfPresent] but returns an error
 // instead of panicking if CFBinaryHeapGetMinimumIfPresent is unavailable at run time.
 func TryCFBinaryHeapGetMinimumIfPresent(heap CFBinaryHeapRef, value unsafe.Pointer) (bool, error) {
-	if _cFBinaryHeapGetMinimumIfPresent == nil {
+	if _cFBinaryHeapGetMinimumIfPresentSymbol == 0 {
 		return false, symbolCallError("CFBinaryHeapGetMinimumIfPresent", "", _cFBinaryHeapGetMinimumIfPresentErr)
 	}
-	return _cFBinaryHeapGetMinimumIfPresent(heap, value), nil
+	_r1 := appleffi.Call2(_cFBinaryHeapGetMinimumIfPresentSymbol, uintptr(heap), uintptr(value))
+	return byte(_r1) != 0, nil
 }
 
 // CFBinaryHeapGetMinimumIfPresent returns the minimum value in a binary heap, if present.
@@ -2646,16 +2633,16 @@ func CFBinaryHeapGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFBinaryHeapGetValues func(heap CFBinaryHeapRef, values unsafe.Pointer)
+var _cFBinaryHeapGetValuesSymbol uintptr
 var _cFBinaryHeapGetValuesErr error
 
 // TryCFBinaryHeapGetValues is like [CFBinaryHeapGetValues] but returns an error
 // instead of panicking if CFBinaryHeapGetValues is unavailable at run time.
 func TryCFBinaryHeapGetValues(heap CFBinaryHeapRef, values unsafe.Pointer) error {
-	if _cFBinaryHeapGetValues == nil {
+	if _cFBinaryHeapGetValuesSymbol == 0 {
 		return symbolCallError("CFBinaryHeapGetValues", "", _cFBinaryHeapGetValuesErr)
 	}
-	_cFBinaryHeapGetValues(heap, values)
+	appleffi.Call2(_cFBinaryHeapGetValuesSymbol, uintptr(heap), uintptr(values))
 	return nil
 }
 
@@ -2671,16 +2658,16 @@ func CFBinaryHeapGetValues(heap CFBinaryHeapRef, values unsafe.Pointer) {
 	}
 }
 
-var _cFBinaryHeapRemoveAllValues func(heap CFBinaryHeapRef)
+var _cFBinaryHeapRemoveAllValuesSymbol uintptr
 var _cFBinaryHeapRemoveAllValuesErr error
 
 // TryCFBinaryHeapRemoveAllValues is like [CFBinaryHeapRemoveAllValues] but returns an error
 // instead of panicking if CFBinaryHeapRemoveAllValues is unavailable at run time.
 func TryCFBinaryHeapRemoveAllValues(heap CFBinaryHeapRef) error {
-	if _cFBinaryHeapRemoveAllValues == nil {
+	if _cFBinaryHeapRemoveAllValuesSymbol == 0 {
 		return symbolCallError("CFBinaryHeapRemoveAllValues", "", _cFBinaryHeapRemoveAllValuesErr)
 	}
-	_cFBinaryHeapRemoveAllValues(heap)
+	appleffi.Call1(_cFBinaryHeapRemoveAllValuesSymbol, uintptr(heap))
 	return nil
 }
 
@@ -2696,16 +2683,16 @@ func CFBinaryHeapRemoveAllValues(heap CFBinaryHeapRef) {
 	}
 }
 
-var _cFBinaryHeapRemoveMinimumValue func(heap CFBinaryHeapRef)
+var _cFBinaryHeapRemoveMinimumValueSymbol uintptr
 var _cFBinaryHeapRemoveMinimumValueErr error
 
 // TryCFBinaryHeapRemoveMinimumValue is like [CFBinaryHeapRemoveMinimumValue] but returns an error
 // instead of panicking if CFBinaryHeapRemoveMinimumValue is unavailable at run time.
 func TryCFBinaryHeapRemoveMinimumValue(heap CFBinaryHeapRef) error {
-	if _cFBinaryHeapRemoveMinimumValue == nil {
+	if _cFBinaryHeapRemoveMinimumValueSymbol == 0 {
 		return symbolCallError("CFBinaryHeapRemoveMinimumValue", "", _cFBinaryHeapRemoveMinimumValueErr)
 	}
-	_cFBinaryHeapRemoveMinimumValue(heap)
+	appleffi.Call1(_cFBinaryHeapRemoveMinimumValueSymbol, uintptr(heap))
 	return nil
 }
 
@@ -2800,16 +2787,17 @@ func CFBitVectorCreateCopy(allocator CFAllocatorRef, bv CFBitVectorRef) CFBitVec
 	return result
 }
 
-var _cFBitVectorCreateMutable func(allocator CFAllocatorRef, capacity CFIndex) CFMutableBitVectorRef
+var _cFBitVectorCreateMutableSymbol uintptr
 var _cFBitVectorCreateMutableErr error
 
 // TryCFBitVectorCreateMutable is like [CFBitVectorCreateMutable] but returns an error
 // instead of panicking if CFBitVectorCreateMutable is unavailable at run time.
 func TryCFBitVectorCreateMutable(allocator CFAllocatorRef, capacity CFIndex) (CFMutableBitVectorRef, error) {
-	if _cFBitVectorCreateMutable == nil {
+	if _cFBitVectorCreateMutableSymbol == 0 {
 		return *new(CFMutableBitVectorRef), symbolCallError("CFBitVectorCreateMutable", "", _cFBitVectorCreateMutableErr)
 	}
-	return _cFBitVectorCreateMutable(allocator, capacity), nil
+	_r1 := appleffi.Call2(_cFBitVectorCreateMutableSymbol, uintptr(allocator), uintptr(capacity))
+	return CFMutableBitVectorRef(_r1), nil
 }
 
 // CFBitVectorCreateMutable creates a mutable bit vector.
@@ -2826,16 +2814,17 @@ func CFBitVectorCreateMutable(allocator CFAllocatorRef, capacity CFIndex) CFMuta
 	return result
 }
 
-var _cFBitVectorCreateMutableCopy func(allocator CFAllocatorRef, capacity CFIndex, bv CFBitVectorRef) CFMutableBitVectorRef
+var _cFBitVectorCreateMutableCopySymbol uintptr
 var _cFBitVectorCreateMutableCopyErr error
 
 // TryCFBitVectorCreateMutableCopy is like [CFBitVectorCreateMutableCopy] but returns an error
 // instead of panicking if CFBitVectorCreateMutableCopy is unavailable at run time.
 func TryCFBitVectorCreateMutableCopy(allocator CFAllocatorRef, capacity CFIndex, bv CFBitVectorRef) (CFMutableBitVectorRef, error) {
-	if _cFBitVectorCreateMutableCopy == nil {
+	if _cFBitVectorCreateMutableCopySymbol == 0 {
 		return *new(CFMutableBitVectorRef), symbolCallError("CFBitVectorCreateMutableCopy", "", _cFBitVectorCreateMutableCopyErr)
 	}
-	return _cFBitVectorCreateMutableCopy(allocator, capacity, bv), nil
+	_r1 := appleffi.Call3(_cFBitVectorCreateMutableCopySymbol, uintptr(allocator), uintptr(capacity), uintptr(bv))
+	return CFMutableBitVectorRef(_r1), nil
 }
 
 // CFBitVectorCreateMutableCopy creates a new mutable bit vector from a pre-existing bit vector.
@@ -2852,16 +2841,16 @@ func CFBitVectorCreateMutableCopy(allocator CFAllocatorRef, capacity CFIndex, bv
 	return result
 }
 
-var _cFBitVectorFlipBitAtIndex func(bv CFMutableBitVectorRef, idx CFIndex)
+var _cFBitVectorFlipBitAtIndexSymbol uintptr
 var _cFBitVectorFlipBitAtIndexErr error
 
 // TryCFBitVectorFlipBitAtIndex is like [CFBitVectorFlipBitAtIndex] but returns an error
 // instead of panicking if CFBitVectorFlipBitAtIndex is unavailable at run time.
 func TryCFBitVectorFlipBitAtIndex(bv CFMutableBitVectorRef, idx CFIndex) error {
-	if _cFBitVectorFlipBitAtIndex == nil {
+	if _cFBitVectorFlipBitAtIndexSymbol == 0 {
 		return symbolCallError("CFBitVectorFlipBitAtIndex", "", _cFBitVectorFlipBitAtIndexErr)
 	}
-	_cFBitVectorFlipBitAtIndex(bv, idx)
+	appleffi.Call2(_cFBitVectorFlipBitAtIndexSymbol, uintptr(bv), uintptr(idx))
 	return nil
 }
 
@@ -3086,16 +3075,16 @@ func CFBitVectorGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFBitVectorSetAllBits func(bv CFMutableBitVectorRef, value CFBit)
+var _cFBitVectorSetAllBitsSymbol uintptr
 var _cFBitVectorSetAllBitsErr error
 
 // TryCFBitVectorSetAllBits is like [CFBitVectorSetAllBits] but returns an error
 // instead of panicking if CFBitVectorSetAllBits is unavailable at run time.
 func TryCFBitVectorSetAllBits(bv CFMutableBitVectorRef, value CFBit) error {
-	if _cFBitVectorSetAllBits == nil {
+	if _cFBitVectorSetAllBitsSymbol == 0 {
 		return symbolCallError("CFBitVectorSetAllBits", "", _cFBitVectorSetAllBitsErr)
 	}
-	_cFBitVectorSetAllBits(bv, value)
+	appleffi.Call2(_cFBitVectorSetAllBitsSymbol, uintptr(bv), uintptr(value))
 	return nil
 }
 
@@ -3111,16 +3100,16 @@ func CFBitVectorSetAllBits(bv CFMutableBitVectorRef, value CFBit) {
 	}
 }
 
-var _cFBitVectorSetBitAtIndex func(bv CFMutableBitVectorRef, idx CFIndex, value CFBit)
+var _cFBitVectorSetBitAtIndexSymbol uintptr
 var _cFBitVectorSetBitAtIndexErr error
 
 // TryCFBitVectorSetBitAtIndex is like [CFBitVectorSetBitAtIndex] but returns an error
 // instead of panicking if CFBitVectorSetBitAtIndex is unavailable at run time.
 func TryCFBitVectorSetBitAtIndex(bv CFMutableBitVectorRef, idx CFIndex, value CFBit) error {
-	if _cFBitVectorSetBitAtIndex == nil {
+	if _cFBitVectorSetBitAtIndexSymbol == 0 {
 		return symbolCallError("CFBitVectorSetBitAtIndex", "", _cFBitVectorSetBitAtIndexErr)
 	}
-	_cFBitVectorSetBitAtIndex(bv, idx, value)
+	appleffi.Call3(_cFBitVectorSetBitAtIndexSymbol, uintptr(bv), uintptr(idx), uintptr(value))
 	return nil
 }
 
@@ -3161,16 +3150,16 @@ func CFBitVectorSetBits(bv CFMutableBitVectorRef, range_ CFRange, value CFBit) {
 	}
 }
 
-var _cFBitVectorSetCount func(bv CFMutableBitVectorRef, count CFIndex)
+var _cFBitVectorSetCountSymbol uintptr
 var _cFBitVectorSetCountErr error
 
 // TryCFBitVectorSetCount is like [CFBitVectorSetCount] but returns an error
 // instead of panicking if CFBitVectorSetCount is unavailable at run time.
 func TryCFBitVectorSetCount(bv CFMutableBitVectorRef, count CFIndex) error {
-	if _cFBitVectorSetCount == nil {
+	if _cFBitVectorSetCountSymbol == 0 {
 		return symbolCallError("CFBitVectorSetCount", "", _cFBitVectorSetCountErr)
 	}
-	_cFBitVectorSetCount(bv, count)
+	appleffi.Call2(_cFBitVectorSetCountSymbol, uintptr(bv), uintptr(count))
 	return nil
 }
 
@@ -3240,16 +3229,16 @@ func CFBooleanGetValue(boolean CFBooleanRef) bool {
 	return result
 }
 
-var _cFBundleCloseBundleResourceMap func(bundle CFBundleRef, refNum CFBundleRefNum)
+var _cFBundleCloseBundleResourceMapSymbol uintptr
 var _cFBundleCloseBundleResourceMapErr error
 
 // TryCFBundleCloseBundleResourceMap is like [CFBundleCloseBundleResourceMap] but returns an error
 // instead of panicking if CFBundleCloseBundleResourceMap is unavailable at run time.
 func TryCFBundleCloseBundleResourceMap(bundle CFBundleRef, refNum CFBundleRefNum) error {
-	if _cFBundleCloseBundleResourceMap == nil {
+	if _cFBundleCloseBundleResourceMapSymbol == 0 {
 		return symbolCallError("CFBundleCloseBundleResourceMap", "10.0", _cFBundleCloseBundleResourceMapErr)
 	}
-	_cFBundleCloseBundleResourceMap(bundle, refNum)
+	appleffi.Call2(_cFBundleCloseBundleResourceMapSymbol, uintptr(bundle), uintptr(refNum))
 	return nil
 }
 
@@ -3269,16 +3258,17 @@ func CFBundleCloseBundleResourceMap(bundle CFBundleRef, refNum CFBundleRefNum) {
 	}
 }
 
-var _cFBundleCopyAuxiliaryExecutableURL func(bundle CFBundleRef, executableName CFStringRef) CFURLRef
+var _cFBundleCopyAuxiliaryExecutableURLSymbol uintptr
 var _cFBundleCopyAuxiliaryExecutableURLErr error
 
 // TryCFBundleCopyAuxiliaryExecutableURL is like [CFBundleCopyAuxiliaryExecutableURL] but returns an error
 // instead of panicking if CFBundleCopyAuxiliaryExecutableURL is unavailable at run time.
 func TryCFBundleCopyAuxiliaryExecutableURL(bundle CFBundleRef, executableName CFStringRef) (CFURLRef, error) {
-	if _cFBundleCopyAuxiliaryExecutableURL == nil {
+	if _cFBundleCopyAuxiliaryExecutableURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopyAuxiliaryExecutableURL", "", _cFBundleCopyAuxiliaryExecutableURLErr)
 	}
-	return _cFBundleCopyAuxiliaryExecutableURL(bundle, executableName), nil
+	_r1 := appleffi.Call2(_cFBundleCopyAuxiliaryExecutableURLSymbol, uintptr(bundle), uintptr(executableName))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopyAuxiliaryExecutableURL returns the location of a bundle’s auxiliary executable code.
@@ -3295,16 +3285,17 @@ func CFBundleCopyAuxiliaryExecutableURL(bundle CFBundleRef, executableName CFStr
 	return result
 }
 
-var _cFBundleCopyBuiltInPlugInsURL func(bundle CFBundleRef) CFURLRef
+var _cFBundleCopyBuiltInPlugInsURLSymbol uintptr
 var _cFBundleCopyBuiltInPlugInsURLErr error
 
 // TryCFBundleCopyBuiltInPlugInsURL is like [CFBundleCopyBuiltInPlugInsURL] but returns an error
 // instead of panicking if CFBundleCopyBuiltInPlugInsURL is unavailable at run time.
 func TryCFBundleCopyBuiltInPlugInsURL(bundle CFBundleRef) (CFURLRef, error) {
-	if _cFBundleCopyBuiltInPlugInsURL == nil {
+	if _cFBundleCopyBuiltInPlugInsURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopyBuiltInPlugInsURL", "", _cFBundleCopyBuiltInPlugInsURLErr)
 	}
-	return _cFBundleCopyBuiltInPlugInsURL(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopyBuiltInPlugInsURLSymbol, uintptr(bundle))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopyBuiltInPlugInsURL returns the location of a bundle’s built in plug-in.
@@ -3321,16 +3312,17 @@ func CFBundleCopyBuiltInPlugInsURL(bundle CFBundleRef) CFURLRef {
 	return result
 }
 
-var _cFBundleCopyBundleLocalizations func(bundle CFBundleRef) CFArrayRef
+var _cFBundleCopyBundleLocalizationsSymbol uintptr
 var _cFBundleCopyBundleLocalizationsErr error
 
 // TryCFBundleCopyBundleLocalizations is like [CFBundleCopyBundleLocalizations] but returns an error
 // instead of panicking if CFBundleCopyBundleLocalizations is unavailable at run time.
 func TryCFBundleCopyBundleLocalizations(bundle CFBundleRef) (CFArrayRef, error) {
-	if _cFBundleCopyBundleLocalizations == nil {
+	if _cFBundleCopyBundleLocalizationsSymbol == 0 {
 		return *new(CFArrayRef), symbolCallError("CFBundleCopyBundleLocalizations", "", _cFBundleCopyBundleLocalizationsErr)
 	}
-	return _cFBundleCopyBundleLocalizations(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopyBundleLocalizationsSymbol, uintptr(bundle))
+	return CFArrayRef(_r1), nil
 }
 
 // CFBundleCopyBundleLocalizations returns an array containing a bundle’s localizations.
@@ -3347,16 +3339,17 @@ func CFBundleCopyBundleLocalizations(bundle CFBundleRef) CFArrayRef {
 	return result
 }
 
-var _cFBundleCopyBundleURL func(bundle CFBundleRef) CFURLRef
+var _cFBundleCopyBundleURLSymbol uintptr
 var _cFBundleCopyBundleURLErr error
 
 // TryCFBundleCopyBundleURL is like [CFBundleCopyBundleURL] but returns an error
 // instead of panicking if CFBundleCopyBundleURL is unavailable at run time.
 func TryCFBundleCopyBundleURL(bundle CFBundleRef) (CFURLRef, error) {
-	if _cFBundleCopyBundleURL == nil {
+	if _cFBundleCopyBundleURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopyBundleURL", "", _cFBundleCopyBundleURLErr)
 	}
-	return _cFBundleCopyBundleURL(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopyBundleURLSymbol, uintptr(bundle))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopyBundleURL returns the location of a bundle.
@@ -3373,16 +3366,17 @@ func CFBundleCopyBundleURL(bundle CFBundleRef) CFURLRef {
 	return result
 }
 
-var _cFBundleCopyExecutableArchitectures func(bundle CFBundleRef) CFArrayRef
+var _cFBundleCopyExecutableArchitecturesSymbol uintptr
 var _cFBundleCopyExecutableArchitecturesErr error
 
 // TryCFBundleCopyExecutableArchitectures is like [CFBundleCopyExecutableArchitectures] but returns an error
 // instead of panicking if CFBundleCopyExecutableArchitectures is unavailable at run time.
 func TryCFBundleCopyExecutableArchitectures(bundle CFBundleRef) (CFArrayRef, error) {
-	if _cFBundleCopyExecutableArchitectures == nil {
+	if _cFBundleCopyExecutableArchitecturesSymbol == 0 {
 		return *new(CFArrayRef), symbolCallError("CFBundleCopyExecutableArchitectures", "10.5", _cFBundleCopyExecutableArchitecturesErr)
 	}
-	return _cFBundleCopyExecutableArchitectures(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopyExecutableArchitecturesSymbol, uintptr(bundle))
+	return CFArrayRef(_r1), nil
 }
 
 // CFBundleCopyExecutableArchitectures returns an array of CFNumbers representing the architectures a given bundle provides.
@@ -3430,16 +3424,17 @@ func CFBundleCopyExecutableArchitecturesForURL(url CFURLRef) CFArrayRef {
 	return result
 }
 
-var _cFBundleCopyExecutableURL func(bundle CFBundleRef) CFURLRef
+var _cFBundleCopyExecutableURLSymbol uintptr
 var _cFBundleCopyExecutableURLErr error
 
 // TryCFBundleCopyExecutableURL is like [CFBundleCopyExecutableURL] but returns an error
 // instead of panicking if CFBundleCopyExecutableURL is unavailable at run time.
 func TryCFBundleCopyExecutableURL(bundle CFBundleRef) (CFURLRef, error) {
-	if _cFBundleCopyExecutableURL == nil {
+	if _cFBundleCopyExecutableURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopyExecutableURL", "", _cFBundleCopyExecutableURLErr)
 	}
-	return _cFBundleCopyExecutableURL(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopyExecutableURLSymbol, uintptr(bundle))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopyExecutableURL returns the location of a bundle’s main executable code.
@@ -3564,16 +3559,17 @@ func CFBundleCopyLocalizationsForURL(url CFURLRef) CFArrayRef {
 	return result
 }
 
-var _cFBundleCopyLocalizedString func(bundle CFBundleRef, key CFStringRef, value CFStringRef, tableName CFStringRef) CFStringRef
+var _cFBundleCopyLocalizedStringSymbol uintptr
 var _cFBundleCopyLocalizedStringErr error
 
 // TryCFBundleCopyLocalizedString is like [CFBundleCopyLocalizedString] but returns an error
 // instead of panicking if CFBundleCopyLocalizedString is unavailable at run time.
 func TryCFBundleCopyLocalizedString(bundle CFBundleRef, key CFStringRef, value CFStringRef, tableName CFStringRef) (CFStringRef, error) {
-	if _cFBundleCopyLocalizedString == nil {
+	if _cFBundleCopyLocalizedStringSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFBundleCopyLocalizedString", "", _cFBundleCopyLocalizedStringErr)
 	}
-	return _cFBundleCopyLocalizedString(bundle, key, value, tableName), nil
+	_r1 := appleffi.Call4(_cFBundleCopyLocalizedStringSymbol, uintptr(bundle), uintptr(key), uintptr(value), uintptr(tableName))
+	return CFStringRef(_r1), nil
 }
 
 // CFBundleCopyLocalizedString returns a localized string from a bundle’s strings file.
@@ -3590,16 +3586,17 @@ func CFBundleCopyLocalizedString(bundle CFBundleRef, key CFStringRef, value CFSt
 	return result
 }
 
-var _cFBundleCopyLocalizedStringForLocalizations func(bundle CFBundleRef, key CFStringRef, value CFStringRef, tableName CFStringRef, localizations CFArrayRef) CFStringRef
+var _cFBundleCopyLocalizedStringForLocalizationsSymbol uintptr
 var _cFBundleCopyLocalizedStringForLocalizationsErr error
 
 // TryCFBundleCopyLocalizedStringForLocalizations is like [CFBundleCopyLocalizedStringForLocalizations] but returns an error
 // instead of panicking if CFBundleCopyLocalizedStringForLocalizations is unavailable at run time.
 func TryCFBundleCopyLocalizedStringForLocalizations(bundle CFBundleRef, key CFStringRef, value CFStringRef, tableName CFStringRef, localizations CFArrayRef) (CFStringRef, error) {
-	if _cFBundleCopyLocalizedStringForLocalizations == nil {
+	if _cFBundleCopyLocalizedStringForLocalizationsSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFBundleCopyLocalizedStringForLocalizations", "15.4", _cFBundleCopyLocalizedStringForLocalizationsErr)
 	}
-	return _cFBundleCopyLocalizedStringForLocalizations(bundle, key, value, tableName, localizations), nil
+	_r1 := appleffi.Call5(_cFBundleCopyLocalizedStringForLocalizationsSymbol, uintptr(bundle), uintptr(key), uintptr(value), uintptr(tableName), uintptr(localizations))
+	return CFStringRef(_r1), nil
 }
 
 // CFBundleCopyLocalizedStringForLocalizations returns a localized string from a bundle’s strings file.
@@ -3645,16 +3642,17 @@ func CFBundleCopyPreferredLocalizationsFromArray(locArray CFArrayRef) CFArrayRef
 	return result
 }
 
-var _cFBundleCopyPrivateFrameworksURL func(bundle CFBundleRef) CFURLRef
+var _cFBundleCopyPrivateFrameworksURLSymbol uintptr
 var _cFBundleCopyPrivateFrameworksURLErr error
 
 // TryCFBundleCopyPrivateFrameworksURL is like [CFBundleCopyPrivateFrameworksURL] but returns an error
 // instead of panicking if CFBundleCopyPrivateFrameworksURL is unavailable at run time.
 func TryCFBundleCopyPrivateFrameworksURL(bundle CFBundleRef) (CFURLRef, error) {
-	if _cFBundleCopyPrivateFrameworksURL == nil {
+	if _cFBundleCopyPrivateFrameworksURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopyPrivateFrameworksURL", "", _cFBundleCopyPrivateFrameworksURLErr)
 	}
-	return _cFBundleCopyPrivateFrameworksURL(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopyPrivateFrameworksURLSymbol, uintptr(bundle))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopyPrivateFrameworksURL returns the location of a bundle’s private Frameworks directory.
@@ -3671,16 +3669,17 @@ func CFBundleCopyPrivateFrameworksURL(bundle CFBundleRef) CFURLRef {
 	return result
 }
 
-var _cFBundleCopyResourceURL func(bundle CFBundleRef, resourceName CFStringRef, resourceType CFStringRef, subDirName CFStringRef) CFURLRef
+var _cFBundleCopyResourceURLSymbol uintptr
 var _cFBundleCopyResourceURLErr error
 
 // TryCFBundleCopyResourceURL is like [CFBundleCopyResourceURL] but returns an error
 // instead of panicking if CFBundleCopyResourceURL is unavailable at run time.
 func TryCFBundleCopyResourceURL(bundle CFBundleRef, resourceName CFStringRef, resourceType CFStringRef, subDirName CFStringRef) (CFURLRef, error) {
-	if _cFBundleCopyResourceURL == nil {
+	if _cFBundleCopyResourceURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopyResourceURL", "", _cFBundleCopyResourceURLErr)
 	}
-	return _cFBundleCopyResourceURL(bundle, resourceName, resourceType, subDirName), nil
+	_r1 := appleffi.Call4(_cFBundleCopyResourceURLSymbol, uintptr(bundle), uintptr(resourceName), uintptr(resourceType), uintptr(subDirName))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopyResourceURL returns the location of a resource contained in the specified bundle.
@@ -3697,16 +3696,17 @@ func CFBundleCopyResourceURL(bundle CFBundleRef, resourceName CFStringRef, resou
 	return result
 }
 
-var _cFBundleCopyResourceURLForLocalization func(bundle CFBundleRef, resourceName CFStringRef, resourceType CFStringRef, subDirName CFStringRef, localizationName CFStringRef) CFURLRef
+var _cFBundleCopyResourceURLForLocalizationSymbol uintptr
 var _cFBundleCopyResourceURLForLocalizationErr error
 
 // TryCFBundleCopyResourceURLForLocalization is like [CFBundleCopyResourceURLForLocalization] but returns an error
 // instead of panicking if CFBundleCopyResourceURLForLocalization is unavailable at run time.
 func TryCFBundleCopyResourceURLForLocalization(bundle CFBundleRef, resourceName CFStringRef, resourceType CFStringRef, subDirName CFStringRef, localizationName CFStringRef) (CFURLRef, error) {
-	if _cFBundleCopyResourceURLForLocalization == nil {
+	if _cFBundleCopyResourceURLForLocalizationSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopyResourceURLForLocalization", "", _cFBundleCopyResourceURLForLocalizationErr)
 	}
-	return _cFBundleCopyResourceURLForLocalization(bundle, resourceName, resourceType, subDirName, localizationName), nil
+	_r1 := appleffi.Call5(_cFBundleCopyResourceURLForLocalizationSymbol, uintptr(bundle), uintptr(resourceName), uintptr(resourceType), uintptr(subDirName), uintptr(localizationName))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopyResourceURLForLocalization returns the location of a localized resource in a bundle.
@@ -3750,16 +3750,17 @@ func CFBundleCopyResourceURLInDirectory(bundleURL CFURLRef, resourceName CFStrin
 	return result
 }
 
-var _cFBundleCopyResourceURLsOfType func(bundle CFBundleRef, resourceType CFStringRef, subDirName CFStringRef) CFArrayRef
+var _cFBundleCopyResourceURLsOfTypeSymbol uintptr
 var _cFBundleCopyResourceURLsOfTypeErr error
 
 // TryCFBundleCopyResourceURLsOfType is like [CFBundleCopyResourceURLsOfType] but returns an error
 // instead of panicking if CFBundleCopyResourceURLsOfType is unavailable at run time.
 func TryCFBundleCopyResourceURLsOfType(bundle CFBundleRef, resourceType CFStringRef, subDirName CFStringRef) (CFArrayRef, error) {
-	if _cFBundleCopyResourceURLsOfType == nil {
+	if _cFBundleCopyResourceURLsOfTypeSymbol == 0 {
 		return *new(CFArrayRef), symbolCallError("CFBundleCopyResourceURLsOfType", "", _cFBundleCopyResourceURLsOfTypeErr)
 	}
-	return _cFBundleCopyResourceURLsOfType(bundle, resourceType, subDirName), nil
+	_r1 := appleffi.Call3(_cFBundleCopyResourceURLsOfTypeSymbol, uintptr(bundle), uintptr(resourceType), uintptr(subDirName))
+	return CFArrayRef(_r1), nil
 }
 
 // CFBundleCopyResourceURLsOfType assembles an array of URLs specifying all of the resources of the specified type found in a bundle.
@@ -3776,16 +3777,17 @@ func CFBundleCopyResourceURLsOfType(bundle CFBundleRef, resourceType CFStringRef
 	return result
 }
 
-var _cFBundleCopyResourceURLsOfTypeForLocalization func(bundle CFBundleRef, resourceType CFStringRef, subDirName CFStringRef, localizationName CFStringRef) CFArrayRef
+var _cFBundleCopyResourceURLsOfTypeForLocalizationSymbol uintptr
 var _cFBundleCopyResourceURLsOfTypeForLocalizationErr error
 
 // TryCFBundleCopyResourceURLsOfTypeForLocalization is like [CFBundleCopyResourceURLsOfTypeForLocalization] but returns an error
 // instead of panicking if CFBundleCopyResourceURLsOfTypeForLocalization is unavailable at run time.
 func TryCFBundleCopyResourceURLsOfTypeForLocalization(bundle CFBundleRef, resourceType CFStringRef, subDirName CFStringRef, localizationName CFStringRef) (CFArrayRef, error) {
-	if _cFBundleCopyResourceURLsOfTypeForLocalization == nil {
+	if _cFBundleCopyResourceURLsOfTypeForLocalizationSymbol == 0 {
 		return *new(CFArrayRef), symbolCallError("CFBundleCopyResourceURLsOfTypeForLocalization", "", _cFBundleCopyResourceURLsOfTypeForLocalizationErr)
 	}
-	return _cFBundleCopyResourceURLsOfTypeForLocalization(bundle, resourceType, subDirName, localizationName), nil
+	_r1 := appleffi.Call4(_cFBundleCopyResourceURLsOfTypeForLocalizationSymbol, uintptr(bundle), uintptr(resourceType), uintptr(subDirName), uintptr(localizationName))
+	return CFArrayRef(_r1), nil
 }
 
 // CFBundleCopyResourceURLsOfTypeForLocalization returns an array containing copies of the URL locations for a specified bundle, resource, and localization name.
@@ -3829,16 +3831,17 @@ func CFBundleCopyResourceURLsOfTypeInDirectory(bundleURL CFURLRef, resourceType 
 	return result
 }
 
-var _cFBundleCopyResourcesDirectoryURL func(bundle CFBundleRef) CFURLRef
+var _cFBundleCopyResourcesDirectoryURLSymbol uintptr
 var _cFBundleCopyResourcesDirectoryURLErr error
 
 // TryCFBundleCopyResourcesDirectoryURL is like [CFBundleCopyResourcesDirectoryURL] but returns an error
 // instead of panicking if CFBundleCopyResourcesDirectoryURL is unavailable at run time.
 func TryCFBundleCopyResourcesDirectoryURL(bundle CFBundleRef) (CFURLRef, error) {
-	if _cFBundleCopyResourcesDirectoryURL == nil {
+	if _cFBundleCopyResourcesDirectoryURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopyResourcesDirectoryURL", "", _cFBundleCopyResourcesDirectoryURLErr)
 	}
-	return _cFBundleCopyResourcesDirectoryURL(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopyResourcesDirectoryURLSymbol, uintptr(bundle))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopyResourcesDirectoryURL returns the location of a bundle’s Resources directory.
@@ -3855,16 +3858,17 @@ func CFBundleCopyResourcesDirectoryURL(bundle CFBundleRef) CFURLRef {
 	return result
 }
 
-var _cFBundleCopySharedFrameworksURL func(bundle CFBundleRef) CFURLRef
+var _cFBundleCopySharedFrameworksURLSymbol uintptr
 var _cFBundleCopySharedFrameworksURLErr error
 
 // TryCFBundleCopySharedFrameworksURL is like [CFBundleCopySharedFrameworksURL] but returns an error
 // instead of panicking if CFBundleCopySharedFrameworksURL is unavailable at run time.
 func TryCFBundleCopySharedFrameworksURL(bundle CFBundleRef) (CFURLRef, error) {
-	if _cFBundleCopySharedFrameworksURL == nil {
+	if _cFBundleCopySharedFrameworksURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopySharedFrameworksURL", "", _cFBundleCopySharedFrameworksURLErr)
 	}
-	return _cFBundleCopySharedFrameworksURL(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopySharedFrameworksURLSymbol, uintptr(bundle))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopySharedFrameworksURL returns the location of a bundle’s shared frameworks directory.
@@ -3881,16 +3885,17 @@ func CFBundleCopySharedFrameworksURL(bundle CFBundleRef) CFURLRef {
 	return result
 }
 
-var _cFBundleCopySharedSupportURL func(bundle CFBundleRef) CFURLRef
+var _cFBundleCopySharedSupportURLSymbol uintptr
 var _cFBundleCopySharedSupportURLErr error
 
 // TryCFBundleCopySharedSupportURL is like [CFBundleCopySharedSupportURL] but returns an error
 // instead of panicking if CFBundleCopySharedSupportURL is unavailable at run time.
 func TryCFBundleCopySharedSupportURL(bundle CFBundleRef) (CFURLRef, error) {
-	if _cFBundleCopySharedSupportURL == nil {
+	if _cFBundleCopySharedSupportURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopySharedSupportURL", "", _cFBundleCopySharedSupportURLErr)
 	}
-	return _cFBundleCopySharedSupportURL(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopySharedSupportURLSymbol, uintptr(bundle))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopySharedSupportURL returns the location of a bundle’s shared support files directory.
@@ -3907,16 +3912,17 @@ func CFBundleCopySharedSupportURL(bundle CFBundleRef) CFURLRef {
 	return result
 }
 
-var _cFBundleCopySupportFilesDirectoryURL func(bundle CFBundleRef) CFURLRef
+var _cFBundleCopySupportFilesDirectoryURLSymbol uintptr
 var _cFBundleCopySupportFilesDirectoryURLErr error
 
 // TryCFBundleCopySupportFilesDirectoryURL is like [CFBundleCopySupportFilesDirectoryURL] but returns an error
 // instead of panicking if CFBundleCopySupportFilesDirectoryURL is unavailable at run time.
 func TryCFBundleCopySupportFilesDirectoryURL(bundle CFBundleRef) (CFURLRef, error) {
-	if _cFBundleCopySupportFilesDirectoryURL == nil {
+	if _cFBundleCopySupportFilesDirectoryURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFBundleCopySupportFilesDirectoryURL", "", _cFBundleCopySupportFilesDirectoryURLErr)
 	}
-	return _cFBundleCopySupportFilesDirectoryURL(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleCopySupportFilesDirectoryURLSymbol, uintptr(bundle))
+	return CFURLRef(_r1), nil
 }
 
 // CFBundleCopySupportFilesDirectoryURL returns the location of the bundle’s support files directory.
@@ -3933,16 +3939,17 @@ func CFBundleCopySupportFilesDirectoryURL(bundle CFBundleRef) CFURLRef {
 	return result
 }
 
-var _cFBundleCreate func(allocator CFAllocatorRef, bundleURL CFURLRef) CFBundleRef
+var _cFBundleCreateSymbol uintptr
 var _cFBundleCreateErr error
 
 // TryCFBundleCreate is like [CFBundleCreate] but returns an error
 // instead of panicking if CFBundleCreate is unavailable at run time.
 func TryCFBundleCreate(allocator CFAllocatorRef, bundleURL CFURLRef) (CFBundleRef, error) {
-	if _cFBundleCreate == nil {
+	if _cFBundleCreateSymbol == 0 {
 		return *new(CFBundleRef), symbolCallError("CFBundleCreate", "", _cFBundleCreateErr)
 	}
-	return _cFBundleCreate(allocator, bundleURL), nil
+	_r1 := appleffi.Call2(_cFBundleCreateSymbol, uintptr(allocator), uintptr(bundleURL))
+	return CFBundleRef(_r1), nil
 }
 
 // CFBundleCreate creates a CFBundle object.
@@ -4013,16 +4020,17 @@ func CFBundleGetAllBundles() CFArrayRef {
 	return result
 }
 
-var _cFBundleGetBundleWithIdentifier func(bundleID CFStringRef) CFBundleRef
+var _cFBundleGetBundleWithIdentifierSymbol uintptr
 var _cFBundleGetBundleWithIdentifierErr error
 
 // TryCFBundleGetBundleWithIdentifier is like [CFBundleGetBundleWithIdentifier] but returns an error
 // instead of panicking if CFBundleGetBundleWithIdentifier is unavailable at run time.
 func TryCFBundleGetBundleWithIdentifier(bundleID CFStringRef) (CFBundleRef, error) {
-	if _cFBundleGetBundleWithIdentifier == nil {
+	if _cFBundleGetBundleWithIdentifierSymbol == 0 {
 		return *new(CFBundleRef), symbolCallError("CFBundleGetBundleWithIdentifier", "", _cFBundleGetBundleWithIdentifierErr)
 	}
-	return _cFBundleGetBundleWithIdentifier(bundleID), nil
+	_r1 := appleffi.Call1(_cFBundleGetBundleWithIdentifierSymbol, uintptr(bundleID))
+	return CFBundleRef(_r1), nil
 }
 
 // CFBundleGetBundleWithIdentifier locate a bundle given its program-defined identifier.
@@ -4039,16 +4047,17 @@ func CFBundleGetBundleWithIdentifier(bundleID CFStringRef) CFBundleRef {
 	return result
 }
 
-var _cFBundleGetDataPointerForName func(bundle CFBundleRef, symbolName CFStringRef) unsafe.Pointer
+var _cFBundleGetDataPointerForNameSymbol uintptr
 var _cFBundleGetDataPointerForNameErr error
 
 // TryCFBundleGetDataPointerForName is like [CFBundleGetDataPointerForName] but returns an error
 // instead of panicking if CFBundleGetDataPointerForName is unavailable at run time.
 func TryCFBundleGetDataPointerForName(bundle CFBundleRef, symbolName CFStringRef) (unsafe.Pointer, error) {
-	if _cFBundleGetDataPointerForName == nil {
+	if _cFBundleGetDataPointerForNameSymbol == 0 {
 		return nil, symbolCallError("CFBundleGetDataPointerForName", "", _cFBundleGetDataPointerForNameErr)
 	}
-	return _cFBundleGetDataPointerForName(bundle, symbolName), nil
+	_r1 := appleffi.Call2(_cFBundleGetDataPointerForNameSymbol, uintptr(bundle), uintptr(symbolName))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // CFBundleGetDataPointerForName returns a data pointer to a symbol of the given name.
@@ -4065,16 +4074,16 @@ func CFBundleGetDataPointerForName(bundle CFBundleRef, symbolName CFStringRef) u
 	return result
 }
 
-var _cFBundleGetDataPointersForNames func(bundle CFBundleRef, symbolNames CFArrayRef, stbl unsafe.Pointer)
+var _cFBundleGetDataPointersForNamesSymbol uintptr
 var _cFBundleGetDataPointersForNamesErr error
 
 // TryCFBundleGetDataPointersForNames is like [CFBundleGetDataPointersForNames] but returns an error
 // instead of panicking if CFBundleGetDataPointersForNames is unavailable at run time.
 func TryCFBundleGetDataPointersForNames(bundle CFBundleRef, symbolNames CFArrayRef, stbl unsafe.Pointer) error {
-	if _cFBundleGetDataPointersForNames == nil {
+	if _cFBundleGetDataPointersForNamesSymbol == 0 {
 		return symbolCallError("CFBundleGetDataPointersForNames", "", _cFBundleGetDataPointersForNamesErr)
 	}
-	_cFBundleGetDataPointersForNames(bundle, symbolNames, stbl)
+	appleffi.Call3(_cFBundleGetDataPointersForNamesSymbol, uintptr(bundle), uintptr(symbolNames), uintptr(stbl))
 	return nil
 }
 
@@ -4090,16 +4099,17 @@ func CFBundleGetDataPointersForNames(bundle CFBundleRef, symbolNames CFArrayRef,
 	}
 }
 
-var _cFBundleGetDevelopmentRegion func(bundle CFBundleRef) CFStringRef
+var _cFBundleGetDevelopmentRegionSymbol uintptr
 var _cFBundleGetDevelopmentRegionErr error
 
 // TryCFBundleGetDevelopmentRegion is like [CFBundleGetDevelopmentRegion] but returns an error
 // instead of panicking if CFBundleGetDevelopmentRegion is unavailable at run time.
 func TryCFBundleGetDevelopmentRegion(bundle CFBundleRef) (CFStringRef, error) {
-	if _cFBundleGetDevelopmentRegion == nil {
+	if _cFBundleGetDevelopmentRegionSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFBundleGetDevelopmentRegion", "", _cFBundleGetDevelopmentRegionErr)
 	}
-	return _cFBundleGetDevelopmentRegion(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleGetDevelopmentRegionSymbol, uintptr(bundle))
+	return CFStringRef(_r1), nil
 }
 
 // CFBundleGetDevelopmentRegion returns the bundle’s development region from the bundle’s information property list.
@@ -4116,16 +4126,17 @@ func CFBundleGetDevelopmentRegion(bundle CFBundleRef) CFStringRef {
 	return result
 }
 
-var _cFBundleGetFunctionPointerForName func(bundle CFBundleRef, functionName CFStringRef) unsafe.Pointer
+var _cFBundleGetFunctionPointerForNameSymbol uintptr
 var _cFBundleGetFunctionPointerForNameErr error
 
 // TryCFBundleGetFunctionPointerForName is like [CFBundleGetFunctionPointerForName] but returns an error
 // instead of panicking if CFBundleGetFunctionPointerForName is unavailable at run time.
 func TryCFBundleGetFunctionPointerForName(bundle CFBundleRef, functionName CFStringRef) (unsafe.Pointer, error) {
-	if _cFBundleGetFunctionPointerForName == nil {
+	if _cFBundleGetFunctionPointerForNameSymbol == 0 {
 		return nil, symbolCallError("CFBundleGetFunctionPointerForName", "", _cFBundleGetFunctionPointerForNameErr)
 	}
-	return _cFBundleGetFunctionPointerForName(bundle, functionName), nil
+	_r1 := appleffi.Call2(_cFBundleGetFunctionPointerForNameSymbol, uintptr(bundle), uintptr(functionName))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // CFBundleGetFunctionPointerForName returns a pointer to a function in a bundle’s executable code using the function name as the search key.
@@ -4142,16 +4153,16 @@ func CFBundleGetFunctionPointerForName(bundle CFBundleRef, functionName CFString
 	return result
 }
 
-var _cFBundleGetFunctionPointersForNames func(bundle CFBundleRef, functionNames CFArrayRef, ftbl unsafe.Pointer)
+var _cFBundleGetFunctionPointersForNamesSymbol uintptr
 var _cFBundleGetFunctionPointersForNamesErr error
 
 // TryCFBundleGetFunctionPointersForNames is like [CFBundleGetFunctionPointersForNames] but returns an error
 // instead of panicking if CFBundleGetFunctionPointersForNames is unavailable at run time.
 func TryCFBundleGetFunctionPointersForNames(bundle CFBundleRef, functionNames CFArrayRef, ftbl unsafe.Pointer) error {
-	if _cFBundleGetFunctionPointersForNames == nil {
+	if _cFBundleGetFunctionPointersForNamesSymbol == 0 {
 		return symbolCallError("CFBundleGetFunctionPointersForNames", "", _cFBundleGetFunctionPointersForNamesErr)
 	}
-	_cFBundleGetFunctionPointersForNames(bundle, functionNames, ftbl)
+	appleffi.Call3(_cFBundleGetFunctionPointersForNamesSymbol, uintptr(bundle), uintptr(functionNames), uintptr(ftbl))
 	return nil
 }
 
@@ -4167,16 +4178,17 @@ func CFBundleGetFunctionPointersForNames(bundle CFBundleRef, functionNames CFArr
 	}
 }
 
-var _cFBundleGetIdentifier func(bundle CFBundleRef) CFStringRef
+var _cFBundleGetIdentifierSymbol uintptr
 var _cFBundleGetIdentifierErr error
 
 // TryCFBundleGetIdentifier is like [CFBundleGetIdentifier] but returns an error
 // instead of panicking if CFBundleGetIdentifier is unavailable at run time.
 func TryCFBundleGetIdentifier(bundle CFBundleRef) (CFStringRef, error) {
-	if _cFBundleGetIdentifier == nil {
+	if _cFBundleGetIdentifierSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFBundleGetIdentifier", "", _cFBundleGetIdentifierErr)
 	}
-	return _cFBundleGetIdentifier(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleGetIdentifierSymbol, uintptr(bundle))
+	return CFStringRef(_r1), nil
 }
 
 // CFBundleGetIdentifier returns the bundle identifier from a bundle’s information property list.
@@ -4193,16 +4205,17 @@ func CFBundleGetIdentifier(bundle CFBundleRef) CFStringRef {
 	return result
 }
 
-var _cFBundleGetInfoDictionary func(bundle CFBundleRef) CFDictionaryRef
+var _cFBundleGetInfoDictionarySymbol uintptr
 var _cFBundleGetInfoDictionaryErr error
 
 // TryCFBundleGetInfoDictionary is like [CFBundleGetInfoDictionary] but returns an error
 // instead of panicking if CFBundleGetInfoDictionary is unavailable at run time.
 func TryCFBundleGetInfoDictionary(bundle CFBundleRef) (CFDictionaryRef, error) {
-	if _cFBundleGetInfoDictionary == nil {
+	if _cFBundleGetInfoDictionarySymbol == 0 {
 		return *new(CFDictionaryRef), symbolCallError("CFBundleGetInfoDictionary", "", _cFBundleGetInfoDictionaryErr)
 	}
-	return _cFBundleGetInfoDictionary(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleGetInfoDictionarySymbol, uintptr(bundle))
+	return CFDictionaryRef(_r1), nil
 }
 
 // CFBundleGetInfoDictionary returns a bundle’s information dictionary.
@@ -4219,16 +4232,17 @@ func CFBundleGetInfoDictionary(bundle CFBundleRef) CFDictionaryRef {
 	return result
 }
 
-var _cFBundleGetLocalInfoDictionary func(bundle CFBundleRef) CFDictionaryRef
+var _cFBundleGetLocalInfoDictionarySymbol uintptr
 var _cFBundleGetLocalInfoDictionaryErr error
 
 // TryCFBundleGetLocalInfoDictionary is like [CFBundleGetLocalInfoDictionary] but returns an error
 // instead of panicking if CFBundleGetLocalInfoDictionary is unavailable at run time.
 func TryCFBundleGetLocalInfoDictionary(bundle CFBundleRef) (CFDictionaryRef, error) {
-	if _cFBundleGetLocalInfoDictionary == nil {
+	if _cFBundleGetLocalInfoDictionarySymbol == 0 {
 		return *new(CFDictionaryRef), symbolCallError("CFBundleGetLocalInfoDictionary", "", _cFBundleGetLocalInfoDictionaryErr)
 	}
-	return _cFBundleGetLocalInfoDictionary(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleGetLocalInfoDictionarySymbol, uintptr(bundle))
+	return CFDictionaryRef(_r1), nil
 }
 
 // CFBundleGetLocalInfoDictionary returns a bundle’s localized information dictionary.
@@ -4245,16 +4259,17 @@ func CFBundleGetLocalInfoDictionary(bundle CFBundleRef) CFDictionaryRef {
 	return result
 }
 
-var _cFBundleGetMainBundle func() CFBundleRef
+var _cFBundleGetMainBundleSymbol uintptr
 var _cFBundleGetMainBundleErr error
 
 // TryCFBundleGetMainBundle is like [CFBundleGetMainBundle] but returns an error
 // instead of panicking if CFBundleGetMainBundle is unavailable at run time.
 func TryCFBundleGetMainBundle() (CFBundleRef, error) {
-	if _cFBundleGetMainBundle == nil {
+	if _cFBundleGetMainBundleSymbol == 0 {
 		return *new(CFBundleRef), symbolCallError("CFBundleGetMainBundle", "", _cFBundleGetMainBundleErr)
 	}
-	return _cFBundleGetMainBundle(), nil
+	_r1 := appleffi.Call0(_cFBundleGetMainBundleSymbol)
+	return CFBundleRef(_r1), nil
 }
 
 // CFBundleGetMainBundle returns an application’s main bundle.
@@ -4271,16 +4286,16 @@ func CFBundleGetMainBundle() CFBundleRef {
 	return result
 }
 
-var _cFBundleGetPackageInfo func(bundle CFBundleRef, packageType *uint32, packageCreator *uint32)
+var _cFBundleGetPackageInfoSymbol uintptr
 var _cFBundleGetPackageInfoErr error
 
 // TryCFBundleGetPackageInfo is like [CFBundleGetPackageInfo] but returns an error
 // instead of panicking if CFBundleGetPackageInfo is unavailable at run time.
 func TryCFBundleGetPackageInfo(bundle CFBundleRef, packageType *uint32, packageCreator *uint32) error {
-	if _cFBundleGetPackageInfo == nil {
+	if _cFBundleGetPackageInfoSymbol == 0 {
 		return symbolCallError("CFBundleGetPackageInfo", "", _cFBundleGetPackageInfoErr)
 	}
-	_cFBundleGetPackageInfo(bundle, packageType, packageCreator)
+	appleffi.Call3(_cFBundleGetPackageInfoSymbol, uintptr(bundle), uintptr(unsafe.Pointer(packageType)), uintptr(unsafe.Pointer(packageCreator)))
 	return nil
 }
 
@@ -4323,16 +4338,17 @@ func CFBundleGetPackageInfoInDirectory(url CFURLRef, packageType *uint32, packag
 	return result
 }
 
-var _cFBundleGetPlugIn func(bundle CFBundleRef) CFPlugInRef
+var _cFBundleGetPlugInSymbol uintptr
 var _cFBundleGetPlugInErr error
 
 // TryCFBundleGetPlugIn is like [CFBundleGetPlugIn] but returns an error
 // instead of panicking if CFBundleGetPlugIn is unavailable at run time.
 func TryCFBundleGetPlugIn(bundle CFBundleRef) (CFPlugInRef, error) {
-	if _cFBundleGetPlugIn == nil {
+	if _cFBundleGetPlugInSymbol == 0 {
 		return *new(CFPlugInRef), symbolCallError("CFBundleGetPlugIn", "", _cFBundleGetPlugInErr)
 	}
-	return _cFBundleGetPlugIn(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleGetPlugInSymbol, uintptr(bundle))
+	return CFPlugInRef(_r1), nil
 }
 
 // CFBundleGetPlugIn returns a bundle’s plug-in.
@@ -4402,16 +4418,17 @@ func CFBundleGetValueForInfoDictionaryKey(bundle CFBundleRef, key CFStringRef) C
 	return result
 }
 
-var _cFBundleGetVersionNumber func(bundle CFBundleRef) uint32
+var _cFBundleGetVersionNumberSymbol uintptr
 var _cFBundleGetVersionNumberErr error
 
 // TryCFBundleGetVersionNumber is like [CFBundleGetVersionNumber] but returns an error
 // instead of panicking if CFBundleGetVersionNumber is unavailable at run time.
 func TryCFBundleGetVersionNumber(bundle CFBundleRef) (uint32, error) {
-	if _cFBundleGetVersionNumber == nil {
+	if _cFBundleGetVersionNumberSymbol == 0 {
 		return 0, symbolCallError("CFBundleGetVersionNumber", "", _cFBundleGetVersionNumberErr)
 	}
-	return _cFBundleGetVersionNumber(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleGetVersionNumberSymbol, uintptr(bundle))
+	return uint32(_r1), nil
 }
 
 // CFBundleGetVersionNumber returns a bundle’s version number.
@@ -4457,16 +4474,17 @@ func CFBundleIsArchitectureLoadable(arch int32) bool {
 	return result
 }
 
-var _cFBundleIsExecutableLoadable func(bundle CFBundleRef) bool
+var _cFBundleIsExecutableLoadableSymbol uintptr
 var _cFBundleIsExecutableLoadableErr error
 
 // TryCFBundleIsExecutableLoadable is like [CFBundleIsExecutableLoadable] but returns an error
 // instead of panicking if CFBundleIsExecutableLoadable is unavailable at run time.
 func TryCFBundleIsExecutableLoadable(bundle CFBundleRef) (bool, error) {
-	if _cFBundleIsExecutableLoadable == nil {
+	if _cFBundleIsExecutableLoadableSymbol == 0 {
 		return false, symbolCallError("CFBundleIsExecutableLoadable", "11.0", _cFBundleIsExecutableLoadableErr)
 	}
-	return _cFBundleIsExecutableLoadable(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleIsExecutableLoadableSymbol, uintptr(bundle))
+	return byte(_r1) != 0, nil
 }
 
 // CFBundleIsExecutableLoadable.
@@ -4514,16 +4532,17 @@ func CFBundleIsExecutableLoadableForURL(url CFURLRef) bool {
 	return result
 }
 
-var _cFBundleIsExecutableLoaded func(bundle CFBundleRef) bool
+var _cFBundleIsExecutableLoadedSymbol uintptr
 var _cFBundleIsExecutableLoadedErr error
 
 // TryCFBundleIsExecutableLoaded is like [CFBundleIsExecutableLoaded] but returns an error
 // instead of panicking if CFBundleIsExecutableLoaded is unavailable at run time.
 func TryCFBundleIsExecutableLoaded(bundle CFBundleRef) (bool, error) {
-	if _cFBundleIsExecutableLoaded == nil {
+	if _cFBundleIsExecutableLoadedSymbol == 0 {
 		return false, symbolCallError("CFBundleIsExecutableLoaded", "", _cFBundleIsExecutableLoadedErr)
 	}
-	return _cFBundleIsExecutableLoaded(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleIsExecutableLoadedSymbol, uintptr(bundle))
+	return byte(_r1) != 0, nil
 }
 
 // CFBundleIsExecutableLoaded obtains information about the load status for a bundle’s main executable.
@@ -4540,16 +4559,17 @@ func CFBundleIsExecutableLoaded(bundle CFBundleRef) bool {
 	return result
 }
 
-var _cFBundleLoadExecutable func(bundle CFBundleRef) bool
+var _cFBundleLoadExecutableSymbol uintptr
 var _cFBundleLoadExecutableErr error
 
 // TryCFBundleLoadExecutable is like [CFBundleLoadExecutable] but returns an error
 // instead of panicking if CFBundleLoadExecutable is unavailable at run time.
 func TryCFBundleLoadExecutable(bundle CFBundleRef) (bool, error) {
-	if _cFBundleLoadExecutable == nil {
+	if _cFBundleLoadExecutableSymbol == 0 {
 		return false, symbolCallError("CFBundleLoadExecutable", "", _cFBundleLoadExecutableErr)
 	}
-	return _cFBundleLoadExecutable(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleLoadExecutableSymbol, uintptr(bundle))
+	return byte(_r1) != 0, nil
 }
 
 // CFBundleLoadExecutable loads a bundle’s main executable code into memory and dynamically links it into the running application.
@@ -4566,16 +4586,17 @@ func CFBundleLoadExecutable(bundle CFBundleRef) bool {
 	return result
 }
 
-var _cFBundleLoadExecutableAndReturnError func(bundle CFBundleRef, err *CFErrorRef) bool
+var _cFBundleLoadExecutableAndReturnErrorSymbol uintptr
 var _cFBundleLoadExecutableAndReturnErrorErr error
 
 // TryCFBundleLoadExecutableAndReturnError is like [CFBundleLoadExecutableAndReturnError] but returns an error
 // instead of panicking if CFBundleLoadExecutableAndReturnError is unavailable at run time.
 func TryCFBundleLoadExecutableAndReturnError(bundle CFBundleRef, err *CFErrorRef) (bool, error) {
-	if _cFBundleLoadExecutableAndReturnError == nil {
+	if _cFBundleLoadExecutableAndReturnErrorSymbol == 0 {
 		return false, symbolCallError("CFBundleLoadExecutableAndReturnError", "10.5", _cFBundleLoadExecutableAndReturnErrorErr)
 	}
-	return _cFBundleLoadExecutableAndReturnError(bundle, err), nil
+	_r1 := appleffi.Call2(_cFBundleLoadExecutableAndReturnErrorSymbol, uintptr(bundle), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // CFBundleLoadExecutableAndReturnError returns a Boolean value that indicates whether a given bundle is loaded, attempting to load it if necessary.
@@ -4594,16 +4615,17 @@ func CFBundleLoadExecutableAndReturnError(bundle CFBundleRef, err *CFErrorRef) b
 	return result
 }
 
-var _cFBundleOpenBundleResourceFiles func(bundle CFBundleRef, refNum *CFBundleRefNum, localizedRefNum *CFBundleRefNum) int32
+var _cFBundleOpenBundleResourceFilesSymbol uintptr
 var _cFBundleOpenBundleResourceFilesErr error
 
 // TryCFBundleOpenBundleResourceFiles is like [CFBundleOpenBundleResourceFiles] but returns an error
 // instead of panicking if CFBundleOpenBundleResourceFiles is unavailable at run time.
 func TryCFBundleOpenBundleResourceFiles(bundle CFBundleRef, refNum *CFBundleRefNum, localizedRefNum *CFBundleRefNum) (int32, error) {
-	if _cFBundleOpenBundleResourceFiles == nil {
+	if _cFBundleOpenBundleResourceFilesSymbol == 0 {
 		return 0, symbolCallError("CFBundleOpenBundleResourceFiles", "10.0", _cFBundleOpenBundleResourceFilesErr)
 	}
-	return _cFBundleOpenBundleResourceFiles(bundle, refNum, localizedRefNum), nil
+	_r1 := appleffi.Call3(_cFBundleOpenBundleResourceFilesSymbol, uintptr(bundle), uintptr(unsafe.Pointer(refNum)), uintptr(unsafe.Pointer(localizedRefNum)))
+	return int32(_r1), nil
 }
 
 // CFBundleOpenBundleResourceFiles opens the non-localized and localized resource files (if any) for a bundle in separate resource maps.
@@ -4624,16 +4646,17 @@ func CFBundleOpenBundleResourceFiles(bundle CFBundleRef, refNum *CFBundleRefNum,
 	return result
 }
 
-var _cFBundleOpenBundleResourceMap func(bundle CFBundleRef) CFBundleRefNum
+var _cFBundleOpenBundleResourceMapSymbol uintptr
 var _cFBundleOpenBundleResourceMapErr error
 
 // TryCFBundleOpenBundleResourceMap is like [CFBundleOpenBundleResourceMap] but returns an error
 // instead of panicking if CFBundleOpenBundleResourceMap is unavailable at run time.
 func TryCFBundleOpenBundleResourceMap(bundle CFBundleRef) (CFBundleRefNum, error) {
-	if _cFBundleOpenBundleResourceMap == nil {
+	if _cFBundleOpenBundleResourceMapSymbol == 0 {
 		return *new(CFBundleRefNum), symbolCallError("CFBundleOpenBundleResourceMap", "10.0", _cFBundleOpenBundleResourceMapErr)
 	}
-	return _cFBundleOpenBundleResourceMap(bundle), nil
+	_r1 := appleffi.Call1(_cFBundleOpenBundleResourceMapSymbol, uintptr(bundle))
+	return CFBundleRefNum(_r1), nil
 }
 
 // CFBundleOpenBundleResourceMap opens the non-localized and localized resource files (if any) for a bundle in a single resource map.
@@ -4654,16 +4677,17 @@ func CFBundleOpenBundleResourceMap(bundle CFBundleRef) CFBundleRefNum {
 	return result
 }
 
-var _cFBundlePreflightExecutable func(bundle CFBundleRef, err *CFErrorRef) bool
+var _cFBundlePreflightExecutableSymbol uintptr
 var _cFBundlePreflightExecutableErr error
 
 // TryCFBundlePreflightExecutable is like [CFBundlePreflightExecutable] but returns an error
 // instead of panicking if CFBundlePreflightExecutable is unavailable at run time.
 func TryCFBundlePreflightExecutable(bundle CFBundleRef, err *CFErrorRef) (bool, error) {
-	if _cFBundlePreflightExecutable == nil {
+	if _cFBundlePreflightExecutableSymbol == 0 {
 		return false, symbolCallError("CFBundlePreflightExecutable", "10.5", _cFBundlePreflightExecutableErr)
 	}
-	return _cFBundlePreflightExecutable(bundle, err), nil
+	_r1 := appleffi.Call2(_cFBundlePreflightExecutableSymbol, uintptr(bundle), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // CFBundlePreflightExecutable returns a Boolean value that indicates whether a given bundle is loaded or appears to be loadable.
@@ -4682,16 +4706,16 @@ func CFBundlePreflightExecutable(bundle CFBundleRef, err *CFErrorRef) bool {
 	return result
 }
 
-var _cFBundleUnloadExecutable func(bundle CFBundleRef)
+var _cFBundleUnloadExecutableSymbol uintptr
 var _cFBundleUnloadExecutableErr error
 
 // TryCFBundleUnloadExecutable is like [CFBundleUnloadExecutable] but returns an error
 // instead of panicking if CFBundleUnloadExecutable is unavailable at run time.
 func TryCFBundleUnloadExecutable(bundle CFBundleRef) error {
-	if _cFBundleUnloadExecutable == nil {
+	if _cFBundleUnloadExecutableSymbol == 0 {
 		return symbolCallError("CFBundleUnloadExecutable", "", _cFBundleUnloadExecutableErr)
 	}
-	_cFBundleUnloadExecutable(bundle)
+	appleffi.Call1(_cFBundleUnloadExecutableSymbol, uintptr(bundle))
 	return nil
 }
 
@@ -4707,16 +4731,17 @@ func CFBundleUnloadExecutable(bundle CFBundleRef) {
 	}
 }
 
-var _cFCalendarCopyCurrent func() CFCalendarRef
+var _cFCalendarCopyCurrentSymbol uintptr
 var _cFCalendarCopyCurrentErr error
 
 // TryCFCalendarCopyCurrent is like [CFCalendarCopyCurrent] but returns an error
 // instead of panicking if CFCalendarCopyCurrent is unavailable at run time.
 func TryCFCalendarCopyCurrent() (CFCalendarRef, error) {
-	if _cFCalendarCopyCurrent == nil {
+	if _cFCalendarCopyCurrentSymbol == 0 {
 		return *new(CFCalendarRef), symbolCallError("CFCalendarCopyCurrent", "", _cFCalendarCopyCurrentErr)
 	}
-	return _cFCalendarCopyCurrent(), nil
+	_r1 := appleffi.Call0(_cFCalendarCopyCurrentSymbol)
+	return CFCalendarRef(_r1), nil
 }
 
 // CFCalendarCopyCurrent returns a copy of the logical calendar for the current user.
@@ -4733,16 +4758,17 @@ func CFCalendarCopyCurrent() CFCalendarRef {
 	return result
 }
 
-var _cFCalendarCopyLocale func(calendar CFCalendarRef) CFLocaleRef
+var _cFCalendarCopyLocaleSymbol uintptr
 var _cFCalendarCopyLocaleErr error
 
 // TryCFCalendarCopyLocale is like [CFCalendarCopyLocale] but returns an error
 // instead of panicking if CFCalendarCopyLocale is unavailable at run time.
 func TryCFCalendarCopyLocale(calendar CFCalendarRef) (CFLocaleRef, error) {
-	if _cFCalendarCopyLocale == nil {
+	if _cFCalendarCopyLocaleSymbol == 0 {
 		return *new(CFLocaleRef), symbolCallError("CFCalendarCopyLocale", "", _cFCalendarCopyLocaleErr)
 	}
-	return _cFCalendarCopyLocale(calendar), nil
+	_r1 := appleffi.Call1(_cFCalendarCopyLocaleSymbol, uintptr(calendar))
+	return CFLocaleRef(_r1), nil
 }
 
 // CFCalendarCopyLocale returns a locale object for a specified calendar.
@@ -4759,16 +4785,17 @@ func CFCalendarCopyLocale(calendar CFCalendarRef) CFLocaleRef {
 	return result
 }
 
-var _cFCalendarCopyTimeZone func(calendar CFCalendarRef) CFTimeZoneRef
+var _cFCalendarCopyTimeZoneSymbol uintptr
 var _cFCalendarCopyTimeZoneErr error
 
 // TryCFCalendarCopyTimeZone is like [CFCalendarCopyTimeZone] but returns an error
 // instead of panicking if CFCalendarCopyTimeZone is unavailable at run time.
 func TryCFCalendarCopyTimeZone(calendar CFCalendarRef) (CFTimeZoneRef, error) {
-	if _cFCalendarCopyTimeZone == nil {
+	if _cFCalendarCopyTimeZoneSymbol == 0 {
 		return *new(CFTimeZoneRef), symbolCallError("CFCalendarCopyTimeZone", "", _cFCalendarCopyTimeZoneErr)
 	}
-	return _cFCalendarCopyTimeZone(calendar), nil
+	_r1 := appleffi.Call1(_cFCalendarCopyTimeZoneSymbol, uintptr(calendar))
+	return CFTimeZoneRef(_r1), nil
 }
 
 // CFCalendarCopyTimeZone returns a time zone object for a specified calendar.
@@ -4811,16 +4838,17 @@ func CFCalendarCreateWithIdentifier(allocator CFAllocatorRef, identifier CFCalen
 	return result
 }
 
-var _cFCalendarGetFirstWeekday func(calendar CFCalendarRef) CFIndex
+var _cFCalendarGetFirstWeekdaySymbol uintptr
 var _cFCalendarGetFirstWeekdayErr error
 
 // TryCFCalendarGetFirstWeekday is like [CFCalendarGetFirstWeekday] but returns an error
 // instead of panicking if CFCalendarGetFirstWeekday is unavailable at run time.
 func TryCFCalendarGetFirstWeekday(calendar CFCalendarRef) (CFIndex, error) {
-	if _cFCalendarGetFirstWeekday == nil {
+	if _cFCalendarGetFirstWeekdaySymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFCalendarGetFirstWeekday", "", _cFCalendarGetFirstWeekdayErr)
 	}
-	return _cFCalendarGetFirstWeekday(calendar), nil
+	_r1 := appleffi.Call1(_cFCalendarGetFirstWeekdaySymbol, uintptr(calendar))
+	return CFIndex(_r1), nil
 }
 
 // CFCalendarGetFirstWeekday returns the index of first weekday for a specified calendar.
@@ -4889,16 +4917,17 @@ func CFCalendarGetMaximumRangeOfUnit(calendar CFCalendarRef, unit CFCalendarUnit
 	return result
 }
 
-var _cFCalendarGetMinimumDaysInFirstWeek func(calendar CFCalendarRef) CFIndex
+var _cFCalendarGetMinimumDaysInFirstWeekSymbol uintptr
 var _cFCalendarGetMinimumDaysInFirstWeekErr error
 
 // TryCFCalendarGetMinimumDaysInFirstWeek is like [CFCalendarGetMinimumDaysInFirstWeek] but returns an error
 // instead of panicking if CFCalendarGetMinimumDaysInFirstWeek is unavailable at run time.
 func TryCFCalendarGetMinimumDaysInFirstWeek(calendar CFCalendarRef) (CFIndex, error) {
-	if _cFCalendarGetMinimumDaysInFirstWeek == nil {
+	if _cFCalendarGetMinimumDaysInFirstWeekSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFCalendarGetMinimumDaysInFirstWeek", "", _cFCalendarGetMinimumDaysInFirstWeekErr)
 	}
-	return _cFCalendarGetMinimumDaysInFirstWeek(calendar), nil
+	_r1 := appleffi.Call1(_cFCalendarGetMinimumDaysInFirstWeekSymbol, uintptr(calendar))
+	return CFIndex(_r1), nil
 }
 
 // CFCalendarGetMinimumDaysInFirstWeek returns the minimum number of days in the first week of a specified calendar.
@@ -4941,16 +4970,22 @@ func CFCalendarGetMinimumRangeOfUnit(calendar CFCalendarRef, unit CFCalendarUnit
 	return result
 }
 
-var _cFCalendarGetOrdinalityOfUnit func(calendar CFCalendarRef, smallerUnit CFCalendarUnit, biggerUnit CFCalendarUnit, at CFAbsoluteTime) CFIndex
+var _cFCalendarGetOrdinalityOfUnitSymbol uintptr
 var _cFCalendarGetOrdinalityOfUnitErr error
 
 // TryCFCalendarGetOrdinalityOfUnit is like [CFCalendarGetOrdinalityOfUnit] but returns an error
 // instead of panicking if CFCalendarGetOrdinalityOfUnit is unavailable at run time.
 func TryCFCalendarGetOrdinalityOfUnit(calendar CFCalendarRef, smallerUnit CFCalendarUnit, biggerUnit CFCalendarUnit, at CFAbsoluteTime) (CFIndex, error) {
-	if _cFCalendarGetOrdinalityOfUnit == nil {
+	if _cFCalendarGetOrdinalityOfUnitSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFCalendarGetOrdinalityOfUnit", "", _cFCalendarGetOrdinalityOfUnitErr)
 	}
-	return _cFCalendarGetOrdinalityOfUnit(calendar, smallerUnit, biggerUnit, at), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(calendar)
+	_args[1] = uintptr(smallerUnit)
+	_args[2] = uintptr(biggerUnit)
+	_args[3] = uintptr(math.Float64bits(float64(at)))
+	_r1, _, _ := appleffi.Call(_cFCalendarGetOrdinalityOfUnitSymbol, 4, &_args, 0x8)
+	return CFIndex(_r1), nil
 }
 
 // CFCalendarGetOrdinalityOfUnit returns the ordinal number of a calendrical unit within a larger unit at a specified absolute time.
@@ -4993,16 +5028,31 @@ func CFCalendarGetRangeOfUnit(calendar CFCalendarRef, smallerUnit CFCalendarUnit
 	return result
 }
 
-var _cFCalendarGetTimeRangeOfUnit func(calendar CFCalendarRef, unit CFCalendarUnit, at CFAbsoluteTime, startp *CFAbsoluteTime, tip *CFTimeInterval) bool
+var _cFCalendarGetTimeRangeOfUnitSymbol uintptr
 var _cFCalendarGetTimeRangeOfUnitErr error
 
 // TryCFCalendarGetTimeRangeOfUnit is like [CFCalendarGetTimeRangeOfUnit] but returns an error
 // instead of panicking if CFCalendarGetTimeRangeOfUnit is unavailable at run time.
 func TryCFCalendarGetTimeRangeOfUnit(calendar CFCalendarRef, unit CFCalendarUnit, at CFAbsoluteTime, startp *CFAbsoluteTime, tip *CFTimeInterval) (bool, error) {
-	if _cFCalendarGetTimeRangeOfUnit == nil {
+	if _cFCalendarGetTimeRangeOfUnitSymbol == 0 {
 		return false, symbolCallError("CFCalendarGetTimeRangeOfUnit", "10.5", _cFCalendarGetTimeRangeOfUnitErr)
 	}
-	return _cFCalendarGetTimeRangeOfUnit(calendar, unit, at, startp, tip), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if startp != nil {
+		_pinner.Pin(startp)
+	}
+	if tip != nil {
+		_pinner.Pin(tip)
+	}
+	_args[0] = uintptr(calendar)
+	_args[1] = uintptr(unit)
+	_args[2] = uintptr(math.Float64bits(float64(at)))
+	_args[3] = uintptr(unsafe.Pointer(startp))
+	_args[4] = uintptr(unsafe.Pointer(tip))
+	_r1, _, _ := appleffi.Call(_cFCalendarGetTimeRangeOfUnitSymbol, 5, &_args, 0x4)
+	return byte(_r1) != 0, nil
 }
 
 // CFCalendarGetTimeRangeOfUnit returns by reference the start time and duration of a given calendar unit that contains a given absolute time.
@@ -5048,16 +5098,16 @@ func CFCalendarGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFCalendarSetFirstWeekday func(calendar CFCalendarRef, wkdy CFIndex)
+var _cFCalendarSetFirstWeekdaySymbol uintptr
 var _cFCalendarSetFirstWeekdayErr error
 
 // TryCFCalendarSetFirstWeekday is like [CFCalendarSetFirstWeekday] but returns an error
 // instead of panicking if CFCalendarSetFirstWeekday is unavailable at run time.
 func TryCFCalendarSetFirstWeekday(calendar CFCalendarRef, wkdy CFIndex) error {
-	if _cFCalendarSetFirstWeekday == nil {
+	if _cFCalendarSetFirstWeekdaySymbol == 0 {
 		return symbolCallError("CFCalendarSetFirstWeekday", "", _cFCalendarSetFirstWeekdayErr)
 	}
-	_cFCalendarSetFirstWeekday(calendar, wkdy)
+	appleffi.Call2(_cFCalendarSetFirstWeekdaySymbol, uintptr(calendar), uintptr(wkdy))
 	return nil
 }
 
@@ -5073,16 +5123,16 @@ func CFCalendarSetFirstWeekday(calendar CFCalendarRef, wkdy CFIndex) {
 	}
 }
 
-var _cFCalendarSetLocale func(calendar CFCalendarRef, locale CFLocaleRef)
+var _cFCalendarSetLocaleSymbol uintptr
 var _cFCalendarSetLocaleErr error
 
 // TryCFCalendarSetLocale is like [CFCalendarSetLocale] but returns an error
 // instead of panicking if CFCalendarSetLocale is unavailable at run time.
 func TryCFCalendarSetLocale(calendar CFCalendarRef, locale CFLocaleRef) error {
-	if _cFCalendarSetLocale == nil {
+	if _cFCalendarSetLocaleSymbol == 0 {
 		return symbolCallError("CFCalendarSetLocale", "", _cFCalendarSetLocaleErr)
 	}
-	_cFCalendarSetLocale(calendar, locale)
+	appleffi.Call2(_cFCalendarSetLocaleSymbol, uintptr(calendar), uintptr(locale))
 	return nil
 }
 
@@ -5098,16 +5148,16 @@ func CFCalendarSetLocale(calendar CFCalendarRef, locale CFLocaleRef) {
 	}
 }
 
-var _cFCalendarSetMinimumDaysInFirstWeek func(calendar CFCalendarRef, mwd CFIndex)
+var _cFCalendarSetMinimumDaysInFirstWeekSymbol uintptr
 var _cFCalendarSetMinimumDaysInFirstWeekErr error
 
 // TryCFCalendarSetMinimumDaysInFirstWeek is like [CFCalendarSetMinimumDaysInFirstWeek] but returns an error
 // instead of panicking if CFCalendarSetMinimumDaysInFirstWeek is unavailable at run time.
 func TryCFCalendarSetMinimumDaysInFirstWeek(calendar CFCalendarRef, mwd CFIndex) error {
-	if _cFCalendarSetMinimumDaysInFirstWeek == nil {
+	if _cFCalendarSetMinimumDaysInFirstWeekSymbol == 0 {
 		return symbolCallError("CFCalendarSetMinimumDaysInFirstWeek", "", _cFCalendarSetMinimumDaysInFirstWeekErr)
 	}
-	_cFCalendarSetMinimumDaysInFirstWeek(calendar, mwd)
+	appleffi.Call2(_cFCalendarSetMinimumDaysInFirstWeekSymbol, uintptr(calendar), uintptr(mwd))
 	return nil
 }
 
@@ -5123,16 +5173,16 @@ func CFCalendarSetMinimumDaysInFirstWeek(calendar CFCalendarRef, mwd CFIndex) {
 	}
 }
 
-var _cFCalendarSetTimeZone func(calendar CFCalendarRef, tz CFTimeZoneRef)
+var _cFCalendarSetTimeZoneSymbol uintptr
 var _cFCalendarSetTimeZoneErr error
 
 // TryCFCalendarSetTimeZone is like [CFCalendarSetTimeZone] but returns an error
 // instead of panicking if CFCalendarSetTimeZone is unavailable at run time.
 func TryCFCalendarSetTimeZone(calendar CFCalendarRef, tz CFTimeZoneRef) error {
-	if _cFCalendarSetTimeZone == nil {
+	if _cFCalendarSetTimeZoneSymbol == 0 {
 		return symbolCallError("CFCalendarSetTimeZone", "", _cFCalendarSetTimeZoneErr)
 	}
-	_cFCalendarSetTimeZone(calendar, tz)
+	appleffi.Call2(_cFCalendarSetTimeZoneSymbol, uintptr(calendar), uintptr(tz))
 	return nil
 }
 
@@ -5173,16 +5223,16 @@ func CFCharacterSetAddCharactersInRange(theSet CFMutableCharacterSetRef, theRang
 	}
 }
 
-var _cFCharacterSetAddCharactersInString func(theSet CFMutableCharacterSetRef, theString CFStringRef)
+var _cFCharacterSetAddCharactersInStringSymbol uintptr
 var _cFCharacterSetAddCharactersInStringErr error
 
 // TryCFCharacterSetAddCharactersInString is like [CFCharacterSetAddCharactersInString] but returns an error
 // instead of panicking if CFCharacterSetAddCharactersInString is unavailable at run time.
 func TryCFCharacterSetAddCharactersInString(theSet CFMutableCharacterSetRef, theString CFStringRef) error {
-	if _cFCharacterSetAddCharactersInString == nil {
+	if _cFCharacterSetAddCharactersInStringSymbol == 0 {
 		return symbolCallError("CFCharacterSetAddCharactersInString", "", _cFCharacterSetAddCharactersInStringErr)
 	}
-	_cFCharacterSetAddCharactersInString(theSet, theString)
+	appleffi.Call2(_cFCharacterSetAddCharactersInStringSymbol, uintptr(theSet), uintptr(theString))
 	return nil
 }
 
@@ -5279,16 +5329,17 @@ func CFCharacterSetCreateInvertedSet(alloc CFAllocatorRef, theSet CFCharacterSet
 	return result
 }
 
-var _cFCharacterSetCreateMutable func(alloc CFAllocatorRef) CFMutableCharacterSetRef
+var _cFCharacterSetCreateMutableSymbol uintptr
 var _cFCharacterSetCreateMutableErr error
 
 // TryCFCharacterSetCreateMutable is like [CFCharacterSetCreateMutable] but returns an error
 // instead of panicking if CFCharacterSetCreateMutable is unavailable at run time.
 func TryCFCharacterSetCreateMutable(alloc CFAllocatorRef) (CFMutableCharacterSetRef, error) {
-	if _cFCharacterSetCreateMutable == nil {
+	if _cFCharacterSetCreateMutableSymbol == 0 {
 		return *new(CFMutableCharacterSetRef), symbolCallError("CFCharacterSetCreateMutable", "", _cFCharacterSetCreateMutableErr)
 	}
-	return _cFCharacterSetCreateMutable(alloc), nil
+	_r1 := appleffi.Call1(_cFCharacterSetCreateMutableSymbol, uintptr(alloc))
+	return CFMutableCharacterSetRef(_r1), nil
 }
 
 // CFCharacterSetCreateMutable creates a new empty mutable character set.
@@ -5305,16 +5356,17 @@ func CFCharacterSetCreateMutable(alloc CFAllocatorRef) CFMutableCharacterSetRef 
 	return result
 }
 
-var _cFCharacterSetCreateMutableCopy func(alloc CFAllocatorRef, theSet CFCharacterSetRef) CFMutableCharacterSetRef
+var _cFCharacterSetCreateMutableCopySymbol uintptr
 var _cFCharacterSetCreateMutableCopyErr error
 
 // TryCFCharacterSetCreateMutableCopy is like [CFCharacterSetCreateMutableCopy] but returns an error
 // instead of panicking if CFCharacterSetCreateMutableCopy is unavailable at run time.
 func TryCFCharacterSetCreateMutableCopy(alloc CFAllocatorRef, theSet CFCharacterSetRef) (CFMutableCharacterSetRef, error) {
-	if _cFCharacterSetCreateMutableCopy == nil {
+	if _cFCharacterSetCreateMutableCopySymbol == 0 {
 		return *new(CFMutableCharacterSetRef), symbolCallError("CFCharacterSetCreateMutableCopy", "", _cFCharacterSetCreateMutableCopyErr)
 	}
-	return _cFCharacterSetCreateMutableCopy(alloc, theSet), nil
+	_r1 := appleffi.Call2(_cFCharacterSetCreateMutableCopySymbol, uintptr(alloc), uintptr(theSet))
+	return CFMutableCharacterSetRef(_r1), nil
 }
 
 // CFCharacterSetCreateMutableCopy creates a new mutable character set with the values from another character set.
@@ -5492,16 +5544,16 @@ func CFCharacterSetHasMemberInPlane(theSet CFCharacterSetRef, thePlane CFIndex) 
 	return result
 }
 
-var _cFCharacterSetIntersect func(theSet CFMutableCharacterSetRef, theOtherSet CFCharacterSetRef)
+var _cFCharacterSetIntersectSymbol uintptr
 var _cFCharacterSetIntersectErr error
 
 // TryCFCharacterSetIntersect is like [CFCharacterSetIntersect] but returns an error
 // instead of panicking if CFCharacterSetIntersect is unavailable at run time.
 func TryCFCharacterSetIntersect(theSet CFMutableCharacterSetRef, theOtherSet CFCharacterSetRef) error {
-	if _cFCharacterSetIntersect == nil {
+	if _cFCharacterSetIntersectSymbol == 0 {
 		return symbolCallError("CFCharacterSetIntersect", "", _cFCharacterSetIntersectErr)
 	}
-	_cFCharacterSetIntersect(theSet, theOtherSet)
+	appleffi.Call2(_cFCharacterSetIntersectSymbol, uintptr(theSet), uintptr(theOtherSet))
 	return nil
 }
 
@@ -5517,16 +5569,16 @@ func CFCharacterSetIntersect(theSet CFMutableCharacterSetRef, theOtherSet CFChar
 	}
 }
 
-var _cFCharacterSetInvert func(theSet CFMutableCharacterSetRef)
+var _cFCharacterSetInvertSymbol uintptr
 var _cFCharacterSetInvertErr error
 
 // TryCFCharacterSetInvert is like [CFCharacterSetInvert] but returns an error
 // instead of panicking if CFCharacterSetInvert is unavailable at run time.
 func TryCFCharacterSetInvert(theSet CFMutableCharacterSetRef) error {
-	if _cFCharacterSetInvert == nil {
+	if _cFCharacterSetInvertSymbol == 0 {
 		return symbolCallError("CFCharacterSetInvert", "", _cFCharacterSetInvertErr)
 	}
-	_cFCharacterSetInvert(theSet)
+	appleffi.Call1(_cFCharacterSetInvertSymbol, uintptr(theSet))
 	return nil
 }
 
@@ -5648,16 +5700,16 @@ func CFCharacterSetRemoveCharactersInRange(theSet CFMutableCharacterSetRef, theR
 	}
 }
 
-var _cFCharacterSetRemoveCharactersInString func(theSet CFMutableCharacterSetRef, theString CFStringRef)
+var _cFCharacterSetRemoveCharactersInStringSymbol uintptr
 var _cFCharacterSetRemoveCharactersInStringErr error
 
 // TryCFCharacterSetRemoveCharactersInString is like [CFCharacterSetRemoveCharactersInString] but returns an error
 // instead of panicking if CFCharacterSetRemoveCharactersInString is unavailable at run time.
 func TryCFCharacterSetRemoveCharactersInString(theSet CFMutableCharacterSetRef, theString CFStringRef) error {
-	if _cFCharacterSetRemoveCharactersInString == nil {
+	if _cFCharacterSetRemoveCharactersInStringSymbol == 0 {
 		return symbolCallError("CFCharacterSetRemoveCharactersInString", "", _cFCharacterSetRemoveCharactersInStringErr)
 	}
-	_cFCharacterSetRemoveCharactersInString(theSet, theString)
+	appleffi.Call2(_cFCharacterSetRemoveCharactersInStringSymbol, uintptr(theSet), uintptr(theString))
 	return nil
 }
 
@@ -5673,16 +5725,16 @@ func CFCharacterSetRemoveCharactersInString(theSet CFMutableCharacterSetRef, the
 	}
 }
 
-var _cFCharacterSetUnion func(theSet CFMutableCharacterSetRef, theOtherSet CFCharacterSetRef)
+var _cFCharacterSetUnionSymbol uintptr
 var _cFCharacterSetUnionErr error
 
 // TryCFCharacterSetUnion is like [CFCharacterSetUnion] but returns an error
 // instead of panicking if CFCharacterSetUnion is unavailable at run time.
 func TryCFCharacterSetUnion(theSet CFMutableCharacterSetRef, theOtherSet CFCharacterSetRef) error {
-	if _cFCharacterSetUnion == nil {
+	if _cFCharacterSetUnionSymbol == 0 {
 		return symbolCallError("CFCharacterSetUnion", "", _cFCharacterSetUnionErr)
 	}
-	_cFCharacterSetUnion(theSet, theOtherSet)
+	appleffi.Call2(_cFCharacterSetUnionSymbol, uintptr(theSet), uintptr(theOtherSet))
 	return nil
 }
 
@@ -5829,16 +5881,17 @@ func CFDataCreateCopy(allocator CFAllocatorRef, theData CFDataRef) CFDataRef {
 	return result
 }
 
-var _cFDataCreateMutable func(allocator CFAllocatorRef, capacity CFIndex) CFMutableDataRef
+var _cFDataCreateMutableSymbol uintptr
 var _cFDataCreateMutableErr error
 
 // TryCFDataCreateMutable is like [CFDataCreateMutable] but returns an error
 // instead of panicking if CFDataCreateMutable is unavailable at run time.
 func TryCFDataCreateMutable(allocator CFAllocatorRef, capacity CFIndex) (CFMutableDataRef, error) {
-	if _cFDataCreateMutable == nil {
+	if _cFDataCreateMutableSymbol == 0 {
 		return *new(CFMutableDataRef), symbolCallError("CFDataCreateMutable", "", _cFDataCreateMutableErr)
 	}
-	return _cFDataCreateMutable(allocator, capacity), nil
+	_r1 := appleffi.Call2(_cFDataCreateMutableSymbol, uintptr(allocator), uintptr(capacity))
+	return CFMutableDataRef(_r1), nil
 }
 
 // CFDataCreateMutable creates an empty CFMutableData object.
@@ -5855,16 +5908,17 @@ func CFDataCreateMutable(allocator CFAllocatorRef, capacity CFIndex) CFMutableDa
 	return result
 }
 
-var _cFDataCreateMutableCopy func(allocator CFAllocatorRef, capacity CFIndex, theData CFDataRef) CFMutableDataRef
+var _cFDataCreateMutableCopySymbol uintptr
 var _cFDataCreateMutableCopyErr error
 
 // TryCFDataCreateMutableCopy is like [CFDataCreateMutableCopy] but returns an error
 // instead of panicking if CFDataCreateMutableCopy is unavailable at run time.
 func TryCFDataCreateMutableCopy(allocator CFAllocatorRef, capacity CFIndex, theData CFDataRef) (CFMutableDataRef, error) {
-	if _cFDataCreateMutableCopy == nil {
+	if _cFDataCreateMutableCopySymbol == 0 {
 		return *new(CFMutableDataRef), symbolCallError("CFDataCreateMutableCopy", "", _cFDataCreateMutableCopyErr)
 	}
-	return _cFDataCreateMutableCopy(allocator, capacity, theData), nil
+	_r1 := appleffi.Call3(_cFDataCreateMutableCopySymbol, uintptr(allocator), uintptr(capacity), uintptr(theData))
+	return CFMutableDataRef(_r1), nil
 }
 
 // CFDataCreateMutableCopy creates a CFMutableData object by copying another CFData object.
@@ -6039,16 +6093,17 @@ func CFDataGetLength(theData CFDataRef) CFIndex {
 	return result
 }
 
-var _cFDataGetMutableBytePtr func(theData CFMutableDataRef) *uint8
+var _cFDataGetMutableBytePtrSymbol uintptr
 var _cFDataGetMutableBytePtrErr error
 
 // TryCFDataGetMutableBytePtr is like [CFDataGetMutableBytePtr] but returns an error
 // instead of panicking if CFDataGetMutableBytePtr is unavailable at run time.
 func TryCFDataGetMutableBytePtr(theData CFMutableDataRef) (*uint8, error) {
-	if _cFDataGetMutableBytePtr == nil {
+	if _cFDataGetMutableBytePtrSymbol == 0 {
 		return nil, symbolCallError("CFDataGetMutableBytePtr", "", _cFDataGetMutableBytePtrErr)
 	}
-	return _cFDataGetMutableBytePtr(theData), nil
+	_r1 := appleffi.Call1(_cFDataGetMutableBytePtrSymbol, uintptr(theData))
+	return *(*(*uint8))(unsafe.Pointer(&_r1)), nil
 }
 
 // CFDataGetMutableBytePtr returns a pointer to a mutable byte buffer of a CFMutableData object.
@@ -6092,16 +6147,16 @@ func CFDataGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFDataIncreaseLength func(theData CFMutableDataRef, extraLength CFIndex)
+var _cFDataIncreaseLengthSymbol uintptr
 var _cFDataIncreaseLengthErr error
 
 // TryCFDataIncreaseLength is like [CFDataIncreaseLength] but returns an error
 // instead of panicking if CFDataIncreaseLength is unavailable at run time.
 func TryCFDataIncreaseLength(theData CFMutableDataRef, extraLength CFIndex) error {
-	if _cFDataIncreaseLength == nil {
+	if _cFDataIncreaseLengthSymbol == 0 {
 		return symbolCallError("CFDataIncreaseLength", "", _cFDataIncreaseLengthErr)
 	}
-	_cFDataIncreaseLength(theData, extraLength)
+	appleffi.Call2(_cFDataIncreaseLengthSymbol, uintptr(theData), uintptr(extraLength))
 	return nil
 }
 
@@ -6142,16 +6197,16 @@ func CFDataReplaceBytes(theData CFMutableDataRef, range_ CFRange, newBytes []byt
 	}
 }
 
-var _cFDataSetLength func(theData CFMutableDataRef, length CFIndex)
+var _cFDataSetLengthSymbol uintptr
 var _cFDataSetLengthErr error
 
 // TryCFDataSetLength is like [CFDataSetLength] but returns an error
 // instead of panicking if CFDataSetLength is unavailable at run time.
 func TryCFDataSetLength(theData CFMutableDataRef, length CFIndex) error {
-	if _cFDataSetLength == nil {
+	if _cFDataSetLengthSymbol == 0 {
 		return symbolCallError("CFDataSetLength", "", _cFDataSetLengthErr)
 	}
-	_cFDataSetLength(theData, length)
+	appleffi.Call2(_cFDataSetLengthSymbol, uintptr(theData), uintptr(length))
 	return nil
 }
 
@@ -6250,16 +6305,17 @@ func CFDateFormatterCopyProperty(formatter CFDateFormatterRef, key CFDateFormatt
 	return result
 }
 
-var _cFDateFormatterCreate func(allocator CFAllocatorRef, locale CFLocaleRef, dateStyle CFDateFormatterStyle, timeStyle CFDateFormatterStyle) CFDateFormatterRef
+var _cFDateFormatterCreateSymbol uintptr
 var _cFDateFormatterCreateErr error
 
 // TryCFDateFormatterCreate is like [CFDateFormatterCreate] but returns an error
 // instead of panicking if CFDateFormatterCreate is unavailable at run time.
 func TryCFDateFormatterCreate(allocator CFAllocatorRef, locale CFLocaleRef, dateStyle CFDateFormatterStyle, timeStyle CFDateFormatterStyle) (CFDateFormatterRef, error) {
-	if _cFDateFormatterCreate == nil {
+	if _cFDateFormatterCreateSymbol == 0 {
 		return *new(CFDateFormatterRef), symbolCallError("CFDateFormatterCreate", "", _cFDateFormatterCreateErr)
 	}
-	return _cFDateFormatterCreate(allocator, locale, dateStyle, timeStyle), nil
+	_r1 := appleffi.Call4(_cFDateFormatterCreateSymbol, uintptr(allocator), uintptr(locale), uintptr(dateStyle), uintptr(timeStyle))
+	return CFDateFormatterRef(_r1), nil
 }
 
 // CFDateFormatterCreate creates a new CFDateFormatter object, localized to the given locale, which will format dates to the given date and time styles.
@@ -6305,16 +6361,17 @@ func CFDateFormatterCreateDateFormatFromTemplate(allocator CFAllocatorRef, tmpla
 	return result
 }
 
-var _cFDateFormatterCreateDateFromString func(allocator CFAllocatorRef, formatter CFDateFormatterRef, string_ CFStringRef, rangep *CFRange) CFDateRef
+var _cFDateFormatterCreateDateFromStringSymbol uintptr
 var _cFDateFormatterCreateDateFromStringErr error
 
 // TryCFDateFormatterCreateDateFromString is like [CFDateFormatterCreateDateFromString] but returns an error
 // instead of panicking if CFDateFormatterCreateDateFromString is unavailable at run time.
 func TryCFDateFormatterCreateDateFromString(allocator CFAllocatorRef, formatter CFDateFormatterRef, string_ CFStringRef, rangep *CFRange) (CFDateRef, error) {
-	if _cFDateFormatterCreateDateFromString == nil {
+	if _cFDateFormatterCreateDateFromStringSymbol == 0 {
 		return *new(CFDateRef), symbolCallError("CFDateFormatterCreateDateFromString", "", _cFDateFormatterCreateDateFromStringErr)
 	}
-	return _cFDateFormatterCreateDateFromString(allocator, formatter, string_, rangep), nil
+	_r1 := appleffi.Call4(_cFDateFormatterCreateDateFromStringSymbol, uintptr(allocator), uintptr(formatter), uintptr(string_), uintptr(unsafe.Pointer(rangep)))
+	return CFDateRef(_r1), nil
 }
 
 // CFDateFormatterCreateDateFromString returns a date object representing a given string.
@@ -6331,16 +6388,17 @@ func CFDateFormatterCreateDateFromString(allocator CFAllocatorRef, formatter CFD
 	return result
 }
 
-var _cFDateFormatterCreateISO8601Formatter func(allocator CFAllocatorRef, formatOptions CFISO8601DateFormatOptions) CFDateFormatterRef
+var _cFDateFormatterCreateISO8601FormatterSymbol uintptr
 var _cFDateFormatterCreateISO8601FormatterErr error
 
 // TryCFDateFormatterCreateISO8601Formatter is like [CFDateFormatterCreateISO8601Formatter] but returns an error
 // instead of panicking if CFDateFormatterCreateISO8601Formatter is unavailable at run time.
 func TryCFDateFormatterCreateISO8601Formatter(allocator CFAllocatorRef, formatOptions CFISO8601DateFormatOptions) (CFDateFormatterRef, error) {
-	if _cFDateFormatterCreateISO8601Formatter == nil {
+	if _cFDateFormatterCreateISO8601FormatterSymbol == 0 {
 		return *new(CFDateFormatterRef), symbolCallError("CFDateFormatterCreateISO8601Formatter", "10.12", _cFDateFormatterCreateISO8601FormatterErr)
 	}
-	return _cFDateFormatterCreateISO8601Formatter(allocator, formatOptions), nil
+	_r1 := appleffi.Call2(_cFDateFormatterCreateISO8601FormatterSymbol, uintptr(allocator), uintptr(formatOptions))
+	return CFDateFormatterRef(_r1), nil
 }
 
 // CFDateFormatterCreateISO8601Formatter.
@@ -6359,16 +6417,21 @@ func CFDateFormatterCreateISO8601Formatter(allocator CFAllocatorRef, formatOptio
 	return result
 }
 
-var _cFDateFormatterCreateStringWithAbsoluteTime func(allocator CFAllocatorRef, formatter CFDateFormatterRef, at CFAbsoluteTime) CFStringRef
+var _cFDateFormatterCreateStringWithAbsoluteTimeSymbol uintptr
 var _cFDateFormatterCreateStringWithAbsoluteTimeErr error
 
 // TryCFDateFormatterCreateStringWithAbsoluteTime is like [CFDateFormatterCreateStringWithAbsoluteTime] but returns an error
 // instead of panicking if CFDateFormatterCreateStringWithAbsoluteTime is unavailable at run time.
 func TryCFDateFormatterCreateStringWithAbsoluteTime(allocator CFAllocatorRef, formatter CFDateFormatterRef, at CFAbsoluteTime) (CFStringRef, error) {
-	if _cFDateFormatterCreateStringWithAbsoluteTime == nil {
+	if _cFDateFormatterCreateStringWithAbsoluteTimeSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFDateFormatterCreateStringWithAbsoluteTime", "", _cFDateFormatterCreateStringWithAbsoluteTimeErr)
 	}
-	return _cFDateFormatterCreateStringWithAbsoluteTime(allocator, formatter, at), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(allocator)
+	_args[1] = uintptr(formatter)
+	_args[2] = uintptr(math.Float64bits(float64(at)))
+	_r1, _, _ := appleffi.Call(_cFDateFormatterCreateStringWithAbsoluteTimeSymbol, 3, &_args, 0x4)
+	return CFStringRef(_r1), nil
 }
 
 // CFDateFormatterCreateStringWithAbsoluteTime returns a string representation of the given absolute time using the specified date formatter.
@@ -6385,16 +6448,17 @@ func CFDateFormatterCreateStringWithAbsoluteTime(allocator CFAllocatorRef, forma
 	return result
 }
 
-var _cFDateFormatterCreateStringWithDate func(allocator CFAllocatorRef, formatter CFDateFormatterRef, date CFDateRef) CFStringRef
+var _cFDateFormatterCreateStringWithDateSymbol uintptr
 var _cFDateFormatterCreateStringWithDateErr error
 
 // TryCFDateFormatterCreateStringWithDate is like [CFDateFormatterCreateStringWithDate] but returns an error
 // instead of panicking if CFDateFormatterCreateStringWithDate is unavailable at run time.
 func TryCFDateFormatterCreateStringWithDate(allocator CFAllocatorRef, formatter CFDateFormatterRef, date CFDateRef) (CFStringRef, error) {
-	if _cFDateFormatterCreateStringWithDate == nil {
+	if _cFDateFormatterCreateStringWithDateSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFDateFormatterCreateStringWithDate", "", _cFDateFormatterCreateStringWithDateErr)
 	}
-	return _cFDateFormatterCreateStringWithDate(allocator, formatter, date), nil
+	_r1 := appleffi.Call3(_cFDateFormatterCreateStringWithDateSymbol, uintptr(allocator), uintptr(formatter), uintptr(date))
+	return CFStringRef(_r1), nil
 }
 
 // CFDateFormatterCreateStringWithDate returns a string representation of the given date using the specified date formatter.
@@ -6411,16 +6475,17 @@ func CFDateFormatterCreateStringWithDate(allocator CFAllocatorRef, formatter CFD
 	return result
 }
 
-var _cFDateFormatterGetAbsoluteTimeFromString func(formatter CFDateFormatterRef, string_ CFStringRef, rangep *CFRange, atp *CFAbsoluteTime) bool
+var _cFDateFormatterGetAbsoluteTimeFromStringSymbol uintptr
 var _cFDateFormatterGetAbsoluteTimeFromStringErr error
 
 // TryCFDateFormatterGetAbsoluteTimeFromString is like [CFDateFormatterGetAbsoluteTimeFromString] but returns an error
 // instead of panicking if CFDateFormatterGetAbsoluteTimeFromString is unavailable at run time.
 func TryCFDateFormatterGetAbsoluteTimeFromString(formatter CFDateFormatterRef, string_ CFStringRef, rangep *CFRange, atp *CFAbsoluteTime) (bool, error) {
-	if _cFDateFormatterGetAbsoluteTimeFromString == nil {
+	if _cFDateFormatterGetAbsoluteTimeFromStringSymbol == 0 {
 		return false, symbolCallError("CFDateFormatterGetAbsoluteTimeFromString", "", _cFDateFormatterGetAbsoluteTimeFromStringErr)
 	}
-	return _cFDateFormatterGetAbsoluteTimeFromString(formatter, string_, rangep, atp), nil
+	_r1 := appleffi.Call4(_cFDateFormatterGetAbsoluteTimeFromStringSymbol, uintptr(formatter), uintptr(string_), uintptr(unsafe.Pointer(rangep)), uintptr(unsafe.Pointer(atp)))
+	return byte(_r1) != 0, nil
 }
 
 // CFDateFormatterGetAbsoluteTimeFromString returns an absolute time object representing a given string.
@@ -6437,16 +6502,17 @@ func CFDateFormatterGetAbsoluteTimeFromString(formatter CFDateFormatterRef, stri
 	return result
 }
 
-var _cFDateFormatterGetDateStyle func(formatter CFDateFormatterRef) CFDateFormatterStyle
+var _cFDateFormatterGetDateStyleSymbol uintptr
 var _cFDateFormatterGetDateStyleErr error
 
 // TryCFDateFormatterGetDateStyle is like [CFDateFormatterGetDateStyle] but returns an error
 // instead of panicking if CFDateFormatterGetDateStyle is unavailable at run time.
 func TryCFDateFormatterGetDateStyle(formatter CFDateFormatterRef) (CFDateFormatterStyle, error) {
-	if _cFDateFormatterGetDateStyle == nil {
+	if _cFDateFormatterGetDateStyleSymbol == 0 {
 		return *new(CFDateFormatterStyle), symbolCallError("CFDateFormatterGetDateStyle", "", _cFDateFormatterGetDateStyleErr)
 	}
-	return _cFDateFormatterGetDateStyle(formatter), nil
+	_r1 := appleffi.Call1(_cFDateFormatterGetDateStyleSymbol, uintptr(formatter))
+	return CFDateFormatterStyle(_r1), nil
 }
 
 // CFDateFormatterGetDateStyle returns the date style used to create the given date formatter object.
@@ -6463,16 +6529,17 @@ func CFDateFormatterGetDateStyle(formatter CFDateFormatterRef) CFDateFormatterSt
 	return result
 }
 
-var _cFDateFormatterGetFormat func(formatter CFDateFormatterRef) CFStringRef
+var _cFDateFormatterGetFormatSymbol uintptr
 var _cFDateFormatterGetFormatErr error
 
 // TryCFDateFormatterGetFormat is like [CFDateFormatterGetFormat] but returns an error
 // instead of panicking if CFDateFormatterGetFormat is unavailable at run time.
 func TryCFDateFormatterGetFormat(formatter CFDateFormatterRef) (CFStringRef, error) {
-	if _cFDateFormatterGetFormat == nil {
+	if _cFDateFormatterGetFormatSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFDateFormatterGetFormat", "", _cFDateFormatterGetFormatErr)
 	}
-	return _cFDateFormatterGetFormat(formatter), nil
+	_r1 := appleffi.Call1(_cFDateFormatterGetFormatSymbol, uintptr(formatter))
+	return CFStringRef(_r1), nil
 }
 
 // CFDateFormatterGetFormat returns a format string for the given date formatter object.
@@ -6489,16 +6556,17 @@ func CFDateFormatterGetFormat(formatter CFDateFormatterRef) CFStringRef {
 	return result
 }
 
-var _cFDateFormatterGetLocale func(formatter CFDateFormatterRef) CFLocaleRef
+var _cFDateFormatterGetLocaleSymbol uintptr
 var _cFDateFormatterGetLocaleErr error
 
 // TryCFDateFormatterGetLocale is like [CFDateFormatterGetLocale] but returns an error
 // instead of panicking if CFDateFormatterGetLocale is unavailable at run time.
 func TryCFDateFormatterGetLocale(formatter CFDateFormatterRef) (CFLocaleRef, error) {
-	if _cFDateFormatterGetLocale == nil {
+	if _cFDateFormatterGetLocaleSymbol == 0 {
 		return *new(CFLocaleRef), symbolCallError("CFDateFormatterGetLocale", "", _cFDateFormatterGetLocaleErr)
 	}
-	return _cFDateFormatterGetLocale(formatter), nil
+	_r1 := appleffi.Call1(_cFDateFormatterGetLocaleSymbol, uintptr(formatter))
+	return CFLocaleRef(_r1), nil
 }
 
 // CFDateFormatterGetLocale returns the locale object used to create the given date formatter object.
@@ -6515,16 +6583,17 @@ func CFDateFormatterGetLocale(formatter CFDateFormatterRef) CFLocaleRef {
 	return result
 }
 
-var _cFDateFormatterGetTimeStyle func(formatter CFDateFormatterRef) CFDateFormatterStyle
+var _cFDateFormatterGetTimeStyleSymbol uintptr
 var _cFDateFormatterGetTimeStyleErr error
 
 // TryCFDateFormatterGetTimeStyle is like [CFDateFormatterGetTimeStyle] but returns an error
 // instead of panicking if CFDateFormatterGetTimeStyle is unavailable at run time.
 func TryCFDateFormatterGetTimeStyle(formatter CFDateFormatterRef) (CFDateFormatterStyle, error) {
-	if _cFDateFormatterGetTimeStyle == nil {
+	if _cFDateFormatterGetTimeStyleSymbol == 0 {
 		return *new(CFDateFormatterStyle), symbolCallError("CFDateFormatterGetTimeStyle", "", _cFDateFormatterGetTimeStyleErr)
 	}
-	return _cFDateFormatterGetTimeStyle(formatter), nil
+	_r1 := appleffi.Call1(_cFDateFormatterGetTimeStyleSymbol, uintptr(formatter))
+	return CFDateFormatterStyle(_r1), nil
 }
 
 // CFDateFormatterGetTimeStyle returns the time style used to create the given date formatter object.
@@ -6568,16 +6637,16 @@ func CFDateFormatterGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFDateFormatterSetFormat func(formatter CFDateFormatterRef, formatString CFStringRef)
+var _cFDateFormatterSetFormatSymbol uintptr
 var _cFDateFormatterSetFormatErr error
 
 // TryCFDateFormatterSetFormat is like [CFDateFormatterSetFormat] but returns an error
 // instead of panicking if CFDateFormatterSetFormat is unavailable at run time.
 func TryCFDateFormatterSetFormat(formatter CFDateFormatterRef, formatString CFStringRef) error {
-	if _cFDateFormatterSetFormat == nil {
+	if _cFDateFormatterSetFormatSymbol == 0 {
 		return symbolCallError("CFDateFormatterSetFormat", "", _cFDateFormatterSetFormatErr)
 	}
-	_cFDateFormatterSetFormat(formatter, formatString)
+	appleffi.Call2(_cFDateFormatterSetFormatSymbol, uintptr(formatter), uintptr(formatString))
 	return nil
 }
 
@@ -6704,16 +6773,16 @@ func CFDateGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFDictionaryAddValue func(theDict CFMutableDictionaryRef, key unsafe.Pointer, value unsafe.Pointer)
+var _cFDictionaryAddValueSymbol uintptr
 var _cFDictionaryAddValueErr error
 
 // TryCFDictionaryAddValue is like [CFDictionaryAddValue] but returns an error
 // instead of panicking if CFDictionaryAddValue is unavailable at run time.
 func TryCFDictionaryAddValue(theDict CFMutableDictionaryRef, key unsafe.Pointer, value unsafe.Pointer) error {
-	if _cFDictionaryAddValue == nil {
+	if _cFDictionaryAddValueSymbol == 0 {
 		return symbolCallError("CFDictionaryAddValue", "", _cFDictionaryAddValueErr)
 	}
-	_cFDictionaryAddValue(theDict, key, value)
+	appleffi.Call3(_cFDictionaryAddValueSymbol, uintptr(theDict), uintptr(key), uintptr(value))
 	return nil
 }
 
@@ -6862,16 +6931,17 @@ func CFDictionaryCreateCopy(allocator CFAllocatorRef, theDict CFDictionaryRef) C
 	return result
 }
 
-var _cFDictionaryCreateMutable func(allocator CFAllocatorRef, capacity CFIndex, keyCallBacks *CFDictionaryKeyCallBacks, valueCallBacks *CFDictionaryValueCallBacks) CFMutableDictionaryRef
+var _cFDictionaryCreateMutableSymbol uintptr
 var _cFDictionaryCreateMutableErr error
 
 // TryCFDictionaryCreateMutable is like [CFDictionaryCreateMutable] but returns an error
 // instead of panicking if CFDictionaryCreateMutable is unavailable at run time.
 func TryCFDictionaryCreateMutable(allocator CFAllocatorRef, capacity CFIndex, keyCallBacks *CFDictionaryKeyCallBacks, valueCallBacks *CFDictionaryValueCallBacks) (CFMutableDictionaryRef, error) {
-	if _cFDictionaryCreateMutable == nil {
+	if _cFDictionaryCreateMutableSymbol == 0 {
 		return *new(CFMutableDictionaryRef), symbolCallError("CFDictionaryCreateMutable", "", _cFDictionaryCreateMutableErr)
 	}
-	return _cFDictionaryCreateMutable(allocator, capacity, keyCallBacks, valueCallBacks), nil
+	_r1 := appleffi.Call4(_cFDictionaryCreateMutableSymbol, uintptr(allocator), uintptr(capacity), uintptr(unsafe.Pointer(keyCallBacks)), uintptr(unsafe.Pointer(valueCallBacks)))
+	return CFMutableDictionaryRef(_r1), nil
 }
 
 // CFDictionaryCreateMutable creates a new mutable dictionary.
@@ -6888,16 +6958,17 @@ func CFDictionaryCreateMutable(allocator CFAllocatorRef, capacity CFIndex, keyCa
 	return result
 }
 
-var _cFDictionaryCreateMutableCopy func(allocator CFAllocatorRef, capacity CFIndex, theDict CFDictionaryRef) CFMutableDictionaryRef
+var _cFDictionaryCreateMutableCopySymbol uintptr
 var _cFDictionaryCreateMutableCopyErr error
 
 // TryCFDictionaryCreateMutableCopy is like [CFDictionaryCreateMutableCopy] but returns an error
 // instead of panicking if CFDictionaryCreateMutableCopy is unavailable at run time.
 func TryCFDictionaryCreateMutableCopy(allocator CFAllocatorRef, capacity CFIndex, theDict CFDictionaryRef) (CFMutableDictionaryRef, error) {
-	if _cFDictionaryCreateMutableCopy == nil {
+	if _cFDictionaryCreateMutableCopySymbol == 0 {
 		return *new(CFMutableDictionaryRef), symbolCallError("CFDictionaryCreateMutableCopy", "", _cFDictionaryCreateMutableCopyErr)
 	}
-	return _cFDictionaryCreateMutableCopy(allocator, capacity, theDict), nil
+	_r1 := appleffi.Call3(_cFDictionaryCreateMutableCopySymbol, uintptr(allocator), uintptr(capacity), uintptr(theDict))
+	return CFMutableDictionaryRef(_r1), nil
 }
 
 // CFDictionaryCreateMutableCopy creates a new mutable dictionary with the key-value pairs from another dictionary.
@@ -7101,16 +7172,16 @@ func CFDictionaryGetValueIfPresent(theDict CFDictionaryRef, key unsafe.Pointer, 
 	return result
 }
 
-var _cFDictionaryRemoveAllValues func(theDict CFMutableDictionaryRef)
+var _cFDictionaryRemoveAllValuesSymbol uintptr
 var _cFDictionaryRemoveAllValuesErr error
 
 // TryCFDictionaryRemoveAllValues is like [CFDictionaryRemoveAllValues] but returns an error
 // instead of panicking if CFDictionaryRemoveAllValues is unavailable at run time.
 func TryCFDictionaryRemoveAllValues(theDict CFMutableDictionaryRef) error {
-	if _cFDictionaryRemoveAllValues == nil {
+	if _cFDictionaryRemoveAllValuesSymbol == 0 {
 		return symbolCallError("CFDictionaryRemoveAllValues", "", _cFDictionaryRemoveAllValuesErr)
 	}
-	_cFDictionaryRemoveAllValues(theDict)
+	appleffi.Call1(_cFDictionaryRemoveAllValuesSymbol, uintptr(theDict))
 	return nil
 }
 
@@ -7126,16 +7197,16 @@ func CFDictionaryRemoveAllValues(theDict CFMutableDictionaryRef) {
 	}
 }
 
-var _cFDictionaryRemoveValue func(theDict CFMutableDictionaryRef, key unsafe.Pointer)
+var _cFDictionaryRemoveValueSymbol uintptr
 var _cFDictionaryRemoveValueErr error
 
 // TryCFDictionaryRemoveValue is like [CFDictionaryRemoveValue] but returns an error
 // instead of panicking if CFDictionaryRemoveValue is unavailable at run time.
 func TryCFDictionaryRemoveValue(theDict CFMutableDictionaryRef, key unsafe.Pointer) error {
-	if _cFDictionaryRemoveValue == nil {
+	if _cFDictionaryRemoveValueSymbol == 0 {
 		return symbolCallError("CFDictionaryRemoveValue", "", _cFDictionaryRemoveValueErr)
 	}
-	_cFDictionaryRemoveValue(theDict, key)
+	appleffi.Call2(_cFDictionaryRemoveValueSymbol, uintptr(theDict), uintptr(key))
 	return nil
 }
 
@@ -7151,16 +7222,16 @@ func CFDictionaryRemoveValue(theDict CFMutableDictionaryRef, key unsafe.Pointer)
 	}
 }
 
-var _cFDictionaryReplaceValue func(theDict CFMutableDictionaryRef, key unsafe.Pointer, value unsafe.Pointer)
+var _cFDictionaryReplaceValueSymbol uintptr
 var _cFDictionaryReplaceValueErr error
 
 // TryCFDictionaryReplaceValue is like [CFDictionaryReplaceValue] but returns an error
 // instead of panicking if CFDictionaryReplaceValue is unavailable at run time.
 func TryCFDictionaryReplaceValue(theDict CFMutableDictionaryRef, key unsafe.Pointer, value unsafe.Pointer) error {
-	if _cFDictionaryReplaceValue == nil {
+	if _cFDictionaryReplaceValueSymbol == 0 {
 		return symbolCallError("CFDictionaryReplaceValue", "", _cFDictionaryReplaceValueErr)
 	}
-	_cFDictionaryReplaceValue(theDict, key, value)
+	appleffi.Call3(_cFDictionaryReplaceValueSymbol, uintptr(theDict), uintptr(key), uintptr(value))
 	return nil
 }
 
@@ -7176,16 +7247,16 @@ func CFDictionaryReplaceValue(theDict CFMutableDictionaryRef, key unsafe.Pointer
 	}
 }
 
-var _cFDictionarySetValue func(theDict CFMutableDictionaryRef, key unsafe.Pointer, value unsafe.Pointer)
+var _cFDictionarySetValueSymbol uintptr
 var _cFDictionarySetValueErr error
 
 // TryCFDictionarySetValue is like [CFDictionarySetValue] but returns an error
 // instead of panicking if CFDictionarySetValue is unavailable at run time.
 func TryCFDictionarySetValue(theDict CFMutableDictionaryRef, key unsafe.Pointer, value unsafe.Pointer) error {
-	if _cFDictionarySetValue == nil {
+	if _cFDictionarySetValueSymbol == 0 {
 		return symbolCallError("CFDictionarySetValue", "", _cFDictionarySetValueErr)
 	}
-	_cFDictionarySetValue(theDict, key, value)
+	appleffi.Call3(_cFDictionarySetValueSymbol, uintptr(theDict), uintptr(key), uintptr(value))
 	return nil
 }
 
@@ -7227,16 +7298,17 @@ func CFEqual(cf1 CFTypeRef, cf2 CFTypeRef) bool {
 	return result
 }
 
-var _cFErrorCopyDescription func(err CFErrorRef) CFStringRef
+var _cFErrorCopyDescriptionSymbol uintptr
 var _cFErrorCopyDescriptionErr error
 
 // TryCFErrorCopyDescription is like [CFErrorCopyDescription] but returns an error
 // instead of panicking if CFErrorCopyDescription is unavailable at run time.
 func TryCFErrorCopyDescription(err CFErrorRef) (CFStringRef, error) {
-	if _cFErrorCopyDescription == nil {
+	if _cFErrorCopyDescriptionSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFErrorCopyDescription", "10.5", _cFErrorCopyDescriptionErr)
 	}
-	return _cFErrorCopyDescription(err), nil
+	_r1 := appleffi.Call1(_cFErrorCopyDescriptionSymbol, uintptr(err))
+	return CFStringRef(_r1), nil
 }
 
 // CFErrorCopyDescription returns a human-presentable description for a given error.
@@ -7255,16 +7327,17 @@ func CFErrorCopyDescription(err CFErrorRef) CFStringRef {
 	return result
 }
 
-var _cFErrorCopyFailureReason func(err CFErrorRef) CFStringRef
+var _cFErrorCopyFailureReasonSymbol uintptr
 var _cFErrorCopyFailureReasonErr error
 
 // TryCFErrorCopyFailureReason is like [CFErrorCopyFailureReason] but returns an error
 // instead of panicking if CFErrorCopyFailureReason is unavailable at run time.
 func TryCFErrorCopyFailureReason(err CFErrorRef) (CFStringRef, error) {
-	if _cFErrorCopyFailureReason == nil {
+	if _cFErrorCopyFailureReasonSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFErrorCopyFailureReason", "10.5", _cFErrorCopyFailureReasonErr)
 	}
-	return _cFErrorCopyFailureReason(err), nil
+	_r1 := appleffi.Call1(_cFErrorCopyFailureReasonSymbol, uintptr(err))
+	return CFStringRef(_r1), nil
 }
 
 // CFErrorCopyFailureReason returns a human-presentable failure reason for a given error.
@@ -7283,16 +7356,17 @@ func CFErrorCopyFailureReason(err CFErrorRef) CFStringRef {
 	return result
 }
 
-var _cFErrorCopyRecoverySuggestion func(err CFErrorRef) CFStringRef
+var _cFErrorCopyRecoverySuggestionSymbol uintptr
 var _cFErrorCopyRecoverySuggestionErr error
 
 // TryCFErrorCopyRecoverySuggestion is like [CFErrorCopyRecoverySuggestion] but returns an error
 // instead of panicking if CFErrorCopyRecoverySuggestion is unavailable at run time.
 func TryCFErrorCopyRecoverySuggestion(err CFErrorRef) (CFStringRef, error) {
-	if _cFErrorCopyRecoverySuggestion == nil {
+	if _cFErrorCopyRecoverySuggestionSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFErrorCopyRecoverySuggestion", "10.5", _cFErrorCopyRecoverySuggestionErr)
 	}
-	return _cFErrorCopyRecoverySuggestion(err), nil
+	_r1 := appleffi.Call1(_cFErrorCopyRecoverySuggestionSymbol, uintptr(err))
+	return CFStringRef(_r1), nil
 }
 
 // CFErrorCopyRecoverySuggestion returns a human presentable recovery suggestion for a given error.
@@ -7311,16 +7385,17 @@ func CFErrorCopyRecoverySuggestion(err CFErrorRef) CFStringRef {
 	return result
 }
 
-var _cFErrorCopyUserInfo func(err CFErrorRef) CFDictionaryRef
+var _cFErrorCopyUserInfoSymbol uintptr
 var _cFErrorCopyUserInfoErr error
 
 // TryCFErrorCopyUserInfo is like [CFErrorCopyUserInfo] but returns an error
 // instead of panicking if CFErrorCopyUserInfo is unavailable at run time.
 func TryCFErrorCopyUserInfo(err CFErrorRef) (CFDictionaryRef, error) {
-	if _cFErrorCopyUserInfo == nil {
+	if _cFErrorCopyUserInfoSymbol == 0 {
 		return *new(CFDictionaryRef), symbolCallError("CFErrorCopyUserInfo", "10.5", _cFErrorCopyUserInfoErr)
 	}
-	return _cFErrorCopyUserInfo(err), nil
+	_r1 := appleffi.Call1(_cFErrorCopyUserInfoSymbol, uintptr(err))
+	return CFDictionaryRef(_r1), nil
 }
 
 // CFErrorCopyUserInfo returns the user info dictionary for a given CFError.
@@ -7395,16 +7470,17 @@ func CFErrorCreateWithUserInfoKeysAndValues(allocator CFAllocatorRef, domain CFE
 	return result
 }
 
-var _cFErrorGetCode func(err CFErrorRef) CFIndex
+var _cFErrorGetCodeSymbol uintptr
 var _cFErrorGetCodeErr error
 
 // TryCFErrorGetCode is like [CFErrorGetCode] but returns an error
 // instead of panicking if CFErrorGetCode is unavailable at run time.
 func TryCFErrorGetCode(err CFErrorRef) (CFIndex, error) {
-	if _cFErrorGetCode == nil {
+	if _cFErrorGetCodeSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFErrorGetCode", "10.5", _cFErrorGetCodeErr)
 	}
-	return _cFErrorGetCode(err), nil
+	_r1 := appleffi.Call1(_cFErrorGetCodeSymbol, uintptr(err))
+	return CFIndex(_r1), nil
 }
 
 // CFErrorGetCode returns the error code for a given CFError.
@@ -7508,16 +7584,17 @@ func CFFileDescriptorCreate(allocator CFAllocatorRef, fd CFFileDescriptorNativeD
 	return result
 }
 
-var _cFFileDescriptorCreateRunLoopSource func(allocator CFAllocatorRef, f CFFileDescriptorRef, order CFIndex) CFRunLoopSourceRef
+var _cFFileDescriptorCreateRunLoopSourceSymbol uintptr
 var _cFFileDescriptorCreateRunLoopSourceErr error
 
 // TryCFFileDescriptorCreateRunLoopSource is like [CFFileDescriptorCreateRunLoopSource] but returns an error
 // instead of panicking if CFFileDescriptorCreateRunLoopSource is unavailable at run time.
 func TryCFFileDescriptorCreateRunLoopSource(allocator CFAllocatorRef, f CFFileDescriptorRef, order CFIndex) (CFRunLoopSourceRef, error) {
-	if _cFFileDescriptorCreateRunLoopSource == nil {
+	if _cFFileDescriptorCreateRunLoopSourceSymbol == 0 {
 		return *new(CFRunLoopSourceRef), symbolCallError("CFFileDescriptorCreateRunLoopSource", "10.5", _cFFileDescriptorCreateRunLoopSourceErr)
 	}
-	return _cFFileDescriptorCreateRunLoopSource(allocator, f, order), nil
+	_r1 := appleffi.Call3(_cFFileDescriptorCreateRunLoopSourceSymbol, uintptr(allocator), uintptr(f), uintptr(order))
+	return CFRunLoopSourceRef(_r1), nil
 }
 
 // CFFileDescriptorCreateRunLoopSource creates a new runloop source for a given CFFileDescriptor.
@@ -7536,16 +7613,16 @@ func CFFileDescriptorCreateRunLoopSource(allocator CFAllocatorRef, f CFFileDescr
 	return result
 }
 
-var _cFFileDescriptorDisableCallBacks func(f CFFileDescriptorRef, callBackTypes CFOptionFlags)
+var _cFFileDescriptorDisableCallBacksSymbol uintptr
 var _cFFileDescriptorDisableCallBacksErr error
 
 // TryCFFileDescriptorDisableCallBacks is like [CFFileDescriptorDisableCallBacks] but returns an error
 // instead of panicking if CFFileDescriptorDisableCallBacks is unavailable at run time.
 func TryCFFileDescriptorDisableCallBacks(f CFFileDescriptorRef, callBackTypes CFOptionFlags) error {
-	if _cFFileDescriptorDisableCallBacks == nil {
+	if _cFFileDescriptorDisableCallBacksSymbol == 0 {
 		return symbolCallError("CFFileDescriptorDisableCallBacks", "10.5", _cFFileDescriptorDisableCallBacksErr)
 	}
-	_cFFileDescriptorDisableCallBacks(f, callBackTypes)
+	appleffi.Call2(_cFFileDescriptorDisableCallBacksSymbol, uintptr(f), uintptr(callBackTypes))
 	return nil
 }
 
@@ -7563,16 +7640,16 @@ func CFFileDescriptorDisableCallBacks(f CFFileDescriptorRef, callBackTypes CFOpt
 	}
 }
 
-var _cFFileDescriptorEnableCallBacks func(f CFFileDescriptorRef, callBackTypes CFOptionFlags)
+var _cFFileDescriptorEnableCallBacksSymbol uintptr
 var _cFFileDescriptorEnableCallBacksErr error
 
 // TryCFFileDescriptorEnableCallBacks is like [CFFileDescriptorEnableCallBacks] but returns an error
 // instead of panicking if CFFileDescriptorEnableCallBacks is unavailable at run time.
 func TryCFFileDescriptorEnableCallBacks(f CFFileDescriptorRef, callBackTypes CFOptionFlags) error {
-	if _cFFileDescriptorEnableCallBacks == nil {
+	if _cFFileDescriptorEnableCallBacksSymbol == 0 {
 		return symbolCallError("CFFileDescriptorEnableCallBacks", "10.5", _cFFileDescriptorEnableCallBacksErr)
 	}
-	_cFFileDescriptorEnableCallBacks(f, callBackTypes)
+	appleffi.Call2(_cFFileDescriptorEnableCallBacksSymbol, uintptr(f), uintptr(callBackTypes))
 	return nil
 }
 
@@ -7590,16 +7667,16 @@ func CFFileDescriptorEnableCallBacks(f CFFileDescriptorRef, callBackTypes CFOpti
 	}
 }
 
-var _cFFileDescriptorGetContext func(f CFFileDescriptorRef, context *CFFileDescriptorContext)
+var _cFFileDescriptorGetContextSymbol uintptr
 var _cFFileDescriptorGetContextErr error
 
 // TryCFFileDescriptorGetContext is like [CFFileDescriptorGetContext] but returns an error
 // instead of panicking if CFFileDescriptorGetContext is unavailable at run time.
 func TryCFFileDescriptorGetContext(f CFFileDescriptorRef, context *CFFileDescriptorContext) error {
-	if _cFFileDescriptorGetContext == nil {
+	if _cFFileDescriptorGetContextSymbol == 0 {
 		return symbolCallError("CFFileDescriptorGetContext", "10.5", _cFFileDescriptorGetContextErr)
 	}
-	_cFFileDescriptorGetContext(f, context)
+	appleffi.Call2(_cFFileDescriptorGetContextSymbol, uintptr(f), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -7617,16 +7694,17 @@ func CFFileDescriptorGetContext(f CFFileDescriptorRef, context *CFFileDescriptor
 	}
 }
 
-var _cFFileDescriptorGetNativeDescriptor func(f CFFileDescriptorRef) CFFileDescriptorNativeDescriptor
+var _cFFileDescriptorGetNativeDescriptorSymbol uintptr
 var _cFFileDescriptorGetNativeDescriptorErr error
 
 // TryCFFileDescriptorGetNativeDescriptor is like [CFFileDescriptorGetNativeDescriptor] but returns an error
 // instead of panicking if CFFileDescriptorGetNativeDescriptor is unavailable at run time.
 func TryCFFileDescriptorGetNativeDescriptor(f CFFileDescriptorRef) (CFFileDescriptorNativeDescriptor, error) {
-	if _cFFileDescriptorGetNativeDescriptor == nil {
+	if _cFFileDescriptorGetNativeDescriptorSymbol == 0 {
 		return *new(CFFileDescriptorNativeDescriptor), symbolCallError("CFFileDescriptorGetNativeDescriptor", "10.5", _cFFileDescriptorGetNativeDescriptorErr)
 	}
-	return _cFFileDescriptorGetNativeDescriptor(f), nil
+	_r1 := appleffi.Call1(_cFFileDescriptorGetNativeDescriptorSymbol, uintptr(f))
+	return CFFileDescriptorNativeDescriptor(_r1), nil
 }
 
 // CFFileDescriptorGetNativeDescriptor returns the native file descriptor for a given CFFileDescriptor.
@@ -7674,16 +7752,16 @@ func CFFileDescriptorGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFFileDescriptorInvalidate func(f CFFileDescriptorRef)
+var _cFFileDescriptorInvalidateSymbol uintptr
 var _cFFileDescriptorInvalidateErr error
 
 // TryCFFileDescriptorInvalidate is like [CFFileDescriptorInvalidate] but returns an error
 // instead of panicking if CFFileDescriptorInvalidate is unavailable at run time.
 func TryCFFileDescriptorInvalidate(f CFFileDescriptorRef) error {
-	if _cFFileDescriptorInvalidate == nil {
+	if _cFFileDescriptorInvalidateSymbol == 0 {
 		return symbolCallError("CFFileDescriptorInvalidate", "10.5", _cFFileDescriptorInvalidateErr)
 	}
-	_cFFileDescriptorInvalidate(f)
+	appleffi.Call1(_cFFileDescriptorInvalidateSymbol, uintptr(f))
 	return nil
 }
 
@@ -7701,16 +7779,17 @@ func CFFileDescriptorInvalidate(f CFFileDescriptorRef) {
 	}
 }
 
-var _cFFileDescriptorIsValid func(f CFFileDescriptorRef) bool
+var _cFFileDescriptorIsValidSymbol uintptr
 var _cFFileDescriptorIsValidErr error
 
 // TryCFFileDescriptorIsValid is like [CFFileDescriptorIsValid] but returns an error
 // instead of panicking if CFFileDescriptorIsValid is unavailable at run time.
 func TryCFFileDescriptorIsValid(f CFFileDescriptorRef) (bool, error) {
-	if _cFFileDescriptorIsValid == nil {
+	if _cFFileDescriptorIsValidSymbol == 0 {
 		return false, symbolCallError("CFFileDescriptorIsValid", "10.5", _cFFileDescriptorIsValidErr)
 	}
-	return _cFFileDescriptorIsValid(f), nil
+	_r1 := appleffi.Call1(_cFFileDescriptorIsValidSymbol, uintptr(f))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileDescriptorIsValid returns a Boolean value that indicates whether the native file descriptor for a given CFFileDescriptor is valid.
@@ -7729,16 +7808,17 @@ func CFFileDescriptorIsValid(f CFFileDescriptorRef) bool {
 	return result
 }
 
-var _cFFileSecurityClearProperties func(fileSec CFFileSecurityRef, clearPropertyMask CFFileSecurityClearOptions) bool
+var _cFFileSecurityClearPropertiesSymbol uintptr
 var _cFFileSecurityClearPropertiesErr error
 
 // TryCFFileSecurityClearProperties is like [CFFileSecurityClearProperties] but returns an error
 // instead of panicking if CFFileSecurityClearProperties is unavailable at run time.
 func TryCFFileSecurityClearProperties(fileSec CFFileSecurityRef, clearPropertyMask CFFileSecurityClearOptions) (bool, error) {
-	if _cFFileSecurityClearProperties == nil {
+	if _cFFileSecurityClearPropertiesSymbol == 0 {
 		return false, symbolCallError("CFFileSecurityClearProperties", "10.8", _cFFileSecurityClearPropertiesErr)
 	}
-	return _cFFileSecurityClearProperties(fileSec, clearPropertyMask), nil
+	_r1 := appleffi.Call2(_cFFileSecurityClearPropertiesSymbol, uintptr(fileSec), uintptr(clearPropertyMask))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecurityClearProperties clears properties from a [CFFileSecurityRef] object.
@@ -7757,16 +7837,17 @@ func CFFileSecurityClearProperties(fileSec CFFileSecurityRef, clearPropertyMask 
 	return result
 }
 
-var _cFFileSecurityCopyAccessControlList func(fileSec CFFileSecurityRef, accessControlList unsafe.Pointer) bool
+var _cFFileSecurityCopyAccessControlListSymbol uintptr
 var _cFFileSecurityCopyAccessControlListErr error
 
 // TryCFFileSecurityCopyAccessControlList is like [CFFileSecurityCopyAccessControlList] but returns an error
 // instead of panicking if CFFileSecurityCopyAccessControlList is unavailable at run time.
 func TryCFFileSecurityCopyAccessControlList(fileSec CFFileSecurityRef, accessControlList unsafe.Pointer) (bool, error) {
-	if _cFFileSecurityCopyAccessControlList == nil {
+	if _cFFileSecurityCopyAccessControlListSymbol == 0 {
 		return false, symbolCallError("CFFileSecurityCopyAccessControlList", "10.7", _cFFileSecurityCopyAccessControlListErr)
 	}
-	return _cFFileSecurityCopyAccessControlList(fileSec, accessControlList), nil
+	_r1 := appleffi.Call2(_cFFileSecurityCopyAccessControlListSymbol, uintptr(fileSec), uintptr(accessControlList))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecurityCopyAccessControlList copies the access control list associated with a [CFFileSecurityRef] object.
@@ -7785,16 +7866,17 @@ func CFFileSecurityCopyAccessControlList(fileSec CFFileSecurityRef, accessContro
 	return result
 }
 
-var _cFFileSecurityCopyGroupUUID func(fileSec CFFileSecurityRef, groupUUID *CFUUIDRef) bool
+var _cFFileSecurityCopyGroupUUIDSymbol uintptr
 var _cFFileSecurityCopyGroupUUIDErr error
 
 // TryCFFileSecurityCopyGroupUUID is like [CFFileSecurityCopyGroupUUID] but returns an error
 // instead of panicking if CFFileSecurityCopyGroupUUID is unavailable at run time.
 func TryCFFileSecurityCopyGroupUUID(fileSec CFFileSecurityRef, groupUUID *CFUUIDRef) (bool, error) {
-	if _cFFileSecurityCopyGroupUUID == nil {
+	if _cFFileSecurityCopyGroupUUIDSymbol == 0 {
 		return false, symbolCallError("CFFileSecurityCopyGroupUUID", "10.7", _cFFileSecurityCopyGroupUUIDErr)
 	}
-	return _cFFileSecurityCopyGroupUUID(fileSec, groupUUID), nil
+	_r1 := appleffi.Call2(_cFFileSecurityCopyGroupUUIDSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(groupUUID)))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecurityCopyGroupUUID copies the group UUID associated with a [CFFileSecurityRef] object.
@@ -7813,16 +7895,17 @@ func CFFileSecurityCopyGroupUUID(fileSec CFFileSecurityRef, groupUUID *CFUUIDRef
 	return result
 }
 
-var _cFFileSecurityCopyOwnerUUID func(fileSec CFFileSecurityRef, ownerUUID *CFUUIDRef) bool
+var _cFFileSecurityCopyOwnerUUIDSymbol uintptr
 var _cFFileSecurityCopyOwnerUUIDErr error
 
 // TryCFFileSecurityCopyOwnerUUID is like [CFFileSecurityCopyOwnerUUID] but returns an error
 // instead of panicking if CFFileSecurityCopyOwnerUUID is unavailable at run time.
 func TryCFFileSecurityCopyOwnerUUID(fileSec CFFileSecurityRef, ownerUUID *CFUUIDRef) (bool, error) {
-	if _cFFileSecurityCopyOwnerUUID == nil {
+	if _cFFileSecurityCopyOwnerUUIDSymbol == 0 {
 		return false, symbolCallError("CFFileSecurityCopyOwnerUUID", "10.7", _cFFileSecurityCopyOwnerUUIDErr)
 	}
-	return _cFFileSecurityCopyOwnerUUID(fileSec, ownerUUID), nil
+	_r1 := appleffi.Call2(_cFFileSecurityCopyOwnerUUIDSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(ownerUUID)))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecurityCopyOwnerUUID copies the owner UUID associated with a [CFFileSecurityRef] object.
@@ -7841,16 +7924,17 @@ func CFFileSecurityCopyOwnerUUID(fileSec CFFileSecurityRef, ownerUUID *CFUUIDRef
 	return result
 }
 
-var _cFFileSecurityCreate func(allocator CFAllocatorRef) CFFileSecurityRef
+var _cFFileSecurityCreateSymbol uintptr
 var _cFFileSecurityCreateErr error
 
 // TryCFFileSecurityCreate is like [CFFileSecurityCreate] but returns an error
 // instead of panicking if CFFileSecurityCreate is unavailable at run time.
 func TryCFFileSecurityCreate(allocator CFAllocatorRef) (CFFileSecurityRef, error) {
-	if _cFFileSecurityCreate == nil {
+	if _cFFileSecurityCreateSymbol == 0 {
 		return *new(CFFileSecurityRef), symbolCallError("CFFileSecurityCreate", "10.7", _cFFileSecurityCreateErr)
 	}
-	return _cFFileSecurityCreate(allocator), nil
+	_r1 := appleffi.Call1(_cFFileSecurityCreateSymbol, uintptr(allocator))
+	return CFFileSecurityRef(_r1), nil
 }
 
 // CFFileSecurityCreate creates a [CFFileSecurityRef] object.
@@ -7869,16 +7953,17 @@ func CFFileSecurityCreate(allocator CFAllocatorRef) CFFileSecurityRef {
 	return result
 }
 
-var _cFFileSecurityCreateCopy func(allocator CFAllocatorRef, fileSec CFFileSecurityRef) CFFileSecurityRef
+var _cFFileSecurityCreateCopySymbol uintptr
 var _cFFileSecurityCreateCopyErr error
 
 // TryCFFileSecurityCreateCopy is like [CFFileSecurityCreateCopy] but returns an error
 // instead of panicking if CFFileSecurityCreateCopy is unavailable at run time.
 func TryCFFileSecurityCreateCopy(allocator CFAllocatorRef, fileSec CFFileSecurityRef) (CFFileSecurityRef, error) {
-	if _cFFileSecurityCreateCopy == nil {
+	if _cFFileSecurityCreateCopySymbol == 0 {
 		return *new(CFFileSecurityRef), symbolCallError("CFFileSecurityCreateCopy", "10.7", _cFFileSecurityCreateCopyErr)
 	}
-	return _cFFileSecurityCreateCopy(allocator, fileSec), nil
+	_r1 := appleffi.Call2(_cFFileSecurityCreateCopySymbol, uintptr(allocator), uintptr(fileSec))
+	return CFFileSecurityRef(_r1), nil
 }
 
 // CFFileSecurityCreateCopy creates a copy of a [CFFileSecurityRef] object.
@@ -7897,16 +7982,17 @@ func CFFileSecurityCreateCopy(allocator CFAllocatorRef, fileSec CFFileSecurityRe
 	return result
 }
 
-var _cFFileSecurityGetGroup func(fileSec CFFileSecurityRef, group *uint32) bool
+var _cFFileSecurityGetGroupSymbol uintptr
 var _cFFileSecurityGetGroupErr error
 
 // TryCFFileSecurityGetGroup is like [CFFileSecurityGetGroup] but returns an error
 // instead of panicking if CFFileSecurityGetGroup is unavailable at run time.
 func TryCFFileSecurityGetGroup(fileSec CFFileSecurityRef, group *uint32) (bool, error) {
-	if _cFFileSecurityGetGroup == nil {
+	if _cFFileSecurityGetGroupSymbol == 0 {
 		return false, symbolCallError("CFFileSecurityGetGroup", "10.7", _cFFileSecurityGetGroupErr)
 	}
-	return _cFFileSecurityGetGroup(fileSec, group), nil
+	_r1 := appleffi.Call2(_cFFileSecurityGetGroupSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(group)))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecurityGetGroup gets the group ID associated with a [CFFileSecurityRef] object
@@ -7925,16 +8011,17 @@ func CFFileSecurityGetGroup(fileSec CFFileSecurityRef, group *uint32) bool {
 	return result
 }
 
-var _cFFileSecurityGetMode func(fileSec CFFileSecurityRef, mode *uint16) bool
+var _cFFileSecurityGetModeSymbol uintptr
 var _cFFileSecurityGetModeErr error
 
 // TryCFFileSecurityGetMode is like [CFFileSecurityGetMode] but returns an error
 // instead of panicking if CFFileSecurityGetMode is unavailable at run time.
 func TryCFFileSecurityGetMode(fileSec CFFileSecurityRef, mode *uint16) (bool, error) {
-	if _cFFileSecurityGetMode == nil {
+	if _cFFileSecurityGetModeSymbol == 0 {
 		return false, symbolCallError("CFFileSecurityGetMode", "10.7", _cFFileSecurityGetModeErr)
 	}
-	return _cFFileSecurityGetMode(fileSec, mode), nil
+	_r1 := appleffi.Call2(_cFFileSecurityGetModeSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(mode)))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecurityGetMode gets the file mode associated with a [CFFileSecurityRef] object.
@@ -7953,16 +8040,17 @@ func CFFileSecurityGetMode(fileSec CFFileSecurityRef, mode *uint16) bool {
 	return result
 }
 
-var _cFFileSecurityGetOwner func(fileSec CFFileSecurityRef, owner *uint32) bool
+var _cFFileSecurityGetOwnerSymbol uintptr
 var _cFFileSecurityGetOwnerErr error
 
 // TryCFFileSecurityGetOwner is like [CFFileSecurityGetOwner] but returns an error
 // instead of panicking if CFFileSecurityGetOwner is unavailable at run time.
 func TryCFFileSecurityGetOwner(fileSec CFFileSecurityRef, owner *uint32) (bool, error) {
-	if _cFFileSecurityGetOwner == nil {
+	if _cFFileSecurityGetOwnerSymbol == 0 {
 		return false, symbolCallError("CFFileSecurityGetOwner", "10.7", _cFFileSecurityGetOwnerErr)
 	}
-	return _cFFileSecurityGetOwner(fileSec, owner), nil
+	_r1 := appleffi.Call2(_cFFileSecurityGetOwnerSymbol, uintptr(fileSec), uintptr(unsafe.Pointer(owner)))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecurityGetOwner gets the owner ID associated with a [CFFileSecurityRef] object.
@@ -8010,16 +8098,17 @@ func CFFileSecurityGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFFileSecuritySetAccessControlList func(fileSec CFFileSecurityRef, accessControlList unsafe.Pointer) bool
+var _cFFileSecuritySetAccessControlListSymbol uintptr
 var _cFFileSecuritySetAccessControlListErr error
 
 // TryCFFileSecuritySetAccessControlList is like [CFFileSecuritySetAccessControlList] but returns an error
 // instead of panicking if CFFileSecuritySetAccessControlList is unavailable at run time.
 func TryCFFileSecuritySetAccessControlList(fileSec CFFileSecurityRef, accessControlList unsafe.Pointer) (bool, error) {
-	if _cFFileSecuritySetAccessControlList == nil {
+	if _cFFileSecuritySetAccessControlListSymbol == 0 {
 		return false, symbolCallError("CFFileSecuritySetAccessControlList", "10.7", _cFFileSecuritySetAccessControlListErr)
 	}
-	return _cFFileSecuritySetAccessControlList(fileSec, accessControlList), nil
+	_r1 := appleffi.Call2(_cFFileSecuritySetAccessControlListSymbol, uintptr(fileSec), uintptr(accessControlList))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecuritySetAccessControlList sets the access control list associated with a [CFFileSecurityRef] object.
@@ -8038,16 +8127,17 @@ func CFFileSecuritySetAccessControlList(fileSec CFFileSecurityRef, accessControl
 	return result
 }
 
-var _cFFileSecuritySetGroup func(fileSec CFFileSecurityRef, group uint32) bool
+var _cFFileSecuritySetGroupSymbol uintptr
 var _cFFileSecuritySetGroupErr error
 
 // TryCFFileSecuritySetGroup is like [CFFileSecuritySetGroup] but returns an error
 // instead of panicking if CFFileSecuritySetGroup is unavailable at run time.
 func TryCFFileSecuritySetGroup(fileSec CFFileSecurityRef, group uint32) (bool, error) {
-	if _cFFileSecuritySetGroup == nil {
+	if _cFFileSecuritySetGroupSymbol == 0 {
 		return false, symbolCallError("CFFileSecuritySetGroup", "10.7", _cFFileSecuritySetGroupErr)
 	}
-	return _cFFileSecuritySetGroup(fileSec, group), nil
+	_r1 := appleffi.Call2(_cFFileSecuritySetGroupSymbol, uintptr(fileSec), uintptr(group))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecuritySetGroup sets the group ID associated with a [CFFileSecurityRef] object.
@@ -8066,16 +8156,17 @@ func CFFileSecuritySetGroup(fileSec CFFileSecurityRef, group uint32) bool {
 	return result
 }
 
-var _cFFileSecuritySetGroupUUID func(fileSec CFFileSecurityRef, groupUUID CFUUIDRef) bool
+var _cFFileSecuritySetGroupUUIDSymbol uintptr
 var _cFFileSecuritySetGroupUUIDErr error
 
 // TryCFFileSecuritySetGroupUUID is like [CFFileSecuritySetGroupUUID] but returns an error
 // instead of panicking if CFFileSecuritySetGroupUUID is unavailable at run time.
 func TryCFFileSecuritySetGroupUUID(fileSec CFFileSecurityRef, groupUUID CFUUIDRef) (bool, error) {
-	if _cFFileSecuritySetGroupUUID == nil {
+	if _cFFileSecuritySetGroupUUIDSymbol == 0 {
 		return false, symbolCallError("CFFileSecuritySetGroupUUID", "10.7", _cFFileSecuritySetGroupUUIDErr)
 	}
-	return _cFFileSecuritySetGroupUUID(fileSec, groupUUID), nil
+	_r1 := appleffi.Call2(_cFFileSecuritySetGroupUUIDSymbol, uintptr(fileSec), uintptr(groupUUID))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecuritySetGroupUUID sets the group UUID associated with a [CFFileSecurityRef] object.
@@ -8094,16 +8185,17 @@ func CFFileSecuritySetGroupUUID(fileSec CFFileSecurityRef, groupUUID CFUUIDRef) 
 	return result
 }
 
-var _cFFileSecuritySetMode func(fileSec CFFileSecurityRef, mode uint16) bool
+var _cFFileSecuritySetModeSymbol uintptr
 var _cFFileSecuritySetModeErr error
 
 // TryCFFileSecuritySetMode is like [CFFileSecuritySetMode] but returns an error
 // instead of panicking if CFFileSecuritySetMode is unavailable at run time.
 func TryCFFileSecuritySetMode(fileSec CFFileSecurityRef, mode uint16) (bool, error) {
-	if _cFFileSecuritySetMode == nil {
+	if _cFFileSecuritySetModeSymbol == 0 {
 		return false, symbolCallError("CFFileSecuritySetMode", "10.7", _cFFileSecuritySetModeErr)
 	}
-	return _cFFileSecuritySetMode(fileSec, mode), nil
+	_r1 := appleffi.Call2(_cFFileSecuritySetModeSymbol, uintptr(fileSec), uintptr(mode))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecuritySetMode sets the file mode associated with a [CFFileSecurityRef] object.
@@ -8122,16 +8214,17 @@ func CFFileSecuritySetMode(fileSec CFFileSecurityRef, mode uint16) bool {
 	return result
 }
 
-var _cFFileSecuritySetOwner func(fileSec CFFileSecurityRef, owner uint32) bool
+var _cFFileSecuritySetOwnerSymbol uintptr
 var _cFFileSecuritySetOwnerErr error
 
 // TryCFFileSecuritySetOwner is like [CFFileSecuritySetOwner] but returns an error
 // instead of panicking if CFFileSecuritySetOwner is unavailable at run time.
 func TryCFFileSecuritySetOwner(fileSec CFFileSecurityRef, owner uint32) (bool, error) {
-	if _cFFileSecuritySetOwner == nil {
+	if _cFFileSecuritySetOwnerSymbol == 0 {
 		return false, symbolCallError("CFFileSecuritySetOwner", "10.7", _cFFileSecuritySetOwnerErr)
 	}
-	return _cFFileSecuritySetOwner(fileSec, owner), nil
+	_r1 := appleffi.Call2(_cFFileSecuritySetOwnerSymbol, uintptr(fileSec), uintptr(owner))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecuritySetOwner sets the owner ID associated with a [CFFileSecurityRef] object.
@@ -8150,16 +8243,17 @@ func CFFileSecuritySetOwner(fileSec CFFileSecurityRef, owner uint32) bool {
 	return result
 }
 
-var _cFFileSecuritySetOwnerUUID func(fileSec CFFileSecurityRef, ownerUUID CFUUIDRef) bool
+var _cFFileSecuritySetOwnerUUIDSymbol uintptr
 var _cFFileSecuritySetOwnerUUIDErr error
 
 // TryCFFileSecuritySetOwnerUUID is like [CFFileSecuritySetOwnerUUID] but returns an error
 // instead of panicking if CFFileSecuritySetOwnerUUID is unavailable at run time.
 func TryCFFileSecuritySetOwnerUUID(fileSec CFFileSecurityRef, ownerUUID CFUUIDRef) (bool, error) {
-	if _cFFileSecuritySetOwnerUUID == nil {
+	if _cFFileSecuritySetOwnerUUIDSymbol == 0 {
 		return false, symbolCallError("CFFileSecuritySetOwnerUUID", "10.7", _cFFileSecuritySetOwnerUUIDErr)
 	}
-	return _cFFileSecuritySetOwnerUUID(fileSec, ownerUUID), nil
+	_r1 := appleffi.Call2(_cFFileSecuritySetOwnerUUIDSymbol, uintptr(fileSec), uintptr(ownerUUID))
+	return byte(_r1) != 0, nil
 }
 
 // CFFileSecuritySetOwnerUUID sets the owner UUID associated with a [CFFileSecurityRef] object.
@@ -8990,16 +9084,17 @@ func CFMachPortCreate(allocator CFAllocatorRef, callout CFMachPortCallBack, cont
 	return result
 }
 
-var _cFMachPortCreateRunLoopSource func(allocator CFAllocatorRef, port CFMachPortRef, order CFIndex) CFRunLoopSourceRef
+var _cFMachPortCreateRunLoopSourceSymbol uintptr
 var _cFMachPortCreateRunLoopSourceErr error
 
 // TryCFMachPortCreateRunLoopSource is like [CFMachPortCreateRunLoopSource] but returns an error
 // instead of panicking if CFMachPortCreateRunLoopSource is unavailable at run time.
 func TryCFMachPortCreateRunLoopSource(allocator CFAllocatorRef, port CFMachPortRef, order CFIndex) (CFRunLoopSourceRef, error) {
-	if _cFMachPortCreateRunLoopSource == nil {
+	if _cFMachPortCreateRunLoopSourceSymbol == 0 {
 		return *new(CFRunLoopSourceRef), symbolCallError("CFMachPortCreateRunLoopSource", "", _cFMachPortCreateRunLoopSourceErr)
 	}
-	return _cFMachPortCreateRunLoopSource(allocator, port, order), nil
+	_r1 := appleffi.Call3(_cFMachPortCreateRunLoopSourceSymbol, uintptr(allocator), uintptr(port), uintptr(order))
+	return CFRunLoopSourceRef(_r1), nil
 }
 
 // CFMachPortCreateRunLoopSource creates a CFRunLoopSource object for a CFMachPort object.
@@ -9042,16 +9137,16 @@ func CFMachPortCreateWithPort(allocator CFAllocatorRef, portNum uint32, callout 
 	return result
 }
 
-var _cFMachPortGetContext func(port CFMachPortRef, context *CFMachPortContext)
+var _cFMachPortGetContextSymbol uintptr
 var _cFMachPortGetContextErr error
 
 // TryCFMachPortGetContext is like [CFMachPortGetContext] but returns an error
 // instead of panicking if CFMachPortGetContext is unavailable at run time.
 func TryCFMachPortGetContext(port CFMachPortRef, context *CFMachPortContext) error {
-	if _cFMachPortGetContext == nil {
+	if _cFMachPortGetContextSymbol == 0 {
 		return symbolCallError("CFMachPortGetContext", "", _cFMachPortGetContextErr)
 	}
-	_cFMachPortGetContext(port, context)
+	appleffi.Call2(_cFMachPortGetContextSymbol, uintptr(port), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -9093,16 +9188,17 @@ func CFMachPortGetInvalidationCallBack(port CFMachPortRef) CFMachPortInvalidatio
 	return result
 }
 
-var _cFMachPortGetPort func(port CFMachPortRef) uint32
+var _cFMachPortGetPortSymbol uintptr
 var _cFMachPortGetPortErr error
 
 // TryCFMachPortGetPort is like [CFMachPortGetPort] but returns an error
 // instead of panicking if CFMachPortGetPort is unavailable at run time.
 func TryCFMachPortGetPort(port CFMachPortRef) (uint32, error) {
-	if _cFMachPortGetPort == nil {
+	if _cFMachPortGetPortSymbol == 0 {
 		return 0, symbolCallError("CFMachPortGetPort", "", _cFMachPortGetPortErr)
 	}
-	return _cFMachPortGetPort(port), nil
+	_r1 := appleffi.Call1(_cFMachPortGetPortSymbol, uintptr(port))
+	return uint32(_r1), nil
 }
 
 // CFMachPortGetPort returns the native Mach port represented by a CFMachPort object.
@@ -9146,16 +9242,16 @@ func CFMachPortGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFMachPortInvalidate func(port CFMachPortRef)
+var _cFMachPortInvalidateSymbol uintptr
 var _cFMachPortInvalidateErr error
 
 // TryCFMachPortInvalidate is like [CFMachPortInvalidate] but returns an error
 // instead of panicking if CFMachPortInvalidate is unavailable at run time.
 func TryCFMachPortInvalidate(port CFMachPortRef) error {
-	if _cFMachPortInvalidate == nil {
+	if _cFMachPortInvalidateSymbol == 0 {
 		return symbolCallError("CFMachPortInvalidate", "", _cFMachPortInvalidateErr)
 	}
-	_cFMachPortInvalidate(port)
+	appleffi.Call1(_cFMachPortInvalidateSymbol, uintptr(port))
 	return nil
 }
 
@@ -9171,16 +9267,17 @@ func CFMachPortInvalidate(port CFMachPortRef) {
 	}
 }
 
-var _cFMachPortIsValid func(port CFMachPortRef) bool
+var _cFMachPortIsValidSymbol uintptr
 var _cFMachPortIsValidErr error
 
 // TryCFMachPortIsValid is like [CFMachPortIsValid] but returns an error
 // instead of panicking if CFMachPortIsValid is unavailable at run time.
 func TryCFMachPortIsValid(port CFMachPortRef) (bool, error) {
-	if _cFMachPortIsValid == nil {
+	if _cFMachPortIsValidSymbol == 0 {
 		return false, symbolCallError("CFMachPortIsValid", "", _cFMachPortIsValidErr)
 	}
-	return _cFMachPortIsValid(port), nil
+	_r1 := appleffi.Call1(_cFMachPortIsValidSymbol, uintptr(port))
+	return byte(_r1) != 0, nil
 }
 
 // CFMachPortIsValid returns a Boolean value that indicates whether a CFMachPort object is valid and able to receive messages.
@@ -9274,16 +9371,17 @@ func CFMessagePortCreateLocal(allocator CFAllocatorRef, name CFStringRef, callou
 	return result
 }
 
-var _cFMessagePortCreateRemote func(allocator CFAllocatorRef, name CFStringRef) CFMessagePortRef
+var _cFMessagePortCreateRemoteSymbol uintptr
 var _cFMessagePortCreateRemoteErr error
 
 // TryCFMessagePortCreateRemote is like [CFMessagePortCreateRemote] but returns an error
 // instead of panicking if CFMessagePortCreateRemote is unavailable at run time.
 func TryCFMessagePortCreateRemote(allocator CFAllocatorRef, name CFStringRef) (CFMessagePortRef, error) {
-	if _cFMessagePortCreateRemote == nil {
+	if _cFMessagePortCreateRemoteSymbol == 0 {
 		return *new(CFMessagePortRef), symbolCallError("CFMessagePortCreateRemote", "", _cFMessagePortCreateRemoteErr)
 	}
-	return _cFMessagePortCreateRemote(allocator, name), nil
+	_r1 := appleffi.Call2(_cFMessagePortCreateRemoteSymbol, uintptr(allocator), uintptr(name))
+	return CFMessagePortRef(_r1), nil
 }
 
 // CFMessagePortCreateRemote returns a CFMessagePort object connected to a remote port.
@@ -9300,16 +9398,17 @@ func CFMessagePortCreateRemote(allocator CFAllocatorRef, name CFStringRef) CFMes
 	return result
 }
 
-var _cFMessagePortCreateRunLoopSource func(allocator CFAllocatorRef, local CFMessagePortRef, order CFIndex) CFRunLoopSourceRef
+var _cFMessagePortCreateRunLoopSourceSymbol uintptr
 var _cFMessagePortCreateRunLoopSourceErr error
 
 // TryCFMessagePortCreateRunLoopSource is like [CFMessagePortCreateRunLoopSource] but returns an error
 // instead of panicking if CFMessagePortCreateRunLoopSource is unavailable at run time.
 func TryCFMessagePortCreateRunLoopSource(allocator CFAllocatorRef, local CFMessagePortRef, order CFIndex) (CFRunLoopSourceRef, error) {
-	if _cFMessagePortCreateRunLoopSource == nil {
+	if _cFMessagePortCreateRunLoopSourceSymbol == 0 {
 		return *new(CFRunLoopSourceRef), symbolCallError("CFMessagePortCreateRunLoopSource", "", _cFMessagePortCreateRunLoopSourceErr)
 	}
-	return _cFMessagePortCreateRunLoopSource(allocator, local, order), nil
+	_r1 := appleffi.Call3(_cFMessagePortCreateRunLoopSourceSymbol, uintptr(allocator), uintptr(local), uintptr(order))
+	return CFRunLoopSourceRef(_r1), nil
 }
 
 // CFMessagePortCreateRunLoopSource creates a CFRunLoopSource object for a CFMessagePort object.
@@ -9326,16 +9425,16 @@ func CFMessagePortCreateRunLoopSource(allocator CFAllocatorRef, local CFMessageP
 	return result
 }
 
-var _cFMessagePortGetContext func(ms CFMessagePortRef, context *CFMessagePortContext)
+var _cFMessagePortGetContextSymbol uintptr
 var _cFMessagePortGetContextErr error
 
 // TryCFMessagePortGetContext is like [CFMessagePortGetContext] but returns an error
 // instead of panicking if CFMessagePortGetContext is unavailable at run time.
 func TryCFMessagePortGetContext(ms CFMessagePortRef, context *CFMessagePortContext) error {
-	if _cFMessagePortGetContext == nil {
+	if _cFMessagePortGetContextSymbol == 0 {
 		return symbolCallError("CFMessagePortGetContext", "", _cFMessagePortGetContextErr)
 	}
-	_cFMessagePortGetContext(ms, context)
+	appleffi.Call2(_cFMessagePortGetContextSymbol, uintptr(ms), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -9377,16 +9476,17 @@ func CFMessagePortGetInvalidationCallBack(ms CFMessagePortRef) CFMessagePortInva
 	return result
 }
 
-var _cFMessagePortGetName func(ms CFMessagePortRef) CFStringRef
+var _cFMessagePortGetNameSymbol uintptr
 var _cFMessagePortGetNameErr error
 
 // TryCFMessagePortGetName is like [CFMessagePortGetName] but returns an error
 // instead of panicking if CFMessagePortGetName is unavailable at run time.
 func TryCFMessagePortGetName(ms CFMessagePortRef) (CFStringRef, error) {
-	if _cFMessagePortGetName == nil {
+	if _cFMessagePortGetNameSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFMessagePortGetName", "", _cFMessagePortGetNameErr)
 	}
-	return _cFMessagePortGetName(ms), nil
+	_r1 := appleffi.Call1(_cFMessagePortGetNameSymbol, uintptr(ms))
+	return CFStringRef(_r1), nil
 }
 
 // CFMessagePortGetName returns the name with which a CFMessagePort object is registered.
@@ -9430,16 +9530,16 @@ func CFMessagePortGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFMessagePortInvalidate func(ms CFMessagePortRef)
+var _cFMessagePortInvalidateSymbol uintptr
 var _cFMessagePortInvalidateErr error
 
 // TryCFMessagePortInvalidate is like [CFMessagePortInvalidate] but returns an error
 // instead of panicking if CFMessagePortInvalidate is unavailable at run time.
 func TryCFMessagePortInvalidate(ms CFMessagePortRef) error {
-	if _cFMessagePortInvalidate == nil {
+	if _cFMessagePortInvalidateSymbol == 0 {
 		return symbolCallError("CFMessagePortInvalidate", "", _cFMessagePortInvalidateErr)
 	}
-	_cFMessagePortInvalidate(ms)
+	appleffi.Call1(_cFMessagePortInvalidateSymbol, uintptr(ms))
 	return nil
 }
 
@@ -9455,16 +9555,17 @@ func CFMessagePortInvalidate(ms CFMessagePortRef) {
 	}
 }
 
-var _cFMessagePortIsRemote func(ms CFMessagePortRef) bool
+var _cFMessagePortIsRemoteSymbol uintptr
 var _cFMessagePortIsRemoteErr error
 
 // TryCFMessagePortIsRemote is like [CFMessagePortIsRemote] but returns an error
 // instead of panicking if CFMessagePortIsRemote is unavailable at run time.
 func TryCFMessagePortIsRemote(ms CFMessagePortRef) (bool, error) {
-	if _cFMessagePortIsRemote == nil {
+	if _cFMessagePortIsRemoteSymbol == 0 {
 		return false, symbolCallError("CFMessagePortIsRemote", "", _cFMessagePortIsRemoteErr)
 	}
-	return _cFMessagePortIsRemote(ms), nil
+	_r1 := appleffi.Call1(_cFMessagePortIsRemoteSymbol, uintptr(ms))
+	return byte(_r1) != 0, nil
 }
 
 // CFMessagePortIsRemote returns a Boolean value that indicates whether a CFMessagePort object represents a remote port.
@@ -9481,16 +9582,17 @@ func CFMessagePortIsRemote(ms CFMessagePortRef) bool {
 	return result
 }
 
-var _cFMessagePortIsValid func(ms CFMessagePortRef) bool
+var _cFMessagePortIsValidSymbol uintptr
 var _cFMessagePortIsValidErr error
 
 // TryCFMessagePortIsValid is like [CFMessagePortIsValid] but returns an error
 // instead of panicking if CFMessagePortIsValid is unavailable at run time.
 func TryCFMessagePortIsValid(ms CFMessagePortRef) (bool, error) {
-	if _cFMessagePortIsValid == nil {
+	if _cFMessagePortIsValidSymbol == 0 {
 		return false, symbolCallError("CFMessagePortIsValid", "", _cFMessagePortIsValidErr)
 	}
-	return _cFMessagePortIsValid(ms), nil
+	_r1 := appleffi.Call1(_cFMessagePortIsValidSymbol, uintptr(ms))
+	return byte(_r1) != 0, nil
 }
 
 // CFMessagePortIsValid returns a Boolean value that indicates whether a CFMessagePort object is valid and able to send or receive messages.
@@ -9507,16 +9609,30 @@ func CFMessagePortIsValid(ms CFMessagePortRef) bool {
 	return result
 }
 
-var _cFMessagePortSendRequest func(remote CFMessagePortRef, msgid int32, data CFDataRef, sendTimeout CFTimeInterval, rcvTimeout CFTimeInterval, replyMode CFStringRef, returnData *CFDataRef) int32
+var _cFMessagePortSendRequestSymbol uintptr
 var _cFMessagePortSendRequestErr error
 
 // TryCFMessagePortSendRequest is like [CFMessagePortSendRequest] but returns an error
 // instead of panicking if CFMessagePortSendRequest is unavailable at run time.
 func TryCFMessagePortSendRequest(remote CFMessagePortRef, msgid int32, data CFDataRef, sendTimeout CFTimeInterval, rcvTimeout CFTimeInterval, replyMode CFStringRef, returnData *CFDataRef) (int32, error) {
-	if _cFMessagePortSendRequest == nil {
+	if _cFMessagePortSendRequestSymbol == 0 {
 		return 0, symbolCallError("CFMessagePortSendRequest", "", _cFMessagePortSendRequestErr)
 	}
-	return _cFMessagePortSendRequest(remote, msgid, data, sendTimeout, rcvTimeout, replyMode, returnData), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if returnData != nil {
+		_pinner.Pin(returnData)
+	}
+	_args[0] = uintptr(remote)
+	_args[1] = uintptr(msgid)
+	_args[2] = uintptr(data)
+	_args[3] = uintptr(math.Float64bits(float64(sendTimeout)))
+	_args[4] = uintptr(math.Float64bits(float64(rcvTimeout)))
+	_args[5] = uintptr(replyMode)
+	_args[6] = uintptr(unsafe.Pointer(returnData))
+	_r1, _, _ := appleffi.Call(_cFMessagePortSendRequestSymbol, 7, &_args, 0x18)
+	return int32(_r1), nil
 }
 
 // CFMessagePortSendRequest sends a message to a remote CFMessagePort object.
@@ -9585,16 +9701,17 @@ func CFMessagePortSetInvalidationCallBack(ms CFMessagePortRef, callout CFMessage
 	}
 }
 
-var _cFMessagePortSetName func(ms CFMessagePortRef, newName CFStringRef) bool
+var _cFMessagePortSetNameSymbol uintptr
 var _cFMessagePortSetNameErr error
 
 // TryCFMessagePortSetName is like [CFMessagePortSetName] but returns an error
 // instead of panicking if CFMessagePortSetName is unavailable at run time.
 func TryCFMessagePortSetName(ms CFMessagePortRef, newName CFStringRef) (bool, error) {
-	if _cFMessagePortSetName == nil {
+	if _cFMessagePortSetNameSymbol == 0 {
 		return false, symbolCallError("CFMessagePortSetName", "", _cFMessagePortSetNameErr)
 	}
-	return _cFMessagePortSetName(ms, newName), nil
+	_r1 := appleffi.Call2(_cFMessagePortSetNameSymbol, uintptr(ms), uintptr(newName))
+	return byte(_r1) != 0, nil
 }
 
 // CFMessagePortSetName sets the name of a local CFMessagePort object.
@@ -9636,16 +9753,17 @@ func CFNotificationCenterAddObserver(center CFNotificationCenterRef, observer un
 	}
 }
 
-var _cFNotificationCenterGetDarwinNotifyCenter func() CFNotificationCenterRef
+var _cFNotificationCenterGetDarwinNotifyCenterSymbol uintptr
 var _cFNotificationCenterGetDarwinNotifyCenterErr error
 
 // TryCFNotificationCenterGetDarwinNotifyCenter is like [CFNotificationCenterGetDarwinNotifyCenter] but returns an error
 // instead of panicking if CFNotificationCenterGetDarwinNotifyCenter is unavailable at run time.
 func TryCFNotificationCenterGetDarwinNotifyCenter() (CFNotificationCenterRef, error) {
-	if _cFNotificationCenterGetDarwinNotifyCenter == nil {
+	if _cFNotificationCenterGetDarwinNotifyCenterSymbol == 0 {
 		return *new(CFNotificationCenterRef), symbolCallError("CFNotificationCenterGetDarwinNotifyCenter", "", _cFNotificationCenterGetDarwinNotifyCenterErr)
 	}
-	return _cFNotificationCenterGetDarwinNotifyCenter(), nil
+	_r1 := appleffi.Call0(_cFNotificationCenterGetDarwinNotifyCenterSymbol)
+	return CFNotificationCenterRef(_r1), nil
 }
 
 // CFNotificationCenterGetDarwinNotifyCenter returns the application’s Darwin notification center.
@@ -9662,16 +9780,17 @@ func CFNotificationCenterGetDarwinNotifyCenter() CFNotificationCenterRef {
 	return result
 }
 
-var _cFNotificationCenterGetDistributedCenter func() CFNotificationCenterRef
+var _cFNotificationCenterGetDistributedCenterSymbol uintptr
 var _cFNotificationCenterGetDistributedCenterErr error
 
 // TryCFNotificationCenterGetDistributedCenter is like [CFNotificationCenterGetDistributedCenter] but returns an error
 // instead of panicking if CFNotificationCenterGetDistributedCenter is unavailable at run time.
 func TryCFNotificationCenterGetDistributedCenter() (CFNotificationCenterRef, error) {
-	if _cFNotificationCenterGetDistributedCenter == nil {
+	if _cFNotificationCenterGetDistributedCenterSymbol == 0 {
 		return *new(CFNotificationCenterRef), symbolCallError("CFNotificationCenterGetDistributedCenter", "", _cFNotificationCenterGetDistributedCenterErr)
 	}
-	return _cFNotificationCenterGetDistributedCenter(), nil
+	_r1 := appleffi.Call0(_cFNotificationCenterGetDistributedCenterSymbol)
+	return CFNotificationCenterRef(_r1), nil
 }
 
 // CFNotificationCenterGetDistributedCenter returns the application’s distributed notification center.
@@ -9688,16 +9807,17 @@ func CFNotificationCenterGetDistributedCenter() CFNotificationCenterRef {
 	return result
 }
 
-var _cFNotificationCenterGetLocalCenter func() CFNotificationCenterRef
+var _cFNotificationCenterGetLocalCenterSymbol uintptr
 var _cFNotificationCenterGetLocalCenterErr error
 
 // TryCFNotificationCenterGetLocalCenter is like [CFNotificationCenterGetLocalCenter] but returns an error
 // instead of panicking if CFNotificationCenterGetLocalCenter is unavailable at run time.
 func TryCFNotificationCenterGetLocalCenter() (CFNotificationCenterRef, error) {
-	if _cFNotificationCenterGetLocalCenter == nil {
+	if _cFNotificationCenterGetLocalCenterSymbol == 0 {
 		return *new(CFNotificationCenterRef), symbolCallError("CFNotificationCenterGetLocalCenter", "", _cFNotificationCenterGetLocalCenterErr)
 	}
-	return _cFNotificationCenterGetLocalCenter(), nil
+	_r1 := appleffi.Call0(_cFNotificationCenterGetLocalCenterSymbol)
+	return CFNotificationCenterRef(_r1), nil
 }
 
 // CFNotificationCenterGetLocalCenter returns the application’s local notification center.
@@ -9791,16 +9911,16 @@ func CFNotificationCenterPostNotificationWithOptions(center CFNotificationCenter
 	}
 }
 
-var _cFNotificationCenterRemoveEveryObserver func(center CFNotificationCenterRef, observer unsafe.Pointer)
+var _cFNotificationCenterRemoveEveryObserverSymbol uintptr
 var _cFNotificationCenterRemoveEveryObserverErr error
 
 // TryCFNotificationCenterRemoveEveryObserver is like [CFNotificationCenterRemoveEveryObserver] but returns an error
 // instead of panicking if CFNotificationCenterRemoveEveryObserver is unavailable at run time.
 func TryCFNotificationCenterRemoveEveryObserver(center CFNotificationCenterRef, observer unsafe.Pointer) error {
-	if _cFNotificationCenterRemoveEveryObserver == nil {
+	if _cFNotificationCenterRemoveEveryObserverSymbol == 0 {
 		return symbolCallError("CFNotificationCenterRemoveEveryObserver", "", _cFNotificationCenterRemoveEveryObserverErr)
 	}
-	_cFNotificationCenterRemoveEveryObserver(center, observer)
+	appleffi.Call2(_cFNotificationCenterRemoveEveryObserverSymbol, uintptr(center), uintptr(observer))
 	return nil
 }
 
@@ -9948,16 +10068,17 @@ func CFNumberFormatterCopyProperty(formatter CFNumberFormatterRef, key CFNumberF
 	return result
 }
 
-var _cFNumberFormatterCreate func(allocator CFAllocatorRef, locale CFLocaleRef, style CFNumberFormatterStyle) CFNumberFormatterRef
+var _cFNumberFormatterCreateSymbol uintptr
 var _cFNumberFormatterCreateErr error
 
 // TryCFNumberFormatterCreate is like [CFNumberFormatterCreate] but returns an error
 // instead of panicking if CFNumberFormatterCreate is unavailable at run time.
 func TryCFNumberFormatterCreate(allocator CFAllocatorRef, locale CFLocaleRef, style CFNumberFormatterStyle) (CFNumberFormatterRef, error) {
-	if _cFNumberFormatterCreate == nil {
+	if _cFNumberFormatterCreateSymbol == 0 {
 		return *new(CFNumberFormatterRef), symbolCallError("CFNumberFormatterCreate", "", _cFNumberFormatterCreateErr)
 	}
-	return _cFNumberFormatterCreate(allocator, locale, style), nil
+	_r1 := appleffi.Call3(_cFNumberFormatterCreateSymbol, uintptr(allocator), uintptr(locale), uintptr(style))
+	return CFNumberFormatterRef(_r1), nil
 }
 
 // CFNumberFormatterCreate creates a new CFNumberFormatter object, localized to the given locale, which will format numbers to the given style.
@@ -9974,16 +10095,17 @@ func CFNumberFormatterCreate(allocator CFAllocatorRef, locale CFLocaleRef, style
 	return result
 }
 
-var _cFNumberFormatterCreateNumberFromString func(allocator CFAllocatorRef, formatter CFNumberFormatterRef, string_ CFStringRef, rangep *CFRange, options CFOptionFlags) CFNumberRef
+var _cFNumberFormatterCreateNumberFromStringSymbol uintptr
 var _cFNumberFormatterCreateNumberFromStringErr error
 
 // TryCFNumberFormatterCreateNumberFromString is like [CFNumberFormatterCreateNumberFromString] but returns an error
 // instead of panicking if CFNumberFormatterCreateNumberFromString is unavailable at run time.
 func TryCFNumberFormatterCreateNumberFromString(allocator CFAllocatorRef, formatter CFNumberFormatterRef, string_ CFStringRef, rangep *CFRange, options CFOptionFlags) (CFNumberRef, error) {
-	if _cFNumberFormatterCreateNumberFromString == nil {
+	if _cFNumberFormatterCreateNumberFromStringSymbol == 0 {
 		return *new(CFNumberRef), symbolCallError("CFNumberFormatterCreateNumberFromString", "", _cFNumberFormatterCreateNumberFromStringErr)
 	}
-	return _cFNumberFormatterCreateNumberFromString(allocator, formatter, string_, rangep, options), nil
+	_r1 := appleffi.Call5(_cFNumberFormatterCreateNumberFromStringSymbol, uintptr(allocator), uintptr(formatter), uintptr(string_), uintptr(unsafe.Pointer(rangep)), uintptr(options))
+	return CFNumberRef(_r1), nil
 }
 
 // CFNumberFormatterCreateNumberFromString returns a number object representing a given string.
@@ -10000,16 +10122,17 @@ func CFNumberFormatterCreateNumberFromString(allocator CFAllocatorRef, formatter
 	return result
 }
 
-var _cFNumberFormatterCreateStringWithNumber func(allocator CFAllocatorRef, formatter CFNumberFormatterRef, number CFNumberRef) CFStringRef
+var _cFNumberFormatterCreateStringWithNumberSymbol uintptr
 var _cFNumberFormatterCreateStringWithNumberErr error
 
 // TryCFNumberFormatterCreateStringWithNumber is like [CFNumberFormatterCreateStringWithNumber] but returns an error
 // instead of panicking if CFNumberFormatterCreateStringWithNumber is unavailable at run time.
 func TryCFNumberFormatterCreateStringWithNumber(allocator CFAllocatorRef, formatter CFNumberFormatterRef, number CFNumberRef) (CFStringRef, error) {
-	if _cFNumberFormatterCreateStringWithNumber == nil {
+	if _cFNumberFormatterCreateStringWithNumberSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFNumberFormatterCreateStringWithNumber", "", _cFNumberFormatterCreateStringWithNumberErr)
 	}
-	return _cFNumberFormatterCreateStringWithNumber(allocator, formatter, number), nil
+	_r1 := appleffi.Call3(_cFNumberFormatterCreateStringWithNumberSymbol, uintptr(allocator), uintptr(formatter), uintptr(number))
+	return CFStringRef(_r1), nil
 }
 
 // CFNumberFormatterCreateStringWithNumber returns a string representation of the given number using the specified number formatter.
@@ -10026,16 +10149,17 @@ func CFNumberFormatterCreateStringWithNumber(allocator CFAllocatorRef, formatter
 	return result
 }
 
-var _cFNumberFormatterCreateStringWithValue func(allocator CFAllocatorRef, formatter CFNumberFormatterRef, numberType CFNumberType, valuePtr unsafe.Pointer) CFStringRef
+var _cFNumberFormatterCreateStringWithValueSymbol uintptr
 var _cFNumberFormatterCreateStringWithValueErr error
 
 // TryCFNumberFormatterCreateStringWithValue is like [CFNumberFormatterCreateStringWithValue] but returns an error
 // instead of panicking if CFNumberFormatterCreateStringWithValue is unavailable at run time.
 func TryCFNumberFormatterCreateStringWithValue(allocator CFAllocatorRef, formatter CFNumberFormatterRef, numberType CFNumberType, valuePtr unsafe.Pointer) (CFStringRef, error) {
-	if _cFNumberFormatterCreateStringWithValue == nil {
+	if _cFNumberFormatterCreateStringWithValueSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFNumberFormatterCreateStringWithValue", "", _cFNumberFormatterCreateStringWithValueErr)
 	}
-	return _cFNumberFormatterCreateStringWithValue(allocator, formatter, numberType, valuePtr), nil
+	_r1 := appleffi.Call4(_cFNumberFormatterCreateStringWithValueSymbol, uintptr(allocator), uintptr(formatter), uintptr(numberType), uintptr(valuePtr))
+	return CFStringRef(_r1), nil
 }
 
 // CFNumberFormatterCreateStringWithValue returns a string representation of the given number or value using the specified number formatter.
@@ -10078,16 +10202,17 @@ func CFNumberFormatterGetDecimalInfoForCurrencyCode(currencyCode CFStringRef, de
 	return result
 }
 
-var _cFNumberFormatterGetFormat func(formatter CFNumberFormatterRef) CFStringRef
+var _cFNumberFormatterGetFormatSymbol uintptr
 var _cFNumberFormatterGetFormatErr error
 
 // TryCFNumberFormatterGetFormat is like [CFNumberFormatterGetFormat] but returns an error
 // instead of panicking if CFNumberFormatterGetFormat is unavailable at run time.
 func TryCFNumberFormatterGetFormat(formatter CFNumberFormatterRef) (CFStringRef, error) {
-	if _cFNumberFormatterGetFormat == nil {
+	if _cFNumberFormatterGetFormatSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFNumberFormatterGetFormat", "", _cFNumberFormatterGetFormatErr)
 	}
-	return _cFNumberFormatterGetFormat(formatter), nil
+	_r1 := appleffi.Call1(_cFNumberFormatterGetFormatSymbol, uintptr(formatter))
+	return CFStringRef(_r1), nil
 }
 
 // CFNumberFormatterGetFormat returns a format string for the given number formatter object.
@@ -10104,16 +10229,17 @@ func CFNumberFormatterGetFormat(formatter CFNumberFormatterRef) CFStringRef {
 	return result
 }
 
-var _cFNumberFormatterGetLocale func(formatter CFNumberFormatterRef) CFLocaleRef
+var _cFNumberFormatterGetLocaleSymbol uintptr
 var _cFNumberFormatterGetLocaleErr error
 
 // TryCFNumberFormatterGetLocale is like [CFNumberFormatterGetLocale] but returns an error
 // instead of panicking if CFNumberFormatterGetLocale is unavailable at run time.
 func TryCFNumberFormatterGetLocale(formatter CFNumberFormatterRef) (CFLocaleRef, error) {
-	if _cFNumberFormatterGetLocale == nil {
+	if _cFNumberFormatterGetLocaleSymbol == 0 {
 		return *new(CFLocaleRef), symbolCallError("CFNumberFormatterGetLocale", "", _cFNumberFormatterGetLocaleErr)
 	}
-	return _cFNumberFormatterGetLocale(formatter), nil
+	_r1 := appleffi.Call1(_cFNumberFormatterGetLocaleSymbol, uintptr(formatter))
+	return CFLocaleRef(_r1), nil
 }
 
 // CFNumberFormatterGetLocale returns the locale object used to create the given number formatter object.
@@ -10130,16 +10256,17 @@ func CFNumberFormatterGetLocale(formatter CFNumberFormatterRef) CFLocaleRef {
 	return result
 }
 
-var _cFNumberFormatterGetStyle func(formatter CFNumberFormatterRef) CFNumberFormatterStyle
+var _cFNumberFormatterGetStyleSymbol uintptr
 var _cFNumberFormatterGetStyleErr error
 
 // TryCFNumberFormatterGetStyle is like [CFNumberFormatterGetStyle] but returns an error
 // instead of panicking if CFNumberFormatterGetStyle is unavailable at run time.
 func TryCFNumberFormatterGetStyle(formatter CFNumberFormatterRef) (CFNumberFormatterStyle, error) {
-	if _cFNumberFormatterGetStyle == nil {
+	if _cFNumberFormatterGetStyleSymbol == 0 {
 		return *new(CFNumberFormatterStyle), symbolCallError("CFNumberFormatterGetStyle", "", _cFNumberFormatterGetStyleErr)
 	}
-	return _cFNumberFormatterGetStyle(formatter), nil
+	_r1 := appleffi.Call1(_cFNumberFormatterGetStyleSymbol, uintptr(formatter))
+	return CFNumberFormatterStyle(_r1), nil
 }
 
 // CFNumberFormatterGetStyle returns the number style used to create the given number formatter object.
@@ -10183,16 +10310,17 @@ func CFNumberFormatterGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFNumberFormatterGetValueFromString func(formatter CFNumberFormatterRef, string_ CFStringRef, rangep *CFRange, numberType CFNumberType, valuePtr unsafe.Pointer) bool
+var _cFNumberFormatterGetValueFromStringSymbol uintptr
 var _cFNumberFormatterGetValueFromStringErr error
 
 // TryCFNumberFormatterGetValueFromString is like [CFNumberFormatterGetValueFromString] but returns an error
 // instead of panicking if CFNumberFormatterGetValueFromString is unavailable at run time.
 func TryCFNumberFormatterGetValueFromString(formatter CFNumberFormatterRef, string_ CFStringRef, rangep *CFRange, numberType CFNumberType, valuePtr unsafe.Pointer) (bool, error) {
-	if _cFNumberFormatterGetValueFromString == nil {
+	if _cFNumberFormatterGetValueFromStringSymbol == 0 {
 		return false, symbolCallError("CFNumberFormatterGetValueFromString", "", _cFNumberFormatterGetValueFromStringErr)
 	}
-	return _cFNumberFormatterGetValueFromString(formatter, string_, rangep, numberType, valuePtr), nil
+	_r1 := appleffi.Call5(_cFNumberFormatterGetValueFromStringSymbol, uintptr(formatter), uintptr(string_), uintptr(unsafe.Pointer(rangep)), uintptr(numberType), uintptr(valuePtr))
+	return byte(_r1) != 0, nil
 }
 
 // CFNumberFormatterGetValueFromString returns a number or value representing a given string.
@@ -10209,16 +10337,16 @@ func CFNumberFormatterGetValueFromString(formatter CFNumberFormatterRef, string_
 	return result
 }
 
-var _cFNumberFormatterSetFormat func(formatter CFNumberFormatterRef, formatString CFStringRef)
+var _cFNumberFormatterSetFormatSymbol uintptr
 var _cFNumberFormatterSetFormatErr error
 
 // TryCFNumberFormatterSetFormat is like [CFNumberFormatterSetFormat] but returns an error
 // instead of panicking if CFNumberFormatterSetFormat is unavailable at run time.
 func TryCFNumberFormatterSetFormat(formatter CFNumberFormatterRef, formatString CFStringRef) error {
-	if _cFNumberFormatterSetFormat == nil {
+	if _cFNumberFormatterSetFormatSymbol == 0 {
 		return symbolCallError("CFNumberFormatterSetFormat", "", _cFNumberFormatterSetFormatErr)
 	}
-	_cFNumberFormatterSetFormat(formatter, formatString)
+	appleffi.Call2(_cFNumberFormatterSetFormatSymbol, uintptr(formatter), uintptr(formatString))
 	return nil
 }
 
@@ -10419,16 +10547,17 @@ func CFPlugInAddInstanceForFactory(factoryID CFUUIDRef) {
 	}
 }
 
-var _cFPlugInCreate func(allocator CFAllocatorRef, plugInURL CFURLRef) CFPlugInRef
+var _cFPlugInCreateSymbol uintptr
 var _cFPlugInCreateErr error
 
 // TryCFPlugInCreate is like [CFPlugInCreate] but returns an error
 // instead of panicking if CFPlugInCreate is unavailable at run time.
 func TryCFPlugInCreate(allocator CFAllocatorRef, plugInURL CFURLRef) (CFPlugInRef, error) {
-	if _cFPlugInCreate == nil {
+	if _cFPlugInCreateSymbol == 0 {
 		return *new(CFPlugInRef), symbolCallError("CFPlugInCreate", "", _cFPlugInCreateErr)
 	}
-	return _cFPlugInCreate(allocator, plugInURL), nil
+	_r1 := appleffi.Call2(_cFPlugInCreateSymbol, uintptr(allocator), uintptr(plugInURL))
+	return CFPlugInRef(_r1), nil
 }
 
 // CFPlugInCreate creates a CFPlugIn given its URL.
@@ -10472,16 +10601,17 @@ func CFPlugInFindFactoriesForPlugInType(typeUUID CFUUIDRef) CFArrayRef {
 	return result
 }
 
-var _cFPlugInFindFactoriesForPlugInTypeInPlugIn func(typeUUID CFUUIDRef, plugIn CFPlugInRef) CFArrayRef
+var _cFPlugInFindFactoriesForPlugInTypeInPlugInSymbol uintptr
 var _cFPlugInFindFactoriesForPlugInTypeInPlugInErr error
 
 // TryCFPlugInFindFactoriesForPlugInTypeInPlugIn is like [CFPlugInFindFactoriesForPlugInTypeInPlugIn] but returns an error
 // instead of panicking if CFPlugInFindFactoriesForPlugInTypeInPlugIn is unavailable at run time.
 func TryCFPlugInFindFactoriesForPlugInTypeInPlugIn(typeUUID CFUUIDRef, plugIn CFPlugInRef) (CFArrayRef, error) {
-	if _cFPlugInFindFactoriesForPlugInTypeInPlugIn == nil {
+	if _cFPlugInFindFactoriesForPlugInTypeInPlugInSymbol == 0 {
 		return *new(CFArrayRef), symbolCallError("CFPlugInFindFactoriesForPlugInTypeInPlugIn", "", _cFPlugInFindFactoriesForPlugInTypeInPlugInErr)
 	}
-	return _cFPlugInFindFactoriesForPlugInTypeInPlugIn(typeUUID, plugIn), nil
+	_r1 := appleffi.Call2(_cFPlugInFindFactoriesForPlugInTypeInPlugInSymbol, uintptr(typeUUID), uintptr(plugIn))
+	return CFArrayRef(_r1), nil
 }
 
 // CFPlugInFindFactoriesForPlugInTypeInPlugIn searches the given plug-in for factory functions capable of creating an instance of the given type.
@@ -10498,16 +10628,17 @@ func CFPlugInFindFactoriesForPlugInTypeInPlugIn(typeUUID CFUUIDRef, plugIn CFPlu
 	return result
 }
 
-var _cFPlugInGetBundle func(plugIn CFPlugInRef) CFBundleRef
+var _cFPlugInGetBundleSymbol uintptr
 var _cFPlugInGetBundleErr error
 
 // TryCFPlugInGetBundle is like [CFPlugInGetBundle] but returns an error
 // instead of panicking if CFPlugInGetBundle is unavailable at run time.
 func TryCFPlugInGetBundle(plugIn CFPlugInRef) (CFBundleRef, error) {
-	if _cFPlugInGetBundle == nil {
+	if _cFPlugInGetBundleSymbol == 0 {
 		return *new(CFBundleRef), symbolCallError("CFPlugInGetBundle", "", _cFPlugInGetBundleErr)
 	}
-	return _cFPlugInGetBundle(plugIn), nil
+	_r1 := appleffi.Call1(_cFPlugInGetBundleSymbol, uintptr(plugIn))
+	return CFBundleRef(_r1), nil
 }
 
 // CFPlugInGetBundle returns a plug-in’s bundle.
@@ -10585,7 +10716,7 @@ var _cFPlugInInstanceCreateWithInstanceDataSizeErr error
 // instead of panicking if CFPlugInInstanceCreateWithInstanceDataSize is unavailable at run time.
 func TryCFPlugInInstanceCreateWithInstanceDataSize(allocator CFAllocatorRef, instanceDataSize CFIndex, deallocateInstanceFunction CFPlugInInstanceDeallocateInstanceDataFunction, factoryName CFStringRef, getInterfaceFunction CFPlugInInstanceGetInterfaceFunction) (CFPlugInInstanceRef, error) {
 	if _cFPlugInInstanceCreateWithInstanceDataSize == nil {
-		return *new(CFPlugInInstanceRef), symbolCallError("CFPlugInInstanceCreateWithInstanceDataSize", "", _cFPlugInInstanceCreateWithInstanceDataSizeErr)
+		return *new(CFPlugInInstanceRef), symbolCallError("CFPlugInInstanceCreateWithInstanceDataSize", "10.0", _cFPlugInInstanceCreateWithInstanceDataSizeErr)
 	}
 	return _cFPlugInInstanceCreateWithInstanceDataSize(allocator, instanceDataSize, deallocateInstanceFunction, factoryName, getInterfaceFunction), nil
 }
@@ -10594,6 +10725,10 @@ func TryCFPlugInInstanceCreateWithInstanceDataSize(allocator CFAllocatorRef, ins
 //
 // It panics if CFPlugInInstanceCreateWithInstanceDataSize is unavailable at run time;
 // use [TryCFPlugInInstanceCreateWithInstanceDataSize] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 27.0.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFPlugInInstanceCreateWithInstanceDataSize(_:_:_:_:_:)
 func CFPlugInInstanceCreateWithInstanceDataSize(allocator CFAllocatorRef, instanceDataSize CFIndex, deallocateInstanceFunction CFPlugInInstanceDeallocateInstanceDataFunction, factoryName CFStringRef, getInterfaceFunction CFPlugInInstanceGetInterfaceFunction) CFPlugInInstanceRef {
@@ -10604,22 +10739,27 @@ func CFPlugInInstanceCreateWithInstanceDataSize(allocator CFAllocatorRef, instan
 	return result
 }
 
-var _cFPlugInInstanceGetFactoryName func(instance CFPlugInInstanceRef) CFStringRef
+var _cFPlugInInstanceGetFactoryNameSymbol uintptr
 var _cFPlugInInstanceGetFactoryNameErr error
 
 // TryCFPlugInInstanceGetFactoryName is like [CFPlugInInstanceGetFactoryName] but returns an error
 // instead of panicking if CFPlugInInstanceGetFactoryName is unavailable at run time.
 func TryCFPlugInInstanceGetFactoryName(instance CFPlugInInstanceRef) (CFStringRef, error) {
-	if _cFPlugInInstanceGetFactoryName == nil {
-		return *new(CFStringRef), symbolCallError("CFPlugInInstanceGetFactoryName", "", _cFPlugInInstanceGetFactoryNameErr)
+	if _cFPlugInInstanceGetFactoryNameSymbol == 0 {
+		return *new(CFStringRef), symbolCallError("CFPlugInInstanceGetFactoryName", "10.0", _cFPlugInInstanceGetFactoryNameErr)
 	}
-	return _cFPlugInInstanceGetFactoryName(instance), nil
+	_r1 := appleffi.Call1(_cFPlugInInstanceGetFactoryNameSymbol, uintptr(instance))
+	return CFStringRef(_r1), nil
 }
 
 // CFPlugInInstanceGetFactoryName not recommended.
 //
 // It panics if CFPlugInInstanceGetFactoryName is unavailable at run time;
 // use [TryCFPlugInInstanceGetFactoryName] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 27.0.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFPlugInInstanceGetFactoryName(_:)
 func CFPlugInInstanceGetFactoryName(instance CFPlugInInstanceRef) CFStringRef {
@@ -10630,22 +10770,27 @@ func CFPlugInInstanceGetFactoryName(instance CFPlugInInstanceRef) CFStringRef {
 	return result
 }
 
-var _cFPlugInInstanceGetInstanceData func(instance CFPlugInInstanceRef) unsafe.Pointer
+var _cFPlugInInstanceGetInstanceDataSymbol uintptr
 var _cFPlugInInstanceGetInstanceDataErr error
 
 // TryCFPlugInInstanceGetInstanceData is like [CFPlugInInstanceGetInstanceData] but returns an error
 // instead of panicking if CFPlugInInstanceGetInstanceData is unavailable at run time.
 func TryCFPlugInInstanceGetInstanceData(instance CFPlugInInstanceRef) (unsafe.Pointer, error) {
-	if _cFPlugInInstanceGetInstanceData == nil {
-		return nil, symbolCallError("CFPlugInInstanceGetInstanceData", "", _cFPlugInInstanceGetInstanceDataErr)
+	if _cFPlugInInstanceGetInstanceDataSymbol == 0 {
+		return nil, symbolCallError("CFPlugInInstanceGetInstanceData", "10.0", _cFPlugInInstanceGetInstanceDataErr)
 	}
-	return _cFPlugInInstanceGetInstanceData(instance), nil
+	_r1 := appleffi.Call1(_cFPlugInInstanceGetInstanceDataSymbol, uintptr(instance))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // CFPlugInInstanceGetInstanceData not recommended.
 //
 // It panics if CFPlugInInstanceGetInstanceData is unavailable at run time;
 // use [TryCFPlugInInstanceGetInstanceData] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 27.0.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFPlugInInstanceGetInstanceData(_:)
 func CFPlugInInstanceGetInstanceData(instance CFPlugInInstanceRef) unsafe.Pointer {
@@ -10656,22 +10801,27 @@ func CFPlugInInstanceGetInstanceData(instance CFPlugInInstanceRef) unsafe.Pointe
 	return result
 }
 
-var _cFPlugInInstanceGetInterfaceFunctionTable func(instance CFPlugInInstanceRef, interfaceName CFStringRef, ftbl unsafe.Pointer) bool
+var _cFPlugInInstanceGetInterfaceFunctionTableSymbol uintptr
 var _cFPlugInInstanceGetInterfaceFunctionTableErr error
 
 // TryCFPlugInInstanceGetInterfaceFunctionTable is like [CFPlugInInstanceGetInterfaceFunctionTable] but returns an error
 // instead of panicking if CFPlugInInstanceGetInterfaceFunctionTable is unavailable at run time.
 func TryCFPlugInInstanceGetInterfaceFunctionTable(instance CFPlugInInstanceRef, interfaceName CFStringRef, ftbl unsafe.Pointer) (bool, error) {
-	if _cFPlugInInstanceGetInterfaceFunctionTable == nil {
-		return false, symbolCallError("CFPlugInInstanceGetInterfaceFunctionTable", "", _cFPlugInInstanceGetInterfaceFunctionTableErr)
+	if _cFPlugInInstanceGetInterfaceFunctionTableSymbol == 0 {
+		return false, symbolCallError("CFPlugInInstanceGetInterfaceFunctionTable", "10.0", _cFPlugInInstanceGetInterfaceFunctionTableErr)
 	}
-	return _cFPlugInInstanceGetInterfaceFunctionTable(instance, interfaceName, ftbl), nil
+	_r1 := appleffi.Call3(_cFPlugInInstanceGetInterfaceFunctionTableSymbol, uintptr(instance), uintptr(interfaceName), uintptr(ftbl))
+	return byte(_r1) != 0, nil
 }
 
 // CFPlugInInstanceGetInterfaceFunctionTable not recommended.
 //
 // It panics if CFPlugInInstanceGetInterfaceFunctionTable is unavailable at run time;
 // use [TryCFPlugInInstanceGetInterfaceFunctionTable] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 27.0.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFPlugInInstanceGetInterfaceFunctionTable(_:_:_:)
 func CFPlugInInstanceGetInterfaceFunctionTable(instance CFPlugInInstanceRef, interfaceName CFStringRef, ftbl unsafe.Pointer) bool {
@@ -10689,7 +10839,7 @@ var _cFPlugInInstanceGetTypeIDErr error
 // instead of panicking if CFPlugInInstanceGetTypeID is unavailable at run time.
 func TryCFPlugInInstanceGetTypeID() (CFTypeID, error) {
 	if _cFPlugInInstanceGetTypeIDSymbol == 0 {
-		return *new(CFTypeID), symbolCallError("CFPlugInInstanceGetTypeID", "", _cFPlugInInstanceGetTypeIDErr)
+		return *new(CFTypeID), symbolCallError("CFPlugInInstanceGetTypeID", "10.0", _cFPlugInInstanceGetTypeIDErr)
 	}
 	_r1 := appleffi.Call0(_cFPlugInInstanceGetTypeIDSymbol)
 	return CFTypeID(_r1), nil
@@ -10700,6 +10850,10 @@ func TryCFPlugInInstanceGetTypeID() (CFTypeID, error) {
 // It panics if CFPlugInInstanceGetTypeID is unavailable at run time;
 // use [TryCFPlugInInstanceGetTypeID] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 27.0.
+//
 // See: https://developer.apple.com/documentation/CoreFoundation/CFPlugInInstanceGetTypeID()
 func CFPlugInInstanceGetTypeID() CFTypeID {
 	result, callErr := TryCFPlugInInstanceGetTypeID()
@@ -10709,16 +10863,17 @@ func CFPlugInInstanceGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFPlugInIsLoadOnDemand func(plugIn CFPlugInRef) bool
+var _cFPlugInIsLoadOnDemandSymbol uintptr
 var _cFPlugInIsLoadOnDemandErr error
 
 // TryCFPlugInIsLoadOnDemand is like [CFPlugInIsLoadOnDemand] but returns an error
 // instead of panicking if CFPlugInIsLoadOnDemand is unavailable at run time.
 func TryCFPlugInIsLoadOnDemand(plugIn CFPlugInRef) (bool, error) {
-	if _cFPlugInIsLoadOnDemand == nil {
+	if _cFPlugInIsLoadOnDemandSymbol == 0 {
 		return false, symbolCallError("CFPlugInIsLoadOnDemand", "", _cFPlugInIsLoadOnDemandErr)
 	}
-	return _cFPlugInIsLoadOnDemand(plugIn), nil
+	_r1 := appleffi.Call1(_cFPlugInIsLoadOnDemandSymbol, uintptr(plugIn))
+	return byte(_r1) != 0, nil
 }
 
 // CFPlugInIsLoadOnDemand determines whether or not a plug-in is loaded on demand.
@@ -10761,16 +10916,17 @@ func CFPlugInRegisterFactoryFunction(factoryUUID CFUUIDRef, func_ CFPlugInFactor
 	return result
 }
 
-var _cFPlugInRegisterFactoryFunctionByName func(factoryUUID CFUUIDRef, plugIn CFPlugInRef, functionName CFStringRef) bool
+var _cFPlugInRegisterFactoryFunctionByNameSymbol uintptr
 var _cFPlugInRegisterFactoryFunctionByNameErr error
 
 // TryCFPlugInRegisterFactoryFunctionByName is like [CFPlugInRegisterFactoryFunctionByName] but returns an error
 // instead of panicking if CFPlugInRegisterFactoryFunctionByName is unavailable at run time.
 func TryCFPlugInRegisterFactoryFunctionByName(factoryUUID CFUUIDRef, plugIn CFPlugInRef, functionName CFStringRef) (bool, error) {
-	if _cFPlugInRegisterFactoryFunctionByName == nil {
+	if _cFPlugInRegisterFactoryFunctionByNameSymbol == 0 {
 		return false, symbolCallError("CFPlugInRegisterFactoryFunctionByName", "", _cFPlugInRegisterFactoryFunctionByNameErr)
 	}
-	return _cFPlugInRegisterFactoryFunctionByName(factoryUUID, plugIn, functionName), nil
+	_r1 := appleffi.Call3(_cFPlugInRegisterFactoryFunctionByNameSymbol, uintptr(factoryUUID), uintptr(plugIn), uintptr(functionName))
+	return byte(_r1) != 0, nil
 }
 
 // CFPlugInRegisterFactoryFunctionByName registers a factory function with a [CFPlugIn] object using the function’s name instead of its UUID.
@@ -10839,16 +10995,16 @@ func CFPlugInRemoveInstanceForFactory(factoryID CFUUIDRef) {
 	}
 }
 
-var _cFPlugInSetLoadOnDemand func(plugIn CFPlugInRef, flag bool)
+var _cFPlugInSetLoadOnDemandSymbol uintptr
 var _cFPlugInSetLoadOnDemandErr error
 
 // TryCFPlugInSetLoadOnDemand is like [CFPlugInSetLoadOnDemand] but returns an error
 // instead of panicking if CFPlugInSetLoadOnDemand is unavailable at run time.
 func TryCFPlugInSetLoadOnDemand(plugIn CFPlugInRef, flag bool) error {
-	if _cFPlugInSetLoadOnDemand == nil {
+	if _cFPlugInSetLoadOnDemandSymbol == 0 {
 		return symbolCallError("CFPlugInSetLoadOnDemand", "", _cFPlugInSetLoadOnDemandErr)
 	}
-	_cFPlugInSetLoadOnDemand(plugIn, flag)
+	appleffi.Call2(_cFPlugInSetLoadOnDemandSymbol, uintptr(plugIn), ffiBoolToUintptr(flag))
 	return nil
 }
 
@@ -11018,6 +11174,35 @@ func TryCFPreferencesCopyAppValue(key CFStringRef, applicationID CFStringRef) (C
 // See: https://developer.apple.com/documentation/CoreFoundation/CFPreferencesCopyAppValue(_:_:)
 func CFPreferencesCopyAppValue(key CFStringRef, applicationID CFStringRef) CFPropertyListRef {
 	result, callErr := TryCFPreferencesCopyAppValue(key, applicationID)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cFPreferencesCopyApplicationListSymbol uintptr
+var _cFPreferencesCopyApplicationListErr error
+
+// TryCFPreferencesCopyApplicationList is like [CFPreferencesCopyApplicationList] but returns an error
+// instead of panicking if CFPreferencesCopyApplicationList is unavailable at run time.
+func TryCFPreferencesCopyApplicationList(userName CFStringRef, hostName CFStringRef) (CFArrayRef, error) {
+	if _cFPreferencesCopyApplicationListSymbol == 0 {
+		return *new(CFArrayRef), symbolCallError("CFPreferencesCopyApplicationList", "10.0", _cFPreferencesCopyApplicationListErr)
+	}
+	_r1 := appleffi.Call2(_cFPreferencesCopyApplicationListSymbol, uintptr(userName), uintptr(hostName))
+	return CFArrayRef(_r1), nil
+}
+
+// CFPreferencesCopyApplicationList.
+//
+// It panics if CFPreferencesCopyApplicationList is unavailable at run time;
+// use [TryCFPreferencesCopyApplicationList] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.9.
+func CFPreferencesCopyApplicationList(userName CFStringRef, hostName CFStringRef) CFArrayRef {
+	result, callErr := TryCFPreferencesCopyApplicationList(userName, hostName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -11342,16 +11527,17 @@ func CFPropertyListCreateDeepCopy(allocator CFAllocatorRef, propertyList CFPrope
 	return result
 }
 
-var _cFPropertyListCreateFromStream func(allocator CFAllocatorRef, stream CFReadStreamRef, streamLength CFIndex, mutabilityOption CFOptionFlags, format *CFPropertyListFormat, errorString *CFStringRef) CFPropertyListRef
+var _cFPropertyListCreateFromStreamSymbol uintptr
 var _cFPropertyListCreateFromStreamErr error
 
 // TryCFPropertyListCreateFromStream is like [CFPropertyListCreateFromStream] but returns an error
 // instead of panicking if CFPropertyListCreateFromStream is unavailable at run time.
 func TryCFPropertyListCreateFromStream(allocator CFAllocatorRef, stream CFReadStreamRef, streamLength CFIndex, mutabilityOption CFOptionFlags, format *CFPropertyListFormat, errorString *CFStringRef) (CFPropertyListRef, error) {
-	if _cFPropertyListCreateFromStream == nil {
+	if _cFPropertyListCreateFromStreamSymbol == 0 {
 		return *new(CFPropertyListRef), symbolCallError("CFPropertyListCreateFromStream", "10.2", _cFPropertyListCreateFromStreamErr)
 	}
-	return _cFPropertyListCreateFromStream(allocator, stream, streamLength, mutabilityOption, format, errorString), nil
+	_r1 := appleffi.Call6(_cFPropertyListCreateFromStreamSymbol, uintptr(allocator), uintptr(stream), uintptr(streamLength), uintptr(mutabilityOption), uintptr(unsafe.Pointer(format)), uintptr(unsafe.Pointer(errorString)))
+	return CFPropertyListRef(_r1), nil
 }
 
 // CFPropertyListCreateFromStream creates a property list using data from a stream.
@@ -11432,16 +11618,17 @@ func CFPropertyListCreateWithData(allocator CFAllocatorRef, data CFDataRef, opti
 	return result
 }
 
-var _cFPropertyListCreateWithStream func(allocator CFAllocatorRef, stream CFReadStreamRef, streamLength CFIndex, options CFOptionFlags, format *CFPropertyListFormat, err *CFErrorRef) CFPropertyListRef
+var _cFPropertyListCreateWithStreamSymbol uintptr
 var _cFPropertyListCreateWithStreamErr error
 
 // TryCFPropertyListCreateWithStream is like [CFPropertyListCreateWithStream] but returns an error
 // instead of panicking if CFPropertyListCreateWithStream is unavailable at run time.
 func TryCFPropertyListCreateWithStream(allocator CFAllocatorRef, stream CFReadStreamRef, streamLength CFIndex, options CFOptionFlags, format *CFPropertyListFormat, err *CFErrorRef) (CFPropertyListRef, error) {
-	if _cFPropertyListCreateWithStream == nil {
+	if _cFPropertyListCreateWithStreamSymbol == 0 {
 		return *new(CFPropertyListRef), symbolCallError("CFPropertyListCreateWithStream", "10.6", _cFPropertyListCreateWithStreamErr)
 	}
-	return _cFPropertyListCreateWithStream(allocator, stream, streamLength, options, format, err), nil
+	_r1 := appleffi.Call6(_cFPropertyListCreateWithStreamSymbol, uintptr(allocator), uintptr(stream), uintptr(streamLength), uintptr(options), uintptr(unsafe.Pointer(format)), uintptr(unsafe.Pointer(err)))
+	return CFPropertyListRef(_r1), nil
 }
 
 // CFPropertyListCreateWithStream create and return a property list with a CFReadStream input.
@@ -11518,16 +11705,17 @@ func CFPropertyListIsValid(plist CFPropertyListRef, format CFPropertyListFormat)
 	return result
 }
 
-var _cFPropertyListWrite func(propertyList CFPropertyListRef, stream CFWriteStreamRef, format CFPropertyListFormat, options CFOptionFlags, err *CFErrorRef) CFIndex
+var _cFPropertyListWriteSymbol uintptr
 var _cFPropertyListWriteErr error
 
 // TryCFPropertyListWrite is like [CFPropertyListWrite] but returns an error
 // instead of panicking if CFPropertyListWrite is unavailable at run time.
 func TryCFPropertyListWrite(propertyList CFPropertyListRef, stream CFWriteStreamRef, format CFPropertyListFormat, options CFOptionFlags, err *CFErrorRef) (CFIndex, error) {
-	if _cFPropertyListWrite == nil {
+	if _cFPropertyListWriteSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFPropertyListWrite", "10.6", _cFPropertyListWriteErr)
 	}
-	return _cFPropertyListWrite(propertyList, stream, format, options, err), nil
+	_r1 := appleffi.Call5(_cFPropertyListWriteSymbol, uintptr(propertyList), uintptr(stream), uintptr(format), uintptr(options), uintptr(unsafe.Pointer(err)))
+	return CFIndex(_r1), nil
 }
 
 // CFPropertyListWrite write the bytes of a serialized property list out to a stream.
@@ -11546,16 +11734,17 @@ func CFPropertyListWrite(propertyList CFPropertyListRef, stream CFWriteStreamRef
 	return result
 }
 
-var _cFPropertyListWriteToStream func(propertyList CFPropertyListRef, stream CFWriteStreamRef, format CFPropertyListFormat, errorString *CFStringRef) CFIndex
+var _cFPropertyListWriteToStreamSymbol uintptr
 var _cFPropertyListWriteToStreamErr error
 
 // TryCFPropertyListWriteToStream is like [CFPropertyListWriteToStream] but returns an error
 // instead of panicking if CFPropertyListWriteToStream is unavailable at run time.
 func TryCFPropertyListWriteToStream(propertyList CFPropertyListRef, stream CFWriteStreamRef, format CFPropertyListFormat, errorString *CFStringRef) (CFIndex, error) {
-	if _cFPropertyListWriteToStream == nil {
+	if _cFPropertyListWriteToStreamSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFPropertyListWriteToStream", "10.2", _cFPropertyListWriteToStreamErr)
 	}
-	return _cFPropertyListWriteToStream(propertyList, stream, format, errorString), nil
+	_r1 := appleffi.Call4(_cFPropertyListWriteToStreamSymbol, uintptr(propertyList), uintptr(stream), uintptr(format), uintptr(unsafe.Pointer(errorString)))
+	return CFIndex(_r1), nil
 }
 
 // CFPropertyListWriteToStream writes the bytes of a property list serialization out to a stream.
@@ -11576,16 +11765,16 @@ func CFPropertyListWriteToStream(propertyList CFPropertyListRef, stream CFWriteS
 	return result
 }
 
-var _cFReadStreamClose func(stream CFReadStreamRef)
+var _cFReadStreamCloseSymbol uintptr
 var _cFReadStreamCloseErr error
 
 // TryCFReadStreamClose is like [CFReadStreamClose] but returns an error
 // instead of panicking if CFReadStreamClose is unavailable at run time.
 func TryCFReadStreamClose(stream CFReadStreamRef) error {
-	if _cFReadStreamClose == nil {
+	if _cFReadStreamCloseSymbol == 0 {
 		return symbolCallError("CFReadStreamClose", "", _cFReadStreamCloseErr)
 	}
-	_cFReadStreamClose(stream)
+	appleffi.Call1(_cFReadStreamCloseSymbol, uintptr(stream))
 	return nil
 }
 
@@ -11629,16 +11818,17 @@ func CFReadStreamCopyDispatchQueue(stream CFReadStreamRef) dispatch.Queue {
 	return result
 }
 
-var _cFReadStreamCopyError func(stream CFReadStreamRef) CFErrorRef
+var _cFReadStreamCopyErrorSymbol uintptr
 var _cFReadStreamCopyErrorErr error
 
 // TryCFReadStreamCopyError is like [CFReadStreamCopyError] but returns an error
 // instead of panicking if CFReadStreamCopyError is unavailable at run time.
 func TryCFReadStreamCopyError(stream CFReadStreamRef) (CFErrorRef, error) {
-	if _cFReadStreamCopyError == nil {
+	if _cFReadStreamCopyErrorSymbol == 0 {
 		return *new(CFErrorRef), symbolCallError("CFReadStreamCopyError", "10.5", _cFReadStreamCopyErrorErr)
 	}
-	return _cFReadStreamCopyError(stream), nil
+	_r1 := appleffi.Call1(_cFReadStreamCopyErrorSymbol, uintptr(stream))
+	return CFErrorRef(_r1), nil
 }
 
 // CFReadStreamCopyError returns the error associated with a stream.
@@ -11683,16 +11873,17 @@ func CFReadStreamCopyProperty(stream CFReadStreamRef, propertyName CFStreamPrope
 	return result
 }
 
-var _cFReadStreamCreateWithBytesNoCopy func(alloc CFAllocatorRef, bytes *byte, length CFIndex, bytesDeallocator CFAllocatorRef) CFReadStreamRef
+var _cFReadStreamCreateWithBytesNoCopySymbol uintptr
 var _cFReadStreamCreateWithBytesNoCopyErr error
 
 // TryCFReadStreamCreateWithBytesNoCopy is like [CFReadStreamCreateWithBytesNoCopy] but returns an error
 // instead of panicking if CFReadStreamCreateWithBytesNoCopy is unavailable at run time.
-func TryCFReadStreamCreateWithBytesNoCopy(alloc CFAllocatorRef, bytes []byte, length CFIndex, bytesDeallocator CFAllocatorRef) (CFReadStreamRef, error) {
-	if _cFReadStreamCreateWithBytesNoCopy == nil {
+func TryCFReadStreamCreateWithBytesNoCopy(alloc CFAllocatorRef, bytes *uint8, length CFIndex, bytesDeallocator CFAllocatorRef) (CFReadStreamRef, error) {
+	if _cFReadStreamCreateWithBytesNoCopySymbol == 0 {
 		return *new(CFReadStreamRef), symbolCallError("CFReadStreamCreateWithBytesNoCopy", "", _cFReadStreamCreateWithBytesNoCopyErr)
 	}
-	return _cFReadStreamCreateWithBytesNoCopy(alloc, unsafe.SliceData(bytes), length, bytesDeallocator), nil
+	_r1 := appleffi.Call4(_cFReadStreamCreateWithBytesNoCopySymbol, uintptr(alloc), uintptr(unsafe.Pointer(bytes)), uintptr(length), uintptr(bytesDeallocator))
+	return CFReadStreamRef(_r1), nil
 }
 
 // CFReadStreamCreateWithBytesNoCopy creates a readable stream for a block of memory.
@@ -11701,7 +11892,7 @@ func TryCFReadStreamCreateWithBytesNoCopy(alloc CFAllocatorRef, bytes []byte, le
 // use [TryCFReadStreamCreateWithBytesNoCopy] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFReadStreamCreateWithBytesNoCopy(_:_:_:_:)
-func CFReadStreamCreateWithBytesNoCopy(alloc CFAllocatorRef, bytes []byte, length CFIndex, bytesDeallocator CFAllocatorRef) CFReadStreamRef {
+func CFReadStreamCreateWithBytesNoCopy(alloc CFAllocatorRef, bytes *uint8, length CFIndex, bytesDeallocator CFAllocatorRef) CFReadStreamRef {
 	result, callErr := TryCFReadStreamCreateWithBytesNoCopy(alloc, bytes, length, bytesDeallocator)
 	if callErr != nil {
 		panic(callErr)
@@ -11709,16 +11900,17 @@ func CFReadStreamCreateWithBytesNoCopy(alloc CFAllocatorRef, bytes []byte, lengt
 	return result
 }
 
-var _cFReadStreamCreateWithFile func(alloc CFAllocatorRef, fileURL CFURLRef) CFReadStreamRef
+var _cFReadStreamCreateWithFileSymbol uintptr
 var _cFReadStreamCreateWithFileErr error
 
 // TryCFReadStreamCreateWithFile is like [CFReadStreamCreateWithFile] but returns an error
 // instead of panicking if CFReadStreamCreateWithFile is unavailable at run time.
 func TryCFReadStreamCreateWithFile(alloc CFAllocatorRef, fileURL CFURLRef) (CFReadStreamRef, error) {
-	if _cFReadStreamCreateWithFile == nil {
+	if _cFReadStreamCreateWithFileSymbol == 0 {
 		return *new(CFReadStreamRef), symbolCallError("CFReadStreamCreateWithFile", "", _cFReadStreamCreateWithFileErr)
 	}
-	return _cFReadStreamCreateWithFile(alloc, fileURL), nil
+	_r1 := appleffi.Call2(_cFReadStreamCreateWithFileSymbol, uintptr(alloc), uintptr(fileURL))
+	return CFReadStreamRef(_r1), nil
 }
 
 // CFReadStreamCreateWithFile creates a readable stream for a file.
@@ -11735,16 +11927,17 @@ func CFReadStreamCreateWithFile(alloc CFAllocatorRef, fileURL CFURLRef) CFReadSt
 	return result
 }
 
-var _cFReadStreamGetBuffer func(stream CFReadStreamRef, maxBytesToRead CFIndex, numBytesRead *CFIndex) *uint8
+var _cFReadStreamGetBufferSymbol uintptr
 var _cFReadStreamGetBufferErr error
 
 // TryCFReadStreamGetBuffer is like [CFReadStreamGetBuffer] but returns an error
 // instead of panicking if CFReadStreamGetBuffer is unavailable at run time.
 func TryCFReadStreamGetBuffer(stream CFReadStreamRef, maxBytesToRead CFIndex, numBytesRead *CFIndex) (*uint8, error) {
-	if _cFReadStreamGetBuffer == nil {
+	if _cFReadStreamGetBufferSymbol == 0 {
 		return nil, symbolCallError("CFReadStreamGetBuffer", "", _cFReadStreamGetBufferErr)
 	}
-	return _cFReadStreamGetBuffer(stream, maxBytesToRead, numBytesRead), nil
+	_r1 := appleffi.Call3(_cFReadStreamGetBufferSymbol, uintptr(stream), uintptr(maxBytesToRead), uintptr(unsafe.Pointer(numBytesRead)))
+	return *(*(*uint8))(unsafe.Pointer(&_r1)), nil
 }
 
 // CFReadStreamGetBuffer returns a pointer to a stream’s internal buffer of unread data, if possible.
@@ -11778,8 +11971,6 @@ func TryCFReadStreamGetError(stream CFReadStreamRef) (CFStreamError, error) {
 // It panics if CFReadStreamGetError is unavailable at run time;
 // use [TryCFReadStreamGetError] to get an error instead.
 //
-// Deprecated: Use [CFReadStreamCopyError(_:)](<https://developer.apple.com/documentation/CoreFoundation/CFReadStreamCopyError(_:)>) instead.
-//
 // See: https://developer.apple.com/documentation/CoreFoundation/CFReadStreamGetError(_:)
 func CFReadStreamGetError(stream CFReadStreamRef) CFStreamError {
 	result, callErr := TryCFReadStreamGetError(stream)
@@ -11789,16 +11980,17 @@ func CFReadStreamGetError(stream CFReadStreamRef) CFStreamError {
 	return result
 }
 
-var _cFReadStreamGetStatus func(stream CFReadStreamRef) CFStreamStatus
+var _cFReadStreamGetStatusSymbol uintptr
 var _cFReadStreamGetStatusErr error
 
 // TryCFReadStreamGetStatus is like [CFReadStreamGetStatus] but returns an error
 // instead of panicking if CFReadStreamGetStatus is unavailable at run time.
 func TryCFReadStreamGetStatus(stream CFReadStreamRef) (CFStreamStatus, error) {
-	if _cFReadStreamGetStatus == nil {
+	if _cFReadStreamGetStatusSymbol == 0 {
 		return *new(CFStreamStatus), symbolCallError("CFReadStreamGetStatus", "", _cFReadStreamGetStatusErr)
 	}
-	return _cFReadStreamGetStatus(stream), nil
+	_r1 := appleffi.Call1(_cFReadStreamGetStatusSymbol, uintptr(stream))
+	return CFStreamStatus(_r1), nil
 }
 
 // CFReadStreamGetStatus returns the current state of a stream.
@@ -11842,16 +12034,17 @@ func CFReadStreamGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFReadStreamHasBytesAvailable func(stream CFReadStreamRef) bool
+var _cFReadStreamHasBytesAvailableSymbol uintptr
 var _cFReadStreamHasBytesAvailableErr error
 
 // TryCFReadStreamHasBytesAvailable is like [CFReadStreamHasBytesAvailable] but returns an error
 // instead of panicking if CFReadStreamHasBytesAvailable is unavailable at run time.
 func TryCFReadStreamHasBytesAvailable(stream CFReadStreamRef) (bool, error) {
-	if _cFReadStreamHasBytesAvailable == nil {
+	if _cFReadStreamHasBytesAvailableSymbol == 0 {
 		return false, symbolCallError("CFReadStreamHasBytesAvailable", "", _cFReadStreamHasBytesAvailableErr)
 	}
-	return _cFReadStreamHasBytesAvailable(stream), nil
+	_r1 := appleffi.Call1(_cFReadStreamHasBytesAvailableSymbol, uintptr(stream))
+	return byte(_r1) != 0, nil
 }
 
 // CFReadStreamHasBytesAvailable returns a Boolean value that indicates whether a readable stream has data that can be read without blocking.
@@ -11868,16 +12061,17 @@ func CFReadStreamHasBytesAvailable(stream CFReadStreamRef) bool {
 	return result
 }
 
-var _cFReadStreamOpen func(stream CFReadStreamRef) bool
+var _cFReadStreamOpenSymbol uintptr
 var _cFReadStreamOpenErr error
 
 // TryCFReadStreamOpen is like [CFReadStreamOpen] but returns an error
 // instead of panicking if CFReadStreamOpen is unavailable at run time.
 func TryCFReadStreamOpen(stream CFReadStreamRef) (bool, error) {
-	if _cFReadStreamOpen == nil {
+	if _cFReadStreamOpenSymbol == 0 {
 		return false, symbolCallError("CFReadStreamOpen", "", _cFReadStreamOpenErr)
 	}
-	return _cFReadStreamOpen(stream), nil
+	_r1 := appleffi.Call1(_cFReadStreamOpenSymbol, uintptr(stream))
+	return byte(_r1) != 0, nil
 }
 
 // CFReadStreamOpen opens a stream for reading.
@@ -11894,16 +12088,17 @@ func CFReadStreamOpen(stream CFReadStreamRef) bool {
 	return result
 }
 
-var _cFReadStreamRead func(stream CFReadStreamRef, buffer *byte, bufferLength CFIndex) CFIndex
+var _cFReadStreamReadSymbol uintptr
 var _cFReadStreamReadErr error
 
 // TryCFReadStreamRead is like [CFReadStreamRead] but returns an error
 // instead of panicking if CFReadStreamRead is unavailable at run time.
-func TryCFReadStreamRead(stream CFReadStreamRef, buffer []byte, bufferLength CFIndex) (CFIndex, error) {
-	if _cFReadStreamRead == nil {
+func TryCFReadStreamRead(stream CFReadStreamRef, buffer *uint8, bufferLength CFIndex) (CFIndex, error) {
+	if _cFReadStreamReadSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFReadStreamRead", "", _cFReadStreamReadErr)
 	}
-	return _cFReadStreamRead(stream, unsafe.SliceData(buffer), bufferLength), nil
+	_r1 := appleffi.Call3(_cFReadStreamReadSymbol, uintptr(stream), uintptr(unsafe.Pointer(buffer)), uintptr(bufferLength))
+	return CFIndex(_r1), nil
 }
 
 // CFReadStreamRead reads data from a readable stream.
@@ -11912,7 +12107,7 @@ func TryCFReadStreamRead(stream CFReadStreamRef, buffer []byte, bufferLength CFI
 // use [TryCFReadStreamRead] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFReadStreamRead(_:_:_:)
-func CFReadStreamRead(stream CFReadStreamRef, buffer []byte, bufferLength CFIndex) CFIndex {
+func CFReadStreamRead(stream CFReadStreamRef, buffer *uint8, bufferLength CFIndex) CFIndex {
 	result, callErr := TryCFReadStreamRead(stream, buffer, bufferLength)
 	if callErr != nil {
 		panic(callErr)
@@ -12278,16 +12473,17 @@ func CFRunLoopContainsTimer(rl CFRunLoopRef, timer CFRunLoopTimerRef, mode CFRun
 	return result
 }
 
-var _cFRunLoopCopyAllModes func(rl CFRunLoopRef) CFArrayRef
+var _cFRunLoopCopyAllModesSymbol uintptr
 var _cFRunLoopCopyAllModesErr error
 
 // TryCFRunLoopCopyAllModes is like [CFRunLoopCopyAllModes] but returns an error
 // instead of panicking if CFRunLoopCopyAllModes is unavailable at run time.
 func TryCFRunLoopCopyAllModes(rl CFRunLoopRef) (CFArrayRef, error) {
-	if _cFRunLoopCopyAllModes == nil {
+	if _cFRunLoopCopyAllModesSymbol == 0 {
 		return *new(CFArrayRef), symbolCallError("CFRunLoopCopyAllModes", "", _cFRunLoopCopyAllModesErr)
 	}
-	return _cFRunLoopCopyAllModes(rl), nil
+	_r1 := appleffi.Call1(_cFRunLoopCopyAllModesSymbol, uintptr(rl))
+	return CFArrayRef(_r1), nil
 }
 
 // CFRunLoopCopyAllModes returns an array that contains all the defined modes for a CFRunLoop object.
@@ -12330,16 +12526,17 @@ func CFRunLoopCopyCurrentMode(rl CFRunLoopRef) CFRunLoopMode {
 	return result
 }
 
-var _cFRunLoopGetCurrent func() CFRunLoopRef
+var _cFRunLoopGetCurrentSymbol uintptr
 var _cFRunLoopGetCurrentErr error
 
 // TryCFRunLoopGetCurrent is like [CFRunLoopGetCurrent] but returns an error
 // instead of panicking if CFRunLoopGetCurrent is unavailable at run time.
 func TryCFRunLoopGetCurrent() (CFRunLoopRef, error) {
-	if _cFRunLoopGetCurrent == nil {
+	if _cFRunLoopGetCurrentSymbol == 0 {
 		return *new(CFRunLoopRef), symbolCallError("CFRunLoopGetCurrent", "", _cFRunLoopGetCurrentErr)
 	}
-	return _cFRunLoopGetCurrent(), nil
+	_r1 := appleffi.Call0(_cFRunLoopGetCurrentSymbol)
+	return CFRunLoopRef(_r1), nil
 }
 
 // CFRunLoopGetCurrent returns the CFRunLoop object for the current thread.
@@ -12356,16 +12553,17 @@ func CFRunLoopGetCurrent() CFRunLoopRef {
 	return result
 }
 
-var _cFRunLoopGetMain func() CFRunLoopRef
+var _cFRunLoopGetMainSymbol uintptr
 var _cFRunLoopGetMainErr error
 
 // TryCFRunLoopGetMain is like [CFRunLoopGetMain] but returns an error
 // instead of panicking if CFRunLoopGetMain is unavailable at run time.
 func TryCFRunLoopGetMain() (CFRunLoopRef, error) {
-	if _cFRunLoopGetMain == nil {
+	if _cFRunLoopGetMainSymbol == 0 {
 		return *new(CFRunLoopRef), symbolCallError("CFRunLoopGetMain", "", _cFRunLoopGetMainErr)
 	}
-	return _cFRunLoopGetMain(), nil
+	_r1 := appleffi.Call0(_cFRunLoopGetMainSymbol)
+	return CFRunLoopRef(_r1), nil
 }
 
 // CFRunLoopGetMain returns the main CFRunLoop object.
@@ -12435,16 +12633,17 @@ func CFRunLoopGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFRunLoopIsWaiting func(rl CFRunLoopRef) bool
+var _cFRunLoopIsWaitingSymbol uintptr
 var _cFRunLoopIsWaitingErr error
 
 // TryCFRunLoopIsWaiting is like [CFRunLoopIsWaiting] but returns an error
 // instead of panicking if CFRunLoopIsWaiting is unavailable at run time.
 func TryCFRunLoopIsWaiting(rl CFRunLoopRef) (bool, error) {
-	if _cFRunLoopIsWaiting == nil {
+	if _cFRunLoopIsWaitingSymbol == 0 {
 		return false, symbolCallError("CFRunLoopIsWaiting", "", _cFRunLoopIsWaitingErr)
 	}
-	return _cFRunLoopIsWaiting(rl), nil
+	_r1 := appleffi.Call1(_cFRunLoopIsWaitingSymbol, uintptr(rl))
+	return byte(_r1) != 0, nil
 }
 
 // CFRunLoopIsWaiting returns a Boolean value that indicates whether the run loop is waiting for an event.
@@ -12487,16 +12686,16 @@ func CFRunLoopObserverCreate(allocator CFAllocatorRef, activities CFOptionFlags,
 	return result
 }
 
-var _cFRunLoopObserverCreateWithHandler func(allocator CFAllocatorRef, activities CFOptionFlags, repeats bool, order CFIndex) CFRunLoopObserverRef
+var _cFRunLoopObserverCreateWithHandler func(allocator CFAllocatorRef, activities CFOptionFlags, repeats bool, order CFIndex, block func(*CFRunLoopObserverRef, uint)) CFRunLoopObserverRef
 var _cFRunLoopObserverCreateWithHandlerErr error
 
 // TryCFRunLoopObserverCreateWithHandler is like [CFRunLoopObserverCreateWithHandler] but returns an error
 // instead of panicking if CFRunLoopObserverCreateWithHandler is unavailable at run time.
-func TryCFRunLoopObserverCreateWithHandler(allocator CFAllocatorRef, activities CFOptionFlags, repeats bool, order CFIndex) (CFRunLoopObserverRef, error) {
+func TryCFRunLoopObserverCreateWithHandler(allocator CFAllocatorRef, activities CFOptionFlags, repeats bool, order CFIndex, block func(*CFRunLoopObserverRef, uint)) (CFRunLoopObserverRef, error) {
 	if _cFRunLoopObserverCreateWithHandler == nil {
 		return *new(CFRunLoopObserverRef), symbolCallError("CFRunLoopObserverCreateWithHandler", "10.7", _cFRunLoopObserverCreateWithHandlerErr)
 	}
-	return _cFRunLoopObserverCreateWithHandler(allocator, activities, repeats, order), nil
+	return _cFRunLoopObserverCreateWithHandler(allocator, activities, repeats, order, block), nil
 }
 
 // CFRunLoopObserverCreateWithHandler creates a CFRunLoopObserver object with a block-based handler.
@@ -12507,24 +12706,25 @@ func TryCFRunLoopObserverCreateWithHandler(allocator CFAllocatorRef, activities 
 // Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFRunLoopObserverCreateWithHandler(_:_:_:_:_:)
-func CFRunLoopObserverCreateWithHandler(allocator CFAllocatorRef, activities CFOptionFlags, repeats bool, order CFIndex) CFRunLoopObserverRef {
-	result, callErr := TryCFRunLoopObserverCreateWithHandler(allocator, activities, repeats, order)
+func CFRunLoopObserverCreateWithHandler(allocator CFAllocatorRef, activities CFOptionFlags, repeats bool, order CFIndex, block func(*CFRunLoopObserverRef, uint)) CFRunLoopObserverRef {
+	result, callErr := TryCFRunLoopObserverCreateWithHandler(allocator, activities, repeats, order, block)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _cFRunLoopObserverDoesRepeat func(observer CFRunLoopObserverRef) bool
+var _cFRunLoopObserverDoesRepeatSymbol uintptr
 var _cFRunLoopObserverDoesRepeatErr error
 
 // TryCFRunLoopObserverDoesRepeat is like [CFRunLoopObserverDoesRepeat] but returns an error
 // instead of panicking if CFRunLoopObserverDoesRepeat is unavailable at run time.
 func TryCFRunLoopObserverDoesRepeat(observer CFRunLoopObserverRef) (bool, error) {
-	if _cFRunLoopObserverDoesRepeat == nil {
+	if _cFRunLoopObserverDoesRepeatSymbol == 0 {
 		return false, symbolCallError("CFRunLoopObserverDoesRepeat", "", _cFRunLoopObserverDoesRepeatErr)
 	}
-	return _cFRunLoopObserverDoesRepeat(observer), nil
+	_r1 := appleffi.Call1(_cFRunLoopObserverDoesRepeatSymbol, uintptr(observer))
+	return byte(_r1) != 0, nil
 }
 
 // CFRunLoopObserverDoesRepeat returns a Boolean value that indicates whether a CFRunLoopObserver repeats.
@@ -12541,16 +12741,17 @@ func CFRunLoopObserverDoesRepeat(observer CFRunLoopObserverRef) bool {
 	return result
 }
 
-var _cFRunLoopObserverGetActivities func(observer CFRunLoopObserverRef) CFOptionFlags
+var _cFRunLoopObserverGetActivitiesSymbol uintptr
 var _cFRunLoopObserverGetActivitiesErr error
 
 // TryCFRunLoopObserverGetActivities is like [CFRunLoopObserverGetActivities] but returns an error
 // instead of panicking if CFRunLoopObserverGetActivities is unavailable at run time.
 func TryCFRunLoopObserverGetActivities(observer CFRunLoopObserverRef) (CFOptionFlags, error) {
-	if _cFRunLoopObserverGetActivities == nil {
+	if _cFRunLoopObserverGetActivitiesSymbol == 0 {
 		return *new(CFOptionFlags), symbolCallError("CFRunLoopObserverGetActivities", "", _cFRunLoopObserverGetActivitiesErr)
 	}
-	return _cFRunLoopObserverGetActivities(observer), nil
+	_r1 := appleffi.Call1(_cFRunLoopObserverGetActivitiesSymbol, uintptr(observer))
+	return CFOptionFlags(_r1), nil
 }
 
 // CFRunLoopObserverGetActivities returns the run loop stages during which an observer runs.
@@ -12567,16 +12768,16 @@ func CFRunLoopObserverGetActivities(observer CFRunLoopObserverRef) CFOptionFlags
 	return result
 }
 
-var _cFRunLoopObserverGetContext func(observer CFRunLoopObserverRef, context *CFRunLoopObserverContext)
+var _cFRunLoopObserverGetContextSymbol uintptr
 var _cFRunLoopObserverGetContextErr error
 
 // TryCFRunLoopObserverGetContext is like [CFRunLoopObserverGetContext] but returns an error
 // instead of panicking if CFRunLoopObserverGetContext is unavailable at run time.
 func TryCFRunLoopObserverGetContext(observer CFRunLoopObserverRef, context *CFRunLoopObserverContext) error {
-	if _cFRunLoopObserverGetContext == nil {
+	if _cFRunLoopObserverGetContextSymbol == 0 {
 		return symbolCallError("CFRunLoopObserverGetContext", "", _cFRunLoopObserverGetContextErr)
 	}
-	_cFRunLoopObserverGetContext(observer, context)
+	appleffi.Call2(_cFRunLoopObserverGetContextSymbol, uintptr(observer), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -12592,16 +12793,17 @@ func CFRunLoopObserverGetContext(observer CFRunLoopObserverRef, context *CFRunLo
 	}
 }
 
-var _cFRunLoopObserverGetOrder func(observer CFRunLoopObserverRef) CFIndex
+var _cFRunLoopObserverGetOrderSymbol uintptr
 var _cFRunLoopObserverGetOrderErr error
 
 // TryCFRunLoopObserverGetOrder is like [CFRunLoopObserverGetOrder] but returns an error
 // instead of panicking if CFRunLoopObserverGetOrder is unavailable at run time.
 func TryCFRunLoopObserverGetOrder(observer CFRunLoopObserverRef) (CFIndex, error) {
-	if _cFRunLoopObserverGetOrder == nil {
+	if _cFRunLoopObserverGetOrderSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFRunLoopObserverGetOrder", "", _cFRunLoopObserverGetOrderErr)
 	}
-	return _cFRunLoopObserverGetOrder(observer), nil
+	_r1 := appleffi.Call1(_cFRunLoopObserverGetOrderSymbol, uintptr(observer))
+	return CFIndex(_r1), nil
 }
 
 // CFRunLoopObserverGetOrder returns the ordering parameter for a CFRunLoopObserver object.
@@ -12645,16 +12847,16 @@ func CFRunLoopObserverGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFRunLoopObserverInvalidate func(observer CFRunLoopObserverRef)
+var _cFRunLoopObserverInvalidateSymbol uintptr
 var _cFRunLoopObserverInvalidateErr error
 
 // TryCFRunLoopObserverInvalidate is like [CFRunLoopObserverInvalidate] but returns an error
 // instead of panicking if CFRunLoopObserverInvalidate is unavailable at run time.
 func TryCFRunLoopObserverInvalidate(observer CFRunLoopObserverRef) error {
-	if _cFRunLoopObserverInvalidate == nil {
+	if _cFRunLoopObserverInvalidateSymbol == 0 {
 		return symbolCallError("CFRunLoopObserverInvalidate", "", _cFRunLoopObserverInvalidateErr)
 	}
-	_cFRunLoopObserverInvalidate(observer)
+	appleffi.Call1(_cFRunLoopObserverInvalidateSymbol, uintptr(observer))
 	return nil
 }
 
@@ -12670,16 +12872,17 @@ func CFRunLoopObserverInvalidate(observer CFRunLoopObserverRef) {
 	}
 }
 
-var _cFRunLoopObserverIsValid func(observer CFRunLoopObserverRef) bool
+var _cFRunLoopObserverIsValidSymbol uintptr
 var _cFRunLoopObserverIsValidErr error
 
 // TryCFRunLoopObserverIsValid is like [CFRunLoopObserverIsValid] but returns an error
 // instead of panicking if CFRunLoopObserverIsValid is unavailable at run time.
 func TryCFRunLoopObserverIsValid(observer CFRunLoopObserverRef) (bool, error) {
-	if _cFRunLoopObserverIsValid == nil {
+	if _cFRunLoopObserverIsValidSymbol == 0 {
 		return false, symbolCallError("CFRunLoopObserverIsValid", "", _cFRunLoopObserverIsValidErr)
 	}
-	return _cFRunLoopObserverIsValid(observer), nil
+	_r1 := appleffi.Call1(_cFRunLoopObserverIsValidSymbol, uintptr(observer))
+	return byte(_r1) != 0, nil
 }
 
 // CFRunLoopObserverIsValid returns a Boolean value that indicates whether a CFRunLoopObserver object is valid and able to fire.
@@ -12696,16 +12899,16 @@ func CFRunLoopObserverIsValid(observer CFRunLoopObserverRef) bool {
 	return result
 }
 
-var _cFRunLoopPerformBlock func(rl CFRunLoopRef, mode CFTypeRef)
+var _cFRunLoopPerformBlock func(rl CFRunLoopRef, mode CFTypeRef, block func())
 var _cFRunLoopPerformBlockErr error
 
 // TryCFRunLoopPerformBlock is like [CFRunLoopPerformBlock] but returns an error
 // instead of panicking if CFRunLoopPerformBlock is unavailable at run time.
-func TryCFRunLoopPerformBlock(rl CFRunLoopRef, mode CFTypeRef) error {
+func TryCFRunLoopPerformBlock(rl CFRunLoopRef, mode CFTypeRef, block func()) error {
 	if _cFRunLoopPerformBlock == nil {
 		return symbolCallError("CFRunLoopPerformBlock", "10.6", _cFRunLoopPerformBlockErr)
 	}
-	_cFRunLoopPerformBlock(rl, mode)
+	_cFRunLoopPerformBlock(rl, mode, block)
 	return nil
 }
 
@@ -12717,8 +12920,8 @@ func TryCFRunLoopPerformBlock(rl CFRunLoopRef, mode CFTypeRef) error {
 // Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFRunLoopPerformBlock(_:_:_:)
-func CFRunLoopPerformBlock(rl CFRunLoopRef, mode CFTypeRef) {
-	if callErr := TryCFRunLoopPerformBlock(rl, mode); callErr != nil {
+func CFRunLoopPerformBlock(rl CFRunLoopRef, mode CFTypeRef, block func()) {
+	if callErr := TryCFRunLoopPerformBlock(rl, mode, block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -12849,16 +13052,17 @@ func CFRunLoopRunInMode(mode CFRunLoopMode, seconds CFTimeInterval, returnAfterS
 	return result
 }
 
-var _cFRunLoopSourceCreate func(allocator CFAllocatorRef, order CFIndex, context *CFRunLoopSourceContext) CFRunLoopSourceRef
+var _cFRunLoopSourceCreateSymbol uintptr
 var _cFRunLoopSourceCreateErr error
 
 // TryCFRunLoopSourceCreate is like [CFRunLoopSourceCreate] but returns an error
 // instead of panicking if CFRunLoopSourceCreate is unavailable at run time.
 func TryCFRunLoopSourceCreate(allocator CFAllocatorRef, order CFIndex, context *CFRunLoopSourceContext) (CFRunLoopSourceRef, error) {
-	if _cFRunLoopSourceCreate == nil {
+	if _cFRunLoopSourceCreateSymbol == 0 {
 		return *new(CFRunLoopSourceRef), symbolCallError("CFRunLoopSourceCreate", "", _cFRunLoopSourceCreateErr)
 	}
-	return _cFRunLoopSourceCreate(allocator, order, context), nil
+	_r1 := appleffi.Call3(_cFRunLoopSourceCreateSymbol, uintptr(allocator), uintptr(order), uintptr(unsafe.Pointer(context)))
+	return CFRunLoopSourceRef(_r1), nil
 }
 
 // CFRunLoopSourceCreate creates a CFRunLoopSource object.
@@ -12875,16 +13079,16 @@ func CFRunLoopSourceCreate(allocator CFAllocatorRef, order CFIndex, context *CFR
 	return result
 }
 
-var _cFRunLoopSourceGetContext func(source CFRunLoopSourceRef, context *CFRunLoopSourceContext)
+var _cFRunLoopSourceGetContextSymbol uintptr
 var _cFRunLoopSourceGetContextErr error
 
 // TryCFRunLoopSourceGetContext is like [CFRunLoopSourceGetContext] but returns an error
 // instead of panicking if CFRunLoopSourceGetContext is unavailable at run time.
 func TryCFRunLoopSourceGetContext(source CFRunLoopSourceRef, context *CFRunLoopSourceContext) error {
-	if _cFRunLoopSourceGetContext == nil {
+	if _cFRunLoopSourceGetContextSymbol == 0 {
 		return symbolCallError("CFRunLoopSourceGetContext", "", _cFRunLoopSourceGetContextErr)
 	}
-	_cFRunLoopSourceGetContext(source, context)
+	appleffi.Call2(_cFRunLoopSourceGetContextSymbol, uintptr(source), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -12900,16 +13104,17 @@ func CFRunLoopSourceGetContext(source CFRunLoopSourceRef, context *CFRunLoopSour
 	}
 }
 
-var _cFRunLoopSourceGetOrder func(source CFRunLoopSourceRef) CFIndex
+var _cFRunLoopSourceGetOrderSymbol uintptr
 var _cFRunLoopSourceGetOrderErr error
 
 // TryCFRunLoopSourceGetOrder is like [CFRunLoopSourceGetOrder] but returns an error
 // instead of panicking if CFRunLoopSourceGetOrder is unavailable at run time.
 func TryCFRunLoopSourceGetOrder(source CFRunLoopSourceRef) (CFIndex, error) {
-	if _cFRunLoopSourceGetOrder == nil {
+	if _cFRunLoopSourceGetOrderSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFRunLoopSourceGetOrder", "", _cFRunLoopSourceGetOrderErr)
 	}
-	return _cFRunLoopSourceGetOrder(source), nil
+	_r1 := appleffi.Call1(_cFRunLoopSourceGetOrderSymbol, uintptr(source))
+	return CFIndex(_r1), nil
 }
 
 // CFRunLoopSourceGetOrder returns the ordering parameter for a CFRunLoopSource object.
@@ -12953,16 +13158,16 @@ func CFRunLoopSourceGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFRunLoopSourceInvalidate func(source CFRunLoopSourceRef)
+var _cFRunLoopSourceInvalidateSymbol uintptr
 var _cFRunLoopSourceInvalidateErr error
 
 // TryCFRunLoopSourceInvalidate is like [CFRunLoopSourceInvalidate] but returns an error
 // instead of panicking if CFRunLoopSourceInvalidate is unavailable at run time.
 func TryCFRunLoopSourceInvalidate(source CFRunLoopSourceRef) error {
-	if _cFRunLoopSourceInvalidate == nil {
+	if _cFRunLoopSourceInvalidateSymbol == 0 {
 		return symbolCallError("CFRunLoopSourceInvalidate", "", _cFRunLoopSourceInvalidateErr)
 	}
-	_cFRunLoopSourceInvalidate(source)
+	appleffi.Call1(_cFRunLoopSourceInvalidateSymbol, uintptr(source))
 	return nil
 }
 
@@ -12978,16 +13183,17 @@ func CFRunLoopSourceInvalidate(source CFRunLoopSourceRef) {
 	}
 }
 
-var _cFRunLoopSourceIsValid func(source CFRunLoopSourceRef) bool
+var _cFRunLoopSourceIsValidSymbol uintptr
 var _cFRunLoopSourceIsValidErr error
 
 // TryCFRunLoopSourceIsValid is like [CFRunLoopSourceIsValid] but returns an error
 // instead of panicking if CFRunLoopSourceIsValid is unavailable at run time.
 func TryCFRunLoopSourceIsValid(source CFRunLoopSourceRef) (bool, error) {
-	if _cFRunLoopSourceIsValid == nil {
+	if _cFRunLoopSourceIsValidSymbol == 0 {
 		return false, symbolCallError("CFRunLoopSourceIsValid", "", _cFRunLoopSourceIsValidErr)
 	}
-	return _cFRunLoopSourceIsValid(source), nil
+	_r1 := appleffi.Call1(_cFRunLoopSourceIsValidSymbol, uintptr(source))
+	return byte(_r1) != 0, nil
 }
 
 // CFRunLoopSourceIsValid returns a Boolean value that indicates whether a CFRunLoopSource object is valid and able to fire.
@@ -13004,16 +13210,16 @@ func CFRunLoopSourceIsValid(source CFRunLoopSourceRef) bool {
 	return result
 }
 
-var _cFRunLoopSourceSignal func(source CFRunLoopSourceRef)
+var _cFRunLoopSourceSignalSymbol uintptr
 var _cFRunLoopSourceSignalErr error
 
 // TryCFRunLoopSourceSignal is like [CFRunLoopSourceSignal] but returns an error
 // instead of panicking if CFRunLoopSourceSignal is unavailable at run time.
 func TryCFRunLoopSourceSignal(source CFRunLoopSourceRef) error {
-	if _cFRunLoopSourceSignal == nil {
+	if _cFRunLoopSourceSignalSymbol == 0 {
 		return symbolCallError("CFRunLoopSourceSignal", "", _cFRunLoopSourceSignalErr)
 	}
-	_cFRunLoopSourceSignal(source)
+	appleffi.Call1(_cFRunLoopSourceSignalSymbol, uintptr(source))
 	return nil
 }
 
@@ -13029,16 +13235,16 @@ func CFRunLoopSourceSignal(source CFRunLoopSourceRef) {
 	}
 }
 
-var _cFRunLoopStop func(rl CFRunLoopRef)
+var _cFRunLoopStopSymbol uintptr
 var _cFRunLoopStopErr error
 
 // TryCFRunLoopStop is like [CFRunLoopStop] but returns an error
 // instead of panicking if CFRunLoopStop is unavailable at run time.
 func TryCFRunLoopStop(rl CFRunLoopRef) error {
-	if _cFRunLoopStop == nil {
+	if _cFRunLoopStopSymbol == 0 {
 		return symbolCallError("CFRunLoopStop", "", _cFRunLoopStopErr)
 	}
-	_cFRunLoopStop(rl)
+	appleffi.Call1(_cFRunLoopStopSymbol, uintptr(rl))
 	return nil
 }
 
@@ -13080,16 +13286,16 @@ func CFRunLoopTimerCreate(allocator CFAllocatorRef, fireDate CFAbsoluteTime, int
 	return result
 }
 
-var _cFRunLoopTimerCreateWithHandler func(allocator CFAllocatorRef, fireDate CFAbsoluteTime, interval CFTimeInterval, flags CFOptionFlags, order CFIndex) CFRunLoopTimerRef
+var _cFRunLoopTimerCreateWithHandler func(allocator CFAllocatorRef, fireDate CFAbsoluteTime, interval CFTimeInterval, flags CFOptionFlags, order CFIndex, block func(*CFRunLoopTimerRef)) CFRunLoopTimerRef
 var _cFRunLoopTimerCreateWithHandlerErr error
 
 // TryCFRunLoopTimerCreateWithHandler is like [CFRunLoopTimerCreateWithHandler] but returns an error
 // instead of panicking if CFRunLoopTimerCreateWithHandler is unavailable at run time.
-func TryCFRunLoopTimerCreateWithHandler(allocator CFAllocatorRef, fireDate CFAbsoluteTime, interval CFTimeInterval, flags CFOptionFlags, order CFIndex) (CFRunLoopTimerRef, error) {
+func TryCFRunLoopTimerCreateWithHandler(allocator CFAllocatorRef, fireDate CFAbsoluteTime, interval CFTimeInterval, flags CFOptionFlags, order CFIndex, block func(*CFRunLoopTimerRef)) (CFRunLoopTimerRef, error) {
 	if _cFRunLoopTimerCreateWithHandler == nil {
 		return *new(CFRunLoopTimerRef), symbolCallError("CFRunLoopTimerCreateWithHandler", "10.7", _cFRunLoopTimerCreateWithHandlerErr)
 	}
-	return _cFRunLoopTimerCreateWithHandler(allocator, fireDate, interval, flags, order), nil
+	return _cFRunLoopTimerCreateWithHandler(allocator, fireDate, interval, flags, order, block), nil
 }
 
 // CFRunLoopTimerCreateWithHandler creates a new CFRunLoopTimer object with a block-based handler.
@@ -13100,24 +13306,25 @@ func TryCFRunLoopTimerCreateWithHandler(allocator CFAllocatorRef, fireDate CFAbs
 // Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFRunLoopTimerCreateWithHandler(_:_:_:_:_:_:)
-func CFRunLoopTimerCreateWithHandler(allocator CFAllocatorRef, fireDate CFAbsoluteTime, interval CFTimeInterval, flags CFOptionFlags, order CFIndex) CFRunLoopTimerRef {
-	result, callErr := TryCFRunLoopTimerCreateWithHandler(allocator, fireDate, interval, flags, order)
+func CFRunLoopTimerCreateWithHandler(allocator CFAllocatorRef, fireDate CFAbsoluteTime, interval CFTimeInterval, flags CFOptionFlags, order CFIndex, block func(*CFRunLoopTimerRef)) CFRunLoopTimerRef {
+	result, callErr := TryCFRunLoopTimerCreateWithHandler(allocator, fireDate, interval, flags, order, block)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _cFRunLoopTimerDoesRepeat func(timer CFRunLoopTimerRef) bool
+var _cFRunLoopTimerDoesRepeatSymbol uintptr
 var _cFRunLoopTimerDoesRepeatErr error
 
 // TryCFRunLoopTimerDoesRepeat is like [CFRunLoopTimerDoesRepeat] but returns an error
 // instead of panicking if CFRunLoopTimerDoesRepeat is unavailable at run time.
 func TryCFRunLoopTimerDoesRepeat(timer CFRunLoopTimerRef) (bool, error) {
-	if _cFRunLoopTimerDoesRepeat == nil {
+	if _cFRunLoopTimerDoesRepeatSymbol == 0 {
 		return false, symbolCallError("CFRunLoopTimerDoesRepeat", "", _cFRunLoopTimerDoesRepeatErr)
 	}
-	return _cFRunLoopTimerDoesRepeat(timer), nil
+	_r1 := appleffi.Call1(_cFRunLoopTimerDoesRepeatSymbol, uintptr(timer))
+	return byte(_r1) != 0, nil
 }
 
 // CFRunLoopTimerDoesRepeat returns a Boolean value that indicates whether a CFRunLoopTimer object repeats.
@@ -13134,16 +13341,16 @@ func CFRunLoopTimerDoesRepeat(timer CFRunLoopTimerRef) bool {
 	return result
 }
 
-var _cFRunLoopTimerGetContext func(timer CFRunLoopTimerRef, context *CFRunLoopTimerContext)
+var _cFRunLoopTimerGetContextSymbol uintptr
 var _cFRunLoopTimerGetContextErr error
 
 // TryCFRunLoopTimerGetContext is like [CFRunLoopTimerGetContext] but returns an error
 // instead of panicking if CFRunLoopTimerGetContext is unavailable at run time.
 func TryCFRunLoopTimerGetContext(timer CFRunLoopTimerRef, context *CFRunLoopTimerContext) error {
-	if _cFRunLoopTimerGetContext == nil {
+	if _cFRunLoopTimerGetContextSymbol == 0 {
 		return symbolCallError("CFRunLoopTimerGetContext", "", _cFRunLoopTimerGetContextErr)
 	}
-	_cFRunLoopTimerGetContext(timer, context)
+	appleffi.Call2(_cFRunLoopTimerGetContextSymbol, uintptr(timer), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -13159,16 +13366,19 @@ func CFRunLoopTimerGetContext(timer CFRunLoopTimerRef, context *CFRunLoopTimerCo
 	}
 }
 
-var _cFRunLoopTimerGetInterval func(timer CFRunLoopTimerRef) CFTimeInterval
+var _cFRunLoopTimerGetIntervalSymbol uintptr
 var _cFRunLoopTimerGetIntervalErr error
 
 // TryCFRunLoopTimerGetInterval is like [CFRunLoopTimerGetInterval] but returns an error
 // instead of panicking if CFRunLoopTimerGetInterval is unavailable at run time.
 func TryCFRunLoopTimerGetInterval(timer CFRunLoopTimerRef) (CFTimeInterval, error) {
-	if _cFRunLoopTimerGetInterval == nil {
+	if _cFRunLoopTimerGetIntervalSymbol == 0 {
 		return *new(CFTimeInterval), symbolCallError("CFRunLoopTimerGetInterval", "", _cFRunLoopTimerGetIntervalErr)
 	}
-	return _cFRunLoopTimerGetInterval(timer), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(timer)
+	_, _rf1 := appleffi.CallFloat(_cFRunLoopTimerGetIntervalSymbol, 1, &_args, 0)
+	return CFTimeInterval(math.Float64frombits(uint64(_rf1))), nil
 }
 
 // CFRunLoopTimerGetInterval returns the firing interval of a repeating CFRunLoopTimer object.
@@ -13185,16 +13395,19 @@ func CFRunLoopTimerGetInterval(timer CFRunLoopTimerRef) CFTimeInterval {
 	return result
 }
 
-var _cFRunLoopTimerGetNextFireDate func(timer CFRunLoopTimerRef) CFAbsoluteTime
+var _cFRunLoopTimerGetNextFireDateSymbol uintptr
 var _cFRunLoopTimerGetNextFireDateErr error
 
 // TryCFRunLoopTimerGetNextFireDate is like [CFRunLoopTimerGetNextFireDate] but returns an error
 // instead of panicking if CFRunLoopTimerGetNextFireDate is unavailable at run time.
 func TryCFRunLoopTimerGetNextFireDate(timer CFRunLoopTimerRef) (CFAbsoluteTime, error) {
-	if _cFRunLoopTimerGetNextFireDate == nil {
+	if _cFRunLoopTimerGetNextFireDateSymbol == 0 {
 		return *new(CFAbsoluteTime), symbolCallError("CFRunLoopTimerGetNextFireDate", "", _cFRunLoopTimerGetNextFireDateErr)
 	}
-	return _cFRunLoopTimerGetNextFireDate(timer), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(timer)
+	_, _rf1 := appleffi.CallFloat(_cFRunLoopTimerGetNextFireDateSymbol, 1, &_args, 0)
+	return CFAbsoluteTime(math.Float64frombits(uint64(_rf1))), nil
 }
 
 // CFRunLoopTimerGetNextFireDate returns the next firing time for a CFRunLoopTimer object.
@@ -13211,16 +13424,17 @@ func CFRunLoopTimerGetNextFireDate(timer CFRunLoopTimerRef) CFAbsoluteTime {
 	return result
 }
 
-var _cFRunLoopTimerGetOrder func(timer CFRunLoopTimerRef) CFIndex
+var _cFRunLoopTimerGetOrderSymbol uintptr
 var _cFRunLoopTimerGetOrderErr error
 
 // TryCFRunLoopTimerGetOrder is like [CFRunLoopTimerGetOrder] but returns an error
 // instead of panicking if CFRunLoopTimerGetOrder is unavailable at run time.
 func TryCFRunLoopTimerGetOrder(timer CFRunLoopTimerRef) (CFIndex, error) {
-	if _cFRunLoopTimerGetOrder == nil {
+	if _cFRunLoopTimerGetOrderSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFRunLoopTimerGetOrder", "", _cFRunLoopTimerGetOrderErr)
 	}
-	return _cFRunLoopTimerGetOrder(timer), nil
+	_r1 := appleffi.Call1(_cFRunLoopTimerGetOrderSymbol, uintptr(timer))
+	return CFIndex(_r1), nil
 }
 
 // CFRunLoopTimerGetOrder returns the ordering parameter for a CFRunLoopTimer object.
@@ -13237,16 +13451,19 @@ func CFRunLoopTimerGetOrder(timer CFRunLoopTimerRef) CFIndex {
 	return result
 }
 
-var _cFRunLoopTimerGetTolerance func(timer CFRunLoopTimerRef) CFTimeInterval
+var _cFRunLoopTimerGetToleranceSymbol uintptr
 var _cFRunLoopTimerGetToleranceErr error
 
 // TryCFRunLoopTimerGetTolerance is like [CFRunLoopTimerGetTolerance] but returns an error
 // instead of panicking if CFRunLoopTimerGetTolerance is unavailable at run time.
 func TryCFRunLoopTimerGetTolerance(timer CFRunLoopTimerRef) (CFTimeInterval, error) {
-	if _cFRunLoopTimerGetTolerance == nil {
+	if _cFRunLoopTimerGetToleranceSymbol == 0 {
 		return *new(CFTimeInterval), symbolCallError("CFRunLoopTimerGetTolerance", "10.9", _cFRunLoopTimerGetToleranceErr)
 	}
-	return _cFRunLoopTimerGetTolerance(timer), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(timer)
+	_, _rf1 := appleffi.CallFloat(_cFRunLoopTimerGetToleranceSymbol, 1, &_args, 0)
+	return CFTimeInterval(math.Float64frombits(uint64(_rf1))), nil
 }
 
 // CFRunLoopTimerGetTolerance.
@@ -13292,16 +13509,16 @@ func CFRunLoopTimerGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFRunLoopTimerInvalidate func(timer CFRunLoopTimerRef)
+var _cFRunLoopTimerInvalidateSymbol uintptr
 var _cFRunLoopTimerInvalidateErr error
 
 // TryCFRunLoopTimerInvalidate is like [CFRunLoopTimerInvalidate] but returns an error
 // instead of panicking if CFRunLoopTimerInvalidate is unavailable at run time.
 func TryCFRunLoopTimerInvalidate(timer CFRunLoopTimerRef) error {
-	if _cFRunLoopTimerInvalidate == nil {
+	if _cFRunLoopTimerInvalidateSymbol == 0 {
 		return symbolCallError("CFRunLoopTimerInvalidate", "", _cFRunLoopTimerInvalidateErr)
 	}
-	_cFRunLoopTimerInvalidate(timer)
+	appleffi.Call1(_cFRunLoopTimerInvalidateSymbol, uintptr(timer))
 	return nil
 }
 
@@ -13317,16 +13534,17 @@ func CFRunLoopTimerInvalidate(timer CFRunLoopTimerRef) {
 	}
 }
 
-var _cFRunLoopTimerIsValid func(timer CFRunLoopTimerRef) bool
+var _cFRunLoopTimerIsValidSymbol uintptr
 var _cFRunLoopTimerIsValidErr error
 
 // TryCFRunLoopTimerIsValid is like [CFRunLoopTimerIsValid] but returns an error
 // instead of panicking if CFRunLoopTimerIsValid is unavailable at run time.
 func TryCFRunLoopTimerIsValid(timer CFRunLoopTimerRef) (bool, error) {
-	if _cFRunLoopTimerIsValid == nil {
+	if _cFRunLoopTimerIsValidSymbol == 0 {
 		return false, symbolCallError("CFRunLoopTimerIsValid", "", _cFRunLoopTimerIsValidErr)
 	}
-	return _cFRunLoopTimerIsValid(timer), nil
+	_r1 := appleffi.Call1(_cFRunLoopTimerIsValidSymbol, uintptr(timer))
+	return byte(_r1) != 0, nil
 }
 
 // CFRunLoopTimerIsValid returns a Boolean value that indicates whether a CFRunLoopTimer object is valid and able to fire.
@@ -13343,16 +13561,19 @@ func CFRunLoopTimerIsValid(timer CFRunLoopTimerRef) bool {
 	return result
 }
 
-var _cFRunLoopTimerSetNextFireDate func(timer CFRunLoopTimerRef, fireDate CFAbsoluteTime)
+var _cFRunLoopTimerSetNextFireDateSymbol uintptr
 var _cFRunLoopTimerSetNextFireDateErr error
 
 // TryCFRunLoopTimerSetNextFireDate is like [CFRunLoopTimerSetNextFireDate] but returns an error
 // instead of panicking if CFRunLoopTimerSetNextFireDate is unavailable at run time.
 func TryCFRunLoopTimerSetNextFireDate(timer CFRunLoopTimerRef, fireDate CFAbsoluteTime) error {
-	if _cFRunLoopTimerSetNextFireDate == nil {
+	if _cFRunLoopTimerSetNextFireDateSymbol == 0 {
 		return symbolCallError("CFRunLoopTimerSetNextFireDate", "", _cFRunLoopTimerSetNextFireDateErr)
 	}
-	_cFRunLoopTimerSetNextFireDate(timer, fireDate)
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(timer)
+	_args[1] = uintptr(math.Float64bits(float64(fireDate)))
+	appleffi.Call(_cFRunLoopTimerSetNextFireDateSymbol, 2, &_args, 0x2)
 	return nil
 }
 
@@ -13368,16 +13589,19 @@ func CFRunLoopTimerSetNextFireDate(timer CFRunLoopTimerRef, fireDate CFAbsoluteT
 	}
 }
 
-var _cFRunLoopTimerSetTolerance func(timer CFRunLoopTimerRef, tolerance CFTimeInterval)
+var _cFRunLoopTimerSetToleranceSymbol uintptr
 var _cFRunLoopTimerSetToleranceErr error
 
 // TryCFRunLoopTimerSetTolerance is like [CFRunLoopTimerSetTolerance] but returns an error
 // instead of panicking if CFRunLoopTimerSetTolerance is unavailable at run time.
 func TryCFRunLoopTimerSetTolerance(timer CFRunLoopTimerRef, tolerance CFTimeInterval) error {
-	if _cFRunLoopTimerSetTolerance == nil {
+	if _cFRunLoopTimerSetToleranceSymbol == 0 {
 		return symbolCallError("CFRunLoopTimerSetTolerance", "10.9", _cFRunLoopTimerSetToleranceErr)
 	}
-	_cFRunLoopTimerSetTolerance(timer, tolerance)
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(timer)
+	_args[1] = uintptr(math.Float64bits(float64(tolerance)))
+	appleffi.Call(_cFRunLoopTimerSetToleranceSymbol, 2, &_args, 0x2)
 	return nil
 }
 
@@ -13395,16 +13619,16 @@ func CFRunLoopTimerSetTolerance(timer CFRunLoopTimerRef, tolerance CFTimeInterva
 	}
 }
 
-var _cFRunLoopWakeUp func(rl CFRunLoopRef)
+var _cFRunLoopWakeUpSymbol uintptr
 var _cFRunLoopWakeUpErr error
 
 // TryCFRunLoopWakeUp is like [CFRunLoopWakeUp] but returns an error
 // instead of panicking if CFRunLoopWakeUp is unavailable at run time.
 func TryCFRunLoopWakeUp(rl CFRunLoopRef) error {
-	if _cFRunLoopWakeUp == nil {
+	if _cFRunLoopWakeUpSymbol == 0 {
 		return symbolCallError("CFRunLoopWakeUp", "", _cFRunLoopWakeUpErr)
 	}
-	_cFRunLoopWakeUp(rl)
+	appleffi.Call1(_cFRunLoopWakeUpSymbol, uintptr(rl))
 	return nil
 }
 
@@ -13420,16 +13644,16 @@ func CFRunLoopWakeUp(rl CFRunLoopRef) {
 	}
 }
 
-var _cFSetAddValue func(theSet CFMutableSetRef, value unsafe.Pointer)
+var _cFSetAddValueSymbol uintptr
 var _cFSetAddValueErr error
 
 // TryCFSetAddValue is like [CFSetAddValue] but returns an error
 // instead of panicking if CFSetAddValue is unavailable at run time.
 func TryCFSetAddValue(theSet CFMutableSetRef, value unsafe.Pointer) error {
-	if _cFSetAddValue == nil {
+	if _cFSetAddValueSymbol == 0 {
 		return symbolCallError("CFSetAddValue", "", _cFSetAddValueErr)
 	}
-	_cFSetAddValue(theSet, value)
+	appleffi.Call2(_cFSetAddValueSymbol, uintptr(theSet), uintptr(value))
 	return nil
 }
 
@@ -13551,16 +13775,17 @@ func CFSetCreateCopy(allocator CFAllocatorRef, theSet CFSetRef) CFSetRef {
 	return result
 }
 
-var _cFSetCreateMutable func(allocator CFAllocatorRef, capacity CFIndex, callBacks *CFSetCallBacks) CFMutableSetRef
+var _cFSetCreateMutableSymbol uintptr
 var _cFSetCreateMutableErr error
 
 // TryCFSetCreateMutable is like [CFSetCreateMutable] but returns an error
 // instead of panicking if CFSetCreateMutable is unavailable at run time.
 func TryCFSetCreateMutable(allocator CFAllocatorRef, capacity CFIndex, callBacks *CFSetCallBacks) (CFMutableSetRef, error) {
-	if _cFSetCreateMutable == nil {
+	if _cFSetCreateMutableSymbol == 0 {
 		return *new(CFMutableSetRef), symbolCallError("CFSetCreateMutable", "", _cFSetCreateMutableErr)
 	}
-	return _cFSetCreateMutable(allocator, capacity, callBacks), nil
+	_r1 := appleffi.Call3(_cFSetCreateMutableSymbol, uintptr(allocator), uintptr(capacity), uintptr(unsafe.Pointer(callBacks)))
+	return CFMutableSetRef(_r1), nil
 }
 
 // CFSetCreateMutable creates an empty CFMutableSet object.
@@ -13577,16 +13802,17 @@ func CFSetCreateMutable(allocator CFAllocatorRef, capacity CFIndex, callBacks *C
 	return result
 }
 
-var _cFSetCreateMutableCopy func(allocator CFAllocatorRef, capacity CFIndex, theSet CFSetRef) CFMutableSetRef
+var _cFSetCreateMutableCopySymbol uintptr
 var _cFSetCreateMutableCopyErr error
 
 // TryCFSetCreateMutableCopy is like [CFSetCreateMutableCopy] but returns an error
 // instead of panicking if CFSetCreateMutableCopy is unavailable at run time.
 func TryCFSetCreateMutableCopy(allocator CFAllocatorRef, capacity CFIndex, theSet CFSetRef) (CFMutableSetRef, error) {
-	if _cFSetCreateMutableCopy == nil {
+	if _cFSetCreateMutableCopySymbol == 0 {
 		return *new(CFMutableSetRef), symbolCallError("CFSetCreateMutableCopy", "", _cFSetCreateMutableCopyErr)
 	}
-	return _cFSetCreateMutableCopy(allocator, capacity, theSet), nil
+	_r1 := appleffi.Call3(_cFSetCreateMutableCopySymbol, uintptr(allocator), uintptr(capacity), uintptr(theSet))
+	return CFMutableSetRef(_r1), nil
 }
 
 // CFSetCreateMutableCopy creates a new mutable set with the values from another set.
@@ -13763,16 +13989,16 @@ func CFSetGetValues(theSet CFSetRef, values unsafe.Pointer) {
 	}
 }
 
-var _cFSetRemoveAllValues func(theSet CFMutableSetRef)
+var _cFSetRemoveAllValuesSymbol uintptr
 var _cFSetRemoveAllValuesErr error
 
 // TryCFSetRemoveAllValues is like [CFSetRemoveAllValues] but returns an error
 // instead of panicking if CFSetRemoveAllValues is unavailable at run time.
 func TryCFSetRemoveAllValues(theSet CFMutableSetRef) error {
-	if _cFSetRemoveAllValues == nil {
+	if _cFSetRemoveAllValuesSymbol == 0 {
 		return symbolCallError("CFSetRemoveAllValues", "", _cFSetRemoveAllValuesErr)
 	}
-	_cFSetRemoveAllValues(theSet)
+	appleffi.Call1(_cFSetRemoveAllValuesSymbol, uintptr(theSet))
 	return nil
 }
 
@@ -13788,16 +14014,16 @@ func CFSetRemoveAllValues(theSet CFMutableSetRef) {
 	}
 }
 
-var _cFSetRemoveValue func(theSet CFMutableSetRef, value unsafe.Pointer)
+var _cFSetRemoveValueSymbol uintptr
 var _cFSetRemoveValueErr error
 
 // TryCFSetRemoveValue is like [CFSetRemoveValue] but returns an error
 // instead of panicking if CFSetRemoveValue is unavailable at run time.
 func TryCFSetRemoveValue(theSet CFMutableSetRef, value unsafe.Pointer) error {
-	if _cFSetRemoveValue == nil {
+	if _cFSetRemoveValueSymbol == 0 {
 		return symbolCallError("CFSetRemoveValue", "", _cFSetRemoveValueErr)
 	}
-	_cFSetRemoveValue(theSet, value)
+	appleffi.Call2(_cFSetRemoveValueSymbol, uintptr(theSet), uintptr(value))
 	return nil
 }
 
@@ -13813,16 +14039,16 @@ func CFSetRemoveValue(theSet CFMutableSetRef, value unsafe.Pointer) {
 	}
 }
 
-var _cFSetReplaceValue func(theSet CFMutableSetRef, value unsafe.Pointer)
+var _cFSetReplaceValueSymbol uintptr
 var _cFSetReplaceValueErr error
 
 // TryCFSetReplaceValue is like [CFSetReplaceValue] but returns an error
 // instead of panicking if CFSetReplaceValue is unavailable at run time.
 func TryCFSetReplaceValue(theSet CFMutableSetRef, value unsafe.Pointer) error {
-	if _cFSetReplaceValue == nil {
+	if _cFSetReplaceValueSymbol == 0 {
 		return symbolCallError("CFSetReplaceValue", "", _cFSetReplaceValueErr)
 	}
-	_cFSetReplaceValue(theSet, value)
+	appleffi.Call2(_cFSetReplaceValueSymbol, uintptr(theSet), uintptr(value))
 	return nil
 }
 
@@ -13838,16 +14064,16 @@ func CFSetReplaceValue(theSet CFMutableSetRef, value unsafe.Pointer) {
 	}
 }
 
-var _cFSetSetValue func(theSet CFMutableSetRef, value unsafe.Pointer)
+var _cFSetSetValueSymbol uintptr
 var _cFSetSetValueErr error
 
 // TryCFSetSetValue is like [CFSetSetValue] but returns an error
 // instead of panicking if CFSetSetValue is unavailable at run time.
 func TryCFSetSetValue(theSet CFMutableSetRef, value unsafe.Pointer) error {
-	if _cFSetSetValue == nil {
+	if _cFSetSetValueSymbol == 0 {
 		return symbolCallError("CFSetSetValue", "", _cFSetSetValueErr)
 	}
-	_cFSetSetValue(theSet, value)
+	appleffi.Call2(_cFSetSetValueSymbol, uintptr(theSet), uintptr(value))
 	return nil
 }
 
@@ -13913,16 +14139,21 @@ func CFShowStr(str CFStringRef) {
 	}
 }
 
-var _cFSocketConnectToAddress func(s CFSocketRef, address CFDataRef, timeout CFTimeInterval) CFSocketError
+var _cFSocketConnectToAddressSymbol uintptr
 var _cFSocketConnectToAddressErr error
 
 // TryCFSocketConnectToAddress is like [CFSocketConnectToAddress] but returns an error
 // instead of panicking if CFSocketConnectToAddress is unavailable at run time.
 func TryCFSocketConnectToAddress(s CFSocketRef, address CFDataRef, timeout CFTimeInterval) (CFSocketError, error) {
-	if _cFSocketConnectToAddress == nil {
+	if _cFSocketConnectToAddressSymbol == 0 {
 		return *new(CFSocketError), symbolCallError("CFSocketConnectToAddress", "", _cFSocketConnectToAddressErr)
 	}
-	return _cFSocketConnectToAddress(s, address, timeout), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(s)
+	_args[1] = uintptr(address)
+	_args[2] = uintptr(math.Float64bits(float64(timeout)))
+	_r1, _, _ := appleffi.Call(_cFSocketConnectToAddressSymbol, 3, &_args, 0x4)
+	return CFSocketError(_r1), nil
 }
 
 // CFSocketConnectToAddress opens a connection to a remote socket.
@@ -13939,16 +14170,17 @@ func CFSocketConnectToAddress(s CFSocketRef, address CFDataRef, timeout CFTimeIn
 	return result
 }
 
-var _cFSocketCopyAddress func(s CFSocketRef) CFDataRef
+var _cFSocketCopyAddressSymbol uintptr
 var _cFSocketCopyAddressErr error
 
 // TryCFSocketCopyAddress is like [CFSocketCopyAddress] but returns an error
 // instead of panicking if CFSocketCopyAddress is unavailable at run time.
 func TryCFSocketCopyAddress(s CFSocketRef) (CFDataRef, error) {
-	if _cFSocketCopyAddress == nil {
+	if _cFSocketCopyAddressSymbol == 0 {
 		return *new(CFDataRef), symbolCallError("CFSocketCopyAddress", "", _cFSocketCopyAddressErr)
 	}
-	return _cFSocketCopyAddress(s), nil
+	_r1 := appleffi.Call1(_cFSocketCopyAddressSymbol, uintptr(s))
+	return CFDataRef(_r1), nil
 }
 
 // CFSocketCopyAddress returns the local address of a CFSocket object.
@@ -13965,16 +14197,17 @@ func CFSocketCopyAddress(s CFSocketRef) CFDataRef {
 	return result
 }
 
-var _cFSocketCopyPeerAddress func(s CFSocketRef) CFDataRef
+var _cFSocketCopyPeerAddressSymbol uintptr
 var _cFSocketCopyPeerAddressErr error
 
 // TryCFSocketCopyPeerAddress is like [CFSocketCopyPeerAddress] but returns an error
 // instead of panicking if CFSocketCopyPeerAddress is unavailable at run time.
 func TryCFSocketCopyPeerAddress(s CFSocketRef) (CFDataRef, error) {
-	if _cFSocketCopyPeerAddress == nil {
+	if _cFSocketCopyPeerAddressSymbol == 0 {
 		return *new(CFDataRef), symbolCallError("CFSocketCopyPeerAddress", "", _cFSocketCopyPeerAddressErr)
 	}
-	return _cFSocketCopyPeerAddress(s), nil
+	_r1 := appleffi.Call1(_cFSocketCopyPeerAddressSymbol, uintptr(s))
+	return CFDataRef(_r1), nil
 }
 
 // CFSocketCopyPeerAddress returns the remote address to which a CFSocket object is connected.
@@ -14131,16 +14364,17 @@ func CFSocketCreateConnectedToSocketSignature(allocator CFAllocatorRef, signatur
 	return result
 }
 
-var _cFSocketCreateRunLoopSource func(allocator CFAllocatorRef, s CFSocketRef, order CFIndex) CFRunLoopSourceRef
+var _cFSocketCreateRunLoopSourceSymbol uintptr
 var _cFSocketCreateRunLoopSourceErr error
 
 // TryCFSocketCreateRunLoopSource is like [CFSocketCreateRunLoopSource] but returns an error
 // instead of panicking if CFSocketCreateRunLoopSource is unavailable at run time.
 func TryCFSocketCreateRunLoopSource(allocator CFAllocatorRef, s CFSocketRef, order CFIndex) (CFRunLoopSourceRef, error) {
-	if _cFSocketCreateRunLoopSource == nil {
+	if _cFSocketCreateRunLoopSourceSymbol == 0 {
 		return *new(CFRunLoopSourceRef), symbolCallError("CFSocketCreateRunLoopSource", "", _cFSocketCreateRunLoopSourceErr)
 	}
-	return _cFSocketCreateRunLoopSource(allocator, s, order), nil
+	_r1 := appleffi.Call3(_cFSocketCreateRunLoopSourceSymbol, uintptr(allocator), uintptr(s), uintptr(order))
+	return CFRunLoopSourceRef(_r1), nil
 }
 
 // CFSocketCreateRunLoopSource creates a CFRunLoopSource object for a CFSocket object.
@@ -14209,16 +14443,16 @@ func CFSocketCreateWithSocketSignature(allocator CFAllocatorRef, signature *CFSo
 	return result
 }
 
-var _cFSocketDisableCallBacks func(s CFSocketRef, callBackTypes CFOptionFlags)
+var _cFSocketDisableCallBacksSymbol uintptr
 var _cFSocketDisableCallBacksErr error
 
 // TryCFSocketDisableCallBacks is like [CFSocketDisableCallBacks] but returns an error
 // instead of panicking if CFSocketDisableCallBacks is unavailable at run time.
 func TryCFSocketDisableCallBacks(s CFSocketRef, callBackTypes CFOptionFlags) error {
-	if _cFSocketDisableCallBacks == nil {
+	if _cFSocketDisableCallBacksSymbol == 0 {
 		return symbolCallError("CFSocketDisableCallBacks", "", _cFSocketDisableCallBacksErr)
 	}
-	_cFSocketDisableCallBacks(s, callBackTypes)
+	appleffi.Call2(_cFSocketDisableCallBacksSymbol, uintptr(s), uintptr(callBackTypes))
 	return nil
 }
 
@@ -14234,16 +14468,16 @@ func CFSocketDisableCallBacks(s CFSocketRef, callBackTypes CFOptionFlags) {
 	}
 }
 
-var _cFSocketEnableCallBacks func(s CFSocketRef, callBackTypes CFOptionFlags)
+var _cFSocketEnableCallBacksSymbol uintptr
 var _cFSocketEnableCallBacksErr error
 
 // TryCFSocketEnableCallBacks is like [CFSocketEnableCallBacks] but returns an error
 // instead of panicking if CFSocketEnableCallBacks is unavailable at run time.
 func TryCFSocketEnableCallBacks(s CFSocketRef, callBackTypes CFOptionFlags) error {
-	if _cFSocketEnableCallBacks == nil {
+	if _cFSocketEnableCallBacksSymbol == 0 {
 		return symbolCallError("CFSocketEnableCallBacks", "", _cFSocketEnableCallBacksErr)
 	}
-	_cFSocketEnableCallBacks(s, callBackTypes)
+	appleffi.Call2(_cFSocketEnableCallBacksSymbol, uintptr(s), uintptr(callBackTypes))
 	return nil
 }
 
@@ -14259,16 +14493,16 @@ func CFSocketEnableCallBacks(s CFSocketRef, callBackTypes CFOptionFlags) {
 	}
 }
 
-var _cFSocketGetContext func(s CFSocketRef, context *CFSocketContext)
+var _cFSocketGetContextSymbol uintptr
 var _cFSocketGetContextErr error
 
 // TryCFSocketGetContext is like [CFSocketGetContext] but returns an error
 // instead of panicking if CFSocketGetContext is unavailable at run time.
 func TryCFSocketGetContext(s CFSocketRef, context *CFSocketContext) error {
-	if _cFSocketGetContext == nil {
+	if _cFSocketGetContextSymbol == 0 {
 		return symbolCallError("CFSocketGetContext", "", _cFSocketGetContextErr)
 	}
-	_cFSocketGetContext(s, context)
+	appleffi.Call2(_cFSocketGetContextSymbol, uintptr(s), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -14311,16 +14545,17 @@ func CFSocketGetDefaultNameRegistryPortNumber() uint16 {
 	return result
 }
 
-var _cFSocketGetNative func(s CFSocketRef) CFSocketNativeHandle
+var _cFSocketGetNativeSymbol uintptr
 var _cFSocketGetNativeErr error
 
 // TryCFSocketGetNative is like [CFSocketGetNative] but returns an error
 // instead of panicking if CFSocketGetNative is unavailable at run time.
 func TryCFSocketGetNative(s CFSocketRef) (CFSocketNativeHandle, error) {
-	if _cFSocketGetNative == nil {
+	if _cFSocketGetNativeSymbol == 0 {
 		return *new(CFSocketNativeHandle), symbolCallError("CFSocketGetNative", "", _cFSocketGetNativeErr)
 	}
-	return _cFSocketGetNative(s), nil
+	_r1 := appleffi.Call1(_cFSocketGetNativeSymbol, uintptr(s))
+	return CFSocketNativeHandle(_r1), nil
 }
 
 // CFSocketGetNative returns the native socket associated with a CFSocket object.
@@ -14337,16 +14572,17 @@ func CFSocketGetNative(s CFSocketRef) CFSocketNativeHandle {
 	return result
 }
 
-var _cFSocketGetSocketFlags func(s CFSocketRef) CFOptionFlags
+var _cFSocketGetSocketFlagsSymbol uintptr
 var _cFSocketGetSocketFlagsErr error
 
 // TryCFSocketGetSocketFlags is like [CFSocketGetSocketFlags] but returns an error
 // instead of panicking if CFSocketGetSocketFlags is unavailable at run time.
 func TryCFSocketGetSocketFlags(s CFSocketRef) (CFOptionFlags, error) {
-	if _cFSocketGetSocketFlags == nil {
+	if _cFSocketGetSocketFlagsSymbol == 0 {
 		return *new(CFOptionFlags), symbolCallError("CFSocketGetSocketFlags", "", _cFSocketGetSocketFlagsErr)
 	}
-	return _cFSocketGetSocketFlags(s), nil
+	_r1 := appleffi.Call1(_cFSocketGetSocketFlagsSymbol, uintptr(s))
+	return CFOptionFlags(_r1), nil
 }
 
 // CFSocketGetSocketFlags returns flags that control certain behaviors of a CFSocket object.
@@ -14390,16 +14626,16 @@ func CFSocketGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFSocketInvalidate func(s CFSocketRef)
+var _cFSocketInvalidateSymbol uintptr
 var _cFSocketInvalidateErr error
 
 // TryCFSocketInvalidate is like [CFSocketInvalidate] but returns an error
 // instead of panicking if CFSocketInvalidate is unavailable at run time.
 func TryCFSocketInvalidate(s CFSocketRef) error {
-	if _cFSocketInvalidate == nil {
+	if _cFSocketInvalidateSymbol == 0 {
 		return symbolCallError("CFSocketInvalidate", "", _cFSocketInvalidateErr)
 	}
-	_cFSocketInvalidate(s)
+	appleffi.Call1(_cFSocketInvalidateSymbol, uintptr(s))
 	return nil
 }
 
@@ -14415,16 +14651,17 @@ func CFSocketInvalidate(s CFSocketRef) {
 	}
 }
 
-var _cFSocketIsValid func(s CFSocketRef) bool
+var _cFSocketIsValidSymbol uintptr
 var _cFSocketIsValidErr error
 
 // TryCFSocketIsValid is like [CFSocketIsValid] but returns an error
 // instead of panicking if CFSocketIsValid is unavailable at run time.
 func TryCFSocketIsValid(s CFSocketRef) (bool, error) {
-	if _cFSocketIsValid == nil {
+	if _cFSocketIsValidSymbol == 0 {
 		return false, symbolCallError("CFSocketIsValid", "", _cFSocketIsValidErr)
 	}
-	return _cFSocketIsValid(s), nil
+	_r1 := appleffi.Call1(_cFSocketIsValidSymbol, uintptr(s))
+	return byte(_r1) != 0, nil
 }
 
 // CFSocketIsValid returns a Boolean value that indicates whether a CFSocket object is valid and able to send or receive messages.
@@ -14518,16 +14755,22 @@ func CFSocketRegisterValue(nameServerSignature *CFSocketSignature, timeout CFTim
 	return result
 }
 
-var _cFSocketSendData func(s CFSocketRef, address CFDataRef, data CFDataRef, timeout CFTimeInterval) CFSocketError
+var _cFSocketSendDataSymbol uintptr
 var _cFSocketSendDataErr error
 
 // TryCFSocketSendData is like [CFSocketSendData] but returns an error
 // instead of panicking if CFSocketSendData is unavailable at run time.
 func TryCFSocketSendData(s CFSocketRef, address CFDataRef, data CFDataRef, timeout CFTimeInterval) (CFSocketError, error) {
-	if _cFSocketSendData == nil {
+	if _cFSocketSendDataSymbol == 0 {
 		return *new(CFSocketError), symbolCallError("CFSocketSendData", "", _cFSocketSendDataErr)
 	}
-	return _cFSocketSendData(s, address, data, timeout), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(s)
+	_args[1] = uintptr(address)
+	_args[2] = uintptr(data)
+	_args[3] = uintptr(math.Float64bits(float64(timeout)))
+	_r1, _, _ := appleffi.Call(_cFSocketSendDataSymbol, 4, &_args, 0x8)
+	return CFSocketError(_r1), nil
 }
 
 // CFSocketSendData sends data over a CFSocket object.
@@ -14544,16 +14787,17 @@ func CFSocketSendData(s CFSocketRef, address CFDataRef, data CFDataRef, timeout 
 	return result
 }
 
-var _cFSocketSetAddress func(s CFSocketRef, address CFDataRef) CFSocketError
+var _cFSocketSetAddressSymbol uintptr
 var _cFSocketSetAddressErr error
 
 // TryCFSocketSetAddress is like [CFSocketSetAddress] but returns an error
 // instead of panicking if CFSocketSetAddress is unavailable at run time.
 func TryCFSocketSetAddress(s CFSocketRef, address CFDataRef) (CFSocketError, error) {
-	if _cFSocketSetAddress == nil {
+	if _cFSocketSetAddressSymbol == 0 {
 		return *new(CFSocketError), symbolCallError("CFSocketSetAddress", "", _cFSocketSetAddressErr)
 	}
-	return _cFSocketSetAddress(s, address), nil
+	_r1 := appleffi.Call2(_cFSocketSetAddressSymbol, uintptr(s), uintptr(address))
+	return CFSocketError(_r1), nil
 }
 
 // CFSocketSetAddress binds a local address to a CFSocket object and configures it for listening.
@@ -14595,16 +14839,16 @@ func CFSocketSetDefaultNameRegistryPortNumber(port uint16) {
 	}
 }
 
-var _cFSocketSetSocketFlags func(s CFSocketRef, flags CFOptionFlags)
+var _cFSocketSetSocketFlagsSymbol uintptr
 var _cFSocketSetSocketFlagsErr error
 
 // TryCFSocketSetSocketFlags is like [CFSocketSetSocketFlags] but returns an error
 // instead of panicking if CFSocketSetSocketFlags is unavailable at run time.
 func TryCFSocketSetSocketFlags(s CFSocketRef, flags CFOptionFlags) error {
-	if _cFSocketSetSocketFlags == nil {
+	if _cFSocketSetSocketFlagsSymbol == 0 {
 		return symbolCallError("CFSocketSetSocketFlags", "", _cFSocketSetSocketFlagsErr)
 	}
-	_cFSocketSetSocketFlags(s, flags)
+	appleffi.Call2(_cFSocketSetSocketFlagsSymbol, uintptr(s), uintptr(flags))
 	return nil
 }
 
@@ -14768,16 +15012,16 @@ func CFStreamCreatePairWithSocketToHost(alloc CFAllocatorRef, host CFStringRef, 
 	}
 }
 
-var _cFStringAppend func(theString CFMutableStringRef, appendedString CFStringRef)
+var _cFStringAppendSymbol uintptr
 var _cFStringAppendErr error
 
 // TryCFStringAppend is like [CFStringAppend] but returns an error
 // instead of panicking if CFStringAppend is unavailable at run time.
 func TryCFStringAppend(theString CFMutableStringRef, appendedString CFStringRef) error {
-	if _cFStringAppend == nil {
+	if _cFStringAppendSymbol == 0 {
 		return symbolCallError("CFStringAppend", "", _cFStringAppendErr)
 	}
-	_cFStringAppend(theString, appendedString)
+	appleffi.Call2(_cFStringAppendSymbol, uintptr(theString), uintptr(appendedString))
 	return nil
 }
 
@@ -14818,16 +15062,16 @@ func CFStringAppendCString(theString CFMutableStringRef, cStr string, encoding C
 	}
 }
 
-var _cFStringAppendCharacters func(theString CFMutableStringRef, chars *uint16, numChars CFIndex)
+var _cFStringAppendCharactersSymbol uintptr
 var _cFStringAppendCharactersErr error
 
 // TryCFStringAppendCharacters is like [CFStringAppendCharacters] but returns an error
 // instead of panicking if CFStringAppendCharacters is unavailable at run time.
 func TryCFStringAppendCharacters(theString CFMutableStringRef, chars *uint16, numChars CFIndex) error {
-	if _cFStringAppendCharacters == nil {
+	if _cFStringAppendCharactersSymbol == 0 {
 		return symbolCallError("CFStringAppendCharacters", "", _cFStringAppendCharactersErr)
 	}
-	_cFStringAppendCharacters(theString, chars, numChars)
+	appleffi.Call3(_cFStringAppendCharactersSymbol, uintptr(theString), uintptr(unsafe.Pointer(chars)), uintptr(numChars))
 	return nil
 }
 
@@ -14868,16 +15112,16 @@ func CFStringAppendFormatAndArguments(theString CFMutableStringRef, formatOption
 	}
 }
 
-var _cFStringAppendPascalString func(theString CFMutableStringRef, pStr unsafe.Pointer, encoding CFStringEncoding)
+var _cFStringAppendPascalStringSymbol uintptr
 var _cFStringAppendPascalStringErr error
 
 // TryCFStringAppendPascalString is like [CFStringAppendPascalString] but returns an error
 // instead of panicking if CFStringAppendPascalString is unavailable at run time.
 func TryCFStringAppendPascalString(theString CFMutableStringRef, pStr unsafe.Pointer, encoding CFStringEncoding) error {
-	if _cFStringAppendPascalString == nil {
+	if _cFStringAppendPascalStringSymbol == 0 {
 		return symbolCallError("CFStringAppendPascalString", "", _cFStringAppendPascalStringErr)
 	}
-	_cFStringAppendPascalString(theString, pStr, encoding)
+	appleffi.Call3(_cFStringAppendPascalStringSymbol, uintptr(theString), uintptr(pStr), uintptr(encoding))
 	return nil
 }
 
@@ -14893,16 +15137,16 @@ func CFStringAppendPascalString(theString CFMutableStringRef, pStr unsafe.Pointe
 	}
 }
 
-var _cFStringCapitalize func(theString CFMutableStringRef, locale CFLocaleRef)
+var _cFStringCapitalizeSymbol uintptr
 var _cFStringCapitalizeErr error
 
 // TryCFStringCapitalize is like [CFStringCapitalize] but returns an error
 // instead of panicking if CFStringCapitalize is unavailable at run time.
 func TryCFStringCapitalize(theString CFMutableStringRef, locale CFLocaleRef) error {
-	if _cFStringCapitalize == nil {
+	if _cFStringCapitalizeSymbol == 0 {
 		return symbolCallError("CFStringCapitalize", "", _cFStringCapitalizeErr)
 	}
-	_cFStringCapitalize(theString, locale)
+	appleffi.Call2(_cFStringCapitalizeSymbol, uintptr(theString), uintptr(locale))
 	return nil
 }
 
@@ -15322,16 +15566,17 @@ func CFStringCreateFromExternalRepresentation(alloc CFAllocatorRef, data CFDataR
 	return result
 }
 
-var _cFStringCreateMutable func(alloc CFAllocatorRef, maxLength CFIndex) CFMutableStringRef
+var _cFStringCreateMutableSymbol uintptr
 var _cFStringCreateMutableErr error
 
 // TryCFStringCreateMutable is like [CFStringCreateMutable] but returns an error
 // instead of panicking if CFStringCreateMutable is unavailable at run time.
 func TryCFStringCreateMutable(alloc CFAllocatorRef, maxLength CFIndex) (CFMutableStringRef, error) {
-	if _cFStringCreateMutable == nil {
+	if _cFStringCreateMutableSymbol == 0 {
 		return *new(CFMutableStringRef), symbolCallError("CFStringCreateMutable", "", _cFStringCreateMutableErr)
 	}
-	return _cFStringCreateMutable(alloc, maxLength), nil
+	_r1 := appleffi.Call2(_cFStringCreateMutableSymbol, uintptr(alloc), uintptr(maxLength))
+	return CFMutableStringRef(_r1), nil
 }
 
 // CFStringCreateMutable creates an empty CFMutableString object.
@@ -15348,16 +15593,17 @@ func CFStringCreateMutable(alloc CFAllocatorRef, maxLength CFIndex) CFMutableStr
 	return result
 }
 
-var _cFStringCreateMutableCopy func(alloc CFAllocatorRef, maxLength CFIndex, theString CFStringRef) CFMutableStringRef
+var _cFStringCreateMutableCopySymbol uintptr
 var _cFStringCreateMutableCopyErr error
 
 // TryCFStringCreateMutableCopy is like [CFStringCreateMutableCopy] but returns an error
 // instead of panicking if CFStringCreateMutableCopy is unavailable at run time.
 func TryCFStringCreateMutableCopy(alloc CFAllocatorRef, maxLength CFIndex, theString CFStringRef) (CFMutableStringRef, error) {
-	if _cFStringCreateMutableCopy == nil {
+	if _cFStringCreateMutableCopySymbol == 0 {
 		return *new(CFMutableStringRef), symbolCallError("CFStringCreateMutableCopy", "", _cFStringCreateMutableCopyErr)
 	}
-	return _cFStringCreateMutableCopy(alloc, maxLength, theString), nil
+	_r1 := appleffi.Call3(_cFStringCreateMutableCopySymbol, uintptr(alloc), uintptr(maxLength), uintptr(theString))
+	return CFMutableStringRef(_r1), nil
 }
 
 // CFStringCreateMutableCopy creates a mutable copy of a string.
@@ -15374,16 +15620,17 @@ func CFStringCreateMutableCopy(alloc CFAllocatorRef, maxLength CFIndex, theStrin
 	return result
 }
 
-var _cFStringCreateMutableWithExternalCharactersNoCopy func(alloc CFAllocatorRef, chars *uint16, numChars CFIndex, capacity CFIndex, externalCharactersAllocator CFAllocatorRef) CFMutableStringRef
+var _cFStringCreateMutableWithExternalCharactersNoCopySymbol uintptr
 var _cFStringCreateMutableWithExternalCharactersNoCopyErr error
 
 // TryCFStringCreateMutableWithExternalCharactersNoCopy is like [CFStringCreateMutableWithExternalCharactersNoCopy] but returns an error
 // instead of panicking if CFStringCreateMutableWithExternalCharactersNoCopy is unavailable at run time.
 func TryCFStringCreateMutableWithExternalCharactersNoCopy(alloc CFAllocatorRef, chars *uint16, numChars CFIndex, capacity CFIndex, externalCharactersAllocator CFAllocatorRef) (CFMutableStringRef, error) {
-	if _cFStringCreateMutableWithExternalCharactersNoCopy == nil {
+	if _cFStringCreateMutableWithExternalCharactersNoCopySymbol == 0 {
 		return *new(CFMutableStringRef), symbolCallError("CFStringCreateMutableWithExternalCharactersNoCopy", "", _cFStringCreateMutableWithExternalCharactersNoCopyErr)
 	}
-	return _cFStringCreateMutableWithExternalCharactersNoCopy(alloc, chars, numChars, capacity, externalCharactersAllocator), nil
+	_r1 := appleffi.Call5(_cFStringCreateMutableWithExternalCharactersNoCopySymbol, uintptr(alloc), uintptr(unsafe.Pointer(chars)), uintptr(numChars), uintptr(capacity), uintptr(externalCharactersAllocator))
+	return CFMutableStringRef(_r1), nil
 }
 
 // CFStringCreateMutableWithExternalCharactersNoCopy creates a CFMutableString object whose Unicode character buffer is controlled externally.
@@ -15876,16 +16123,16 @@ func CFStringFindWithOptionsAndLocale(theString CFStringRef, stringToFind CFStri
 	return result0
 }
 
-var _cFStringFold func(theString CFMutableStringRef, theFlags CFStringCompareFlags, theLocale CFLocaleRef)
+var _cFStringFoldSymbol uintptr
 var _cFStringFoldErr error
 
 // TryCFStringFold is like [CFStringFold] but returns an error
 // instead of panicking if CFStringFold is unavailable at run time.
 func TryCFStringFold(theString CFMutableStringRef, theFlags CFStringCompareFlags, theLocale CFLocaleRef) error {
-	if _cFStringFold == nil {
+	if _cFStringFoldSymbol == 0 {
 		return symbolCallError("CFStringFold", "10.5", _cFStringFoldErr)
 	}
-	_cFStringFold(theString, theFlags, theLocale)
+	appleffi.Call3(_cFStringFoldSymbol, uintptr(theString), uintptr(theFlags), uintptr(theLocale))
 	return nil
 }
 
@@ -16629,16 +16876,16 @@ func CFStringHasSuffix(theString CFStringRef, suffix CFStringRef) bool {
 	return result
 }
 
-var _cFStringInsert func(str CFMutableStringRef, idx CFIndex, insertedStr CFStringRef)
+var _cFStringInsertSymbol uintptr
 var _cFStringInsertErr error
 
 // TryCFStringInsert is like [CFStringInsert] but returns an error
 // instead of panicking if CFStringInsert is unavailable at run time.
 func TryCFStringInsert(str CFMutableStringRef, idx CFIndex, insertedStr CFStringRef) error {
-	if _cFStringInsert == nil {
+	if _cFStringInsertSymbol == 0 {
 		return symbolCallError("CFStringInsert", "", _cFStringInsertErr)
 	}
-	_cFStringInsert(str, idx, insertedStr)
+	appleffi.Call3(_cFStringInsertSymbol, uintptr(str), uintptr(idx), uintptr(insertedStr))
 	return nil
 }
 
@@ -16710,16 +16957,16 @@ func CFStringIsHyphenationAvailableForLocale(locale CFLocaleRef) bool {
 	return result
 }
 
-var _cFStringLowercase func(theString CFMutableStringRef, locale CFLocaleRef)
+var _cFStringLowercaseSymbol uintptr
 var _cFStringLowercaseErr error
 
 // TryCFStringLowercase is like [CFStringLowercase] but returns an error
 // instead of panicking if CFStringLowercase is unavailable at run time.
 func TryCFStringLowercase(theString CFMutableStringRef, locale CFLocaleRef) error {
-	if _cFStringLowercase == nil {
+	if _cFStringLowercaseSymbol == 0 {
 		return symbolCallError("CFStringLowercase", "", _cFStringLowercaseErr)
 	}
-	_cFStringLowercase(theString, locale)
+	appleffi.Call2(_cFStringLowercaseSymbol, uintptr(theString), uintptr(locale))
 	return nil
 }
 
@@ -16735,16 +16982,16 @@ func CFStringLowercase(theString CFMutableStringRef, locale CFLocaleRef) {
 	}
 }
 
-var _cFStringNormalize func(theString CFMutableStringRef, theForm CFStringNormalizationForm)
+var _cFStringNormalizeSymbol uintptr
 var _cFStringNormalizeErr error
 
 // TryCFStringNormalize is like [CFStringNormalize] but returns an error
 // instead of panicking if CFStringNormalize is unavailable at run time.
 func TryCFStringNormalize(theString CFMutableStringRef, theForm CFStringNormalizationForm) error {
-	if _cFStringNormalize == nil {
+	if _cFStringNormalizeSymbol == 0 {
 		return symbolCallError("CFStringNormalize", "", _cFStringNormalizeErr)
 	}
-	_cFStringNormalize(theString, theForm)
+	appleffi.Call2(_cFStringNormalizeSymbol, uintptr(theString), uintptr(theForm))
 	return nil
 }
 
@@ -16760,16 +17007,16 @@ func CFStringNormalize(theString CFMutableStringRef, theForm CFStringNormalizati
 	}
 }
 
-var _cFStringPad func(theString CFMutableStringRef, padString CFStringRef, length CFIndex, indexIntoPad CFIndex)
+var _cFStringPadSymbol uintptr
 var _cFStringPadErr error
 
 // TryCFStringPad is like [CFStringPad] but returns an error
 // instead of panicking if CFStringPad is unavailable at run time.
 func TryCFStringPad(theString CFMutableStringRef, padString CFStringRef, length CFIndex, indexIntoPad CFIndex) error {
-	if _cFStringPad == nil {
+	if _cFStringPadSymbol == 0 {
 		return symbolCallError("CFStringPad", "", _cFStringPadErr)
 	}
-	_cFStringPad(theString, padString, length, indexIntoPad)
+	appleffi.Call4(_cFStringPadSymbol, uintptr(theString), uintptr(padString), uintptr(length), uintptr(indexIntoPad))
 	return nil
 }
 
@@ -16810,16 +17057,16 @@ func CFStringReplace(theString CFMutableStringRef, range_ CFRange, replacement C
 	}
 }
 
-var _cFStringReplaceAll func(theString CFMutableStringRef, replacement CFStringRef)
+var _cFStringReplaceAllSymbol uintptr
 var _cFStringReplaceAllErr error
 
 // TryCFStringReplaceAll is like [CFStringReplaceAll] but returns an error
 // instead of panicking if CFStringReplaceAll is unavailable at run time.
 func TryCFStringReplaceAll(theString CFMutableStringRef, replacement CFStringRef) error {
-	if _cFStringReplaceAll == nil {
+	if _cFStringReplaceAllSymbol == 0 {
 		return symbolCallError("CFStringReplaceAll", "", _cFStringReplaceAllErr)
 	}
-	_cFStringReplaceAll(theString, replacement)
+	appleffi.Call2(_cFStringReplaceAllSymbol, uintptr(theString), uintptr(replacement))
 	return nil
 }
 
@@ -16835,16 +17082,16 @@ func CFStringReplaceAll(theString CFMutableStringRef, replacement CFStringRef) {
 	}
 }
 
-var _cFStringSetExternalCharactersNoCopy func(theString CFMutableStringRef, chars *uint16, length CFIndex, capacity CFIndex)
+var _cFStringSetExternalCharactersNoCopySymbol uintptr
 var _cFStringSetExternalCharactersNoCopyErr error
 
 // TryCFStringSetExternalCharactersNoCopy is like [CFStringSetExternalCharactersNoCopy] but returns an error
 // instead of panicking if CFStringSetExternalCharactersNoCopy is unavailable at run time.
 func TryCFStringSetExternalCharactersNoCopy(theString CFMutableStringRef, chars *uint16, length CFIndex, capacity CFIndex) error {
-	if _cFStringSetExternalCharactersNoCopy == nil {
+	if _cFStringSetExternalCharactersNoCopySymbol == 0 {
 		return symbolCallError("CFStringSetExternalCharactersNoCopy", "", _cFStringSetExternalCharactersNoCopyErr)
 	}
-	_cFStringSetExternalCharactersNoCopy(theString, chars, length, capacity)
+	appleffi.Call4(_cFStringSetExternalCharactersNoCopySymbol, uintptr(theString), uintptr(unsafe.Pointer(chars)), uintptr(length), uintptr(capacity))
 	return nil
 }
 
@@ -16860,16 +17107,17 @@ func CFStringSetExternalCharactersNoCopy(theString CFMutableStringRef, chars *ui
 	}
 }
 
-var _cFStringTokenizerAdvanceToNextToken func(tokenizer CFStringTokenizerRef) CFStringTokenizerTokenType
+var _cFStringTokenizerAdvanceToNextTokenSymbol uintptr
 var _cFStringTokenizerAdvanceToNextTokenErr error
 
 // TryCFStringTokenizerAdvanceToNextToken is like [CFStringTokenizerAdvanceToNextToken] but returns an error
 // instead of panicking if CFStringTokenizerAdvanceToNextToken is unavailable at run time.
 func TryCFStringTokenizerAdvanceToNextToken(tokenizer CFStringTokenizerRef) (CFStringTokenizerTokenType, error) {
-	if _cFStringTokenizerAdvanceToNextToken == nil {
+	if _cFStringTokenizerAdvanceToNextTokenSymbol == 0 {
 		return *new(CFStringTokenizerTokenType), symbolCallError("CFStringTokenizerAdvanceToNextToken", "10.5", _cFStringTokenizerAdvanceToNextTokenErr)
 	}
-	return _cFStringTokenizerAdvanceToNextToken(tokenizer), nil
+	_r1 := appleffi.Call1(_cFStringTokenizerAdvanceToNextTokenSymbol, uintptr(tokenizer))
+	return CFStringTokenizerTokenType(_r1), nil
 }
 
 // CFStringTokenizerAdvanceToNextToken advances the tokenizer to the next token and sets that as the current token.
@@ -16972,16 +17220,17 @@ func CFStringTokenizerCreate(alloc CFAllocatorRef, string_ CFStringRef, range_ C
 	return result
 }
 
-var _cFStringTokenizerGetCurrentSubTokens func(tokenizer CFStringTokenizerRef, ranges *CFRange, maxRangeLength CFIndex, derivedSubTokens CFMutableArrayRef) CFIndex
+var _cFStringTokenizerGetCurrentSubTokensSymbol uintptr
 var _cFStringTokenizerGetCurrentSubTokensErr error
 
 // TryCFStringTokenizerGetCurrentSubTokens is like [CFStringTokenizerGetCurrentSubTokens] but returns an error
 // instead of panicking if CFStringTokenizerGetCurrentSubTokens is unavailable at run time.
 func TryCFStringTokenizerGetCurrentSubTokens(tokenizer CFStringTokenizerRef, ranges *CFRange, maxRangeLength CFIndex, derivedSubTokens CFMutableArrayRef) (CFIndex, error) {
-	if _cFStringTokenizerGetCurrentSubTokens == nil {
+	if _cFStringTokenizerGetCurrentSubTokensSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFStringTokenizerGetCurrentSubTokens", "10.5", _cFStringTokenizerGetCurrentSubTokensErr)
 	}
-	return _cFStringTokenizerGetCurrentSubTokens(tokenizer, ranges, maxRangeLength, derivedSubTokens), nil
+	_r1 := appleffi.Call4(_cFStringTokenizerGetCurrentSubTokensSymbol, uintptr(tokenizer), uintptr(unsafe.Pointer(ranges)), uintptr(maxRangeLength), uintptr(derivedSubTokens))
+	return CFIndex(_r1), nil
 }
 
 // CFStringTokenizerGetCurrentSubTokens retrieves the subtokens or derived subtokens contained in the compound token.
@@ -17057,16 +17306,17 @@ func CFStringTokenizerGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFStringTokenizerGoToTokenAtIndex func(tokenizer CFStringTokenizerRef, index CFIndex) CFStringTokenizerTokenType
+var _cFStringTokenizerGoToTokenAtIndexSymbol uintptr
 var _cFStringTokenizerGoToTokenAtIndexErr error
 
 // TryCFStringTokenizerGoToTokenAtIndex is like [CFStringTokenizerGoToTokenAtIndex] but returns an error
 // instead of panicking if CFStringTokenizerGoToTokenAtIndex is unavailable at run time.
 func TryCFStringTokenizerGoToTokenAtIndex(tokenizer CFStringTokenizerRef, index CFIndex) (CFStringTokenizerTokenType, error) {
-	if _cFStringTokenizerGoToTokenAtIndex == nil {
+	if _cFStringTokenizerGoToTokenAtIndexSymbol == 0 {
 		return *new(CFStringTokenizerTokenType), symbolCallError("CFStringTokenizerGoToTokenAtIndex", "10.5", _cFStringTokenizerGoToTokenAtIndexErr)
 	}
-	return _cFStringTokenizerGoToTokenAtIndex(tokenizer, index), nil
+	_r1 := appleffi.Call2(_cFStringTokenizerGoToTokenAtIndexSymbol, uintptr(tokenizer), uintptr(index))
+	return CFStringTokenizerTokenType(_r1), nil
 }
 
 // CFStringTokenizerGoToTokenAtIndex finds a token that includes the character at a given index, and set it as the current token.
@@ -17112,16 +17362,17 @@ func CFStringTokenizerSetString(tokenizer CFStringTokenizerRef, string_ CFString
 	}
 }
 
-var _cFStringTransform func(string_ CFMutableStringRef, range_ *CFRange, transform CFStringRef, reverse bool) bool
+var _cFStringTransformSymbol uintptr
 var _cFStringTransformErr error
 
 // TryCFStringTransform is like [CFStringTransform] but returns an error
 // instead of panicking if CFStringTransform is unavailable at run time.
 func TryCFStringTransform(string_ CFMutableStringRef, range_ *CFRange, transform CFStringRef, reverse bool) (bool, error) {
-	if _cFStringTransform == nil {
+	if _cFStringTransformSymbol == 0 {
 		return false, symbolCallError("CFStringTransform", "", _cFStringTransformErr)
 	}
-	return _cFStringTransform(string_, range_, transform, reverse), nil
+	_r1 := appleffi.Call4(_cFStringTransformSymbol, uintptr(string_), uintptr(unsafe.Pointer(range_)), uintptr(transform), ffiBoolToUintptr(reverse))
+	return byte(_r1) != 0, nil
 }
 
 // CFStringTransform perform in-place transliteration on a mutable string.
@@ -17138,16 +17389,16 @@ func CFStringTransform(string_ CFMutableStringRef, range_ *CFRange, transform CF
 	return result
 }
 
-var _cFStringTrim func(theString CFMutableStringRef, trimString CFStringRef)
+var _cFStringTrimSymbol uintptr
 var _cFStringTrimErr error
 
 // TryCFStringTrim is like [CFStringTrim] but returns an error
 // instead of panicking if CFStringTrim is unavailable at run time.
 func TryCFStringTrim(theString CFMutableStringRef, trimString CFStringRef) error {
-	if _cFStringTrim == nil {
+	if _cFStringTrimSymbol == 0 {
 		return symbolCallError("CFStringTrim", "", _cFStringTrimErr)
 	}
-	_cFStringTrim(theString, trimString)
+	appleffi.Call2(_cFStringTrimSymbol, uintptr(theString), uintptr(trimString))
 	return nil
 }
 
@@ -17163,16 +17414,16 @@ func CFStringTrim(theString CFMutableStringRef, trimString CFStringRef) {
 	}
 }
 
-var _cFStringTrimWhitespace func(theString CFMutableStringRef)
+var _cFStringTrimWhitespaceSymbol uintptr
 var _cFStringTrimWhitespaceErr error
 
 // TryCFStringTrimWhitespace is like [CFStringTrimWhitespace] but returns an error
 // instead of panicking if CFStringTrimWhitespace is unavailable at run time.
 func TryCFStringTrimWhitespace(theString CFMutableStringRef) error {
-	if _cFStringTrimWhitespace == nil {
+	if _cFStringTrimWhitespaceSymbol == 0 {
 		return symbolCallError("CFStringTrimWhitespace", "", _cFStringTrimWhitespaceErr)
 	}
-	_cFStringTrimWhitespace(theString)
+	appleffi.Call1(_cFStringTrimWhitespaceSymbol, uintptr(theString))
 	return nil
 }
 
@@ -17188,16 +17439,16 @@ func CFStringTrimWhitespace(theString CFMutableStringRef) {
 	}
 }
 
-var _cFStringUppercase func(theString CFMutableStringRef, locale CFLocaleRef)
+var _cFStringUppercaseSymbol uintptr
 var _cFStringUppercaseErr error
 
 // TryCFStringUppercase is like [CFStringUppercase] but returns an error
 // instead of panicking if CFStringUppercase is unavailable at run time.
 func TryCFStringUppercase(theString CFMutableStringRef, locale CFLocaleRef) error {
-	if _cFStringUppercase == nil {
+	if _cFStringUppercaseSymbol == 0 {
 		return symbolCallError("CFStringUppercase", "", _cFStringUppercaseErr)
 	}
-	_cFStringUppercase(theString, locale)
+	appleffi.Call2(_cFStringUppercaseSymbol, uintptr(theString), uintptr(locale))
 	return nil
 }
 
@@ -17744,16 +17995,16 @@ func CFTimeZoneSetDefault(tz CFTimeZoneRef) {
 	}
 }
 
-var _cFTreeAppendChild func(tree CFTreeRef, newChild CFTreeRef)
+var _cFTreeAppendChildSymbol uintptr
 var _cFTreeAppendChildErr error
 
 // TryCFTreeAppendChild is like [CFTreeAppendChild] but returns an error
 // instead of panicking if CFTreeAppendChild is unavailable at run time.
 func TryCFTreeAppendChild(tree CFTreeRef, newChild CFTreeRef) error {
-	if _cFTreeAppendChild == nil {
+	if _cFTreeAppendChildSymbol == 0 {
 		return symbolCallError("CFTreeAppendChild", "", _cFTreeAppendChildErr)
 	}
-	_cFTreeAppendChild(tree, newChild)
+	appleffi.Call2(_cFTreeAppendChildSymbol, uintptr(tree), uintptr(newChild))
 	return nil
 }
 
@@ -17794,16 +18045,17 @@ func CFTreeApplyFunctionToChildren(tree CFTreeRef, applier CFTreeApplierFunction
 	}
 }
 
-var _cFTreeCreate func(allocator CFAllocatorRef, context *CFTreeContext) CFTreeRef
+var _cFTreeCreateSymbol uintptr
 var _cFTreeCreateErr error
 
 // TryCFTreeCreate is like [CFTreeCreate] but returns an error
 // instead of panicking if CFTreeCreate is unavailable at run time.
 func TryCFTreeCreate(allocator CFAllocatorRef, context *CFTreeContext) (CFTreeRef, error) {
-	if _cFTreeCreate == nil {
+	if _cFTreeCreateSymbol == 0 {
 		return *new(CFTreeRef), symbolCallError("CFTreeCreate", "", _cFTreeCreateErr)
 	}
-	return _cFTreeCreate(allocator, context), nil
+	_r1 := appleffi.Call2(_cFTreeCreateSymbol, uintptr(allocator), uintptr(unsafe.Pointer(context)))
+	return CFTreeRef(_r1), nil
 }
 
 // CFTreeCreate creates a new CFTree object.
@@ -17820,16 +18072,17 @@ func CFTreeCreate(allocator CFAllocatorRef, context *CFTreeContext) CFTreeRef {
 	return result
 }
 
-var _cFTreeFindRoot func(tree CFTreeRef) CFTreeRef
+var _cFTreeFindRootSymbol uintptr
 var _cFTreeFindRootErr error
 
 // TryCFTreeFindRoot is like [CFTreeFindRoot] but returns an error
 // instead of panicking if CFTreeFindRoot is unavailable at run time.
 func TryCFTreeFindRoot(tree CFTreeRef) (CFTreeRef, error) {
-	if _cFTreeFindRoot == nil {
+	if _cFTreeFindRootSymbol == 0 {
 		return *new(CFTreeRef), symbolCallError("CFTreeFindRoot", "", _cFTreeFindRootErr)
 	}
-	return _cFTreeFindRoot(tree), nil
+	_r1 := appleffi.Call1(_cFTreeFindRootSymbol, uintptr(tree))
+	return CFTreeRef(_r1), nil
 }
 
 // CFTreeFindRoot returns the root tree of a given tree.
@@ -17846,16 +18099,17 @@ func CFTreeFindRoot(tree CFTreeRef) CFTreeRef {
 	return result
 }
 
-var _cFTreeGetChildAtIndex func(tree CFTreeRef, idx CFIndex) CFTreeRef
+var _cFTreeGetChildAtIndexSymbol uintptr
 var _cFTreeGetChildAtIndexErr error
 
 // TryCFTreeGetChildAtIndex is like [CFTreeGetChildAtIndex] but returns an error
 // instead of panicking if CFTreeGetChildAtIndex is unavailable at run time.
 func TryCFTreeGetChildAtIndex(tree CFTreeRef, idx CFIndex) (CFTreeRef, error) {
-	if _cFTreeGetChildAtIndex == nil {
+	if _cFTreeGetChildAtIndexSymbol == 0 {
 		return *new(CFTreeRef), symbolCallError("CFTreeGetChildAtIndex", "", _cFTreeGetChildAtIndexErr)
 	}
-	return _cFTreeGetChildAtIndex(tree, idx), nil
+	_r1 := appleffi.Call2(_cFTreeGetChildAtIndexSymbol, uintptr(tree), uintptr(idx))
+	return CFTreeRef(_r1), nil
 }
 
 // CFTreeGetChildAtIndex returns the child of a tree at the specified index.
@@ -17872,16 +18126,17 @@ func CFTreeGetChildAtIndex(tree CFTreeRef, idx CFIndex) CFTreeRef {
 	return result
 }
 
-var _cFTreeGetChildCount func(tree CFTreeRef) CFIndex
+var _cFTreeGetChildCountSymbol uintptr
 var _cFTreeGetChildCountErr error
 
 // TryCFTreeGetChildCount is like [CFTreeGetChildCount] but returns an error
 // instead of panicking if CFTreeGetChildCount is unavailable at run time.
 func TryCFTreeGetChildCount(tree CFTreeRef) (CFIndex, error) {
-	if _cFTreeGetChildCount == nil {
+	if _cFTreeGetChildCountSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFTreeGetChildCount", "", _cFTreeGetChildCountErr)
 	}
-	return _cFTreeGetChildCount(tree), nil
+	_r1 := appleffi.Call1(_cFTreeGetChildCountSymbol, uintptr(tree))
+	return CFIndex(_r1), nil
 }
 
 // CFTreeGetChildCount returns the number of children in a tree.
@@ -17898,16 +18153,16 @@ func CFTreeGetChildCount(tree CFTreeRef) CFIndex {
 	return result
 }
 
-var _cFTreeGetChildren func(tree CFTreeRef, children *CFTreeRef)
+var _cFTreeGetChildrenSymbol uintptr
 var _cFTreeGetChildrenErr error
 
 // TryCFTreeGetChildren is like [CFTreeGetChildren] but returns an error
 // instead of panicking if CFTreeGetChildren is unavailable at run time.
 func TryCFTreeGetChildren(tree CFTreeRef, children *CFTreeRef) error {
-	if _cFTreeGetChildren == nil {
+	if _cFTreeGetChildrenSymbol == 0 {
 		return symbolCallError("CFTreeGetChildren", "", _cFTreeGetChildrenErr)
 	}
-	_cFTreeGetChildren(tree, children)
+	appleffi.Call2(_cFTreeGetChildrenSymbol, uintptr(tree), uintptr(unsafe.Pointer(children)))
 	return nil
 }
 
@@ -17923,16 +18178,16 @@ func CFTreeGetChildren(tree CFTreeRef, children *CFTreeRef) {
 	}
 }
 
-var _cFTreeGetContext func(tree CFTreeRef, context *CFTreeContext)
+var _cFTreeGetContextSymbol uintptr
 var _cFTreeGetContextErr error
 
 // TryCFTreeGetContext is like [CFTreeGetContext] but returns an error
 // instead of panicking if CFTreeGetContext is unavailable at run time.
 func TryCFTreeGetContext(tree CFTreeRef, context *CFTreeContext) error {
-	if _cFTreeGetContext == nil {
+	if _cFTreeGetContextSymbol == 0 {
 		return symbolCallError("CFTreeGetContext", "", _cFTreeGetContextErr)
 	}
-	_cFTreeGetContext(tree, context)
+	appleffi.Call2(_cFTreeGetContextSymbol, uintptr(tree), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -17948,16 +18203,17 @@ func CFTreeGetContext(tree CFTreeRef, context *CFTreeContext) {
 	}
 }
 
-var _cFTreeGetFirstChild func(tree CFTreeRef) CFTreeRef
+var _cFTreeGetFirstChildSymbol uintptr
 var _cFTreeGetFirstChildErr error
 
 // TryCFTreeGetFirstChild is like [CFTreeGetFirstChild] but returns an error
 // instead of panicking if CFTreeGetFirstChild is unavailable at run time.
 func TryCFTreeGetFirstChild(tree CFTreeRef) (CFTreeRef, error) {
-	if _cFTreeGetFirstChild == nil {
+	if _cFTreeGetFirstChildSymbol == 0 {
 		return *new(CFTreeRef), symbolCallError("CFTreeGetFirstChild", "", _cFTreeGetFirstChildErr)
 	}
-	return _cFTreeGetFirstChild(tree), nil
+	_r1 := appleffi.Call1(_cFTreeGetFirstChildSymbol, uintptr(tree))
+	return CFTreeRef(_r1), nil
 }
 
 // CFTreeGetFirstChild returns the first child of a tree.
@@ -17974,16 +18230,17 @@ func CFTreeGetFirstChild(tree CFTreeRef) CFTreeRef {
 	return result
 }
 
-var _cFTreeGetNextSibling func(tree CFTreeRef) CFTreeRef
+var _cFTreeGetNextSiblingSymbol uintptr
 var _cFTreeGetNextSiblingErr error
 
 // TryCFTreeGetNextSibling is like [CFTreeGetNextSibling] but returns an error
 // instead of panicking if CFTreeGetNextSibling is unavailable at run time.
 func TryCFTreeGetNextSibling(tree CFTreeRef) (CFTreeRef, error) {
-	if _cFTreeGetNextSibling == nil {
+	if _cFTreeGetNextSiblingSymbol == 0 {
 		return *new(CFTreeRef), symbolCallError("CFTreeGetNextSibling", "", _cFTreeGetNextSiblingErr)
 	}
-	return _cFTreeGetNextSibling(tree), nil
+	_r1 := appleffi.Call1(_cFTreeGetNextSiblingSymbol, uintptr(tree))
+	return CFTreeRef(_r1), nil
 }
 
 // CFTreeGetNextSibling returns the next sibling, adjacent to a given tree, in the parent’s children list.
@@ -18000,16 +18257,17 @@ func CFTreeGetNextSibling(tree CFTreeRef) CFTreeRef {
 	return result
 }
 
-var _cFTreeGetParent func(tree CFTreeRef) CFTreeRef
+var _cFTreeGetParentSymbol uintptr
 var _cFTreeGetParentErr error
 
 // TryCFTreeGetParent is like [CFTreeGetParent] but returns an error
 // instead of panicking if CFTreeGetParent is unavailable at run time.
 func TryCFTreeGetParent(tree CFTreeRef) (CFTreeRef, error) {
-	if _cFTreeGetParent == nil {
+	if _cFTreeGetParentSymbol == 0 {
 		return *new(CFTreeRef), symbolCallError("CFTreeGetParent", "", _cFTreeGetParentErr)
 	}
-	return _cFTreeGetParent(tree), nil
+	_r1 := appleffi.Call1(_cFTreeGetParentSymbol, uintptr(tree))
+	return CFTreeRef(_r1), nil
 }
 
 // CFTreeGetParent returns the parent of a given tree.
@@ -18053,16 +18311,16 @@ func CFTreeGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFTreeInsertSibling func(tree CFTreeRef, newSibling CFTreeRef)
+var _cFTreeInsertSiblingSymbol uintptr
 var _cFTreeInsertSiblingErr error
 
 // TryCFTreeInsertSibling is like [CFTreeInsertSibling] but returns an error
 // instead of panicking if CFTreeInsertSibling is unavailable at run time.
 func TryCFTreeInsertSibling(tree CFTreeRef, newSibling CFTreeRef) error {
-	if _cFTreeInsertSibling == nil {
+	if _cFTreeInsertSiblingSymbol == 0 {
 		return symbolCallError("CFTreeInsertSibling", "", _cFTreeInsertSiblingErr)
 	}
-	_cFTreeInsertSibling(tree, newSibling)
+	appleffi.Call2(_cFTreeInsertSiblingSymbol, uintptr(tree), uintptr(newSibling))
 	return nil
 }
 
@@ -18078,16 +18336,16 @@ func CFTreeInsertSibling(tree CFTreeRef, newSibling CFTreeRef) {
 	}
 }
 
-var _cFTreePrependChild func(tree CFTreeRef, newChild CFTreeRef)
+var _cFTreePrependChildSymbol uintptr
 var _cFTreePrependChildErr error
 
 // TryCFTreePrependChild is like [CFTreePrependChild] but returns an error
 // instead of panicking if CFTreePrependChild is unavailable at run time.
 func TryCFTreePrependChild(tree CFTreeRef, newChild CFTreeRef) error {
-	if _cFTreePrependChild == nil {
+	if _cFTreePrependChildSymbol == 0 {
 		return symbolCallError("CFTreePrependChild", "", _cFTreePrependChildErr)
 	}
-	_cFTreePrependChild(tree, newChild)
+	appleffi.Call2(_cFTreePrependChildSymbol, uintptr(tree), uintptr(newChild))
 	return nil
 }
 
@@ -18103,16 +18361,16 @@ func CFTreePrependChild(tree CFTreeRef, newChild CFTreeRef) {
 	}
 }
 
-var _cFTreeRemove func(tree CFTreeRef)
+var _cFTreeRemoveSymbol uintptr
 var _cFTreeRemoveErr error
 
 // TryCFTreeRemove is like [CFTreeRemove] but returns an error
 // instead of panicking if CFTreeRemove is unavailable at run time.
 func TryCFTreeRemove(tree CFTreeRef) error {
-	if _cFTreeRemove == nil {
+	if _cFTreeRemoveSymbol == 0 {
 		return symbolCallError("CFTreeRemove", "", _cFTreeRemoveErr)
 	}
-	_cFTreeRemove(tree)
+	appleffi.Call1(_cFTreeRemoveSymbol, uintptr(tree))
 	return nil
 }
 
@@ -18128,16 +18386,16 @@ func CFTreeRemove(tree CFTreeRef) {
 	}
 }
 
-var _cFTreeRemoveAllChildren func(tree CFTreeRef)
+var _cFTreeRemoveAllChildrenSymbol uintptr
 var _cFTreeRemoveAllChildrenErr error
 
 // TryCFTreeRemoveAllChildren is like [CFTreeRemoveAllChildren] but returns an error
 // instead of panicking if CFTreeRemoveAllChildren is unavailable at run time.
 func TryCFTreeRemoveAllChildren(tree CFTreeRef) error {
-	if _cFTreeRemoveAllChildren == nil {
+	if _cFTreeRemoveAllChildrenSymbol == 0 {
 		return symbolCallError("CFTreeRemoveAllChildren", "", _cFTreeRemoveAllChildrenErr)
 	}
-	_cFTreeRemoveAllChildren(tree)
+	appleffi.Call1(_cFTreeRemoveAllChildrenSymbol, uintptr(tree))
 	return nil
 }
 
@@ -18153,16 +18411,16 @@ func CFTreeRemoveAllChildren(tree CFTreeRef) {
 	}
 }
 
-var _cFTreeSetContext func(tree CFTreeRef, context *CFTreeContext)
+var _cFTreeSetContextSymbol uintptr
 var _cFTreeSetContextErr error
 
 // TryCFTreeSetContext is like [CFTreeSetContext] but returns an error
 // instead of panicking if CFTreeSetContext is unavailable at run time.
 func TryCFTreeSetContext(tree CFTreeRef, context *CFTreeContext) error {
-	if _cFTreeSetContext == nil {
+	if _cFTreeSetContextSymbol == 0 {
 		return symbolCallError("CFTreeSetContext", "", _cFTreeSetContextErr)
 	}
-	_cFTreeSetContext(tree, context)
+	appleffi.Call2(_cFTreeSetContextSymbol, uintptr(tree), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -19030,6 +19288,35 @@ func CFURLCreateData(allocator CFAllocatorRef, url CFURLRef, encoding CFStringEn
 	return result
 }
 
+var _cFURLCreateDataAndPropertiesFromResourceSymbol uintptr
+var _cFURLCreateDataAndPropertiesFromResourceErr error
+
+// TryCFURLCreateDataAndPropertiesFromResource is like [CFURLCreateDataAndPropertiesFromResource] but returns an error
+// instead of panicking if CFURLCreateDataAndPropertiesFromResource is unavailable at run time.
+func TryCFURLCreateDataAndPropertiesFromResource(alloc CFAllocatorRef, url CFURLRef, resourceData *CFDataRef, properties *CFDictionaryRef, desiredProperties CFArrayRef, errorCode *int32) (bool, error) {
+	if _cFURLCreateDataAndPropertiesFromResourceSymbol == 0 {
+		return false, symbolCallError("CFURLCreateDataAndPropertiesFromResource", "10.0", _cFURLCreateDataAndPropertiesFromResourceErr)
+	}
+	_r1 := appleffi.Call6(_cFURLCreateDataAndPropertiesFromResourceSymbol, uintptr(alloc), uintptr(url), uintptr(unsafe.Pointer(resourceData)), uintptr(unsafe.Pointer(properties)), uintptr(desiredProperties), uintptr(unsafe.Pointer(errorCode)))
+	return byte(_r1) != 0, nil
+}
+
+// CFURLCreateDataAndPropertiesFromResource.
+//
+// It panics if CFURLCreateDataAndPropertiesFromResource is unavailable at run time;
+// use [TryCFURLCreateDataAndPropertiesFromResource] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.9.
+func CFURLCreateDataAndPropertiesFromResource(alloc CFAllocatorRef, url CFURLRef, resourceData *CFDataRef, properties *CFDictionaryRef, desiredProperties CFArrayRef, errorCode *int32) bool {
+	result, callErr := TryCFURLCreateDataAndPropertiesFromResource(alloc, url, resourceData, properties, desiredProperties, errorCode)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cFURLCreateFilePathURLSymbol uintptr
 var _cFURLCreateFilePathURLErr error
 
@@ -19088,6 +19375,35 @@ func CFURLCreateFileReferenceURL(allocator CFAllocatorRef, url CFURLRef, err *CF
 	return result
 }
 
+var _cFURLCreateFromFSRefSymbol uintptr
+var _cFURLCreateFromFSRefErr error
+
+// TryCFURLCreateFromFSRef is like [CFURLCreateFromFSRef] but returns an error
+// instead of panicking if CFURLCreateFromFSRef is unavailable at run time.
+func TryCFURLCreateFromFSRef(allocator CFAllocatorRef, fsRef uintptr) (CFURLRef, error) {
+	if _cFURLCreateFromFSRefSymbol == 0 {
+		return *new(CFURLRef), symbolCallError("CFURLCreateFromFSRef", "10.0", _cFURLCreateFromFSRefErr)
+	}
+	_r1 := appleffi.Call2(_cFURLCreateFromFSRefSymbol, uintptr(allocator), fsRef)
+	return CFURLRef(_r1), nil
+}
+
+// CFURLCreateFromFSRef.
+//
+// It panics if CFURLCreateFromFSRef is unavailable at run time;
+// use [TryCFURLCreateFromFSRef] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.9.
+func CFURLCreateFromFSRef(allocator CFAllocatorRef, fsRef uintptr) CFURLRef {
+	result, callErr := TryCFURLCreateFromFSRef(allocator, fsRef)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cFURLCreateFromFileSystemRepresentation func(allocator CFAllocatorRef, buffer *byte, bufLen CFIndex, isDirectory bool) CFURLRef
 var _cFURLCreateFromFileSystemRepresentationErr error
 
@@ -19134,6 +19450,34 @@ func TryCFURLCreateFromFileSystemRepresentationRelativeToBase(allocator CFAlloca
 // See: https://developer.apple.com/documentation/CoreFoundation/CFURLCreateFromFileSystemRepresentationRelativeToBase(_:_:_:_:_:)
 func CFURLCreateFromFileSystemRepresentationRelativeToBase(allocator CFAllocatorRef, buffer []byte, bufLen CFIndex, isDirectory bool, baseURL CFURLRef) CFURLRef {
 	result, callErr := TryCFURLCreateFromFileSystemRepresentationRelativeToBase(allocator, buffer, bufLen, isDirectory, baseURL)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cFURLCreatePropertyFromResource func(alloc CFAllocatorRef, url CFURLRef, property CFStringRef, errorCode *int32) CFTypeRef
+var _cFURLCreatePropertyFromResourceErr error
+
+// TryCFURLCreatePropertyFromResource is like [CFURLCreatePropertyFromResource] but returns an error
+// instead of panicking if CFURLCreatePropertyFromResource is unavailable at run time.
+func TryCFURLCreatePropertyFromResource(alloc CFAllocatorRef, url CFURLRef, property CFStringRef, errorCode *int32) (CFTypeRef, error) {
+	if _cFURLCreatePropertyFromResource == nil {
+		return *new(CFTypeRef), symbolCallError("CFURLCreatePropertyFromResource", "10.0", _cFURLCreatePropertyFromResourceErr)
+	}
+	return _cFURLCreatePropertyFromResource(alloc, url, property, errorCode), nil
+}
+
+// CFURLCreatePropertyFromResource.
+//
+// It panics if CFURLCreatePropertyFromResource is unavailable at run time;
+// use [TryCFURLCreatePropertyFromResource] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.9.
+func CFURLCreatePropertyFromResource(alloc CFAllocatorRef, url CFURLRef, property CFStringRef, errorCode *int32) CFTypeRef {
+	result, callErr := TryCFURLCreatePropertyFromResource(alloc, url, property, errorCode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -19393,6 +19737,35 @@ func CFURLCreateWithString(allocator CFAllocatorRef, URLString CFStringRef, base
 	return result
 }
 
+var _cFURLDestroyResourceSymbol uintptr
+var _cFURLDestroyResourceErr error
+
+// TryCFURLDestroyResource is like [CFURLDestroyResource] but returns an error
+// instead of panicking if CFURLDestroyResource is unavailable at run time.
+func TryCFURLDestroyResource(url CFURLRef, errorCode *int32) (bool, error) {
+	if _cFURLDestroyResourceSymbol == 0 {
+		return false, symbolCallError("CFURLDestroyResource", "10.0", _cFURLDestroyResourceErr)
+	}
+	_r1 := appleffi.Call2(_cFURLDestroyResourceSymbol, uintptr(url), uintptr(unsafe.Pointer(errorCode)))
+	return byte(_r1) != 0, nil
+}
+
+// CFURLDestroyResource.
+//
+// It panics if CFURLDestroyResource is unavailable at run time;
+// use [TryCFURLDestroyResource] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.9.
+func CFURLDestroyResource(url CFURLRef, errorCode *int32) bool {
+	result, callErr := TryCFURLDestroyResource(url, errorCode)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cFURLEnumeratorCreateForDirectoryURLSymbol uintptr
 var _cFURLEnumeratorCreateForDirectoryURLErr error
 
@@ -19503,6 +19876,35 @@ func TryCFURLEnumeratorGetNextURL(enumerator CFURLEnumeratorRef, url *CFURLRef, 
 // See: https://developer.apple.com/documentation/CoreFoundation/CFURLEnumeratorGetNextURL(_:_:_:)
 func CFURLEnumeratorGetNextURL(enumerator CFURLEnumeratorRef, url *CFURLRef, err *CFErrorRef) CFURLEnumeratorResult {
 	result, callErr := TryCFURLEnumeratorGetNextURL(enumerator, url, err)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cFURLEnumeratorGetSourceDidChangeSymbol uintptr
+var _cFURLEnumeratorGetSourceDidChangeErr error
+
+// TryCFURLEnumeratorGetSourceDidChange is like [CFURLEnumeratorGetSourceDidChange] but returns an error
+// instead of panicking if CFURLEnumeratorGetSourceDidChange is unavailable at run time.
+func TryCFURLEnumeratorGetSourceDidChange(enumerator CFURLEnumeratorRef) (bool, error) {
+	if _cFURLEnumeratorGetSourceDidChangeSymbol == 0 {
+		return false, symbolCallError("CFURLEnumeratorGetSourceDidChange", "10.6", _cFURLEnumeratorGetSourceDidChangeErr)
+	}
+	_r1 := appleffi.Call1(_cFURLEnumeratorGetSourceDidChangeSymbol, uintptr(enumerator))
+	return byte(_r1) != 0, nil
+}
+
+// CFURLEnumeratorGetSourceDidChange.
+//
+// It panics if CFURLEnumeratorGetSourceDidChange is unavailable at run time;
+// use [TryCFURLEnumeratorGetSourceDidChange] to get an error instead.
+//
+// Introduced in macOS 10.6.
+//
+// Deprecated: Deprecated since macOS 10.7.
+func CFURLEnumeratorGetSourceDidChange(enumerator CFURLEnumeratorRef) bool {
+	result, callErr := TryCFURLEnumeratorGetSourceDidChange(enumerator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -19638,6 +20040,35 @@ func TryCFURLGetBytes(url CFURLRef, buffer []byte, bufferLength CFIndex) (CFInde
 // See: https://developer.apple.com/documentation/CoreFoundation/CFURLGetBytes(_:_:_:)
 func CFURLGetBytes(url CFURLRef, buffer []byte, bufferLength CFIndex) CFIndex {
 	result, callErr := TryCFURLGetBytes(url, buffer, bufferLength)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cFURLGetFSRefSymbol uintptr
+var _cFURLGetFSRefErr error
+
+// TryCFURLGetFSRef is like [CFURLGetFSRef] but returns an error
+// instead of panicking if CFURLGetFSRef is unavailable at run time.
+func TryCFURLGetFSRef(url CFURLRef, fsRef uintptr) (bool, error) {
+	if _cFURLGetFSRefSymbol == 0 {
+		return false, symbolCallError("CFURLGetFSRef", "10.0", _cFURLGetFSRefErr)
+	}
+	_r1 := appleffi.Call2(_cFURLGetFSRefSymbol, uintptr(url), fsRef)
+	return byte(_r1) != 0, nil
+}
+
+// CFURLGetFSRef.
+//
+// It panics if CFURLGetFSRef is unavailable at run time;
+// use [TryCFURLGetFSRef] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.9.
+func CFURLGetFSRef(url CFURLRef, fsRef uintptr) bool {
+	result, callErr := TryCFURLGetFSRef(url, fsRef)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -20005,6 +20436,35 @@ func CFURLWriteBookmarkDataToFile(bookmarkRef CFDataRef, fileURL CFURLRef, optio
 	return result
 }
 
+var _cFURLWriteDataAndPropertiesToResourceSymbol uintptr
+var _cFURLWriteDataAndPropertiesToResourceErr error
+
+// TryCFURLWriteDataAndPropertiesToResource is like [CFURLWriteDataAndPropertiesToResource] but returns an error
+// instead of panicking if CFURLWriteDataAndPropertiesToResource is unavailable at run time.
+func TryCFURLWriteDataAndPropertiesToResource(url CFURLRef, dataToWrite CFDataRef, propertiesToWrite CFDictionaryRef, errorCode *int32) (bool, error) {
+	if _cFURLWriteDataAndPropertiesToResourceSymbol == 0 {
+		return false, symbolCallError("CFURLWriteDataAndPropertiesToResource", "10.0", _cFURLWriteDataAndPropertiesToResourceErr)
+	}
+	_r1 := appleffi.Call4(_cFURLWriteDataAndPropertiesToResourceSymbol, uintptr(url), uintptr(dataToWrite), uintptr(propertiesToWrite), uintptr(unsafe.Pointer(errorCode)))
+	return byte(_r1) != 0, nil
+}
+
+// CFURLWriteDataAndPropertiesToResource.
+//
+// It panics if CFURLWriteDataAndPropertiesToResource is unavailable at run time;
+// use [TryCFURLWriteDataAndPropertiesToResource] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: Deprecated since macOS 10.9.
+func CFURLWriteDataAndPropertiesToResource(url CFURLRef, dataToWrite CFDataRef, propertiesToWrite CFDictionaryRef, errorCode *int32) bool {
+	result, callErr := TryCFURLWriteDataAndPropertiesToResource(url, dataToWrite, propertiesToWrite, errorCode)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cFUUIDCreateSymbol uintptr
 var _cFUUIDCreateErr error
 
@@ -20255,16 +20715,17 @@ func CFUUIDGetUUIDBytes(uuid CFUUIDRef) CFUUIDBytes {
 	return result
 }
 
-var _cFUserNotificationCancel func(userNotification CFUserNotificationRef) int32
+var _cFUserNotificationCancelSymbol uintptr
 var _cFUserNotificationCancelErr error
 
 // TryCFUserNotificationCancel is like [CFUserNotificationCancel] but returns an error
 // instead of panicking if CFUserNotificationCancel is unavailable at run time.
 func TryCFUserNotificationCancel(userNotification CFUserNotificationRef) (int32, error) {
-	if _cFUserNotificationCancel == nil {
+	if _cFUserNotificationCancelSymbol == 0 {
 		return 0, symbolCallError("CFUserNotificationCancel", "10.0", _cFUserNotificationCancelErr)
 	}
-	return _cFUserNotificationCancel(userNotification), nil
+	_r1 := appleffi.Call1(_cFUserNotificationCancelSymbol, uintptr(userNotification))
+	return int32(_r1), nil
 }
 
 // CFUserNotificationCancel cancels a user notification dialog.
@@ -20283,16 +20744,28 @@ func CFUserNotificationCancel(userNotification CFUserNotificationRef) int32 {
 	return result
 }
 
-var _cFUserNotificationCreate func(allocator CFAllocatorRef, timeout CFTimeInterval, flags CFOptionFlags, err *int32, dictionary CFDictionaryRef) CFUserNotificationRef
+var _cFUserNotificationCreateSymbol uintptr
 var _cFUserNotificationCreateErr error
 
 // TryCFUserNotificationCreate is like [CFUserNotificationCreate] but returns an error
 // instead of panicking if CFUserNotificationCreate is unavailable at run time.
 func TryCFUserNotificationCreate(allocator CFAllocatorRef, timeout CFTimeInterval, flags CFOptionFlags, err *int32, dictionary CFDictionaryRef) (CFUserNotificationRef, error) {
-	if _cFUserNotificationCreate == nil {
+	if _cFUserNotificationCreateSymbol == 0 {
 		return *new(CFUserNotificationRef), symbolCallError("CFUserNotificationCreate", "10.0", _cFUserNotificationCreateErr)
 	}
-	return _cFUserNotificationCreate(allocator, timeout, flags, err, dictionary), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if err != nil {
+		_pinner.Pin(err)
+	}
+	_args[0] = uintptr(allocator)
+	_args[1] = uintptr(math.Float64bits(float64(timeout)))
+	_args[2] = uintptr(flags)
+	_args[3] = uintptr(unsafe.Pointer(err))
+	_args[4] = uintptr(dictionary)
+	_r1, _, _ := appleffi.Call(_cFUserNotificationCreateSymbol, 5, &_args, 0x2)
+	return CFUserNotificationRef(_r1), nil
 }
 
 // CFUserNotificationCreate creates a CFUserNotification object and displays its notification dialog on screen.
@@ -20423,16 +20896,17 @@ func CFUserNotificationDisplayNotice(timeout CFTimeInterval, flags CFOptionFlags
 	return result
 }
 
-var _cFUserNotificationGetResponseDictionary func(userNotification CFUserNotificationRef) CFDictionaryRef
+var _cFUserNotificationGetResponseDictionarySymbol uintptr
 var _cFUserNotificationGetResponseDictionaryErr error
 
 // TryCFUserNotificationGetResponseDictionary is like [CFUserNotificationGetResponseDictionary] but returns an error
 // instead of panicking if CFUserNotificationGetResponseDictionary is unavailable at run time.
 func TryCFUserNotificationGetResponseDictionary(userNotification CFUserNotificationRef) (CFDictionaryRef, error) {
-	if _cFUserNotificationGetResponseDictionary == nil {
+	if _cFUserNotificationGetResponseDictionarySymbol == 0 {
 		return *new(CFDictionaryRef), symbolCallError("CFUserNotificationGetResponseDictionary", "10.0", _cFUserNotificationGetResponseDictionaryErr)
 	}
-	return _cFUserNotificationGetResponseDictionary(userNotification), nil
+	_r1 := appleffi.Call1(_cFUserNotificationGetResponseDictionarySymbol, uintptr(userNotification))
+	return CFDictionaryRef(_r1), nil
 }
 
 // CFUserNotificationGetResponseDictionary returns the dictionary containing all the text field values from a dismissed notification dialog.
@@ -20451,16 +20925,17 @@ func CFUserNotificationGetResponseDictionary(userNotification CFUserNotification
 	return result
 }
 
-var _cFUserNotificationGetResponseValue func(userNotification CFUserNotificationRef, key CFStringRef, idx CFIndex) CFStringRef
+var _cFUserNotificationGetResponseValueSymbol uintptr
 var _cFUserNotificationGetResponseValueErr error
 
 // TryCFUserNotificationGetResponseValue is like [CFUserNotificationGetResponseValue] but returns an error
 // instead of panicking if CFUserNotificationGetResponseValue is unavailable at run time.
 func TryCFUserNotificationGetResponseValue(userNotification CFUserNotificationRef, key CFStringRef, idx CFIndex) (CFStringRef, error) {
-	if _cFUserNotificationGetResponseValue == nil {
+	if _cFUserNotificationGetResponseValueSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFUserNotificationGetResponseValue", "10.0", _cFUserNotificationGetResponseValueErr)
 	}
-	return _cFUserNotificationGetResponseValue(userNotification, key, idx), nil
+	_r1 := appleffi.Call3(_cFUserNotificationGetResponseValueSymbol, uintptr(userNotification), uintptr(key), uintptr(idx))
+	return CFStringRef(_r1), nil
 }
 
 // CFUserNotificationGetResponseValue extracts the values of the text fields from a dismissed notification dialog.
@@ -20508,16 +20983,26 @@ func CFUserNotificationGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFUserNotificationReceiveResponse func(userNotification CFUserNotificationRef, timeout CFTimeInterval, responseFlags *CFOptionFlags) int32
+var _cFUserNotificationReceiveResponseSymbol uintptr
 var _cFUserNotificationReceiveResponseErr error
 
 // TryCFUserNotificationReceiveResponse is like [CFUserNotificationReceiveResponse] but returns an error
 // instead of panicking if CFUserNotificationReceiveResponse is unavailable at run time.
 func TryCFUserNotificationReceiveResponse(userNotification CFUserNotificationRef, timeout CFTimeInterval, responseFlags *CFOptionFlags) (int32, error) {
-	if _cFUserNotificationReceiveResponse == nil {
+	if _cFUserNotificationReceiveResponseSymbol == 0 {
 		return 0, symbolCallError("CFUserNotificationReceiveResponse", "10.0", _cFUserNotificationReceiveResponseErr)
 	}
-	return _cFUserNotificationReceiveResponse(userNotification, timeout, responseFlags), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if responseFlags != nil {
+		_pinner.Pin(responseFlags)
+	}
+	_args[0] = uintptr(userNotification)
+	_args[1] = uintptr(math.Float64bits(float64(timeout)))
+	_args[2] = uintptr(unsafe.Pointer(responseFlags))
+	_r1, _, _ := appleffi.Call(_cFUserNotificationReceiveResponseSymbol, 3, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // CFUserNotificationReceiveResponse waits for the user to respond to a notification or for the notification to time out.
@@ -20536,16 +21021,22 @@ func CFUserNotificationReceiveResponse(userNotification CFUserNotificationRef, t
 	return result
 }
 
-var _cFUserNotificationUpdate func(userNotification CFUserNotificationRef, timeout CFTimeInterval, flags CFOptionFlags, dictionary CFDictionaryRef) int32
+var _cFUserNotificationUpdateSymbol uintptr
 var _cFUserNotificationUpdateErr error
 
 // TryCFUserNotificationUpdate is like [CFUserNotificationUpdate] but returns an error
 // instead of panicking if CFUserNotificationUpdate is unavailable at run time.
 func TryCFUserNotificationUpdate(userNotification CFUserNotificationRef, timeout CFTimeInterval, flags CFOptionFlags, dictionary CFDictionaryRef) (int32, error) {
-	if _cFUserNotificationUpdate == nil {
+	if _cFUserNotificationUpdateSymbol == 0 {
 		return 0, symbolCallError("CFUserNotificationUpdate", "10.0", _cFUserNotificationUpdateErr)
 	}
-	return _cFUserNotificationUpdate(userNotification, timeout, flags, dictionary), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(userNotification)
+	_args[1] = uintptr(math.Float64bits(float64(timeout)))
+	_args[2] = uintptr(flags)
+	_args[3] = uintptr(dictionary)
+	_r1, _, _ := appleffi.Call(_cFUserNotificationUpdateSymbol, 4, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // CFUserNotificationUpdate updates a displayed user notification dialog with new user interface information.
@@ -20564,16 +21055,17 @@ func CFUserNotificationUpdate(userNotification CFUserNotificationRef, timeout CF
 	return result
 }
 
-var _cFWriteStreamCanAcceptBytes func(stream CFWriteStreamRef) bool
+var _cFWriteStreamCanAcceptBytesSymbol uintptr
 var _cFWriteStreamCanAcceptBytesErr error
 
 // TryCFWriteStreamCanAcceptBytes is like [CFWriteStreamCanAcceptBytes] but returns an error
 // instead of panicking if CFWriteStreamCanAcceptBytes is unavailable at run time.
 func TryCFWriteStreamCanAcceptBytes(stream CFWriteStreamRef) (bool, error) {
-	if _cFWriteStreamCanAcceptBytes == nil {
+	if _cFWriteStreamCanAcceptBytesSymbol == 0 {
 		return false, symbolCallError("CFWriteStreamCanAcceptBytes", "", _cFWriteStreamCanAcceptBytesErr)
 	}
-	return _cFWriteStreamCanAcceptBytes(stream), nil
+	_r1 := appleffi.Call1(_cFWriteStreamCanAcceptBytesSymbol, uintptr(stream))
+	return byte(_r1) != 0, nil
 }
 
 // CFWriteStreamCanAcceptBytes returns whether a writable stream can accept new data without blocking.
@@ -20590,16 +21082,16 @@ func CFWriteStreamCanAcceptBytes(stream CFWriteStreamRef) bool {
 	return result
 }
 
-var _cFWriteStreamClose func(stream CFWriteStreamRef)
+var _cFWriteStreamCloseSymbol uintptr
 var _cFWriteStreamCloseErr error
 
 // TryCFWriteStreamClose is like [CFWriteStreamClose] but returns an error
 // instead of panicking if CFWriteStreamClose is unavailable at run time.
 func TryCFWriteStreamClose(stream CFWriteStreamRef) error {
-	if _cFWriteStreamClose == nil {
+	if _cFWriteStreamCloseSymbol == 0 {
 		return symbolCallError("CFWriteStreamClose", "", _cFWriteStreamCloseErr)
 	}
-	_cFWriteStreamClose(stream)
+	appleffi.Call1(_cFWriteStreamCloseSymbol, uintptr(stream))
 	return nil
 }
 
@@ -20643,16 +21135,17 @@ func CFWriteStreamCopyDispatchQueue(stream CFWriteStreamRef) dispatch.Queue {
 	return result
 }
 
-var _cFWriteStreamCopyError func(stream CFWriteStreamRef) CFErrorRef
+var _cFWriteStreamCopyErrorSymbol uintptr
 var _cFWriteStreamCopyErrorErr error
 
 // TryCFWriteStreamCopyError is like [CFWriteStreamCopyError] but returns an error
 // instead of panicking if CFWriteStreamCopyError is unavailable at run time.
 func TryCFWriteStreamCopyError(stream CFWriteStreamRef) (CFErrorRef, error) {
-	if _cFWriteStreamCopyError == nil {
+	if _cFWriteStreamCopyErrorSymbol == 0 {
 		return *new(CFErrorRef), symbolCallError("CFWriteStreamCopyError", "10.5", _cFWriteStreamCopyErrorErr)
 	}
-	return _cFWriteStreamCopyError(stream), nil
+	_r1 := appleffi.Call1(_cFWriteStreamCopyErrorSymbol, uintptr(stream))
+	return CFErrorRef(_r1), nil
 }
 
 // CFWriteStreamCopyError returns the error associated with a stream.
@@ -20697,16 +21190,17 @@ func CFWriteStreamCopyProperty(stream CFWriteStreamRef, propertyName CFStreamPro
 	return result
 }
 
-var _cFWriteStreamCreateWithAllocatedBuffers func(alloc CFAllocatorRef, bufferAllocator CFAllocatorRef) CFWriteStreamRef
+var _cFWriteStreamCreateWithAllocatedBuffersSymbol uintptr
 var _cFWriteStreamCreateWithAllocatedBuffersErr error
 
 // TryCFWriteStreamCreateWithAllocatedBuffers is like [CFWriteStreamCreateWithAllocatedBuffers] but returns an error
 // instead of panicking if CFWriteStreamCreateWithAllocatedBuffers is unavailable at run time.
 func TryCFWriteStreamCreateWithAllocatedBuffers(alloc CFAllocatorRef, bufferAllocator CFAllocatorRef) (CFWriteStreamRef, error) {
-	if _cFWriteStreamCreateWithAllocatedBuffers == nil {
+	if _cFWriteStreamCreateWithAllocatedBuffersSymbol == 0 {
 		return *new(CFWriteStreamRef), symbolCallError("CFWriteStreamCreateWithAllocatedBuffers", "", _cFWriteStreamCreateWithAllocatedBuffersErr)
 	}
-	return _cFWriteStreamCreateWithAllocatedBuffers(alloc, bufferAllocator), nil
+	_r1 := appleffi.Call2(_cFWriteStreamCreateWithAllocatedBuffersSymbol, uintptr(alloc), uintptr(bufferAllocator))
+	return CFWriteStreamRef(_r1), nil
 }
 
 // CFWriteStreamCreateWithAllocatedBuffers creates a writable stream for a growable block of memory.
@@ -20723,16 +21217,17 @@ func CFWriteStreamCreateWithAllocatedBuffers(alloc CFAllocatorRef, bufferAllocat
 	return result
 }
 
-var _cFWriteStreamCreateWithBuffer func(alloc CFAllocatorRef, buffer *byte, bufferCapacity CFIndex) CFWriteStreamRef
+var _cFWriteStreamCreateWithBufferSymbol uintptr
 var _cFWriteStreamCreateWithBufferErr error
 
 // TryCFWriteStreamCreateWithBuffer is like [CFWriteStreamCreateWithBuffer] but returns an error
 // instead of panicking if CFWriteStreamCreateWithBuffer is unavailable at run time.
-func TryCFWriteStreamCreateWithBuffer(alloc CFAllocatorRef, buffer []byte, bufferCapacity CFIndex) (CFWriteStreamRef, error) {
-	if _cFWriteStreamCreateWithBuffer == nil {
+func TryCFWriteStreamCreateWithBuffer(alloc CFAllocatorRef, buffer *uint8, bufferCapacity CFIndex) (CFWriteStreamRef, error) {
+	if _cFWriteStreamCreateWithBufferSymbol == 0 {
 		return *new(CFWriteStreamRef), symbolCallError("CFWriteStreamCreateWithBuffer", "", _cFWriteStreamCreateWithBufferErr)
 	}
-	return _cFWriteStreamCreateWithBuffer(alloc, unsafe.SliceData(buffer), bufferCapacity), nil
+	_r1 := appleffi.Call3(_cFWriteStreamCreateWithBufferSymbol, uintptr(alloc), uintptr(unsafe.Pointer(buffer)), uintptr(bufferCapacity))
+	return CFWriteStreamRef(_r1), nil
 }
 
 // CFWriteStreamCreateWithBuffer creates a writable stream for a fixed-size block of memory.
@@ -20741,7 +21236,7 @@ func TryCFWriteStreamCreateWithBuffer(alloc CFAllocatorRef, buffer []byte, buffe
 // use [TryCFWriteStreamCreateWithBuffer] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFWriteStreamCreateWithBuffer(_:_:_:)
-func CFWriteStreamCreateWithBuffer(alloc CFAllocatorRef, buffer []byte, bufferCapacity CFIndex) CFWriteStreamRef {
+func CFWriteStreamCreateWithBuffer(alloc CFAllocatorRef, buffer *uint8, bufferCapacity CFIndex) CFWriteStreamRef {
 	result, callErr := TryCFWriteStreamCreateWithBuffer(alloc, buffer, bufferCapacity)
 	if callErr != nil {
 		panic(callErr)
@@ -20749,16 +21244,17 @@ func CFWriteStreamCreateWithBuffer(alloc CFAllocatorRef, buffer []byte, bufferCa
 	return result
 }
 
-var _cFWriteStreamCreateWithFile func(alloc CFAllocatorRef, fileURL CFURLRef) CFWriteStreamRef
+var _cFWriteStreamCreateWithFileSymbol uintptr
 var _cFWriteStreamCreateWithFileErr error
 
 // TryCFWriteStreamCreateWithFile is like [CFWriteStreamCreateWithFile] but returns an error
 // instead of panicking if CFWriteStreamCreateWithFile is unavailable at run time.
 func TryCFWriteStreamCreateWithFile(alloc CFAllocatorRef, fileURL CFURLRef) (CFWriteStreamRef, error) {
-	if _cFWriteStreamCreateWithFile == nil {
+	if _cFWriteStreamCreateWithFileSymbol == 0 {
 		return *new(CFWriteStreamRef), symbolCallError("CFWriteStreamCreateWithFile", "", _cFWriteStreamCreateWithFileErr)
 	}
-	return _cFWriteStreamCreateWithFile(alloc, fileURL), nil
+	_r1 := appleffi.Call2(_cFWriteStreamCreateWithFileSymbol, uintptr(alloc), uintptr(fileURL))
+	return CFWriteStreamRef(_r1), nil
 }
 
 // CFWriteStreamCreateWithFile creates a writable stream for a file.
@@ -20792,8 +21288,6 @@ func TryCFWriteStreamGetError(stream CFWriteStreamRef) (CFStreamError, error) {
 // It panics if CFWriteStreamGetError is unavailable at run time;
 // use [TryCFWriteStreamGetError] to get an error instead.
 //
-// Deprecated: Use [CFWriteStreamCopyError(_:)](<https://developer.apple.com/documentation/CoreFoundation/CFWriteStreamCopyError(_:)>) instead.
-//
 // See: https://developer.apple.com/documentation/CoreFoundation/CFWriteStreamGetError(_:)
 func CFWriteStreamGetError(stream CFWriteStreamRef) CFStreamError {
 	result, callErr := TryCFWriteStreamGetError(stream)
@@ -20803,16 +21297,17 @@ func CFWriteStreamGetError(stream CFWriteStreamRef) CFStreamError {
 	return result
 }
 
-var _cFWriteStreamGetStatus func(stream CFWriteStreamRef) CFStreamStatus
+var _cFWriteStreamGetStatusSymbol uintptr
 var _cFWriteStreamGetStatusErr error
 
 // TryCFWriteStreamGetStatus is like [CFWriteStreamGetStatus] but returns an error
 // instead of panicking if CFWriteStreamGetStatus is unavailable at run time.
 func TryCFWriteStreamGetStatus(stream CFWriteStreamRef) (CFStreamStatus, error) {
-	if _cFWriteStreamGetStatus == nil {
+	if _cFWriteStreamGetStatusSymbol == 0 {
 		return *new(CFStreamStatus), symbolCallError("CFWriteStreamGetStatus", "", _cFWriteStreamGetStatusErr)
 	}
-	return _cFWriteStreamGetStatus(stream), nil
+	_r1 := appleffi.Call1(_cFWriteStreamGetStatusSymbol, uintptr(stream))
+	return CFStreamStatus(_r1), nil
 }
 
 // CFWriteStreamGetStatus returns the current state of a stream.
@@ -20856,16 +21351,17 @@ func CFWriteStreamGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFWriteStreamOpen func(stream CFWriteStreamRef) bool
+var _cFWriteStreamOpenSymbol uintptr
 var _cFWriteStreamOpenErr error
 
 // TryCFWriteStreamOpen is like [CFWriteStreamOpen] but returns an error
 // instead of panicking if CFWriteStreamOpen is unavailable at run time.
 func TryCFWriteStreamOpen(stream CFWriteStreamRef) (bool, error) {
-	if _cFWriteStreamOpen == nil {
+	if _cFWriteStreamOpenSymbol == 0 {
 		return false, symbolCallError("CFWriteStreamOpen", "", _cFWriteStreamOpenErr)
 	}
-	return _cFWriteStreamOpen(stream), nil
+	_r1 := appleffi.Call1(_cFWriteStreamOpenSymbol, uintptr(stream))
+	return byte(_r1) != 0, nil
 }
 
 // CFWriteStreamOpen opens a stream for writing.
@@ -21011,16 +21507,17 @@ func CFWriteStreamUnscheduleFromRunLoop(stream CFWriteStreamRef, runLoop CFRunLo
 	}
 }
 
-var _cFWriteStreamWrite func(stream CFWriteStreamRef, buffer *byte, bufferLength CFIndex) CFIndex
+var _cFWriteStreamWriteSymbol uintptr
 var _cFWriteStreamWriteErr error
 
 // TryCFWriteStreamWrite is like [CFWriteStreamWrite] but returns an error
 // instead of panicking if CFWriteStreamWrite is unavailable at run time.
-func TryCFWriteStreamWrite(stream CFWriteStreamRef, buffer []byte, bufferLength CFIndex) (CFIndex, error) {
-	if _cFWriteStreamWrite == nil {
+func TryCFWriteStreamWrite(stream CFWriteStreamRef, buffer *uint8, bufferLength CFIndex) (CFIndex, error) {
+	if _cFWriteStreamWriteSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFWriteStreamWrite", "", _cFWriteStreamWriteErr)
 	}
-	return _cFWriteStreamWrite(stream, unsafe.SliceData(buffer), bufferLength), nil
+	_r1 := appleffi.Call3(_cFWriteStreamWriteSymbol, uintptr(stream), uintptr(unsafe.Pointer(buffer)), uintptr(bufferLength))
+	return CFIndex(_r1), nil
 }
 
 // CFWriteStreamWrite writes data to a writable stream.
@@ -21029,7 +21526,7 @@ func TryCFWriteStreamWrite(stream CFWriteStreamRef, buffer []byte, bufferLength 
 // use [TryCFWriteStreamWrite] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFWriteStreamWrite(_:_:_:)
-func CFWriteStreamWrite(stream CFWriteStreamRef, buffer []byte, bufferLength CFIndex) CFIndex {
+func CFWriteStreamWrite(stream CFWriteStreamRef, buffer *uint8, bufferLength CFIndex) CFIndex {
 	result, callErr := TryCFWriteStreamWrite(stream, buffer, bufferLength)
 	if callErr != nil {
 		panic(callErr)
@@ -21308,16 +21805,16 @@ func CFXMLNodeGetVersion(node unsafe.Pointer) CFIndex {
 	return result
 }
 
-var _cFXMLParserAbort func(parser CFXMLParserRef, errorCode CFXMLParserStatusCode, errorDescription CFStringRef)
+var _cFXMLParserAbortSymbol uintptr
 var _cFXMLParserAbortErr error
 
 // TryCFXMLParserAbort is like [CFXMLParserAbort] but returns an error
 // instead of panicking if CFXMLParserAbort is unavailable at run time.
 func TryCFXMLParserAbort(parser CFXMLParserRef, errorCode CFXMLParserStatusCode, errorDescription CFStringRef) error {
-	if _cFXMLParserAbort == nil {
+	if _cFXMLParserAbortSymbol == 0 {
 		return symbolCallError("CFXMLParserAbort", "10.0", _cFXMLParserAbortErr)
 	}
-	_cFXMLParserAbort(parser, errorCode, errorDescription)
+	appleffi.Call3(_cFXMLParserAbortSymbol, uintptr(parser), uintptr(errorCode), uintptr(errorDescription))
 	return nil
 }
 
@@ -21337,16 +21834,17 @@ func CFXMLParserAbort(parser CFXMLParserRef, errorCode CFXMLParserStatusCode, er
 	}
 }
 
-var _cFXMLParserCopyErrorDescription func(parser CFXMLParserRef) CFStringRef
+var _cFXMLParserCopyErrorDescriptionSymbol uintptr
 var _cFXMLParserCopyErrorDescriptionErr error
 
 // TryCFXMLParserCopyErrorDescription is like [CFXMLParserCopyErrorDescription] but returns an error
 // instead of panicking if CFXMLParserCopyErrorDescription is unavailable at run time.
 func TryCFXMLParserCopyErrorDescription(parser CFXMLParserRef) (CFStringRef, error) {
-	if _cFXMLParserCopyErrorDescription == nil {
+	if _cFXMLParserCopyErrorDescriptionSymbol == 0 {
 		return *new(CFStringRef), symbolCallError("CFXMLParserCopyErrorDescription", "10.0", _cFXMLParserCopyErrorDescriptionErr)
 	}
-	return _cFXMLParserCopyErrorDescription(parser), nil
+	_r1 := appleffi.Call1(_cFXMLParserCopyErrorDescriptionSymbol, uintptr(parser))
+	return CFStringRef(_r1), nil
 }
 
 // CFXMLParserCopyErrorDescription returns the user-readable description of the current error condition.
@@ -21367,16 +21865,17 @@ func CFXMLParserCopyErrorDescription(parser CFXMLParserRef) CFStringRef {
 	return result
 }
 
-var _cFXMLParserCreate func(allocator CFAllocatorRef, xmlData CFDataRef, dataSource CFURLRef, parseOptions CFOptionFlags, versionOfNodes CFIndex, callBacks *CFXMLParserCallBacks, context *CFXMLParserContext) CFXMLParserRef
+var _cFXMLParserCreateSymbol uintptr
 var _cFXMLParserCreateErr error
 
 // TryCFXMLParserCreate is like [CFXMLParserCreate] but returns an error
 // instead of panicking if CFXMLParserCreate is unavailable at run time.
 func TryCFXMLParserCreate(allocator CFAllocatorRef, xmlData CFDataRef, dataSource CFURLRef, parseOptions CFOptionFlags, versionOfNodes CFIndex, callBacks *CFXMLParserCallBacks, context *CFXMLParserContext) (CFXMLParserRef, error) {
-	if _cFXMLParserCreate == nil {
+	if _cFXMLParserCreateSymbol == 0 {
 		return *new(CFXMLParserRef), symbolCallError("CFXMLParserCreate", "10.0", _cFXMLParserCreateErr)
 	}
-	return _cFXMLParserCreate(allocator, xmlData, dataSource, parseOptions, versionOfNodes, callBacks, context), nil
+	_r1 := appleffi.Call7(_cFXMLParserCreateSymbol, uintptr(allocator), uintptr(xmlData), uintptr(dataSource), uintptr(parseOptions), uintptr(versionOfNodes), uintptr(unsafe.Pointer(callBacks)), uintptr(unsafe.Pointer(context)))
+	return CFXMLParserRef(_r1), nil
 }
 
 // CFXMLParserCreate creates a new XML parser for the specified XML data.
@@ -21397,16 +21896,17 @@ func CFXMLParserCreate(allocator CFAllocatorRef, xmlData CFDataRef, dataSource C
 	return result
 }
 
-var _cFXMLParserCreateWithDataFromURL func(allocator CFAllocatorRef, dataSource CFURLRef, parseOptions CFOptionFlags, versionOfNodes CFIndex, callBacks *CFXMLParserCallBacks, context *CFXMLParserContext) CFXMLParserRef
+var _cFXMLParserCreateWithDataFromURLSymbol uintptr
 var _cFXMLParserCreateWithDataFromURLErr error
 
 // TryCFXMLParserCreateWithDataFromURL is like [CFXMLParserCreateWithDataFromURL] but returns an error
 // instead of panicking if CFXMLParserCreateWithDataFromURL is unavailable at run time.
 func TryCFXMLParserCreateWithDataFromURL(allocator CFAllocatorRef, dataSource CFURLRef, parseOptions CFOptionFlags, versionOfNodes CFIndex, callBacks *CFXMLParserCallBacks, context *CFXMLParserContext) (CFXMLParserRef, error) {
-	if _cFXMLParserCreateWithDataFromURL == nil {
+	if _cFXMLParserCreateWithDataFromURLSymbol == 0 {
 		return *new(CFXMLParserRef), symbolCallError("CFXMLParserCreateWithDataFromURL", "10.0", _cFXMLParserCreateWithDataFromURLErr)
 	}
-	return _cFXMLParserCreateWithDataFromURL(allocator, dataSource, parseOptions, versionOfNodes, callBacks, context), nil
+	_r1 := appleffi.Call6(_cFXMLParserCreateWithDataFromURLSymbol, uintptr(allocator), uintptr(dataSource), uintptr(parseOptions), uintptr(versionOfNodes), uintptr(unsafe.Pointer(callBacks)), uintptr(unsafe.Pointer(context)))
+	return CFXMLParserRef(_r1), nil
 }
 
 // CFXMLParserCreateWithDataFromURL creates a new XML parser for the specified XML data at the specified URL.
@@ -21427,16 +21927,16 @@ func CFXMLParserCreateWithDataFromURL(allocator CFAllocatorRef, dataSource CFURL
 	return result
 }
 
-var _cFXMLParserGetCallBacks func(parser CFXMLParserRef, callBacks *CFXMLParserCallBacks)
+var _cFXMLParserGetCallBacksSymbol uintptr
 var _cFXMLParserGetCallBacksErr error
 
 // TryCFXMLParserGetCallBacks is like [CFXMLParserGetCallBacks] but returns an error
 // instead of panicking if CFXMLParserGetCallBacks is unavailable at run time.
 func TryCFXMLParserGetCallBacks(parser CFXMLParserRef, callBacks *CFXMLParserCallBacks) error {
-	if _cFXMLParserGetCallBacks == nil {
+	if _cFXMLParserGetCallBacksSymbol == 0 {
 		return symbolCallError("CFXMLParserGetCallBacks", "10.0", _cFXMLParserGetCallBacksErr)
 	}
-	_cFXMLParserGetCallBacks(parser, callBacks)
+	appleffi.Call2(_cFXMLParserGetCallBacksSymbol, uintptr(parser), uintptr(unsafe.Pointer(callBacks)))
 	return nil
 }
 
@@ -21456,16 +21956,16 @@ func CFXMLParserGetCallBacks(parser CFXMLParserRef, callBacks *CFXMLParserCallBa
 	}
 }
 
-var _cFXMLParserGetContext func(parser CFXMLParserRef, context *CFXMLParserContext)
+var _cFXMLParserGetContextSymbol uintptr
 var _cFXMLParserGetContextErr error
 
 // TryCFXMLParserGetContext is like [CFXMLParserGetContext] but returns an error
 // instead of panicking if CFXMLParserGetContext is unavailable at run time.
 func TryCFXMLParserGetContext(parser CFXMLParserRef, context *CFXMLParserContext) error {
-	if _cFXMLParserGetContext == nil {
+	if _cFXMLParserGetContextSymbol == 0 {
 		return symbolCallError("CFXMLParserGetContext", "10.0", _cFXMLParserGetContextErr)
 	}
-	_cFXMLParserGetContext(parser, context)
+	appleffi.Call2(_cFXMLParserGetContextSymbol, uintptr(parser), uintptr(unsafe.Pointer(context)))
 	return nil
 }
 
@@ -21485,16 +21985,17 @@ func CFXMLParserGetContext(parser CFXMLParserRef, context *CFXMLParserContext) {
 	}
 }
 
-var _cFXMLParserGetDocument func(parser CFXMLParserRef) unsafe.Pointer
+var _cFXMLParserGetDocumentSymbol uintptr
 var _cFXMLParserGetDocumentErr error
 
 // TryCFXMLParserGetDocument is like [CFXMLParserGetDocument] but returns an error
 // instead of panicking if CFXMLParserGetDocument is unavailable at run time.
 func TryCFXMLParserGetDocument(parser CFXMLParserRef) (unsafe.Pointer, error) {
-	if _cFXMLParserGetDocument == nil {
+	if _cFXMLParserGetDocumentSymbol == 0 {
 		return nil, symbolCallError("CFXMLParserGetDocument", "10.0", _cFXMLParserGetDocumentErr)
 	}
-	return _cFXMLParserGetDocument(parser), nil
+	_r1 := appleffi.Call1(_cFXMLParserGetDocumentSymbol, uintptr(parser))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // CFXMLParserGetDocument returns the top-most object returned by the create XML structure callback.
@@ -21515,16 +22016,17 @@ func CFXMLParserGetDocument(parser CFXMLParserRef) unsafe.Pointer {
 	return result
 }
 
-var _cFXMLParserGetLineNumber func(parser CFXMLParserRef) CFIndex
+var _cFXMLParserGetLineNumberSymbol uintptr
 var _cFXMLParserGetLineNumberErr error
 
 // TryCFXMLParserGetLineNumber is like [CFXMLParserGetLineNumber] but returns an error
 // instead of panicking if CFXMLParserGetLineNumber is unavailable at run time.
 func TryCFXMLParserGetLineNumber(parser CFXMLParserRef) (CFIndex, error) {
-	if _cFXMLParserGetLineNumber == nil {
+	if _cFXMLParserGetLineNumberSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFXMLParserGetLineNumber", "10.0", _cFXMLParserGetLineNumberErr)
 	}
-	return _cFXMLParserGetLineNumber(parser), nil
+	_r1 := appleffi.Call1(_cFXMLParserGetLineNumberSymbol, uintptr(parser))
+	return CFIndex(_r1), nil
 }
 
 // CFXMLParserGetLineNumber returns the line number of the current parse location.
@@ -21545,16 +22047,17 @@ func CFXMLParserGetLineNumber(parser CFXMLParserRef) CFIndex {
 	return result
 }
 
-var _cFXMLParserGetLocation func(parser CFXMLParserRef) CFIndex
+var _cFXMLParserGetLocationSymbol uintptr
 var _cFXMLParserGetLocationErr error
 
 // TryCFXMLParserGetLocation is like [CFXMLParserGetLocation] but returns an error
 // instead of panicking if CFXMLParserGetLocation is unavailable at run time.
 func TryCFXMLParserGetLocation(parser CFXMLParserRef) (CFIndex, error) {
-	if _cFXMLParserGetLocation == nil {
+	if _cFXMLParserGetLocationSymbol == 0 {
 		return *new(CFIndex), symbolCallError("CFXMLParserGetLocation", "10.0", _cFXMLParserGetLocationErr)
 	}
-	return _cFXMLParserGetLocation(parser), nil
+	_r1 := appleffi.Call1(_cFXMLParserGetLocationSymbol, uintptr(parser))
+	return CFIndex(_r1), nil
 }
 
 // CFXMLParserGetLocation returns the character index of the current parse location.
@@ -21575,16 +22078,17 @@ func CFXMLParserGetLocation(parser CFXMLParserRef) CFIndex {
 	return result
 }
 
-var _cFXMLParserGetSourceURL func(parser CFXMLParserRef) CFURLRef
+var _cFXMLParserGetSourceURLSymbol uintptr
 var _cFXMLParserGetSourceURLErr error
 
 // TryCFXMLParserGetSourceURL is like [CFXMLParserGetSourceURL] but returns an error
 // instead of panicking if CFXMLParserGetSourceURL is unavailable at run time.
 func TryCFXMLParserGetSourceURL(parser CFXMLParserRef) (CFURLRef, error) {
-	if _cFXMLParserGetSourceURL == nil {
+	if _cFXMLParserGetSourceURLSymbol == 0 {
 		return *new(CFURLRef), symbolCallError("CFXMLParserGetSourceURL", "10.0", _cFXMLParserGetSourceURLErr)
 	}
-	return _cFXMLParserGetSourceURL(parser), nil
+	_r1 := appleffi.Call1(_cFXMLParserGetSourceURLSymbol, uintptr(parser))
+	return CFURLRef(_r1), nil
 }
 
 // CFXMLParserGetSourceURL returns the URL for the XML data being parsed.
@@ -21605,16 +22109,17 @@ func CFXMLParserGetSourceURL(parser CFXMLParserRef) CFURLRef {
 	return result
 }
 
-var _cFXMLParserGetStatusCode func(parser CFXMLParserRef) CFXMLParserStatusCode
+var _cFXMLParserGetStatusCodeSymbol uintptr
 var _cFXMLParserGetStatusCodeErr error
 
 // TryCFXMLParserGetStatusCode is like [CFXMLParserGetStatusCode] but returns an error
 // instead of panicking if CFXMLParserGetStatusCode is unavailable at run time.
 func TryCFXMLParserGetStatusCode(parser CFXMLParserRef) (CFXMLParserStatusCode, error) {
-	if _cFXMLParserGetStatusCode == nil {
+	if _cFXMLParserGetStatusCodeSymbol == 0 {
 		return *new(CFXMLParserStatusCode), symbolCallError("CFXMLParserGetStatusCode", "10.0", _cFXMLParserGetStatusCodeErr)
 	}
-	return _cFXMLParserGetStatusCode(parser), nil
+	_r1 := appleffi.Call1(_cFXMLParserGetStatusCodeSymbol, uintptr(parser))
+	return CFXMLParserStatusCode(_r1), nil
 }
 
 // CFXMLParserGetStatusCode returns a numeric code indicating the current status of the parser.
@@ -21666,16 +22171,17 @@ func CFXMLParserGetTypeID() CFTypeID {
 	return result
 }
 
-var _cFXMLParserParse func(parser CFXMLParserRef) bool
+var _cFXMLParserParseSymbol uintptr
 var _cFXMLParserParseErr error
 
 // TryCFXMLParserParse is like [CFXMLParserParse] but returns an error
 // instead of panicking if CFXMLParserParse is unavailable at run time.
 func TryCFXMLParserParse(parser CFXMLParserRef) (bool, error) {
-	if _cFXMLParserParse == nil {
+	if _cFXMLParserParseSymbol == 0 {
 		return false, symbolCallError("CFXMLParserParse", "10.0", _cFXMLParserParseErr)
 	}
-	return _cFXMLParserParse(parser), nil
+	_r1 := appleffi.Call1(_cFXMLParserParseSymbol, uintptr(parser))
+	return byte(_r1) != 0, nil
 }
 
 // CFXMLParserParse begins a parse of the XML data that was associated with the parser when it was created.
@@ -21897,7 +22403,6 @@ func init() {
 	registerSymbol(&_cFAllocatorAllocateBytesSymbol, &_cFAllocatorAllocateBytesErr, frameworkHandle, "CFAllocatorAllocateBytes", "15.0")
 	registerSymbol(&_cFAllocatorAllocateTypedSymbol, &_cFAllocatorAllocateTypedErr, frameworkHandle, "CFAllocatorAllocateTyped", "15.0")
 	registerSymbol(&_cFAllocatorCreateSymbol, &_cFAllocatorCreateErr, frameworkHandle, "CFAllocatorCreate", "")
-	registerSymbol(&_cFAllocatorCreateWithZoneSymbol, &_cFAllocatorCreateWithZoneErr, frameworkHandle, "CFAllocatorCreateWithZone", "")
 	registerSymbol(&_cFAllocatorDeallocateSymbol, &_cFAllocatorDeallocateErr, frameworkHandle, "CFAllocatorDeallocate", "")
 	registerSymbol(&_cFAllocatorGetContextSymbol, &_cFAllocatorGetContextErr, frameworkHandle, "CFAllocatorGetContext", "")
 	registerSymbol(&_cFAllocatorGetDefaultSymbol, &_cFAllocatorGetDefaultErr, frameworkHandle, "CFAllocatorGetDefault", "")
@@ -21908,15 +22413,15 @@ func init() {
 	registerSymbol(&_cFAllocatorReallocateTypedSymbol, &_cFAllocatorReallocateTypedErr, frameworkHandle, "CFAllocatorReallocateTyped", "15.0")
 	registerSymbol(&_cFAllocatorSetDefaultSymbol, &_cFAllocatorSetDefaultErr, frameworkHandle, "CFAllocatorSetDefault", "")
 	registerFunc(&_cFArrayAppendArray, &_cFArrayAppendArrayErr, frameworkHandle, "CFArrayAppendArray", "")
-	registerFunc(&_cFArrayAppendValue, &_cFArrayAppendValueErr, frameworkHandle, "CFArrayAppendValue", "")
+	registerSymbol(&_cFArrayAppendValueSymbol, &_cFArrayAppendValueErr, frameworkHandle, "CFArrayAppendValue", "")
 	registerFunc(&_cFArrayApplyFunction, &_cFArrayApplyFunctionErr, frameworkHandle, "CFArrayApplyFunction", "")
 	registerFunc(&_cFArrayBSearchValues, &_cFArrayBSearchValuesErr, frameworkHandle, "CFArrayBSearchValues", "")
 	registerFunc(&_cFArrayContainsValue, &_cFArrayContainsValueErr, frameworkHandle, "CFArrayContainsValue", "")
 	registerSymbol(&_cFArrayCreateSymbol, &_cFArrayCreateErr, frameworkHandle, "CFArrayCreate", "")
 	registerSymbol(&_cFArrayCreateCopySymbol, &_cFArrayCreateCopyErr, frameworkHandle, "CFArrayCreateCopy", "")
-	registerFunc(&_cFArrayCreateMutable, &_cFArrayCreateMutableErr, frameworkHandle, "CFArrayCreateMutable", "")
-	registerFunc(&_cFArrayCreateMutableCopy, &_cFArrayCreateMutableCopyErr, frameworkHandle, "CFArrayCreateMutableCopy", "")
-	registerFunc(&_cFArrayExchangeValuesAtIndices, &_cFArrayExchangeValuesAtIndicesErr, frameworkHandle, "CFArrayExchangeValuesAtIndices", "")
+	registerSymbol(&_cFArrayCreateMutableSymbol, &_cFArrayCreateMutableErr, frameworkHandle, "CFArrayCreateMutable", "")
+	registerSymbol(&_cFArrayCreateMutableCopySymbol, &_cFArrayCreateMutableCopyErr, frameworkHandle, "CFArrayCreateMutableCopy", "")
+	registerSymbol(&_cFArrayExchangeValuesAtIndicesSymbol, &_cFArrayExchangeValuesAtIndicesErr, frameworkHandle, "CFArrayExchangeValuesAtIndices", "")
 	registerSymbol(&_cFArrayGetCountSymbol, &_cFArrayGetCountErr, frameworkHandle, "CFArrayGetCount", "")
 	registerFunc(&_cFArrayGetCountOfValue, &_cFArrayGetCountOfValueErr, frameworkHandle, "CFArrayGetCountOfValue", "")
 	registerFunc(&_cFArrayGetFirstIndexOfValue, &_cFArrayGetFirstIndexOfValueErr, frameworkHandle, "CFArrayGetFirstIndexOfValue", "")
@@ -21924,26 +22429,26 @@ func init() {
 	registerSymbol(&_cFArrayGetTypeIDSymbol, &_cFArrayGetTypeIDErr, frameworkHandle, "CFArrayGetTypeID", "")
 	registerSymbol(&_cFArrayGetValueAtIndexSymbol, &_cFArrayGetValueAtIndexErr, frameworkHandle, "CFArrayGetValueAtIndex", "")
 	registerFunc(&_cFArrayGetValues, &_cFArrayGetValuesErr, frameworkHandle, "CFArrayGetValues", "")
-	registerFunc(&_cFArrayInsertValueAtIndex, &_cFArrayInsertValueAtIndexErr, frameworkHandle, "CFArrayInsertValueAtIndex", "")
-	registerFunc(&_cFArrayRemoveAllValues, &_cFArrayRemoveAllValuesErr, frameworkHandle, "CFArrayRemoveAllValues", "")
-	registerFunc(&_cFArrayRemoveValueAtIndex, &_cFArrayRemoveValueAtIndexErr, frameworkHandle, "CFArrayRemoveValueAtIndex", "")
+	registerSymbol(&_cFArrayInsertValueAtIndexSymbol, &_cFArrayInsertValueAtIndexErr, frameworkHandle, "CFArrayInsertValueAtIndex", "")
+	registerSymbol(&_cFArrayRemoveAllValuesSymbol, &_cFArrayRemoveAllValuesErr, frameworkHandle, "CFArrayRemoveAllValues", "")
+	registerSymbol(&_cFArrayRemoveValueAtIndexSymbol, &_cFArrayRemoveValueAtIndexErr, frameworkHandle, "CFArrayRemoveValueAtIndex", "")
 	registerFunc(&_cFArrayReplaceValues, &_cFArrayReplaceValuesErr, frameworkHandle, "CFArrayReplaceValues", "")
-	registerFunc(&_cFArraySetValueAtIndex, &_cFArraySetValueAtIndexErr, frameworkHandle, "CFArraySetValueAtIndex", "")
+	registerSymbol(&_cFArraySetValueAtIndexSymbol, &_cFArraySetValueAtIndexErr, frameworkHandle, "CFArraySetValueAtIndex", "")
 	registerFunc(&_cFArraySortValues, &_cFArraySortValuesErr, frameworkHandle, "CFArraySortValues", "")
-	registerFunc(&_cFAttributedStringBeginEditing, &_cFAttributedStringBeginEditingErr, frameworkHandle, "CFAttributedStringBeginEditing", "")
+	registerSymbol(&_cFAttributedStringBeginEditingSymbol, &_cFAttributedStringBeginEditingErr, frameworkHandle, "CFAttributedStringBeginEditing", "")
 	registerSymbol(&_cFAttributedStringCreateSymbol, &_cFAttributedStringCreateErr, frameworkHandle, "CFAttributedStringCreate", "")
 	registerSymbol(&_cFAttributedStringCreateCopySymbol, &_cFAttributedStringCreateCopyErr, frameworkHandle, "CFAttributedStringCreateCopy", "")
-	registerFunc(&_cFAttributedStringCreateMutable, &_cFAttributedStringCreateMutableErr, frameworkHandle, "CFAttributedStringCreateMutable", "")
-	registerFunc(&_cFAttributedStringCreateMutableCopy, &_cFAttributedStringCreateMutableCopyErr, frameworkHandle, "CFAttributedStringCreateMutableCopy", "")
+	registerSymbol(&_cFAttributedStringCreateMutableSymbol, &_cFAttributedStringCreateMutableErr, frameworkHandle, "CFAttributedStringCreateMutable", "")
+	registerSymbol(&_cFAttributedStringCreateMutableCopySymbol, &_cFAttributedStringCreateMutableCopyErr, frameworkHandle, "CFAttributedStringCreateMutableCopy", "")
 	registerFunc(&_cFAttributedStringCreateWithSubstring, &_cFAttributedStringCreateWithSubstringErr, frameworkHandle, "CFAttributedStringCreateWithSubstring", "")
-	registerFunc(&_cFAttributedStringEndEditing, &_cFAttributedStringEndEditingErr, frameworkHandle, "CFAttributedStringEndEditing", "")
+	registerSymbol(&_cFAttributedStringEndEditingSymbol, &_cFAttributedStringEndEditingErr, frameworkHandle, "CFAttributedStringEndEditing", "")
 	registerFunc(&_cFAttributedStringGetAttribute, &_cFAttributedStringGetAttributeErr, frameworkHandle, "CFAttributedStringGetAttribute", "")
 	registerFunc(&_cFAttributedStringGetAttributeAndLongestEffectiveRange, &_cFAttributedStringGetAttributeAndLongestEffectiveRangeErr, frameworkHandle, "CFAttributedStringGetAttributeAndLongestEffectiveRange", "")
 	registerSymbol(&_cFAttributedStringGetAttributesSymbol, &_cFAttributedStringGetAttributesErr, frameworkHandle, "CFAttributedStringGetAttributes", "")
 	registerFunc(&_cFAttributedStringGetAttributesAndLongestEffectiveRange, &_cFAttributedStringGetAttributesAndLongestEffectiveRangeErr, frameworkHandle, "CFAttributedStringGetAttributesAndLongestEffectiveRange", "")
 	registerFunc(&_cFAttributedStringGetBidiLevelsAndResolvedDirections, &_cFAttributedStringGetBidiLevelsAndResolvedDirectionsErr, frameworkHandle, "CFAttributedStringGetBidiLevelsAndResolvedDirections", "")
 	registerSymbol(&_cFAttributedStringGetLengthSymbol, &_cFAttributedStringGetLengthErr, frameworkHandle, "CFAttributedStringGetLength", "")
-	registerFunc(&_cFAttributedStringGetMutableString, &_cFAttributedStringGetMutableStringErr, frameworkHandle, "CFAttributedStringGetMutableString", "")
+	registerSymbol(&_cFAttributedStringGetMutableStringSymbol, &_cFAttributedStringGetMutableStringErr, frameworkHandle, "CFAttributedStringGetMutableString", "")
 	registerFunc(&_cFAttributedStringGetStatisticalWritingDirections, &_cFAttributedStringGetStatisticalWritingDirectionsErr, frameworkHandle, "CFAttributedStringGetStatisticalWritingDirections", "26.0")
 	registerSymbol(&_cFAttributedStringGetStringSymbol, &_cFAttributedStringGetStringErr, frameworkHandle, "CFAttributedStringGetString", "")
 	registerSymbol(&_cFAttributedStringGetTypeIDSymbol, &_cFAttributedStringGetTypeIDErr, frameworkHandle, "CFAttributedStringGetTypeID", "")
@@ -21953,42 +22458,42 @@ func init() {
 	registerFunc(&_cFAttributedStringSetAttribute, &_cFAttributedStringSetAttributeErr, frameworkHandle, "CFAttributedStringSetAttribute", "")
 	registerFunc(&_cFAttributedStringSetAttributes, &_cFAttributedStringSetAttributesErr, frameworkHandle, "CFAttributedStringSetAttributes", "")
 	registerFunc(&_cFAutorelease, &_cFAutoreleaseErr, frameworkHandle, "CFAutorelease", "10.9")
-	registerFunc(&_cFBagAddValue, &_cFBagAddValueErr, frameworkHandle, "CFBagAddValue", "")
+	registerSymbol(&_cFBagAddValueSymbol, &_cFBagAddValueErr, frameworkHandle, "CFBagAddValue", "")
 	registerFunc(&_cFBagApplyFunction, &_cFBagApplyFunctionErr, frameworkHandle, "CFBagApplyFunction", "")
 	registerSymbol(&_cFBagContainsValueSymbol, &_cFBagContainsValueErr, frameworkHandle, "CFBagContainsValue", "")
 	registerSymbol(&_cFBagCreateSymbol, &_cFBagCreateErr, frameworkHandle, "CFBagCreate", "")
 	registerSymbol(&_cFBagCreateCopySymbol, &_cFBagCreateCopyErr, frameworkHandle, "CFBagCreateCopy", "")
-	registerFunc(&_cFBagCreateMutable, &_cFBagCreateMutableErr, frameworkHandle, "CFBagCreateMutable", "")
-	registerFunc(&_cFBagCreateMutableCopy, &_cFBagCreateMutableCopyErr, frameworkHandle, "CFBagCreateMutableCopy", "")
+	registerSymbol(&_cFBagCreateMutableSymbol, &_cFBagCreateMutableErr, frameworkHandle, "CFBagCreateMutable", "")
+	registerSymbol(&_cFBagCreateMutableCopySymbol, &_cFBagCreateMutableCopyErr, frameworkHandle, "CFBagCreateMutableCopy", "")
 	registerSymbol(&_cFBagGetCountSymbol, &_cFBagGetCountErr, frameworkHandle, "CFBagGetCount", "")
 	registerSymbol(&_cFBagGetCountOfValueSymbol, &_cFBagGetCountOfValueErr, frameworkHandle, "CFBagGetCountOfValue", "")
 	registerSymbol(&_cFBagGetTypeIDSymbol, &_cFBagGetTypeIDErr, frameworkHandle, "CFBagGetTypeID", "")
 	registerSymbol(&_cFBagGetValueSymbol, &_cFBagGetValueErr, frameworkHandle, "CFBagGetValue", "")
 	registerSymbol(&_cFBagGetValueIfPresentSymbol, &_cFBagGetValueIfPresentErr, frameworkHandle, "CFBagGetValueIfPresent", "")
 	registerSymbol(&_cFBagGetValuesSymbol, &_cFBagGetValuesErr, frameworkHandle, "CFBagGetValues", "")
-	registerFunc(&_cFBagRemoveAllValues, &_cFBagRemoveAllValuesErr, frameworkHandle, "CFBagRemoveAllValues", "")
-	registerFunc(&_cFBagRemoveValue, &_cFBagRemoveValueErr, frameworkHandle, "CFBagRemoveValue", "")
-	registerFunc(&_cFBagReplaceValue, &_cFBagReplaceValueErr, frameworkHandle, "CFBagReplaceValue", "")
-	registerFunc(&_cFBagSetValue, &_cFBagSetValueErr, frameworkHandle, "CFBagSetValue", "")
-	registerFunc(&_cFBinaryHeapAddValue, &_cFBinaryHeapAddValueErr, frameworkHandle, "CFBinaryHeapAddValue", "")
+	registerSymbol(&_cFBagRemoveAllValuesSymbol, &_cFBagRemoveAllValuesErr, frameworkHandle, "CFBagRemoveAllValues", "")
+	registerSymbol(&_cFBagRemoveValueSymbol, &_cFBagRemoveValueErr, frameworkHandle, "CFBagRemoveValue", "")
+	registerSymbol(&_cFBagReplaceValueSymbol, &_cFBagReplaceValueErr, frameworkHandle, "CFBagReplaceValue", "")
+	registerSymbol(&_cFBagSetValueSymbol, &_cFBagSetValueErr, frameworkHandle, "CFBagSetValue", "")
+	registerSymbol(&_cFBinaryHeapAddValueSymbol, &_cFBinaryHeapAddValueErr, frameworkHandle, "CFBinaryHeapAddValue", "")
 	registerFunc(&_cFBinaryHeapApplyFunction, &_cFBinaryHeapApplyFunctionErr, frameworkHandle, "CFBinaryHeapApplyFunction", "")
-	registerFunc(&_cFBinaryHeapContainsValue, &_cFBinaryHeapContainsValueErr, frameworkHandle, "CFBinaryHeapContainsValue", "")
-	registerFunc(&_cFBinaryHeapCreate, &_cFBinaryHeapCreateErr, frameworkHandle, "CFBinaryHeapCreate", "")
-	registerFunc(&_cFBinaryHeapCreateCopy, &_cFBinaryHeapCreateCopyErr, frameworkHandle, "CFBinaryHeapCreateCopy", "")
-	registerFunc(&_cFBinaryHeapGetCount, &_cFBinaryHeapGetCountErr, frameworkHandle, "CFBinaryHeapGetCount", "")
-	registerFunc(&_cFBinaryHeapGetCountOfValue, &_cFBinaryHeapGetCountOfValueErr, frameworkHandle, "CFBinaryHeapGetCountOfValue", "")
-	registerFunc(&_cFBinaryHeapGetMinimum, &_cFBinaryHeapGetMinimumErr, frameworkHandle, "CFBinaryHeapGetMinimum", "")
-	registerFunc(&_cFBinaryHeapGetMinimumIfPresent, &_cFBinaryHeapGetMinimumIfPresentErr, frameworkHandle, "CFBinaryHeapGetMinimumIfPresent", "")
+	registerSymbol(&_cFBinaryHeapContainsValueSymbol, &_cFBinaryHeapContainsValueErr, frameworkHandle, "CFBinaryHeapContainsValue", "")
+	registerSymbol(&_cFBinaryHeapCreateSymbol, &_cFBinaryHeapCreateErr, frameworkHandle, "CFBinaryHeapCreate", "")
+	registerSymbol(&_cFBinaryHeapCreateCopySymbol, &_cFBinaryHeapCreateCopyErr, frameworkHandle, "CFBinaryHeapCreateCopy", "")
+	registerSymbol(&_cFBinaryHeapGetCountSymbol, &_cFBinaryHeapGetCountErr, frameworkHandle, "CFBinaryHeapGetCount", "")
+	registerSymbol(&_cFBinaryHeapGetCountOfValueSymbol, &_cFBinaryHeapGetCountOfValueErr, frameworkHandle, "CFBinaryHeapGetCountOfValue", "")
+	registerSymbol(&_cFBinaryHeapGetMinimumSymbol, &_cFBinaryHeapGetMinimumErr, frameworkHandle, "CFBinaryHeapGetMinimum", "")
+	registerSymbol(&_cFBinaryHeapGetMinimumIfPresentSymbol, &_cFBinaryHeapGetMinimumIfPresentErr, frameworkHandle, "CFBinaryHeapGetMinimumIfPresent", "")
 	registerSymbol(&_cFBinaryHeapGetTypeIDSymbol, &_cFBinaryHeapGetTypeIDErr, frameworkHandle, "CFBinaryHeapGetTypeID", "")
-	registerFunc(&_cFBinaryHeapGetValues, &_cFBinaryHeapGetValuesErr, frameworkHandle, "CFBinaryHeapGetValues", "")
-	registerFunc(&_cFBinaryHeapRemoveAllValues, &_cFBinaryHeapRemoveAllValuesErr, frameworkHandle, "CFBinaryHeapRemoveAllValues", "")
-	registerFunc(&_cFBinaryHeapRemoveMinimumValue, &_cFBinaryHeapRemoveMinimumValueErr, frameworkHandle, "CFBinaryHeapRemoveMinimumValue", "")
+	registerSymbol(&_cFBinaryHeapGetValuesSymbol, &_cFBinaryHeapGetValuesErr, frameworkHandle, "CFBinaryHeapGetValues", "")
+	registerSymbol(&_cFBinaryHeapRemoveAllValuesSymbol, &_cFBinaryHeapRemoveAllValuesErr, frameworkHandle, "CFBinaryHeapRemoveAllValues", "")
+	registerSymbol(&_cFBinaryHeapRemoveMinimumValueSymbol, &_cFBinaryHeapRemoveMinimumValueErr, frameworkHandle, "CFBinaryHeapRemoveMinimumValue", "")
 	registerFunc(&_cFBitVectorContainsBit, &_cFBitVectorContainsBitErr, frameworkHandle, "CFBitVectorContainsBit", "")
 	registerFunc(&_cFBitVectorCreate, &_cFBitVectorCreateErr, frameworkHandle, "CFBitVectorCreate", "")
 	registerSymbol(&_cFBitVectorCreateCopySymbol, &_cFBitVectorCreateCopyErr, frameworkHandle, "CFBitVectorCreateCopy", "")
-	registerFunc(&_cFBitVectorCreateMutable, &_cFBitVectorCreateMutableErr, frameworkHandle, "CFBitVectorCreateMutable", "")
-	registerFunc(&_cFBitVectorCreateMutableCopy, &_cFBitVectorCreateMutableCopyErr, frameworkHandle, "CFBitVectorCreateMutableCopy", "")
-	registerFunc(&_cFBitVectorFlipBitAtIndex, &_cFBitVectorFlipBitAtIndexErr, frameworkHandle, "CFBitVectorFlipBitAtIndex", "")
+	registerSymbol(&_cFBitVectorCreateMutableSymbol, &_cFBitVectorCreateMutableErr, frameworkHandle, "CFBitVectorCreateMutable", "")
+	registerSymbol(&_cFBitVectorCreateMutableCopySymbol, &_cFBitVectorCreateMutableCopyErr, frameworkHandle, "CFBitVectorCreateMutableCopy", "")
+	registerSymbol(&_cFBitVectorFlipBitAtIndexSymbol, &_cFBitVectorFlipBitAtIndexErr, frameworkHandle, "CFBitVectorFlipBitAtIndex", "")
 	registerFunc(&_cFBitVectorFlipBits, &_cFBitVectorFlipBitsErr, frameworkHandle, "CFBitVectorFlipBits", "")
 	registerSymbol(&_cFBitVectorGetBitAtIndexSymbol, &_cFBitVectorGetBitAtIndexErr, frameworkHandle, "CFBitVectorGetBitAtIndex", "")
 	registerFunc(&_cFBitVectorGetBits, &_cFBitVectorGetBitsErr, frameworkHandle, "CFBitVectorGetBits", "")
@@ -21997,151 +22502,151 @@ func init() {
 	registerFunc(&_cFBitVectorGetFirstIndexOfBit, &_cFBitVectorGetFirstIndexOfBitErr, frameworkHandle, "CFBitVectorGetFirstIndexOfBit", "")
 	registerFunc(&_cFBitVectorGetLastIndexOfBit, &_cFBitVectorGetLastIndexOfBitErr, frameworkHandle, "CFBitVectorGetLastIndexOfBit", "")
 	registerSymbol(&_cFBitVectorGetTypeIDSymbol, &_cFBitVectorGetTypeIDErr, frameworkHandle, "CFBitVectorGetTypeID", "")
-	registerFunc(&_cFBitVectorSetAllBits, &_cFBitVectorSetAllBitsErr, frameworkHandle, "CFBitVectorSetAllBits", "")
-	registerFunc(&_cFBitVectorSetBitAtIndex, &_cFBitVectorSetBitAtIndexErr, frameworkHandle, "CFBitVectorSetBitAtIndex", "")
+	registerSymbol(&_cFBitVectorSetAllBitsSymbol, &_cFBitVectorSetAllBitsErr, frameworkHandle, "CFBitVectorSetAllBits", "")
+	registerSymbol(&_cFBitVectorSetBitAtIndexSymbol, &_cFBitVectorSetBitAtIndexErr, frameworkHandle, "CFBitVectorSetBitAtIndex", "")
 	registerFunc(&_cFBitVectorSetBits, &_cFBitVectorSetBitsErr, frameworkHandle, "CFBitVectorSetBits", "")
-	registerFunc(&_cFBitVectorSetCount, &_cFBitVectorSetCountErr, frameworkHandle, "CFBitVectorSetCount", "")
+	registerSymbol(&_cFBitVectorSetCountSymbol, &_cFBitVectorSetCountErr, frameworkHandle, "CFBitVectorSetCount", "")
 	registerSymbol(&_cFBooleanGetTypeIDSymbol, &_cFBooleanGetTypeIDErr, frameworkHandle, "CFBooleanGetTypeID", "")
 	registerSymbol(&_cFBooleanGetValueSymbol, &_cFBooleanGetValueErr, frameworkHandle, "CFBooleanGetValue", "")
-	registerFunc(&_cFBundleCloseBundleResourceMap, &_cFBundleCloseBundleResourceMapErr, frameworkHandle, "CFBundleCloseBundleResourceMap", "10.0")
-	registerFunc(&_cFBundleCopyAuxiliaryExecutableURL, &_cFBundleCopyAuxiliaryExecutableURLErr, frameworkHandle, "CFBundleCopyAuxiliaryExecutableURL", "")
-	registerFunc(&_cFBundleCopyBuiltInPlugInsURL, &_cFBundleCopyBuiltInPlugInsURLErr, frameworkHandle, "CFBundleCopyBuiltInPlugInsURL", "")
-	registerFunc(&_cFBundleCopyBundleLocalizations, &_cFBundleCopyBundleLocalizationsErr, frameworkHandle, "CFBundleCopyBundleLocalizations", "")
-	registerFunc(&_cFBundleCopyBundleURL, &_cFBundleCopyBundleURLErr, frameworkHandle, "CFBundleCopyBundleURL", "")
-	registerFunc(&_cFBundleCopyExecutableArchitectures, &_cFBundleCopyExecutableArchitecturesErr, frameworkHandle, "CFBundleCopyExecutableArchitectures", "10.5")
+	registerSymbol(&_cFBundleCloseBundleResourceMapSymbol, &_cFBundleCloseBundleResourceMapErr, frameworkHandle, "CFBundleCloseBundleResourceMap", "10.0")
+	registerSymbol(&_cFBundleCopyAuxiliaryExecutableURLSymbol, &_cFBundleCopyAuxiliaryExecutableURLErr, frameworkHandle, "CFBundleCopyAuxiliaryExecutableURL", "")
+	registerSymbol(&_cFBundleCopyBuiltInPlugInsURLSymbol, &_cFBundleCopyBuiltInPlugInsURLErr, frameworkHandle, "CFBundleCopyBuiltInPlugInsURL", "")
+	registerSymbol(&_cFBundleCopyBundleLocalizationsSymbol, &_cFBundleCopyBundleLocalizationsErr, frameworkHandle, "CFBundleCopyBundleLocalizations", "")
+	registerSymbol(&_cFBundleCopyBundleURLSymbol, &_cFBundleCopyBundleURLErr, frameworkHandle, "CFBundleCopyBundleURL", "")
+	registerSymbol(&_cFBundleCopyExecutableArchitecturesSymbol, &_cFBundleCopyExecutableArchitecturesErr, frameworkHandle, "CFBundleCopyExecutableArchitectures", "10.5")
 	registerSymbol(&_cFBundleCopyExecutableArchitecturesForURLSymbol, &_cFBundleCopyExecutableArchitecturesForURLErr, frameworkHandle, "CFBundleCopyExecutableArchitecturesForURL", "10.5")
-	registerFunc(&_cFBundleCopyExecutableURL, &_cFBundleCopyExecutableURLErr, frameworkHandle, "CFBundleCopyExecutableURL", "")
+	registerSymbol(&_cFBundleCopyExecutableURLSymbol, &_cFBundleCopyExecutableURLErr, frameworkHandle, "CFBundleCopyExecutableURL", "")
 	registerSymbol(&_cFBundleCopyInfoDictionaryForURLSymbol, &_cFBundleCopyInfoDictionaryForURLErr, frameworkHandle, "CFBundleCopyInfoDictionaryForURL", "")
 	registerSymbol(&_cFBundleCopyInfoDictionaryInDirectorySymbol, &_cFBundleCopyInfoDictionaryInDirectoryErr, frameworkHandle, "CFBundleCopyInfoDictionaryInDirectory", "")
 	registerSymbol(&_cFBundleCopyLocalizationsForPreferencesSymbol, &_cFBundleCopyLocalizationsForPreferencesErr, frameworkHandle, "CFBundleCopyLocalizationsForPreferences", "")
 	registerSymbol(&_cFBundleCopyLocalizationsForURLSymbol, &_cFBundleCopyLocalizationsForURLErr, frameworkHandle, "CFBundleCopyLocalizationsForURL", "")
-	registerFunc(&_cFBundleCopyLocalizedString, &_cFBundleCopyLocalizedStringErr, frameworkHandle, "CFBundleCopyLocalizedString", "")
-	registerFunc(&_cFBundleCopyLocalizedStringForLocalizations, &_cFBundleCopyLocalizedStringForLocalizationsErr, frameworkHandle, "CFBundleCopyLocalizedStringForLocalizations", "15.4")
+	registerSymbol(&_cFBundleCopyLocalizedStringSymbol, &_cFBundleCopyLocalizedStringErr, frameworkHandle, "CFBundleCopyLocalizedString", "")
+	registerSymbol(&_cFBundleCopyLocalizedStringForLocalizationsSymbol, &_cFBundleCopyLocalizedStringForLocalizationsErr, frameworkHandle, "CFBundleCopyLocalizedStringForLocalizations", "15.4")
 	registerSymbol(&_cFBundleCopyPreferredLocalizationsFromArraySymbol, &_cFBundleCopyPreferredLocalizationsFromArrayErr, frameworkHandle, "CFBundleCopyPreferredLocalizationsFromArray", "")
-	registerFunc(&_cFBundleCopyPrivateFrameworksURL, &_cFBundleCopyPrivateFrameworksURLErr, frameworkHandle, "CFBundleCopyPrivateFrameworksURL", "")
-	registerFunc(&_cFBundleCopyResourceURL, &_cFBundleCopyResourceURLErr, frameworkHandle, "CFBundleCopyResourceURL", "")
-	registerFunc(&_cFBundleCopyResourceURLForLocalization, &_cFBundleCopyResourceURLForLocalizationErr, frameworkHandle, "CFBundleCopyResourceURLForLocalization", "")
+	registerSymbol(&_cFBundleCopyPrivateFrameworksURLSymbol, &_cFBundleCopyPrivateFrameworksURLErr, frameworkHandle, "CFBundleCopyPrivateFrameworksURL", "")
+	registerSymbol(&_cFBundleCopyResourceURLSymbol, &_cFBundleCopyResourceURLErr, frameworkHandle, "CFBundleCopyResourceURL", "")
+	registerSymbol(&_cFBundleCopyResourceURLForLocalizationSymbol, &_cFBundleCopyResourceURLForLocalizationErr, frameworkHandle, "CFBundleCopyResourceURLForLocalization", "")
 	registerSymbol(&_cFBundleCopyResourceURLInDirectorySymbol, &_cFBundleCopyResourceURLInDirectoryErr, frameworkHandle, "CFBundleCopyResourceURLInDirectory", "")
-	registerFunc(&_cFBundleCopyResourceURLsOfType, &_cFBundleCopyResourceURLsOfTypeErr, frameworkHandle, "CFBundleCopyResourceURLsOfType", "")
-	registerFunc(&_cFBundleCopyResourceURLsOfTypeForLocalization, &_cFBundleCopyResourceURLsOfTypeForLocalizationErr, frameworkHandle, "CFBundleCopyResourceURLsOfTypeForLocalization", "")
+	registerSymbol(&_cFBundleCopyResourceURLsOfTypeSymbol, &_cFBundleCopyResourceURLsOfTypeErr, frameworkHandle, "CFBundleCopyResourceURLsOfType", "")
+	registerSymbol(&_cFBundleCopyResourceURLsOfTypeForLocalizationSymbol, &_cFBundleCopyResourceURLsOfTypeForLocalizationErr, frameworkHandle, "CFBundleCopyResourceURLsOfTypeForLocalization", "")
 	registerSymbol(&_cFBundleCopyResourceURLsOfTypeInDirectorySymbol, &_cFBundleCopyResourceURLsOfTypeInDirectoryErr, frameworkHandle, "CFBundleCopyResourceURLsOfTypeInDirectory", "")
-	registerFunc(&_cFBundleCopyResourcesDirectoryURL, &_cFBundleCopyResourcesDirectoryURLErr, frameworkHandle, "CFBundleCopyResourcesDirectoryURL", "")
-	registerFunc(&_cFBundleCopySharedFrameworksURL, &_cFBundleCopySharedFrameworksURLErr, frameworkHandle, "CFBundleCopySharedFrameworksURL", "")
-	registerFunc(&_cFBundleCopySharedSupportURL, &_cFBundleCopySharedSupportURLErr, frameworkHandle, "CFBundleCopySharedSupportURL", "")
-	registerFunc(&_cFBundleCopySupportFilesDirectoryURL, &_cFBundleCopySupportFilesDirectoryURLErr, frameworkHandle, "CFBundleCopySupportFilesDirectoryURL", "")
-	registerFunc(&_cFBundleCreate, &_cFBundleCreateErr, frameworkHandle, "CFBundleCreate", "")
+	registerSymbol(&_cFBundleCopyResourcesDirectoryURLSymbol, &_cFBundleCopyResourcesDirectoryURLErr, frameworkHandle, "CFBundleCopyResourcesDirectoryURL", "")
+	registerSymbol(&_cFBundleCopySharedFrameworksURLSymbol, &_cFBundleCopySharedFrameworksURLErr, frameworkHandle, "CFBundleCopySharedFrameworksURL", "")
+	registerSymbol(&_cFBundleCopySharedSupportURLSymbol, &_cFBundleCopySharedSupportURLErr, frameworkHandle, "CFBundleCopySharedSupportURL", "")
+	registerSymbol(&_cFBundleCopySupportFilesDirectoryURLSymbol, &_cFBundleCopySupportFilesDirectoryURLErr, frameworkHandle, "CFBundleCopySupportFilesDirectoryURL", "")
+	registerSymbol(&_cFBundleCreateSymbol, &_cFBundleCreateErr, frameworkHandle, "CFBundleCreate", "")
 	registerSymbol(&_cFBundleCreateBundlesFromDirectorySymbol, &_cFBundleCreateBundlesFromDirectoryErr, frameworkHandle, "CFBundleCreateBundlesFromDirectory", "")
 	registerSymbol(&_cFBundleGetAllBundlesSymbol, &_cFBundleGetAllBundlesErr, frameworkHandle, "CFBundleGetAllBundles", "")
-	registerFunc(&_cFBundleGetBundleWithIdentifier, &_cFBundleGetBundleWithIdentifierErr, frameworkHandle, "CFBundleGetBundleWithIdentifier", "")
-	registerFunc(&_cFBundleGetDataPointerForName, &_cFBundleGetDataPointerForNameErr, frameworkHandle, "CFBundleGetDataPointerForName", "")
-	registerFunc(&_cFBundleGetDataPointersForNames, &_cFBundleGetDataPointersForNamesErr, frameworkHandle, "CFBundleGetDataPointersForNames", "")
-	registerFunc(&_cFBundleGetDevelopmentRegion, &_cFBundleGetDevelopmentRegionErr, frameworkHandle, "CFBundleGetDevelopmentRegion", "")
-	registerFunc(&_cFBundleGetFunctionPointerForName, &_cFBundleGetFunctionPointerForNameErr, frameworkHandle, "CFBundleGetFunctionPointerForName", "")
-	registerFunc(&_cFBundleGetFunctionPointersForNames, &_cFBundleGetFunctionPointersForNamesErr, frameworkHandle, "CFBundleGetFunctionPointersForNames", "")
-	registerFunc(&_cFBundleGetIdentifier, &_cFBundleGetIdentifierErr, frameworkHandle, "CFBundleGetIdentifier", "")
-	registerFunc(&_cFBundleGetInfoDictionary, &_cFBundleGetInfoDictionaryErr, frameworkHandle, "CFBundleGetInfoDictionary", "")
-	registerFunc(&_cFBundleGetLocalInfoDictionary, &_cFBundleGetLocalInfoDictionaryErr, frameworkHandle, "CFBundleGetLocalInfoDictionary", "")
-	registerFunc(&_cFBundleGetMainBundle, &_cFBundleGetMainBundleErr, frameworkHandle, "CFBundleGetMainBundle", "")
-	registerFunc(&_cFBundleGetPackageInfo, &_cFBundleGetPackageInfoErr, frameworkHandle, "CFBundleGetPackageInfo", "")
+	registerSymbol(&_cFBundleGetBundleWithIdentifierSymbol, &_cFBundleGetBundleWithIdentifierErr, frameworkHandle, "CFBundleGetBundleWithIdentifier", "")
+	registerSymbol(&_cFBundleGetDataPointerForNameSymbol, &_cFBundleGetDataPointerForNameErr, frameworkHandle, "CFBundleGetDataPointerForName", "")
+	registerSymbol(&_cFBundleGetDataPointersForNamesSymbol, &_cFBundleGetDataPointersForNamesErr, frameworkHandle, "CFBundleGetDataPointersForNames", "")
+	registerSymbol(&_cFBundleGetDevelopmentRegionSymbol, &_cFBundleGetDevelopmentRegionErr, frameworkHandle, "CFBundleGetDevelopmentRegion", "")
+	registerSymbol(&_cFBundleGetFunctionPointerForNameSymbol, &_cFBundleGetFunctionPointerForNameErr, frameworkHandle, "CFBundleGetFunctionPointerForName", "")
+	registerSymbol(&_cFBundleGetFunctionPointersForNamesSymbol, &_cFBundleGetFunctionPointersForNamesErr, frameworkHandle, "CFBundleGetFunctionPointersForNames", "")
+	registerSymbol(&_cFBundleGetIdentifierSymbol, &_cFBundleGetIdentifierErr, frameworkHandle, "CFBundleGetIdentifier", "")
+	registerSymbol(&_cFBundleGetInfoDictionarySymbol, &_cFBundleGetInfoDictionaryErr, frameworkHandle, "CFBundleGetInfoDictionary", "")
+	registerSymbol(&_cFBundleGetLocalInfoDictionarySymbol, &_cFBundleGetLocalInfoDictionaryErr, frameworkHandle, "CFBundleGetLocalInfoDictionary", "")
+	registerSymbol(&_cFBundleGetMainBundleSymbol, &_cFBundleGetMainBundleErr, frameworkHandle, "CFBundleGetMainBundle", "")
+	registerSymbol(&_cFBundleGetPackageInfoSymbol, &_cFBundleGetPackageInfoErr, frameworkHandle, "CFBundleGetPackageInfo", "")
 	registerSymbol(&_cFBundleGetPackageInfoInDirectorySymbol, &_cFBundleGetPackageInfoInDirectoryErr, frameworkHandle, "CFBundleGetPackageInfoInDirectory", "")
-	registerFunc(&_cFBundleGetPlugIn, &_cFBundleGetPlugInErr, frameworkHandle, "CFBundleGetPlugIn", "")
+	registerSymbol(&_cFBundleGetPlugInSymbol, &_cFBundleGetPlugInErr, frameworkHandle, "CFBundleGetPlugIn", "")
 	registerSymbol(&_cFBundleGetTypeIDSymbol, &_cFBundleGetTypeIDErr, frameworkHandle, "CFBundleGetTypeID", "")
 	registerFunc(&_cFBundleGetValueForInfoDictionaryKey, &_cFBundleGetValueForInfoDictionaryKeyErr, frameworkHandle, "CFBundleGetValueForInfoDictionaryKey", "")
-	registerFunc(&_cFBundleGetVersionNumber, &_cFBundleGetVersionNumberErr, frameworkHandle, "CFBundleGetVersionNumber", "")
+	registerSymbol(&_cFBundleGetVersionNumberSymbol, &_cFBundleGetVersionNumberErr, frameworkHandle, "CFBundleGetVersionNumber", "")
 	registerSymbol(&_cFBundleIsArchitectureLoadableSymbol, &_cFBundleIsArchitectureLoadableErr, frameworkHandle, "CFBundleIsArchitectureLoadable", "11.0")
-	registerFunc(&_cFBundleIsExecutableLoadable, &_cFBundleIsExecutableLoadableErr, frameworkHandle, "CFBundleIsExecutableLoadable", "11.0")
+	registerSymbol(&_cFBundleIsExecutableLoadableSymbol, &_cFBundleIsExecutableLoadableErr, frameworkHandle, "CFBundleIsExecutableLoadable", "11.0")
 	registerSymbol(&_cFBundleIsExecutableLoadableForURLSymbol, &_cFBundleIsExecutableLoadableForURLErr, frameworkHandle, "CFBundleIsExecutableLoadableForURL", "11.0")
-	registerFunc(&_cFBundleIsExecutableLoaded, &_cFBundleIsExecutableLoadedErr, frameworkHandle, "CFBundleIsExecutableLoaded", "")
-	registerFunc(&_cFBundleLoadExecutable, &_cFBundleLoadExecutableErr, frameworkHandle, "CFBundleLoadExecutable", "")
-	registerFunc(&_cFBundleLoadExecutableAndReturnError, &_cFBundleLoadExecutableAndReturnErrorErr, frameworkHandle, "CFBundleLoadExecutableAndReturnError", "10.5")
-	registerFunc(&_cFBundleOpenBundleResourceFiles, &_cFBundleOpenBundleResourceFilesErr, frameworkHandle, "CFBundleOpenBundleResourceFiles", "10.0")
-	registerFunc(&_cFBundleOpenBundleResourceMap, &_cFBundleOpenBundleResourceMapErr, frameworkHandle, "CFBundleOpenBundleResourceMap", "10.0")
-	registerFunc(&_cFBundlePreflightExecutable, &_cFBundlePreflightExecutableErr, frameworkHandle, "CFBundlePreflightExecutable", "10.5")
-	registerFunc(&_cFBundleUnloadExecutable, &_cFBundleUnloadExecutableErr, frameworkHandle, "CFBundleUnloadExecutable", "")
-	registerFunc(&_cFCalendarCopyCurrent, &_cFCalendarCopyCurrentErr, frameworkHandle, "CFCalendarCopyCurrent", "")
-	registerFunc(&_cFCalendarCopyLocale, &_cFCalendarCopyLocaleErr, frameworkHandle, "CFCalendarCopyLocale", "")
-	registerFunc(&_cFCalendarCopyTimeZone, &_cFCalendarCopyTimeZoneErr, frameworkHandle, "CFCalendarCopyTimeZone", "")
+	registerSymbol(&_cFBundleIsExecutableLoadedSymbol, &_cFBundleIsExecutableLoadedErr, frameworkHandle, "CFBundleIsExecutableLoaded", "")
+	registerSymbol(&_cFBundleLoadExecutableSymbol, &_cFBundleLoadExecutableErr, frameworkHandle, "CFBundleLoadExecutable", "")
+	registerSymbol(&_cFBundleLoadExecutableAndReturnErrorSymbol, &_cFBundleLoadExecutableAndReturnErrorErr, frameworkHandle, "CFBundleLoadExecutableAndReturnError", "10.5")
+	registerSymbol(&_cFBundleOpenBundleResourceFilesSymbol, &_cFBundleOpenBundleResourceFilesErr, frameworkHandle, "CFBundleOpenBundleResourceFiles", "10.0")
+	registerSymbol(&_cFBundleOpenBundleResourceMapSymbol, &_cFBundleOpenBundleResourceMapErr, frameworkHandle, "CFBundleOpenBundleResourceMap", "10.0")
+	registerSymbol(&_cFBundlePreflightExecutableSymbol, &_cFBundlePreflightExecutableErr, frameworkHandle, "CFBundlePreflightExecutable", "10.5")
+	registerSymbol(&_cFBundleUnloadExecutableSymbol, &_cFBundleUnloadExecutableErr, frameworkHandle, "CFBundleUnloadExecutable", "")
+	registerSymbol(&_cFCalendarCopyCurrentSymbol, &_cFCalendarCopyCurrentErr, frameworkHandle, "CFCalendarCopyCurrent", "")
+	registerSymbol(&_cFCalendarCopyLocaleSymbol, &_cFCalendarCopyLocaleErr, frameworkHandle, "CFCalendarCopyLocale", "")
+	registerSymbol(&_cFCalendarCopyTimeZoneSymbol, &_cFCalendarCopyTimeZoneErr, frameworkHandle, "CFCalendarCopyTimeZone", "")
 	registerFunc(&_cFCalendarCreateWithIdentifier, &_cFCalendarCreateWithIdentifierErr, frameworkHandle, "CFCalendarCreateWithIdentifier", "")
-	registerFunc(&_cFCalendarGetFirstWeekday, &_cFCalendarGetFirstWeekdayErr, frameworkHandle, "CFCalendarGetFirstWeekday", "")
+	registerSymbol(&_cFCalendarGetFirstWeekdaySymbol, &_cFCalendarGetFirstWeekdayErr, frameworkHandle, "CFCalendarGetFirstWeekday", "")
 	registerFunc(&_cFCalendarGetIdentifier, &_cFCalendarGetIdentifierErr, frameworkHandle, "CFCalendarGetIdentifier", "")
 	registerFunc(&_cFCalendarGetMaximumRangeOfUnit, &_cFCalendarGetMaximumRangeOfUnitErr, frameworkHandle, "CFCalendarGetMaximumRangeOfUnit", "")
-	registerFunc(&_cFCalendarGetMinimumDaysInFirstWeek, &_cFCalendarGetMinimumDaysInFirstWeekErr, frameworkHandle, "CFCalendarGetMinimumDaysInFirstWeek", "")
+	registerSymbol(&_cFCalendarGetMinimumDaysInFirstWeekSymbol, &_cFCalendarGetMinimumDaysInFirstWeekErr, frameworkHandle, "CFCalendarGetMinimumDaysInFirstWeek", "")
 	registerFunc(&_cFCalendarGetMinimumRangeOfUnit, &_cFCalendarGetMinimumRangeOfUnitErr, frameworkHandle, "CFCalendarGetMinimumRangeOfUnit", "")
-	registerFunc(&_cFCalendarGetOrdinalityOfUnit, &_cFCalendarGetOrdinalityOfUnitErr, frameworkHandle, "CFCalendarGetOrdinalityOfUnit", "")
+	registerSymbol(&_cFCalendarGetOrdinalityOfUnitSymbol, &_cFCalendarGetOrdinalityOfUnitErr, frameworkHandle, "CFCalendarGetOrdinalityOfUnit", "")
 	registerFunc(&_cFCalendarGetRangeOfUnit, &_cFCalendarGetRangeOfUnitErr, frameworkHandle, "CFCalendarGetRangeOfUnit", "")
-	registerFunc(&_cFCalendarGetTimeRangeOfUnit, &_cFCalendarGetTimeRangeOfUnitErr, frameworkHandle, "CFCalendarGetTimeRangeOfUnit", "10.5")
+	registerSymbol(&_cFCalendarGetTimeRangeOfUnitSymbol, &_cFCalendarGetTimeRangeOfUnitErr, frameworkHandle, "CFCalendarGetTimeRangeOfUnit", "10.5")
 	registerSymbol(&_cFCalendarGetTypeIDSymbol, &_cFCalendarGetTypeIDErr, frameworkHandle, "CFCalendarGetTypeID", "")
-	registerFunc(&_cFCalendarSetFirstWeekday, &_cFCalendarSetFirstWeekdayErr, frameworkHandle, "CFCalendarSetFirstWeekday", "")
-	registerFunc(&_cFCalendarSetLocale, &_cFCalendarSetLocaleErr, frameworkHandle, "CFCalendarSetLocale", "")
-	registerFunc(&_cFCalendarSetMinimumDaysInFirstWeek, &_cFCalendarSetMinimumDaysInFirstWeekErr, frameworkHandle, "CFCalendarSetMinimumDaysInFirstWeek", "")
-	registerFunc(&_cFCalendarSetTimeZone, &_cFCalendarSetTimeZoneErr, frameworkHandle, "CFCalendarSetTimeZone", "")
+	registerSymbol(&_cFCalendarSetFirstWeekdaySymbol, &_cFCalendarSetFirstWeekdayErr, frameworkHandle, "CFCalendarSetFirstWeekday", "")
+	registerSymbol(&_cFCalendarSetLocaleSymbol, &_cFCalendarSetLocaleErr, frameworkHandle, "CFCalendarSetLocale", "")
+	registerSymbol(&_cFCalendarSetMinimumDaysInFirstWeekSymbol, &_cFCalendarSetMinimumDaysInFirstWeekErr, frameworkHandle, "CFCalendarSetMinimumDaysInFirstWeek", "")
+	registerSymbol(&_cFCalendarSetTimeZoneSymbol, &_cFCalendarSetTimeZoneErr, frameworkHandle, "CFCalendarSetTimeZone", "")
 	registerFunc(&_cFCharacterSetAddCharactersInRange, &_cFCharacterSetAddCharactersInRangeErr, frameworkHandle, "CFCharacterSetAddCharactersInRange", "")
-	registerFunc(&_cFCharacterSetAddCharactersInString, &_cFCharacterSetAddCharactersInStringErr, frameworkHandle, "CFCharacterSetAddCharactersInString", "")
+	registerSymbol(&_cFCharacterSetAddCharactersInStringSymbol, &_cFCharacterSetAddCharactersInStringErr, frameworkHandle, "CFCharacterSetAddCharactersInString", "")
 	registerSymbol(&_cFCharacterSetCreateBitmapRepresentationSymbol, &_cFCharacterSetCreateBitmapRepresentationErr, frameworkHandle, "CFCharacterSetCreateBitmapRepresentation", "")
 	registerSymbol(&_cFCharacterSetCreateCopySymbol, &_cFCharacterSetCreateCopyErr, frameworkHandle, "CFCharacterSetCreateCopy", "")
 	registerSymbol(&_cFCharacterSetCreateInvertedSetSymbol, &_cFCharacterSetCreateInvertedSetErr, frameworkHandle, "CFCharacterSetCreateInvertedSet", "")
-	registerFunc(&_cFCharacterSetCreateMutable, &_cFCharacterSetCreateMutableErr, frameworkHandle, "CFCharacterSetCreateMutable", "")
-	registerFunc(&_cFCharacterSetCreateMutableCopy, &_cFCharacterSetCreateMutableCopyErr, frameworkHandle, "CFCharacterSetCreateMutableCopy", "")
+	registerSymbol(&_cFCharacterSetCreateMutableSymbol, &_cFCharacterSetCreateMutableErr, frameworkHandle, "CFCharacterSetCreateMutable", "")
+	registerSymbol(&_cFCharacterSetCreateMutableCopySymbol, &_cFCharacterSetCreateMutableCopyErr, frameworkHandle, "CFCharacterSetCreateMutableCopy", "")
 	registerSymbol(&_cFCharacterSetCreateWithBitmapRepresentationSymbol, &_cFCharacterSetCreateWithBitmapRepresentationErr, frameworkHandle, "CFCharacterSetCreateWithBitmapRepresentation", "")
 	registerFunc(&_cFCharacterSetCreateWithCharactersInRange, &_cFCharacterSetCreateWithCharactersInRangeErr, frameworkHandle, "CFCharacterSetCreateWithCharactersInRange", "")
 	registerSymbol(&_cFCharacterSetCreateWithCharactersInStringSymbol, &_cFCharacterSetCreateWithCharactersInStringErr, frameworkHandle, "CFCharacterSetCreateWithCharactersInString", "")
 	registerSymbol(&_cFCharacterSetGetPredefinedSymbol, &_cFCharacterSetGetPredefinedErr, frameworkHandle, "CFCharacterSetGetPredefined", "")
 	registerSymbol(&_cFCharacterSetGetTypeIDSymbol, &_cFCharacterSetGetTypeIDErr, frameworkHandle, "CFCharacterSetGetTypeID", "")
 	registerSymbol(&_cFCharacterSetHasMemberInPlaneSymbol, &_cFCharacterSetHasMemberInPlaneErr, frameworkHandle, "CFCharacterSetHasMemberInPlane", "")
-	registerFunc(&_cFCharacterSetIntersect, &_cFCharacterSetIntersectErr, frameworkHandle, "CFCharacterSetIntersect", "")
-	registerFunc(&_cFCharacterSetInvert, &_cFCharacterSetInvertErr, frameworkHandle, "CFCharacterSetInvert", "")
+	registerSymbol(&_cFCharacterSetIntersectSymbol, &_cFCharacterSetIntersectErr, frameworkHandle, "CFCharacterSetIntersect", "")
+	registerSymbol(&_cFCharacterSetInvertSymbol, &_cFCharacterSetInvertErr, frameworkHandle, "CFCharacterSetInvert", "")
 	registerSymbol(&_cFCharacterSetIsCharacterMemberSymbol, &_cFCharacterSetIsCharacterMemberErr, frameworkHandle, "CFCharacterSetIsCharacterMember", "")
 	registerSymbol(&_cFCharacterSetIsLongCharacterMemberSymbol, &_cFCharacterSetIsLongCharacterMemberErr, frameworkHandle, "CFCharacterSetIsLongCharacterMember", "")
 	registerSymbol(&_cFCharacterSetIsSupersetOfSetSymbol, &_cFCharacterSetIsSupersetOfSetErr, frameworkHandle, "CFCharacterSetIsSupersetOfSet", "")
 	registerFunc(&_cFCharacterSetRemoveCharactersInRange, &_cFCharacterSetRemoveCharactersInRangeErr, frameworkHandle, "CFCharacterSetRemoveCharactersInRange", "")
-	registerFunc(&_cFCharacterSetRemoveCharactersInString, &_cFCharacterSetRemoveCharactersInStringErr, frameworkHandle, "CFCharacterSetRemoveCharactersInString", "")
-	registerFunc(&_cFCharacterSetUnion, &_cFCharacterSetUnionErr, frameworkHandle, "CFCharacterSetUnion", "")
+	registerSymbol(&_cFCharacterSetRemoveCharactersInStringSymbol, &_cFCharacterSetRemoveCharactersInStringErr, frameworkHandle, "CFCharacterSetRemoveCharactersInString", "")
+	registerSymbol(&_cFCharacterSetUnionSymbol, &_cFCharacterSetUnionErr, frameworkHandle, "CFCharacterSetUnion", "")
 	registerFunc(&_cFCopyDescription, &_cFCopyDescriptionErr, frameworkHandle, "CFCopyDescription", "")
 	registerSymbol(&_cFCopyTypeIDDescriptionSymbol, &_cFCopyTypeIDDescriptionErr, frameworkHandle, "CFCopyTypeIDDescription", "")
 	registerFunc(&_cFDataAppendBytes, &_cFDataAppendBytesErr, frameworkHandle, "CFDataAppendBytes", "")
 	registerFunc(&_cFDataCreate, &_cFDataCreateErr, frameworkHandle, "CFDataCreate", "")
 	registerSymbol(&_cFDataCreateCopySymbol, &_cFDataCreateCopyErr, frameworkHandle, "CFDataCreateCopy", "")
-	registerFunc(&_cFDataCreateMutable, &_cFDataCreateMutableErr, frameworkHandle, "CFDataCreateMutable", "")
-	registerFunc(&_cFDataCreateMutableCopy, &_cFDataCreateMutableCopyErr, frameworkHandle, "CFDataCreateMutableCopy", "")
+	registerSymbol(&_cFDataCreateMutableSymbol, &_cFDataCreateMutableErr, frameworkHandle, "CFDataCreateMutable", "")
+	registerSymbol(&_cFDataCreateMutableCopySymbol, &_cFDataCreateMutableCopyErr, frameworkHandle, "CFDataCreateMutableCopy", "")
 	registerFunc(&_cFDataCreateWithBytesNoCopy, &_cFDataCreateWithBytesNoCopyErr, frameworkHandle, "CFDataCreateWithBytesNoCopy", "")
 	registerFunc(&_cFDataDeleteBytes, &_cFDataDeleteBytesErr, frameworkHandle, "CFDataDeleteBytes", "")
 	registerFunc(&_cFDataFind, &_cFDataFindErr, frameworkHandle, "CFDataFind", "10.6")
 	registerSymbol(&_cFDataGetBytePtrSymbol, &_cFDataGetBytePtrErr, frameworkHandle, "CFDataGetBytePtr", "")
 	registerFunc(&_cFDataGetBytes, &_cFDataGetBytesErr, frameworkHandle, "CFDataGetBytes", "")
 	registerSymbol(&_cFDataGetLengthSymbol, &_cFDataGetLengthErr, frameworkHandle, "CFDataGetLength", "")
-	registerFunc(&_cFDataGetMutableBytePtr, &_cFDataGetMutableBytePtrErr, frameworkHandle, "CFDataGetMutableBytePtr", "")
+	registerSymbol(&_cFDataGetMutableBytePtrSymbol, &_cFDataGetMutableBytePtrErr, frameworkHandle, "CFDataGetMutableBytePtr", "")
 	registerSymbol(&_cFDataGetTypeIDSymbol, &_cFDataGetTypeIDErr, frameworkHandle, "CFDataGetTypeID", "")
-	registerFunc(&_cFDataIncreaseLength, &_cFDataIncreaseLengthErr, frameworkHandle, "CFDataIncreaseLength", "")
+	registerSymbol(&_cFDataIncreaseLengthSymbol, &_cFDataIncreaseLengthErr, frameworkHandle, "CFDataIncreaseLength", "")
 	registerFunc(&_cFDataReplaceBytes, &_cFDataReplaceBytesErr, frameworkHandle, "CFDataReplaceBytes", "")
-	registerFunc(&_cFDataSetLength, &_cFDataSetLengthErr, frameworkHandle, "CFDataSetLength", "")
+	registerSymbol(&_cFDataSetLengthSymbol, &_cFDataSetLengthErr, frameworkHandle, "CFDataSetLength", "")
 	registerSymbol(&_cFDateCompareSymbol, &_cFDateCompareErr, frameworkHandle, "CFDateCompare", "")
 	registerSymbol(&_cFDateCreateSymbol, &_cFDateCreateErr, frameworkHandle, "CFDateCreate", "")
 	registerFunc(&_cFDateFormatterCopyProperty, &_cFDateFormatterCopyPropertyErr, frameworkHandle, "CFDateFormatterCopyProperty", "")
-	registerFunc(&_cFDateFormatterCreate, &_cFDateFormatterCreateErr, frameworkHandle, "CFDateFormatterCreate", "")
+	registerSymbol(&_cFDateFormatterCreateSymbol, &_cFDateFormatterCreateErr, frameworkHandle, "CFDateFormatterCreate", "")
 	registerSymbol(&_cFDateFormatterCreateDateFormatFromTemplateSymbol, &_cFDateFormatterCreateDateFormatFromTemplateErr, frameworkHandle, "CFDateFormatterCreateDateFormatFromTemplate", "10.6")
-	registerFunc(&_cFDateFormatterCreateDateFromString, &_cFDateFormatterCreateDateFromStringErr, frameworkHandle, "CFDateFormatterCreateDateFromString", "")
-	registerFunc(&_cFDateFormatterCreateISO8601Formatter, &_cFDateFormatterCreateISO8601FormatterErr, frameworkHandle, "CFDateFormatterCreateISO8601Formatter", "10.12")
-	registerFunc(&_cFDateFormatterCreateStringWithAbsoluteTime, &_cFDateFormatterCreateStringWithAbsoluteTimeErr, frameworkHandle, "CFDateFormatterCreateStringWithAbsoluteTime", "")
-	registerFunc(&_cFDateFormatterCreateStringWithDate, &_cFDateFormatterCreateStringWithDateErr, frameworkHandle, "CFDateFormatterCreateStringWithDate", "")
-	registerFunc(&_cFDateFormatterGetAbsoluteTimeFromString, &_cFDateFormatterGetAbsoluteTimeFromStringErr, frameworkHandle, "CFDateFormatterGetAbsoluteTimeFromString", "")
-	registerFunc(&_cFDateFormatterGetDateStyle, &_cFDateFormatterGetDateStyleErr, frameworkHandle, "CFDateFormatterGetDateStyle", "")
-	registerFunc(&_cFDateFormatterGetFormat, &_cFDateFormatterGetFormatErr, frameworkHandle, "CFDateFormatterGetFormat", "")
-	registerFunc(&_cFDateFormatterGetLocale, &_cFDateFormatterGetLocaleErr, frameworkHandle, "CFDateFormatterGetLocale", "")
-	registerFunc(&_cFDateFormatterGetTimeStyle, &_cFDateFormatterGetTimeStyleErr, frameworkHandle, "CFDateFormatterGetTimeStyle", "")
+	registerSymbol(&_cFDateFormatterCreateDateFromStringSymbol, &_cFDateFormatterCreateDateFromStringErr, frameworkHandle, "CFDateFormatterCreateDateFromString", "")
+	registerSymbol(&_cFDateFormatterCreateISO8601FormatterSymbol, &_cFDateFormatterCreateISO8601FormatterErr, frameworkHandle, "CFDateFormatterCreateISO8601Formatter", "10.12")
+	registerSymbol(&_cFDateFormatterCreateStringWithAbsoluteTimeSymbol, &_cFDateFormatterCreateStringWithAbsoluteTimeErr, frameworkHandle, "CFDateFormatterCreateStringWithAbsoluteTime", "")
+	registerSymbol(&_cFDateFormatterCreateStringWithDateSymbol, &_cFDateFormatterCreateStringWithDateErr, frameworkHandle, "CFDateFormatterCreateStringWithDate", "")
+	registerSymbol(&_cFDateFormatterGetAbsoluteTimeFromStringSymbol, &_cFDateFormatterGetAbsoluteTimeFromStringErr, frameworkHandle, "CFDateFormatterGetAbsoluteTimeFromString", "")
+	registerSymbol(&_cFDateFormatterGetDateStyleSymbol, &_cFDateFormatterGetDateStyleErr, frameworkHandle, "CFDateFormatterGetDateStyle", "")
+	registerSymbol(&_cFDateFormatterGetFormatSymbol, &_cFDateFormatterGetFormatErr, frameworkHandle, "CFDateFormatterGetFormat", "")
+	registerSymbol(&_cFDateFormatterGetLocaleSymbol, &_cFDateFormatterGetLocaleErr, frameworkHandle, "CFDateFormatterGetLocale", "")
+	registerSymbol(&_cFDateFormatterGetTimeStyleSymbol, &_cFDateFormatterGetTimeStyleErr, frameworkHandle, "CFDateFormatterGetTimeStyle", "")
 	registerSymbol(&_cFDateFormatterGetTypeIDSymbol, &_cFDateFormatterGetTypeIDErr, frameworkHandle, "CFDateFormatterGetTypeID", "")
-	registerFunc(&_cFDateFormatterSetFormat, &_cFDateFormatterSetFormatErr, frameworkHandle, "CFDateFormatterSetFormat", "")
+	registerSymbol(&_cFDateFormatterSetFormatSymbol, &_cFDateFormatterSetFormatErr, frameworkHandle, "CFDateFormatterSetFormat", "")
 	registerFunc(&_cFDateFormatterSetProperty, &_cFDateFormatterSetPropertyErr, frameworkHandle, "CFDateFormatterSetProperty", "")
 	registerSymbol(&_cFDateGetAbsoluteTimeSymbol, &_cFDateGetAbsoluteTimeErr, frameworkHandle, "CFDateGetAbsoluteTime", "")
 	registerSymbol(&_cFDateGetTimeIntervalSinceDateSymbol, &_cFDateGetTimeIntervalSinceDateErr, frameworkHandle, "CFDateGetTimeIntervalSinceDate", "")
 	registerSymbol(&_cFDateGetTypeIDSymbol, &_cFDateGetTypeIDErr, frameworkHandle, "CFDateGetTypeID", "")
-	registerFunc(&_cFDictionaryAddValue, &_cFDictionaryAddValueErr, frameworkHandle, "CFDictionaryAddValue", "")
+	registerSymbol(&_cFDictionaryAddValueSymbol, &_cFDictionaryAddValueErr, frameworkHandle, "CFDictionaryAddValue", "")
 	registerFunc(&_cFDictionaryApplyFunction, &_cFDictionaryApplyFunctionErr, frameworkHandle, "CFDictionaryApplyFunction", "")
 	registerSymbol(&_cFDictionaryContainsKeySymbol, &_cFDictionaryContainsKeyErr, frameworkHandle, "CFDictionaryContainsKey", "")
 	registerSymbol(&_cFDictionaryContainsValueSymbol, &_cFDictionaryContainsValueErr, frameworkHandle, "CFDictionaryContainsValue", "")
 	registerSymbol(&_cFDictionaryCreateSymbol, &_cFDictionaryCreateErr, frameworkHandle, "CFDictionaryCreate", "")
 	registerSymbol(&_cFDictionaryCreateCopySymbol, &_cFDictionaryCreateCopyErr, frameworkHandle, "CFDictionaryCreateCopy", "")
-	registerFunc(&_cFDictionaryCreateMutable, &_cFDictionaryCreateMutableErr, frameworkHandle, "CFDictionaryCreateMutable", "")
-	registerFunc(&_cFDictionaryCreateMutableCopy, &_cFDictionaryCreateMutableCopyErr, frameworkHandle, "CFDictionaryCreateMutableCopy", "")
+	registerSymbol(&_cFDictionaryCreateMutableSymbol, &_cFDictionaryCreateMutableErr, frameworkHandle, "CFDictionaryCreateMutable", "")
+	registerSymbol(&_cFDictionaryCreateMutableCopySymbol, &_cFDictionaryCreateMutableCopyErr, frameworkHandle, "CFDictionaryCreateMutableCopy", "")
 	registerSymbol(&_cFDictionaryGetCountSymbol, &_cFDictionaryGetCountErr, frameworkHandle, "CFDictionaryGetCount", "")
 	registerSymbol(&_cFDictionaryGetCountOfKeySymbol, &_cFDictionaryGetCountOfKeyErr, frameworkHandle, "CFDictionaryGetCountOfKey", "")
 	registerSymbol(&_cFDictionaryGetCountOfValueSymbol, &_cFDictionaryGetCountOfValueErr, frameworkHandle, "CFDictionaryGetCountOfValue", "")
@@ -22149,45 +22654,45 @@ func init() {
 	registerSymbol(&_cFDictionaryGetTypeIDSymbol, &_cFDictionaryGetTypeIDErr, frameworkHandle, "CFDictionaryGetTypeID", "")
 	registerSymbol(&_cFDictionaryGetValueSymbol, &_cFDictionaryGetValueErr, frameworkHandle, "CFDictionaryGetValue", "")
 	registerSymbol(&_cFDictionaryGetValueIfPresentSymbol, &_cFDictionaryGetValueIfPresentErr, frameworkHandle, "CFDictionaryGetValueIfPresent", "")
-	registerFunc(&_cFDictionaryRemoveAllValues, &_cFDictionaryRemoveAllValuesErr, frameworkHandle, "CFDictionaryRemoveAllValues", "")
-	registerFunc(&_cFDictionaryRemoveValue, &_cFDictionaryRemoveValueErr, frameworkHandle, "CFDictionaryRemoveValue", "")
-	registerFunc(&_cFDictionaryReplaceValue, &_cFDictionaryReplaceValueErr, frameworkHandle, "CFDictionaryReplaceValue", "")
-	registerFunc(&_cFDictionarySetValue, &_cFDictionarySetValueErr, frameworkHandle, "CFDictionarySetValue", "")
+	registerSymbol(&_cFDictionaryRemoveAllValuesSymbol, &_cFDictionaryRemoveAllValuesErr, frameworkHandle, "CFDictionaryRemoveAllValues", "")
+	registerSymbol(&_cFDictionaryRemoveValueSymbol, &_cFDictionaryRemoveValueErr, frameworkHandle, "CFDictionaryRemoveValue", "")
+	registerSymbol(&_cFDictionaryReplaceValueSymbol, &_cFDictionaryReplaceValueErr, frameworkHandle, "CFDictionaryReplaceValue", "")
+	registerSymbol(&_cFDictionarySetValueSymbol, &_cFDictionarySetValueErr, frameworkHandle, "CFDictionarySetValue", "")
 	registerFunc(&_cFEqual, &_cFEqualErr, frameworkHandle, "CFEqual", "")
-	registerFunc(&_cFErrorCopyDescription, &_cFErrorCopyDescriptionErr, frameworkHandle, "CFErrorCopyDescription", "10.5")
-	registerFunc(&_cFErrorCopyFailureReason, &_cFErrorCopyFailureReasonErr, frameworkHandle, "CFErrorCopyFailureReason", "10.5")
-	registerFunc(&_cFErrorCopyRecoverySuggestion, &_cFErrorCopyRecoverySuggestionErr, frameworkHandle, "CFErrorCopyRecoverySuggestion", "10.5")
-	registerFunc(&_cFErrorCopyUserInfo, &_cFErrorCopyUserInfoErr, frameworkHandle, "CFErrorCopyUserInfo", "10.5")
+	registerSymbol(&_cFErrorCopyDescriptionSymbol, &_cFErrorCopyDescriptionErr, frameworkHandle, "CFErrorCopyDescription", "10.5")
+	registerSymbol(&_cFErrorCopyFailureReasonSymbol, &_cFErrorCopyFailureReasonErr, frameworkHandle, "CFErrorCopyFailureReason", "10.5")
+	registerSymbol(&_cFErrorCopyRecoverySuggestionSymbol, &_cFErrorCopyRecoverySuggestionErr, frameworkHandle, "CFErrorCopyRecoverySuggestion", "10.5")
+	registerSymbol(&_cFErrorCopyUserInfoSymbol, &_cFErrorCopyUserInfoErr, frameworkHandle, "CFErrorCopyUserInfo", "10.5")
 	registerFunc(&_cFErrorCreate, &_cFErrorCreateErr, frameworkHandle, "CFErrorCreate", "10.5")
 	registerFunc(&_cFErrorCreateWithUserInfoKeysAndValues, &_cFErrorCreateWithUserInfoKeysAndValuesErr, frameworkHandle, "CFErrorCreateWithUserInfoKeysAndValues", "10.5")
-	registerFunc(&_cFErrorGetCode, &_cFErrorGetCodeErr, frameworkHandle, "CFErrorGetCode", "10.5")
+	registerSymbol(&_cFErrorGetCodeSymbol, &_cFErrorGetCodeErr, frameworkHandle, "CFErrorGetCode", "10.5")
 	registerFunc(&_cFErrorGetDomain, &_cFErrorGetDomainErr, frameworkHandle, "CFErrorGetDomain", "10.5")
 	registerSymbol(&_cFErrorGetTypeIDSymbol, &_cFErrorGetTypeIDErr, frameworkHandle, "CFErrorGetTypeID", "10.5")
 	registerFunc(&_cFFileDescriptorCreate, &_cFFileDescriptorCreateErr, frameworkHandle, "CFFileDescriptorCreate", "10.5")
-	registerFunc(&_cFFileDescriptorCreateRunLoopSource, &_cFFileDescriptorCreateRunLoopSourceErr, frameworkHandle, "CFFileDescriptorCreateRunLoopSource", "10.5")
-	registerFunc(&_cFFileDescriptorDisableCallBacks, &_cFFileDescriptorDisableCallBacksErr, frameworkHandle, "CFFileDescriptorDisableCallBacks", "10.5")
-	registerFunc(&_cFFileDescriptorEnableCallBacks, &_cFFileDescriptorEnableCallBacksErr, frameworkHandle, "CFFileDescriptorEnableCallBacks", "10.5")
-	registerFunc(&_cFFileDescriptorGetContext, &_cFFileDescriptorGetContextErr, frameworkHandle, "CFFileDescriptorGetContext", "10.5")
-	registerFunc(&_cFFileDescriptorGetNativeDescriptor, &_cFFileDescriptorGetNativeDescriptorErr, frameworkHandle, "CFFileDescriptorGetNativeDescriptor", "10.5")
+	registerSymbol(&_cFFileDescriptorCreateRunLoopSourceSymbol, &_cFFileDescriptorCreateRunLoopSourceErr, frameworkHandle, "CFFileDescriptorCreateRunLoopSource", "10.5")
+	registerSymbol(&_cFFileDescriptorDisableCallBacksSymbol, &_cFFileDescriptorDisableCallBacksErr, frameworkHandle, "CFFileDescriptorDisableCallBacks", "10.5")
+	registerSymbol(&_cFFileDescriptorEnableCallBacksSymbol, &_cFFileDescriptorEnableCallBacksErr, frameworkHandle, "CFFileDescriptorEnableCallBacks", "10.5")
+	registerSymbol(&_cFFileDescriptorGetContextSymbol, &_cFFileDescriptorGetContextErr, frameworkHandle, "CFFileDescriptorGetContext", "10.5")
+	registerSymbol(&_cFFileDescriptorGetNativeDescriptorSymbol, &_cFFileDescriptorGetNativeDescriptorErr, frameworkHandle, "CFFileDescriptorGetNativeDescriptor", "10.5")
 	registerSymbol(&_cFFileDescriptorGetTypeIDSymbol, &_cFFileDescriptorGetTypeIDErr, frameworkHandle, "CFFileDescriptorGetTypeID", "10.5")
-	registerFunc(&_cFFileDescriptorInvalidate, &_cFFileDescriptorInvalidateErr, frameworkHandle, "CFFileDescriptorInvalidate", "10.5")
-	registerFunc(&_cFFileDescriptorIsValid, &_cFFileDescriptorIsValidErr, frameworkHandle, "CFFileDescriptorIsValid", "10.5")
-	registerFunc(&_cFFileSecurityClearProperties, &_cFFileSecurityClearPropertiesErr, frameworkHandle, "CFFileSecurityClearProperties", "10.8")
-	registerFunc(&_cFFileSecurityCopyAccessControlList, &_cFFileSecurityCopyAccessControlListErr, frameworkHandle, "CFFileSecurityCopyAccessControlList", "10.7")
-	registerFunc(&_cFFileSecurityCopyGroupUUID, &_cFFileSecurityCopyGroupUUIDErr, frameworkHandle, "CFFileSecurityCopyGroupUUID", "10.7")
-	registerFunc(&_cFFileSecurityCopyOwnerUUID, &_cFFileSecurityCopyOwnerUUIDErr, frameworkHandle, "CFFileSecurityCopyOwnerUUID", "10.7")
-	registerFunc(&_cFFileSecurityCreate, &_cFFileSecurityCreateErr, frameworkHandle, "CFFileSecurityCreate", "10.7")
-	registerFunc(&_cFFileSecurityCreateCopy, &_cFFileSecurityCreateCopyErr, frameworkHandle, "CFFileSecurityCreateCopy", "10.7")
-	registerFunc(&_cFFileSecurityGetGroup, &_cFFileSecurityGetGroupErr, frameworkHandle, "CFFileSecurityGetGroup", "10.7")
-	registerFunc(&_cFFileSecurityGetMode, &_cFFileSecurityGetModeErr, frameworkHandle, "CFFileSecurityGetMode", "10.7")
-	registerFunc(&_cFFileSecurityGetOwner, &_cFFileSecurityGetOwnerErr, frameworkHandle, "CFFileSecurityGetOwner", "10.7")
+	registerSymbol(&_cFFileDescriptorInvalidateSymbol, &_cFFileDescriptorInvalidateErr, frameworkHandle, "CFFileDescriptorInvalidate", "10.5")
+	registerSymbol(&_cFFileDescriptorIsValidSymbol, &_cFFileDescriptorIsValidErr, frameworkHandle, "CFFileDescriptorIsValid", "10.5")
+	registerSymbol(&_cFFileSecurityClearPropertiesSymbol, &_cFFileSecurityClearPropertiesErr, frameworkHandle, "CFFileSecurityClearProperties", "10.8")
+	registerSymbol(&_cFFileSecurityCopyAccessControlListSymbol, &_cFFileSecurityCopyAccessControlListErr, frameworkHandle, "CFFileSecurityCopyAccessControlList", "10.7")
+	registerSymbol(&_cFFileSecurityCopyGroupUUIDSymbol, &_cFFileSecurityCopyGroupUUIDErr, frameworkHandle, "CFFileSecurityCopyGroupUUID", "10.7")
+	registerSymbol(&_cFFileSecurityCopyOwnerUUIDSymbol, &_cFFileSecurityCopyOwnerUUIDErr, frameworkHandle, "CFFileSecurityCopyOwnerUUID", "10.7")
+	registerSymbol(&_cFFileSecurityCreateSymbol, &_cFFileSecurityCreateErr, frameworkHandle, "CFFileSecurityCreate", "10.7")
+	registerSymbol(&_cFFileSecurityCreateCopySymbol, &_cFFileSecurityCreateCopyErr, frameworkHandle, "CFFileSecurityCreateCopy", "10.7")
+	registerSymbol(&_cFFileSecurityGetGroupSymbol, &_cFFileSecurityGetGroupErr, frameworkHandle, "CFFileSecurityGetGroup", "10.7")
+	registerSymbol(&_cFFileSecurityGetModeSymbol, &_cFFileSecurityGetModeErr, frameworkHandle, "CFFileSecurityGetMode", "10.7")
+	registerSymbol(&_cFFileSecurityGetOwnerSymbol, &_cFFileSecurityGetOwnerErr, frameworkHandle, "CFFileSecurityGetOwner", "10.7")
 	registerSymbol(&_cFFileSecurityGetTypeIDSymbol, &_cFFileSecurityGetTypeIDErr, frameworkHandle, "CFFileSecurityGetTypeID", "10.7")
-	registerFunc(&_cFFileSecuritySetAccessControlList, &_cFFileSecuritySetAccessControlListErr, frameworkHandle, "CFFileSecuritySetAccessControlList", "10.7")
-	registerFunc(&_cFFileSecuritySetGroup, &_cFFileSecuritySetGroupErr, frameworkHandle, "CFFileSecuritySetGroup", "10.7")
-	registerFunc(&_cFFileSecuritySetGroupUUID, &_cFFileSecuritySetGroupUUIDErr, frameworkHandle, "CFFileSecuritySetGroupUUID", "10.7")
-	registerFunc(&_cFFileSecuritySetMode, &_cFFileSecuritySetModeErr, frameworkHandle, "CFFileSecuritySetMode", "10.7")
-	registerFunc(&_cFFileSecuritySetOwner, &_cFFileSecuritySetOwnerErr, frameworkHandle, "CFFileSecuritySetOwner", "10.7")
-	registerFunc(&_cFFileSecuritySetOwnerUUID, &_cFFileSecuritySetOwnerUUIDErr, frameworkHandle, "CFFileSecuritySetOwnerUUID", "10.7")
+	registerSymbol(&_cFFileSecuritySetAccessControlListSymbol, &_cFFileSecuritySetAccessControlListErr, frameworkHandle, "CFFileSecuritySetAccessControlList", "10.7")
+	registerSymbol(&_cFFileSecuritySetGroupSymbol, &_cFFileSecuritySetGroupErr, frameworkHandle, "CFFileSecuritySetGroup", "10.7")
+	registerSymbol(&_cFFileSecuritySetGroupUUIDSymbol, &_cFFileSecuritySetGroupUUIDErr, frameworkHandle, "CFFileSecuritySetGroupUUID", "10.7")
+	registerSymbol(&_cFFileSecuritySetModeSymbol, &_cFFileSecuritySetModeErr, frameworkHandle, "CFFileSecuritySetMode", "10.7")
+	registerSymbol(&_cFFileSecuritySetOwnerSymbol, &_cFFileSecuritySetOwnerErr, frameworkHandle, "CFFileSecuritySetOwner", "10.7")
+	registerSymbol(&_cFFileSecuritySetOwnerUUIDSymbol, &_cFFileSecuritySetOwnerUUIDErr, frameworkHandle, "CFFileSecuritySetOwnerUUID", "10.7")
 	registerFunc(&_cFGetAllocator, &_cFGetAllocatorErr, frameworkHandle, "CFGetAllocator", "")
 	registerFunc(&_cFGetRetainCount, &_cFGetRetainCountErr, frameworkHandle, "CFGetRetainCount", "")
 	registerFunc(&_cFGetTypeID, &_cFGetTypeIDErr, frameworkHandle, "CFGetTypeID", "")
@@ -22218,54 +22723,54 @@ func init() {
 	registerFunc(&_cFLocaleGetValue, &_cFLocaleGetValueErr, frameworkHandle, "CFLocaleGetValue", "")
 	registerFunc(&_cFLocaleGetWindowsLocaleCodeFromLocaleIdentifier, &_cFLocaleGetWindowsLocaleCodeFromLocaleIdentifierErr, frameworkHandle, "CFLocaleGetWindowsLocaleCodeFromLocaleIdentifier", "10.6")
 	registerFunc(&_cFMachPortCreate, &_cFMachPortCreateErr, frameworkHandle, "CFMachPortCreate", "")
-	registerFunc(&_cFMachPortCreateRunLoopSource, &_cFMachPortCreateRunLoopSourceErr, frameworkHandle, "CFMachPortCreateRunLoopSource", "")
+	registerSymbol(&_cFMachPortCreateRunLoopSourceSymbol, &_cFMachPortCreateRunLoopSourceErr, frameworkHandle, "CFMachPortCreateRunLoopSource", "")
 	registerFunc(&_cFMachPortCreateWithPort, &_cFMachPortCreateWithPortErr, frameworkHandle, "CFMachPortCreateWithPort", "")
-	registerFunc(&_cFMachPortGetContext, &_cFMachPortGetContextErr, frameworkHandle, "CFMachPortGetContext", "")
+	registerSymbol(&_cFMachPortGetContextSymbol, &_cFMachPortGetContextErr, frameworkHandle, "CFMachPortGetContext", "")
 	registerFunc(&_cFMachPortGetInvalidationCallBack, &_cFMachPortGetInvalidationCallBackErr, frameworkHandle, "CFMachPortGetInvalidationCallBack", "")
-	registerFunc(&_cFMachPortGetPort, &_cFMachPortGetPortErr, frameworkHandle, "CFMachPortGetPort", "")
+	registerSymbol(&_cFMachPortGetPortSymbol, &_cFMachPortGetPortErr, frameworkHandle, "CFMachPortGetPort", "")
 	registerSymbol(&_cFMachPortGetTypeIDSymbol, &_cFMachPortGetTypeIDErr, frameworkHandle, "CFMachPortGetTypeID", "")
-	registerFunc(&_cFMachPortInvalidate, &_cFMachPortInvalidateErr, frameworkHandle, "CFMachPortInvalidate", "")
-	registerFunc(&_cFMachPortIsValid, &_cFMachPortIsValidErr, frameworkHandle, "CFMachPortIsValid", "")
+	registerSymbol(&_cFMachPortInvalidateSymbol, &_cFMachPortInvalidateErr, frameworkHandle, "CFMachPortInvalidate", "")
+	registerSymbol(&_cFMachPortIsValidSymbol, &_cFMachPortIsValidErr, frameworkHandle, "CFMachPortIsValid", "")
 	registerFunc(&_cFMachPortSetInvalidationCallBack, &_cFMachPortSetInvalidationCallBackErr, frameworkHandle, "CFMachPortSetInvalidationCallBack", "")
 	registerFunc(&_cFMakeCollectable, &_cFMakeCollectableErr, frameworkHandle, "CFMakeCollectable", "")
 	registerFunc(&_cFMessagePortCreateLocal, &_cFMessagePortCreateLocalErr, frameworkHandle, "CFMessagePortCreateLocal", "")
-	registerFunc(&_cFMessagePortCreateRemote, &_cFMessagePortCreateRemoteErr, frameworkHandle, "CFMessagePortCreateRemote", "")
-	registerFunc(&_cFMessagePortCreateRunLoopSource, &_cFMessagePortCreateRunLoopSourceErr, frameworkHandle, "CFMessagePortCreateRunLoopSource", "")
-	registerFunc(&_cFMessagePortGetContext, &_cFMessagePortGetContextErr, frameworkHandle, "CFMessagePortGetContext", "")
+	registerSymbol(&_cFMessagePortCreateRemoteSymbol, &_cFMessagePortCreateRemoteErr, frameworkHandle, "CFMessagePortCreateRemote", "")
+	registerSymbol(&_cFMessagePortCreateRunLoopSourceSymbol, &_cFMessagePortCreateRunLoopSourceErr, frameworkHandle, "CFMessagePortCreateRunLoopSource", "")
+	registerSymbol(&_cFMessagePortGetContextSymbol, &_cFMessagePortGetContextErr, frameworkHandle, "CFMessagePortGetContext", "")
 	registerFunc(&_cFMessagePortGetInvalidationCallBack, &_cFMessagePortGetInvalidationCallBackErr, frameworkHandle, "CFMessagePortGetInvalidationCallBack", "")
-	registerFunc(&_cFMessagePortGetName, &_cFMessagePortGetNameErr, frameworkHandle, "CFMessagePortGetName", "")
+	registerSymbol(&_cFMessagePortGetNameSymbol, &_cFMessagePortGetNameErr, frameworkHandle, "CFMessagePortGetName", "")
 	registerSymbol(&_cFMessagePortGetTypeIDSymbol, &_cFMessagePortGetTypeIDErr, frameworkHandle, "CFMessagePortGetTypeID", "")
-	registerFunc(&_cFMessagePortInvalidate, &_cFMessagePortInvalidateErr, frameworkHandle, "CFMessagePortInvalidate", "")
-	registerFunc(&_cFMessagePortIsRemote, &_cFMessagePortIsRemoteErr, frameworkHandle, "CFMessagePortIsRemote", "")
-	registerFunc(&_cFMessagePortIsValid, &_cFMessagePortIsValidErr, frameworkHandle, "CFMessagePortIsValid", "")
-	registerFunc(&_cFMessagePortSendRequest, &_cFMessagePortSendRequestErr, frameworkHandle, "CFMessagePortSendRequest", "")
+	registerSymbol(&_cFMessagePortInvalidateSymbol, &_cFMessagePortInvalidateErr, frameworkHandle, "CFMessagePortInvalidate", "")
+	registerSymbol(&_cFMessagePortIsRemoteSymbol, &_cFMessagePortIsRemoteErr, frameworkHandle, "CFMessagePortIsRemote", "")
+	registerSymbol(&_cFMessagePortIsValidSymbol, &_cFMessagePortIsValidErr, frameworkHandle, "CFMessagePortIsValid", "")
+	registerSymbol(&_cFMessagePortSendRequestSymbol, &_cFMessagePortSendRequestErr, frameworkHandle, "CFMessagePortSendRequest", "")
 	registerFunc(&_cFMessagePortSetDispatchQueue, &_cFMessagePortSetDispatchQueueErr, frameworkHandle, "CFMessagePortSetDispatchQueue", "10.6")
 	registerFunc(&_cFMessagePortSetInvalidationCallBack, &_cFMessagePortSetInvalidationCallBackErr, frameworkHandle, "CFMessagePortSetInvalidationCallBack", "")
-	registerFunc(&_cFMessagePortSetName, &_cFMessagePortSetNameErr, frameworkHandle, "CFMessagePortSetName", "")
+	registerSymbol(&_cFMessagePortSetNameSymbol, &_cFMessagePortSetNameErr, frameworkHandle, "CFMessagePortSetName", "")
 	registerFunc(&_cFNotificationCenterAddObserver, &_cFNotificationCenterAddObserverErr, frameworkHandle, "CFNotificationCenterAddObserver", "")
-	registerFunc(&_cFNotificationCenterGetDarwinNotifyCenter, &_cFNotificationCenterGetDarwinNotifyCenterErr, frameworkHandle, "CFNotificationCenterGetDarwinNotifyCenter", "")
-	registerFunc(&_cFNotificationCenterGetDistributedCenter, &_cFNotificationCenterGetDistributedCenterErr, frameworkHandle, "CFNotificationCenterGetDistributedCenter", "")
-	registerFunc(&_cFNotificationCenterGetLocalCenter, &_cFNotificationCenterGetLocalCenterErr, frameworkHandle, "CFNotificationCenterGetLocalCenter", "")
+	registerSymbol(&_cFNotificationCenterGetDarwinNotifyCenterSymbol, &_cFNotificationCenterGetDarwinNotifyCenterErr, frameworkHandle, "CFNotificationCenterGetDarwinNotifyCenter", "")
+	registerSymbol(&_cFNotificationCenterGetDistributedCenterSymbol, &_cFNotificationCenterGetDistributedCenterErr, frameworkHandle, "CFNotificationCenterGetDistributedCenter", "")
+	registerSymbol(&_cFNotificationCenterGetLocalCenterSymbol, &_cFNotificationCenterGetLocalCenterErr, frameworkHandle, "CFNotificationCenterGetLocalCenter", "")
 	registerSymbol(&_cFNotificationCenterGetTypeIDSymbol, &_cFNotificationCenterGetTypeIDErr, frameworkHandle, "CFNotificationCenterGetTypeID", "")
 	registerFunc(&_cFNotificationCenterPostNotification, &_cFNotificationCenterPostNotificationErr, frameworkHandle, "CFNotificationCenterPostNotification", "")
 	registerFunc(&_cFNotificationCenterPostNotificationWithOptions, &_cFNotificationCenterPostNotificationWithOptionsErr, frameworkHandle, "CFNotificationCenterPostNotificationWithOptions", "")
-	registerFunc(&_cFNotificationCenterRemoveEveryObserver, &_cFNotificationCenterRemoveEveryObserverErr, frameworkHandle, "CFNotificationCenterRemoveEveryObserver", "")
+	registerSymbol(&_cFNotificationCenterRemoveEveryObserverSymbol, &_cFNotificationCenterRemoveEveryObserverErr, frameworkHandle, "CFNotificationCenterRemoveEveryObserver", "")
 	registerFunc(&_cFNotificationCenterRemoveObserver, &_cFNotificationCenterRemoveObserverErr, frameworkHandle, "CFNotificationCenterRemoveObserver", "")
 	registerSymbol(&_cFNullGetTypeIDSymbol, &_cFNullGetTypeIDErr, frameworkHandle, "CFNullGetTypeID", "")
 	registerSymbol(&_cFNumberCompareSymbol, &_cFNumberCompareErr, frameworkHandle, "CFNumberCompare", "")
 	registerSymbol(&_cFNumberCreateSymbol, &_cFNumberCreateErr, frameworkHandle, "CFNumberCreate", "")
 	registerFunc(&_cFNumberFormatterCopyProperty, &_cFNumberFormatterCopyPropertyErr, frameworkHandle, "CFNumberFormatterCopyProperty", "")
-	registerFunc(&_cFNumberFormatterCreate, &_cFNumberFormatterCreateErr, frameworkHandle, "CFNumberFormatterCreate", "")
-	registerFunc(&_cFNumberFormatterCreateNumberFromString, &_cFNumberFormatterCreateNumberFromStringErr, frameworkHandle, "CFNumberFormatterCreateNumberFromString", "")
-	registerFunc(&_cFNumberFormatterCreateStringWithNumber, &_cFNumberFormatterCreateStringWithNumberErr, frameworkHandle, "CFNumberFormatterCreateStringWithNumber", "")
-	registerFunc(&_cFNumberFormatterCreateStringWithValue, &_cFNumberFormatterCreateStringWithValueErr, frameworkHandle, "CFNumberFormatterCreateStringWithValue", "")
+	registerSymbol(&_cFNumberFormatterCreateSymbol, &_cFNumberFormatterCreateErr, frameworkHandle, "CFNumberFormatterCreate", "")
+	registerSymbol(&_cFNumberFormatterCreateNumberFromStringSymbol, &_cFNumberFormatterCreateNumberFromStringErr, frameworkHandle, "CFNumberFormatterCreateNumberFromString", "")
+	registerSymbol(&_cFNumberFormatterCreateStringWithNumberSymbol, &_cFNumberFormatterCreateStringWithNumberErr, frameworkHandle, "CFNumberFormatterCreateStringWithNumber", "")
+	registerSymbol(&_cFNumberFormatterCreateStringWithValueSymbol, &_cFNumberFormatterCreateStringWithValueErr, frameworkHandle, "CFNumberFormatterCreateStringWithValue", "")
 	registerFunc(&_cFNumberFormatterGetDecimalInfoForCurrencyCode, &_cFNumberFormatterGetDecimalInfoForCurrencyCodeErr, frameworkHandle, "CFNumberFormatterGetDecimalInfoForCurrencyCode", "")
-	registerFunc(&_cFNumberFormatterGetFormat, &_cFNumberFormatterGetFormatErr, frameworkHandle, "CFNumberFormatterGetFormat", "")
-	registerFunc(&_cFNumberFormatterGetLocale, &_cFNumberFormatterGetLocaleErr, frameworkHandle, "CFNumberFormatterGetLocale", "")
-	registerFunc(&_cFNumberFormatterGetStyle, &_cFNumberFormatterGetStyleErr, frameworkHandle, "CFNumberFormatterGetStyle", "")
+	registerSymbol(&_cFNumberFormatterGetFormatSymbol, &_cFNumberFormatterGetFormatErr, frameworkHandle, "CFNumberFormatterGetFormat", "")
+	registerSymbol(&_cFNumberFormatterGetLocaleSymbol, &_cFNumberFormatterGetLocaleErr, frameworkHandle, "CFNumberFormatterGetLocale", "")
+	registerSymbol(&_cFNumberFormatterGetStyleSymbol, &_cFNumberFormatterGetStyleErr, frameworkHandle, "CFNumberFormatterGetStyle", "")
 	registerSymbol(&_cFNumberFormatterGetTypeIDSymbol, &_cFNumberFormatterGetTypeIDErr, frameworkHandle, "CFNumberFormatterGetTypeID", "")
-	registerFunc(&_cFNumberFormatterGetValueFromString, &_cFNumberFormatterGetValueFromStringErr, frameworkHandle, "CFNumberFormatterGetValueFromString", "")
-	registerFunc(&_cFNumberFormatterSetFormat, &_cFNumberFormatterSetFormatErr, frameworkHandle, "CFNumberFormatterSetFormat", "")
+	registerSymbol(&_cFNumberFormatterGetValueFromStringSymbol, &_cFNumberFormatterGetValueFromStringErr, frameworkHandle, "CFNumberFormatterGetValueFromString", "")
+	registerSymbol(&_cFNumberFormatterSetFormatSymbol, &_cFNumberFormatterSetFormatErr, frameworkHandle, "CFNumberFormatterSetFormat", "")
 	registerFunc(&_cFNumberFormatterSetProperty, &_cFNumberFormatterSetPropertyErr, frameworkHandle, "CFNumberFormatterSetProperty", "")
 	registerSymbol(&_cFNumberGetByteSizeSymbol, &_cFNumberGetByteSizeErr, frameworkHandle, "CFNumberGetByteSize", "")
 	registerSymbol(&_cFNumberGetTypeSymbol, &_cFNumberGetTypeErr, frameworkHandle, "CFNumberGetType", "")
@@ -22273,29 +22778,30 @@ func init() {
 	registerSymbol(&_cFNumberGetValueSymbol, &_cFNumberGetValueErr, frameworkHandle, "CFNumberGetValue", "")
 	registerSymbol(&_cFNumberIsFloatTypeSymbol, &_cFNumberIsFloatTypeErr, frameworkHandle, "CFNumberIsFloatType", "")
 	registerSymbol(&_cFPlugInAddInstanceForFactorySymbol, &_cFPlugInAddInstanceForFactoryErr, frameworkHandle, "CFPlugInAddInstanceForFactory", "")
-	registerFunc(&_cFPlugInCreate, &_cFPlugInCreateErr, frameworkHandle, "CFPlugInCreate", "")
+	registerSymbol(&_cFPlugInCreateSymbol, &_cFPlugInCreateErr, frameworkHandle, "CFPlugInCreate", "")
 	registerSymbol(&_cFPlugInFindFactoriesForPlugInTypeSymbol, &_cFPlugInFindFactoriesForPlugInTypeErr, frameworkHandle, "CFPlugInFindFactoriesForPlugInType", "")
-	registerFunc(&_cFPlugInFindFactoriesForPlugInTypeInPlugIn, &_cFPlugInFindFactoriesForPlugInTypeInPlugInErr, frameworkHandle, "CFPlugInFindFactoriesForPlugInTypeInPlugIn", "")
-	registerFunc(&_cFPlugInGetBundle, &_cFPlugInGetBundleErr, frameworkHandle, "CFPlugInGetBundle", "")
+	registerSymbol(&_cFPlugInFindFactoriesForPlugInTypeInPlugInSymbol, &_cFPlugInFindFactoriesForPlugInTypeInPlugInErr, frameworkHandle, "CFPlugInFindFactoriesForPlugInTypeInPlugIn", "")
+	registerSymbol(&_cFPlugInGetBundleSymbol, &_cFPlugInGetBundleErr, frameworkHandle, "CFPlugInGetBundle", "")
 	registerSymbol(&_cFPlugInGetTypeIDSymbol, &_cFPlugInGetTypeIDErr, frameworkHandle, "CFPlugInGetTypeID", "")
 	registerSymbol(&_cFPlugInInstanceCreateSymbol, &_cFPlugInInstanceCreateErr, frameworkHandle, "CFPlugInInstanceCreate", "")
-	registerFunc(&_cFPlugInInstanceCreateWithInstanceDataSize, &_cFPlugInInstanceCreateWithInstanceDataSizeErr, frameworkHandle, "CFPlugInInstanceCreateWithInstanceDataSize", "")
-	registerFunc(&_cFPlugInInstanceGetFactoryName, &_cFPlugInInstanceGetFactoryNameErr, frameworkHandle, "CFPlugInInstanceGetFactoryName", "")
-	registerFunc(&_cFPlugInInstanceGetInstanceData, &_cFPlugInInstanceGetInstanceDataErr, frameworkHandle, "CFPlugInInstanceGetInstanceData", "")
-	registerFunc(&_cFPlugInInstanceGetInterfaceFunctionTable, &_cFPlugInInstanceGetInterfaceFunctionTableErr, frameworkHandle, "CFPlugInInstanceGetInterfaceFunctionTable", "")
-	registerSymbol(&_cFPlugInInstanceGetTypeIDSymbol, &_cFPlugInInstanceGetTypeIDErr, frameworkHandle, "CFPlugInInstanceGetTypeID", "")
-	registerFunc(&_cFPlugInIsLoadOnDemand, &_cFPlugInIsLoadOnDemandErr, frameworkHandle, "CFPlugInIsLoadOnDemand", "")
+	registerFunc(&_cFPlugInInstanceCreateWithInstanceDataSize, &_cFPlugInInstanceCreateWithInstanceDataSizeErr, frameworkHandle, "CFPlugInInstanceCreateWithInstanceDataSize", "10.0")
+	registerSymbol(&_cFPlugInInstanceGetFactoryNameSymbol, &_cFPlugInInstanceGetFactoryNameErr, frameworkHandle, "CFPlugInInstanceGetFactoryName", "10.0")
+	registerSymbol(&_cFPlugInInstanceGetInstanceDataSymbol, &_cFPlugInInstanceGetInstanceDataErr, frameworkHandle, "CFPlugInInstanceGetInstanceData", "10.0")
+	registerSymbol(&_cFPlugInInstanceGetInterfaceFunctionTableSymbol, &_cFPlugInInstanceGetInterfaceFunctionTableErr, frameworkHandle, "CFPlugInInstanceGetInterfaceFunctionTable", "10.0")
+	registerSymbol(&_cFPlugInInstanceGetTypeIDSymbol, &_cFPlugInInstanceGetTypeIDErr, frameworkHandle, "CFPlugInInstanceGetTypeID", "10.0")
+	registerSymbol(&_cFPlugInIsLoadOnDemandSymbol, &_cFPlugInIsLoadOnDemandErr, frameworkHandle, "CFPlugInIsLoadOnDemand", "")
 	registerFunc(&_cFPlugInRegisterFactoryFunction, &_cFPlugInRegisterFactoryFunctionErr, frameworkHandle, "CFPlugInRegisterFactoryFunction", "")
-	registerFunc(&_cFPlugInRegisterFactoryFunctionByName, &_cFPlugInRegisterFactoryFunctionByNameErr, frameworkHandle, "CFPlugInRegisterFactoryFunctionByName", "")
+	registerSymbol(&_cFPlugInRegisterFactoryFunctionByNameSymbol, &_cFPlugInRegisterFactoryFunctionByNameErr, frameworkHandle, "CFPlugInRegisterFactoryFunctionByName", "")
 	registerSymbol(&_cFPlugInRegisterPlugInTypeSymbol, &_cFPlugInRegisterPlugInTypeErr, frameworkHandle, "CFPlugInRegisterPlugInType", "")
 	registerSymbol(&_cFPlugInRemoveInstanceForFactorySymbol, &_cFPlugInRemoveInstanceForFactoryErr, frameworkHandle, "CFPlugInRemoveInstanceForFactory", "")
-	registerFunc(&_cFPlugInSetLoadOnDemand, &_cFPlugInSetLoadOnDemandErr, frameworkHandle, "CFPlugInSetLoadOnDemand", "")
+	registerSymbol(&_cFPlugInSetLoadOnDemandSymbol, &_cFPlugInSetLoadOnDemandErr, frameworkHandle, "CFPlugInSetLoadOnDemand", "")
 	registerSymbol(&_cFPlugInUnregisterFactorySymbol, &_cFPlugInUnregisterFactoryErr, frameworkHandle, "CFPlugInUnregisterFactory", "")
 	registerSymbol(&_cFPlugInUnregisterPlugInTypeSymbol, &_cFPlugInUnregisterPlugInTypeErr, frameworkHandle, "CFPlugInUnregisterPlugInType", "")
 	registerSymbol(&_cFPreferencesAddSuitePreferencesToAppSymbol, &_cFPreferencesAddSuitePreferencesToAppErr, frameworkHandle, "CFPreferencesAddSuitePreferencesToApp", "")
 	registerSymbol(&_cFPreferencesAppSynchronizeSymbol, &_cFPreferencesAppSynchronizeErr, frameworkHandle, "CFPreferencesAppSynchronize", "")
 	registerSymbol(&_cFPreferencesAppValueIsForcedSymbol, &_cFPreferencesAppValueIsForcedErr, frameworkHandle, "CFPreferencesAppValueIsForced", "")
 	registerSymbol(&_cFPreferencesCopyAppValueSymbol, &_cFPreferencesCopyAppValueErr, frameworkHandle, "CFPreferencesCopyAppValue", "")
+	registerSymbol(&_cFPreferencesCopyApplicationListSymbol, &_cFPreferencesCopyApplicationListErr, frameworkHandle, "CFPreferencesCopyApplicationList", "10.0")
 	registerSymbol(&_cFPreferencesCopyKeyListSymbol, &_cFPreferencesCopyKeyListErr, frameworkHandle, "CFPreferencesCopyKeyList", "")
 	registerSymbol(&_cFPreferencesCopyMultipleSymbol, &_cFPreferencesCopyMultipleErr, frameworkHandle, "CFPreferencesCopyMultiple", "")
 	registerSymbol(&_cFPreferencesCopyValueSymbol, &_cFPreferencesCopyValueErr, frameworkHandle, "CFPreferencesCopyValue", "")
@@ -22308,27 +22814,27 @@ func init() {
 	registerSymbol(&_cFPreferencesSynchronizeSymbol, &_cFPreferencesSynchronizeErr, frameworkHandle, "CFPreferencesSynchronize", "")
 	registerSymbol(&_cFPropertyListCreateDataSymbol, &_cFPropertyListCreateDataErr, frameworkHandle, "CFPropertyListCreateData", "10.6")
 	registerSymbol(&_cFPropertyListCreateDeepCopySymbol, &_cFPropertyListCreateDeepCopyErr, frameworkHandle, "CFPropertyListCreateDeepCopy", "")
-	registerFunc(&_cFPropertyListCreateFromStream, &_cFPropertyListCreateFromStreamErr, frameworkHandle, "CFPropertyListCreateFromStream", "10.2")
+	registerSymbol(&_cFPropertyListCreateFromStreamSymbol, &_cFPropertyListCreateFromStreamErr, frameworkHandle, "CFPropertyListCreateFromStream", "10.2")
 	registerSymbol(&_cFPropertyListCreateFromXMLDataSymbol, &_cFPropertyListCreateFromXMLDataErr, frameworkHandle, "CFPropertyListCreateFromXMLData", "10.0")
 	registerSymbol(&_cFPropertyListCreateWithDataSymbol, &_cFPropertyListCreateWithDataErr, frameworkHandle, "CFPropertyListCreateWithData", "10.6")
-	registerFunc(&_cFPropertyListCreateWithStream, &_cFPropertyListCreateWithStreamErr, frameworkHandle, "CFPropertyListCreateWithStream", "10.6")
+	registerSymbol(&_cFPropertyListCreateWithStreamSymbol, &_cFPropertyListCreateWithStreamErr, frameworkHandle, "CFPropertyListCreateWithStream", "10.6")
 	registerSymbol(&_cFPropertyListCreateXMLDataSymbol, &_cFPropertyListCreateXMLDataErr, frameworkHandle, "CFPropertyListCreateXMLData", "10.0")
 	registerSymbol(&_cFPropertyListIsValidSymbol, &_cFPropertyListIsValidErr, frameworkHandle, "CFPropertyListIsValid", "")
-	registerFunc(&_cFPropertyListWrite, &_cFPropertyListWriteErr, frameworkHandle, "CFPropertyListWrite", "10.6")
-	registerFunc(&_cFPropertyListWriteToStream, &_cFPropertyListWriteToStreamErr, frameworkHandle, "CFPropertyListWriteToStream", "10.2")
-	registerFunc(&_cFReadStreamClose, &_cFReadStreamCloseErr, frameworkHandle, "CFReadStreamClose", "")
+	registerSymbol(&_cFPropertyListWriteSymbol, &_cFPropertyListWriteErr, frameworkHandle, "CFPropertyListWrite", "10.6")
+	registerSymbol(&_cFPropertyListWriteToStreamSymbol, &_cFPropertyListWriteToStreamErr, frameworkHandle, "CFPropertyListWriteToStream", "10.2")
+	registerSymbol(&_cFReadStreamCloseSymbol, &_cFReadStreamCloseErr, frameworkHandle, "CFReadStreamClose", "")
 	registerFunc(&_cFReadStreamCopyDispatchQueue, &_cFReadStreamCopyDispatchQueueErr, frameworkHandle, "CFReadStreamCopyDispatchQueue", "10.9")
-	registerFunc(&_cFReadStreamCopyError, &_cFReadStreamCopyErrorErr, frameworkHandle, "CFReadStreamCopyError", "10.5")
+	registerSymbol(&_cFReadStreamCopyErrorSymbol, &_cFReadStreamCopyErrorErr, frameworkHandle, "CFReadStreamCopyError", "10.5")
 	registerFunc(&_cFReadStreamCopyProperty, &_cFReadStreamCopyPropertyErr, frameworkHandle, "CFReadStreamCopyProperty", "")
-	registerFunc(&_cFReadStreamCreateWithBytesNoCopy, &_cFReadStreamCreateWithBytesNoCopyErr, frameworkHandle, "CFReadStreamCreateWithBytesNoCopy", "")
-	registerFunc(&_cFReadStreamCreateWithFile, &_cFReadStreamCreateWithFileErr, frameworkHandle, "CFReadStreamCreateWithFile", "")
-	registerFunc(&_cFReadStreamGetBuffer, &_cFReadStreamGetBufferErr, frameworkHandle, "CFReadStreamGetBuffer", "")
+	registerSymbol(&_cFReadStreamCreateWithBytesNoCopySymbol, &_cFReadStreamCreateWithBytesNoCopyErr, frameworkHandle, "CFReadStreamCreateWithBytesNoCopy", "")
+	registerSymbol(&_cFReadStreamCreateWithFileSymbol, &_cFReadStreamCreateWithFileErr, frameworkHandle, "CFReadStreamCreateWithFile", "")
+	registerSymbol(&_cFReadStreamGetBufferSymbol, &_cFReadStreamGetBufferErr, frameworkHandle, "CFReadStreamGetBuffer", "")
 	registerFunc(&_cFReadStreamGetError, &_cFReadStreamGetErrorErr, frameworkHandle, "CFReadStreamGetError", "")
-	registerFunc(&_cFReadStreamGetStatus, &_cFReadStreamGetStatusErr, frameworkHandle, "CFReadStreamGetStatus", "")
+	registerSymbol(&_cFReadStreamGetStatusSymbol, &_cFReadStreamGetStatusErr, frameworkHandle, "CFReadStreamGetStatus", "")
 	registerSymbol(&_cFReadStreamGetTypeIDSymbol, &_cFReadStreamGetTypeIDErr, frameworkHandle, "CFReadStreamGetTypeID", "")
-	registerFunc(&_cFReadStreamHasBytesAvailable, &_cFReadStreamHasBytesAvailableErr, frameworkHandle, "CFReadStreamHasBytesAvailable", "")
-	registerFunc(&_cFReadStreamOpen, &_cFReadStreamOpenErr, frameworkHandle, "CFReadStreamOpen", "")
-	registerFunc(&_cFReadStreamRead, &_cFReadStreamReadErr, frameworkHandle, "CFReadStreamRead", "")
+	registerSymbol(&_cFReadStreamHasBytesAvailableSymbol, &_cFReadStreamHasBytesAvailableErr, frameworkHandle, "CFReadStreamHasBytesAvailable", "")
+	registerSymbol(&_cFReadStreamOpenSymbol, &_cFReadStreamOpenErr, frameworkHandle, "CFReadStreamOpen", "")
+	registerSymbol(&_cFReadStreamReadSymbol, &_cFReadStreamReadErr, frameworkHandle, "CFReadStreamRead", "")
 	registerFunc(&_cFReadStreamScheduleWithRunLoop, &_cFReadStreamScheduleWithRunLoopErr, frameworkHandle, "CFReadStreamScheduleWithRunLoop", "")
 	registerFunc(&_cFReadStreamSetClient, &_cFReadStreamSetClientErr, frameworkHandle, "CFReadStreamSetClient", "")
 	registerFunc(&_cFReadStreamSetDispatchQueue, &_cFReadStreamSetDispatchQueueErr, frameworkHandle, "CFReadStreamSetDispatchQueue", "10.9")
@@ -22343,105 +22849,105 @@ func init() {
 	registerFunc(&_cFRunLoopContainsObserver, &_cFRunLoopContainsObserverErr, frameworkHandle, "CFRunLoopContainsObserver", "")
 	registerFunc(&_cFRunLoopContainsSource, &_cFRunLoopContainsSourceErr, frameworkHandle, "CFRunLoopContainsSource", "")
 	registerFunc(&_cFRunLoopContainsTimer, &_cFRunLoopContainsTimerErr, frameworkHandle, "CFRunLoopContainsTimer", "")
-	registerFunc(&_cFRunLoopCopyAllModes, &_cFRunLoopCopyAllModesErr, frameworkHandle, "CFRunLoopCopyAllModes", "")
+	registerSymbol(&_cFRunLoopCopyAllModesSymbol, &_cFRunLoopCopyAllModesErr, frameworkHandle, "CFRunLoopCopyAllModes", "")
 	registerFunc(&_cFRunLoopCopyCurrentMode, &_cFRunLoopCopyCurrentModeErr, frameworkHandle, "CFRunLoopCopyCurrentMode", "")
-	registerFunc(&_cFRunLoopGetCurrent, &_cFRunLoopGetCurrentErr, frameworkHandle, "CFRunLoopGetCurrent", "")
-	registerFunc(&_cFRunLoopGetMain, &_cFRunLoopGetMainErr, frameworkHandle, "CFRunLoopGetMain", "")
+	registerSymbol(&_cFRunLoopGetCurrentSymbol, &_cFRunLoopGetCurrentErr, frameworkHandle, "CFRunLoopGetCurrent", "")
+	registerSymbol(&_cFRunLoopGetMainSymbol, &_cFRunLoopGetMainErr, frameworkHandle, "CFRunLoopGetMain", "")
 	registerFunc(&_cFRunLoopGetNextTimerFireDate, &_cFRunLoopGetNextTimerFireDateErr, frameworkHandle, "CFRunLoopGetNextTimerFireDate", "")
 	registerSymbol(&_cFRunLoopGetTypeIDSymbol, &_cFRunLoopGetTypeIDErr, frameworkHandle, "CFRunLoopGetTypeID", "")
-	registerFunc(&_cFRunLoopIsWaiting, &_cFRunLoopIsWaitingErr, frameworkHandle, "CFRunLoopIsWaiting", "")
+	registerSymbol(&_cFRunLoopIsWaitingSymbol, &_cFRunLoopIsWaitingErr, frameworkHandle, "CFRunLoopIsWaiting", "")
 	registerFunc(&_cFRunLoopObserverCreate, &_cFRunLoopObserverCreateErr, frameworkHandle, "CFRunLoopObserverCreate", "")
 	registerFunc(&_cFRunLoopObserverCreateWithHandler, &_cFRunLoopObserverCreateWithHandlerErr, frameworkHandle, "CFRunLoopObserverCreateWithHandler", "10.7")
-	registerFunc(&_cFRunLoopObserverDoesRepeat, &_cFRunLoopObserverDoesRepeatErr, frameworkHandle, "CFRunLoopObserverDoesRepeat", "")
-	registerFunc(&_cFRunLoopObserverGetActivities, &_cFRunLoopObserverGetActivitiesErr, frameworkHandle, "CFRunLoopObserverGetActivities", "")
-	registerFunc(&_cFRunLoopObserverGetContext, &_cFRunLoopObserverGetContextErr, frameworkHandle, "CFRunLoopObserverGetContext", "")
-	registerFunc(&_cFRunLoopObserverGetOrder, &_cFRunLoopObserverGetOrderErr, frameworkHandle, "CFRunLoopObserverGetOrder", "")
+	registerSymbol(&_cFRunLoopObserverDoesRepeatSymbol, &_cFRunLoopObserverDoesRepeatErr, frameworkHandle, "CFRunLoopObserverDoesRepeat", "")
+	registerSymbol(&_cFRunLoopObserverGetActivitiesSymbol, &_cFRunLoopObserverGetActivitiesErr, frameworkHandle, "CFRunLoopObserverGetActivities", "")
+	registerSymbol(&_cFRunLoopObserverGetContextSymbol, &_cFRunLoopObserverGetContextErr, frameworkHandle, "CFRunLoopObserverGetContext", "")
+	registerSymbol(&_cFRunLoopObserverGetOrderSymbol, &_cFRunLoopObserverGetOrderErr, frameworkHandle, "CFRunLoopObserverGetOrder", "")
 	registerSymbol(&_cFRunLoopObserverGetTypeIDSymbol, &_cFRunLoopObserverGetTypeIDErr, frameworkHandle, "CFRunLoopObserverGetTypeID", "")
-	registerFunc(&_cFRunLoopObserverInvalidate, &_cFRunLoopObserverInvalidateErr, frameworkHandle, "CFRunLoopObserverInvalidate", "")
-	registerFunc(&_cFRunLoopObserverIsValid, &_cFRunLoopObserverIsValidErr, frameworkHandle, "CFRunLoopObserverIsValid", "")
+	registerSymbol(&_cFRunLoopObserverInvalidateSymbol, &_cFRunLoopObserverInvalidateErr, frameworkHandle, "CFRunLoopObserverInvalidate", "")
+	registerSymbol(&_cFRunLoopObserverIsValidSymbol, &_cFRunLoopObserverIsValidErr, frameworkHandle, "CFRunLoopObserverIsValid", "")
 	registerFunc(&_cFRunLoopPerformBlock, &_cFRunLoopPerformBlockErr, frameworkHandle, "CFRunLoopPerformBlock", "10.6")
 	registerFunc(&_cFRunLoopRemoveObserver, &_cFRunLoopRemoveObserverErr, frameworkHandle, "CFRunLoopRemoveObserver", "")
 	registerFunc(&_cFRunLoopRemoveSource, &_cFRunLoopRemoveSourceErr, frameworkHandle, "CFRunLoopRemoveSource", "")
 	registerFunc(&_cFRunLoopRemoveTimer, &_cFRunLoopRemoveTimerErr, frameworkHandle, "CFRunLoopRemoveTimer", "")
 	registerSymbol(&_cFRunLoopRunSymbol, &_cFRunLoopRunErr, frameworkHandle, "CFRunLoopRun", "")
 	registerFunc(&_cFRunLoopRunInMode, &_cFRunLoopRunInModeErr, frameworkHandle, "CFRunLoopRunInMode", "")
-	registerFunc(&_cFRunLoopSourceCreate, &_cFRunLoopSourceCreateErr, frameworkHandle, "CFRunLoopSourceCreate", "")
-	registerFunc(&_cFRunLoopSourceGetContext, &_cFRunLoopSourceGetContextErr, frameworkHandle, "CFRunLoopSourceGetContext", "")
-	registerFunc(&_cFRunLoopSourceGetOrder, &_cFRunLoopSourceGetOrderErr, frameworkHandle, "CFRunLoopSourceGetOrder", "")
+	registerSymbol(&_cFRunLoopSourceCreateSymbol, &_cFRunLoopSourceCreateErr, frameworkHandle, "CFRunLoopSourceCreate", "")
+	registerSymbol(&_cFRunLoopSourceGetContextSymbol, &_cFRunLoopSourceGetContextErr, frameworkHandle, "CFRunLoopSourceGetContext", "")
+	registerSymbol(&_cFRunLoopSourceGetOrderSymbol, &_cFRunLoopSourceGetOrderErr, frameworkHandle, "CFRunLoopSourceGetOrder", "")
 	registerSymbol(&_cFRunLoopSourceGetTypeIDSymbol, &_cFRunLoopSourceGetTypeIDErr, frameworkHandle, "CFRunLoopSourceGetTypeID", "")
-	registerFunc(&_cFRunLoopSourceInvalidate, &_cFRunLoopSourceInvalidateErr, frameworkHandle, "CFRunLoopSourceInvalidate", "")
-	registerFunc(&_cFRunLoopSourceIsValid, &_cFRunLoopSourceIsValidErr, frameworkHandle, "CFRunLoopSourceIsValid", "")
-	registerFunc(&_cFRunLoopSourceSignal, &_cFRunLoopSourceSignalErr, frameworkHandle, "CFRunLoopSourceSignal", "")
-	registerFunc(&_cFRunLoopStop, &_cFRunLoopStopErr, frameworkHandle, "CFRunLoopStop", "")
+	registerSymbol(&_cFRunLoopSourceInvalidateSymbol, &_cFRunLoopSourceInvalidateErr, frameworkHandle, "CFRunLoopSourceInvalidate", "")
+	registerSymbol(&_cFRunLoopSourceIsValidSymbol, &_cFRunLoopSourceIsValidErr, frameworkHandle, "CFRunLoopSourceIsValid", "")
+	registerSymbol(&_cFRunLoopSourceSignalSymbol, &_cFRunLoopSourceSignalErr, frameworkHandle, "CFRunLoopSourceSignal", "")
+	registerSymbol(&_cFRunLoopStopSymbol, &_cFRunLoopStopErr, frameworkHandle, "CFRunLoopStop", "")
 	registerFunc(&_cFRunLoopTimerCreate, &_cFRunLoopTimerCreateErr, frameworkHandle, "CFRunLoopTimerCreate", "")
 	registerFunc(&_cFRunLoopTimerCreateWithHandler, &_cFRunLoopTimerCreateWithHandlerErr, frameworkHandle, "CFRunLoopTimerCreateWithHandler", "10.7")
-	registerFunc(&_cFRunLoopTimerDoesRepeat, &_cFRunLoopTimerDoesRepeatErr, frameworkHandle, "CFRunLoopTimerDoesRepeat", "")
-	registerFunc(&_cFRunLoopTimerGetContext, &_cFRunLoopTimerGetContextErr, frameworkHandle, "CFRunLoopTimerGetContext", "")
-	registerFunc(&_cFRunLoopTimerGetInterval, &_cFRunLoopTimerGetIntervalErr, frameworkHandle, "CFRunLoopTimerGetInterval", "")
-	registerFunc(&_cFRunLoopTimerGetNextFireDate, &_cFRunLoopTimerGetNextFireDateErr, frameworkHandle, "CFRunLoopTimerGetNextFireDate", "")
-	registerFunc(&_cFRunLoopTimerGetOrder, &_cFRunLoopTimerGetOrderErr, frameworkHandle, "CFRunLoopTimerGetOrder", "")
-	registerFunc(&_cFRunLoopTimerGetTolerance, &_cFRunLoopTimerGetToleranceErr, frameworkHandle, "CFRunLoopTimerGetTolerance", "10.9")
+	registerSymbol(&_cFRunLoopTimerDoesRepeatSymbol, &_cFRunLoopTimerDoesRepeatErr, frameworkHandle, "CFRunLoopTimerDoesRepeat", "")
+	registerSymbol(&_cFRunLoopTimerGetContextSymbol, &_cFRunLoopTimerGetContextErr, frameworkHandle, "CFRunLoopTimerGetContext", "")
+	registerSymbol(&_cFRunLoopTimerGetIntervalSymbol, &_cFRunLoopTimerGetIntervalErr, frameworkHandle, "CFRunLoopTimerGetInterval", "")
+	registerSymbol(&_cFRunLoopTimerGetNextFireDateSymbol, &_cFRunLoopTimerGetNextFireDateErr, frameworkHandle, "CFRunLoopTimerGetNextFireDate", "")
+	registerSymbol(&_cFRunLoopTimerGetOrderSymbol, &_cFRunLoopTimerGetOrderErr, frameworkHandle, "CFRunLoopTimerGetOrder", "")
+	registerSymbol(&_cFRunLoopTimerGetToleranceSymbol, &_cFRunLoopTimerGetToleranceErr, frameworkHandle, "CFRunLoopTimerGetTolerance", "10.9")
 	registerSymbol(&_cFRunLoopTimerGetTypeIDSymbol, &_cFRunLoopTimerGetTypeIDErr, frameworkHandle, "CFRunLoopTimerGetTypeID", "")
-	registerFunc(&_cFRunLoopTimerInvalidate, &_cFRunLoopTimerInvalidateErr, frameworkHandle, "CFRunLoopTimerInvalidate", "")
-	registerFunc(&_cFRunLoopTimerIsValid, &_cFRunLoopTimerIsValidErr, frameworkHandle, "CFRunLoopTimerIsValid", "")
-	registerFunc(&_cFRunLoopTimerSetNextFireDate, &_cFRunLoopTimerSetNextFireDateErr, frameworkHandle, "CFRunLoopTimerSetNextFireDate", "")
-	registerFunc(&_cFRunLoopTimerSetTolerance, &_cFRunLoopTimerSetToleranceErr, frameworkHandle, "CFRunLoopTimerSetTolerance", "10.9")
-	registerFunc(&_cFRunLoopWakeUp, &_cFRunLoopWakeUpErr, frameworkHandle, "CFRunLoopWakeUp", "")
-	registerFunc(&_cFSetAddValue, &_cFSetAddValueErr, frameworkHandle, "CFSetAddValue", "")
+	registerSymbol(&_cFRunLoopTimerInvalidateSymbol, &_cFRunLoopTimerInvalidateErr, frameworkHandle, "CFRunLoopTimerInvalidate", "")
+	registerSymbol(&_cFRunLoopTimerIsValidSymbol, &_cFRunLoopTimerIsValidErr, frameworkHandle, "CFRunLoopTimerIsValid", "")
+	registerSymbol(&_cFRunLoopTimerSetNextFireDateSymbol, &_cFRunLoopTimerSetNextFireDateErr, frameworkHandle, "CFRunLoopTimerSetNextFireDate", "")
+	registerSymbol(&_cFRunLoopTimerSetToleranceSymbol, &_cFRunLoopTimerSetToleranceErr, frameworkHandle, "CFRunLoopTimerSetTolerance", "10.9")
+	registerSymbol(&_cFRunLoopWakeUpSymbol, &_cFRunLoopWakeUpErr, frameworkHandle, "CFRunLoopWakeUp", "")
+	registerSymbol(&_cFSetAddValueSymbol, &_cFSetAddValueErr, frameworkHandle, "CFSetAddValue", "")
 	registerFunc(&_cFSetApplyFunction, &_cFSetApplyFunctionErr, frameworkHandle, "CFSetApplyFunction", "")
 	registerSymbol(&_cFSetContainsValueSymbol, &_cFSetContainsValueErr, frameworkHandle, "CFSetContainsValue", "")
 	registerSymbol(&_cFSetCreateSymbol, &_cFSetCreateErr, frameworkHandle, "CFSetCreate", "")
 	registerSymbol(&_cFSetCreateCopySymbol, &_cFSetCreateCopyErr, frameworkHandle, "CFSetCreateCopy", "")
-	registerFunc(&_cFSetCreateMutable, &_cFSetCreateMutableErr, frameworkHandle, "CFSetCreateMutable", "")
-	registerFunc(&_cFSetCreateMutableCopy, &_cFSetCreateMutableCopyErr, frameworkHandle, "CFSetCreateMutableCopy", "")
+	registerSymbol(&_cFSetCreateMutableSymbol, &_cFSetCreateMutableErr, frameworkHandle, "CFSetCreateMutable", "")
+	registerSymbol(&_cFSetCreateMutableCopySymbol, &_cFSetCreateMutableCopyErr, frameworkHandle, "CFSetCreateMutableCopy", "")
 	registerSymbol(&_cFSetGetCountSymbol, &_cFSetGetCountErr, frameworkHandle, "CFSetGetCount", "")
 	registerSymbol(&_cFSetGetCountOfValueSymbol, &_cFSetGetCountOfValueErr, frameworkHandle, "CFSetGetCountOfValue", "")
 	registerSymbol(&_cFSetGetTypeIDSymbol, &_cFSetGetTypeIDErr, frameworkHandle, "CFSetGetTypeID", "")
 	registerSymbol(&_cFSetGetValueSymbol, &_cFSetGetValueErr, frameworkHandle, "CFSetGetValue", "")
 	registerSymbol(&_cFSetGetValueIfPresentSymbol, &_cFSetGetValueIfPresentErr, frameworkHandle, "CFSetGetValueIfPresent", "")
 	registerSymbol(&_cFSetGetValuesSymbol, &_cFSetGetValuesErr, frameworkHandle, "CFSetGetValues", "")
-	registerFunc(&_cFSetRemoveAllValues, &_cFSetRemoveAllValuesErr, frameworkHandle, "CFSetRemoveAllValues", "")
-	registerFunc(&_cFSetRemoveValue, &_cFSetRemoveValueErr, frameworkHandle, "CFSetRemoveValue", "")
-	registerFunc(&_cFSetReplaceValue, &_cFSetReplaceValueErr, frameworkHandle, "CFSetReplaceValue", "")
-	registerFunc(&_cFSetSetValue, &_cFSetSetValueErr, frameworkHandle, "CFSetSetValue", "")
+	registerSymbol(&_cFSetRemoveAllValuesSymbol, &_cFSetRemoveAllValuesErr, frameworkHandle, "CFSetRemoveAllValues", "")
+	registerSymbol(&_cFSetRemoveValueSymbol, &_cFSetRemoveValueErr, frameworkHandle, "CFSetRemoveValue", "")
+	registerSymbol(&_cFSetReplaceValueSymbol, &_cFSetReplaceValueErr, frameworkHandle, "CFSetReplaceValue", "")
+	registerSymbol(&_cFSetSetValueSymbol, &_cFSetSetValueErr, frameworkHandle, "CFSetSetValue", "")
 	registerFunc(&_cFShow, &_cFShowErr, frameworkHandle, "CFShow", "")
 	registerSymbol(&_cFShowStrSymbol, &_cFShowStrErr, frameworkHandle, "CFShowStr", "")
-	registerFunc(&_cFSocketConnectToAddress, &_cFSocketConnectToAddressErr, frameworkHandle, "CFSocketConnectToAddress", "")
-	registerFunc(&_cFSocketCopyAddress, &_cFSocketCopyAddressErr, frameworkHandle, "CFSocketCopyAddress", "")
-	registerFunc(&_cFSocketCopyPeerAddress, &_cFSocketCopyPeerAddressErr, frameworkHandle, "CFSocketCopyPeerAddress", "")
+	registerSymbol(&_cFSocketConnectToAddressSymbol, &_cFSocketConnectToAddressErr, frameworkHandle, "CFSocketConnectToAddress", "")
+	registerSymbol(&_cFSocketCopyAddressSymbol, &_cFSocketCopyAddressErr, frameworkHandle, "CFSocketCopyAddress", "")
+	registerSymbol(&_cFSocketCopyPeerAddressSymbol, &_cFSocketCopyPeerAddressErr, frameworkHandle, "CFSocketCopyPeerAddress", "")
 	registerSymbol(&_cFSocketCopyRegisteredSocketSignatureSymbol, &_cFSocketCopyRegisteredSocketSignatureErr, frameworkHandle, "CFSocketCopyRegisteredSocketSignature", "")
 	registerSymbol(&_cFSocketCopyRegisteredValueSymbol, &_cFSocketCopyRegisteredValueErr, frameworkHandle, "CFSocketCopyRegisteredValue", "")
 	registerFunc(&_cFSocketCreate, &_cFSocketCreateErr, frameworkHandle, "CFSocketCreate", "")
 	registerFunc(&_cFSocketCreateConnectedToSocketSignature, &_cFSocketCreateConnectedToSocketSignatureErr, frameworkHandle, "CFSocketCreateConnectedToSocketSignature", "")
-	registerFunc(&_cFSocketCreateRunLoopSource, &_cFSocketCreateRunLoopSourceErr, frameworkHandle, "CFSocketCreateRunLoopSource", "")
+	registerSymbol(&_cFSocketCreateRunLoopSourceSymbol, &_cFSocketCreateRunLoopSourceErr, frameworkHandle, "CFSocketCreateRunLoopSource", "")
 	registerFunc(&_cFSocketCreateWithNative, &_cFSocketCreateWithNativeErr, frameworkHandle, "CFSocketCreateWithNative", "")
 	registerFunc(&_cFSocketCreateWithSocketSignature, &_cFSocketCreateWithSocketSignatureErr, frameworkHandle, "CFSocketCreateWithSocketSignature", "")
-	registerFunc(&_cFSocketDisableCallBacks, &_cFSocketDisableCallBacksErr, frameworkHandle, "CFSocketDisableCallBacks", "")
-	registerFunc(&_cFSocketEnableCallBacks, &_cFSocketEnableCallBacksErr, frameworkHandle, "CFSocketEnableCallBacks", "")
-	registerFunc(&_cFSocketGetContext, &_cFSocketGetContextErr, frameworkHandle, "CFSocketGetContext", "")
+	registerSymbol(&_cFSocketDisableCallBacksSymbol, &_cFSocketDisableCallBacksErr, frameworkHandle, "CFSocketDisableCallBacks", "")
+	registerSymbol(&_cFSocketEnableCallBacksSymbol, &_cFSocketEnableCallBacksErr, frameworkHandle, "CFSocketEnableCallBacks", "")
+	registerSymbol(&_cFSocketGetContextSymbol, &_cFSocketGetContextErr, frameworkHandle, "CFSocketGetContext", "")
 	registerSymbol(&_cFSocketGetDefaultNameRegistryPortNumberSymbol, &_cFSocketGetDefaultNameRegistryPortNumberErr, frameworkHandle, "CFSocketGetDefaultNameRegistryPortNumber", "")
-	registerFunc(&_cFSocketGetNative, &_cFSocketGetNativeErr, frameworkHandle, "CFSocketGetNative", "")
-	registerFunc(&_cFSocketGetSocketFlags, &_cFSocketGetSocketFlagsErr, frameworkHandle, "CFSocketGetSocketFlags", "")
+	registerSymbol(&_cFSocketGetNativeSymbol, &_cFSocketGetNativeErr, frameworkHandle, "CFSocketGetNative", "")
+	registerSymbol(&_cFSocketGetSocketFlagsSymbol, &_cFSocketGetSocketFlagsErr, frameworkHandle, "CFSocketGetSocketFlags", "")
 	registerSymbol(&_cFSocketGetTypeIDSymbol, &_cFSocketGetTypeIDErr, frameworkHandle, "CFSocketGetTypeID", "")
-	registerFunc(&_cFSocketInvalidate, &_cFSocketInvalidateErr, frameworkHandle, "CFSocketInvalidate", "")
-	registerFunc(&_cFSocketIsValid, &_cFSocketIsValidErr, frameworkHandle, "CFSocketIsValid", "")
+	registerSymbol(&_cFSocketInvalidateSymbol, &_cFSocketInvalidateErr, frameworkHandle, "CFSocketInvalidate", "")
+	registerSymbol(&_cFSocketIsValidSymbol, &_cFSocketIsValidErr, frameworkHandle, "CFSocketIsValid", "")
 	registerSymbol(&_cFSocketRegisterSocketSignatureSymbol, &_cFSocketRegisterSocketSignatureErr, frameworkHandle, "CFSocketRegisterSocketSignature", "")
 	registerSymbol(&_cFSocketRegisterValueSymbol, &_cFSocketRegisterValueErr, frameworkHandle, "CFSocketRegisterValue", "")
-	registerFunc(&_cFSocketSendData, &_cFSocketSendDataErr, frameworkHandle, "CFSocketSendData", "")
-	registerFunc(&_cFSocketSetAddress, &_cFSocketSetAddressErr, frameworkHandle, "CFSocketSetAddress", "")
+	registerSymbol(&_cFSocketSendDataSymbol, &_cFSocketSendDataErr, frameworkHandle, "CFSocketSendData", "")
+	registerSymbol(&_cFSocketSetAddressSymbol, &_cFSocketSetAddressErr, frameworkHandle, "CFSocketSetAddress", "")
 	registerSymbol(&_cFSocketSetDefaultNameRegistryPortNumberSymbol, &_cFSocketSetDefaultNameRegistryPortNumberErr, frameworkHandle, "CFSocketSetDefaultNameRegistryPortNumber", "")
-	registerFunc(&_cFSocketSetSocketFlags, &_cFSocketSetSocketFlagsErr, frameworkHandle, "CFSocketSetSocketFlags", "")
+	registerSymbol(&_cFSocketSetSocketFlagsSymbol, &_cFSocketSetSocketFlagsErr, frameworkHandle, "CFSocketSetSocketFlags", "")
 	registerSymbol(&_cFSocketUnregisterSymbol, &_cFSocketUnregisterErr, frameworkHandle, "CFSocketUnregister", "")
 	registerSymbol(&_cFStreamCreateBoundPairSymbol, &_cFStreamCreateBoundPairErr, frameworkHandle, "CFStreamCreateBoundPair", "")
 	registerSymbol(&_cFStreamCreatePairWithPeerSocketSignatureSymbol, &_cFStreamCreatePairWithPeerSocketSignatureErr, frameworkHandle, "CFStreamCreatePairWithPeerSocketSignature", "10.1")
 	registerSymbol(&_cFStreamCreatePairWithSocketSymbol, &_cFStreamCreatePairWithSocketErr, frameworkHandle, "CFStreamCreatePairWithSocket", "10.1")
 	registerSymbol(&_cFStreamCreatePairWithSocketToHostSymbol, &_cFStreamCreatePairWithSocketToHostErr, frameworkHandle, "CFStreamCreatePairWithSocketToHost", "10.1")
-	registerFunc(&_cFStringAppend, &_cFStringAppendErr, frameworkHandle, "CFStringAppend", "")
+	registerSymbol(&_cFStringAppendSymbol, &_cFStringAppendErr, frameworkHandle, "CFStringAppend", "")
 	registerFunc(&_cFStringAppendCString, &_cFStringAppendCStringErr, frameworkHandle, "CFStringAppendCString", "")
-	registerFunc(&_cFStringAppendCharacters, &_cFStringAppendCharactersErr, frameworkHandle, "CFStringAppendCharacters", "")
+	registerSymbol(&_cFStringAppendCharactersSymbol, &_cFStringAppendCharactersErr, frameworkHandle, "CFStringAppendCharacters", "")
 	registerFunc(&_cFStringAppendFormatAndArguments, &_cFStringAppendFormatAndArgumentsErr, frameworkHandle, "CFStringAppendFormatAndArguments", "")
-	registerFunc(&_cFStringAppendPascalString, &_cFStringAppendPascalStringErr, frameworkHandle, "CFStringAppendPascalString", "")
-	registerFunc(&_cFStringCapitalize, &_cFStringCapitalizeErr, frameworkHandle, "CFStringCapitalize", "")
+	registerSymbol(&_cFStringAppendPascalStringSymbol, &_cFStringAppendPascalStringErr, frameworkHandle, "CFStringAppendPascalString", "")
+	registerSymbol(&_cFStringCapitalizeSymbol, &_cFStringCapitalizeErr, frameworkHandle, "CFStringCapitalize", "")
 	registerSymbol(&_cFStringCompareSymbol, &_cFStringCompareErr, frameworkHandle, "CFStringCompare", "")
 	registerFunc(&_cFStringCompareWithOptions, &_cFStringCompareWithOptionsErr, frameworkHandle, "CFStringCompareWithOptions", "")
 	registerFunc(&_cFStringCompareWithOptionsAndLocale, &_cFStringCompareWithOptionsAndLocaleErr, frameworkHandle, "CFStringCompareWithOptionsAndLocale", "10.5")
@@ -22457,9 +22963,9 @@ func init() {
 	registerSymbol(&_cFStringCreateCopySymbol, &_cFStringCreateCopyErr, frameworkHandle, "CFStringCreateCopy", "")
 	registerSymbol(&_cFStringCreateExternalRepresentationSymbol, &_cFStringCreateExternalRepresentationErr, frameworkHandle, "CFStringCreateExternalRepresentation", "")
 	registerSymbol(&_cFStringCreateFromExternalRepresentationSymbol, &_cFStringCreateFromExternalRepresentationErr, frameworkHandle, "CFStringCreateFromExternalRepresentation", "")
-	registerFunc(&_cFStringCreateMutable, &_cFStringCreateMutableErr, frameworkHandle, "CFStringCreateMutable", "")
-	registerFunc(&_cFStringCreateMutableCopy, &_cFStringCreateMutableCopyErr, frameworkHandle, "CFStringCreateMutableCopy", "")
-	registerFunc(&_cFStringCreateMutableWithExternalCharactersNoCopy, &_cFStringCreateMutableWithExternalCharactersNoCopyErr, frameworkHandle, "CFStringCreateMutableWithExternalCharactersNoCopy", "")
+	registerSymbol(&_cFStringCreateMutableSymbol, &_cFStringCreateMutableErr, frameworkHandle, "CFStringCreateMutable", "")
+	registerSymbol(&_cFStringCreateMutableCopySymbol, &_cFStringCreateMutableCopyErr, frameworkHandle, "CFStringCreateMutableCopy", "")
+	registerSymbol(&_cFStringCreateMutableWithExternalCharactersNoCopySymbol, &_cFStringCreateMutableWithExternalCharactersNoCopyErr, frameworkHandle, "CFStringCreateMutableWithExternalCharactersNoCopy", "")
 	registerFunc(&_cFStringCreateStringWithValidatedFormatAndArguments, &_cFStringCreateStringWithValidatedFormatAndArgumentsErr, frameworkHandle, "CFStringCreateStringWithValidatedFormatAndArguments", "13.0")
 	registerFunc(&_cFStringCreateWithBytes, &_cFStringCreateWithBytesErr, frameworkHandle, "CFStringCreateWithBytes", "")
 	registerFunc(&_cFStringCreateWithBytesNoCopy, &_cFStringCreateWithBytesNoCopyErr, frameworkHandle, "CFStringCreateWithBytesNoCopy", "")
@@ -22478,7 +22984,7 @@ func init() {
 	registerFunc(&_cFStringFindCharacterFromSet, &_cFStringFindCharacterFromSetErr, frameworkHandle, "CFStringFindCharacterFromSet", "")
 	registerFunc(&_cFStringFindWithOptions, &_cFStringFindWithOptionsErr, frameworkHandle, "CFStringFindWithOptions", "")
 	registerFunc(&_cFStringFindWithOptionsAndLocale, &_cFStringFindWithOptionsAndLocaleErr, frameworkHandle, "CFStringFindWithOptionsAndLocale", "10.5")
-	registerFunc(&_cFStringFold, &_cFStringFoldErr, frameworkHandle, "CFStringFold", "10.5")
+	registerSymbol(&_cFStringFoldSymbol, &_cFStringFoldErr, frameworkHandle, "CFStringFold", "10.5")
 	registerFunc(&_cFStringGetBytes, &_cFStringGetBytesErr, frameworkHandle, "CFStringGetBytes", "")
 	registerSymbol(&_cFStringGetCStringSymbol, &_cFStringGetCStringErr, frameworkHandle, "CFStringGetCString", "")
 	registerSymbol(&_cFStringGetCStringPtrSymbol, &_cFStringGetCStringPtrErr, frameworkHandle, "CFStringGetCStringPtr", "")
@@ -22506,28 +23012,28 @@ func init() {
 	registerSymbol(&_cFStringGetTypeIDSymbol, &_cFStringGetTypeIDErr, frameworkHandle, "CFStringGetTypeID", "")
 	registerSymbol(&_cFStringHasPrefixSymbol, &_cFStringHasPrefixErr, frameworkHandle, "CFStringHasPrefix", "")
 	registerSymbol(&_cFStringHasSuffixSymbol, &_cFStringHasSuffixErr, frameworkHandle, "CFStringHasSuffix", "")
-	registerFunc(&_cFStringInsert, &_cFStringInsertErr, frameworkHandle, "CFStringInsert", "")
+	registerSymbol(&_cFStringInsertSymbol, &_cFStringInsertErr, frameworkHandle, "CFStringInsert", "")
 	registerSymbol(&_cFStringIsEncodingAvailableSymbol, &_cFStringIsEncodingAvailableErr, frameworkHandle, "CFStringIsEncodingAvailable", "")
 	registerSymbol(&_cFStringIsHyphenationAvailableForLocaleSymbol, &_cFStringIsHyphenationAvailableForLocaleErr, frameworkHandle, "CFStringIsHyphenationAvailableForLocale", "10.7")
-	registerFunc(&_cFStringLowercase, &_cFStringLowercaseErr, frameworkHandle, "CFStringLowercase", "")
-	registerFunc(&_cFStringNormalize, &_cFStringNormalizeErr, frameworkHandle, "CFStringNormalize", "")
-	registerFunc(&_cFStringPad, &_cFStringPadErr, frameworkHandle, "CFStringPad", "")
+	registerSymbol(&_cFStringLowercaseSymbol, &_cFStringLowercaseErr, frameworkHandle, "CFStringLowercase", "")
+	registerSymbol(&_cFStringNormalizeSymbol, &_cFStringNormalizeErr, frameworkHandle, "CFStringNormalize", "")
+	registerSymbol(&_cFStringPadSymbol, &_cFStringPadErr, frameworkHandle, "CFStringPad", "")
 	registerFunc(&_cFStringReplace, &_cFStringReplaceErr, frameworkHandle, "CFStringReplace", "")
-	registerFunc(&_cFStringReplaceAll, &_cFStringReplaceAllErr, frameworkHandle, "CFStringReplaceAll", "")
-	registerFunc(&_cFStringSetExternalCharactersNoCopy, &_cFStringSetExternalCharactersNoCopyErr, frameworkHandle, "CFStringSetExternalCharactersNoCopy", "")
-	registerFunc(&_cFStringTokenizerAdvanceToNextToken, &_cFStringTokenizerAdvanceToNextTokenErr, frameworkHandle, "CFStringTokenizerAdvanceToNextToken", "10.5")
+	registerSymbol(&_cFStringReplaceAllSymbol, &_cFStringReplaceAllErr, frameworkHandle, "CFStringReplaceAll", "")
+	registerSymbol(&_cFStringSetExternalCharactersNoCopySymbol, &_cFStringSetExternalCharactersNoCopyErr, frameworkHandle, "CFStringSetExternalCharactersNoCopy", "")
+	registerSymbol(&_cFStringTokenizerAdvanceToNextTokenSymbol, &_cFStringTokenizerAdvanceToNextTokenErr, frameworkHandle, "CFStringTokenizerAdvanceToNextToken", "10.5")
 	registerFunc(&_cFStringTokenizerCopyBestStringLanguage, &_cFStringTokenizerCopyBestStringLanguageErr, frameworkHandle, "CFStringTokenizerCopyBestStringLanguage", "10.5")
 	registerFunc(&_cFStringTokenizerCopyCurrentTokenAttribute, &_cFStringTokenizerCopyCurrentTokenAttributeErr, frameworkHandle, "CFStringTokenizerCopyCurrentTokenAttribute", "10.5")
 	registerFunc(&_cFStringTokenizerCreate, &_cFStringTokenizerCreateErr, frameworkHandle, "CFStringTokenizerCreate", "10.5")
-	registerFunc(&_cFStringTokenizerGetCurrentSubTokens, &_cFStringTokenizerGetCurrentSubTokensErr, frameworkHandle, "CFStringTokenizerGetCurrentSubTokens", "10.5")
+	registerSymbol(&_cFStringTokenizerGetCurrentSubTokensSymbol, &_cFStringTokenizerGetCurrentSubTokensErr, frameworkHandle, "CFStringTokenizerGetCurrentSubTokens", "10.5")
 	registerFunc(&_cFStringTokenizerGetCurrentTokenRange, &_cFStringTokenizerGetCurrentTokenRangeErr, frameworkHandle, "CFStringTokenizerGetCurrentTokenRange", "10.5")
 	registerSymbol(&_cFStringTokenizerGetTypeIDSymbol, &_cFStringTokenizerGetTypeIDErr, frameworkHandle, "CFStringTokenizerGetTypeID", "10.5")
-	registerFunc(&_cFStringTokenizerGoToTokenAtIndex, &_cFStringTokenizerGoToTokenAtIndexErr, frameworkHandle, "CFStringTokenizerGoToTokenAtIndex", "10.5")
+	registerSymbol(&_cFStringTokenizerGoToTokenAtIndexSymbol, &_cFStringTokenizerGoToTokenAtIndexErr, frameworkHandle, "CFStringTokenizerGoToTokenAtIndex", "10.5")
 	registerFunc(&_cFStringTokenizerSetString, &_cFStringTokenizerSetStringErr, frameworkHandle, "CFStringTokenizerSetString", "10.5")
-	registerFunc(&_cFStringTransform, &_cFStringTransformErr, frameworkHandle, "CFStringTransform", "")
-	registerFunc(&_cFStringTrim, &_cFStringTrimErr, frameworkHandle, "CFStringTrim", "")
-	registerFunc(&_cFStringTrimWhitespace, &_cFStringTrimWhitespaceErr, frameworkHandle, "CFStringTrimWhitespace", "")
-	registerFunc(&_cFStringUppercase, &_cFStringUppercaseErr, frameworkHandle, "CFStringUppercase", "")
+	registerSymbol(&_cFStringTransformSymbol, &_cFStringTransformErr, frameworkHandle, "CFStringTransform", "")
+	registerSymbol(&_cFStringTrimSymbol, &_cFStringTrimErr, frameworkHandle, "CFStringTrim", "")
+	registerSymbol(&_cFStringTrimWhitespaceSymbol, &_cFStringTrimWhitespaceErr, frameworkHandle, "CFStringTrimWhitespace", "")
+	registerSymbol(&_cFStringUppercaseSymbol, &_cFStringUppercaseErr, frameworkHandle, "CFStringUppercase", "")
 	registerSymbol(&_cFTimeZoneCopyAbbreviationSymbol, &_cFTimeZoneCopyAbbreviationErr, frameworkHandle, "CFTimeZoneCopyAbbreviation", "")
 	registerSymbol(&_cFTimeZoneCopyAbbreviationDictionarySymbol, &_cFTimeZoneCopyAbbreviationDictionaryErr, frameworkHandle, "CFTimeZoneCopyAbbreviationDictionary", "")
 	registerSymbol(&_cFTimeZoneCopyDefaultSymbol, &_cFTimeZoneCopyDefaultErr, frameworkHandle, "CFTimeZoneCopyDefault", "")
@@ -22547,23 +23053,23 @@ func init() {
 	registerSymbol(&_cFTimeZoneResetSystemSymbol, &_cFTimeZoneResetSystemErr, frameworkHandle, "CFTimeZoneResetSystem", "")
 	registerSymbol(&_cFTimeZoneSetAbbreviationDictionarySymbol, &_cFTimeZoneSetAbbreviationDictionaryErr, frameworkHandle, "CFTimeZoneSetAbbreviationDictionary", "")
 	registerSymbol(&_cFTimeZoneSetDefaultSymbol, &_cFTimeZoneSetDefaultErr, frameworkHandle, "CFTimeZoneSetDefault", "")
-	registerFunc(&_cFTreeAppendChild, &_cFTreeAppendChildErr, frameworkHandle, "CFTreeAppendChild", "")
+	registerSymbol(&_cFTreeAppendChildSymbol, &_cFTreeAppendChildErr, frameworkHandle, "CFTreeAppendChild", "")
 	registerFunc(&_cFTreeApplyFunctionToChildren, &_cFTreeApplyFunctionToChildrenErr, frameworkHandle, "CFTreeApplyFunctionToChildren", "")
-	registerFunc(&_cFTreeCreate, &_cFTreeCreateErr, frameworkHandle, "CFTreeCreate", "")
-	registerFunc(&_cFTreeFindRoot, &_cFTreeFindRootErr, frameworkHandle, "CFTreeFindRoot", "")
-	registerFunc(&_cFTreeGetChildAtIndex, &_cFTreeGetChildAtIndexErr, frameworkHandle, "CFTreeGetChildAtIndex", "")
-	registerFunc(&_cFTreeGetChildCount, &_cFTreeGetChildCountErr, frameworkHandle, "CFTreeGetChildCount", "")
-	registerFunc(&_cFTreeGetChildren, &_cFTreeGetChildrenErr, frameworkHandle, "CFTreeGetChildren", "")
-	registerFunc(&_cFTreeGetContext, &_cFTreeGetContextErr, frameworkHandle, "CFTreeGetContext", "")
-	registerFunc(&_cFTreeGetFirstChild, &_cFTreeGetFirstChildErr, frameworkHandle, "CFTreeGetFirstChild", "")
-	registerFunc(&_cFTreeGetNextSibling, &_cFTreeGetNextSiblingErr, frameworkHandle, "CFTreeGetNextSibling", "")
-	registerFunc(&_cFTreeGetParent, &_cFTreeGetParentErr, frameworkHandle, "CFTreeGetParent", "")
+	registerSymbol(&_cFTreeCreateSymbol, &_cFTreeCreateErr, frameworkHandle, "CFTreeCreate", "")
+	registerSymbol(&_cFTreeFindRootSymbol, &_cFTreeFindRootErr, frameworkHandle, "CFTreeFindRoot", "")
+	registerSymbol(&_cFTreeGetChildAtIndexSymbol, &_cFTreeGetChildAtIndexErr, frameworkHandle, "CFTreeGetChildAtIndex", "")
+	registerSymbol(&_cFTreeGetChildCountSymbol, &_cFTreeGetChildCountErr, frameworkHandle, "CFTreeGetChildCount", "")
+	registerSymbol(&_cFTreeGetChildrenSymbol, &_cFTreeGetChildrenErr, frameworkHandle, "CFTreeGetChildren", "")
+	registerSymbol(&_cFTreeGetContextSymbol, &_cFTreeGetContextErr, frameworkHandle, "CFTreeGetContext", "")
+	registerSymbol(&_cFTreeGetFirstChildSymbol, &_cFTreeGetFirstChildErr, frameworkHandle, "CFTreeGetFirstChild", "")
+	registerSymbol(&_cFTreeGetNextSiblingSymbol, &_cFTreeGetNextSiblingErr, frameworkHandle, "CFTreeGetNextSibling", "")
+	registerSymbol(&_cFTreeGetParentSymbol, &_cFTreeGetParentErr, frameworkHandle, "CFTreeGetParent", "")
 	registerSymbol(&_cFTreeGetTypeIDSymbol, &_cFTreeGetTypeIDErr, frameworkHandle, "CFTreeGetTypeID", "")
-	registerFunc(&_cFTreeInsertSibling, &_cFTreeInsertSiblingErr, frameworkHandle, "CFTreeInsertSibling", "")
-	registerFunc(&_cFTreePrependChild, &_cFTreePrependChildErr, frameworkHandle, "CFTreePrependChild", "")
-	registerFunc(&_cFTreeRemove, &_cFTreeRemoveErr, frameworkHandle, "CFTreeRemove", "")
-	registerFunc(&_cFTreeRemoveAllChildren, &_cFTreeRemoveAllChildrenErr, frameworkHandle, "CFTreeRemoveAllChildren", "")
-	registerFunc(&_cFTreeSetContext, &_cFTreeSetContextErr, frameworkHandle, "CFTreeSetContext", "")
+	registerSymbol(&_cFTreeInsertSiblingSymbol, &_cFTreeInsertSiblingErr, frameworkHandle, "CFTreeInsertSibling", "")
+	registerSymbol(&_cFTreePrependChildSymbol, &_cFTreePrependChildErr, frameworkHandle, "CFTreePrependChild", "")
+	registerSymbol(&_cFTreeRemoveSymbol, &_cFTreeRemoveErr, frameworkHandle, "CFTreeRemove", "")
+	registerSymbol(&_cFTreeRemoveAllChildrenSymbol, &_cFTreeRemoveAllChildrenErr, frameworkHandle, "CFTreeRemoveAllChildren", "")
+	registerSymbol(&_cFTreeSetContextSymbol, &_cFTreeSetContextErr, frameworkHandle, "CFTreeSetContext", "")
 	registerFunc(&_cFTreeSortChildren, &_cFTreeSortChildrenErr, frameworkHandle, "CFTreeSortChildren", "")
 	registerSymbol(&_cFURLCanBeDecomposedSymbol, &_cFURLCanBeDecomposedErr, frameworkHandle, "CFURLCanBeDecomposed", "")
 	registerSymbol(&_cFURLClearResourcePropertyCacheSymbol, &_cFURLClearResourcePropertyCacheErr, frameworkHandle, "CFURLClearResourcePropertyCache", "10.6")
@@ -22595,10 +23101,13 @@ func init() {
 	registerSymbol(&_cFURLCreateCopyDeletingLastPathComponentSymbol, &_cFURLCreateCopyDeletingLastPathComponentErr, frameworkHandle, "CFURLCreateCopyDeletingLastPathComponent", "")
 	registerSymbol(&_cFURLCreateCopyDeletingPathExtensionSymbol, &_cFURLCreateCopyDeletingPathExtensionErr, frameworkHandle, "CFURLCreateCopyDeletingPathExtension", "")
 	registerSymbol(&_cFURLCreateDataSymbol, &_cFURLCreateDataErr, frameworkHandle, "CFURLCreateData", "")
+	registerSymbol(&_cFURLCreateDataAndPropertiesFromResourceSymbol, &_cFURLCreateDataAndPropertiesFromResourceErr, frameworkHandle, "CFURLCreateDataAndPropertiesFromResource", "10.0")
 	registerSymbol(&_cFURLCreateFilePathURLSymbol, &_cFURLCreateFilePathURLErr, frameworkHandle, "CFURLCreateFilePathURL", "10.6")
 	registerSymbol(&_cFURLCreateFileReferenceURLSymbol, &_cFURLCreateFileReferenceURLErr, frameworkHandle, "CFURLCreateFileReferenceURL", "10.6")
+	registerSymbol(&_cFURLCreateFromFSRefSymbol, &_cFURLCreateFromFSRefErr, frameworkHandle, "CFURLCreateFromFSRef", "10.0")
 	registerFunc(&_cFURLCreateFromFileSystemRepresentation, &_cFURLCreateFromFileSystemRepresentationErr, frameworkHandle, "CFURLCreateFromFileSystemRepresentation", "")
 	registerFunc(&_cFURLCreateFromFileSystemRepresentationRelativeToBase, &_cFURLCreateFromFileSystemRepresentationRelativeToBaseErr, frameworkHandle, "CFURLCreateFromFileSystemRepresentationRelativeToBase", "")
+	registerFunc(&_cFURLCreatePropertyFromResource, &_cFURLCreatePropertyFromResourceErr, frameworkHandle, "CFURLCreatePropertyFromResource", "10.0")
 	registerSymbol(&_cFURLCreateResourcePropertiesForKeysFromBookmarkDataSymbol, &_cFURLCreateResourcePropertiesForKeysFromBookmarkDataErr, frameworkHandle, "CFURLCreateResourcePropertiesForKeysFromBookmarkData", "10.6")
 	registerFunc(&_cFURLCreateResourcePropertyForKeyFromBookmarkData, &_cFURLCreateResourcePropertyForKeyFromBookmarkDataErr, frameworkHandle, "CFURLCreateResourcePropertyForKeyFromBookmarkData", "10.6")
 	registerSymbol(&_cFURLCreateStringByAddingPercentEscapesSymbol, &_cFURLCreateStringByAddingPercentEscapesErr, frameworkHandle, "CFURLCreateStringByAddingPercentEscapes", "10.0")
@@ -22608,15 +23117,18 @@ func init() {
 	registerSymbol(&_cFURLCreateWithFileSystemPathSymbol, &_cFURLCreateWithFileSystemPathErr, frameworkHandle, "CFURLCreateWithFileSystemPath", "")
 	registerSymbol(&_cFURLCreateWithFileSystemPathRelativeToBaseSymbol, &_cFURLCreateWithFileSystemPathRelativeToBaseErr, frameworkHandle, "CFURLCreateWithFileSystemPathRelativeToBase", "")
 	registerSymbol(&_cFURLCreateWithStringSymbol, &_cFURLCreateWithStringErr, frameworkHandle, "CFURLCreateWithString", "")
+	registerSymbol(&_cFURLDestroyResourceSymbol, &_cFURLDestroyResourceErr, frameworkHandle, "CFURLDestroyResource", "10.0")
 	registerSymbol(&_cFURLEnumeratorCreateForDirectoryURLSymbol, &_cFURLEnumeratorCreateForDirectoryURLErr, frameworkHandle, "CFURLEnumeratorCreateForDirectoryURL", "10.6")
 	registerSymbol(&_cFURLEnumeratorCreateForMountedVolumesSymbol, &_cFURLEnumeratorCreateForMountedVolumesErr, frameworkHandle, "CFURLEnumeratorCreateForMountedVolumes", "10.6")
 	registerSymbol(&_cFURLEnumeratorGetDescendentLevelSymbol, &_cFURLEnumeratorGetDescendentLevelErr, frameworkHandle, "CFURLEnumeratorGetDescendentLevel", "10.6")
 	registerSymbol(&_cFURLEnumeratorGetNextURLSymbol, &_cFURLEnumeratorGetNextURLErr, frameworkHandle, "CFURLEnumeratorGetNextURL", "10.6")
+	registerSymbol(&_cFURLEnumeratorGetSourceDidChangeSymbol, &_cFURLEnumeratorGetSourceDidChangeErr, frameworkHandle, "CFURLEnumeratorGetSourceDidChange", "10.6")
 	registerSymbol(&_cFURLEnumeratorGetTypeIDSymbol, &_cFURLEnumeratorGetTypeIDErr, frameworkHandle, "CFURLEnumeratorGetTypeID", "10.6")
 	registerSymbol(&_cFURLEnumeratorSkipDescendentsSymbol, &_cFURLEnumeratorSkipDescendentsErr, frameworkHandle, "CFURLEnumeratorSkipDescendents", "10.6")
 	registerSymbol(&_cFURLGetBaseURLSymbol, &_cFURLGetBaseURLErr, frameworkHandle, "CFURLGetBaseURL", "")
 	registerFunc(&_cFURLGetByteRangeForComponent, &_cFURLGetByteRangeForComponentErr, frameworkHandle, "CFURLGetByteRangeForComponent", "")
 	registerFunc(&_cFURLGetBytes, &_cFURLGetBytesErr, frameworkHandle, "CFURLGetBytes", "")
+	registerSymbol(&_cFURLGetFSRefSymbol, &_cFURLGetFSRefErr, frameworkHandle, "CFURLGetFSRef", "10.0")
 	registerFunc(&_cFURLGetFileSystemRepresentation, &_cFURLGetFileSystemRepresentationErr, frameworkHandle, "CFURLGetFileSystemRepresentation", "")
 	registerSymbol(&_cFURLGetPortNumberSymbol, &_cFURLGetPortNumberErr, frameworkHandle, "CFURLGetPortNumber", "")
 	registerSymbol(&_cFURLGetStringSymbol, &_cFURLGetStringErr, frameworkHandle, "CFURLGetString", "")
@@ -22630,6 +23142,7 @@ func init() {
 	registerSymbol(&_cFURLStartAccessingSecurityScopedResourceSymbol, &_cFURLStartAccessingSecurityScopedResourceErr, frameworkHandle, "CFURLStartAccessingSecurityScopedResource", "10.7")
 	registerSymbol(&_cFURLStopAccessingSecurityScopedResourceSymbol, &_cFURLStopAccessingSecurityScopedResourceErr, frameworkHandle, "CFURLStopAccessingSecurityScopedResource", "10.7")
 	registerSymbol(&_cFURLWriteBookmarkDataToFileSymbol, &_cFURLWriteBookmarkDataToFileErr, frameworkHandle, "CFURLWriteBookmarkDataToFile", "10.6")
+	registerSymbol(&_cFURLWriteDataAndPropertiesToResourceSymbol, &_cFURLWriteDataAndPropertiesToResourceErr, frameworkHandle, "CFURLWriteDataAndPropertiesToResource", "10.0")
 	registerSymbol(&_cFUUIDCreateSymbol, &_cFUUIDCreateErr, frameworkHandle, "CFUUIDCreate", "")
 	registerSymbol(&_cFUUIDCreateFromStringSymbol, &_cFUUIDCreateFromStringErr, frameworkHandle, "CFUUIDCreateFromString", "")
 	registerFunc(&_cFUUIDCreateFromUUIDBytes, &_cFUUIDCreateFromUUIDBytesErr, frameworkHandle, "CFUUIDCreateFromUUIDBytes", "")
@@ -22638,34 +23151,34 @@ func init() {
 	registerSymbol(&_cFUUIDGetConstantUUIDWithBytesSymbol, &_cFUUIDGetConstantUUIDWithBytesErr, frameworkHandle, "CFUUIDGetConstantUUIDWithBytes", "")
 	registerSymbol(&_cFUUIDGetTypeIDSymbol, &_cFUUIDGetTypeIDErr, frameworkHandle, "CFUUIDGetTypeID", "")
 	registerFunc(&_cFUUIDGetUUIDBytes, &_cFUUIDGetUUIDBytesErr, frameworkHandle, "CFUUIDGetUUIDBytes", "")
-	registerFunc(&_cFUserNotificationCancel, &_cFUserNotificationCancelErr, frameworkHandle, "CFUserNotificationCancel", "10.0")
-	registerFunc(&_cFUserNotificationCreate, &_cFUserNotificationCreateErr, frameworkHandle, "CFUserNotificationCreate", "10.0")
+	registerSymbol(&_cFUserNotificationCancelSymbol, &_cFUserNotificationCancelErr, frameworkHandle, "CFUserNotificationCancel", "10.0")
+	registerSymbol(&_cFUserNotificationCreateSymbol, &_cFUserNotificationCreateErr, frameworkHandle, "CFUserNotificationCreate", "10.0")
 	registerFunc(&_cFUserNotificationCreateRunLoopSource, &_cFUserNotificationCreateRunLoopSourceErr, frameworkHandle, "CFUserNotificationCreateRunLoopSource", "10.0")
 	registerSymbol(&_cFUserNotificationDisplayAlertSymbol, &_cFUserNotificationDisplayAlertErr, frameworkHandle, "CFUserNotificationDisplayAlert", "10.0")
 	registerSymbol(&_cFUserNotificationDisplayNoticeSymbol, &_cFUserNotificationDisplayNoticeErr, frameworkHandle, "CFUserNotificationDisplayNotice", "10.0")
-	registerFunc(&_cFUserNotificationGetResponseDictionary, &_cFUserNotificationGetResponseDictionaryErr, frameworkHandle, "CFUserNotificationGetResponseDictionary", "10.0")
-	registerFunc(&_cFUserNotificationGetResponseValue, &_cFUserNotificationGetResponseValueErr, frameworkHandle, "CFUserNotificationGetResponseValue", "10.0")
+	registerSymbol(&_cFUserNotificationGetResponseDictionarySymbol, &_cFUserNotificationGetResponseDictionaryErr, frameworkHandle, "CFUserNotificationGetResponseDictionary", "10.0")
+	registerSymbol(&_cFUserNotificationGetResponseValueSymbol, &_cFUserNotificationGetResponseValueErr, frameworkHandle, "CFUserNotificationGetResponseValue", "10.0")
 	registerSymbol(&_cFUserNotificationGetTypeIDSymbol, &_cFUserNotificationGetTypeIDErr, frameworkHandle, "CFUserNotificationGetTypeID", "10.0")
-	registerFunc(&_cFUserNotificationReceiveResponse, &_cFUserNotificationReceiveResponseErr, frameworkHandle, "CFUserNotificationReceiveResponse", "10.0")
-	registerFunc(&_cFUserNotificationUpdate, &_cFUserNotificationUpdateErr, frameworkHandle, "CFUserNotificationUpdate", "10.0")
-	registerFunc(&_cFWriteStreamCanAcceptBytes, &_cFWriteStreamCanAcceptBytesErr, frameworkHandle, "CFWriteStreamCanAcceptBytes", "")
-	registerFunc(&_cFWriteStreamClose, &_cFWriteStreamCloseErr, frameworkHandle, "CFWriteStreamClose", "")
+	registerSymbol(&_cFUserNotificationReceiveResponseSymbol, &_cFUserNotificationReceiveResponseErr, frameworkHandle, "CFUserNotificationReceiveResponse", "10.0")
+	registerSymbol(&_cFUserNotificationUpdateSymbol, &_cFUserNotificationUpdateErr, frameworkHandle, "CFUserNotificationUpdate", "10.0")
+	registerSymbol(&_cFWriteStreamCanAcceptBytesSymbol, &_cFWriteStreamCanAcceptBytesErr, frameworkHandle, "CFWriteStreamCanAcceptBytes", "")
+	registerSymbol(&_cFWriteStreamCloseSymbol, &_cFWriteStreamCloseErr, frameworkHandle, "CFWriteStreamClose", "")
 	registerFunc(&_cFWriteStreamCopyDispatchQueue, &_cFWriteStreamCopyDispatchQueueErr, frameworkHandle, "CFWriteStreamCopyDispatchQueue", "10.9")
-	registerFunc(&_cFWriteStreamCopyError, &_cFWriteStreamCopyErrorErr, frameworkHandle, "CFWriteStreamCopyError", "10.5")
+	registerSymbol(&_cFWriteStreamCopyErrorSymbol, &_cFWriteStreamCopyErrorErr, frameworkHandle, "CFWriteStreamCopyError", "10.5")
 	registerFunc(&_cFWriteStreamCopyProperty, &_cFWriteStreamCopyPropertyErr, frameworkHandle, "CFWriteStreamCopyProperty", "")
-	registerFunc(&_cFWriteStreamCreateWithAllocatedBuffers, &_cFWriteStreamCreateWithAllocatedBuffersErr, frameworkHandle, "CFWriteStreamCreateWithAllocatedBuffers", "")
-	registerFunc(&_cFWriteStreamCreateWithBuffer, &_cFWriteStreamCreateWithBufferErr, frameworkHandle, "CFWriteStreamCreateWithBuffer", "")
-	registerFunc(&_cFWriteStreamCreateWithFile, &_cFWriteStreamCreateWithFileErr, frameworkHandle, "CFWriteStreamCreateWithFile", "")
+	registerSymbol(&_cFWriteStreamCreateWithAllocatedBuffersSymbol, &_cFWriteStreamCreateWithAllocatedBuffersErr, frameworkHandle, "CFWriteStreamCreateWithAllocatedBuffers", "")
+	registerSymbol(&_cFWriteStreamCreateWithBufferSymbol, &_cFWriteStreamCreateWithBufferErr, frameworkHandle, "CFWriteStreamCreateWithBuffer", "")
+	registerSymbol(&_cFWriteStreamCreateWithFileSymbol, &_cFWriteStreamCreateWithFileErr, frameworkHandle, "CFWriteStreamCreateWithFile", "")
 	registerFunc(&_cFWriteStreamGetError, &_cFWriteStreamGetErrorErr, frameworkHandle, "CFWriteStreamGetError", "")
-	registerFunc(&_cFWriteStreamGetStatus, &_cFWriteStreamGetStatusErr, frameworkHandle, "CFWriteStreamGetStatus", "")
+	registerSymbol(&_cFWriteStreamGetStatusSymbol, &_cFWriteStreamGetStatusErr, frameworkHandle, "CFWriteStreamGetStatus", "")
 	registerSymbol(&_cFWriteStreamGetTypeIDSymbol, &_cFWriteStreamGetTypeIDErr, frameworkHandle, "CFWriteStreamGetTypeID", "")
-	registerFunc(&_cFWriteStreamOpen, &_cFWriteStreamOpenErr, frameworkHandle, "CFWriteStreamOpen", "")
+	registerSymbol(&_cFWriteStreamOpenSymbol, &_cFWriteStreamOpenErr, frameworkHandle, "CFWriteStreamOpen", "")
 	registerFunc(&_cFWriteStreamScheduleWithRunLoop, &_cFWriteStreamScheduleWithRunLoopErr, frameworkHandle, "CFWriteStreamScheduleWithRunLoop", "")
 	registerFunc(&_cFWriteStreamSetClient, &_cFWriteStreamSetClientErr, frameworkHandle, "CFWriteStreamSetClient", "")
 	registerFunc(&_cFWriteStreamSetDispatchQueue, &_cFWriteStreamSetDispatchQueueErr, frameworkHandle, "CFWriteStreamSetDispatchQueue", "10.9")
 	registerFunc(&_cFWriteStreamSetProperty, &_cFWriteStreamSetPropertyErr, frameworkHandle, "CFWriteStreamSetProperty", "")
 	registerFunc(&_cFWriteStreamUnscheduleFromRunLoop, &_cFWriteStreamUnscheduleFromRunLoopErr, frameworkHandle, "CFWriteStreamUnscheduleFromRunLoop", "")
-	registerFunc(&_cFWriteStreamWrite, &_cFWriteStreamWriteErr, frameworkHandle, "CFWriteStreamWrite", "")
+	registerSymbol(&_cFWriteStreamWriteSymbol, &_cFWriteStreamWriteErr, frameworkHandle, "CFWriteStreamWrite", "")
 	registerSymbol(&_cFXMLCreateStringByEscapingEntitiesSymbol, &_cFXMLCreateStringByEscapingEntitiesErr, frameworkHandle, "CFXMLCreateStringByEscapingEntities", "")
 	registerSymbol(&_cFXMLCreateStringByUnescapingEntitiesSymbol, &_cFXMLCreateStringByUnescapingEntitiesErr, frameworkHandle, "CFXMLCreateStringByUnescapingEntities", "")
 	registerSymbol(&_cFXMLNodeCreateSymbol, &_cFXMLNodeCreateErr, frameworkHandle, "CFXMLNodeCreate", "10.0")
@@ -22675,19 +23188,19 @@ func init() {
 	registerSymbol(&_cFXMLNodeGetTypeCodeSymbol, &_cFXMLNodeGetTypeCodeErr, frameworkHandle, "CFXMLNodeGetTypeCode", "10.0")
 	registerSymbol(&_cFXMLNodeGetTypeIDSymbol, &_cFXMLNodeGetTypeIDErr, frameworkHandle, "CFXMLNodeGetTypeID", "10.0")
 	registerSymbol(&_cFXMLNodeGetVersionSymbol, &_cFXMLNodeGetVersionErr, frameworkHandle, "CFXMLNodeGetVersion", "10.0")
-	registerFunc(&_cFXMLParserAbort, &_cFXMLParserAbortErr, frameworkHandle, "CFXMLParserAbort", "10.0")
-	registerFunc(&_cFXMLParserCopyErrorDescription, &_cFXMLParserCopyErrorDescriptionErr, frameworkHandle, "CFXMLParserCopyErrorDescription", "10.0")
-	registerFunc(&_cFXMLParserCreate, &_cFXMLParserCreateErr, frameworkHandle, "CFXMLParserCreate", "10.0")
-	registerFunc(&_cFXMLParserCreateWithDataFromURL, &_cFXMLParserCreateWithDataFromURLErr, frameworkHandle, "CFXMLParserCreateWithDataFromURL", "10.0")
-	registerFunc(&_cFXMLParserGetCallBacks, &_cFXMLParserGetCallBacksErr, frameworkHandle, "CFXMLParserGetCallBacks", "10.0")
-	registerFunc(&_cFXMLParserGetContext, &_cFXMLParserGetContextErr, frameworkHandle, "CFXMLParserGetContext", "10.0")
-	registerFunc(&_cFXMLParserGetDocument, &_cFXMLParserGetDocumentErr, frameworkHandle, "CFXMLParserGetDocument", "10.0")
-	registerFunc(&_cFXMLParserGetLineNumber, &_cFXMLParserGetLineNumberErr, frameworkHandle, "CFXMLParserGetLineNumber", "10.0")
-	registerFunc(&_cFXMLParserGetLocation, &_cFXMLParserGetLocationErr, frameworkHandle, "CFXMLParserGetLocation", "10.0")
-	registerFunc(&_cFXMLParserGetSourceURL, &_cFXMLParserGetSourceURLErr, frameworkHandle, "CFXMLParserGetSourceURL", "10.0")
-	registerFunc(&_cFXMLParserGetStatusCode, &_cFXMLParserGetStatusCodeErr, frameworkHandle, "CFXMLParserGetStatusCode", "10.0")
+	registerSymbol(&_cFXMLParserAbortSymbol, &_cFXMLParserAbortErr, frameworkHandle, "CFXMLParserAbort", "10.0")
+	registerSymbol(&_cFXMLParserCopyErrorDescriptionSymbol, &_cFXMLParserCopyErrorDescriptionErr, frameworkHandle, "CFXMLParserCopyErrorDescription", "10.0")
+	registerSymbol(&_cFXMLParserCreateSymbol, &_cFXMLParserCreateErr, frameworkHandle, "CFXMLParserCreate", "10.0")
+	registerSymbol(&_cFXMLParserCreateWithDataFromURLSymbol, &_cFXMLParserCreateWithDataFromURLErr, frameworkHandle, "CFXMLParserCreateWithDataFromURL", "10.0")
+	registerSymbol(&_cFXMLParserGetCallBacksSymbol, &_cFXMLParserGetCallBacksErr, frameworkHandle, "CFXMLParserGetCallBacks", "10.0")
+	registerSymbol(&_cFXMLParserGetContextSymbol, &_cFXMLParserGetContextErr, frameworkHandle, "CFXMLParserGetContext", "10.0")
+	registerSymbol(&_cFXMLParserGetDocumentSymbol, &_cFXMLParserGetDocumentErr, frameworkHandle, "CFXMLParserGetDocument", "10.0")
+	registerSymbol(&_cFXMLParserGetLineNumberSymbol, &_cFXMLParserGetLineNumberErr, frameworkHandle, "CFXMLParserGetLineNumber", "10.0")
+	registerSymbol(&_cFXMLParserGetLocationSymbol, &_cFXMLParserGetLocationErr, frameworkHandle, "CFXMLParserGetLocation", "10.0")
+	registerSymbol(&_cFXMLParserGetSourceURLSymbol, &_cFXMLParserGetSourceURLErr, frameworkHandle, "CFXMLParserGetSourceURL", "10.0")
+	registerSymbol(&_cFXMLParserGetStatusCodeSymbol, &_cFXMLParserGetStatusCodeErr, frameworkHandle, "CFXMLParserGetStatusCode", "10.0")
 	registerSymbol(&_cFXMLParserGetTypeIDSymbol, &_cFXMLParserGetTypeIDErr, frameworkHandle, "CFXMLParserGetTypeID", "10.0")
-	registerFunc(&_cFXMLParserParse, &_cFXMLParserParseErr, frameworkHandle, "CFXMLParserParse", "10.0")
+	registerSymbol(&_cFXMLParserParseSymbol, &_cFXMLParserParseErr, frameworkHandle, "CFXMLParserParse", "10.0")
 	registerSymbol(&_cFXMLTreeCreateFromDataSymbol, &_cFXMLTreeCreateFromDataErr, frameworkHandle, "CFXMLTreeCreateFromData", "10.0")
 	registerSymbol(&_cFXMLTreeCreateFromDataWithErrorSymbol, &_cFXMLTreeCreateFromDataWithErrorErr, frameworkHandle, "CFXMLTreeCreateFromDataWithError", "10.0")
 	registerSymbol(&_cFXMLTreeCreateWithDataFromURLSymbol, &_cFXMLTreeCreateWithDataFromURLErr, frameworkHandle, "CFXMLTreeCreateWithDataFromURL", "10.0")

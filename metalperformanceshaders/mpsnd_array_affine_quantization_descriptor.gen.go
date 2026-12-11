@@ -119,8 +119,12 @@ func NewMPSNDArrayAffineQuantizationDescriptor() MPSNDArrayAffineQuantizationDes
 	return rv
 }
 
-// Deprecated: use NewMPSNDArrayAffineQuantizationDescriptor instead.
-var NewNDArrayAffineQuantizationDescriptor = NewMPSNDArrayAffineQuantizationDescriptor
+// Deprecated: Use [NewMPSNDArrayAffineQuantizationDescriptor] instead.
+//
+//go:fix inline
+func NewNDArrayAffineQuantizationDescriptor() MPSNDArrayAffineQuantizationDescriptor {
+	return NewMPSNDArrayAffineQuantizationDescriptor()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayAffineQuantizationDescriptor/init(dataType:hasZeroPoint:hasMinValue:)
 func NewMPSNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue(quantizationDataType MPSDataType, hasZeroPoint bool, hasMinValue bool) MPSNDArrayAffineQuantizationDescriptor {
@@ -129,8 +133,12 @@ func NewMPSNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValu
 	return MPSNDArrayAffineQuantizationDescriptorFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue instead.
-var NewNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue = NewMPSNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue
+// Deprecated: Use [NewMPSNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue] instead.
+//
+//go:fix inline
+func NewNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue(quantizationDataType MPSDataType, hasZeroPoint bool, hasMinValue bool) MPSNDArrayAffineQuantizationDescriptor {
+	return NewMPSNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue(quantizationDataType, hasZeroPoint, hasMinValue)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayAffineQuantizationDescriptor/init(dataType:hasZeroPoint:hasMinValue:)
 func (n MPSNDArrayAffineQuantizationDescriptor) InitWithDataTypeHasZeroPointHasMinValue(quantizationDataType MPSDataType, hasZeroPoint bool, hasMinValue bool) MPSNDArrayAffineQuantizationDescriptor {

@@ -445,6 +445,19 @@ func (e AVAudioEngineManualRenderingStatus) String() string {
 	}
 }
 
+// Error implements the error interface for [AVAudioEngineManualRenderingStatus].
+func (e AVAudioEngineManualRenderingStatus) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [AVAudioEngineManualRenderingStatusSuccess], or e as a Go error otherwise.
+func (e AVAudioEngineManualRenderingStatus) Err() error {
+	if e == AVAudioEngineManualRenderingStatusSuccess {
+		return nil
+	}
+	return e
+}
+
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEnvironmentDistanceAttenuationModel
 type AVAudioEnvironmentDistanceAttenuationModel int
 
@@ -896,7 +909,8 @@ const (
 	// AVAudioUnitReverbPresetMediumHall3: A preset that represents a reverb with the acoustic characteristics of an alternative medium-sized hall environment.
 	AVAudioUnitReverbPresetMediumHall3 AVAudioUnitReverbPreset = 11
 	// AVAudioUnitReverbPresetMediumRoom: A preset that represents a reverb with the acoustic characteristics of a medium-sized room environment.
-	AVAudioUnitReverbPresetMediumRoom AVAudioUnitReverbPreset = 1
+	AVAudioUnitReverbPresetMediumRoom     AVAudioUnitReverbPreset = 1
+	AVAudioUnitReverbPresetOutdoorGeneral AVAudioUnitReverbPreset = 24
 	// AVAudioUnitReverbPresetPlate: A preset that represents a reverb with the acoustic characteristics of a plate environment.
 	AVAudioUnitReverbPresetPlate AVAudioUnitReverbPreset = 5
 	// AVAudioUnitReverbPresetSmallRoom: A preset that represents a reverb with the acoustic characteristics of a small-sized room environment.
@@ -927,6 +941,8 @@ func (e AVAudioUnitReverbPreset) String() string {
 		return "AVAudioUnitReverbPresetMediumHall3"
 	case AVAudioUnitReverbPresetMediumRoom:
 		return "AVAudioUnitReverbPresetMediumRoom"
+	case AVAudioUnitReverbPresetOutdoorGeneral:
+		return "AVAudioUnitReverbPresetOutdoorGeneral"
 	case AVAudioUnitReverbPresetPlate:
 		return "AVAudioUnitReverbPresetPlate"
 	case AVAudioUnitReverbPresetSmallRoom:

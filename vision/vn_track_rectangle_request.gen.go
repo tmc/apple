@@ -110,8 +110,12 @@ func NewVNTrackRectangleRequest() VNTrackRectangleRequest {
 	return rv
 }
 
-// Deprecated: use NewVNTrackRectangleRequest instead.
-var NewTrackRectangleRequest = NewVNTrackRectangleRequest
+// Deprecated: Use [NewVNTrackRectangleRequest] instead.
+//
+//go:fix inline
+func NewTrackRectangleRequest() VNTrackRectangleRequest {
+	return NewVNTrackRectangleRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -132,8 +136,12 @@ func NewVNTrackRectangleRequestWithCompletionHandler(completionHandler VNRequest
 	return VNTrackRectangleRequestFromID(rv)
 }
 
-// Deprecated: use NewVNTrackRectangleRequestWithCompletionHandler instead.
-var NewTrackRectangleRequestWithCompletionHandler = NewVNTrackRectangleRequestWithCompletionHandler
+// Deprecated: Use [NewVNTrackRectangleRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackRectangleRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackRectangleRequest {
+	return NewVNTrackRectangleRequestWithCompletionHandler(completionHandler)
+}
 
 // Creates a new rectangle tracking request with a rectangle observation.
 //
@@ -146,8 +154,12 @@ func NewVNTrackRectangleRequestWithRectangleObservation(observation IVNRectangle
 	return VNTrackRectangleRequestFromID(rv)
 }
 
-// Deprecated: use NewVNTrackRectangleRequestWithRectangleObservation instead.
-var NewTrackRectangleRequestWithRectangleObservation = NewVNTrackRectangleRequestWithRectangleObservation
+// Deprecated: Use [NewVNTrackRectangleRequestWithRectangleObservation] instead.
+//
+//go:fix inline
+func NewTrackRectangleRequestWithRectangleObservation(observation IVNRectangleObservation) VNTrackRectangleRequest {
+	return NewVNTrackRectangleRequestWithRectangleObservation(observation)
+}
 
 // Creates a new rectangle tracking request with a rectangle observation.
 //
@@ -164,8 +176,12 @@ func NewVNTrackRectangleRequestWithRectangleObservationCompletionHandler(observa
 	return VNTrackRectangleRequestFromID(rv)
 }
 
-// Deprecated: use NewVNTrackRectangleRequestWithRectangleObservationCompletionHandler instead.
-var NewTrackRectangleRequestWithRectangleObservationCompletionHandler = NewVNTrackRectangleRequestWithRectangleObservationCompletionHandler
+// Deprecated: Use [NewVNTrackRectangleRequestWithRectangleObservationCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackRectangleRequestWithRectangleObservationCompletionHandler(observation IVNRectangleObservation, completionHandler VNRequestErrorHandler) VNTrackRectangleRequest {
+	return NewVNTrackRectangleRequestWithRectangleObservationCompletionHandler(observation, completionHandler)
+}
 
 // Creates a new rectangle tracking request with a rectangle observation.
 //

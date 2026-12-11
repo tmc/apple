@@ -9,17 +9,17 @@ import (
 )
 
 // TestTryMissingSymbol resolves a symbol that does not exist through the
-// package's own registerFunc, as init does for an older macOS, and checks
+// package's own registerSymbol, as init does for an older macOS, and checks
 // that the Try wrapper reports it as an error and the plain wrapper panics.
 func TestTryMissingSymbol(t *testing.T) {
-	fn, fnErr := _cVPixelBufferGetWidth, _cVPixelBufferGetWidthErr
-	defer func() { _cVPixelBufferGetWidth, _cVPixelBufferGetWidthErr = fn, fnErr }()
+	sym, symErr := _cVPixelBufferGetWidthSymbol, _cVPixelBufferGetWidthErr
+	defer func() { _cVPixelBufferGetWidthSymbol, _cVPixelBufferGetWidthErr = sym, symErr }()
 
 	const missing = "CVPixelBufferGetWidthDoesNotExist"
-	_cVPixelBufferGetWidth = nil
-	registerFunc(&_cVPixelBufferGetWidth, &_cVPixelBufferGetWidthErr, frameworkHandle, missing, "99.0")
-	if _cVPixelBufferGetWidth != nil {
-		t.Fatalf("registerFunc resolved %s", missing)
+	_cVPixelBufferGetWidthSymbol = 0
+	registerSymbol(&_cVPixelBufferGetWidthSymbol, &_cVPixelBufferGetWidthErr, frameworkHandle, missing, "99.0")
+	if _cVPixelBufferGetWidthSymbol != 0 {
+		t.Fatalf("registerSymbol resolved %s", missing)
 	}
 
 	width, err := TryCVPixelBufferGetWidth(0)

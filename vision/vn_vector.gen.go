@@ -143,8 +143,12 @@ func NewVNVector() VNVector {
 	return rv
 }
 
-// Deprecated: use NewVNVector instead.
-var NewVector = NewVNVector
+// Deprecated: Use [NewVNVector] instead.
+//
+//go:fix inline
+func NewVector() VNVector {
+	return NewVNVector()
+}
 
 // Creates a new vector by adding the specified vectors.
 //
@@ -158,8 +162,12 @@ func NewVNVectorByAddingVectorToVector(v1 IVNVector, v2 IVNVector) VNVector {
 	return VNVectorFromID(rv)
 }
 
-// Deprecated: use NewVNVectorByAddingVectorToVector instead.
-var NewVectorByAddingVectorToVector = NewVNVectorByAddingVectorToVector
+// Deprecated: Use [NewVNVectorByAddingVectorToVector] instead.
+//
+//go:fix inline
+func NewVectorByAddingVectorToVector(v1 IVNVector, v2 IVNVector) VNVector {
+	return NewVNVectorByAddingVectorToVector(v1, v2)
+}
 
 // Creates a new vector by multiplying the specified vector’s x-axis and
 // y-axis projections by the scalar value.
@@ -174,8 +182,12 @@ func NewVNVectorByMultiplyingVectorByScalar(vector IVNVector, scalar float64) VN
 	return VNVectorFromID(rv)
 }
 
-// Deprecated: use NewVNVectorByMultiplyingVectorByScalar instead.
-var NewVectorByMultiplyingVectorByScalar = NewVNVectorByMultiplyingVectorByScalar
+// Deprecated: Use [NewVNVectorByMultiplyingVectorByScalar] instead.
+//
+//go:fix inline
+func NewVectorByMultiplyingVectorByScalar(vector IVNVector, scalar float64) VNVector {
+	return NewVNVectorByMultiplyingVectorByScalar(vector, scalar)
+}
 
 // Creates a new vector by subtracting the first vector from the second
 // vector.
@@ -190,8 +202,12 @@ func NewVNVectorBySubtractingVectorFromVector(v1 IVNVector, v2 IVNVector) VNVect
 	return VNVectorFromID(rv)
 }
 
-// Deprecated: use NewVNVectorBySubtractingVectorFromVector instead.
-var NewVectorBySubtractingVectorFromVector = NewVNVectorBySubtractingVectorFromVector
+// Deprecated: Use [NewVNVectorBySubtractingVectorFromVector] instead.
+//
+//go:fix inline
+func NewVectorBySubtractingVectorFromVector(v1 IVNVector, v2 IVNVector) VNVector {
+	return NewVNVectorBySubtractingVectorFromVector(v1, v2)
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNVector/init(coder:)
 func NewVNVectorWithCoder(coder foundation.INSCoder) VNVector {
@@ -200,8 +216,12 @@ func NewVNVectorWithCoder(coder foundation.INSCoder) VNVector {
 	return VNVectorFromID(rv)
 }
 
-// Deprecated: use NewVNVectorWithCoder instead.
-var NewVectorWithCoder = NewVNVectorWithCoder
+// Deprecated: Use [NewVNVectorWithCoder] instead.
+//
+//go:fix inline
+func NewVectorWithCoder(coder foundation.INSCoder) VNVector {
+	return NewVNVectorWithCoder(coder)
+}
 
 // Creates a new vector in polar coordinate space.
 //
@@ -216,8 +236,12 @@ func NewVNVectorWithRTheta(r float64, theta float64) VNVector {
 	return VNVectorFromID(rv)
 }
 
-// Deprecated: use NewVNVectorWithRTheta instead.
-var NewVectorWithRTheta = NewVNVectorWithRTheta
+// Deprecated: Use [NewVNVectorWithRTheta] instead.
+//
+//go:fix inline
+func NewVectorWithRTheta(r float64, theta float64) VNVector {
+	return NewVNVectorWithRTheta(r, theta)
+}
 
 // Creates a new vector in Cartesian coordinate space.
 //
@@ -232,8 +256,12 @@ func NewVNVectorWithVectorHeadTail(head IVNPoint, tail IVNPoint) VNVector {
 	return VNVectorFromID(rv)
 }
 
-// Deprecated: use NewVNVectorWithVectorHeadTail instead.
-var NewVectorWithVectorHeadTail = NewVNVectorWithVectorHeadTail
+// Deprecated: Use [NewVNVectorWithVectorHeadTail] instead.
+//
+//go:fix inline
+func NewVectorWithVectorHeadTail(head IVNPoint, tail IVNPoint) VNVector {
+	return NewVNVectorWithVectorHeadTail(head, tail)
+}
 
 // Creates a new vector in Cartesian coordinate space, based on its x-axis and
 // y-axis projections.
@@ -249,8 +277,12 @@ func NewVNVectorWithXComponentYComponent(x float64, y float64) VNVector {
 	return VNVectorFromID(rv)
 }
 
-// Deprecated: use NewVNVectorWithXComponentYComponent instead.
-var NewVectorWithXComponentYComponent = NewVNVectorWithXComponentYComponent
+// Deprecated: Use [NewVNVectorWithXComponentYComponent] instead.
+//
+//go:fix inline
+func NewVectorWithXComponentYComponent(x float64, y float64) VNVector {
+	return NewVNVectorWithXComponentYComponent(x, y)
+}
 
 // Creates a new vector in polar coordinate space.
 //

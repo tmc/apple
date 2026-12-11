@@ -251,17 +251,16 @@ func MPSImageBatchIncrementReadCount(batch *MPSImageBatch, amount int) uint {
 	return result
 }
 
-var _mPSImageBatchIterateSymbol uintptr
+var _mPSImageBatchIterate func(batch *MPSImageBatch, iteratorBlock func(*MPSImage, uint) int) int
 var _mPSImageBatchIterateErr error
 
 // TryMPSImageBatchIterate is like [MPSImageBatchIterate] but returns an error
 // instead of panicking if MPSImageBatchIterate is unavailable at run time.
-func TryMPSImageBatchIterate(batch *MPSImageBatch, iteratorBlock int) (int, error) {
-	if _mPSImageBatchIterateSymbol == 0 {
+func TryMPSImageBatchIterate(batch *MPSImageBatch, iteratorBlock func(*MPSImage, uint) int) (int, error) {
+	if _mPSImageBatchIterate == nil {
 		return 0, symbolCallError("MPSImageBatchIterate", "10.15", _mPSImageBatchIterateErr)
 	}
-	_r1 := appleffi.Call2(_mPSImageBatchIterateSymbol, uintptr(unsafe.Pointer(batch)), uintptr(iteratorBlock))
-	return int(_r1), nil
+	return _mPSImageBatchIterate(batch, iteratorBlock), nil
 }
 
 // MPSImageBatchIterate executes a callback block once for each unique image in a batch.
@@ -272,7 +271,7 @@ func TryMPSImageBatchIterate(batch *MPSImageBatch, iteratorBlock int) (int, erro
 // Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBatchIterate(_:_:)
-func MPSImageBatchIterate(batch *MPSImageBatch, iteratorBlock int) int {
+func MPSImageBatchIterate(batch *MPSImageBatch, iteratorBlock func(*MPSImage, uint) int) int {
 	result, callErr := TryMPSImageBatchIterate(batch, iteratorBlock)
 	if callErr != nil {
 		panic(callErr)
@@ -482,7 +481,7 @@ func init() {
 	registerFunc(&_mPSGetPreferredDevice, &_mPSGetPreferredDeviceErr, frameworkHandle, "MPSGetPreferredDevice", "10.14.4")
 	registerFunc(&_mPSHintTemporaryMemoryHighWaterMark, &_mPSHintTemporaryMemoryHighWaterMarkErr, frameworkHandle, "MPSHintTemporaryMemoryHighWaterMark", "")
 	registerSymbol(&_mPSImageBatchIncrementReadCountSymbol, &_mPSImageBatchIncrementReadCountErr, frameworkHandle, "MPSImageBatchIncrementReadCount", "10.13.4")
-	registerSymbol(&_mPSImageBatchIterateSymbol, &_mPSImageBatchIterateErr, frameworkHandle, "MPSImageBatchIterate", "10.15")
+	registerFunc(&_mPSImageBatchIterate, &_mPSImageBatchIterateErr, frameworkHandle, "MPSImageBatchIterate", "10.15")
 	registerSymbol(&_mPSImageBatchResourceSizeSymbol, &_mPSImageBatchResourceSizeErr, frameworkHandle, "MPSImageBatchResourceSize", "10.14")
 	registerFunc(&_mPSImageBatchSynchronize, &_mPSImageBatchSynchronizeErr, frameworkHandle, "MPSImageBatchSynchronize", "10.13.4")
 	registerFunc(&_mPSSetHeapCacheDuration, &_mPSSetHeapCacheDurationErr, frameworkHandle, "MPSSetHeapCacheDuration", "")

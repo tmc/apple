@@ -170,6 +170,19 @@ func (e KSCStatus) String() string {
 	}
 }
 
+// Error implements the error interface for [KSCStatus].
+func (e KSCStatus) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KSCStatusOK], or e as a Go error otherwise.
+func (e KSCStatus) Err() error {
+	if e == KSCStatusOK {
+		return nil
+	}
+	return e
+}
+
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionPPPStatus
 type SCNetworkConnectionPPPStatus int32
 

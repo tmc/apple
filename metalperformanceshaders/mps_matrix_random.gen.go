@@ -124,8 +124,12 @@ func NewMPSMatrixRandom() MPSMatrixRandom {
 	return rv
 }
 
-// Deprecated: use NewMPSMatrixRandom instead.
-var NewMatrixRandom = NewMPSMatrixRandom
+// Deprecated: Use [NewMPSMatrixRandom] instead.
+//
+//go:fix inline
+func NewMatrixRandom() MPSMatrixRandom {
+	return NewMPSMatrixRandom()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSMatrixRandomWithCoder(aDecoder foundation.INSCoder) MPSMatrixRandom {
@@ -134,8 +138,12 @@ func NewMPSMatrixRandomWithCoder(aDecoder foundation.INSCoder) MPSMatrixRandom {
 	return MPSMatrixRandomFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixRandomWithCoder instead.
-var NewMatrixRandomWithCoder = NewMPSMatrixRandomWithCoder
+// Deprecated: Use [NewMPSMatrixRandomWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixRandomWithCoder(aDecoder foundation.INSCoder) MPSMatrixRandom {
+	return NewMPSMatrixRandomWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSMatrixRandomWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandom {
@@ -144,8 +152,12 @@ func NewMPSMatrixRandomWithCoderDevice(aDecoder foundation.INSCoder, device meta
 	return MPSMatrixRandomFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixRandomWithCoderDevice instead.
-var NewMatrixRandomWithCoderDevice = NewMPSMatrixRandomWithCoderDevice
+// Deprecated: Use [NewMPSMatrixRandomWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixRandomWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandom {
+	return NewMPSMatrixRandomWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -168,8 +180,12 @@ func NewMPSMatrixRandomWithDevice(device metal.MTLDevice) MPSMatrixRandom {
 	return MPSMatrixRandomFromID(rv)
 }
 
-// Deprecated: use NewMPSMatrixRandomWithDevice instead.
-var NewMatrixRandomWithDevice = NewMPSMatrixRandomWithDevice
+// Deprecated: Use [NewMPSMatrixRandomWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixRandomWithDevice(device metal.MTLDevice) MPSMatrixRandom {
+	return NewMPSMatrixRandomWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandom/encode(commandBuffer:destinationMatrix:)
 func (m MPSMatrixRandom) EncodeToCommandBufferDestinationMatrix(commandBuffer metal.MTLCommandBuffer, destinationMatrix IMPSMatrix) {

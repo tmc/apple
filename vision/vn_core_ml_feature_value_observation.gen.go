@@ -122,8 +122,12 @@ func NewVNCoreMLFeatureValueObservation() VNCoreMLFeatureValueObservation {
 	return rv
 }
 
-// Deprecated: use NewVNCoreMLFeatureValueObservation instead.
-var NewCoreMLFeatureValueObservation = NewVNCoreMLFeatureValueObservation
+// Deprecated: Use [NewVNCoreMLFeatureValueObservation] instead.
+//
+//go:fix inline
+func NewCoreMLFeatureValueObservation() VNCoreMLFeatureValueObservation {
+	return NewVNCoreMLFeatureValueObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNCoreMLFeatureValueObservationWithCoder(coder foundation.INSCoder) VNCoreMLFeatureValueObservation {
@@ -132,8 +136,12 @@ func NewVNCoreMLFeatureValueObservationWithCoder(coder foundation.INSCoder) VNCo
 	return VNCoreMLFeatureValueObservationFromID(rv)
 }
 
-// Deprecated: use NewVNCoreMLFeatureValueObservationWithCoder instead.
-var NewCoreMLFeatureValueObservationWithCoder = NewVNCoreMLFeatureValueObservationWithCoder
+// Deprecated: Use [NewVNCoreMLFeatureValueObservationWithCoder] instead.
+//
+//go:fix inline
+func NewCoreMLFeatureValueObservationWithCoder(coder foundation.INSCoder) VNCoreMLFeatureValueObservation {
+	return NewVNCoreMLFeatureValueObservationWithCoder(coder)
+}
 
 // The feature result of a [VNCoreMLRequest] that outputs neither a
 // classification nor an image.

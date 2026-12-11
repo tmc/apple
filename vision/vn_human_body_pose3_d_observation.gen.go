@@ -158,8 +158,12 @@ func NewVNHumanBodyPose3DObservation() VNHumanBodyPose3DObservation {
 	return rv
 }
 
-// Deprecated: use NewVNHumanBodyPose3DObservation instead.
-var NewHumanBodyPose3DObservation = NewVNHumanBodyPose3DObservation
+// Deprecated: Use [NewVNHumanBodyPose3DObservation] instead.
+//
+//go:fix inline
+func NewHumanBodyPose3DObservation() VNHumanBodyPose3DObservation {
+	return NewVNHumanBodyPose3DObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNHumanBodyPose3DObservationWithCoder(coder foundation.INSCoder) VNHumanBodyPose3DObservation {
@@ -168,8 +172,12 @@ func NewVNHumanBodyPose3DObservationWithCoder(coder foundation.INSCoder) VNHuman
 	return VNHumanBodyPose3DObservationFromID(rv)
 }
 
-// Deprecated: use NewVNHumanBodyPose3DObservationWithCoder instead.
-var NewHumanBodyPose3DObservationWithCoder = NewVNHumanBodyPose3DObservationWithCoder
+// Deprecated: Use [NewVNHumanBodyPose3DObservationWithCoder] instead.
+//
+//go:fix inline
+func NewHumanBodyPose3DObservationWithCoder(coder foundation.INSCoder) VNHumanBodyPose3DObservation {
+	return NewVNHumanBodyPose3DObservationWithCoder(coder)
+}
 
 // Returns the point for a joint name that the observation recognizes.
 //

@@ -162,8 +162,12 @@ func NewVNRequest() VNRequest {
 	return rv
 }
 
-// Deprecated: use NewVNRequest instead.
-var NewRequest = NewVNRequest
+// Deprecated: Use [NewVNRequest] instead.
+//
+//go:fix inline
+func NewRequest() VNRequest {
+	return NewVNRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -184,8 +188,12 @@ func NewVNRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) 
 	return VNRequestFromID(rv)
 }
 
-// Deprecated: use NewVNRequestWithCompletionHandler instead.
-var NewRequestWithCompletionHandler = NewVNRequestWithCompletionHandler
+// Deprecated: Use [NewVNRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRequest {
+	return NewVNRequestWithCompletionHandler(completionHandler)
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -360,8 +368,8 @@ func (_VNRequestClass VNRequestClass) DefaultRevision() uint {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/supportedRevisions
 func (_VNRequestClass VNRequestClass) SupportedRevisions() foundation.NSIndexSet {
-	rv := objc.Send[foundation.NSIndexSet](objc.ID(_VNRequestClass.class), objc.Sel("supportedRevisions"))
-	return foundation.NSIndexSet(rv)
+	rv := objc.Send[objc.ID](objc.ID(_VNRequestClass.class), objc.Sel("supportedRevisions"))
+	return foundation.NSIndexSetFromID(objc.ID(rv))
 }
 
 // InitSync is a synchronous wrapper around [VNRequest.InitWithCompletionHandler].

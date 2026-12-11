@@ -80,5 +80,9 @@ func NewMPSCNNConvolutionTransposeGradientStateNode() MPSCNNConvolutionTranspose
 	return rv
 }
 
-// Deprecated: use NewMPSCNNConvolutionTransposeGradientStateNode instead.
-var NewCNNConvolutionTransposeGradientStateNode = NewMPSCNNConvolutionTransposeGradientStateNode
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientStateNode] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradientStateNode() MPSCNNConvolutionTransposeGradientStateNode {
+	return NewMPSCNNConvolutionTransposeGradientStateNode()
+}

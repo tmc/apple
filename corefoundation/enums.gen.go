@@ -387,6 +387,17 @@ func (e CFISO8601DateFormatOptions) String() string {
 	}
 }
 
+const (
+	// KCFPropertyListReadCorruptError: Signifies an error parsing a property list.
+	KCFPropertyListReadCorruptError CFIndex = 3840
+	// KCFPropertyListReadStreamError: Signifies a stream error reading a property list.
+	KCFPropertyListReadStreamError CFIndex = 3842
+	// KCFPropertyListReadUnknownVersionError: Signifies the version number in the property list is unknown.
+	KCFPropertyListReadUnknownVersionError CFIndex = 3841
+	// KCFPropertyListWriteStreamError: Signifies a stream error writing a property list.
+	KCFPropertyListWriteStreamError CFIndex = 3851
+)
+
 // See: https://developer.apple.com/documentation/CoreFoundation/CFLocaleLanguageDirection
 type CFLocaleLanguageDirection int
 
@@ -664,6 +675,65 @@ func (e CFNumberType) String() string {
 	}
 }
 
+const (
+	// KCFCalendarComponentsWrap: Specifies that the components specified for calendar components should be incremented and wrap around to zero/one on overflow, but should not cause higher units to be incremented.
+	KCFCalendarComponentsWrap CFOptionFlags = 1
+	// KCFFileDescriptorReadCallBack: Identifies the read callback.
+	KCFFileDescriptorReadCallBack CFOptionFlags = 1
+	// KCFFileDescriptorWriteCallBack: Identifies the write callback.
+	KCFFileDescriptorWriteCallBack CFOptionFlags = 2
+	// KCFNotificationDeliverImmediately: Delivers the notification immediately.
+	KCFNotificationDeliverImmediately CFOptionFlags = 1
+	// KCFNotificationPostToAllSessions: Delivers the notification to all sessions.
+	KCFNotificationPostToAllSessions CFOptionFlags = 2
+	// KCFSocketAutomaticallyReenableAcceptCallBack: # Discussion
+	KCFSocketAutomaticallyReenableAcceptCallBack CFOptionFlags = 2
+	// KCFSocketAutomaticallyReenableDataCallBack: # Discussion
+	KCFSocketAutomaticallyReenableDataCallBack CFOptionFlags = 3
+	// KCFSocketAutomaticallyReenableReadCallBack: # Discussion
+	KCFSocketAutomaticallyReenableReadCallBack CFOptionFlags = 1
+	// KCFSocketAutomaticallyReenableWriteCallBack: # Discussion
+	KCFSocketAutomaticallyReenableWriteCallBack CFOptionFlags = 8
+	// KCFSocketCloseOnInvalidate: When enabled using CFSocketSetSocketFlags(_:_:), the native socket associated with a CFSocket object is closed when the CFSocket object is invalidated.
+	KCFSocketCloseOnInvalidate CFOptionFlags = 128
+	// KCFSocketLeaveErrors: # Discussion
+	KCFSocketLeaveErrors CFOptionFlags = 64
+	// KCFStringTokenizerAttributeLanguage: Tells the tokenizer to prepare the language (specified as an RFC 3066bis string) when it tokenizes the string.
+	KCFStringTokenizerAttributeLanguage CFOptionFlags = 131072
+	// KCFStringTokenizerAttributeLatinTranscription: Used with `kCFStringTokenizerUnitWord`, tells the tokenizer to prepare the Latin transcription when it tokenizes the string.
+	KCFStringTokenizerAttributeLatinTranscription CFOptionFlags = 65536
+	// KCFStringTokenizerUnitLineBreak: Specifies that a string should be tokenized by line break.
+	KCFStringTokenizerUnitLineBreak CFOptionFlags = 3
+	// KCFStringTokenizerUnitParagraph: Specifies that a string should be tokenized by paragraph.
+	KCFStringTokenizerUnitParagraph CFOptionFlags = 2
+	// KCFStringTokenizerUnitSentence: Specifies that a string should be tokenized by sentence.
+	KCFStringTokenizerUnitSentence CFOptionFlags = 1
+	// KCFStringTokenizerUnitWord: Specifies that a string should be tokenized by word.
+	KCFStringTokenizerUnitWord CFOptionFlags = 0
+	// KCFStringTokenizerUnitWordBoundary: Specifies that a string should be tokenized by locale-sensitive word boundary.
+	KCFStringTokenizerUnitWordBoundary CFOptionFlags = 4
+	// KCFUserNotificationAlternateResponse: The alternate button was pressed.
+	KCFUserNotificationAlternateResponse CFOptionFlags = 1
+	// KCFUserNotificationCancelResponse: No button was pressed and the notification timed out.
+	KCFUserNotificationCancelResponse CFOptionFlags = 3
+	// KCFUserNotificationCautionAlertLevel: The notification is somewhat serious.
+	KCFUserNotificationCautionAlertLevel CFOptionFlags = 2
+	// KCFUserNotificationDefaultResponse: The default button was pressed.
+	KCFUserNotificationDefaultResponse CFOptionFlags = 0
+	// KCFUserNotificationNoDefaultButtonFlag: Displays the dialog without the default, alternate, or other buttons.
+	KCFUserNotificationNoDefaultButtonFlag CFOptionFlags = 32
+	// KCFUserNotificationNoteAlertLevel: The notification is not very serious.
+	KCFUserNotificationNoteAlertLevel CFOptionFlags = 1
+	// KCFUserNotificationOtherResponse: The third button was pressed.
+	KCFUserNotificationOtherResponse CFOptionFlags = 2
+	// KCFUserNotificationPlainAlertLevel: The notification is not serious.
+	KCFUserNotificationPlainAlertLevel CFOptionFlags = 3
+	// KCFUserNotificationStopAlertLevel: The notification is very serious.
+	KCFUserNotificationStopAlertLevel CFOptionFlags = 0
+	// KCFUserNotificationUseRadioButtonsFlag: Creates a group of radio buttons instead of checkboxes for the elements in the kCFUserNotificationCheckBoxTitlesKey array in the user notification’s description dictionary.
+	KCFUserNotificationUseRadioButtonsFlag CFOptionFlags = 64
+)
+
 // See: https://developer.apple.com/documentation/CoreFoundation/CFPropertyListFormat
 type CFPropertyListFormat int
 
@@ -844,6 +914,19 @@ func (e CFSocketError) String() string {
 	default:
 		return fmt.Sprintf("CFSocketError(%d)", e)
 	}
+}
+
+// Error implements the error interface for [CFSocketError].
+func (e CFSocketError) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KCFSocketSuccess], or e as a Go error otherwise.
+func (e CFSocketError) Err() error {
+	if e == KCFSocketSuccess {
+		return nil
+	}
+	return e
 }
 
 // See: https://developer.apple.com/documentation/CoreFoundation/CFStreamErrorDomain
@@ -1851,6 +1934,56 @@ func (e CFURLEnumeratorResult) String() string {
 	}
 }
 
+// Deprecated: Use CFError codes instead
+// See: https://developer.apple.com/documentation/CoreFoundation/CFURLError
+type CFURLError int
+
+const (
+	// Deprecated.
+	KCFURLImproperArgumentsError CFURLError = -15
+	// Deprecated.
+	KCFURLPropertyKeyUnavailableError CFURLError = -17
+	// Deprecated.
+	KCFURLRemoteHostUnavailableError CFURLError = -14
+	// Deprecated.
+	KCFURLResourceAccessViolationError CFURLError = -13
+	// Deprecated.
+	KCFURLResourceNotFoundError CFURLError = -12
+	// Deprecated.
+	KCFURLTimeoutError CFURLError = -18
+	// Deprecated.
+	KCFURLUnknownError CFURLError = -10
+	// Deprecated.
+	KCFURLUnknownPropertyKeyError CFURLError = -16
+	// Deprecated.
+	KCFURLUnknownSchemeError CFURLError = -11
+)
+
+func (e CFURLError) String() string {
+	switch e {
+	case KCFURLImproperArgumentsError:
+		return "KCFURLImproperArgumentsError"
+	case KCFURLPropertyKeyUnavailableError:
+		return "KCFURLPropertyKeyUnavailableError"
+	case KCFURLRemoteHostUnavailableError:
+		return "KCFURLRemoteHostUnavailableError"
+	case KCFURLResourceAccessViolationError:
+		return "KCFURLResourceAccessViolationError"
+	case KCFURLResourceNotFoundError:
+		return "KCFURLResourceNotFoundError"
+	case KCFURLTimeoutError:
+		return "KCFURLTimeoutError"
+	case KCFURLUnknownError:
+		return "KCFURLUnknownError"
+	case KCFURLUnknownPropertyKeyError:
+		return "KCFURLUnknownPropertyKeyError"
+	case KCFURLUnknownSchemeError:
+		return "KCFURLUnknownSchemeError"
+	default:
+		return fmt.Sprintf("CFURLError(%d)", e)
+	}
+}
+
 // See: https://developer.apple.com/documentation/CoreFoundation/CFURLPathStyle
 type CFURLPathStyle int
 
@@ -2095,42 +2228,6 @@ func (e KCFBundleExecutableArchitecture) String() string {
 	}
 }
 
-type KCFCalendarComponents uint
-
-const (
-	// KCFCalendarComponentsWrap: Specifies that the components specified for calendar components should be incremented and wrap around to zero/one on overflow, but should not cause higher units to be incremented.
-	KCFCalendarComponentsWrap KCFCalendarComponents = 1
-)
-
-func (e KCFCalendarComponents) String() string {
-	switch e {
-	case KCFCalendarComponentsWrap:
-		return "KCFCalendarComponentsWrap"
-	default:
-		return fmt.Sprintf("KCFCalendarComponents(%d)", e)
-	}
-}
-
-type KCFFileDescriptor uint
-
-const (
-	// KCFFileDescriptorReadCallBack: Identifies the read callback.
-	KCFFileDescriptorReadCallBack KCFFileDescriptor = 1
-	// KCFFileDescriptorWriteCallBack: Identifies the write callback.
-	KCFFileDescriptorWriteCallBack KCFFileDescriptor = 2
-)
-
-func (e KCFFileDescriptor) String() string {
-	switch e {
-	case KCFFileDescriptorReadCallBack:
-		return "KCFFileDescriptorReadCallBack"
-	case KCFFileDescriptorWriteCallBack:
-		return "KCFFileDescriptorWriteCallBack"
-	default:
-		return fmt.Sprintf("KCFFileDescriptor(%d)", e)
-	}
-}
-
 type KCFMessagePort int32
 
 const (
@@ -2167,202 +2264,15 @@ func (e KCFMessagePort) String() string {
 	}
 }
 
-type KCFNotification uint
-
-const (
-	// KCFNotificationDeliverImmediately: Delivers the notification immediately.
-	KCFNotificationDeliverImmediately KCFNotification = 1
-	// KCFNotificationPostToAllSessions: Delivers the notification to all sessions.
-	KCFNotificationPostToAllSessions KCFNotification = 2
-)
-
-func (e KCFNotification) String() string {
-	switch e {
-	case KCFNotificationDeliverImmediately:
-		return "KCFNotificationDeliverImmediately"
-	case KCFNotificationPostToAllSessions:
-		return "KCFNotificationPostToAllSessions"
-	default:
-		return fmt.Sprintf("KCFNotification(%d)", e)
-	}
+// Error implements the error interface for [KCFMessagePort].
+func (e KCFMessagePort) Error() string {
+	return e.String()
 }
 
-type KCFPropertyList int
-
-const (
-	// KCFPropertyListReadCorruptError: Signifies an error parsing a property list.
-	KCFPropertyListReadCorruptError KCFPropertyList = 3840
-	// KCFPropertyListReadStreamError: Signifies a stream error reading a property list.
-	KCFPropertyListReadStreamError KCFPropertyList = 3842
-	// KCFPropertyListReadUnknownVersionError: Signifies the version number in the property list is unknown.
-	KCFPropertyListReadUnknownVersionError KCFPropertyList = 3841
-	// KCFPropertyListWriteStreamError: Signifies a stream error writing a property list.
-	KCFPropertyListWriteStreamError KCFPropertyList = 3851
-)
-
-func (e KCFPropertyList) String() string {
-	switch e {
-	case KCFPropertyListReadCorruptError:
-		return "KCFPropertyListReadCorruptError"
-	case KCFPropertyListReadStreamError:
-		return "KCFPropertyListReadStreamError"
-	case KCFPropertyListReadUnknownVersionError:
-		return "KCFPropertyListReadUnknownVersionError"
-	case KCFPropertyListWriteStreamError:
-		return "KCFPropertyListWriteStreamError"
-	default:
-		return fmt.Sprintf("KCFPropertyList(%d)", e)
+// Err returns nil if e is [KCFMessagePortSuccess], or e as a Go error otherwise.
+func (e KCFMessagePort) Err() error {
+	if e == KCFMessagePortSuccess {
+		return nil
 	}
-}
-
-type KCFSocket uint
-
-const (
-	// KCFSocketAutomaticallyReenableAcceptCallBack: # Discussion
-	KCFSocketAutomaticallyReenableAcceptCallBack KCFSocket = 2
-	// KCFSocketAutomaticallyReenableDataCallBack: # Discussion
-	KCFSocketAutomaticallyReenableDataCallBack KCFSocket = 3
-	// KCFSocketAutomaticallyReenableReadCallBack: # Discussion
-	KCFSocketAutomaticallyReenableReadCallBack KCFSocket = 1
-	// KCFSocketAutomaticallyReenableWriteCallBack: # Discussion
-	KCFSocketAutomaticallyReenableWriteCallBack KCFSocket = 8
-	// KCFSocketCloseOnInvalidate: When enabled using CFSocketSetSocketFlags(_:_:), the native socket associated with a CFSocket object is closed when the CFSocket object is invalidated.
-	KCFSocketCloseOnInvalidate KCFSocket = 128
-	// KCFSocketLeaveErrors: # Discussion
-	KCFSocketLeaveErrors KCFSocket = 64
-)
-
-func (e KCFSocket) String() string {
-	switch e {
-	case KCFSocketAutomaticallyReenableAcceptCallBack:
-		return "KCFSocketAutomaticallyReenableAcceptCallBack"
-	case KCFSocketAutomaticallyReenableDataCallBack:
-		return "KCFSocketAutomaticallyReenableDataCallBack"
-	case KCFSocketAutomaticallyReenableReadCallBack:
-		return "KCFSocketAutomaticallyReenableReadCallBack"
-	case KCFSocketAutomaticallyReenableWriteCallBack:
-		return "KCFSocketAutomaticallyReenableWriteCallBack"
-	case KCFSocketCloseOnInvalidate:
-		return "KCFSocketCloseOnInvalidate"
-	case KCFSocketLeaveErrors:
-		return "KCFSocketLeaveErrors"
-	default:
-		return fmt.Sprintf("KCFSocket(%d)", e)
-	}
-}
-
-type KCFStringTokenizer uint
-
-const (
-	// KCFStringTokenizerAttributeLanguage: Tells the tokenizer to prepare the language (specified as an RFC 3066bis string) when it tokenizes the string.
-	KCFStringTokenizerAttributeLanguage KCFStringTokenizer = 131072
-	// KCFStringTokenizerAttributeLatinTranscription: Used with `kCFStringTokenizerUnitWord`, tells the tokenizer to prepare the Latin transcription when it tokenizes the string.
-	KCFStringTokenizerAttributeLatinTranscription KCFStringTokenizer = 65536
-	// KCFStringTokenizerUnitLineBreak: Specifies that a string should be tokenized by line break.
-	KCFStringTokenizerUnitLineBreak KCFStringTokenizer = 3
-	// KCFStringTokenizerUnitParagraph: Specifies that a string should be tokenized by paragraph.
-	KCFStringTokenizerUnitParagraph KCFStringTokenizer = 2
-	// KCFStringTokenizerUnitSentence: Specifies that a string should be tokenized by sentence.
-	KCFStringTokenizerUnitSentence KCFStringTokenizer = 1
-	// KCFStringTokenizerUnitWord: Specifies that a string should be tokenized by word.
-	KCFStringTokenizerUnitWord KCFStringTokenizer = 0
-	// KCFStringTokenizerUnitWordBoundary: Specifies that a string should be tokenized by locale-sensitive word boundary.
-	KCFStringTokenizerUnitWordBoundary KCFStringTokenizer = 4
-)
-
-func (e KCFStringTokenizer) String() string {
-	switch e {
-	case KCFStringTokenizerAttributeLanguage:
-		return "KCFStringTokenizerAttributeLanguage"
-	case KCFStringTokenizerAttributeLatinTranscription:
-		return "KCFStringTokenizerAttributeLatinTranscription"
-	case KCFStringTokenizerUnitLineBreak:
-		return "KCFStringTokenizerUnitLineBreak"
-	case KCFStringTokenizerUnitParagraph:
-		return "KCFStringTokenizerUnitParagraph"
-	case KCFStringTokenizerUnitSentence:
-		return "KCFStringTokenizerUnitSentence"
-	case KCFStringTokenizerUnitWord:
-		return "KCFStringTokenizerUnitWord"
-	case KCFStringTokenizerUnitWordBoundary:
-		return "KCFStringTokenizerUnitWordBoundary"
-	default:
-		return fmt.Sprintf("KCFStringTokenizer(%d)", e)
-	}
-}
-
-type KCFUserNotificationDefaultResponseConstants uint
-
-const (
-	// KCFUserNotificationAlternateResponse: The alternate button was pressed.
-	KCFUserNotificationAlternateResponse KCFUserNotificationDefaultResponseConstants = 1
-	// KCFUserNotificationCancelResponse: No button was pressed and the notification timed out.
-	KCFUserNotificationCancelResponse KCFUserNotificationDefaultResponseConstants = 3
-	// KCFUserNotificationDefaultResponse: The default button was pressed.
-	KCFUserNotificationDefaultResponse KCFUserNotificationDefaultResponseConstants = 0
-	// KCFUserNotificationOtherResponse: The third button was pressed.
-	KCFUserNotificationOtherResponse KCFUserNotificationDefaultResponseConstants = 2
-)
-
-func (e KCFUserNotificationDefaultResponseConstants) String() string {
-	switch e {
-	case KCFUserNotificationAlternateResponse:
-		return "KCFUserNotificationAlternateResponse"
-	case KCFUserNotificationCancelResponse:
-		return "KCFUserNotificationCancelResponse"
-	case KCFUserNotificationDefaultResponse:
-		return "KCFUserNotificationDefaultResponse"
-	case KCFUserNotificationOtherResponse:
-		return "KCFUserNotificationOtherResponse"
-	default:
-		return fmt.Sprintf("KCFUserNotificationDefaultResponseConstants(%d)", e)
-	}
-}
-
-type KCFUserNotificationNoDefaultButtonFlagConstants uint
-
-const (
-	// KCFUserNotificationNoDefaultButtonFlag: Displays the dialog without the default, alternate, or other buttons.
-	KCFUserNotificationNoDefaultButtonFlag KCFUserNotificationNoDefaultButtonFlagConstants = 32
-	// KCFUserNotificationUseRadioButtonsFlag: Creates a group of radio buttons instead of checkboxes for the elements in the kCFUserNotificationCheckBoxTitlesKey array in the user notification’s description dictionary.
-	KCFUserNotificationUseRadioButtonsFlag KCFUserNotificationNoDefaultButtonFlagConstants = 64
-)
-
-func (e KCFUserNotificationNoDefaultButtonFlagConstants) String() string {
-	switch e {
-	case KCFUserNotificationNoDefaultButtonFlag:
-		return "KCFUserNotificationNoDefaultButtonFlag"
-	case KCFUserNotificationUseRadioButtonsFlag:
-		return "KCFUserNotificationUseRadioButtonsFlag"
-	default:
-		return fmt.Sprintf("KCFUserNotificationNoDefaultButtonFlagConstants(%d)", e)
-	}
-}
-
-type KCFUserNotificationStopAlertLevelConstants uint
-
-const (
-	// KCFUserNotificationCautionAlertLevel: The notification is somewhat serious.
-	KCFUserNotificationCautionAlertLevel KCFUserNotificationStopAlertLevelConstants = 2
-	// KCFUserNotificationNoteAlertLevel: The notification is not very serious.
-	KCFUserNotificationNoteAlertLevel KCFUserNotificationStopAlertLevelConstants = 1
-	// KCFUserNotificationPlainAlertLevel: The notification is not serious.
-	KCFUserNotificationPlainAlertLevel KCFUserNotificationStopAlertLevelConstants = 3
-	// KCFUserNotificationStopAlertLevel: The notification is very serious.
-	KCFUserNotificationStopAlertLevel KCFUserNotificationStopAlertLevelConstants = 0
-)
-
-func (e KCFUserNotificationStopAlertLevelConstants) String() string {
-	switch e {
-	case KCFUserNotificationCautionAlertLevel:
-		return "KCFUserNotificationCautionAlertLevel"
-	case KCFUserNotificationNoteAlertLevel:
-		return "KCFUserNotificationNoteAlertLevel"
-	case KCFUserNotificationPlainAlertLevel:
-		return "KCFUserNotificationPlainAlertLevel"
-	case KCFUserNotificationStopAlertLevel:
-		return "KCFUserNotificationStopAlertLevel"
-	default:
-		return fmt.Sprintf("KCFUserNotificationStopAlertLevelConstants(%d)", e)
-	}
+	return e
 }

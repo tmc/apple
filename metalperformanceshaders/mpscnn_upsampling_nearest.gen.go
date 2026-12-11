@@ -111,8 +111,12 @@ func NewMPSCNNUpsamplingNearest() MPSCNNUpsamplingNearest {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearest instead.
-var NewCNNUpsamplingNearest = NewMPSCNNUpsamplingNearest
+// Deprecated: Use [NewMPSCNNUpsamplingNearest] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearest() MPSCNNUpsamplingNearest {
+	return NewMPSCNNUpsamplingNearest()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNUpsamplingNearestWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingNearest {
@@ -121,8 +125,12 @@ func NewMPSCNNUpsamplingNearestWithCoder(aDecoder foundation.INSCoder) MPSCNNUps
 	return MPSCNNUpsamplingNearestFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearestWithCoder instead.
-var NewCNNUpsamplingNearestWithCoder = NewMPSCNNUpsamplingNearestWithCoder
+// Deprecated: Use [NewMPSCNNUpsamplingNearestWithCoder] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingNearest {
+	return NewMPSCNNUpsamplingNearestWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
 func NewMPSCNNUpsamplingNearestWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingNearest {
@@ -131,8 +139,12 @@ func NewMPSCNNUpsamplingNearestWithCoderDevice(aDecoder foundation.INSCoder, dev
 	return MPSCNNUpsamplingNearestFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearestWithCoderDevice instead.
-var NewCNNUpsamplingNearestWithCoderDevice = NewMPSCNNUpsamplingNearestWithCoderDevice
+// Deprecated: Use [NewMPSCNNUpsamplingNearestWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingNearest {
+	return NewMPSCNNUpsamplingNearestWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNUpsamplingNearestWithDevice(device metal.MTLDevice) MPSCNNUpsamplingNearest {
@@ -141,8 +153,12 @@ func NewMPSCNNUpsamplingNearestWithDevice(device metal.MTLDevice) MPSCNNUpsampli
 	return MPSCNNUpsamplingNearestFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearestWithDevice instead.
-var NewCNNUpsamplingNearestWithDevice = NewMPSCNNUpsamplingNearestWithDevice
+// Deprecated: Use [NewMPSCNNUpsamplingNearestWithDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestWithDevice(device metal.MTLDevice) MPSCNNUpsamplingNearest {
+	return NewMPSCNNUpsamplingNearestWithDevice(device)
+}
 
 // Initializes a nearest spatial upsampling filter.
 //
@@ -153,8 +169,12 @@ func NewMPSCNNUpsamplingNearestWithDeviceIntegerScaleFactorXIntegerScaleFactorY(
 	return MPSCNNUpsamplingNearestFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearestWithDeviceIntegerScaleFactorXIntegerScaleFactorY instead.
-var NewCNNUpsamplingNearestWithDeviceIntegerScaleFactorXIntegerScaleFactorY = NewMPSCNNUpsamplingNearestWithDeviceIntegerScaleFactorXIntegerScaleFactorY
+// Deprecated: Use [NewMPSCNNUpsamplingNearestWithDeviceIntegerScaleFactorXIntegerScaleFactorY] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingNearest {
+	return NewMPSCNNUpsamplingNearestWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device, integerScaleFactorX, integerScaleFactorY)
+}
 
 // Initializes a nearest spatial upsampling filter.
 //

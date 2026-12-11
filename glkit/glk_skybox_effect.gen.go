@@ -55,12 +55,12 @@ func (gc GLKSkyboxEffectClass) Alloc() GLKSkyboxEffect {
 //
 // At initialization time, your application first creates a compatible context
 // and makes it current. Then, it creates new skybox effect, configures its
-// properties, and calls its [GLKSkyboxEffect.PrepareToDraw] method. Binding
-// the effect causes a shader to be compiled and bound to the current context.
+// properties, and calls its [prepareToDraw()] method. Binding the effect
+// causes a shader to be compiled and bound to the current context.
 //
-// At rendering time, your application calls the effect’s
-// [GLKSkyboxEffect.PrepareToDraw] method to prepare the effect and then calls
-// its [GLKSkyboxEffect.Draw] method to draw the sky box.
+// At rendering time, your application calls the effect’s [prepareToDraw()]
+// method to prepare the effect and then calls its [draw()] method to draw the
+// sky box.
 //
 // # Naming the Effect
 //
@@ -82,6 +82,9 @@ func (gc GLKSkyboxEffectClass) Alloc() GLKSkyboxEffect {
 //   - [GLKSkyboxEffect.Transform]: The transform applied before drawing the skybox.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKSkyboxEffect
+//
+// [draw()]: https://developer.apple.com/documentation/GLKit/GLKSkyboxEffect/draw()
+// [prepareToDraw()]: https://developer.apple.com/documentation/GLKit/GLKSkyboxEffect/prepareToDraw()
 type GLKSkyboxEffect struct {
 	objectivec.Object
 }
@@ -120,7 +123,6 @@ func GLKSkyboxEffectFromID(id objc.ID) GLKSkyboxEffect {
 // See: https://developer.apple.com/documentation/GLKit/GLKSkyboxEffect
 type IGLKSkyboxEffect interface {
 	objectivec.IObject
-	GLKNamedEffect
 
 	// Topic: Naming the Effect
 
@@ -146,6 +148,9 @@ type IGLKSkyboxEffect interface {
 
 	// The transform applied before drawing the skybox.
 	Transform() IGLKEffectPropertyTransform
+
+	// Prepares an effect for OpenGL ES rendering.
+	PrepareToDraw()
 }
 
 // Init initializes the instance.
@@ -165,6 +170,19 @@ func NewGLKSkyboxEffect() GLKSkyboxEffect {
 	class := getGLKSkyboxEffectClass()
 	rv := objc.Send[GLKSkyboxEffect](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Prepares an effect for OpenGL ES rendering.
+//
+// # Discussion
+//
+// An effect binds a compiled shader program to the context and returns. Many
+// effects also bind data to other OpenGL state variables—see the
+// appropriate reference for each effect class.
+//
+// See: https://developer.apple.com/documentation/GLKit/GLKNamedEffect/prepareToDraw()
+func (g GLKSkyboxEffect) PrepareToDraw() {
+	objc.Send[struct{}](g.ID, objc.Sel("prepareToDraw"))
 }
 
 // A string used to name your effect.

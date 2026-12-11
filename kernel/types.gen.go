@@ -3,6 +3,7 @@
 package kernel
 
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/tmc/apple/objc"
@@ -32,11 +33,69 @@ type AVCSubunitInfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/fndrextendeddirinfo
 type FndrExtendedDirInfo struct {
-	Document_id       U_int32_t
-	Date_added        U_int32_t
-	Extended_flags    U_int16_t
-	Reserved3         U_int16_t
-	Write_gen_counter U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint16
+	storage [16]byte
+}
+
+// Document_id returns the Document_id field from the record's packed storage.
+func (s *FndrExtendedDirInfo) Document_id() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetDocument_id updates the Document_id field in the record's packed storage.
+func (s *FndrExtendedDirInfo) SetDocument_id(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Date_added returns the Date_added field from the record's packed storage.
+func (s *FndrExtendedDirInfo) Date_added() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetDate_added updates the Date_added field in the record's packed storage.
+func (s *FndrExtendedDirInfo) SetDate_added(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Extended_flags returns the Extended_flags field from the record's packed storage.
+func (s *FndrExtendedDirInfo) Extended_flags() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[8:10]))
+}
+
+// SetExtended_flags updates the Extended_flags field in the record's packed storage.
+func (s *FndrExtendedDirInfo) SetExtended_flags(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[8:10], uint16(v))
+}
+
+// Reserved3 returns the Reserved3 field from the record's packed storage.
+func (s *FndrExtendedDirInfo) Reserved3() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[10:12]))
+}
+
+// SetReserved3 updates the Reserved3 field in the record's packed storage.
+func (s *FndrExtendedDirInfo) SetReserved3(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[10:12], uint16(v))
+}
+
+// Write_gen_counter returns the Write_gen_counter field from the record's packed storage.
+func (s *FndrExtendedDirInfo) Write_gen_counter() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetWrite_gen_counter updates the Write_gen_counter field in the record's packed storage.
+func (s *FndrExtendedDirInfo) SetWrite_gen_counter(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
 }
 
 // FndrExtendedFileInfo
@@ -44,11 +103,69 @@ type FndrExtendedDirInfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/fndrextendedfileinfo
 type FndrExtendedFileInfo struct {
-	Document_id       U_int32_t
-	Date_added        U_int32_t
-	Extended_flags    U_int16_t
-	Reserved2         U_int16_t
-	Write_gen_counter U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint16
+	storage [16]byte
+}
+
+// Document_id returns the Document_id field from the record's packed storage.
+func (s *FndrExtendedFileInfo) Document_id() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetDocument_id updates the Document_id field in the record's packed storage.
+func (s *FndrExtendedFileInfo) SetDocument_id(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Date_added returns the Date_added field from the record's packed storage.
+func (s *FndrExtendedFileInfo) Date_added() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetDate_added updates the Date_added field in the record's packed storage.
+func (s *FndrExtendedFileInfo) SetDate_added(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Extended_flags returns the Extended_flags field from the record's packed storage.
+func (s *FndrExtendedFileInfo) Extended_flags() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[8:10]))
+}
+
+// SetExtended_flags updates the Extended_flags field in the record's packed storage.
+func (s *FndrExtendedFileInfo) SetExtended_flags(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[8:10], uint16(v))
+}
+
+// Reserved2 returns the Reserved2 field from the record's packed storage.
+func (s *FndrExtendedFileInfo) Reserved2() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[10:12]))
+}
+
+// SetReserved2 updates the Reserved2 field in the record's packed storage.
+func (s *FndrExtendedFileInfo) SetReserved2(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[10:12], uint16(v))
+}
+
+// Write_gen_counter returns the Write_gen_counter field from the record's packed storage.
+func (s *FndrExtendedFileInfo) Write_gen_counter() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetWrite_gen_counter updates the Write_gen_counter field in the record's packed storage.
+func (s *FndrExtendedFileInfo) SetWrite_gen_counter(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
 }
 
 // IOACPIAddressSpaceDescriptor
@@ -56,18 +173,134 @@ type FndrExtendedFileInfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ioacpiaddressspacedescriptor
 type IOACPIAddressSpaceDescriptor struct {
-	ResourceType      uint32
-	GeneralFlags      uint32
-	TypeSpecificFlags uint32
-	Reserved1         uint32
-	Granularity       uint64
-	MinAddressRange   uint64
-	MaxAddressRange   uint64
-	TranslationOffset uint64
-	AddressLength     uint64
-	Reserved2         uint64
-	Reserved3         uint64
-	Reserved4         uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [80]byte
+}
+
+// ResourceType returns the ResourceType field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) ResourceType() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetResourceType updates the ResourceType field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetResourceType(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// GeneralFlags returns the GeneralFlags field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) GeneralFlags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetGeneralFlags updates the GeneralFlags field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetGeneralFlags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// TypeSpecificFlags returns the TypeSpecificFlags field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) TypeSpecificFlags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetTypeSpecificFlags updates the TypeSpecificFlags field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetTypeSpecificFlags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Reserved1 returns the Reserved1 field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) Reserved1() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetReserved1 updates the Reserved1 field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetReserved1(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Granularity returns the Granularity field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) Granularity() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetGranularity updates the Granularity field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetGranularity(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// MinAddressRange returns the MinAddressRange field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) MinAddressRange() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetMinAddressRange updates the MinAddressRange field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetMinAddressRange(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// MaxAddressRange returns the MaxAddressRange field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) MaxAddressRange() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetMaxAddressRange updates the MaxAddressRange field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetMaxAddressRange(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// TranslationOffset returns the TranslationOffset field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) TranslationOffset() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetTranslationOffset updates the TranslationOffset field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetTranslationOffset(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// AddressLength returns the AddressLength field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) AddressLength() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetAddressLength updates the AddressLength field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetAddressLength(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Reserved2 returns the Reserved2 field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) Reserved2() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[56:64]))
+}
+
+// SetReserved2 updates the Reserved2 field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetReserved2(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[56:64], uint64(v))
+}
+
+// Reserved3 returns the Reserved3 field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) Reserved3() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetReserved3 updates the Reserved3 field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetReserved3(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// Reserved4 returns the Reserved4 field from the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) Reserved4() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetReserved4 updates the Reserved4 field in the record's packed storage.
+func (s *IOACPIAddressSpaceDescriptor) SetReserved4(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
 }
 
 // IOATACommand
@@ -274,84 +507,89 @@ type IONDRVControlParameters struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ionvramdescriptor
 type IONVRAMDescriptor struct {
-	bitfield0 uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint16
+	storage [6]byte
 }
 
-// Format returns the Format bitfield.
+// Format returns the Format bitfield from the record's packed storage.
 func (s *IONVRAMDescriptor) Format() uint64 {
-	return (s.bitfield0 >> 0) & ((1 << 4) - 1)
+	return uint64((s.storage[0] >> 0) & 0xf)
 }
 
-// SetFormat updates the Format bitfield.
+// SetFormat updates the Format bitfield in the record's packed storage.
 func (s *IONVRAMDescriptor) SetFormat(v uint64) {
-	const mask uint64 = (1 << 4) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 0)) | ((v & mask) << 0)
+	s.storage[0] = (s.storage[0] &^ uint8(0xf<<0)) | uint8((uint8(v)&0xf)<<0)
 }
 
-// Marker returns the Marker bitfield.
+// Marker returns the Marker bitfield from the record's packed storage.
 func (s *IONVRAMDescriptor) Marker() uint64 {
-	return (s.bitfield0 >> 4) & ((1 << 1) - 1)
+	return uint64((s.storage[0] >> 4) & 0x1)
 }
 
-// SetMarker updates the Marker bitfield.
+// SetMarker updates the Marker bitfield in the record's packed storage.
 func (s *IONVRAMDescriptor) SetMarker(v uint64) {
-	const mask uint64 = (1 << 1) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 4)) | ((v & mask) << 4)
+	s.storage[0] = (s.storage[0] &^ uint8(0x1<<4)) | uint8((uint8(v)&0x1)<<4)
 }
 
-// BridgeCount returns the BridgeCount bitfield.
+// BridgeCount returns the BridgeCount bitfield from the record's packed storage.
 func (s *IONVRAMDescriptor) BridgeCount() uint64 {
-	return (s.bitfield0 >> 5) & ((1 << 3) - 1)
+	return uint64((s.storage[0] >> 5) & 0x7)
 }
 
-// SetBridgeCount updates the BridgeCount bitfield.
+// SetBridgeCount updates the BridgeCount bitfield in the record's packed storage.
 func (s *IONVRAMDescriptor) SetBridgeCount(v uint64) {
-	const mask uint64 = (1 << 3) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 5)) | ((v & mask) << 5)
+	s.storage[0] = (s.storage[0] &^ uint8(0x7<<5)) | uint8((uint8(v)&0x7)<<5)
 }
 
-// BusNum returns the BusNum bitfield.
+// BusNum returns the BusNum bitfield from the record's packed storage.
 func (s *IONVRAMDescriptor) BusNum() uint64 {
-	return (s.bitfield0 >> 8) & ((1 << 2) - 1)
+	return uint64((s.storage[1] >> 0) & 0x3)
 }
 
-// SetBusNum updates the BusNum bitfield.
+// SetBusNum updates the BusNum bitfield in the record's packed storage.
 func (s *IONVRAMDescriptor) SetBusNum(v uint64) {
-	const mask uint64 = (1 << 2) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 8)) | ((v & mask) << 8)
+	s.storage[1] = (s.storage[1] &^ uint8(0x3<<0)) | uint8((uint8(v)&0x3)<<0)
 }
 
-// BridgeDevices returns the BridgeDevices bitfield.
+// BridgeDevices returns the BridgeDevices bitfield from the record's packed storage.
 func (s *IONVRAMDescriptor) BridgeDevices() uint64 {
-	return (s.bitfield0 >> 10) & ((1 << 30) - 1)
+	return uint64((binary.NativeEndian.Uint32(s.storage[1:5]) >> 2) & 0x3fffffff)
 }
 
-// SetBridgeDevices updates the BridgeDevices bitfield.
+// SetBridgeDevices updates the BridgeDevices bitfield in the record's packed storage.
 func (s *IONVRAMDescriptor) SetBridgeDevices(v uint64) {
-	const mask uint64 = (1 << 30) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 10)) | ((v & mask) << 10)
+	binary.NativeEndian.PutUint32(s.storage[1:5], (binary.NativeEndian.Uint32(s.storage[1:5])&^uint32(0x3fffffff<<2))|uint32((uint32(v)&0x3fffffff)<<2))
 }
 
-// FunctionNum returns the FunctionNum bitfield.
+// FunctionNum returns the FunctionNum bitfield from the record's packed storage.
 func (s *IONVRAMDescriptor) FunctionNum() uint64 {
-	return (s.bitfield0 >> 40) & ((1 << 3) - 1)
+	return uint64((s.storage[5] >> 0) & 0x7)
 }
 
-// SetFunctionNum updates the FunctionNum bitfield.
+// SetFunctionNum updates the FunctionNum bitfield in the record's packed storage.
 func (s *IONVRAMDescriptor) SetFunctionNum(v uint64) {
-	const mask uint64 = (1 << 3) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 40)) | ((v & mask) << 40)
+	s.storage[5] = (s.storage[5] &^ uint8(0x7<<0)) | uint8((uint8(v)&0x7)<<0)
 }
 
-// DeviceNum returns the DeviceNum bitfield.
+// DeviceNum returns the DeviceNum bitfield from the record's packed storage.
 func (s *IONVRAMDescriptor) DeviceNum() uint64 {
-	return (s.bitfield0 >> 43) & ((1 << 5) - 1)
+	return uint64((s.storage[5] >> 3) & 0x1f)
 }
 
-// SetDeviceNum updates the DeviceNum bitfield.
+// SetDeviceNum updates the DeviceNum bitfield in the record's packed storage.
 func (s *IONVRAMDescriptor) SetDeviceNum(v uint64) {
-	const mask uint64 = (1 << 5) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 43)) | ((v & mask) << 43)
+	s.storage[5] = (s.storage[5] &^ uint8(0x1f<<3)) | uint8((uint8(v)&0x1f)<<3)
 }
 
 // IONotifier - An abstract base class defining common methods for controlling a notification request.
@@ -382,8 +620,39 @@ type IOPCIPhysicalAddress struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/iorpcmessageerrorreturn
 type IORPCMessageErrorReturn struct {
-	Mach    IORPCMessageMach
-	Content IORPCMessageErrorReturnContent
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [60]byte
+}
+
+// Mach returns the Mach field from the record's packed storage.
+func (s *IORPCMessageErrorReturn) Mach() IORPCMessageMach {
+	return *(*IORPCMessageMach)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetMach updates the Mach field in the record's packed storage.
+func (s *IORPCMessageErrorReturn) SetMach(v IORPCMessageMach) {
+	*(*IORPCMessageMach)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Content returns the Content field from the record's packed storage.
+func (s *IORPCMessageErrorReturn) Content() IORPCMessageErrorReturnContent {
+	return *(*IORPCMessageErrorReturnContent)(unsafe.Pointer(&s.storage[28]))
+}
+
+// SetContent updates the Content field in the record's packed storage.
+func (s *IORPCMessageErrorReturn) SetContent(v IORPCMessageErrorReturnContent) {
+	*(*IORPCMessageErrorReturnContent)(unsafe.Pointer(&s.storage[28])) = v
 }
 
 // IORegistryEntry - The base class for all objects in the registry.
@@ -434,8 +703,39 @@ type IOService struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ioserviceinterestcontent64
 type IOServiceInterestContent64 struct {
-	MessageType     Natural_t
-	MessageArgument [1]Io_user_reference_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [12]byte
+}
+
+// MessageType returns the MessageType field from the record's packed storage.
+func (s *IOServiceInterestContent64) MessageType() Natural_t {
+	return Natural_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetMessageType updates the MessageType field in the record's packed storage.
+func (s *IOServiceInterestContent64) SetMessageType(v Natural_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// MessageArgument returns the MessageArgument field from the record's packed storage.
+func (s *IOServiceInterestContent64) MessageArgument() [1]Io_user_reference_t {
+	return *(*[1]Io_user_reference_t)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetMessageArgument updates the MessageArgument field in the record's packed storage.
+func (s *IOServiceInterestContent64) SetMessageArgument(v [1]Io_user_reference_t) {
+	*(*[1]Io_user_reference_t)(unsafe.Pointer(&s.storage[4])) = v
 }
 
 // IOTrackingCallSiteInfo
@@ -456,10 +756,44 @@ type IOTrackingCallSiteInfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/iousb30hubportstatusext
 type IOUSB30HubPortStatusExt struct {
-	WPortStatus     uint16 // The port status field bits.
-	WPortChange     uint16 // The port status change bits.
-	DwExtPortStatus uint32 // The extended port status bits.
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
 
+// WPortStatus returns the WPortStatus field from the record's packed storage.
+func (s *IOUSB30HubPortStatusExt) WPortStatus() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[0:2]))
+}
+
+// SetWPortStatus updates the WPortStatus field in the record's packed storage.
+func (s *IOUSB30HubPortStatusExt) SetWPortStatus(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[0:2], uint16(v))
+}
+
+// WPortChange returns the WPortChange field from the record's packed storage.
+func (s *IOUSB30HubPortStatusExt) WPortChange() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetWPortChange updates the WPortChange field in the record's packed storage.
+func (s *IOUSB30HubPortStatusExt) SetWPortChange(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// DwExtPortStatus returns the DwExtPortStatus field from the record's packed storage.
+func (s *IOUSB30HubPortStatusExt) DwExtPortStatus() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetDwExtPortStatus updates the DwExtPortStatus field in the record's packed storage.
+func (s *IOUSB30HubPortStatusExt) SetDwExtPortStatus(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
 }
 
 // IOUSBStandardEndpointDescriptors - A container for descriptors for a single endpoint.
@@ -467,11 +801,59 @@ type IOUSB30HubPortStatusExt struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/iousbstandardendpointdescriptors
 type IOUSBStandardEndpointDescriptors struct {
-	BcdUSB                 uint16                                                    // A binary-coded decimal value that indicates the USB version that the device supports.
-	Descriptor             IOUSBEndpointDescriptor                                   // A valid endpoint descriptor.
-	SsCompanionDescriptor  IOUSBSuperSpeedEndpointCompanionDescriptor                // The companion descriptor for SuperSpeed devices.
-	SspCompanionDescriptor IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor // The companion descriptor for SuperSpeedPlus devices.
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
 
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint16
+	storage [24]byte
+}
+
+// BcdUSB returns the BcdUSB field from the record's packed storage.
+func (s *IOUSBStandardEndpointDescriptors) BcdUSB() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[0:2]))
+}
+
+// SetBcdUSB updates the BcdUSB field in the record's packed storage.
+func (s *IOUSBStandardEndpointDescriptors) SetBcdUSB(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[0:2], uint16(v))
+}
+
+// Descriptor returns the Descriptor field from the record's packed storage.
+func (s *IOUSBStandardEndpointDescriptors) Descriptor() IOUSBEndpointDescriptor {
+	return *(*IOUSBEndpointDescriptor)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetDescriptor updates the Descriptor field in the record's packed storage.
+func (s *IOUSBStandardEndpointDescriptors) SetDescriptor(v IOUSBEndpointDescriptor) {
+	*(*IOUSBEndpointDescriptor)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// SsCompanionDescriptor returns the SsCompanionDescriptor field from the record's packed storage.
+func (s *IOUSBStandardEndpointDescriptors) SsCompanionDescriptor() IOUSBSuperSpeedEndpointCompanionDescriptor {
+	return *(*IOUSBSuperSpeedEndpointCompanionDescriptor)(unsafe.Pointer(&s.storage[9]))
+}
+
+// SetSsCompanionDescriptor updates the SsCompanionDescriptor field in the record's packed storage.
+func (s *IOUSBStandardEndpointDescriptors) SetSsCompanionDescriptor(v IOUSBSuperSpeedEndpointCompanionDescriptor) {
+	*(*IOUSBSuperSpeedEndpointCompanionDescriptor)(unsafe.Pointer(&s.storage[9])) = v
+}
+
+// SspCompanionDescriptor returns the SspCompanionDescriptor field from the record's packed storage.
+func (s *IOUSBStandardEndpointDescriptors) SspCompanionDescriptor() IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor {
+	return *(*IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor)(unsafe.Pointer(&s.storage[15]))
+}
+
+// SetSspCompanionDescriptor updates the SspCompanionDescriptor field in the record's packed storage.
+func (s *IOUSBStandardEndpointDescriptors) SetSspCompanionDescriptor(v IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor) {
+	*(*IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor)(unsafe.Pointer(&s.storage[15])) = v
 }
 
 // IOUserClientMethodArguments
@@ -739,32 +1121,284 @@ type OSSymbol struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stdfbshmem_t
 type StdFBShmem_t struct {
-	CursorSema            int32
-	Frame                 int32
-	CursorShow            int8
-	CursorObscured        int8
-	ShieldFlag            int8
-	Shielded              int8
-	SaveRect              IOGBounds
-	ShieldRect            IOGBounds
-	CursorLoc             IOGPoint
-	CursorRect            IOGBounds
-	OldCursorRect         IOGBounds
-	ScreenBounds          IOGBounds
-	Version               int32
-	StructSize            int32
-	VblTime               uint64
-	VblDelta              uint64
-	VblCount              unsafe.Pointer
-	ReservedC             [27]uint32
-	HardwareCursorFlags   [4]uint8
-	HardwareCursorCapable uint8
-	HardwareCursorActive  uint8
-	HardwareCursorShields uint8
-	ReservedB             [1]uint8
-	CursorSize            [4]IOGSize
-	HotSpot               [4]IOGPoint
-	Cursor                unsafe.Pointer
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint64
+	storage [5360]byte
+}
+
+// CursorSema returns the CursorSema field from the record's packed storage.
+func (s *StdFBShmem_t) CursorSema() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetCursorSema updates the CursorSema field in the record's packed storage.
+func (s *StdFBShmem_t) SetCursorSema(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Frame returns the Frame field from the record's packed storage.
+func (s *StdFBShmem_t) Frame() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetFrame updates the Frame field in the record's packed storage.
+func (s *StdFBShmem_t) SetFrame(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// CursorShow returns the CursorShow field from the record's packed storage.
+func (s *StdFBShmem_t) CursorShow() int8 {
+	return int8(s.storage[8])
+}
+
+// SetCursorShow updates the CursorShow field in the record's packed storage.
+func (s *StdFBShmem_t) SetCursorShow(v int8) {
+	s.storage[8] = uint8(v)
+}
+
+// CursorObscured returns the CursorObscured field from the record's packed storage.
+func (s *StdFBShmem_t) CursorObscured() int8 {
+	return int8(s.storage[9])
+}
+
+// SetCursorObscured updates the CursorObscured field in the record's packed storage.
+func (s *StdFBShmem_t) SetCursorObscured(v int8) {
+	s.storage[9] = uint8(v)
+}
+
+// ShieldFlag returns the ShieldFlag field from the record's packed storage.
+func (s *StdFBShmem_t) ShieldFlag() int8 {
+	return int8(s.storage[10])
+}
+
+// SetShieldFlag updates the ShieldFlag field in the record's packed storage.
+func (s *StdFBShmem_t) SetShieldFlag(v int8) {
+	s.storage[10] = uint8(v)
+}
+
+// Shielded returns the Shielded field from the record's packed storage.
+func (s *StdFBShmem_t) Shielded() int8 {
+	return int8(s.storage[11])
+}
+
+// SetShielded updates the Shielded field in the record's packed storage.
+func (s *StdFBShmem_t) SetShielded(v int8) {
+	s.storage[11] = uint8(v)
+}
+
+// SaveRect returns the SaveRect field from the record's packed storage.
+func (s *StdFBShmem_t) SaveRect() IOGBounds {
+	return *(*IOGBounds)(unsafe.Pointer(&s.storage[12]))
+}
+
+// SetSaveRect updates the SaveRect field in the record's packed storage.
+func (s *StdFBShmem_t) SetSaveRect(v IOGBounds) {
+	*(*IOGBounds)(unsafe.Pointer(&s.storage[12])) = v
+}
+
+// ShieldRect returns the ShieldRect field from the record's packed storage.
+func (s *StdFBShmem_t) ShieldRect() IOGBounds {
+	return *(*IOGBounds)(unsafe.Pointer(&s.storage[20]))
+}
+
+// SetShieldRect updates the ShieldRect field in the record's packed storage.
+func (s *StdFBShmem_t) SetShieldRect(v IOGBounds) {
+	*(*IOGBounds)(unsafe.Pointer(&s.storage[20])) = v
+}
+
+// CursorLoc returns the CursorLoc field from the record's packed storage.
+func (s *StdFBShmem_t) CursorLoc() IOGPoint {
+	return *(*IOGPoint)(unsafe.Pointer(&s.storage[28]))
+}
+
+// SetCursorLoc updates the CursorLoc field in the record's packed storage.
+func (s *StdFBShmem_t) SetCursorLoc(v IOGPoint) {
+	*(*IOGPoint)(unsafe.Pointer(&s.storage[28])) = v
+}
+
+// CursorRect returns the CursorRect field from the record's packed storage.
+func (s *StdFBShmem_t) CursorRect() IOGBounds {
+	return *(*IOGBounds)(unsafe.Pointer(&s.storage[32]))
+}
+
+// SetCursorRect updates the CursorRect field in the record's packed storage.
+func (s *StdFBShmem_t) SetCursorRect(v IOGBounds) {
+	*(*IOGBounds)(unsafe.Pointer(&s.storage[32])) = v
+}
+
+// OldCursorRect returns the OldCursorRect field from the record's packed storage.
+func (s *StdFBShmem_t) OldCursorRect() IOGBounds {
+	return *(*IOGBounds)(unsafe.Pointer(&s.storage[40]))
+}
+
+// SetOldCursorRect updates the OldCursorRect field in the record's packed storage.
+func (s *StdFBShmem_t) SetOldCursorRect(v IOGBounds) {
+	*(*IOGBounds)(unsafe.Pointer(&s.storage[40])) = v
+}
+
+// ScreenBounds returns the ScreenBounds field from the record's packed storage.
+func (s *StdFBShmem_t) ScreenBounds() IOGBounds {
+	return *(*IOGBounds)(unsafe.Pointer(&s.storage[48]))
+}
+
+// SetScreenBounds updates the ScreenBounds field in the record's packed storage.
+func (s *StdFBShmem_t) SetScreenBounds(v IOGBounds) {
+	*(*IOGBounds)(unsafe.Pointer(&s.storage[48])) = v
+}
+
+// Version returns the Version field from the record's packed storage.
+func (s *StdFBShmem_t) Version() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetVersion updates the Version field in the record's packed storage.
+func (s *StdFBShmem_t) SetVersion(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// StructSize returns the StructSize field from the record's packed storage.
+func (s *StdFBShmem_t) StructSize() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[60:64]))
+}
+
+// SetStructSize updates the StructSize field in the record's packed storage.
+func (s *StdFBShmem_t) SetStructSize(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[60:64], uint32(v))
+}
+
+// VblTime returns the VblTime field from the record's packed storage.
+func (s *StdFBShmem_t) VblTime() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetVblTime updates the VblTime field in the record's packed storage.
+func (s *StdFBShmem_t) SetVblTime(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// VblDelta returns the VblDelta field from the record's packed storage.
+func (s *StdFBShmem_t) VblDelta() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetVblDelta updates the VblDelta field in the record's packed storage.
+func (s *StdFBShmem_t) SetVblDelta(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// VblCount returns the VblCount field from the record's packed storage.
+func (s *StdFBShmem_t) VblCount() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[80:88]))
+}
+
+// SetVblCount updates the VblCount field in the record's packed storage.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *StdFBShmem_t) SetVblCount(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[80:88], uint64(v))
+}
+
+// ReservedC returns the ReservedC field from the record's packed storage.
+func (s *StdFBShmem_t) ReservedC() [27]uint32 {
+	return *(*[27]uint32)(unsafe.Pointer(&s.storage[88]))
+}
+
+// SetReservedC updates the ReservedC field in the record's packed storage.
+func (s *StdFBShmem_t) SetReservedC(v [27]uint32) {
+	*(*[27]uint32)(unsafe.Pointer(&s.storage[88])) = v
+}
+
+// HardwareCursorFlags returns the HardwareCursorFlags field from the record's packed storage.
+func (s *StdFBShmem_t) HardwareCursorFlags() [4]uint8 {
+	return *(*[4]uint8)(unsafe.Pointer(&s.storage[196]))
+}
+
+// SetHardwareCursorFlags updates the HardwareCursorFlags field in the record's packed storage.
+func (s *StdFBShmem_t) SetHardwareCursorFlags(v [4]uint8) {
+	*(*[4]uint8)(unsafe.Pointer(&s.storage[196])) = v
+}
+
+// HardwareCursorCapable returns the HardwareCursorCapable field from the record's packed storage.
+func (s *StdFBShmem_t) HardwareCursorCapable() uint8 {
+	return uint8(s.storage[200])
+}
+
+// SetHardwareCursorCapable updates the HardwareCursorCapable field in the record's packed storage.
+func (s *StdFBShmem_t) SetHardwareCursorCapable(v uint8) {
+	s.storage[200] = uint8(v)
+}
+
+// HardwareCursorActive returns the HardwareCursorActive field from the record's packed storage.
+func (s *StdFBShmem_t) HardwareCursorActive() uint8 {
+	return uint8(s.storage[201])
+}
+
+// SetHardwareCursorActive updates the HardwareCursorActive field in the record's packed storage.
+func (s *StdFBShmem_t) SetHardwareCursorActive(v uint8) {
+	s.storage[201] = uint8(v)
+}
+
+// HardwareCursorShields returns the HardwareCursorShields field from the record's packed storage.
+func (s *StdFBShmem_t) HardwareCursorShields() uint8 {
+	return uint8(s.storage[202])
+}
+
+// SetHardwareCursorShields updates the HardwareCursorShields field in the record's packed storage.
+func (s *StdFBShmem_t) SetHardwareCursorShields(v uint8) {
+	s.storage[202] = uint8(v)
+}
+
+// ReservedB returns the ReservedB field from the record's packed storage.
+func (s *StdFBShmem_t) ReservedB() [1]uint8 {
+	return *(*[1]uint8)(unsafe.Pointer(&s.storage[203]))
+}
+
+// SetReservedB updates the ReservedB field in the record's packed storage.
+func (s *StdFBShmem_t) SetReservedB(v [1]uint8) {
+	*(*[1]uint8)(unsafe.Pointer(&s.storage[203])) = v
+}
+
+// CursorSize returns the CursorSize field from the record's packed storage.
+func (s *StdFBShmem_t) CursorSize() [4]IOGSize {
+	return *(*[4]IOGSize)(unsafe.Pointer(&s.storage[204]))
+}
+
+// SetCursorSize updates the CursorSize field in the record's packed storage.
+func (s *StdFBShmem_t) SetCursorSize(v [4]IOGSize) {
+	*(*[4]IOGSize)(unsafe.Pointer(&s.storage[204])) = v
+}
+
+// HotSpot returns the HotSpot field from the record's packed storage.
+func (s *StdFBShmem_t) HotSpot() [4]IOGPoint {
+	return *(*[4]IOGPoint)(unsafe.Pointer(&s.storage[220]))
+}
+
+// SetHotSpot updates the HotSpot field in the record's packed storage.
+func (s *StdFBShmem_t) SetHotSpot(v [4]IOGPoint) {
+	*(*[4]IOGPoint)(unsafe.Pointer(&s.storage[220])) = v
+}
+
+// Cursor returns the Cursor field from the record's packed storage.
+func (s *StdFBShmem_t) Cursor() [5124]byte {
+	return *(*[5124]byte)(unsafe.Pointer(&s.storage[236]))
+}
+
+// SetCursor updates the Cursor field in the record's packed storage.
+func (s *StdFBShmem_t) SetCursor(v [5124]byte) {
+	*(*[5124]byte)(unsafe.Pointer(&s.storage[236])) = v
 }
 
 // Accessx_descriptor
@@ -793,14 +1427,94 @@ type Ah struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/applelabel
 type Applelabel struct {
-	Al_boot0    [416]uint8
-	Al_magic    uint16
-	Al_type     uint16
-	Al_flags    uint32
-	Al_offset   uint64
-	Al_size     uint32
-	Al_checksum uint32
-	Al_boot1    [72]uint8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [512]byte
+}
+
+// Al_boot0 returns the Al_boot0 field from the record's packed storage.
+func (s *Applelabel) Al_boot0() [416]uint8 {
+	return *(*[416]uint8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetAl_boot0 updates the Al_boot0 field in the record's packed storage.
+func (s *Applelabel) SetAl_boot0(v [416]uint8) {
+	*(*[416]uint8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Al_magic returns the Al_magic field from the record's packed storage.
+func (s *Applelabel) Al_magic() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[416:418]))
+}
+
+// SetAl_magic updates the Al_magic field in the record's packed storage.
+func (s *Applelabel) SetAl_magic(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[416:418], uint16(v))
+}
+
+// Al_type returns the Al_type field from the record's packed storage.
+func (s *Applelabel) Al_type() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[418:420]))
+}
+
+// SetAl_type updates the Al_type field in the record's packed storage.
+func (s *Applelabel) SetAl_type(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[418:420], uint16(v))
+}
+
+// Al_flags returns the Al_flags field from the record's packed storage.
+func (s *Applelabel) Al_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[420:424]))
+}
+
+// SetAl_flags updates the Al_flags field in the record's packed storage.
+func (s *Applelabel) SetAl_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[420:424], uint32(v))
+}
+
+// Al_offset returns the Al_offset field from the record's packed storage.
+func (s *Applelabel) Al_offset() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[424:432]))
+}
+
+// SetAl_offset updates the Al_offset field in the record's packed storage.
+func (s *Applelabel) SetAl_offset(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[424:432], uint64(v))
+}
+
+// Al_size returns the Al_size field from the record's packed storage.
+func (s *Applelabel) Al_size() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[432:436]))
+}
+
+// SetAl_size updates the Al_size field in the record's packed storage.
+func (s *Applelabel) SetAl_size(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[432:436], uint32(v))
+}
+
+// Al_checksum returns the Al_checksum field from the record's packed storage.
+func (s *Applelabel) Al_checksum() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[436:440]))
+}
+
+// SetAl_checksum updates the Al_checksum field in the record's packed storage.
+func (s *Applelabel) SetAl_checksum(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[436:440], uint32(v))
+}
+
+// Al_boot1 returns the Al_boot1 field from the record's packed storage.
+func (s *Applelabel) Al_boot1() [72]uint8 {
+	return *(*[72]uint8)(unsafe.Pointer(&s.storage[440]))
+}
+
+// SetAl_boot1 updates the Al_boot1 field in the record's packed storage.
+func (s *Applelabel) SetAl_boot1(v [72]uint8) {
+	*(*[72]uint8)(unsafe.Pointer(&s.storage[440])) = v
 }
 
 // Arcade_upcall_subsystem
@@ -936,8 +1650,39 @@ type Bootp_packet struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/bpf_dltlist
 type Bpf_dltlist struct {
-	Bfl_len U_int32_t
-	Bfl_u   [2]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [12]byte
+}
+
+// Bfl_len returns the Bfl_len field from the record's packed storage.
+func (s *Bpf_dltlist) Bfl_len() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetBfl_len updates the Bfl_len field in the record's packed storage.
+func (s *Bpf_dltlist) SetBfl_len(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Bfl_u returns the Bfl_u field from the record's packed storage.
+func (s *Bpf_dltlist) Bfl_u() [2]uint32 {
+	return *(*[2]uint32)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetBfl_u updates the Bfl_u field in the record's packed storage.
+func (s *Bpf_dltlist) SetBfl_u(v [2]uint32) {
+	*(*[2]uint32)(unsafe.Pointer(&s.storage[4])) = v
 }
 
 // Bpf_hdr
@@ -1141,23 +1886,184 @@ type Coalition_notification_subsystem struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/codesigning_exit_reason_info
 type Codesigning_exit_reason_info struct {
-	Ceri_virt_addr              uint64
-	Ceri_file_offset            uint64
-	Ceri_pathname               [1024]int8
-	Ceri_filename               [1024]int8
-	Ceri_codesig_modtime_secs   uint64
-	Ceri_codesig_modtime_nsecs  uint64
-	Ceri_page_modtime_secs      uint64
-	Ceri_page_modtime_nsecs     uint64
-	Ceri_path_truncated         uint8
-	Ceri_object_codesigned      uint8
-	Ceri_page_codesig_validated uint8
-	Ceri_page_codesig_tainted   uint8
-	Ceri_page_codesig_nx        uint8
-	Ceri_page_wpmapped          uint8
-	Ceri_page_slid              uint8
-	Ceri_page_dirty             uint8
-	Ceri_page_shadow_depth      uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [2108]byte
+}
+
+// Ceri_virt_addr returns the Ceri_virt_addr field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_virt_addr() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetCeri_virt_addr updates the Ceri_virt_addr field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_virt_addr(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Ceri_file_offset returns the Ceri_file_offset field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_file_offset() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetCeri_file_offset updates the Ceri_file_offset field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_file_offset(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Ceri_pathname returns the Ceri_pathname field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_pathname() [1024]int8 {
+	return *(*[1024]int8)(unsafe.Pointer(&s.storage[16]))
+}
+
+// SetCeri_pathname updates the Ceri_pathname field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_pathname(v [1024]int8) {
+	*(*[1024]int8)(unsafe.Pointer(&s.storage[16])) = v
+}
+
+// Ceri_filename returns the Ceri_filename field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_filename() [1024]int8 {
+	return *(*[1024]int8)(unsafe.Pointer(&s.storage[1040]))
+}
+
+// SetCeri_filename updates the Ceri_filename field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_filename(v [1024]int8) {
+	*(*[1024]int8)(unsafe.Pointer(&s.storage[1040])) = v
+}
+
+// Ceri_codesig_modtime_secs returns the Ceri_codesig_modtime_secs field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_codesig_modtime_secs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[2064:2072]))
+}
+
+// SetCeri_codesig_modtime_secs updates the Ceri_codesig_modtime_secs field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_codesig_modtime_secs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[2064:2072], uint64(v))
+}
+
+// Ceri_codesig_modtime_nsecs returns the Ceri_codesig_modtime_nsecs field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_codesig_modtime_nsecs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[2072:2080]))
+}
+
+// SetCeri_codesig_modtime_nsecs updates the Ceri_codesig_modtime_nsecs field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_codesig_modtime_nsecs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[2072:2080], uint64(v))
+}
+
+// Ceri_page_modtime_secs returns the Ceri_page_modtime_secs field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_page_modtime_secs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[2080:2088]))
+}
+
+// SetCeri_page_modtime_secs updates the Ceri_page_modtime_secs field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_page_modtime_secs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[2080:2088], uint64(v))
+}
+
+// Ceri_page_modtime_nsecs returns the Ceri_page_modtime_nsecs field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_page_modtime_nsecs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[2088:2096]))
+}
+
+// SetCeri_page_modtime_nsecs updates the Ceri_page_modtime_nsecs field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_page_modtime_nsecs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[2088:2096], uint64(v))
+}
+
+// Ceri_path_truncated returns the Ceri_path_truncated field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_path_truncated() uint8 {
+	return uint8(s.storage[2096])
+}
+
+// SetCeri_path_truncated updates the Ceri_path_truncated field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_path_truncated(v uint8) {
+	s.storage[2096] = uint8(v)
+}
+
+// Ceri_object_codesigned returns the Ceri_object_codesigned field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_object_codesigned() uint8 {
+	return uint8(s.storage[2097])
+}
+
+// SetCeri_object_codesigned updates the Ceri_object_codesigned field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_object_codesigned(v uint8) {
+	s.storage[2097] = uint8(v)
+}
+
+// Ceri_page_codesig_validated returns the Ceri_page_codesig_validated field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_page_codesig_validated() uint8 {
+	return uint8(s.storage[2098])
+}
+
+// SetCeri_page_codesig_validated updates the Ceri_page_codesig_validated field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_page_codesig_validated(v uint8) {
+	s.storage[2098] = uint8(v)
+}
+
+// Ceri_page_codesig_tainted returns the Ceri_page_codesig_tainted field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_page_codesig_tainted() uint8 {
+	return uint8(s.storage[2099])
+}
+
+// SetCeri_page_codesig_tainted updates the Ceri_page_codesig_tainted field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_page_codesig_tainted(v uint8) {
+	s.storage[2099] = uint8(v)
+}
+
+// Ceri_page_codesig_nx returns the Ceri_page_codesig_nx field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_page_codesig_nx() uint8 {
+	return uint8(s.storage[2100])
+}
+
+// SetCeri_page_codesig_nx updates the Ceri_page_codesig_nx field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_page_codesig_nx(v uint8) {
+	s.storage[2100] = uint8(v)
+}
+
+// Ceri_page_wpmapped returns the Ceri_page_wpmapped field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_page_wpmapped() uint8 {
+	return uint8(s.storage[2101])
+}
+
+// SetCeri_page_wpmapped updates the Ceri_page_wpmapped field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_page_wpmapped(v uint8) {
+	s.storage[2101] = uint8(v)
+}
+
+// Ceri_page_slid returns the Ceri_page_slid field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_page_slid() uint8 {
+	return uint8(s.storage[2102])
+}
+
+// SetCeri_page_slid updates the Ceri_page_slid field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_page_slid(v uint8) {
+	s.storage[2102] = uint8(v)
+}
+
+// Ceri_page_dirty returns the Ceri_page_dirty field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_page_dirty() uint8 {
+	return uint8(s.storage[2103])
+}
+
+// SetCeri_page_dirty updates the Ceri_page_dirty field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_page_dirty(v uint8) {
+	s.storage[2103] = uint8(v)
+}
+
+// Ceri_page_shadow_depth returns the Ceri_page_shadow_depth field from the record's packed storage.
+func (s *Codesigning_exit_reason_info) Ceri_page_shadow_depth() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[2104:2108]))
+}
+
+// SetCeri_page_shadow_depth updates the Ceri_page_shadow_depth field in the record's packed storage.
+func (s *Codesigning_exit_reason_info) SetCeri_page_shadow_depth(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[2104:2108], uint32(v))
 }
 
 // Componentname
@@ -1182,8 +2088,34 @@ type Componentname struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/crashinfo_jit_address_range
 type Crashinfo_jit_address_range struct {
-	Start_address uint64
-	End_address   uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Start_address returns the Start_address field from the record's packed storage.
+func (s *Crashinfo_jit_address_range) Start_address() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetStart_address updates the Start_address field in the record's packed storage.
+func (s *Crashinfo_jit_address_range) SetStart_address(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// End_address returns the End_address field from the record's packed storage.
+func (s *Crashinfo_jit_address_range) End_address() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetEnd_address updates the End_address field in the record's packed storage.
+func (s *Crashinfo_jit_address_range) SetEnd_address(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
 // Crashinfo_mb
@@ -1191,8 +2123,34 @@ type Crashinfo_jit_address_range struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/crashinfo_mb
 type Crashinfo_mb struct {
-	Start_address uint64
-	Data          [64]uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [520]byte
+}
+
+// Start_address returns the Start_address field from the record's packed storage.
+func (s *Crashinfo_mb) Start_address() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetStart_address updates the Start_address field in the record's packed storage.
+func (s *Crashinfo_mb) SetStart_address(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Data returns the Data field from the record's packed storage.
+func (s *Crashinfo_mb) Data() [64]uint64 {
+	return *(*[64]uint64)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetData updates the Data field in the record's packed storage.
+func (s *Crashinfo_mb) SetData(v [64]uint64) {
+	*(*[64]uint64)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Crashinfo_proc_uniqidentifierinfo
@@ -1200,12 +2158,74 @@ type Crashinfo_mb struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/crashinfo_proc_uniqidentifierinfo
 type Crashinfo_proc_uniqidentifierinfo struct {
-	P_uuid      [16]uint8
-	P_uniqueid  uint64
-	P_puniqueid uint64
-	P_reserve2  uint64
-	P_reserve3  uint64
-	P_reserve4  uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [56]byte
+}
+
+// P_uuid returns the P_uuid field from the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) P_uuid() [16]uint8 {
+	return *(*[16]uint8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetP_uuid updates the P_uuid field in the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) SetP_uuid(v [16]uint8) {
+	*(*[16]uint8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// P_uniqueid returns the P_uniqueid field from the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) P_uniqueid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetP_uniqueid updates the P_uniqueid field in the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) SetP_uniqueid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// P_puniqueid returns the P_puniqueid field from the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) P_puniqueid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetP_puniqueid updates the P_puniqueid field in the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) SetP_puniqueid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// P_reserve2 returns the P_reserve2 field from the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) P_reserve2() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetP_reserve2 updates the P_reserve2 field in the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) SetP_reserve2(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// P_reserve3 returns the P_reserve3 field from the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) P_reserve3() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetP_reserve3 updates the P_reserve3 field in the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) SetP_reserve3(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// P_reserve4 returns the P_reserve4 field from the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) P_reserve4() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetP_reserve4 updates the P_reserve4 field in the record's packed storage.
+func (s *Crashinfo_proc_uniqidentifierinfo) SetP_reserve4(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
 }
 
 // Ctl_event_data
@@ -1265,9 +2285,44 @@ type Dirent struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/disk_blk0
 type Disk_blk0 struct {
-	Bootcode  [446]uint8
-	Parts     [4]Fdisk_part
-	Signature uint16
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [512]byte
+}
+
+// Bootcode returns the Bootcode field from the record's packed storage.
+func (s *Disk_blk0) Bootcode() [446]uint8 {
+	return *(*[446]uint8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetBootcode updates the Bootcode field in the record's packed storage.
+func (s *Disk_blk0) SetBootcode(v [446]uint8) {
+	*(*[446]uint8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Parts returns the Parts field from the record's packed storage.
+func (s *Disk_blk0) Parts() [4]Fdisk_part {
+	return *(*[4]Fdisk_part)(unsafe.Pointer(&s.storage[446]))
+}
+
+// SetParts updates the Parts field in the record's packed storage.
+func (s *Disk_blk0) SetParts(v [4]Fdisk_part) {
+	*(*[4]Fdisk_part)(unsafe.Pointer(&s.storage[446])) = v
+}
+
+// Signature returns the Signature field from the record's packed storage.
+func (s *Disk_blk0) Signature() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[510:512]))
+}
+
+// SetSignature updates the Signature field in the record's packed storage.
+func (s *Disk_blk0) SetSignature(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[510:512], uint16(v))
 }
 
 // Do_notify_subsystem
@@ -2702,9 +3757,44 @@ type Ecc_event struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/efi_aurr_extended_panic_log
 type Efi_aurr_extended_panic_log struct {
-	Efi_aurr_extended_log_buf [1310456]int8
-	Efi_aurr_log_tail         uint32
-	Efi_aurr_log_head         uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [1310464]byte
+}
+
+// Efi_aurr_extended_log_buf returns the Efi_aurr_extended_log_buf field from the record's packed storage.
+func (s *Efi_aurr_extended_panic_log) Efi_aurr_extended_log_buf() [1310456]int8 {
+	return *(*[1310456]int8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetEfi_aurr_extended_log_buf updates the Efi_aurr_extended_log_buf field in the record's packed storage.
+func (s *Efi_aurr_extended_panic_log) SetEfi_aurr_extended_log_buf(v [1310456]int8) {
+	*(*[1310456]int8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Efi_aurr_log_tail returns the Efi_aurr_log_tail field from the record's packed storage.
+func (s *Efi_aurr_extended_panic_log) Efi_aurr_log_tail() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[1310456:1310460]))
+}
+
+// SetEfi_aurr_log_tail updates the Efi_aurr_log_tail field in the record's packed storage.
+func (s *Efi_aurr_extended_panic_log) SetEfi_aurr_log_tail(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[1310456:1310460], uint32(v))
+}
+
+// Efi_aurr_log_head returns the Efi_aurr_log_head field from the record's packed storage.
+func (s *Efi_aurr_extended_panic_log) Efi_aurr_log_head() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[1310460:1310464]))
+}
+
+// SetEfi_aurr_log_head updates the Efi_aurr_log_head field in the record's packed storage.
+func (s *Efi_aurr_extended_panic_log) SetEfi_aurr_log_head(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[1310460:1310464], uint32(v))
 }
 
 // Efi_aurr_panic_header
@@ -2712,12 +3802,74 @@ type Efi_aurr_extended_panic_log struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/efi_aurr_panic_header
 type Efi_aurr_panic_header struct {
-	Efi_aurr_magic            uint32
-	Efi_aurr_crc              uint32
-	Efi_aurr_version          uint32
-	Efi_aurr_reset_cause      uint32
-	Efi_aurr_reset_log_offset uint32
-	Efi_aurr_reset_log_len    uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Efi_aurr_magic returns the Efi_aurr_magic field from the record's packed storage.
+func (s *Efi_aurr_panic_header) Efi_aurr_magic() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetEfi_aurr_magic updates the Efi_aurr_magic field in the record's packed storage.
+func (s *Efi_aurr_panic_header) SetEfi_aurr_magic(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Efi_aurr_crc returns the Efi_aurr_crc field from the record's packed storage.
+func (s *Efi_aurr_panic_header) Efi_aurr_crc() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetEfi_aurr_crc updates the Efi_aurr_crc field in the record's packed storage.
+func (s *Efi_aurr_panic_header) SetEfi_aurr_crc(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Efi_aurr_version returns the Efi_aurr_version field from the record's packed storage.
+func (s *Efi_aurr_panic_header) Efi_aurr_version() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetEfi_aurr_version updates the Efi_aurr_version field in the record's packed storage.
+func (s *Efi_aurr_panic_header) SetEfi_aurr_version(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Efi_aurr_reset_cause returns the Efi_aurr_reset_cause field from the record's packed storage.
+func (s *Efi_aurr_panic_header) Efi_aurr_reset_cause() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetEfi_aurr_reset_cause updates the Efi_aurr_reset_cause field in the record's packed storage.
+func (s *Efi_aurr_panic_header) SetEfi_aurr_reset_cause(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Efi_aurr_reset_log_offset returns the Efi_aurr_reset_log_offset field from the record's packed storage.
+func (s *Efi_aurr_panic_header) Efi_aurr_reset_log_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetEfi_aurr_reset_log_offset updates the Efi_aurr_reset_log_offset field in the record's packed storage.
+func (s *Efi_aurr_panic_header) SetEfi_aurr_reset_log_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
+}
+
+// Efi_aurr_reset_log_len returns the Efi_aurr_reset_log_len field from the record's packed storage.
+func (s *Efi_aurr_panic_header) Efi_aurr_reset_log_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// SetEfi_aurr_reset_log_len updates the Efi_aurr_reset_log_len field in the record's packed storage.
+func (s *Efi_aurr_panic_header) SetEfi_aurr_reset_log_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
 }
 
 // Embedded_panic_header
@@ -2725,79 +3877,334 @@ type Efi_aurr_panic_header struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/embedded_panic_header
 type Embedded_panic_header struct {
-	Eph_magic                  uint32
-	Eph_crc                    uint32
-	Eph_version                uint32
-	Eph_panic_flags            Eph_panic_flags_t
-	Eph_panic_log_offset       uint32
-	Eph_panic_log_len          uint32
-	Eph_stackshot_offset       uint32
-	Eph_stackshot_len          uint32
-	Eph_other_log_offset       uint32
-	Eph_other_log_len          uint32
-	bitfield0                  uint64
-	Eph_os_version             [32]int8
-	Eph_macos_version          [32]int8
-	Eph_bootsessionuuid_string [37]int8
-	Eph_roots_installed        uint64
-	Eph_ext_paniclog_offset    uint32
-	Eph_ext_paniclog_len       uint32
-	Eph_panic_initiator_offset uint32
-	Eph_panic_initiator_len    uint32
-	Eph_soc_id                 uint32
-	Eph_soc_rev                uint32
-	Eph_product                [32]int8
-	Eph_kernel_version         [512]int8
-	Eph_platformECID           uint64
-	Eph_time_secs              uint64
-	Eph_time_usecs             uint64
-	Eph_device_target_type     [16]int8
-	Eph_device_model_type      [32]int8
-	Eph_panic_info_tracker     [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [817]byte
 }
 
-// Eph_x86_power_state returns the Eph_x86_power_state bitfield.
+// Eph_magic returns the Eph_magic field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_magic() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetEph_magic updates the Eph_magic field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_magic(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Eph_crc returns the Eph_crc field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_crc() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetEph_crc updates the Eph_crc field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_crc(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Eph_version returns the Eph_version field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_version() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetEph_version updates the Eph_version field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_version(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Eph_panic_flags returns the Eph_panic_flags field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_panic_flags() Eph_panic_flags_t {
+	return Eph_panic_flags_t(binary.NativeEndian.Uint64(s.storage[12:20]))
+}
+
+// SetEph_panic_flags updates the Eph_panic_flags field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_panic_flags(v Eph_panic_flags_t) {
+	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
+}
+
+// Eph_panic_log_offset returns the Eph_panic_log_offset field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_panic_log_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// SetEph_panic_log_offset updates the Eph_panic_log_offset field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_panic_log_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
+}
+
+// Eph_panic_log_len returns the Eph_panic_log_len field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_panic_log_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetEph_panic_log_len updates the Eph_panic_log_len field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_panic_log_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// Eph_stackshot_offset returns the Eph_stackshot_offset field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_stackshot_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetEph_stackshot_offset updates the Eph_stackshot_offset field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_stackshot_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Eph_stackshot_len returns the Eph_stackshot_len field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_stackshot_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetEph_stackshot_len updates the Eph_stackshot_len field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_stackshot_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Eph_other_log_offset returns the Eph_other_log_offset field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_other_log_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetEph_other_log_offset updates the Eph_other_log_offset field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_other_log_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Eph_other_log_len returns the Eph_other_log_len field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_other_log_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[40:44]))
+}
+
+// SetEph_other_log_len updates the Eph_other_log_len field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_other_log_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[40:44], uint32(v))
+}
+
+// Eph_x86_power_state returns the Eph_x86_power_state bitfield from the record's packed storage.
 func (s *Embedded_panic_header) Eph_x86_power_state() uint64 {
-	return (s.bitfield0 >> 0) & ((1 << 8) - 1)
+	return uint64((s.storage[44] >> 0) & 0xff)
 }
 
-// SetEph_x86_power_state updates the Eph_x86_power_state bitfield.
+// SetEph_x86_power_state updates the Eph_x86_power_state bitfield in the record's packed storage.
 func (s *Embedded_panic_header) SetEph_x86_power_state(v uint64) {
-	const mask uint64 = (1 << 8) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 0)) | ((v & mask) << 0)
+	s.storage[44] = (s.storage[44] &^ uint8(0xff<<0)) | uint8((uint8(v)&0xff)<<0)
 }
 
-// Eph_x86_efi_boot_state returns the Eph_x86_efi_boot_state bitfield.
+// Eph_x86_efi_boot_state returns the Eph_x86_efi_boot_state bitfield from the record's packed storage.
 func (s *Embedded_panic_header) Eph_x86_efi_boot_state() uint64 {
-	return (s.bitfield0 >> 8) & ((1 << 8) - 1)
+	return uint64((s.storage[45] >> 0) & 0xff)
 }
 
-// SetEph_x86_efi_boot_state updates the Eph_x86_efi_boot_state bitfield.
+// SetEph_x86_efi_boot_state updates the Eph_x86_efi_boot_state bitfield in the record's packed storage.
 func (s *Embedded_panic_header) SetEph_x86_efi_boot_state(v uint64) {
-	const mask uint64 = (1 << 8) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 8)) | ((v & mask) << 8)
+	s.storage[45] = (s.storage[45] &^ uint8(0xff<<0)) | uint8((uint8(v)&0xff)<<0)
 }
 
-// Eph_x86_system_state returns the Eph_x86_system_state bitfield.
+// Eph_x86_system_state returns the Eph_x86_system_state bitfield from the record's packed storage.
 func (s *Embedded_panic_header) Eph_x86_system_state() uint64 {
-	return (s.bitfield0 >> 16) & ((1 << 8) - 1)
+	return uint64((s.storage[46] >> 0) & 0xff)
 }
 
-// SetEph_x86_system_state updates the Eph_x86_system_state bitfield.
+// SetEph_x86_system_state updates the Eph_x86_system_state bitfield in the record's packed storage.
 func (s *Embedded_panic_header) SetEph_x86_system_state(v uint64) {
-	const mask uint64 = (1 << 8) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 16)) | ((v & mask) << 16)
+	s.storage[46] = (s.storage[46] &^ uint8(0xff<<0)) | uint8((uint8(v)&0xff)<<0)
 }
 
-// Eph_x86_unused_bits returns the Eph_x86_unused_bits bitfield.
+// Eph_x86_unused_bits returns the Eph_x86_unused_bits bitfield from the record's packed storage.
 func (s *Embedded_panic_header) Eph_x86_unused_bits() uint64 {
-	return (s.bitfield0 >> 24) & ((1 << 40) - 1)
+	return uint64((binary.NativeEndian.Uint64(s.storage[47:55]) >> 0) & 0xffffffffff)
 }
 
-// SetEph_x86_unused_bits updates the Eph_x86_unused_bits bitfield.
+// SetEph_x86_unused_bits updates the Eph_x86_unused_bits bitfield in the record's packed storage.
 func (s *Embedded_panic_header) SetEph_x86_unused_bits(v uint64) {
-	const mask uint64 = (1 << 40) - 1
-	s.bitfield0 = (s.bitfield0 &^ (mask << 24)) | ((v & mask) << 24)
+	binary.NativeEndian.PutUint64(s.storage[47:55], (binary.NativeEndian.Uint64(s.storage[47:55])&^(0xffffffffff<<0))|((uint64(v)&0xffffffffff)<<0))
+}
+
+// Eph_os_version returns the Eph_os_version field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_os_version() [32]int8 {
+	return *(*[32]int8)(unsafe.Pointer(&s.storage[52]))
+}
+
+// SetEph_os_version updates the Eph_os_version field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_os_version(v [32]int8) {
+	*(*[32]int8)(unsafe.Pointer(&s.storage[52])) = v
+}
+
+// Eph_macos_version returns the Eph_macos_version field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_macos_version() [32]int8 {
+	return *(*[32]int8)(unsafe.Pointer(&s.storage[84]))
+}
+
+// SetEph_macos_version updates the Eph_macos_version field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_macos_version(v [32]int8) {
+	*(*[32]int8)(unsafe.Pointer(&s.storage[84])) = v
+}
+
+// Eph_bootsessionuuid_string returns the Eph_bootsessionuuid_string field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_bootsessionuuid_string() [37]int8 {
+	return *(*[37]int8)(unsafe.Pointer(&s.storage[116]))
+}
+
+// SetEph_bootsessionuuid_string updates the Eph_bootsessionuuid_string field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_bootsessionuuid_string(v [37]int8) {
+	*(*[37]int8)(unsafe.Pointer(&s.storage[116])) = v
+}
+
+// Eph_roots_installed returns the Eph_roots_installed field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_roots_installed() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[153:161]))
+}
+
+// SetEph_roots_installed updates the Eph_roots_installed field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_roots_installed(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[153:161], uint64(v))
+}
+
+// Eph_ext_paniclog_offset returns the Eph_ext_paniclog_offset field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_ext_paniclog_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[161:165]))
+}
+
+// SetEph_ext_paniclog_offset updates the Eph_ext_paniclog_offset field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_ext_paniclog_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[161:165], uint32(v))
+}
+
+// Eph_ext_paniclog_len returns the Eph_ext_paniclog_len field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_ext_paniclog_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[165:169]))
+}
+
+// SetEph_ext_paniclog_len updates the Eph_ext_paniclog_len field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_ext_paniclog_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[165:169], uint32(v))
+}
+
+// Eph_panic_initiator_offset returns the Eph_panic_initiator_offset field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_panic_initiator_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[169:173]))
+}
+
+// SetEph_panic_initiator_offset updates the Eph_panic_initiator_offset field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_panic_initiator_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[169:173], uint32(v))
+}
+
+// Eph_panic_initiator_len returns the Eph_panic_initiator_len field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_panic_initiator_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[173:177]))
+}
+
+// SetEph_panic_initiator_len updates the Eph_panic_initiator_len field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_panic_initiator_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[173:177], uint32(v))
+}
+
+// Eph_soc_id returns the Eph_soc_id field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_soc_id() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[177:181]))
+}
+
+// SetEph_soc_id updates the Eph_soc_id field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_soc_id(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[177:181], uint32(v))
+}
+
+// Eph_soc_rev returns the Eph_soc_rev field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_soc_rev() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[181:185]))
+}
+
+// SetEph_soc_rev updates the Eph_soc_rev field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_soc_rev(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[181:185], uint32(v))
+}
+
+// Eph_product returns the Eph_product field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_product() [32]int8 {
+	return *(*[32]int8)(unsafe.Pointer(&s.storage[185]))
+}
+
+// SetEph_product updates the Eph_product field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_product(v [32]int8) {
+	*(*[32]int8)(unsafe.Pointer(&s.storage[185])) = v
+}
+
+// Eph_kernel_version returns the Eph_kernel_version field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_kernel_version() [512]int8 {
+	return *(*[512]int8)(unsafe.Pointer(&s.storage[217]))
+}
+
+// SetEph_kernel_version updates the Eph_kernel_version field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_kernel_version(v [512]int8) {
+	*(*[512]int8)(unsafe.Pointer(&s.storage[217])) = v
+}
+
+// Eph_platformECID returns the Eph_platformECID field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_platformECID() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[729:737]))
+}
+
+// SetEph_platformECID updates the Eph_platformECID field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_platformECID(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[729:737], uint64(v))
+}
+
+// Eph_time_secs returns the Eph_time_secs field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_time_secs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[737:745]))
+}
+
+// SetEph_time_secs updates the Eph_time_secs field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_time_secs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[737:745], uint64(v))
+}
+
+// Eph_time_usecs returns the Eph_time_usecs field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_time_usecs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[745:753]))
+}
+
+// SetEph_time_usecs updates the Eph_time_usecs field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_time_usecs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[745:753], uint64(v))
+}
+
+// Eph_device_target_type returns the Eph_device_target_type field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_device_target_type() [16]int8 {
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[753]))
+}
+
+// SetEph_device_target_type updates the Eph_device_target_type field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_device_target_type(v [16]int8) {
+	*(*[16]int8)(unsafe.Pointer(&s.storage[753])) = v
+}
+
+// Eph_device_model_type returns the Eph_device_model_type field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_device_model_type() [32]int8 {
+	return *(*[32]int8)(unsafe.Pointer(&s.storage[769]))
+}
+
+// SetEph_device_model_type updates the Eph_device_model_type field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_device_model_type(v [32]int8) {
+	*(*[32]int8)(unsafe.Pointer(&s.storage[769])) = v
+}
+
+// Eph_panic_info_tracker returns the Eph_panic_info_tracker field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_panic_info_tracker() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[801]))
+}
+
+// SetEph_panic_info_tracker updates the Eph_panic_info_tracker field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_panic_info_tracker(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[801])) = v
 }
 
 // Encryption_info_command
@@ -2882,11 +4289,64 @@ type Ether_vlan_header struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/exclave_addressspace_info
 type Exclave_addressspace_info struct {
-	Eas_id       uint64
-	Eas_flags    uint64
-	Eas_layoutid uint64
-	Eas_slide    uint64
-	Eas_asroot   uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [40]byte
+}
+
+// Eas_id returns the Eas_id field from the record's packed storage.
+func (s *Exclave_addressspace_info) Eas_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetEas_id updates the Eas_id field in the record's packed storage.
+func (s *Exclave_addressspace_info) SetEas_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Eas_flags returns the Eas_flags field from the record's packed storage.
+func (s *Exclave_addressspace_info) Eas_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetEas_flags updates the Eas_flags field in the record's packed storage.
+func (s *Exclave_addressspace_info) SetEas_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Eas_layoutid returns the Eas_layoutid field from the record's packed storage.
+func (s *Exclave_addressspace_info) Eas_layoutid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetEas_layoutid updates the Eas_layoutid field in the record's packed storage.
+func (s *Exclave_addressspace_info) SetEas_layoutid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Eas_slide returns the Eas_slide field from the record's packed storage.
+func (s *Exclave_addressspace_info) Eas_slide() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetEas_slide updates the Eas_slide field in the record's packed storage.
+func (s *Exclave_addressspace_info) SetEas_slide(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Eas_asroot returns the Eas_asroot field from the record's packed storage.
+func (s *Exclave_addressspace_info) Eas_asroot() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetEas_asroot updates the Eas_asroot field in the record's packed storage.
+func (s *Exclave_addressspace_info) SetEas_asroot(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
 }
 
 // Exclave_ipcstackentry_info
@@ -2894,10 +4354,54 @@ type Exclave_addressspace_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/exclave_ipcstackentry_info
 type Exclave_ipcstackentry_info struct {
-	Eise_asid         uint64
-	Eise_tnid         uint64
-	Eise_invocationid uint64
-	Eise_flags        uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [32]byte
+}
+
+// Eise_asid returns the Eise_asid field from the record's packed storage.
+func (s *Exclave_ipcstackentry_info) Eise_asid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetEise_asid updates the Eise_asid field in the record's packed storage.
+func (s *Exclave_ipcstackentry_info) SetEise_asid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Eise_tnid returns the Eise_tnid field from the record's packed storage.
+func (s *Exclave_ipcstackentry_info) Eise_tnid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetEise_tnid updates the Eise_tnid field in the record's packed storage.
+func (s *Exclave_ipcstackentry_info) SetEise_tnid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Eise_invocationid returns the Eise_invocationid field from the record's packed storage.
+func (s *Exclave_ipcstackentry_info) Eise_invocationid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetEise_invocationid updates the Eise_invocationid field in the record's packed storage.
+func (s *Exclave_ipcstackentry_info) SetEise_invocationid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Eise_flags returns the Eise_flags field from the record's packed storage.
+func (s *Exclave_ipcstackentry_info) Eise_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetEise_flags updates the Eise_flags field in the record's packed storage.
+func (s *Exclave_ipcstackentry_info) SetEise_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
 // Exclave_scresult_info
@@ -2905,8 +4409,34 @@ type Exclave_ipcstackentry_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/exclave_scresult_info
 type Exclave_scresult_info struct {
-	Esc_id    uint64
-	Esc_flags uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Esc_id returns the Esc_id field from the record's packed storage.
+func (s *Exclave_scresult_info) Esc_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetEsc_id updates the Esc_id field in the record's packed storage.
+func (s *Exclave_scresult_info) SetEsc_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Esc_flags returns the Esc_flags field from the record's packed storage.
+func (s *Exclave_scresult_info) Esc_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetEsc_flags updates the Esc_flags field in the record's packed storage.
+func (s *Exclave_scresult_info) SetEsc_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
 // Exclave_textlayout_info
@@ -2914,9 +4444,44 @@ type Exclave_scresult_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/exclave_textlayout_info
 type Exclave_textlayout_info struct {
-	Layout_id         uint64
-	Etl_flags         uint64
-	Sharedcache_index uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [20]byte
+}
+
+// Layout_id returns the Layout_id field from the record's packed storage.
+func (s *Exclave_textlayout_info) Layout_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetLayout_id updates the Layout_id field in the record's packed storage.
+func (s *Exclave_textlayout_info) SetLayout_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Etl_flags returns the Etl_flags field from the record's packed storage.
+func (s *Exclave_textlayout_info) Etl_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetEtl_flags updates the Etl_flags field in the record's packed storage.
+func (s *Exclave_textlayout_info) SetEtl_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Sharedcache_index returns the Sharedcache_index field from the record's packed storage.
+func (s *Exclave_textlayout_info) Sharedcache_index() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetSharedcache_index updates the Sharedcache_index field in the record's packed storage.
+func (s *Exclave_textlayout_info) SetSharedcache_index(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
 }
 
 // Exclave_textlayout_info_v1
@@ -2924,8 +4489,34 @@ type Exclave_textlayout_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/exclave_textlayout_info_v1
 type Exclave_textlayout_info_v1 struct {
-	Layout_id uint64
-	Etl_flags uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Layout_id returns the Layout_id field from the record's packed storage.
+func (s *Exclave_textlayout_info_v1) Layout_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetLayout_id updates the Layout_id field in the record's packed storage.
+func (s *Exclave_textlayout_info_v1) SetLayout_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Etl_flags returns the Etl_flags field from the record's packed storage.
+func (s *Exclave_textlayout_info_v1) Etl_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetEtl_flags updates the Etl_flags field in the record's packed storage.
+func (s *Exclave_textlayout_info_v1) SetEtl_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
 // Exclave_textlayout_segment
@@ -2933,8 +4524,34 @@ type Exclave_textlayout_info_v1 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/exclave_textlayout_segment
 type Exclave_textlayout_segment struct {
-	LayoutSegment_uuid        [16]uint8
-	LayoutSegment_loadAddress uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// LayoutSegment_uuid returns the LayoutSegment_uuid field from the record's packed storage.
+func (s *Exclave_textlayout_segment) LayoutSegment_uuid() [16]uint8 {
+	return *(*[16]uint8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetLayoutSegment_uuid updates the LayoutSegment_uuid field in the record's packed storage.
+func (s *Exclave_textlayout_segment) SetLayoutSegment_uuid(v [16]uint8) {
+	*(*[16]uint8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// LayoutSegment_loadAddress returns the LayoutSegment_loadAddress field from the record's packed storage.
+func (s *Exclave_textlayout_segment) LayoutSegment_loadAddress() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetLayoutSegment_loadAddress updates the LayoutSegment_loadAddress field in the record's packed storage.
+func (s *Exclave_textlayout_segment) SetLayoutSegment_loadAddress(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
 }
 
 // Exclave_textlayout_segment_v2
@@ -2942,9 +4559,44 @@ type Exclave_textlayout_segment struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/exclave_textlayout_segment_v2
 type Exclave_textlayout_segment_v2 struct {
-	LayoutSegment_uuid           [16]uint8
-	LayoutSegment_loadAddress    uint64
-	LayoutSegment_rawLoadAddress uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [32]byte
+}
+
+// LayoutSegment_uuid returns the LayoutSegment_uuid field from the record's packed storage.
+func (s *Exclave_textlayout_segment_v2) LayoutSegment_uuid() [16]uint8 {
+	return *(*[16]uint8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetLayoutSegment_uuid updates the LayoutSegment_uuid field in the record's packed storage.
+func (s *Exclave_textlayout_segment_v2) SetLayoutSegment_uuid(v [16]uint8) {
+	*(*[16]uint8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// LayoutSegment_loadAddress returns the LayoutSegment_loadAddress field from the record's packed storage.
+func (s *Exclave_textlayout_segment_v2) LayoutSegment_loadAddress() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetLayoutSegment_loadAddress updates the LayoutSegment_loadAddress field in the record's packed storage.
+func (s *Exclave_textlayout_segment_v2) SetLayoutSegment_loadAddress(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// LayoutSegment_rawLoadAddress returns the LayoutSegment_rawLoadAddress field from the record's packed storage.
+func (s *Exclave_textlayout_segment_v2) LayoutSegment_rawLoadAddress() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetLayoutSegment_rawLoadAddress updates the LayoutSegment_rawLoadAddress field in the record's packed storage.
+func (s *Exclave_textlayout_segment_v2) SetLayoutSegment_rawLoadAddress(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
 // Exit_reason_snapshot
@@ -2952,9 +4604,44 @@ type Exclave_textlayout_segment_v2 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/exit_reason_snapshot
 type Exit_reason_snapshot struct {
-	Ers_namespace uint32
-	Ers_code      uint64
-	Ers_flags     uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [20]byte
+}
+
+// Ers_namespace returns the Ers_namespace field from the record's packed storage.
+func (s *Exit_reason_snapshot) Ers_namespace() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetErs_namespace updates the Ers_namespace field in the record's packed storage.
+func (s *Exit_reason_snapshot) SetErs_namespace(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Ers_code returns the Ers_code field from the record's packed storage.
+func (s *Exit_reason_snapshot) Ers_code() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[4:12]))
+}
+
+// SetErs_code updates the Ers_code field in the record's packed storage.
+func (s *Exit_reason_snapshot) SetErs_code(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
+}
+
+// Ers_flags returns the Ers_flags field from the record's packed storage.
+func (s *Exit_reason_snapshot) Ers_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[12:20]))
+}
+
+// SetErs_flags updates the Ers_flags field in the record's packed storage.
+func (s *Exit_reason_snapshot) SetErs_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
 }
 
 // Fairplay_subsystem
@@ -2998,16 +4685,114 @@ type Fat_header struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/fdisk_part
 type Fdisk_part struct {
-	Bootid  uint8
-	Beghead uint8
-	Begsect uint8
-	Begcyl  uint8
-	Systid  uint8
-	Endhead uint8
-	Endsect uint8
-	Endcyl  uint8
-	Relsect uint32
-	Numsect uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Bootid returns the Bootid field from the record's packed storage.
+func (s *Fdisk_part) Bootid() uint8 {
+	return uint8(s.storage[0])
+}
+
+// SetBootid updates the Bootid field in the record's packed storage.
+func (s *Fdisk_part) SetBootid(v uint8) {
+	s.storage[0] = uint8(v)
+}
+
+// Beghead returns the Beghead field from the record's packed storage.
+func (s *Fdisk_part) Beghead() uint8 {
+	return uint8(s.storage[1])
+}
+
+// SetBeghead updates the Beghead field in the record's packed storage.
+func (s *Fdisk_part) SetBeghead(v uint8) {
+	s.storage[1] = uint8(v)
+}
+
+// Begsect returns the Begsect field from the record's packed storage.
+func (s *Fdisk_part) Begsect() uint8 {
+	return uint8(s.storage[2])
+}
+
+// SetBegsect updates the Begsect field in the record's packed storage.
+func (s *Fdisk_part) SetBegsect(v uint8) {
+	s.storage[2] = uint8(v)
+}
+
+// Begcyl returns the Begcyl field from the record's packed storage.
+func (s *Fdisk_part) Begcyl() uint8 {
+	return uint8(s.storage[3])
+}
+
+// SetBegcyl updates the Begcyl field in the record's packed storage.
+func (s *Fdisk_part) SetBegcyl(v uint8) {
+	s.storage[3] = uint8(v)
+}
+
+// Systid returns the Systid field from the record's packed storage.
+func (s *Fdisk_part) Systid() uint8 {
+	return uint8(s.storage[4])
+}
+
+// SetSystid updates the Systid field in the record's packed storage.
+func (s *Fdisk_part) SetSystid(v uint8) {
+	s.storage[4] = uint8(v)
+}
+
+// Endhead returns the Endhead field from the record's packed storage.
+func (s *Fdisk_part) Endhead() uint8 {
+	return uint8(s.storage[5])
+}
+
+// SetEndhead updates the Endhead field in the record's packed storage.
+func (s *Fdisk_part) SetEndhead(v uint8) {
+	s.storage[5] = uint8(v)
+}
+
+// Endsect returns the Endsect field from the record's packed storage.
+func (s *Fdisk_part) Endsect() uint8 {
+	return uint8(s.storage[6])
+}
+
+// SetEndsect updates the Endsect field in the record's packed storage.
+func (s *Fdisk_part) SetEndsect(v uint8) {
+	s.storage[6] = uint8(v)
+}
+
+// Endcyl returns the Endcyl field from the record's packed storage.
+func (s *Fdisk_part) Endcyl() uint8 {
+	return uint8(s.storage[7])
+}
+
+// SetEndcyl updates the Endcyl field in the record's packed storage.
+func (s *Fdisk_part) SetEndcyl(v uint8) {
+	s.storage[7] = uint8(v)
+}
+
+// Relsect returns the Relsect field from the record's packed storage.
+func (s *Fdisk_part) Relsect() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetRelsect updates the Relsect field in the record's packed storage.
+func (s *Fdisk_part) SetRelsect(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Numsect returns the Numsect field from the record's packed storage.
+func (s *Fdisk_part) Numsect() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetNumsect updates the Numsect field in the record's packed storage.
+func (s *Fdisk_part) SetNumsect(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
 }
 
 // Fileset_entry_command
@@ -3109,12 +4894,74 @@ type Fvmlib_command struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/gpt_ent
 type Gpt_ent struct {
-	Ent_type      [16]uint8
-	Ent_uuid      [16]uint8
-	Ent_lba_start uint64
-	Ent_lba_end   uint64
-	Ent_attr      uint64
-	Ent_name      [36]uint16
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [128]byte
+}
+
+// Ent_type returns the Ent_type field from the record's packed storage.
+func (s *Gpt_ent) Ent_type() [16]uint8 {
+	return *(*[16]uint8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetEnt_type updates the Ent_type field in the record's packed storage.
+func (s *Gpt_ent) SetEnt_type(v [16]uint8) {
+	*(*[16]uint8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ent_uuid returns the Ent_uuid field from the record's packed storage.
+func (s *Gpt_ent) Ent_uuid() [16]uint8 {
+	return *(*[16]uint8)(unsafe.Pointer(&s.storage[16]))
+}
+
+// SetEnt_uuid updates the Ent_uuid field in the record's packed storage.
+func (s *Gpt_ent) SetEnt_uuid(v [16]uint8) {
+	*(*[16]uint8)(unsafe.Pointer(&s.storage[16])) = v
+}
+
+// Ent_lba_start returns the Ent_lba_start field from the record's packed storage.
+func (s *Gpt_ent) Ent_lba_start() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetEnt_lba_start updates the Ent_lba_start field in the record's packed storage.
+func (s *Gpt_ent) SetEnt_lba_start(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Ent_lba_end returns the Ent_lba_end field from the record's packed storage.
+func (s *Gpt_ent) Ent_lba_end() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetEnt_lba_end updates the Ent_lba_end field in the record's packed storage.
+func (s *Gpt_ent) SetEnt_lba_end(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Ent_attr returns the Ent_attr field from the record's packed storage.
+func (s *Gpt_ent) Ent_attr() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetEnt_attr updates the Ent_attr field in the record's packed storage.
+func (s *Gpt_ent) SetEnt_attr(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Ent_name returns the Ent_name field from the record's packed storage.
+func (s *Gpt_ent) Ent_name() [36]uint16 {
+	return *(*[36]uint16)(unsafe.Pointer(&s.storage[56]))
+}
+
+// SetEnt_name updates the Ent_name field in the record's packed storage.
+func (s *Gpt_ent) SetEnt_name(v [36]uint16) {
+	*(*[36]uint16)(unsafe.Pointer(&s.storage[56])) = v
 }
 
 // Gpt_hdr
@@ -3122,21 +4969,164 @@ type Gpt_ent struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/gpt_hdr
 type Gpt_hdr struct {
-	Hdr_sig       [8]uint8
-	Hdr_revision  uint32
-	Hdr_size      uint32
-	Hdr_crc_self  uint32
-	__reserved    uint32
-	Hdr_lba_self  uint64
-	Hdr_lba_alt   uint64
-	Hdr_lba_start uint64
-	Hdr_lba_end   uint64
-	Hdr_uuid      [16]uint8
-	Hdr_lba_table uint64
-	Hdr_entries   uint32
-	Hdr_entsz     uint32
-	Hdr_crc_table uint32
-	Padding       uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [96]byte
+}
+
+// Hdr_sig returns the Hdr_sig field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_sig() [8]uint8 {
+	return *(*[8]uint8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetHdr_sig updates the Hdr_sig field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_sig(v [8]uint8) {
+	*(*[8]uint8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Hdr_revision returns the Hdr_revision field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_revision() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetHdr_revision updates the Hdr_revision field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_revision(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Hdr_size returns the Hdr_size field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_size() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetHdr_size updates the Hdr_size field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_size(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Hdr_crc_self returns the Hdr_crc_self field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_crc_self() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetHdr_crc_self updates the Hdr_crc_self field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_crc_self(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
+}
+
+// __reserved returns the __reserved field from the record's packed storage.
+func (s *Gpt_hdr) __reserved() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// Set__reserved updates the __reserved field in the record's packed storage.
+func (s *Gpt_hdr) Set__reserved(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
+}
+
+// Hdr_lba_self returns the Hdr_lba_self field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_lba_self() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetHdr_lba_self updates the Hdr_lba_self field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_lba_self(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Hdr_lba_alt returns the Hdr_lba_alt field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_lba_alt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetHdr_lba_alt updates the Hdr_lba_alt field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_lba_alt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Hdr_lba_start returns the Hdr_lba_start field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_lba_start() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetHdr_lba_start updates the Hdr_lba_start field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_lba_start(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Hdr_lba_end returns the Hdr_lba_end field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_lba_end() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetHdr_lba_end updates the Hdr_lba_end field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_lba_end(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Hdr_uuid returns the Hdr_uuid field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_uuid() [16]uint8 {
+	return *(*[16]uint8)(unsafe.Pointer(&s.storage[56]))
+}
+
+// SetHdr_uuid updates the Hdr_uuid field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_uuid(v [16]uint8) {
+	*(*[16]uint8)(unsafe.Pointer(&s.storage[56])) = v
+}
+
+// Hdr_lba_table returns the Hdr_lba_table field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_lba_table() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetHdr_lba_table updates the Hdr_lba_table field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_lba_table(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// Hdr_entries returns the Hdr_entries field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_entries() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[80:84]))
+}
+
+// SetHdr_entries updates the Hdr_entries field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_entries(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[80:84], uint32(v))
+}
+
+// Hdr_entsz returns the Hdr_entsz field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_entsz() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[84:88]))
+}
+
+// SetHdr_entsz updates the Hdr_entsz field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_entsz(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[84:88], uint32(v))
+}
+
+// Hdr_crc_table returns the Hdr_crc_table field from the record's packed storage.
+func (s *Gpt_hdr) Hdr_crc_table() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[88:92]))
+}
+
+// SetHdr_crc_table updates the Hdr_crc_table field in the record's packed storage.
+func (s *Gpt_hdr) SetHdr_crc_table(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[88:92], uint32(v))
+}
+
+// Padding returns the Padding field from the record's packed storage.
+func (s *Gpt_hdr) Padding() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[92:96]))
+}
+
+// SetPadding updates the Padding field in the record's packed storage.
+func (s *Gpt_hdr) SetPadding(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[92:96], uint32(v))
 }
 
 // Group_req
@@ -3144,8 +5134,39 @@ type Gpt_hdr struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/group_req
 type Group_req struct {
-	Gr_interface uint32
-	Gr_group     [16]uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [132]byte
+}
+
+// Gr_interface returns the Gr_interface field from the record's packed storage.
+func (s *Group_req) Gr_interface() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetGr_interface updates the Gr_interface field in the record's packed storage.
+func (s *Group_req) SetGr_interface(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Gr_group returns the Gr_group field from the record's packed storage.
+func (s *Group_req) Gr_group() [16]uint64 {
+	return *(*[16]uint64)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetGr_group updates the Gr_group field in the record's packed storage.
+func (s *Group_req) SetGr_group(v [16]uint64) {
+	*(*[16]uint64)(unsafe.Pointer(&s.storage[4])) = v
 }
 
 // Group_source_req
@@ -3153,9 +5174,49 @@ type Group_req struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/group_source_req
 type Group_source_req struct {
-	Gsr_interface uint32
-	Gsr_group     [16]uint64
-	Gsr_source    [16]uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [260]byte
+}
+
+// Gsr_interface returns the Gsr_interface field from the record's packed storage.
+func (s *Group_source_req) Gsr_interface() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetGsr_interface updates the Gsr_interface field in the record's packed storage.
+func (s *Group_source_req) SetGsr_interface(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Gsr_group returns the Gsr_group field from the record's packed storage.
+func (s *Group_source_req) Gsr_group() [16]uint64 {
+	return *(*[16]uint64)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetGsr_group updates the Gsr_group field in the record's packed storage.
+func (s *Group_source_req) SetGsr_group(v [16]uint64) {
+	*(*[16]uint64)(unsafe.Pointer(&s.storage[4])) = v
+}
+
+// Gsr_source returns the Gsr_source field from the record's packed storage.
+func (s *Group_source_req) Gsr_source() [16]uint64 {
+	return *(*[16]uint64)(unsafe.Pointer(&s.storage[132]))
+}
+
+// SetGsr_source updates the Gsr_source field in the record's packed storage.
+func (s *Group_source_req) SetGsr_source(v [16]uint64) {
+	*(*[16]uint64)(unsafe.Pointer(&s.storage[132])) = v
 }
 
 // Hfs_mount_args
@@ -3199,10 +5260,54 @@ type Icmp6_filter struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/icmp6_hdr
 type Icmp6_hdr struct {
-	Icmp6_type   U_int8_t
-	Icmp6_code   U_int8_t
-	Icmp6_cksum  U_int16_t
-	Icmp6_dataun [4]byte
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Icmp6_type returns the Icmp6_type field from the record's packed storage.
+func (s *Icmp6_hdr) Icmp6_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIcmp6_type updates the Icmp6_type field in the record's packed storage.
+func (s *Icmp6_hdr) SetIcmp6_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Icmp6_code returns the Icmp6_code field from the record's packed storage.
+func (s *Icmp6_hdr) Icmp6_code() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetIcmp6_code updates the Icmp6_code field in the record's packed storage.
+func (s *Icmp6_hdr) SetIcmp6_code(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Icmp6_cksum returns the Icmp6_cksum field from the record's packed storage.
+func (s *Icmp6_hdr) Icmp6_cksum() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetIcmp6_cksum updates the Icmp6_cksum field in the record's packed storage.
+func (s *Icmp6_hdr) SetIcmp6_cksum(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Icmp6_dataun returns the Icmp6_dataun field from the record's packed storage.
+func (s *Icmp6_hdr) Icmp6_dataun() [4]byte {
+	return *(*[4]byte)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetIcmp6_dataun updates the Icmp6_dataun field in the record's packed storage.
+func (s *Icmp6_hdr) SetIcmp6_dataun(v [4]byte) {
+	*(*[4]byte)(unsafe.Pointer(&s.storage[4])) = v
 }
 
 // Icmp6_ifstat
@@ -3251,9 +5356,44 @@ type Icmp6_ifstat struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/icmp6_namelookup
 type Icmp6_namelookup struct {
-	Icmp6_nl_hdr   Icmp6_hdr
-	Icmp6_nl_nonce [8]U_int8_t
-	Icmp6_nl_ttl   int32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [20]byte
+}
+
+// Icmp6_nl_hdr returns the Icmp6_nl_hdr field from the record's packed storage.
+func (s *Icmp6_namelookup) Icmp6_nl_hdr() Icmp6_hdr {
+	return *(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIcmp6_nl_hdr updates the Icmp6_nl_hdr field in the record's packed storage.
+func (s *Icmp6_namelookup) SetIcmp6_nl_hdr(v Icmp6_hdr) {
+	*(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Icmp6_nl_nonce returns the Icmp6_nl_nonce field from the record's packed storage.
+func (s *Icmp6_namelookup) Icmp6_nl_nonce() [8]U_int8_t {
+	return *(*[8]U_int8_t)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetIcmp6_nl_nonce updates the Icmp6_nl_nonce field in the record's packed storage.
+func (s *Icmp6_namelookup) SetIcmp6_nl_nonce(v [8]U_int8_t) {
+	*(*[8]U_int8_t)(unsafe.Pointer(&s.storage[8])) = v
+}
+
+// Icmp6_nl_ttl returns the Icmp6_nl_ttl field from the record's packed storage.
+func (s *Icmp6_namelookup) Icmp6_nl_ttl() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetIcmp6_nl_ttl updates the Icmp6_nl_ttl field in the record's packed storage.
+func (s *Icmp6_namelookup) SetIcmp6_nl_ttl(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
 }
 
 // Icmp6_nodeinfo
@@ -3261,8 +5401,34 @@ type Icmp6_namelookup struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/icmp6_nodeinfo
 type Icmp6_nodeinfo struct {
-	Icmp6_ni_hdr   Icmp6_hdr
-	Icmp6_ni_nonce [8]U_int8_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Icmp6_ni_hdr returns the Icmp6_ni_hdr field from the record's packed storage.
+func (s *Icmp6_nodeinfo) Icmp6_ni_hdr() Icmp6_hdr {
+	return *(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIcmp6_ni_hdr updates the Icmp6_ni_hdr field in the record's packed storage.
+func (s *Icmp6_nodeinfo) SetIcmp6_ni_hdr(v Icmp6_hdr) {
+	*(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Icmp6_ni_nonce returns the Icmp6_ni_nonce field from the record's packed storage.
+func (s *Icmp6_nodeinfo) Icmp6_ni_nonce() [8]U_int8_t {
+	return *(*[8]U_int8_t)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetIcmp6_ni_nonce updates the Icmp6_ni_nonce field in the record's packed storage.
+func (s *Icmp6_nodeinfo) SetIcmp6_ni_nonce(v [8]U_int8_t) {
+	*(*[8]U_int8_t)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Icmp6_router_renum
@@ -3270,11 +5436,64 @@ type Icmp6_nodeinfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/icmp6_router_renum
 type Icmp6_router_renum struct {
-	Rr_hdr      Icmp6_hdr
-	Rr_segnum   U_int8_t
-	Rr_flags    U_int8_t
-	Rr_maxdelay U_int16_t
-	Rr_reserved U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Rr_hdr returns the Rr_hdr field from the record's packed storage.
+func (s *Icmp6_router_renum) Rr_hdr() Icmp6_hdr {
+	return *(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetRr_hdr updates the Rr_hdr field in the record's packed storage.
+func (s *Icmp6_router_renum) SetRr_hdr(v Icmp6_hdr) {
+	*(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Rr_segnum returns the Rr_segnum field from the record's packed storage.
+func (s *Icmp6_router_renum) Rr_segnum() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetRr_segnum updates the Rr_segnum field in the record's packed storage.
+func (s *Icmp6_router_renum) SetRr_segnum(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[8])) = v
+}
+
+// Rr_flags returns the Rr_flags field from the record's packed storage.
+func (s *Icmp6_router_renum) Rr_flags() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[9]))
+}
+
+// SetRr_flags updates the Rr_flags field in the record's packed storage.
+func (s *Icmp6_router_renum) SetRr_flags(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[9])) = v
+}
+
+// Rr_maxdelay returns the Rr_maxdelay field from the record's packed storage.
+func (s *Icmp6_router_renum) Rr_maxdelay() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[10:12]))
+}
+
+// SetRr_maxdelay updates the Rr_maxdelay field in the record's packed storage.
+func (s *Icmp6_router_renum) SetRr_maxdelay(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[10:12], uint16(v))
+}
+
+// Rr_reserved returns the Rr_reserved field from the record's packed storage.
+func (s *Icmp6_router_renum) Rr_reserved() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetRr_reserved updates the Rr_reserved field in the record's packed storage.
+func (s *Icmp6_router_renum) SetRr_reserved(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
 }
 
 // Icmp6errstat
@@ -3395,7 +5614,24 @@ type If_bandwidths struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/if_cellular_status
 type If_cellular_status struct {
-	If_cell_u [104]byte
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [104]byte
+}
+
+// If_cell_u returns the If_cell_u field from the record's packed storage.
+func (s *If_cellular_status) If_cell_u() [104]byte {
+	return *(*[104]byte)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIf_cell_u updates the If_cell_u field in the record's packed storage.
+func (s *If_cellular_status) SetIf_cell_u(v [104]byte) {
+	*(*[104]byte)(unsafe.Pointer(&s.storage[0])) = v
 }
 
 // If_cellular_status_v1
@@ -3403,29 +5639,244 @@ type If_cellular_status struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/if_cellular_status_v1
 type If_cellular_status_v1 struct {
-	Valid_bitmask          U_int32_t
-	Link_quality_metric    U_int32_t
-	Ul_effective_bandwidth U_int32_t
-	Ul_max_bandwidth       U_int32_t
-	Ul_min_latency         U_int32_t
-	Ul_effective_latency   U_int32_t
-	Ul_max_latency         U_int32_t
-	Ul_retxt_level         U_int32_t
-	Ul_bytes_lost          U_int32_t
-	Ul_min_queue_size      U_int32_t
-	Ul_avg_queue_size      U_int32_t
-	Ul_max_queue_size      U_int32_t
-	Dl_effective_bandwidth U_int32_t
-	Dl_max_bandwidth       U_int32_t
-	Config_inactivity_time U_int32_t
-	Config_backoff_time    U_int32_t
-	Mss_recommended        U_int16_t
-	Reserved_1             U_int16_t
-	Reserved_2             U_int32_t
-	Reserved_3             U_int64_t
-	Reserved_4             U_int64_t
-	Reserved_5             U_int64_t
-	Reserved_6             U_int64_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [104]byte
+}
+
+// Valid_bitmask returns the Valid_bitmask field from the record's packed storage.
+func (s *If_cellular_status_v1) Valid_bitmask() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetValid_bitmask updates the Valid_bitmask field in the record's packed storage.
+func (s *If_cellular_status_v1) SetValid_bitmask(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Link_quality_metric returns the Link_quality_metric field from the record's packed storage.
+func (s *If_cellular_status_v1) Link_quality_metric() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetLink_quality_metric updates the Link_quality_metric field in the record's packed storage.
+func (s *If_cellular_status_v1) SetLink_quality_metric(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Ul_effective_bandwidth returns the Ul_effective_bandwidth field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_effective_bandwidth() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetUl_effective_bandwidth updates the Ul_effective_bandwidth field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_effective_bandwidth(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Ul_max_bandwidth returns the Ul_max_bandwidth field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_max_bandwidth() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetUl_max_bandwidth updates the Ul_max_bandwidth field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_max_bandwidth(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Ul_min_latency returns the Ul_min_latency field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_min_latency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetUl_min_latency updates the Ul_min_latency field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_min_latency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
+}
+
+// Ul_effective_latency returns the Ul_effective_latency field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_effective_latency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// SetUl_effective_latency updates the Ul_effective_latency field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_effective_latency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
+}
+
+// Ul_max_latency returns the Ul_max_latency field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_max_latency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetUl_max_latency updates the Ul_max_latency field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_max_latency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// Ul_retxt_level returns the Ul_retxt_level field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_retxt_level() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetUl_retxt_level updates the Ul_retxt_level field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_retxt_level(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Ul_bytes_lost returns the Ul_bytes_lost field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_bytes_lost() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetUl_bytes_lost updates the Ul_bytes_lost field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_bytes_lost(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Ul_min_queue_size returns the Ul_min_queue_size field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_min_queue_size() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetUl_min_queue_size updates the Ul_min_queue_size field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_min_queue_size(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Ul_avg_queue_size returns the Ul_avg_queue_size field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_avg_queue_size() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[40:44]))
+}
+
+// SetUl_avg_queue_size updates the Ul_avg_queue_size field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_avg_queue_size(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[40:44], uint32(v))
+}
+
+// Ul_max_queue_size returns the Ul_max_queue_size field from the record's packed storage.
+func (s *If_cellular_status_v1) Ul_max_queue_size() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[44:48]))
+}
+
+// SetUl_max_queue_size updates the Ul_max_queue_size field in the record's packed storage.
+func (s *If_cellular_status_v1) SetUl_max_queue_size(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[44:48], uint32(v))
+}
+
+// Dl_effective_bandwidth returns the Dl_effective_bandwidth field from the record's packed storage.
+func (s *If_cellular_status_v1) Dl_effective_bandwidth() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[48:52]))
+}
+
+// SetDl_effective_bandwidth updates the Dl_effective_bandwidth field in the record's packed storage.
+func (s *If_cellular_status_v1) SetDl_effective_bandwidth(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[48:52], uint32(v))
+}
+
+// Dl_max_bandwidth returns the Dl_max_bandwidth field from the record's packed storage.
+func (s *If_cellular_status_v1) Dl_max_bandwidth() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[52:56]))
+}
+
+// SetDl_max_bandwidth updates the Dl_max_bandwidth field in the record's packed storage.
+func (s *If_cellular_status_v1) SetDl_max_bandwidth(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[52:56], uint32(v))
+}
+
+// Config_inactivity_time returns the Config_inactivity_time field from the record's packed storage.
+func (s *If_cellular_status_v1) Config_inactivity_time() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetConfig_inactivity_time updates the Config_inactivity_time field in the record's packed storage.
+func (s *If_cellular_status_v1) SetConfig_inactivity_time(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Config_backoff_time returns the Config_backoff_time field from the record's packed storage.
+func (s *If_cellular_status_v1) Config_backoff_time() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[60:64]))
+}
+
+// SetConfig_backoff_time updates the Config_backoff_time field in the record's packed storage.
+func (s *If_cellular_status_v1) SetConfig_backoff_time(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[60:64], uint32(v))
+}
+
+// Mss_recommended returns the Mss_recommended field from the record's packed storage.
+func (s *If_cellular_status_v1) Mss_recommended() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[64:66]))
+}
+
+// SetMss_recommended updates the Mss_recommended field in the record's packed storage.
+func (s *If_cellular_status_v1) SetMss_recommended(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[64:66], uint16(v))
+}
+
+// Reserved_1 returns the Reserved_1 field from the record's packed storage.
+func (s *If_cellular_status_v1) Reserved_1() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[66:68]))
+}
+
+// SetReserved_1 updates the Reserved_1 field in the record's packed storage.
+func (s *If_cellular_status_v1) SetReserved_1(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[66:68], uint16(v))
+}
+
+// Reserved_2 returns the Reserved_2 field from the record's packed storage.
+func (s *If_cellular_status_v1) Reserved_2() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[68:72]))
+}
+
+// SetReserved_2 updates the Reserved_2 field in the record's packed storage.
+func (s *If_cellular_status_v1) SetReserved_2(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[68:72], uint32(v))
+}
+
+// Reserved_3 returns the Reserved_3 field from the record's packed storage.
+func (s *If_cellular_status_v1) Reserved_3() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetReserved_3 updates the Reserved_3 field in the record's packed storage.
+func (s *If_cellular_status_v1) SetReserved_3(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// Reserved_4 returns the Reserved_4 field from the record's packed storage.
+func (s *If_cellular_status_v1) Reserved_4() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[80:88]))
+}
+
+// SetReserved_4 updates the Reserved_4 field in the record's packed storage.
+func (s *If_cellular_status_v1) SetReserved_4(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[80:88], uint64(v))
+}
+
+// Reserved_5 returns the Reserved_5 field from the record's packed storage.
+func (s *If_cellular_status_v1) Reserved_5() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[88:96]))
+}
+
+// SetReserved_5 updates the Reserved_5 field in the record's packed storage.
+func (s *If_cellular_status_v1) SetReserved_5(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[88:96], uint64(v))
+}
+
+// Reserved_6 returns the Reserved_6 field from the record's packed storage.
+func (s *If_cellular_status_v1) Reserved_6() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[96:104]))
+}
+
+// SetReserved_6 updates the Reserved_6 field in the record's packed storage.
+func (s *If_cellular_status_v1) SetReserved_6(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[96:104], uint64(v))
 }
 
 // If_clat46req
@@ -3488,31 +5939,269 @@ type If_data struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/if_data64
 type If_data64 struct {
-	Ifi_type       U_char
-	Ifi_typelen    U_char
-	Ifi_physical   U_char
-	Ifi_addrlen    U_char
-	Ifi_hdrlen     U_char
-	Ifi_recvquota  U_char
-	Ifi_xmitquota  U_char
-	Ifi_unused1    U_char
-	Ifi_mtu        U_int32_t
-	Ifi_metric     U_int32_t
-	Ifi_baudrate   U_int64_t
-	Ifi_ipackets   U_int64_t
-	Ifi_ierrors    U_int64_t
-	Ifi_opackets   U_int64_t
-	Ifi_oerrors    U_int64_t
-	Ifi_collisions U_int64_t
-	Ifi_ibytes     U_int64_t
-	Ifi_obytes     U_int64_t
-	Ifi_imcasts    U_int64_t
-	Ifi_omcasts    U_int64_t
-	Ifi_iqdrops    U_int64_t
-	Ifi_noproto    U_int64_t
-	Ifi_recvtiming U_int32_t
-	Ifi_xmittiming U_int32_t
-	Ifi_lastchange Timeval32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [128]byte
+}
+
+// Ifi_type returns the Ifi_type field from the record's packed storage.
+func (s *If_data64) Ifi_type() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIfi_type updates the Ifi_type field in the record's packed storage.
+func (s *If_data64) SetIfi_type(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ifi_typelen returns the Ifi_typelen field from the record's packed storage.
+func (s *If_data64) Ifi_typelen() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetIfi_typelen updates the Ifi_typelen field in the record's packed storage.
+func (s *If_data64) SetIfi_typelen(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Ifi_physical returns the Ifi_physical field from the record's packed storage.
+func (s *If_data64) Ifi_physical() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetIfi_physical updates the Ifi_physical field in the record's packed storage.
+func (s *If_data64) SetIfi_physical(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Ifi_addrlen returns the Ifi_addrlen field from the record's packed storage.
+func (s *If_data64) Ifi_addrlen() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[3]))
+}
+
+// SetIfi_addrlen updates the Ifi_addrlen field in the record's packed storage.
+func (s *If_data64) SetIfi_addrlen(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[3])) = v
+}
+
+// Ifi_hdrlen returns the Ifi_hdrlen field from the record's packed storage.
+func (s *If_data64) Ifi_hdrlen() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetIfi_hdrlen updates the Ifi_hdrlen field in the record's packed storage.
+func (s *If_data64) SetIfi_hdrlen(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[4])) = v
+}
+
+// Ifi_recvquota returns the Ifi_recvquota field from the record's packed storage.
+func (s *If_data64) Ifi_recvquota() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[5]))
+}
+
+// SetIfi_recvquota updates the Ifi_recvquota field in the record's packed storage.
+func (s *If_data64) SetIfi_recvquota(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[5])) = v
+}
+
+// Ifi_xmitquota returns the Ifi_xmitquota field from the record's packed storage.
+func (s *If_data64) Ifi_xmitquota() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[6]))
+}
+
+// SetIfi_xmitquota updates the Ifi_xmitquota field in the record's packed storage.
+func (s *If_data64) SetIfi_xmitquota(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[6])) = v
+}
+
+// Ifi_unused1 returns the Ifi_unused1 field from the record's packed storage.
+func (s *If_data64) Ifi_unused1() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[7]))
+}
+
+// SetIfi_unused1 updates the Ifi_unused1 field in the record's packed storage.
+func (s *If_data64) SetIfi_unused1(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[7])) = v
+}
+
+// Ifi_mtu returns the Ifi_mtu field from the record's packed storage.
+func (s *If_data64) Ifi_mtu() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetIfi_mtu updates the Ifi_mtu field in the record's packed storage.
+func (s *If_data64) SetIfi_mtu(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Ifi_metric returns the Ifi_metric field from the record's packed storage.
+func (s *If_data64) Ifi_metric() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetIfi_metric updates the Ifi_metric field in the record's packed storage.
+func (s *If_data64) SetIfi_metric(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Ifi_baudrate returns the Ifi_baudrate field from the record's packed storage.
+func (s *If_data64) Ifi_baudrate() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetIfi_baudrate updates the Ifi_baudrate field in the record's packed storage.
+func (s *If_data64) SetIfi_baudrate(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Ifi_ipackets returns the Ifi_ipackets field from the record's packed storage.
+func (s *If_data64) Ifi_ipackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetIfi_ipackets updates the Ifi_ipackets field in the record's packed storage.
+func (s *If_data64) SetIfi_ipackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Ifi_ierrors returns the Ifi_ierrors field from the record's packed storage.
+func (s *If_data64) Ifi_ierrors() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetIfi_ierrors updates the Ifi_ierrors field in the record's packed storage.
+func (s *If_data64) SetIfi_ierrors(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Ifi_opackets returns the Ifi_opackets field from the record's packed storage.
+func (s *If_data64) Ifi_opackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetIfi_opackets updates the Ifi_opackets field in the record's packed storage.
+func (s *If_data64) SetIfi_opackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Ifi_oerrors returns the Ifi_oerrors field from the record's packed storage.
+func (s *If_data64) Ifi_oerrors() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetIfi_oerrors updates the Ifi_oerrors field in the record's packed storage.
+func (s *If_data64) SetIfi_oerrors(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Ifi_collisions returns the Ifi_collisions field from the record's packed storage.
+func (s *If_data64) Ifi_collisions() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[56:64]))
+}
+
+// SetIfi_collisions updates the Ifi_collisions field in the record's packed storage.
+func (s *If_data64) SetIfi_collisions(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[56:64], uint64(v))
+}
+
+// Ifi_ibytes returns the Ifi_ibytes field from the record's packed storage.
+func (s *If_data64) Ifi_ibytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetIfi_ibytes updates the Ifi_ibytes field in the record's packed storage.
+func (s *If_data64) SetIfi_ibytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// Ifi_obytes returns the Ifi_obytes field from the record's packed storage.
+func (s *If_data64) Ifi_obytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetIfi_obytes updates the Ifi_obytes field in the record's packed storage.
+func (s *If_data64) SetIfi_obytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// Ifi_imcasts returns the Ifi_imcasts field from the record's packed storage.
+func (s *If_data64) Ifi_imcasts() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[80:88]))
+}
+
+// SetIfi_imcasts updates the Ifi_imcasts field in the record's packed storage.
+func (s *If_data64) SetIfi_imcasts(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[80:88], uint64(v))
+}
+
+// Ifi_omcasts returns the Ifi_omcasts field from the record's packed storage.
+func (s *If_data64) Ifi_omcasts() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[88:96]))
+}
+
+// SetIfi_omcasts updates the Ifi_omcasts field in the record's packed storage.
+func (s *If_data64) SetIfi_omcasts(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[88:96], uint64(v))
+}
+
+// Ifi_iqdrops returns the Ifi_iqdrops field from the record's packed storage.
+func (s *If_data64) Ifi_iqdrops() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[96:104]))
+}
+
+// SetIfi_iqdrops updates the Ifi_iqdrops field in the record's packed storage.
+func (s *If_data64) SetIfi_iqdrops(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[96:104], uint64(v))
+}
+
+// Ifi_noproto returns the Ifi_noproto field from the record's packed storage.
+func (s *If_data64) Ifi_noproto() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[104:112]))
+}
+
+// SetIfi_noproto updates the Ifi_noproto field in the record's packed storage.
+func (s *If_data64) SetIfi_noproto(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[104:112], uint64(v))
+}
+
+// Ifi_recvtiming returns the Ifi_recvtiming field from the record's packed storage.
+func (s *If_data64) Ifi_recvtiming() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[112:116]))
+}
+
+// SetIfi_recvtiming updates the Ifi_recvtiming field in the record's packed storage.
+func (s *If_data64) SetIfi_recvtiming(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[112:116], uint32(v))
+}
+
+// Ifi_xmittiming returns the Ifi_xmittiming field from the record's packed storage.
+func (s *If_data64) Ifi_xmittiming() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[116:120]))
+}
+
+// SetIfi_xmittiming updates the Ifi_xmittiming field in the record's packed storage.
+func (s *If_data64) SetIfi_xmittiming(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[116:120], uint32(v))
+}
+
+// Ifi_lastchange returns the Ifi_lastchange field from the record's packed storage.
+func (s *If_data64) Ifi_lastchange() Timeval32 {
+	return *(*Timeval32)(unsafe.Pointer(&s.storage[120]))
+}
+
+// SetIfi_lastchange updates the Ifi_lastchange field in the record's packed storage.
+func (s *If_data64) SetIfi_lastchange(v Timeval32) {
+	*(*Timeval32)(unsafe.Pointer(&s.storage[120])) = v
 }
 
 // If_data_extended
@@ -3626,9 +6315,49 @@ func (s *If_lim_perf_stat) SetLim_ul_detected(v uint8) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/if_link_status
 type If_link_status struct {
-	Ifsr_version U_int32_t
-	Ifsr_len     U_int32_t
-	Ifsr_u       [112]byte
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [120]byte
+}
+
+// Ifsr_version returns the Ifsr_version field from the record's packed storage.
+func (s *If_link_status) Ifsr_version() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetIfsr_version updates the Ifsr_version field in the record's packed storage.
+func (s *If_link_status) SetIfsr_version(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Ifsr_len returns the Ifsr_len field from the record's packed storage.
+func (s *If_link_status) Ifsr_len() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetIfsr_len updates the Ifsr_len field in the record's packed storage.
+func (s *If_link_status) SetIfsr_len(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Ifsr_u returns the Ifsr_u field from the record's packed storage.
+func (s *If_link_status) Ifsr_u() [112]byte {
+	return *(*[112]byte)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetIfsr_u updates the Ifsr_u field in the record's packed storage.
+func (s *If_link_status) SetIfsr_u(v [112]byte) {
+	*(*[112]byte)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // If_linkheuristics
@@ -3694,17 +6423,129 @@ type If_msghdr struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/if_msghdr2
 type If_msghdr2 struct {
-	Ifm_msglen     U_short
-	Ifm_version    U_char
-	Ifm_type       U_char
-	Ifm_addrs      int32
-	Ifm_flags      int32
-	Ifm_index      U_short
-	Ifm_snd_len    int32
-	Ifm_snd_maxlen int32
-	Ifm_snd_drops  int32
-	Ifm_timer      int32
-	Ifm_data       If_data64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [160]byte
+}
+
+// Ifm_msglen returns the Ifm_msglen field from the record's packed storage.
+func (s *If_msghdr2) Ifm_msglen() U_short {
+	return U_short(binary.NativeEndian.Uint16(s.storage[0:2]))
+}
+
+// SetIfm_msglen updates the Ifm_msglen field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_msglen(v U_short) {
+	binary.NativeEndian.PutUint16(s.storage[0:2], uint16(v))
+}
+
+// Ifm_version returns the Ifm_version field from the record's packed storage.
+func (s *If_msghdr2) Ifm_version() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetIfm_version updates the Ifm_version field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_version(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Ifm_type returns the Ifm_type field from the record's packed storage.
+func (s *If_msghdr2) Ifm_type() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[3]))
+}
+
+// SetIfm_type updates the Ifm_type field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_type(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[3])) = v
+}
+
+// Ifm_addrs returns the Ifm_addrs field from the record's packed storage.
+func (s *If_msghdr2) Ifm_addrs() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetIfm_addrs updates the Ifm_addrs field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_addrs(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Ifm_flags returns the Ifm_flags field from the record's packed storage.
+func (s *If_msghdr2) Ifm_flags() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetIfm_flags updates the Ifm_flags field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_flags(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Ifm_index returns the Ifm_index field from the record's packed storage.
+func (s *If_msghdr2) Ifm_index() U_short {
+	return U_short(binary.NativeEndian.Uint16(s.storage[12:16]))
+}
+
+// SetIfm_index updates the Ifm_index field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_index(v U_short) {
+	binary.NativeEndian.PutUint16(s.storage[12:16], uint16(v))
+}
+
+// Ifm_snd_len returns the Ifm_snd_len field from the record's packed storage.
+func (s *If_msghdr2) Ifm_snd_len() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetIfm_snd_len updates the Ifm_snd_len field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_snd_len(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
+}
+
+// Ifm_snd_maxlen returns the Ifm_snd_maxlen field from the record's packed storage.
+func (s *If_msghdr2) Ifm_snd_maxlen() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// SetIfm_snd_maxlen updates the Ifm_snd_maxlen field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_snd_maxlen(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
+}
+
+// Ifm_snd_drops returns the Ifm_snd_drops field from the record's packed storage.
+func (s *If_msghdr2) Ifm_snd_drops() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetIfm_snd_drops updates the Ifm_snd_drops field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_snd_drops(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// Ifm_timer returns the Ifm_timer field from the record's packed storage.
+func (s *If_msghdr2) Ifm_timer() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetIfm_timer updates the Ifm_timer field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_timer(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Ifm_data returns the Ifm_data field from the record's packed storage.
+func (s *If_msghdr2) Ifm_data() If_data64 {
+	return *(*If_data64)(unsafe.Pointer(&s.storage[32]))
+}
+
+// SetIfm_data updates the Ifm_data field in the record's packed storage.
+func (s *If_msghdr2) SetIfm_data(v If_data64) {
+	*(*If_data64)(unsafe.Pointer(&s.storage[32])) = v
 }
 
 // If_nat64req
@@ -3987,7 +6828,24 @@ type If_traffic_class struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/if_wifi_status
 type If_wifi_status struct {
-	If_wifi_u [112]byte
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [112]byte
+}
+
+// If_wifi_u returns the If_wifi_u field from the record's packed storage.
+func (s *If_wifi_status) If_wifi_u() [112]byte {
+	return *(*[112]byte)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIf_wifi_u updates the If_wifi_u field in the record's packed storage.
+func (s *If_wifi_status) SetIf_wifi_u(v [112]byte) {
+	*(*[112]byte)(unsafe.Pointer(&s.storage[0])) = v
 }
 
 // If_wifi_status_v1
@@ -3995,30 +6853,254 @@ type If_wifi_status struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/if_wifi_status_v1
 type If_wifi_status_v1 struct {
-	Valid_bitmask          U_int32_t
-	Link_quality_metric    U_int32_t
-	Ul_effective_bandwidth U_int32_t
-	Ul_max_bandwidth       U_int32_t
-	Ul_min_latency         U_int32_t
-	Ul_effective_latency   U_int32_t
-	Ul_max_latency         U_int32_t
-	Ul_retxt_level         U_int32_t
-	Ul_bytes_lost          U_int32_t
-	Ul_error_rate          U_int32_t
-	Dl_effective_bandwidth U_int32_t
-	Dl_max_bandwidth       U_int32_t
-	Dl_min_latency         U_int32_t
-	Dl_effective_latency   U_int32_t
-	Dl_max_latency         U_int32_t
-	Dl_error_rate          U_int32_t
-	Config_frequency       U_int32_t
-	Config_multicast_rate  U_int32_t
-	Scan_count             U_int32_t
-	Scan_duration          U_int32_t
-	Reserved_1             U_int64_t
-	Reserved_2             U_int64_t
-	Reserved_3             U_int64_t
-	Reserved_4             U_int64_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [112]byte
+}
+
+// Valid_bitmask returns the Valid_bitmask field from the record's packed storage.
+func (s *If_wifi_status_v1) Valid_bitmask() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetValid_bitmask updates the Valid_bitmask field in the record's packed storage.
+func (s *If_wifi_status_v1) SetValid_bitmask(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Link_quality_metric returns the Link_quality_metric field from the record's packed storage.
+func (s *If_wifi_status_v1) Link_quality_metric() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetLink_quality_metric updates the Link_quality_metric field in the record's packed storage.
+func (s *If_wifi_status_v1) SetLink_quality_metric(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Ul_effective_bandwidth returns the Ul_effective_bandwidth field from the record's packed storage.
+func (s *If_wifi_status_v1) Ul_effective_bandwidth() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetUl_effective_bandwidth updates the Ul_effective_bandwidth field in the record's packed storage.
+func (s *If_wifi_status_v1) SetUl_effective_bandwidth(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Ul_max_bandwidth returns the Ul_max_bandwidth field from the record's packed storage.
+func (s *If_wifi_status_v1) Ul_max_bandwidth() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetUl_max_bandwidth updates the Ul_max_bandwidth field in the record's packed storage.
+func (s *If_wifi_status_v1) SetUl_max_bandwidth(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Ul_min_latency returns the Ul_min_latency field from the record's packed storage.
+func (s *If_wifi_status_v1) Ul_min_latency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetUl_min_latency updates the Ul_min_latency field in the record's packed storage.
+func (s *If_wifi_status_v1) SetUl_min_latency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
+}
+
+// Ul_effective_latency returns the Ul_effective_latency field from the record's packed storage.
+func (s *If_wifi_status_v1) Ul_effective_latency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// SetUl_effective_latency updates the Ul_effective_latency field in the record's packed storage.
+func (s *If_wifi_status_v1) SetUl_effective_latency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
+}
+
+// Ul_max_latency returns the Ul_max_latency field from the record's packed storage.
+func (s *If_wifi_status_v1) Ul_max_latency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetUl_max_latency updates the Ul_max_latency field in the record's packed storage.
+func (s *If_wifi_status_v1) SetUl_max_latency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// Ul_retxt_level returns the Ul_retxt_level field from the record's packed storage.
+func (s *If_wifi_status_v1) Ul_retxt_level() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetUl_retxt_level updates the Ul_retxt_level field in the record's packed storage.
+func (s *If_wifi_status_v1) SetUl_retxt_level(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Ul_bytes_lost returns the Ul_bytes_lost field from the record's packed storage.
+func (s *If_wifi_status_v1) Ul_bytes_lost() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetUl_bytes_lost updates the Ul_bytes_lost field in the record's packed storage.
+func (s *If_wifi_status_v1) SetUl_bytes_lost(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Ul_error_rate returns the Ul_error_rate field from the record's packed storage.
+func (s *If_wifi_status_v1) Ul_error_rate() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetUl_error_rate updates the Ul_error_rate field in the record's packed storage.
+func (s *If_wifi_status_v1) SetUl_error_rate(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Dl_effective_bandwidth returns the Dl_effective_bandwidth field from the record's packed storage.
+func (s *If_wifi_status_v1) Dl_effective_bandwidth() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[40:44]))
+}
+
+// SetDl_effective_bandwidth updates the Dl_effective_bandwidth field in the record's packed storage.
+func (s *If_wifi_status_v1) SetDl_effective_bandwidth(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[40:44], uint32(v))
+}
+
+// Dl_max_bandwidth returns the Dl_max_bandwidth field from the record's packed storage.
+func (s *If_wifi_status_v1) Dl_max_bandwidth() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[44:48]))
+}
+
+// SetDl_max_bandwidth updates the Dl_max_bandwidth field in the record's packed storage.
+func (s *If_wifi_status_v1) SetDl_max_bandwidth(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[44:48], uint32(v))
+}
+
+// Dl_min_latency returns the Dl_min_latency field from the record's packed storage.
+func (s *If_wifi_status_v1) Dl_min_latency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[48:52]))
+}
+
+// SetDl_min_latency updates the Dl_min_latency field in the record's packed storage.
+func (s *If_wifi_status_v1) SetDl_min_latency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[48:52], uint32(v))
+}
+
+// Dl_effective_latency returns the Dl_effective_latency field from the record's packed storage.
+func (s *If_wifi_status_v1) Dl_effective_latency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[52:56]))
+}
+
+// SetDl_effective_latency updates the Dl_effective_latency field in the record's packed storage.
+func (s *If_wifi_status_v1) SetDl_effective_latency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[52:56], uint32(v))
+}
+
+// Dl_max_latency returns the Dl_max_latency field from the record's packed storage.
+func (s *If_wifi_status_v1) Dl_max_latency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetDl_max_latency updates the Dl_max_latency field in the record's packed storage.
+func (s *If_wifi_status_v1) SetDl_max_latency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Dl_error_rate returns the Dl_error_rate field from the record's packed storage.
+func (s *If_wifi_status_v1) Dl_error_rate() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[60:64]))
+}
+
+// SetDl_error_rate updates the Dl_error_rate field in the record's packed storage.
+func (s *If_wifi_status_v1) SetDl_error_rate(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[60:64], uint32(v))
+}
+
+// Config_frequency returns the Config_frequency field from the record's packed storage.
+func (s *If_wifi_status_v1) Config_frequency() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[64:68]))
+}
+
+// SetConfig_frequency updates the Config_frequency field in the record's packed storage.
+func (s *If_wifi_status_v1) SetConfig_frequency(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[64:68], uint32(v))
+}
+
+// Config_multicast_rate returns the Config_multicast_rate field from the record's packed storage.
+func (s *If_wifi_status_v1) Config_multicast_rate() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[68:72]))
+}
+
+// SetConfig_multicast_rate updates the Config_multicast_rate field in the record's packed storage.
+func (s *If_wifi_status_v1) SetConfig_multicast_rate(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[68:72], uint32(v))
+}
+
+// Scan_count returns the Scan_count field from the record's packed storage.
+func (s *If_wifi_status_v1) Scan_count() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[72:76]))
+}
+
+// SetScan_count updates the Scan_count field in the record's packed storage.
+func (s *If_wifi_status_v1) SetScan_count(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[72:76], uint32(v))
+}
+
+// Scan_duration returns the Scan_duration field from the record's packed storage.
+func (s *If_wifi_status_v1) Scan_duration() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[76:80]))
+}
+
+// SetScan_duration updates the Scan_duration field in the record's packed storage.
+func (s *If_wifi_status_v1) SetScan_duration(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[76:80], uint32(v))
+}
+
+// Reserved_1 returns the Reserved_1 field from the record's packed storage.
+func (s *If_wifi_status_v1) Reserved_1() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[80:88]))
+}
+
+// SetReserved_1 updates the Reserved_1 field in the record's packed storage.
+func (s *If_wifi_status_v1) SetReserved_1(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[80:88], uint64(v))
+}
+
+// Reserved_2 returns the Reserved_2 field from the record's packed storage.
+func (s *If_wifi_status_v1) Reserved_2() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[88:96]))
+}
+
+// SetReserved_2 updates the Reserved_2 field in the record's packed storage.
+func (s *If_wifi_status_v1) SetReserved_2(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[88:96], uint64(v))
+}
+
+// Reserved_3 returns the Reserved_3 field from the record's packed storage.
+func (s *If_wifi_status_v1) Reserved_3() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[96:104]))
+}
+
+// SetReserved_3 updates the Reserved_3 field in the record's packed storage.
+func (s *If_wifi_status_v1) SetReserved_3(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[96:104], uint64(v))
+}
+
+// Reserved_4 returns the Reserved_4 field from the record's packed storage.
+func (s *If_wifi_status_v1) Reserved_4() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[104:112]))
+}
+
+// SetReserved_4 updates the Reserved_4 field in the record's packed storage.
+func (s *If_wifi_status_v1) SetReserved_4(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[104:112], uint64(v))
 }
 
 // Ifa_msghdr
@@ -4061,10 +7143,64 @@ type Ifdevmtu struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifdrv
 type Ifdrv struct {
-	Ifd_name [16]int8
-	Ifd_cmd  uint
-	Ifd_len  uintptr
-	Ifd_data unsafe.Pointer
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [40]byte
+}
+
+// Ifd_name returns the Ifd_name field from the record's packed storage.
+func (s *Ifdrv) Ifd_name() [16]int8 {
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIfd_name updates the Ifd_name field in the record's packed storage.
+func (s *Ifdrv) SetIfd_name(v [16]int8) {
+	*(*[16]int8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ifd_cmd returns the Ifd_cmd field from the record's packed storage.
+func (s *Ifdrv) Ifd_cmd() uint {
+	return uint(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetIfd_cmd updates the Ifd_cmd field in the record's packed storage.
+func (s *Ifdrv) SetIfd_cmd(v uint) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Ifd_len returns the Ifd_len field from the record's packed storage.
+func (s *Ifdrv) Ifd_len() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetIfd_len updates the Ifd_len field in the record's packed storage.
+func (s *Ifdrv) SetIfd_len(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Ifd_data returns the Ifd_data field from the record's packed storage.
+func (s *Ifdrv) Ifd_data() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetIfd_data updates the Ifd_data field in the record's packed storage.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *Ifdrv) SetIfd_data(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
 }
 
 // Iff_filter
@@ -4088,9 +7224,49 @@ type Iff_filter struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifkpi
 type Ifkpi struct {
-	Ifk_module_id uint32
-	Ifk_type      uint32
-	Ifk_data      [2]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [16]byte
+}
+
+// Ifk_module_id returns the Ifk_module_id field from the record's packed storage.
+func (s *Ifkpi) Ifk_module_id() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetIfk_module_id updates the Ifk_module_id field in the record's packed storage.
+func (s *Ifkpi) SetIfk_module_id(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Ifk_type returns the Ifk_type field from the record's packed storage.
+func (s *Ifkpi) Ifk_type() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetIfk_type updates the Ifk_type field in the record's packed storage.
+func (s *Ifkpi) SetIfk_type(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Ifk_data returns the Ifk_data field from the record's packed storage.
+func (s *Ifkpi) Ifk_data() [2]uint32 {
+	return *(*[2]uint32)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetIfk_data updates the Ifk_data field in the record's packed storage.
+func (s *Ifkpi) SetIfk_data(v [2]uint32) {
+	*(*[2]uint32)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Ifma_msghdr
@@ -4134,14 +7310,99 @@ type Ifmedia_description struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifmibdata
 type Ifmibdata struct {
-	Ifmd_name       [16]int8
-	Ifmd_pcount     uint32
-	Ifmd_flags      uint32
-	Ifmd_snd_len    uint32
-	Ifmd_snd_maxlen uint32
-	Ifmd_snd_drops  uint32
-	Ifmd_filler     [4]uint32
-	Ifmd_data       If_data64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [180]byte
+}
+
+// Ifmd_name returns the Ifmd_name field from the record's packed storage.
+func (s *Ifmibdata) Ifmd_name() [16]int8 {
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIfmd_name updates the Ifmd_name field in the record's packed storage.
+func (s *Ifmibdata) SetIfmd_name(v [16]int8) {
+	*(*[16]int8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ifmd_pcount returns the Ifmd_pcount field from the record's packed storage.
+func (s *Ifmibdata) Ifmd_pcount() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetIfmd_pcount updates the Ifmd_pcount field in the record's packed storage.
+func (s *Ifmibdata) SetIfmd_pcount(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
+}
+
+// Ifmd_flags returns the Ifmd_flags field from the record's packed storage.
+func (s *Ifmibdata) Ifmd_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// SetIfmd_flags updates the Ifmd_flags field in the record's packed storage.
+func (s *Ifmibdata) SetIfmd_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
+}
+
+// Ifmd_snd_len returns the Ifmd_snd_len field from the record's packed storage.
+func (s *Ifmibdata) Ifmd_snd_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetIfmd_snd_len updates the Ifmd_snd_len field in the record's packed storage.
+func (s *Ifmibdata) SetIfmd_snd_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// Ifmd_snd_maxlen returns the Ifmd_snd_maxlen field from the record's packed storage.
+func (s *Ifmibdata) Ifmd_snd_maxlen() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetIfmd_snd_maxlen updates the Ifmd_snd_maxlen field in the record's packed storage.
+func (s *Ifmibdata) SetIfmd_snd_maxlen(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Ifmd_snd_drops returns the Ifmd_snd_drops field from the record's packed storage.
+func (s *Ifmibdata) Ifmd_snd_drops() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetIfmd_snd_drops updates the Ifmd_snd_drops field in the record's packed storage.
+func (s *Ifmibdata) SetIfmd_snd_drops(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Ifmd_filler returns the Ifmd_filler field from the record's packed storage.
+func (s *Ifmibdata) Ifmd_filler() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[36]))
+}
+
+// SetIfmd_filler updates the Ifmd_filler field in the record's packed storage.
+func (s *Ifmibdata) SetIfmd_filler(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[36])) = v
+}
+
+// Ifmd_data returns the Ifmd_data field from the record's packed storage.
+func (s *Ifmibdata) Ifmd_data() If_data64 {
+	return *(*If_data64)(unsafe.Pointer(&s.storage[52]))
+}
+
+// SetIfmd_data updates the Ifmd_data field in the record's packed storage.
+func (s *Ifmibdata) SetIfmd_data(v If_data64) {
+	*(*If_data64)(unsafe.Pointer(&s.storage[52])) = v
 }
 
 // Ifmibdata_supplemental
@@ -4231,25 +7492,209 @@ type Ifnet_init_params struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_interface_advisory
 type Ifnet_interface_advisory struct {
-	Version                       uint8
-	Direction                     uint8
-	_reserved                     uint16
-	Rate_trend_suggestion         int32
-	Timestamp                     uint64
-	Max_bandwidth                 uint64
-	Total_byte_count              uint64
-	Average_throughput            uint64
-	Flushable_queue_size          uint32
-	Non_flushable_queue_size      uint32
-	Average_delay                 uint32
-	Frequency_band                uint8
-	Intermittent_state            uint8
-	Estimated_intermittent_period uint16
-	Single_outage_period          uint16
-	Bt_coex                       uint8
-	Quality_score_delay           uint8
-	Quality_score_loss            uint8
-	Quality_score_channel         uint8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint64
+	storage [96]byte
+}
+
+// Version returns the Version field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Version() uint8 {
+	return uint8(s.storage[0])
+}
+
+// SetVersion updates the Version field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetVersion(v uint8) {
+	s.storage[0] = uint8(v)
+}
+
+// Direction returns the Direction field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Direction() uint8 {
+	return uint8(s.storage[1])
+}
+
+// SetDirection updates the Direction field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetDirection(v uint8) {
+	s.storage[1] = uint8(v)
+}
+
+// _reserved returns the _reserved field from the record's packed storage.
+func (s *Ifnet_interface_advisory) _reserved() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// Set_reserved updates the _reserved field in the record's packed storage.
+func (s *Ifnet_interface_advisory) Set_reserved(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Rate_trend_suggestion returns the Rate_trend_suggestion field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Rate_trend_suggestion() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetRate_trend_suggestion updates the Rate_trend_suggestion field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetRate_trend_suggestion(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Timestamp returns the Timestamp field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Timestamp() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetTimestamp updates the Timestamp field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetTimestamp(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Max_bandwidth returns the Max_bandwidth field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Max_bandwidth() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetMax_bandwidth updates the Max_bandwidth field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetMax_bandwidth(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Total_byte_count returns the Total_byte_count field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Total_byte_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTotal_byte_count updates the Total_byte_count field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetTotal_byte_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Average_throughput returns the Average_throughput field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Average_throughput() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetAverage_throughput updates the Average_throughput field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetAverage_throughput(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Flushable_queue_size returns the Flushable_queue_size field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Flushable_queue_size() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[40:44]))
+}
+
+// SetFlushable_queue_size updates the Flushable_queue_size field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetFlushable_queue_size(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[40:44], uint32(v))
+}
+
+// Non_flushable_queue_size returns the Non_flushable_queue_size field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Non_flushable_queue_size() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[44:48]))
+}
+
+// SetNon_flushable_queue_size updates the Non_flushable_queue_size field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetNon_flushable_queue_size(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[44:48], uint32(v))
+}
+
+// Average_delay returns the Average_delay field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Average_delay() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[48:52]))
+}
+
+// SetAverage_delay updates the Average_delay field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetAverage_delay(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[48:52], uint32(v))
+}
+
+// Frequency_band returns the Frequency_band field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Frequency_band() uint8 {
+	return uint8(s.storage[52])
+}
+
+// SetFrequency_band updates the Frequency_band field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetFrequency_band(v uint8) {
+	s.storage[52] = uint8(v)
+}
+
+// Intermittent_state returns the Intermittent_state field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Intermittent_state() uint8 {
+	return uint8(s.storage[53])
+}
+
+// SetIntermittent_state updates the Intermittent_state field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetIntermittent_state(v uint8) {
+	s.storage[53] = uint8(v)
+}
+
+// Estimated_intermittent_period returns the Estimated_intermittent_period field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Estimated_intermittent_period() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[54:56]))
+}
+
+// SetEstimated_intermittent_period updates the Estimated_intermittent_period field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetEstimated_intermittent_period(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[54:56], uint16(v))
+}
+
+// Single_outage_period returns the Single_outage_period field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Single_outage_period() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[56:58]))
+}
+
+// SetSingle_outage_period updates the Single_outage_period field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetSingle_outage_period(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[56:58], uint16(v))
+}
+
+// Bt_coex returns the Bt_coex field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Bt_coex() uint8 {
+	return uint8(s.storage[58])
+}
+
+// SetBt_coex updates the Bt_coex field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetBt_coex(v uint8) {
+	s.storage[58] = uint8(v)
+}
+
+// Quality_score_delay returns the Quality_score_delay field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Quality_score_delay() uint8 {
+	return uint8(s.storage[59])
+}
+
+// SetQuality_score_delay updates the Quality_score_delay field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetQuality_score_delay(v uint8) {
+	s.storage[59] = uint8(v)
+}
+
+// Quality_score_loss returns the Quality_score_loss field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Quality_score_loss() uint8 {
+	return uint8(s.storage[60])
+}
+
+// SetQuality_score_loss updates the Quality_score_loss field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetQuality_score_loss(v uint8) {
+	s.storage[60] = uint8(v)
+}
+
+// Quality_score_channel returns the Quality_score_channel field from the record's packed storage.
+func (s *Ifnet_interface_advisory) Quality_score_channel() uint8 {
+	return uint8(s.storage[61])
+}
+
+// SetQuality_score_channel updates the Quality_score_channel field in the record's packed storage.
+func (s *Ifnet_interface_advisory) SetQuality_score_channel(v uint8) {
+	s.storage[61] = uint8(v)
 }
 
 // Ifnet_interface_advisory_capacity
@@ -4257,14 +7702,94 @@ type Ifnet_interface_advisory struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_interface_advisory_capacity
 type Ifnet_interface_advisory_capacity struct {
-	Rate_trend_suggestion    unsafe.Pointer
-	Timestamp                uint64
-	Max_bandwidth            uint64
-	Total_byte_count         uint64
-	Average_throughput       uint64
-	Flushable_queue_size     uint32
-	Non_flushable_queue_size uint32
-	Average_delay            uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [48]byte
+}
+
+// Rate_trend_suggestion returns the Rate_trend_suggestion field from the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) Rate_trend_suggestion() [4]byte {
+	return *(*[4]byte)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetRate_trend_suggestion updates the Rate_trend_suggestion field in the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) SetRate_trend_suggestion(v [4]byte) {
+	*(*[4]byte)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Timestamp returns the Timestamp field from the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) Timestamp() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[4:12]))
+}
+
+// SetTimestamp updates the Timestamp field in the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) SetTimestamp(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
+}
+
+// Max_bandwidth returns the Max_bandwidth field from the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) Max_bandwidth() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[12:20]))
+}
+
+// SetMax_bandwidth updates the Max_bandwidth field in the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) SetMax_bandwidth(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
+}
+
+// Total_byte_count returns the Total_byte_count field from the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) Total_byte_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[20:28]))
+}
+
+// SetTotal_byte_count updates the Total_byte_count field in the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) SetTotal_byte_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[20:28], uint64(v))
+}
+
+// Average_throughput returns the Average_throughput field from the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) Average_throughput() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[28:36]))
+}
+
+// SetAverage_throughput updates the Average_throughput field in the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) SetAverage_throughput(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[28:36], uint64(v))
+}
+
+// Flushable_queue_size returns the Flushable_queue_size field from the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) Flushable_queue_size() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetFlushable_queue_size updates the Flushable_queue_size field in the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) SetFlushable_queue_size(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Non_flushable_queue_size returns the Non_flushable_queue_size field from the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) Non_flushable_queue_size() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[40:44]))
+}
+
+// SetNon_flushable_queue_size updates the Non_flushable_queue_size field in the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) SetNon_flushable_queue_size(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[40:44], uint32(v))
+}
+
+// Average_delay returns the Average_delay field from the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) Average_delay() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[44:48]))
+}
+
+// SetAverage_delay updates the Average_delay field in the record's packed storage.
+func (s *Ifnet_interface_advisory_capacity) SetAverage_delay(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[44:48], uint32(v))
 }
 
 // Ifnet_interface_advisory_cell_context
@@ -4272,18 +7797,134 @@ type Ifnet_interface_advisory_capacity struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_interface_advisory_cell_context
 type Ifnet_interface_advisory_cell_context struct {
-	Radio_access_technology         uint8
-	Reference_signal_level          int16
-	Signal_level                    int16
-	Signal_quality                  int8
-	Uplink_bler                     uint8
-	Downlink_bler                   uint8
-	Bandwidth_limitation_indication uint8
-	Cdrx_state                      uint8
-	Cdrx_cycle                      uint16
-	Estimated_outage_period         uint16
-	Outage_state                    uint8
-	__pad                           uint8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Radio_access_technology returns the Radio_access_technology field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Radio_access_technology() uint8 {
+	return uint8(s.storage[0])
+}
+
+// SetRadio_access_technology updates the Radio_access_technology field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetRadio_access_technology(v uint8) {
+	s.storage[0] = uint8(v)
+}
+
+// Reference_signal_level returns the Reference_signal_level field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Reference_signal_level() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[1:3]))
+}
+
+// SetReference_signal_level updates the Reference_signal_level field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetReference_signal_level(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[1:3], uint16(v))
+}
+
+// Signal_level returns the Signal_level field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Signal_level() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[3:5]))
+}
+
+// SetSignal_level updates the Signal_level field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetSignal_level(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[3:5], uint16(v))
+}
+
+// Signal_quality returns the Signal_quality field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Signal_quality() int8 {
+	return int8(s.storage[5])
+}
+
+// SetSignal_quality updates the Signal_quality field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetSignal_quality(v int8) {
+	s.storage[5] = uint8(v)
+}
+
+// Uplink_bler returns the Uplink_bler field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Uplink_bler() uint8 {
+	return uint8(s.storage[6])
+}
+
+// SetUplink_bler updates the Uplink_bler field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetUplink_bler(v uint8) {
+	s.storage[6] = uint8(v)
+}
+
+// Downlink_bler returns the Downlink_bler field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Downlink_bler() uint8 {
+	return uint8(s.storage[7])
+}
+
+// SetDownlink_bler updates the Downlink_bler field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetDownlink_bler(v uint8) {
+	s.storage[7] = uint8(v)
+}
+
+// Bandwidth_limitation_indication returns the Bandwidth_limitation_indication field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Bandwidth_limitation_indication() uint8 {
+	return uint8(s.storage[8])
+}
+
+// SetBandwidth_limitation_indication updates the Bandwidth_limitation_indication field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetBandwidth_limitation_indication(v uint8) {
+	s.storage[8] = uint8(v)
+}
+
+// Cdrx_state returns the Cdrx_state field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Cdrx_state() uint8 {
+	return uint8(s.storage[9])
+}
+
+// SetCdrx_state updates the Cdrx_state field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetCdrx_state(v uint8) {
+	s.storage[9] = uint8(v)
+}
+
+// Cdrx_cycle returns the Cdrx_cycle field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Cdrx_cycle() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[10:12]))
+}
+
+// SetCdrx_cycle updates the Cdrx_cycle field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetCdrx_cycle(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[10:12], uint16(v))
+}
+
+// Estimated_outage_period returns the Estimated_outage_period field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Estimated_outage_period() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[12:14]))
+}
+
+// SetEstimated_outage_period updates the Estimated_outage_period field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetEstimated_outage_period(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[12:14], uint16(v))
+}
+
+// Outage_state returns the Outage_state field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Outage_state() uint8 {
+	return uint8(s.storage[14])
+}
+
+// SetOutage_state updates the Outage_state field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) SetOutage_state(v uint8) {
+	s.storage[14] = uint8(v)
+}
+
+// __pad returns the __pad field from the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) __pad() uint8 {
+	return uint8(s.storage[15])
+}
+
+// Set__pad updates the __pad field in the record's packed storage.
+func (s *Ifnet_interface_advisory_cell_context) Set__pad(v uint8) {
+	s.storage[15] = uint8(v)
 }
 
 // Ifnet_interface_advisory_header
@@ -4302,17 +7943,124 @@ type Ifnet_interface_advisory_header struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_interface_advisory_wifi_context
 type Ifnet_interface_advisory_wifi_context struct {
-	Frequency_band                IfInterfaceAdvisoryFreqBand
-	Intermittent_state            uint8
-	Estimated_intermittent_period uint16
-	Single_outage_period          uint16
-	Bt_coex                       uint8
-	Quality_score_delay           uint8
-	Quality_score_loss            uint8
-	Quality_score_channel         uint8
-	Radio_coex                    uint8
-	Wlan_duty_cycle               uint16
-	Wifi_observed_tx_bitrate      [6]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [37]byte
+}
+
+// Frequency_band returns the Frequency_band field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Frequency_band() IfInterfaceAdvisoryFreqBand {
+	return *(*IfInterfaceAdvisoryFreqBand)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetFrequency_band updates the Frequency_band field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetFrequency_band(v IfInterfaceAdvisoryFreqBand) {
+	*(*IfInterfaceAdvisoryFreqBand)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Intermittent_state returns the Intermittent_state field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Intermittent_state() uint8 {
+	return uint8(s.storage[1])
+}
+
+// SetIntermittent_state updates the Intermittent_state field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetIntermittent_state(v uint8) {
+	s.storage[1] = uint8(v)
+}
+
+// Estimated_intermittent_period returns the Estimated_intermittent_period field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Estimated_intermittent_period() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetEstimated_intermittent_period updates the Estimated_intermittent_period field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetEstimated_intermittent_period(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Single_outage_period returns the Single_outage_period field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Single_outage_period() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[4:6]))
+}
+
+// SetSingle_outage_period updates the Single_outage_period field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetSingle_outage_period(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[4:6], uint16(v))
+}
+
+// Bt_coex returns the Bt_coex field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Bt_coex() uint8 {
+	return uint8(s.storage[6])
+}
+
+// SetBt_coex updates the Bt_coex field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetBt_coex(v uint8) {
+	s.storage[6] = uint8(v)
+}
+
+// Quality_score_delay returns the Quality_score_delay field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Quality_score_delay() uint8 {
+	return uint8(s.storage[7])
+}
+
+// SetQuality_score_delay updates the Quality_score_delay field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetQuality_score_delay(v uint8) {
+	s.storage[7] = uint8(v)
+}
+
+// Quality_score_loss returns the Quality_score_loss field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Quality_score_loss() uint8 {
+	return uint8(s.storage[8])
+}
+
+// SetQuality_score_loss updates the Quality_score_loss field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetQuality_score_loss(v uint8) {
+	s.storage[8] = uint8(v)
+}
+
+// Quality_score_channel returns the Quality_score_channel field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Quality_score_channel() uint8 {
+	return uint8(s.storage[9])
+}
+
+// SetQuality_score_channel updates the Quality_score_channel field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetQuality_score_channel(v uint8) {
+	s.storage[9] = uint8(v)
+}
+
+// Radio_coex returns the Radio_coex field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Radio_coex() uint8 {
+	return uint8(s.storage[10])
+}
+
+// SetRadio_coex updates the Radio_coex field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetRadio_coex(v uint8) {
+	s.storage[10] = uint8(v)
+}
+
+// Wlan_duty_cycle returns the Wlan_duty_cycle field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Wlan_duty_cycle() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[11:13]))
+}
+
+// SetWlan_duty_cycle updates the Wlan_duty_cycle field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetWlan_duty_cycle(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[11:13], uint16(v))
+}
+
+// Wifi_observed_tx_bitrate returns the Wifi_observed_tx_bitrate field from the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) Wifi_observed_tx_bitrate() [6]uint32 {
+	return *(*[6]uint32)(unsafe.Pointer(&s.storage[13]))
+}
+
+// SetWifi_observed_tx_bitrate updates the Wifi_observed_tx_bitrate field in the record's packed storage.
+func (s *Ifnet_interface_advisory_wifi_context) SetWifi_observed_tx_bitrate(v [6]uint32) {
+	*(*[6]uint32)(unsafe.Pointer(&s.storage[13])) = v
 }
 
 // Ifnet_ip_addr
@@ -4320,7 +8068,24 @@ type Ifnet_interface_advisory_wifi_context struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_ip_addr
 type Ifnet_ip_addr struct {
-	Addr8 [16]uint8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Addr8 returns the Addr8 field from the record's packed storage.
+func (s *Ifnet_ip_addr) Addr8() [16]uint8 {
+	return *(*[16]uint8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetAddr8 updates the Addr8 field in the record's packed storage.
+func (s *Ifnet_ip_addr) SetAddr8(v [16]uint8) {
+	*(*[16]uint8)(unsafe.Pointer(&s.storage[0])) = v
 }
 
 // Ifnet_stat_increment_param
@@ -4518,10 +8283,54 @@ func (s *Ifnet_stats_per_flow) Set_reserved_6(v uint16) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_traffic_descriptor_common
 type Ifnet_traffic_descriptor_common struct {
-	Itd_type  uint8
-	_reserved uint8
-	Itd_len   uint16
-	Itd_flags uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Itd_type returns the Itd_type field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_common) Itd_type() uint8 {
+	return uint8(s.storage[0])
+}
+
+// SetItd_type updates the Itd_type field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_common) SetItd_type(v uint8) {
+	s.storage[0] = uint8(v)
+}
+
+// _reserved returns the _reserved field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_common) _reserved() uint8 {
+	return uint8(s.storage[1])
+}
+
+// Set_reserved updates the _reserved field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_common) Set_reserved(v uint8) {
+	s.storage[1] = uint8(v)
+}
+
+// Itd_len returns the Itd_len field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_common) Itd_len() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetItd_len updates the Itd_len field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_common) SetItd_len(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Itd_flags returns the Itd_flags field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_common) Itd_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetItd_flags updates the Itd_flags field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_common) SetItd_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
 }
 
 // Ifnet_traffic_descriptor_inet
@@ -4529,15 +8338,104 @@ type Ifnet_traffic_descriptor_common struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_traffic_descriptor_inet
 type Ifnet_traffic_descriptor_inet struct {
-	Inet_common Ifnet_traffic_descriptor_common
-	Inet_mask   uint8
-	Inet_ipver  uint8
-	Inet_proto  uint8
-	_reserved   uint8
-	Inet_laddr  Ifnet_ip_addr
-	Inet_raddr  Ifnet_ip_addr
-	Inet_lport  uint16
-	Inet_rport  uint16
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [48]byte
+}
+
+// Inet_common returns the Inet_common field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) Inet_common() Ifnet_traffic_descriptor_common {
+	return *(*Ifnet_traffic_descriptor_common)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetInet_common updates the Inet_common field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) SetInet_common(v Ifnet_traffic_descriptor_common) {
+	*(*Ifnet_traffic_descriptor_common)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Inet_mask returns the Inet_mask field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) Inet_mask() uint8 {
+	return uint8(s.storage[8])
+}
+
+// SetInet_mask updates the Inet_mask field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) SetInet_mask(v uint8) {
+	s.storage[8] = uint8(v)
+}
+
+// Inet_ipver returns the Inet_ipver field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) Inet_ipver() uint8 {
+	return uint8(s.storage[9])
+}
+
+// SetInet_ipver updates the Inet_ipver field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) SetInet_ipver(v uint8) {
+	s.storage[9] = uint8(v)
+}
+
+// Inet_proto returns the Inet_proto field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) Inet_proto() uint8 {
+	return uint8(s.storage[10])
+}
+
+// SetInet_proto updates the Inet_proto field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) SetInet_proto(v uint8) {
+	s.storage[10] = uint8(v)
+}
+
+// _reserved returns the _reserved field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) _reserved() uint8 {
+	return uint8(s.storage[11])
+}
+
+// Set_reserved updates the _reserved field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) Set_reserved(v uint8) {
+	s.storage[11] = uint8(v)
+}
+
+// Inet_laddr returns the Inet_laddr field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) Inet_laddr() Ifnet_ip_addr {
+	return *(*Ifnet_ip_addr)(unsafe.Pointer(&s.storage[12]))
+}
+
+// SetInet_laddr updates the Inet_laddr field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) SetInet_laddr(v Ifnet_ip_addr) {
+	*(*Ifnet_ip_addr)(unsafe.Pointer(&s.storage[12])) = v
+}
+
+// Inet_raddr returns the Inet_raddr field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) Inet_raddr() Ifnet_ip_addr {
+	return *(*Ifnet_ip_addr)(unsafe.Pointer(&s.storage[28]))
+}
+
+// SetInet_raddr updates the Inet_raddr field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) SetInet_raddr(v Ifnet_ip_addr) {
+	*(*Ifnet_ip_addr)(unsafe.Pointer(&s.storage[28])) = v
+}
+
+// Inet_lport returns the Inet_lport field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) Inet_lport() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[44:46]))
+}
+
+// SetInet_lport updates the Inet_lport field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) SetInet_lport(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[44:46], uint16(v))
+}
+
+// Inet_rport returns the Inet_rport field from the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) Inet_rport() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[46:48]))
+}
+
+// SetInet_rport updates the Inet_rport field in the record's packed storage.
+func (s *Ifnet_traffic_descriptor_inet) SetInet_rport(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[46:48], uint16(v))
 }
 
 // Ifnet_traffic_rule_action
@@ -4545,9 +8443,44 @@ type Ifnet_traffic_descriptor_inet struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_traffic_rule_action
 type Ifnet_traffic_rule_action struct {
-	Ra_type   uint8
-	_reserved uint8
-	Ra_len    uint16
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [4]byte
+}
+
+// Ra_type returns the Ra_type field from the record's packed storage.
+func (s *Ifnet_traffic_rule_action) Ra_type() uint8 {
+	return uint8(s.storage[0])
+}
+
+// SetRa_type updates the Ra_type field in the record's packed storage.
+func (s *Ifnet_traffic_rule_action) SetRa_type(v uint8) {
+	s.storage[0] = uint8(v)
+}
+
+// _reserved returns the _reserved field from the record's packed storage.
+func (s *Ifnet_traffic_rule_action) _reserved() uint8 {
+	return uint8(s.storage[1])
+}
+
+// Set_reserved updates the _reserved field in the record's packed storage.
+func (s *Ifnet_traffic_rule_action) Set_reserved(v uint8) {
+	s.storage[1] = uint8(v)
+}
+
+// Ra_len returns the Ra_len field from the record's packed storage.
+func (s *Ifnet_traffic_rule_action) Ra_len() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetRa_len updates the Ra_len field in the record's packed storage.
+func (s *Ifnet_traffic_rule_action) SetRa_len(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
 }
 
 // Ifnet_traffic_rule_action_steer
@@ -4555,8 +8488,34 @@ type Ifnet_traffic_rule_action struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifnet_traffic_rule_action_steer
 type Ifnet_traffic_rule_action_steer struct {
-	Ras_common  Ifnet_traffic_rule_action
-	Ras_qset_id uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [12]byte
+}
+
+// Ras_common returns the Ras_common field from the record's packed storage.
+func (s *Ifnet_traffic_rule_action_steer) Ras_common() Ifnet_traffic_rule_action {
+	return *(*Ifnet_traffic_rule_action)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetRas_common updates the Ras_common field in the record's packed storage.
+func (s *Ifnet_traffic_rule_action_steer) SetRas_common(v Ifnet_traffic_rule_action) {
+	*(*Ifnet_traffic_rule_action)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ras_qset_id returns the Ras_qset_id field from the record's packed storage.
+func (s *Ifnet_traffic_rule_action_steer) Ras_qset_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[4:12]))
+}
+
+// SetRas_qset_id updates the Ras_qset_id field in the record's packed storage.
+func (s *Ifnet_traffic_rule_action_steer) SetRas_qset_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
 }
 
 // Ifqueue
@@ -4576,8 +8535,39 @@ type Ifqueue struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ifreq
 type Ifreq struct {
-	Ifr_name [16]int8
-	Ifr_ifru [2]uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint64
+	storage [32]byte
+}
+
+// Ifr_name returns the Ifr_name field from the record's packed storage.
+func (s *Ifreq) Ifr_name() [16]int8 {
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIfr_name updates the Ifr_name field in the record's packed storage.
+func (s *Ifreq) SetIfr_name(v [16]int8) {
+	*(*[16]int8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ifr_ifru returns the Ifr_ifru field from the record's packed storage.
+func (s *Ifreq) Ifr_ifru() [2]uint64 {
+	return *(*[2]uint64)(unsafe.Pointer(&s.storage[16]))
+}
+
+// SetIfr_ifru updates the Ifr_ifru field in the record's packed storage.
+func (s *Ifreq) SetIfr_ifru(v [2]uint64) {
+	*(*[2]uint64)(unsafe.Pointer(&s.storage[16])) = v
 }
 
 // Ifs_iso_8802_3
@@ -4779,8 +8769,8 @@ type In6_addrlifetime struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/in6_addrpolicy
 type In6_addrpolicy struct {
-	Addr     [7]uint32
-	Addrmask [7]uint32
+	Addr     Sockaddr_in6
+	Addrmask Sockaddr_in6
 	Preced   int32
 	Label    int32
 	Use      U_quad_t
@@ -4792,12 +8782,12 @@ type In6_addrpolicy struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/in6_aliasreq
 type In6_aliasreq struct {
 	Ifra_name       [16]int8
-	Ifra_addr       [7]uint32
-	Ifra_broadaddr  [7]uint32
-	Ifra_prefixmask [7]uint32
+	Ifra_addr       Sockaddr_in6
+	Ifra_broadaddr  Sockaddr_in6
+	Ifra_prefixmask Sockaddr_in6
 	Ifra_flags      int32
 	Ifra_lifetime   In6_addrlifetime
-	Ifra_dstaddr    [7]uint32
+	Ifra_dstaddr    Sockaddr_in6
 }
 
 // In6_ifreq
@@ -4861,7 +8851,7 @@ type In6_prefixreq struct {
 	Ipr_vltime U_int32_t
 	Ipr_pltime U_int32_t
 	Ipr_flags  In6_prflags
-	Ipr_prefix [7]uint32
+	Ipr_prefix Sockaddr_in6
 }
 
 // In6_prflags
@@ -4926,8 +8916,8 @@ type In6_rrenumreq struct {
 	Irr_vltime      U_int32_t
 	Irr_pltime      U_int32_t
 	Irr_flags       In6_prflags
-	Irr_matchprefix [7]uint32
-	Irr_useprefix   [7]uint32
+	Irr_matchprefix Sockaddr_in6
+	Irr_useprefix   Sockaddr_in6
 }
 
 // Onlink returns the Onlink bitfield.
@@ -4986,9 +8976,9 @@ type In_addr_4in6 struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/in_aliasreq
 type In_aliasreq struct {
 	Ifra_name      [16]int8
-	Ifra_addr      [4]uint32
-	Ifra_broadaddr [4]uint32
-	Ifra_mask      [4]uint32
+	Ifra_addr      Sockaddr_in
+	Ifra_broadaddr Sockaddr_in
+	Ifra_mask      Sockaddr_in
 }
 
 // In_pktinfo
@@ -5016,47 +9006,429 @@ type Info_tuple struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/inpcb
 type Inpcb struct {
-	Inp_hash        [2]uint32
-	Reserved1       In_addr
-	Reserved2       In_addr
-	Inp_fport       U_short
-	Inp_lport       U_short
-	Inp_list        [2]uint32
-	Inp_ppcb        U_int32_t
-	Inp_pcbinfo     U_int32_t
-	Inp_socket      U_int32_t
-	Nat_owner       U_char
-	Nat_cookie      U_int32_t
-	Inp_portlist    [2]uint32
-	Inp_phd         U_int32_t
-	Inp_gencnt      Inp_gen_t
-	Inp_flags       int32
-	Inp_flow        U_int32_t
-	Inp_vflag       U_char
-	Inp_ip_ttl      U_char
-	Inp_ip_p        U_char
-	Inp_dependfaddr [4]uint32
-	Inp_dependladdr [4]uint32
-	Inp_dependroute [32]byte
-	Inp4_ip_tos     U_char
-	Inp4_options    U_int32_t
-	Inp4_moptions   U_int32_t
-	Inp6_options    U_int32_t
-	Inp6_hlim       U_int8_t
-	Unused_uint8_1  U_int8_t
-	Unused_uint16_1 Ushort
-	Inp6_outputopts U_int32_t
-	Inp6_moptions   U_int32_t
-	Inp6_icmp6filt  U_int32_t
-	Inp6_cksum      int32
-	Inp6_ifindex    U_short
-	Inp6_hops       int16
-	Hash_element    int32
-	Inp_saved_ppcb  U_int32_t
-	Inp_sp          U_int32_t
-	Reserved        [3]U_int32_t
-	Inp_depend4     unsafe.Pointer
-	Inp_depend6     unsafe.Pointer
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [208]byte
+}
+
+// Inp_hash returns the Inp_hash field from the record's packed storage.
+func (s *Inpcb) Inp_hash() [2]uint32 {
+	return *(*[2]uint32)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetInp_hash updates the Inp_hash field in the record's packed storage.
+func (s *Inpcb) SetInp_hash(v [2]uint32) {
+	*(*[2]uint32)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Reserved1 returns the Reserved1 field from the record's packed storage.
+func (s *Inpcb) Reserved1() In_addr {
+	return *(*In_addr)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetReserved1 updates the Reserved1 field in the record's packed storage.
+func (s *Inpcb) SetReserved1(v In_addr) {
+	*(*In_addr)(unsafe.Pointer(&s.storage[8])) = v
+}
+
+// Reserved2 returns the Reserved2 field from the record's packed storage.
+func (s *Inpcb) Reserved2() In_addr {
+	return *(*In_addr)(unsafe.Pointer(&s.storage[12]))
+}
+
+// SetReserved2 updates the Reserved2 field in the record's packed storage.
+func (s *Inpcb) SetReserved2(v In_addr) {
+	*(*In_addr)(unsafe.Pointer(&s.storage[12])) = v
+}
+
+// Inp_fport returns the Inp_fport field from the record's packed storage.
+func (s *Inpcb) Inp_fport() U_short {
+	return U_short(binary.NativeEndian.Uint16(s.storage[16:18]))
+}
+
+// SetInp_fport updates the Inp_fport field in the record's packed storage.
+func (s *Inpcb) SetInp_fport(v U_short) {
+	binary.NativeEndian.PutUint16(s.storage[16:18], uint16(v))
+}
+
+// Inp_lport returns the Inp_lport field from the record's packed storage.
+func (s *Inpcb) Inp_lport() U_short {
+	return U_short(binary.NativeEndian.Uint16(s.storage[18:20]))
+}
+
+// SetInp_lport updates the Inp_lport field in the record's packed storage.
+func (s *Inpcb) SetInp_lport(v U_short) {
+	binary.NativeEndian.PutUint16(s.storage[18:20], uint16(v))
+}
+
+// Inp_list returns the Inp_list field from the record's packed storage.
+func (s *Inpcb) Inp_list() [2]uint32 {
+	return *(*[2]uint32)(unsafe.Pointer(&s.storage[20]))
+}
+
+// SetInp_list updates the Inp_list field in the record's packed storage.
+func (s *Inpcb) SetInp_list(v [2]uint32) {
+	*(*[2]uint32)(unsafe.Pointer(&s.storage[20])) = v
+}
+
+// Inp_ppcb returns the Inp_ppcb field from the record's packed storage.
+func (s *Inpcb) Inp_ppcb() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetInp_ppcb updates the Inp_ppcb field in the record's packed storage.
+func (s *Inpcb) SetInp_ppcb(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Inp_pcbinfo returns the Inp_pcbinfo field from the record's packed storage.
+func (s *Inpcb) Inp_pcbinfo() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetInp_pcbinfo updates the Inp_pcbinfo field in the record's packed storage.
+func (s *Inpcb) SetInp_pcbinfo(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Inp_socket returns the Inp_socket field from the record's packed storage.
+func (s *Inpcb) Inp_socket() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetInp_socket updates the Inp_socket field in the record's packed storage.
+func (s *Inpcb) SetInp_socket(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Nat_owner returns the Nat_owner field from the record's packed storage.
+func (s *Inpcb) Nat_owner() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[40]))
+}
+
+// SetNat_owner updates the Nat_owner field in the record's packed storage.
+func (s *Inpcb) SetNat_owner(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[40])) = v
+}
+
+// Nat_cookie returns the Nat_cookie field from the record's packed storage.
+func (s *Inpcb) Nat_cookie() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[44:48]))
+}
+
+// SetNat_cookie updates the Nat_cookie field in the record's packed storage.
+func (s *Inpcb) SetNat_cookie(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[44:48], uint32(v))
+}
+
+// Inp_portlist returns the Inp_portlist field from the record's packed storage.
+func (s *Inpcb) Inp_portlist() [2]uint32 {
+	return *(*[2]uint32)(unsafe.Pointer(&s.storage[48]))
+}
+
+// SetInp_portlist updates the Inp_portlist field in the record's packed storage.
+func (s *Inpcb) SetInp_portlist(v [2]uint32) {
+	*(*[2]uint32)(unsafe.Pointer(&s.storage[48])) = v
+}
+
+// Inp_phd returns the Inp_phd field from the record's packed storage.
+func (s *Inpcb) Inp_phd() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetInp_phd updates the Inp_phd field in the record's packed storage.
+func (s *Inpcb) SetInp_phd(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Inp_gencnt returns the Inp_gencnt field from the record's packed storage.
+func (s *Inpcb) Inp_gencnt() Inp_gen_t {
+	return Inp_gen_t(binary.NativeEndian.Uint64(s.storage[60:68]))
+}
+
+// SetInp_gencnt updates the Inp_gencnt field in the record's packed storage.
+func (s *Inpcb) SetInp_gencnt(v Inp_gen_t) {
+	binary.NativeEndian.PutUint64(s.storage[60:68], uint64(v))
+}
+
+// Inp_flags returns the Inp_flags field from the record's packed storage.
+func (s *Inpcb) Inp_flags() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[68:72]))
+}
+
+// SetInp_flags updates the Inp_flags field in the record's packed storage.
+func (s *Inpcb) SetInp_flags(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[68:72], uint32(v))
+}
+
+// Inp_flow returns the Inp_flow field from the record's packed storage.
+func (s *Inpcb) Inp_flow() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[72:76]))
+}
+
+// SetInp_flow updates the Inp_flow field in the record's packed storage.
+func (s *Inpcb) SetInp_flow(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[72:76], uint32(v))
+}
+
+// Inp_vflag returns the Inp_vflag field from the record's packed storage.
+func (s *Inpcb) Inp_vflag() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[76]))
+}
+
+// SetInp_vflag updates the Inp_vflag field in the record's packed storage.
+func (s *Inpcb) SetInp_vflag(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[76])) = v
+}
+
+// Inp_ip_ttl returns the Inp_ip_ttl field from the record's packed storage.
+func (s *Inpcb) Inp_ip_ttl() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[77]))
+}
+
+// SetInp_ip_ttl updates the Inp_ip_ttl field in the record's packed storage.
+func (s *Inpcb) SetInp_ip_ttl(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[77])) = v
+}
+
+// Inp_ip_p returns the Inp_ip_p field from the record's packed storage.
+func (s *Inpcb) Inp_ip_p() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[78]))
+}
+
+// SetInp_ip_p updates the Inp_ip_p field in the record's packed storage.
+func (s *Inpcb) SetInp_ip_p(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[78])) = v
+}
+
+// Inp_dependfaddr returns the Inp_dependfaddr field from the record's packed storage.
+func (s *Inpcb) Inp_dependfaddr() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[80]))
+}
+
+// SetInp_dependfaddr updates the Inp_dependfaddr field in the record's packed storage.
+func (s *Inpcb) SetInp_dependfaddr(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[80])) = v
+}
+
+// Inp_dependladdr returns the Inp_dependladdr field from the record's packed storage.
+func (s *Inpcb) Inp_dependladdr() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[96]))
+}
+
+// SetInp_dependladdr updates the Inp_dependladdr field in the record's packed storage.
+func (s *Inpcb) SetInp_dependladdr(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[96])) = v
+}
+
+// Inp_dependroute returns the Inp_dependroute field from the record's packed storage.
+func (s *Inpcb) Inp_dependroute() [32]byte {
+	return *(*[32]byte)(unsafe.Pointer(&s.storage[112]))
+}
+
+// SetInp_dependroute updates the Inp_dependroute field in the record's packed storage.
+func (s *Inpcb) SetInp_dependroute(v [32]byte) {
+	*(*[32]byte)(unsafe.Pointer(&s.storage[112])) = v
+}
+
+// Inp4_ip_tos returns the Inp4_ip_tos field from the record's packed storage.
+func (s *Inpcb) Inp4_ip_tos() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[144]))
+}
+
+// SetInp4_ip_tos updates the Inp4_ip_tos field in the record's packed storage.
+func (s *Inpcb) SetInp4_ip_tos(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[144])) = v
+}
+
+// Inp4_options returns the Inp4_options field from the record's packed storage.
+func (s *Inpcb) Inp4_options() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[148:152]))
+}
+
+// SetInp4_options updates the Inp4_options field in the record's packed storage.
+func (s *Inpcb) SetInp4_options(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[148:152], uint32(v))
+}
+
+// Inp4_moptions returns the Inp4_moptions field from the record's packed storage.
+func (s *Inpcb) Inp4_moptions() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[152:156]))
+}
+
+// SetInp4_moptions updates the Inp4_moptions field in the record's packed storage.
+func (s *Inpcb) SetInp4_moptions(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[152:156], uint32(v))
+}
+
+// Inp6_options returns the Inp6_options field from the record's packed storage.
+func (s *Inpcb) Inp6_options() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[156:160]))
+}
+
+// SetInp6_options updates the Inp6_options field in the record's packed storage.
+func (s *Inpcb) SetInp6_options(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[156:160], uint32(v))
+}
+
+// Inp6_hlim returns the Inp6_hlim field from the record's packed storage.
+func (s *Inpcb) Inp6_hlim() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[160]))
+}
+
+// SetInp6_hlim updates the Inp6_hlim field in the record's packed storage.
+func (s *Inpcb) SetInp6_hlim(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[160])) = v
+}
+
+// Unused_uint8_1 returns the Unused_uint8_1 field from the record's packed storage.
+func (s *Inpcb) Unused_uint8_1() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[161]))
+}
+
+// SetUnused_uint8_1 updates the Unused_uint8_1 field in the record's packed storage.
+func (s *Inpcb) SetUnused_uint8_1(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[161])) = v
+}
+
+// Unused_uint16_1 returns the Unused_uint16_1 field from the record's packed storage.
+func (s *Inpcb) Unused_uint16_1() Ushort {
+	return Ushort(binary.NativeEndian.Uint16(s.storage[162:164]))
+}
+
+// SetUnused_uint16_1 updates the Unused_uint16_1 field in the record's packed storage.
+func (s *Inpcb) SetUnused_uint16_1(v Ushort) {
+	binary.NativeEndian.PutUint16(s.storage[162:164], uint16(v))
+}
+
+// Inp6_outputopts returns the Inp6_outputopts field from the record's packed storage.
+func (s *Inpcb) Inp6_outputopts() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[164:168]))
+}
+
+// SetInp6_outputopts updates the Inp6_outputopts field in the record's packed storage.
+func (s *Inpcb) SetInp6_outputopts(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[164:168], uint32(v))
+}
+
+// Inp6_moptions returns the Inp6_moptions field from the record's packed storage.
+func (s *Inpcb) Inp6_moptions() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[168:172]))
+}
+
+// SetInp6_moptions updates the Inp6_moptions field in the record's packed storage.
+func (s *Inpcb) SetInp6_moptions(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[168:172], uint32(v))
+}
+
+// Inp6_icmp6filt returns the Inp6_icmp6filt field from the record's packed storage.
+func (s *Inpcb) Inp6_icmp6filt() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[172:176]))
+}
+
+// SetInp6_icmp6filt updates the Inp6_icmp6filt field in the record's packed storage.
+func (s *Inpcb) SetInp6_icmp6filt(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[172:176], uint32(v))
+}
+
+// Inp6_cksum returns the Inp6_cksum field from the record's packed storage.
+func (s *Inpcb) Inp6_cksum() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[176:180]))
+}
+
+// SetInp6_cksum updates the Inp6_cksum field in the record's packed storage.
+func (s *Inpcb) SetInp6_cksum(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[176:180], uint32(v))
+}
+
+// Inp6_ifindex returns the Inp6_ifindex field from the record's packed storage.
+func (s *Inpcb) Inp6_ifindex() U_short {
+	return U_short(binary.NativeEndian.Uint16(s.storage[180:182]))
+}
+
+// SetInp6_ifindex updates the Inp6_ifindex field in the record's packed storage.
+func (s *Inpcb) SetInp6_ifindex(v U_short) {
+	binary.NativeEndian.PutUint16(s.storage[180:182], uint16(v))
+}
+
+// Inp6_hops returns the Inp6_hops field from the record's packed storage.
+func (s *Inpcb) Inp6_hops() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[182:184]))
+}
+
+// SetInp6_hops updates the Inp6_hops field in the record's packed storage.
+func (s *Inpcb) SetInp6_hops(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[182:184], uint16(v))
+}
+
+// Hash_element returns the Hash_element field from the record's packed storage.
+func (s *Inpcb) Hash_element() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[184:188]))
+}
+
+// SetHash_element updates the Hash_element field in the record's packed storage.
+func (s *Inpcb) SetHash_element(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[184:188], uint32(v))
+}
+
+// Inp_saved_ppcb returns the Inp_saved_ppcb field from the record's packed storage.
+func (s *Inpcb) Inp_saved_ppcb() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[188:192]))
+}
+
+// SetInp_saved_ppcb updates the Inp_saved_ppcb field in the record's packed storage.
+func (s *Inpcb) SetInp_saved_ppcb(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[188:192], uint32(v))
+}
+
+// Inp_sp returns the Inp_sp field from the record's packed storage.
+func (s *Inpcb) Inp_sp() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[192:196]))
+}
+
+// SetInp_sp updates the Inp_sp field in the record's packed storage.
+func (s *Inpcb) SetInp_sp(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[192:196], uint32(v))
+}
+
+// Reserved returns the Reserved field from the record's packed storage.
+func (s *Inpcb) Reserved() [3]U_int32_t {
+	return *(*[3]U_int32_t)(unsafe.Pointer(&s.storage[196]))
+}
+
+// SetReserved updates the Reserved field in the record's packed storage.
+func (s *Inpcb) SetReserved(v [3]U_int32_t) {
+	*(*[3]U_int32_t)(unsafe.Pointer(&s.storage[196])) = v
+}
+
+// Inp_depend4 returns the Inp_depend4 field from the record's packed storage.
+func (s *Inpcb) Inp_depend4() [4]byte {
+	return *(*[4]byte)(unsafe.Pointer(&s.storage[144]))
+}
+
+// SetInp_depend4 updates the Inp_depend4 field in the record's packed storage.
+func (s *Inpcb) SetInp_depend4(v [4]byte) {
+	*(*[4]byte)(unsafe.Pointer(&s.storage[144])) = v
+}
+
+// Inp_depend6 returns the Inp_depend6 field from the record's packed storage.
+func (s *Inpcb) Inp_depend6() [4]byte {
+	return *(*[4]byte)(unsafe.Pointer(&s.storage[156]))
+}
+
+// SetInp_depend6 updates the Inp_depend6 field in the record's packed storage.
+func (s *Inpcb) SetInp_depend6(v [4]byte) {
+	*(*[4]byte)(unsafe.Pointer(&s.storage[156])) = v
 }
 
 // Inpcb64_list_entry
@@ -5064,8 +9436,39 @@ type Inpcb struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/inpcb64_list_entry
 type Inpcb64_list_entry struct {
-	Le_next U_int64_t
-	Le_prev U_int64_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [16]byte
+}
+
+// Le_next returns the Le_next field from the record's packed storage.
+func (s *Inpcb64_list_entry) Le_next() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetLe_next updates the Le_next field in the record's packed storage.
+func (s *Inpcb64_list_entry) SetLe_next(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Le_prev returns the Le_prev field from the record's packed storage.
+func (s *Inpcb64_list_entry) Le_prev() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetLe_prev updates the Le_prev field in the record's packed storage.
+func (s *Inpcb64_list_entry) SetLe_prev(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
 // Instrs_cycles_snapshot
@@ -5073,8 +9476,34 @@ type Inpcb64_list_entry struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/instrs_cycles_snapshot
 type Instrs_cycles_snapshot struct {
-	Ics_instructions uint64
-	Ics_cycles       uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Ics_instructions returns the Ics_instructions field from the record's packed storage.
+func (s *Instrs_cycles_snapshot) Ics_instructions() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetIcs_instructions updates the Ics_instructions field in the record's packed storage.
+func (s *Instrs_cycles_snapshot) SetIcs_instructions(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Ics_cycles returns the Ics_cycles field from the record's packed storage.
+func (s *Instrs_cycles_snapshot) Ics_cycles() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetIcs_cycles updates the Ics_cycles field in the record's packed storage.
+func (s *Instrs_cycles_snapshot) SetIcs_cycles(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
 // Instrs_cycles_snapshot_v2
@@ -5082,10 +9511,54 @@ type Instrs_cycles_snapshot struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/instrs_cycles_snapshot_v2
 type Instrs_cycles_snapshot_v2 struct {
-	Ics_instructions   uint64
-	Ics_cycles         uint64
-	Ics_p_instructions uint64
-	Ics_p_cycles       uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [32]byte
+}
+
+// Ics_instructions returns the Ics_instructions field from the record's packed storage.
+func (s *Instrs_cycles_snapshot_v2) Ics_instructions() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetIcs_instructions updates the Ics_instructions field in the record's packed storage.
+func (s *Instrs_cycles_snapshot_v2) SetIcs_instructions(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Ics_cycles returns the Ics_cycles field from the record's packed storage.
+func (s *Instrs_cycles_snapshot_v2) Ics_cycles() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetIcs_cycles updates the Ics_cycles field in the record's packed storage.
+func (s *Instrs_cycles_snapshot_v2) SetIcs_cycles(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Ics_p_instructions returns the Ics_p_instructions field from the record's packed storage.
+func (s *Instrs_cycles_snapshot_v2) Ics_p_instructions() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetIcs_p_instructions updates the Ics_p_instructions field in the record's packed storage.
+func (s *Instrs_cycles_snapshot_v2) SetIcs_p_instructions(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Ics_p_cycles returns the Ics_p_cycles field from the record's packed storage.
+func (s *Instrs_cycles_snapshot_v2) Ics_p_cycles() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetIcs_p_cycles updates the Ics_p_cycles field in the record's packed storage.
+func (s *Instrs_cycles_snapshot_v2) SetIcs_p_cycles(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
 // Internal_state
@@ -5110,20 +9583,154 @@ type Io_stat_entry struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/io_stats_snapshot
 type Io_stats_snapshot struct {
-	Ss_disk_reads_count  uint64
-	Ss_disk_reads_size   uint64
-	Ss_disk_writes_count uint64
-	Ss_disk_writes_size  uint64
-	Ss_io_priority_count [4]uint64
-	Ss_io_priority_size  [4]uint64
-	Ss_paging_count      uint64
-	Ss_paging_size       uint64
-	Ss_non_paging_count  uint64
-	Ss_non_paging_size   uint64
-	Ss_data_count        uint64
-	Ss_data_size         uint64
-	Ss_metadata_count    uint64
-	Ss_metadata_size     uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [160]byte
+}
+
+// Ss_disk_reads_count returns the Ss_disk_reads_count field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_disk_reads_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetSs_disk_reads_count updates the Ss_disk_reads_count field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_disk_reads_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Ss_disk_reads_size returns the Ss_disk_reads_size field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_disk_reads_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetSs_disk_reads_size updates the Ss_disk_reads_size field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_disk_reads_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Ss_disk_writes_count returns the Ss_disk_writes_count field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_disk_writes_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetSs_disk_writes_count updates the Ss_disk_writes_count field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_disk_writes_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Ss_disk_writes_size returns the Ss_disk_writes_size field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_disk_writes_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetSs_disk_writes_size updates the Ss_disk_writes_size field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_disk_writes_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Ss_io_priority_count returns the Ss_io_priority_count field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_io_priority_count() [4]uint64 {
+	return *(*[4]uint64)(unsafe.Pointer(&s.storage[32]))
+}
+
+// SetSs_io_priority_count updates the Ss_io_priority_count field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_io_priority_count(v [4]uint64) {
+	*(*[4]uint64)(unsafe.Pointer(&s.storage[32])) = v
+}
+
+// Ss_io_priority_size returns the Ss_io_priority_size field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_io_priority_size() [4]uint64 {
+	return *(*[4]uint64)(unsafe.Pointer(&s.storage[64]))
+}
+
+// SetSs_io_priority_size updates the Ss_io_priority_size field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_io_priority_size(v [4]uint64) {
+	*(*[4]uint64)(unsafe.Pointer(&s.storage[64])) = v
+}
+
+// Ss_paging_count returns the Ss_paging_count field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_paging_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[96:104]))
+}
+
+// SetSs_paging_count updates the Ss_paging_count field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_paging_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[96:104], uint64(v))
+}
+
+// Ss_paging_size returns the Ss_paging_size field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_paging_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[104:112]))
+}
+
+// SetSs_paging_size updates the Ss_paging_size field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_paging_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[104:112], uint64(v))
+}
+
+// Ss_non_paging_count returns the Ss_non_paging_count field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_non_paging_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[112:120]))
+}
+
+// SetSs_non_paging_count updates the Ss_non_paging_count field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_non_paging_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[112:120], uint64(v))
+}
+
+// Ss_non_paging_size returns the Ss_non_paging_size field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_non_paging_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[120:128]))
+}
+
+// SetSs_non_paging_size updates the Ss_non_paging_size field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_non_paging_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[120:128], uint64(v))
+}
+
+// Ss_data_count returns the Ss_data_count field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_data_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[128:136]))
+}
+
+// SetSs_data_count updates the Ss_data_count field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_data_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[128:136], uint64(v))
+}
+
+// Ss_data_size returns the Ss_data_size field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_data_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[136:144]))
+}
+
+// SetSs_data_size updates the Ss_data_size field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_data_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[136:144], uint64(v))
+}
+
+// Ss_metadata_count returns the Ss_metadata_count field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_metadata_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[144:152]))
+}
+
+// SetSs_metadata_count updates the Ss_metadata_count field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_metadata_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[144:152], uint64(v))
+}
+
+// Ss_metadata_size returns the Ss_metadata_size field from the record's packed storage.
+func (s *Io_stats_snapshot) Ss_metadata_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[152:160]))
+}
+
+// SetSs_metadata_size updates the Ss_metadata_size field in the record's packed storage.
+func (s *Io_stats_snapshot) SetSs_metadata_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[152:160], uint64(v))
 }
 
 // Iocompressionstats_notification_subsystem
@@ -5219,10 +9826,54 @@ type Ip6_ext struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ip6_frag
 type Ip6_frag struct {
-	Ip6f_nxt      U_int8_t
-	Ip6f_reserved U_int8_t
-	Ip6f_offlg    U_int16_t
-	Ip6f_ident    U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Ip6f_nxt returns the Ip6f_nxt field from the record's packed storage.
+func (s *Ip6_frag) Ip6f_nxt() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIp6f_nxt updates the Ip6f_nxt field in the record's packed storage.
+func (s *Ip6_frag) SetIp6f_nxt(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ip6f_reserved returns the Ip6f_reserved field from the record's packed storage.
+func (s *Ip6_frag) Ip6f_reserved() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetIp6f_reserved updates the Ip6f_reserved field in the record's packed storage.
+func (s *Ip6_frag) SetIp6f_reserved(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Ip6f_offlg returns the Ip6f_offlg field from the record's packed storage.
+func (s *Ip6_frag) Ip6f_offlg() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetIp6f_offlg updates the Ip6f_offlg field in the record's packed storage.
+func (s *Ip6_frag) SetIp6f_offlg(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Ip6f_ident returns the Ip6f_ident field from the record's packed storage.
+func (s *Ip6_frag) Ip6f_ident() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetIp6f_ident updates the Ip6f_ident field in the record's packed storage.
+func (s *Ip6_frag) SetIp6f_ident(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
 }
 
 // Ip6_hbh
@@ -5239,9 +9890,44 @@ type Ip6_hbh struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ip6_hdr
 type Ip6_hdr struct {
-	Ip6_ctlun [8]byte
-	Ip6_src   [4]uint32
-	Ip6_dst   [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [40]byte
+}
+
+// Ip6_ctlun returns the Ip6_ctlun field from the record's packed storage.
+func (s *Ip6_hdr) Ip6_ctlun() [8]byte {
+	return *(*[8]byte)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIp6_ctlun updates the Ip6_ctlun field in the record's packed storage.
+func (s *Ip6_hdr) SetIp6_ctlun(v [8]byte) {
+	*(*[8]byte)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ip6_src returns the Ip6_src field from the record's packed storage.
+func (s *Ip6_hdr) Ip6_src() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetIp6_src updates the Ip6_src field in the record's packed storage.
+func (s *Ip6_hdr) SetIp6_src(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[8])) = v
+}
+
+// Ip6_dst returns the Ip6_dst field from the record's packed storage.
+func (s *Ip6_hdr) Ip6_dst() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[24]))
+}
+
+// SetIp6_dst updates the Ip6_dst field in the record's packed storage.
+func (s *Ip6_hdr) SetIp6_dst(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[24])) = v
 }
 
 // Ip6_mtuinfo
@@ -5249,7 +9935,7 @@ type Ip6_hdr struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ip6_mtuinfo
 type Ip6_mtuinfo struct {
-	Ip6m_addr [7]uint32
+	Ip6m_addr Sockaddr_in6
 	Ip6m_mtu  uint32
 }
 
@@ -5319,11 +10005,64 @@ type Ip6_rthdr struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ip6_rthdr0
 type Ip6_rthdr0 struct {
-	Ip6r0_nxt      U_int8_t
-	Ip6r0_len      U_int8_t
-	Ip6r0_type     U_int8_t
-	Ip6r0_segleft  U_int8_t
-	Ip6r0_reserved U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Ip6r0_nxt returns the Ip6r0_nxt field from the record's packed storage.
+func (s *Ip6_rthdr0) Ip6r0_nxt() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetIp6r0_nxt updates the Ip6r0_nxt field in the record's packed storage.
+func (s *Ip6_rthdr0) SetIp6r0_nxt(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ip6r0_len returns the Ip6r0_len field from the record's packed storage.
+func (s *Ip6_rthdr0) Ip6r0_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetIp6r0_len updates the Ip6r0_len field in the record's packed storage.
+func (s *Ip6_rthdr0) SetIp6r0_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Ip6r0_type returns the Ip6r0_type field from the record's packed storage.
+func (s *Ip6_rthdr0) Ip6r0_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetIp6r0_type updates the Ip6r0_type field in the record's packed storage.
+func (s *Ip6_rthdr0) SetIp6r0_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Ip6r0_segleft returns the Ip6r0_segleft field from the record's packed storage.
+func (s *Ip6_rthdr0) Ip6r0_segleft() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[3]))
+}
+
+// SetIp6r0_segleft updates the Ip6r0_segleft field in the record's packed storage.
+func (s *Ip6_rthdr0) SetIp6r0_segleft(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[3])) = v
+}
+
+// Ip6r0_reserved returns the Ip6r0_reserved field from the record's packed storage.
+func (s *Ip6_rthdr0) Ip6r0_reserved() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetIp6r0_reserved updates the Ip6r0_reserved field in the record's packed storage.
+func (s *Ip6_rthdr0) SetIp6r0_reserved(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
 }
 
 // Ip_linklocal_stat
@@ -5597,10 +10336,54 @@ type Itimerval struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/jetsam_coalition_snapshot
 type Jetsam_coalition_snapshot struct {
-	Jcs_id                   uint64
-	Jcs_flags                uint64
-	Jcs_thread_group         uint64
-	Jcs_leader_task_uniqueid uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [32]byte
+}
+
+// Jcs_id returns the Jcs_id field from the record's packed storage.
+func (s *Jetsam_coalition_snapshot) Jcs_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetJcs_id updates the Jcs_id field in the record's packed storage.
+func (s *Jetsam_coalition_snapshot) SetJcs_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Jcs_flags returns the Jcs_flags field from the record's packed storage.
+func (s *Jetsam_coalition_snapshot) Jcs_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetJcs_flags updates the Jcs_flags field in the record's packed storage.
+func (s *Jetsam_coalition_snapshot) SetJcs_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Jcs_thread_group returns the Jcs_thread_group field from the record's packed storage.
+func (s *Jetsam_coalition_snapshot) Jcs_thread_group() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetJcs_thread_group updates the Jcs_thread_group field in the record's packed storage.
+func (s *Jetsam_coalition_snapshot) SetJcs_thread_group(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Jcs_leader_task_uniqueid returns the Jcs_leader_task_uniqueid field from the record's packed storage.
+func (s *Jetsam_coalition_snapshot) Jcs_leader_task_uniqueid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetJcs_leader_task_uniqueid updates the Jcs_leader_task_uniqueid field in the record's packed storage.
+func (s *Jetsam_coalition_snapshot) SetJcs_leader_task_uniqueid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
 // Kauth_cache_sizes
@@ -5617,25 +10400,209 @@ type Kauth_cache_sizes struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/kauth_identity_extlookup
 type Kauth_identity_extlookup struct {
-	El_seqno           U_int32_t
-	El_result          U_int32_t
-	El_flags           U_int32_t
-	El_info_pid        int32
-	El_extend          U_int64_t
-	El_info_reserved_1 U_int32_t
-	El_uid             uint32
-	El_uguid           [4]uint32
-	El_uguid_valid     U_int32_t
-	El_usid            Ntsid_t
-	El_usid_valid      U_int32_t
-	El_gid             uint32
-	El_gguid           [4]uint32
-	El_gguid_valid     U_int32_t
-	El_gsid            Ntsid_t
-	El_gsid_valid      U_int32_t
-	El_member_valid    U_int32_t
-	El_sup_grp_cnt     U_int32_t
-	El_sup_groups      [16]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint64
+	storage [304]byte
+}
+
+// El_seqno returns the El_seqno field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_seqno() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetEl_seqno updates the El_seqno field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_seqno(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// El_result returns the El_result field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_result() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetEl_result updates the El_result field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_result(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// El_flags returns the El_flags field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_flags() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetEl_flags updates the El_flags field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_flags(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// El_info_pid returns the El_info_pid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_info_pid() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetEl_info_pid updates the El_info_pid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_info_pid(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// El_extend returns the El_extend field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_extend() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetEl_extend updates the El_extend field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_extend(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// El_info_reserved_1 returns the El_info_reserved_1 field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_info_reserved_1() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetEl_info_reserved_1 updates the El_info_reserved_1 field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_info_reserved_1(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// El_uid returns the El_uid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_uid() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetEl_uid updates the El_uid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_uid(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// El_uguid returns the El_uguid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_uguid() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[32]))
+}
+
+// SetEl_uguid updates the El_uguid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_uguid(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[32])) = v
+}
+
+// El_uguid_valid returns the El_uguid_valid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_uguid_valid() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[48:52]))
+}
+
+// SetEl_uguid_valid updates the El_uguid_valid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_uguid_valid(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[48:52], uint32(v))
+}
+
+// El_usid returns the El_usid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_usid() Ntsid_t {
+	return *(*Ntsid_t)(unsafe.Pointer(&s.storage[52]))
+}
+
+// SetEl_usid updates the El_usid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_usid(v Ntsid_t) {
+	*(*Ntsid_t)(unsafe.Pointer(&s.storage[52])) = v
+}
+
+// El_usid_valid returns the El_usid_valid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_usid_valid() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[124:128]))
+}
+
+// SetEl_usid_valid updates the El_usid_valid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_usid_valid(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[124:128], uint32(v))
+}
+
+// El_gid returns the El_gid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_gid() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[128:132]))
+}
+
+// SetEl_gid updates the El_gid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_gid(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[128:132], uint32(v))
+}
+
+// El_gguid returns the El_gguid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_gguid() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[132]))
+}
+
+// SetEl_gguid updates the El_gguid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_gguid(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[132])) = v
+}
+
+// El_gguid_valid returns the El_gguid_valid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_gguid_valid() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[148:152]))
+}
+
+// SetEl_gguid_valid updates the El_gguid_valid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_gguid_valid(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[148:152], uint32(v))
+}
+
+// El_gsid returns the El_gsid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_gsid() Ntsid_t {
+	return *(*Ntsid_t)(unsafe.Pointer(&s.storage[152]))
+}
+
+// SetEl_gsid updates the El_gsid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_gsid(v Ntsid_t) {
+	*(*Ntsid_t)(unsafe.Pointer(&s.storage[152])) = v
+}
+
+// El_gsid_valid returns the El_gsid_valid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_gsid_valid() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[224:228]))
+}
+
+// SetEl_gsid_valid updates the El_gsid_valid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_gsid_valid(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[224:228], uint32(v))
+}
+
+// El_member_valid returns the El_member_valid field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_member_valid() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[228:232]))
+}
+
+// SetEl_member_valid updates the El_member_valid field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_member_valid(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[228:232], uint32(v))
+}
+
+// El_sup_grp_cnt returns the El_sup_grp_cnt field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_sup_grp_cnt() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[232:236]))
+}
+
+// SetEl_sup_grp_cnt updates the El_sup_grp_cnt field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_sup_grp_cnt(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[232:236], uint32(v))
+}
+
+// El_sup_groups returns the El_sup_groups field from the record's packed storage.
+func (s *Kauth_identity_extlookup) El_sup_groups() [16]uint32 {
+	return *(*[16]uint32)(unsafe.Pointer(&s.storage[236]))
+}
+
+// SetEl_sup_groups updates the El_sup_groups field in the record's packed storage.
+func (s *Kauth_identity_extlookup) SetEl_sup_groups(v [16]uint32) {
+	*(*[16]uint32)(unsafe.Pointer(&s.storage[236])) = v
 }
 
 // Kcdata_type_definition
@@ -5738,7 +10705,7 @@ type Kev_dl_low_power_mode struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/kev_dl_node_absence
 type Kev_dl_node_absence struct {
 	Link_data         Net_event_data
-	Sin6_node_address [7]uint32
+	Sin6_node_address Sockaddr_in6
 	Sdl_node_address  Sockaddr_dl
 }
 
@@ -5748,7 +10715,7 @@ type Kev_dl_node_absence struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/kev_dl_node_presence
 type Kev_dl_node_presence struct {
 	Link_data             Net_event_data
-	Sin6_node_address     [7]uint32
+	Sin6_node_address     Sockaddr_in6
 	Sdl_node_address      Sockaddr_dl
 	Rssi                  int32
 	Link_quality_metric   int32
@@ -5792,10 +10759,10 @@ type Kev_in6_addrlifetime struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/kev_in6_data
 type Kev_in6_data struct {
 	Link_data     Net_event_data
-	Ia_addr       [7]uint32
-	Ia_net        [7]uint32
-	Ia_dstaddr    [7]uint32
-	Ia_prefixmask [7]uint32
+	Ia_addr       Sockaddr_in6
+	Ia_net        Sockaddr_in6
+	Ia_dstaddr    Sockaddr_in6
+	Ia_prefixmask Sockaddr_in6
 	Ia_plen       U_int32_t
 	Ia6_flags     U_int32_t
 	Ia_lifetime   Kev_in6_addrlifetime
@@ -5911,12 +10878,84 @@ type Kev_vendor_code struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/kevent
 type Kevent struct {
-	Ident  uintptr
-	Filter int16
-	Flags  uint16
-	Fflags uint32
-	Data   int
-	Udata  unsafe.Pointer
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [32]byte
+}
+
+// Ident returns the Ident field from the record's packed storage.
+func (s *Kevent) Ident() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetIdent updates the Ident field in the record's packed storage.
+func (s *Kevent) SetIdent(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Filter returns the Filter field from the record's packed storage.
+func (s *Kevent) Filter() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[8:10]))
+}
+
+// SetFilter updates the Filter field in the record's packed storage.
+func (s *Kevent) SetFilter(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[8:10], uint16(v))
+}
+
+// Flags returns the Flags field from the record's packed storage.
+func (s *Kevent) Flags() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[10:12]))
+}
+
+// SetFlags updates the Flags field in the record's packed storage.
+func (s *Kevent) SetFlags(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[10:12], uint16(v))
+}
+
+// Fflags returns the Fflags field from the record's packed storage.
+func (s *Kevent) Fflags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetFflags updates the Fflags field in the record's packed storage.
+func (s *Kevent) SetFflags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Data returns the Data field from the record's packed storage.
+func (s *Kevent) Data() int {
+	return int(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetData updates the Data field in the record's packed storage.
+func (s *Kevent) SetData(v int) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Udata returns the Udata field from the record's packed storage.
+func (s *Kevent) Udata() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetUdata updates the Udata field in the record's packed storage.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *Kevent) SetUdata(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
 // Kevent64_s
@@ -6011,9 +11050,44 @@ type Linker_option_command struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/llc
 type Llc struct {
-	Llc_dsap U_int8_t
-	Llc_ssap U_int8_t
-	Llc_un   [6]byte
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Llc_dsap returns the Llc_dsap field from the record's packed storage.
+func (s *Llc) Llc_dsap() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetLlc_dsap updates the Llc_dsap field in the record's packed storage.
+func (s *Llc) SetLlc_dsap(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Llc_ssap returns the Llc_ssap field from the record's packed storage.
+func (s *Llc) Llc_ssap() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetLlc_ssap updates the Llc_ssap field in the record's packed storage.
+func (s *Llc) SetLlc_ssap(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Llc_un returns the Llc_un field from the record's packed storage.
+func (s *Llc) Llc_un() [6]byte {
+	return *(*[6]byte)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetLlc_un updates the Llc_un field in the record's packed storage.
+func (s *Llc) SetLlc_un(v [6]byte) {
+	*(*[6]byte)(unsafe.Pointer(&s.storage[2])) = v
 }
 
 // Load_command
@@ -6084,9 +11158,49 @@ type Locklist struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/log2phys
 type Log2phys struct {
-	L2p_flags       uint32
-	L2p_contigbytes int64
-	L2p_devoffset   int64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [20]byte
+}
+
+// L2p_flags returns the L2p_flags field from the record's packed storage.
+func (s *Log2phys) L2p_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetL2p_flags updates the L2p_flags field in the record's packed storage.
+func (s *Log2phys) SetL2p_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// L2p_contigbytes returns the L2p_contigbytes field from the record's packed storage.
+func (s *Log2phys) L2p_contigbytes() int64 {
+	return int64(binary.NativeEndian.Uint64(s.storage[4:12]))
+}
+
+// SetL2p_contigbytes updates the L2p_contigbytes field in the record's packed storage.
+func (s *Log2phys) SetL2p_contigbytes(v int64) {
+	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
+}
+
+// L2p_devoffset returns the L2p_devoffset field from the record's packed storage.
+func (s *Log2phys) L2p_devoffset() int64 {
+	return int64(binary.NativeEndian.Uint64(s.storage[12:20]))
+}
+
+// SetL2p_devoffset updates the L2p_devoffset field in the record's packed storage.
+func (s *Log2phys) SetL2p_devoffset(v int64) {
+	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
 }
 
 // Ltchars
@@ -6107,10 +11221,74 @@ type Ltchars struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/mach_assert_3x
 type Mach_assert_3x struct {
-	Hdr Mach_assert_hdr
-	A   *byte
-	Op  *byte
-	B   *byte
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [36]byte
+}
+
+// Hdr returns the Hdr field from the record's packed storage.
+func (s *Mach_assert_3x) Hdr() Mach_assert_hdr {
+	return *(*Mach_assert_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetHdr updates the Hdr field in the record's packed storage.
+func (s *Mach_assert_3x) SetHdr(v Mach_assert_hdr) {
+	*(*Mach_assert_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// A returns the A field from the record's packed storage.
+func (s *Mach_assert_3x) A() *byte {
+	return *(**byte)(unsafe.Pointer(&s.storage[12]))
+}
+
+// SetA updates the A field in the record's packed storage.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *Mach_assert_3x) SetA(v *byte) {
+	*(**byte)(unsafe.Pointer(&s.storage[12])) = v
+}
+
+// Op returns the Op field from the record's packed storage.
+func (s *Mach_assert_3x) Op() *byte {
+	return *(**byte)(unsafe.Pointer(&s.storage[20]))
+}
+
+// SetOp updates the Op field in the record's packed storage.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *Mach_assert_3x) SetOp(v *byte) {
+	*(**byte)(unsafe.Pointer(&s.storage[20])) = v
+}
+
+// B returns the B field from the record's packed storage.
+func (s *Mach_assert_3x) B() *byte {
+	return *(**byte)(unsafe.Pointer(&s.storage[28]))
+}
+
+// SetB updates the B field in the record's packed storage.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *Mach_assert_3x) SetB(v *byte) {
+	*(**byte)(unsafe.Pointer(&s.storage[28])) = v
 }
 
 // Mach_assert_default
@@ -6118,8 +11296,44 @@ type Mach_assert_3x struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/mach_assert_default
 type Mach_assert_default struct {
-	Hdr  Mach_assert_hdr
-	Expr *byte
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [20]byte
+}
+
+// Hdr returns the Hdr field from the record's packed storage.
+func (s *Mach_assert_default) Hdr() Mach_assert_hdr {
+	return *(*Mach_assert_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetHdr updates the Hdr field in the record's packed storage.
+func (s *Mach_assert_default) SetHdr(v Mach_assert_hdr) {
+	*(*Mach_assert_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Expr returns the Expr field from the record's packed storage.
+func (s *Mach_assert_default) Expr() *byte {
+	return *(**byte)(unsafe.Pointer(&s.storage[12]))
+}
+
+// SetExpr updates the Expr field in the record's packed storage.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *Mach_assert_default) SetExpr(v *byte) {
+	*(**byte)(unsafe.Pointer(&s.storage[12])) = v
 }
 
 // Mach_assert_hdr
@@ -6127,20 +11341,54 @@ type Mach_assert_default struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/mach_assert_hdr
 type Mach_assert_hdr struct {
-	Type      Mach_assert_type_t
-	bitfield1 uint32
-	Filename  *byte
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [12]byte
 }
 
-// Lineno returns the Lineno bitfield.
+// Type returns the Type field from the record's packed storage.
+func (s *Mach_assert_hdr) Type() Mach_assert_type_t {
+	return *(*Mach_assert_type_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetType updates the Type field in the record's packed storage.
+func (s *Mach_assert_hdr) SetType(v Mach_assert_type_t) {
+	*(*Mach_assert_type_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Lineno returns the Lineno bitfield from the record's packed storage.
 func (s *Mach_assert_hdr) Lineno() uint32 {
-	return (s.bitfield1 >> 0) & ((1 << 24) - 1)
+	return uint32((binary.NativeEndian.Uint32(s.storage[1:5]) >> 0) & 0xffffff)
 }
 
-// SetLineno updates the Lineno bitfield.
+// SetLineno updates the Lineno bitfield in the record's packed storage.
 func (s *Mach_assert_hdr) SetLineno(v uint32) {
-	const mask uint32 = (1 << 24) - 1
-	s.bitfield1 = (s.bitfield1 &^ (mask << 0)) | ((v & mask) << 0)
+	binary.NativeEndian.PutUint32(s.storage[1:5], (binary.NativeEndian.Uint32(s.storage[1:5])&^uint32(0xffffff<<0))|uint32((uint32(v)&0xffffff)<<0))
+}
+
+// Filename returns the Filename field from the record's packed storage.
+func (s *Mach_assert_hdr) Filename() *byte {
+	return *(**byte)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetFilename updates the Filename field in the record's packed storage.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *Mach_assert_hdr) SetFilename(v *byte) {
+	*(**byte)(unsafe.Pointer(&s.storage[4])) = v
 }
 
 // Mach_core_details
@@ -6234,18 +11482,134 @@ type Mach_header_64 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/macos_panic_header
 type Macos_panic_header struct {
-	Mph_magic            uint32
-	Mph_crc              uint32
-	Mph_version          uint32
-	Mph_padding          uint32
-	Mph_panic_flags      Mph_panic_flags_t
-	Mph_panic_log_offset uint32
-	Mph_panic_log_len    uint32
-	Mph_stackshot_offset uint32
-	Mph_stackshot_len    uint32
-	Mph_other_log_offset uint32
-	Mph_other_log_len    uint32
-	Mph_roots_installed  uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [56]byte
+}
+
+// Mph_magic returns the Mph_magic field from the record's packed storage.
+func (s *Macos_panic_header) Mph_magic() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetMph_magic updates the Mph_magic field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_magic(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Mph_crc returns the Mph_crc field from the record's packed storage.
+func (s *Macos_panic_header) Mph_crc() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetMph_crc updates the Mph_crc field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_crc(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Mph_version returns the Mph_version field from the record's packed storage.
+func (s *Macos_panic_header) Mph_version() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetMph_version updates the Mph_version field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_version(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Mph_padding returns the Mph_padding field from the record's packed storage.
+func (s *Macos_panic_header) Mph_padding() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetMph_padding updates the Mph_padding field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_padding(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Mph_panic_flags returns the Mph_panic_flags field from the record's packed storage.
+func (s *Macos_panic_header) Mph_panic_flags() Mph_panic_flags_t {
+	return Mph_panic_flags_t(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetMph_panic_flags updates the Mph_panic_flags field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_panic_flags(v Mph_panic_flags_t) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Mph_panic_log_offset returns the Mph_panic_log_offset field from the record's packed storage.
+func (s *Macos_panic_header) Mph_panic_log_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetMph_panic_log_offset updates the Mph_panic_log_offset field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_panic_log_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// Mph_panic_log_len returns the Mph_panic_log_len field from the record's packed storage.
+func (s *Macos_panic_header) Mph_panic_log_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetMph_panic_log_len updates the Mph_panic_log_len field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_panic_log_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Mph_stackshot_offset returns the Mph_stackshot_offset field from the record's packed storage.
+func (s *Macos_panic_header) Mph_stackshot_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetMph_stackshot_offset updates the Mph_stackshot_offset field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_stackshot_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Mph_stackshot_len returns the Mph_stackshot_len field from the record's packed storage.
+func (s *Macos_panic_header) Mph_stackshot_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetMph_stackshot_len updates the Mph_stackshot_len field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_stackshot_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Mph_other_log_offset returns the Mph_other_log_offset field from the record's packed storage.
+func (s *Macos_panic_header) Mph_other_log_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[40:44]))
+}
+
+// SetMph_other_log_offset updates the Mph_other_log_offset field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_other_log_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[40:44], uint32(v))
+}
+
+// Mph_other_log_len returns the Mph_other_log_len field from the record's packed storage.
+func (s *Macos_panic_header) Mph_other_log_len() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[44:48]))
+}
+
+// SetMph_other_log_len updates the Mph_other_log_len field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_other_log_len(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[44:48], uint32(v))
+}
+
+// Mph_roots_installed returns the Mph_roots_installed field from the record's packed storage.
+func (s *Macos_panic_header) Mph_roots_installed() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetMph_roots_installed updates the Mph_roots_installed field in the record's packed storage.
+func (s *Macos_panic_header) SetMph_roots_installed(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
 }
 
 // Mbstat
@@ -6304,22 +11668,174 @@ type Mbuf_stat struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/mem_and_io_snapshot
 type Mem_and_io_snapshot struct {
-	Snapshot_magic               uint32
-	Free_pages                   uint32
-	Active_pages                 uint32
-	Inactive_pages               uint32
-	Purgeable_pages              uint32
-	Wired_pages                  uint32
-	Speculative_pages            uint32
-	Throttled_pages              uint32
-	Filebacked_pages             uint32
-	Compressions                 uint32
-	Decompressions               uint32
-	Compressor_size              uint32
-	Busy_buffer_count            int32
-	Pages_wanted                 uint32
-	Pages_reclaimed              uint32
-	Pages_wanted_reclaimed_valid uint8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [61]byte
+}
+
+// Snapshot_magic returns the Snapshot_magic field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Snapshot_magic() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetSnapshot_magic updates the Snapshot_magic field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetSnapshot_magic(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Free_pages returns the Free_pages field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Free_pages() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetFree_pages updates the Free_pages field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetFree_pages(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Active_pages returns the Active_pages field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Active_pages() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetActive_pages updates the Active_pages field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetActive_pages(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Inactive_pages returns the Inactive_pages field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Inactive_pages() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetInactive_pages updates the Inactive_pages field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetInactive_pages(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Purgeable_pages returns the Purgeable_pages field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Purgeable_pages() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetPurgeable_pages updates the Purgeable_pages field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetPurgeable_pages(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
+}
+
+// Wired_pages returns the Wired_pages field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Wired_pages() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// SetWired_pages updates the Wired_pages field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetWired_pages(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
+}
+
+// Speculative_pages returns the Speculative_pages field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Speculative_pages() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetSpeculative_pages updates the Speculative_pages field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetSpeculative_pages(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// Throttled_pages returns the Throttled_pages field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Throttled_pages() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetThrottled_pages updates the Throttled_pages field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetThrottled_pages(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Filebacked_pages returns the Filebacked_pages field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Filebacked_pages() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetFilebacked_pages updates the Filebacked_pages field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetFilebacked_pages(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Compressions returns the Compressions field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Compressions() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetCompressions updates the Compressions field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetCompressions(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Decompressions returns the Decompressions field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Decompressions() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[40:44]))
+}
+
+// SetDecompressions updates the Decompressions field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetDecompressions(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[40:44], uint32(v))
+}
+
+// Compressor_size returns the Compressor_size field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Compressor_size() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[44:48]))
+}
+
+// SetCompressor_size updates the Compressor_size field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetCompressor_size(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[44:48], uint32(v))
+}
+
+// Busy_buffer_count returns the Busy_buffer_count field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Busy_buffer_count() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[48:52]))
+}
+
+// SetBusy_buffer_count updates the Busy_buffer_count field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetBusy_buffer_count(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[48:52], uint32(v))
+}
+
+// Pages_wanted returns the Pages_wanted field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Pages_wanted() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[52:56]))
+}
+
+// SetPages_wanted updates the Pages_wanted field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetPages_wanted(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[52:56], uint32(v))
+}
+
+// Pages_reclaimed returns the Pages_reclaimed field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Pages_reclaimed() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetPages_reclaimed updates the Pages_reclaimed field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetPages_reclaimed(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Pages_wanted_reclaimed_valid returns the Pages_wanted_reclaimed_valid field from the record's packed storage.
+func (s *Mem_and_io_snapshot) Pages_wanted_reclaimed_valid() uint8 {
+	return uint8(s.storage[60])
+}
+
+// SetPages_wanted_reclaimed_valid updates the Pages_wanted_reclaimed_valid field in the record's packed storage.
+func (s *Mem_and_io_snapshot) SetPages_wanted_reclaimed_valid(v uint8) {
+	s.storage[60] = uint8(v)
 }
 
 // Memory_error_notification_subsystem
@@ -6340,12 +11856,74 @@ type Memory_error_notification_subsystem struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/micro_snapshot
 type Micro_snapshot struct {
-	Snapshot_magic    uint32
-	Ms_cpu            uint32
-	Ms_time           uint64
-	Ms_time_microsecs uint64
-	Ms_flags          uint8
-	Ms_opaque_flags   uint16
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [27]byte
+}
+
+// Snapshot_magic returns the Snapshot_magic field from the record's packed storage.
+func (s *Micro_snapshot) Snapshot_magic() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetSnapshot_magic updates the Snapshot_magic field in the record's packed storage.
+func (s *Micro_snapshot) SetSnapshot_magic(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Ms_cpu returns the Ms_cpu field from the record's packed storage.
+func (s *Micro_snapshot) Ms_cpu() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetMs_cpu updates the Ms_cpu field in the record's packed storage.
+func (s *Micro_snapshot) SetMs_cpu(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Ms_time returns the Ms_time field from the record's packed storage.
+func (s *Micro_snapshot) Ms_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetMs_time updates the Ms_time field in the record's packed storage.
+func (s *Micro_snapshot) SetMs_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Ms_time_microsecs returns the Ms_time_microsecs field from the record's packed storage.
+func (s *Micro_snapshot) Ms_time_microsecs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetMs_time_microsecs updates the Ms_time_microsecs field in the record's packed storage.
+func (s *Micro_snapshot) SetMs_time_microsecs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Ms_flags returns the Ms_flags field from the record's packed storage.
+func (s *Micro_snapshot) Ms_flags() uint8 {
+	return uint8(s.storage[24])
+}
+
+// SetMs_flags updates the Ms_flags field in the record's packed storage.
+func (s *Micro_snapshot) SetMs_flags(v uint8) {
+	s.storage[24] = uint8(v)
+}
+
+// Ms_opaque_flags returns the Ms_opaque_flags field from the record's packed storage.
+func (s *Micro_snapshot) Ms_opaque_flags() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[25:27]))
+}
+
+// SetMs_opaque_flags updates the Ms_opaque_flags field in the record's packed storage.
+func (s *Micro_snapshot) SetMs_opaque_flags(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[25:27], uint16(v))
 }
 
 // Mld_hdr
@@ -6353,8 +11931,34 @@ type Micro_snapshot struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/mld_hdr
 type Mld_hdr struct {
-	Mld_icmp6_hdr Icmp6_hdr
-	Mld_addr      [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Mld_icmp6_hdr returns the Mld_icmp6_hdr field from the record's packed storage.
+func (s *Mld_hdr) Mld_icmp6_hdr() Icmp6_hdr {
+	return *(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetMld_icmp6_hdr updates the Mld_icmp6_hdr field in the record's packed storage.
+func (s *Mld_hdr) SetMld_icmp6_hdr(v Icmp6_hdr) {
+	*(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Mld_addr returns the Mld_addr field from the record's packed storage.
+func (s *Mld_hdr) Mld_addr() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetMld_addr updates the Mld_addr field in the record's packed storage.
+func (s *Mld_hdr) SetMld_addr(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Mptcp_itf_stats
@@ -6472,8 +12076,34 @@ type Mymsg struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_neighbor_advert
 type Nd_neighbor_advert struct {
-	Nd_na_hdr    Icmp6_hdr
-	Nd_na_target [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Nd_na_hdr returns the Nd_na_hdr field from the record's packed storage.
+func (s *Nd_neighbor_advert) Nd_na_hdr() Icmp6_hdr {
+	return *(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_na_hdr updates the Nd_na_hdr field in the record's packed storage.
+func (s *Nd_neighbor_advert) SetNd_na_hdr(v Icmp6_hdr) {
+	*(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_na_target returns the Nd_na_target field from the record's packed storage.
+func (s *Nd_neighbor_advert) Nd_na_target() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetNd_na_target updates the Nd_na_target field in the record's packed storage.
+func (s *Nd_neighbor_advert) SetNd_na_target(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Nd_neighbor_solicit
@@ -6481,8 +12111,34 @@ type Nd_neighbor_advert struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_neighbor_solicit
 type Nd_neighbor_solicit struct {
-	Nd_ns_hdr    Icmp6_hdr
-	Nd_ns_target [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Nd_ns_hdr returns the Nd_ns_hdr field from the record's packed storage.
+func (s *Nd_neighbor_solicit) Nd_ns_hdr() Icmp6_hdr {
+	return *(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_ns_hdr updates the Nd_ns_hdr field in the record's packed storage.
+func (s *Nd_neighbor_solicit) SetNd_ns_hdr(v Icmp6_hdr) {
+	*(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_ns_target returns the Nd_ns_target field from the record's packed storage.
+func (s *Nd_neighbor_solicit) Nd_ns_target() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetNd_ns_target updates the Nd_ns_target field in the record's packed storage.
+func (s *Nd_neighbor_solicit) SetNd_ns_target(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Nd_opt_dnssl
@@ -6490,11 +12146,64 @@ type Nd_neighbor_solicit struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_opt_dnssl
 type Nd_opt_dnssl struct {
-	Nd_opt_dnssl_type     U_int8_t
-	Nd_opt_dnssl_len      U_int8_t
-	Nd_opt_dnssl_reserved U_int16_t
-	Nd_opt_dnssl_lifetime U_int32_t
-	Nd_opt_dnssl_domains  [8]U_int8_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Nd_opt_dnssl_type returns the Nd_opt_dnssl_type field from the record's packed storage.
+func (s *Nd_opt_dnssl) Nd_opt_dnssl_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_opt_dnssl_type updates the Nd_opt_dnssl_type field in the record's packed storage.
+func (s *Nd_opt_dnssl) SetNd_opt_dnssl_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_opt_dnssl_len returns the Nd_opt_dnssl_len field from the record's packed storage.
+func (s *Nd_opt_dnssl) Nd_opt_dnssl_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetNd_opt_dnssl_len updates the Nd_opt_dnssl_len field in the record's packed storage.
+func (s *Nd_opt_dnssl) SetNd_opt_dnssl_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Nd_opt_dnssl_reserved returns the Nd_opt_dnssl_reserved field from the record's packed storage.
+func (s *Nd_opt_dnssl) Nd_opt_dnssl_reserved() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetNd_opt_dnssl_reserved updates the Nd_opt_dnssl_reserved field in the record's packed storage.
+func (s *Nd_opt_dnssl) SetNd_opt_dnssl_reserved(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Nd_opt_dnssl_lifetime returns the Nd_opt_dnssl_lifetime field from the record's packed storage.
+func (s *Nd_opt_dnssl) Nd_opt_dnssl_lifetime() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetNd_opt_dnssl_lifetime updates the Nd_opt_dnssl_lifetime field in the record's packed storage.
+func (s *Nd_opt_dnssl) SetNd_opt_dnssl_lifetime(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Nd_opt_dnssl_domains returns the Nd_opt_dnssl_domains field from the record's packed storage.
+func (s *Nd_opt_dnssl) Nd_opt_dnssl_domains() [8]U_int8_t {
+	return *(*[8]U_int8_t)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetNd_opt_dnssl_domains updates the Nd_opt_dnssl_domains field in the record's packed storage.
+func (s *Nd_opt_dnssl) SetNd_opt_dnssl_domains(v [8]U_int8_t) {
+	*(*[8]U_int8_t)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Nd_opt_hdr
@@ -6511,10 +12220,54 @@ type Nd_opt_hdr struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_opt_mtu
 type Nd_opt_mtu struct {
-	Nd_opt_mtu_type     U_int8_t
-	Nd_opt_mtu_len      U_int8_t
-	Nd_opt_mtu_reserved U_int16_t
-	Nd_opt_mtu_mtu      U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Nd_opt_mtu_type returns the Nd_opt_mtu_type field from the record's packed storage.
+func (s *Nd_opt_mtu) Nd_opt_mtu_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_opt_mtu_type updates the Nd_opt_mtu_type field in the record's packed storage.
+func (s *Nd_opt_mtu) SetNd_opt_mtu_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_opt_mtu_len returns the Nd_opt_mtu_len field from the record's packed storage.
+func (s *Nd_opt_mtu) Nd_opt_mtu_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetNd_opt_mtu_len updates the Nd_opt_mtu_len field in the record's packed storage.
+func (s *Nd_opt_mtu) SetNd_opt_mtu_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Nd_opt_mtu_reserved returns the Nd_opt_mtu_reserved field from the record's packed storage.
+func (s *Nd_opt_mtu) Nd_opt_mtu_reserved() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetNd_opt_mtu_reserved updates the Nd_opt_mtu_reserved field in the record's packed storage.
+func (s *Nd_opt_mtu) SetNd_opt_mtu_reserved(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Nd_opt_mtu_mtu returns the Nd_opt_mtu_mtu field from the record's packed storage.
+func (s *Nd_opt_mtu) Nd_opt_mtu_mtu() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetNd_opt_mtu_mtu updates the Nd_opt_mtu_mtu field in the record's packed storage.
+func (s *Nd_opt_mtu) SetNd_opt_mtu_mtu(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
 }
 
 // Nd_opt_nonce
@@ -6532,10 +12285,54 @@ type Nd_opt_nonce struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_opt_pref64
 type Nd_opt_pref64 struct {
-	Nd_opt_pref64_type                U_int8_t
-	Nd_opt_pref64_len                 U_int8_t
-	Nd_opt_pref64_scaled_lifetime_plc U_int16_t
-	Nd_opt_pref64_prefix              [3]U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Nd_opt_pref64_type returns the Nd_opt_pref64_type field from the record's packed storage.
+func (s *Nd_opt_pref64) Nd_opt_pref64_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_opt_pref64_type updates the Nd_opt_pref64_type field in the record's packed storage.
+func (s *Nd_opt_pref64) SetNd_opt_pref64_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_opt_pref64_len returns the Nd_opt_pref64_len field from the record's packed storage.
+func (s *Nd_opt_pref64) Nd_opt_pref64_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetNd_opt_pref64_len updates the Nd_opt_pref64_len field in the record's packed storage.
+func (s *Nd_opt_pref64) SetNd_opt_pref64_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Nd_opt_pref64_scaled_lifetime_plc returns the Nd_opt_pref64_scaled_lifetime_plc field from the record's packed storage.
+func (s *Nd_opt_pref64) Nd_opt_pref64_scaled_lifetime_plc() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetNd_opt_pref64_scaled_lifetime_plc updates the Nd_opt_pref64_scaled_lifetime_plc field in the record's packed storage.
+func (s *Nd_opt_pref64) SetNd_opt_pref64_scaled_lifetime_plc(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Nd_opt_pref64_prefix returns the Nd_opt_pref64_prefix field from the record's packed storage.
+func (s *Nd_opt_pref64) Nd_opt_pref64_prefix() [3]U_int32_t {
+	return *(*[3]U_int32_t)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetNd_opt_pref64_prefix updates the Nd_opt_pref64_prefix field in the record's packed storage.
+func (s *Nd_opt_pref64) SetNd_opt_pref64_prefix(v [3]U_int32_t) {
+	*(*[3]U_int32_t)(unsafe.Pointer(&s.storage[4])) = v
 }
 
 // Nd_opt_prefix_info
@@ -6543,14 +12340,94 @@ type Nd_opt_pref64 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_opt_prefix_info
 type Nd_opt_prefix_info struct {
-	Nd_opt_pi_type           U_int8_t
-	Nd_opt_pi_len            U_int8_t
-	Nd_opt_pi_prefix_len     U_int8_t
-	Nd_opt_pi_flags_reserved U_int8_t
-	Nd_opt_pi_valid_time     U_int32_t
-	Nd_opt_pi_preferred_time U_int32_t
-	Nd_opt_pi_reserved2      U_int32_t
-	Nd_opt_pi_prefix         [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [32]byte
+}
+
+// Nd_opt_pi_type returns the Nd_opt_pi_type field from the record's packed storage.
+func (s *Nd_opt_prefix_info) Nd_opt_pi_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_opt_pi_type updates the Nd_opt_pi_type field in the record's packed storage.
+func (s *Nd_opt_prefix_info) SetNd_opt_pi_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_opt_pi_len returns the Nd_opt_pi_len field from the record's packed storage.
+func (s *Nd_opt_prefix_info) Nd_opt_pi_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetNd_opt_pi_len updates the Nd_opt_pi_len field in the record's packed storage.
+func (s *Nd_opt_prefix_info) SetNd_opt_pi_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Nd_opt_pi_prefix_len returns the Nd_opt_pi_prefix_len field from the record's packed storage.
+func (s *Nd_opt_prefix_info) Nd_opt_pi_prefix_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetNd_opt_pi_prefix_len updates the Nd_opt_pi_prefix_len field in the record's packed storage.
+func (s *Nd_opt_prefix_info) SetNd_opt_pi_prefix_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Nd_opt_pi_flags_reserved returns the Nd_opt_pi_flags_reserved field from the record's packed storage.
+func (s *Nd_opt_prefix_info) Nd_opt_pi_flags_reserved() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[3]))
+}
+
+// SetNd_opt_pi_flags_reserved updates the Nd_opt_pi_flags_reserved field in the record's packed storage.
+func (s *Nd_opt_prefix_info) SetNd_opt_pi_flags_reserved(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[3])) = v
+}
+
+// Nd_opt_pi_valid_time returns the Nd_opt_pi_valid_time field from the record's packed storage.
+func (s *Nd_opt_prefix_info) Nd_opt_pi_valid_time() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetNd_opt_pi_valid_time updates the Nd_opt_pi_valid_time field in the record's packed storage.
+func (s *Nd_opt_prefix_info) SetNd_opt_pi_valid_time(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Nd_opt_pi_preferred_time returns the Nd_opt_pi_preferred_time field from the record's packed storage.
+func (s *Nd_opt_prefix_info) Nd_opt_pi_preferred_time() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetNd_opt_pi_preferred_time updates the Nd_opt_pi_preferred_time field in the record's packed storage.
+func (s *Nd_opt_prefix_info) SetNd_opt_pi_preferred_time(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Nd_opt_pi_reserved2 returns the Nd_opt_pi_reserved2 field from the record's packed storage.
+func (s *Nd_opt_prefix_info) Nd_opt_pi_reserved2() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetNd_opt_pi_reserved2 updates the Nd_opt_pi_reserved2 field in the record's packed storage.
+func (s *Nd_opt_prefix_info) SetNd_opt_pi_reserved2(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Nd_opt_pi_prefix returns the Nd_opt_pi_prefix field from the record's packed storage.
+func (s *Nd_opt_prefix_info) Nd_opt_pi_prefix() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[16]))
+}
+
+// SetNd_opt_pi_prefix updates the Nd_opt_pi_prefix field in the record's packed storage.
+func (s *Nd_opt_prefix_info) SetNd_opt_pi_prefix(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[16])) = v
 }
 
 // Nd_opt_pvd
@@ -6558,11 +12435,64 @@ type Nd_opt_prefix_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_opt_pvd
 type Nd_opt_pvd struct {
-	Nd_opt_pvd_type    U_int8_t
-	Nd_opt_pvd_len     U_int8_t
-	Nd_opt_flags_delay [2]U_int8_t
-	Nd_opt_pvd_seq     U_int16_t
-	Nd_opt_pvd_id      [1]U_int8_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [7]byte
+}
+
+// Nd_opt_pvd_type returns the Nd_opt_pvd_type field from the record's packed storage.
+func (s *Nd_opt_pvd) Nd_opt_pvd_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_opt_pvd_type updates the Nd_opt_pvd_type field in the record's packed storage.
+func (s *Nd_opt_pvd) SetNd_opt_pvd_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_opt_pvd_len returns the Nd_opt_pvd_len field from the record's packed storage.
+func (s *Nd_opt_pvd) Nd_opt_pvd_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetNd_opt_pvd_len updates the Nd_opt_pvd_len field in the record's packed storage.
+func (s *Nd_opt_pvd) SetNd_opt_pvd_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Nd_opt_flags_delay returns the Nd_opt_flags_delay field from the record's packed storage.
+func (s *Nd_opt_pvd) Nd_opt_flags_delay() [2]U_int8_t {
+	return *(*[2]U_int8_t)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetNd_opt_flags_delay updates the Nd_opt_flags_delay field in the record's packed storage.
+func (s *Nd_opt_pvd) SetNd_opt_flags_delay(v [2]U_int8_t) {
+	*(*[2]U_int8_t)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Nd_opt_pvd_seq returns the Nd_opt_pvd_seq field from the record's packed storage.
+func (s *Nd_opt_pvd) Nd_opt_pvd_seq() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[4:6]))
+}
+
+// SetNd_opt_pvd_seq updates the Nd_opt_pvd_seq field in the record's packed storage.
+func (s *Nd_opt_pvd) SetNd_opt_pvd_seq(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[4:6], uint16(v))
+}
+
+// Nd_opt_pvd_id returns the Nd_opt_pvd_id field from the record's packed storage.
+func (s *Nd_opt_pvd) Nd_opt_pvd_id() [1]U_int8_t {
+	return *(*[1]U_int8_t)(unsafe.Pointer(&s.storage[6]))
+}
+
+// SetNd_opt_pvd_id updates the Nd_opt_pvd_id field in the record's packed storage.
+func (s *Nd_opt_pvd) SetNd_opt_pvd_id(v [1]U_int8_t) {
+	*(*[1]U_int8_t)(unsafe.Pointer(&s.storage[6])) = v
 }
 
 // Nd_opt_rd_hdr
@@ -6570,10 +12500,54 @@ type Nd_opt_pvd struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_opt_rd_hdr
 type Nd_opt_rd_hdr struct {
-	Nd_opt_rh_type      U_int8_t
-	Nd_opt_rh_len       U_int8_t
-	Nd_opt_rh_reserved1 U_int16_t
-	Nd_opt_rh_reserved2 U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Nd_opt_rh_type returns the Nd_opt_rh_type field from the record's packed storage.
+func (s *Nd_opt_rd_hdr) Nd_opt_rh_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_opt_rh_type updates the Nd_opt_rh_type field in the record's packed storage.
+func (s *Nd_opt_rd_hdr) SetNd_opt_rh_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_opt_rh_len returns the Nd_opt_rh_len field from the record's packed storage.
+func (s *Nd_opt_rd_hdr) Nd_opt_rh_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetNd_opt_rh_len updates the Nd_opt_rh_len field in the record's packed storage.
+func (s *Nd_opt_rd_hdr) SetNd_opt_rh_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Nd_opt_rh_reserved1 returns the Nd_opt_rh_reserved1 field from the record's packed storage.
+func (s *Nd_opt_rd_hdr) Nd_opt_rh_reserved1() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetNd_opt_rh_reserved1 updates the Nd_opt_rh_reserved1 field in the record's packed storage.
+func (s *Nd_opt_rd_hdr) SetNd_opt_rh_reserved1(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Nd_opt_rh_reserved2 returns the Nd_opt_rh_reserved2 field from the record's packed storage.
+func (s *Nd_opt_rd_hdr) Nd_opt_rh_reserved2() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetNd_opt_rh_reserved2 updates the Nd_opt_rh_reserved2 field in the record's packed storage.
+func (s *Nd_opt_rd_hdr) SetNd_opt_rh_reserved2(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
 }
 
 // Nd_opt_rdnss
@@ -6581,11 +12555,64 @@ type Nd_opt_rd_hdr struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_opt_rdnss
 type Nd_opt_rdnss struct {
-	Nd_opt_rdnss_type     U_int8_t
-	Nd_opt_rdnss_len      U_int8_t
-	Nd_opt_rdnss_reserved U_int16_t
-	Nd_opt_rdnss_lifetime U_int32_t
-	Nd_opt_rdnss_addr     [1]unsafe.Pointer
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Nd_opt_rdnss_type returns the Nd_opt_rdnss_type field from the record's packed storage.
+func (s *Nd_opt_rdnss) Nd_opt_rdnss_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_opt_rdnss_type updates the Nd_opt_rdnss_type field in the record's packed storage.
+func (s *Nd_opt_rdnss) SetNd_opt_rdnss_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_opt_rdnss_len returns the Nd_opt_rdnss_len field from the record's packed storage.
+func (s *Nd_opt_rdnss) Nd_opt_rdnss_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetNd_opt_rdnss_len updates the Nd_opt_rdnss_len field in the record's packed storage.
+func (s *Nd_opt_rdnss) SetNd_opt_rdnss_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Nd_opt_rdnss_reserved returns the Nd_opt_rdnss_reserved field from the record's packed storage.
+func (s *Nd_opt_rdnss) Nd_opt_rdnss_reserved() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetNd_opt_rdnss_reserved updates the Nd_opt_rdnss_reserved field in the record's packed storage.
+func (s *Nd_opt_rdnss) SetNd_opt_rdnss_reserved(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Nd_opt_rdnss_lifetime returns the Nd_opt_rdnss_lifetime field from the record's packed storage.
+func (s *Nd_opt_rdnss) Nd_opt_rdnss_lifetime() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetNd_opt_rdnss_lifetime updates the Nd_opt_rdnss_lifetime field in the record's packed storage.
+func (s *Nd_opt_rdnss) SetNd_opt_rdnss_lifetime(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Nd_opt_rdnss_addr returns the Nd_opt_rdnss_addr field from the record's packed storage.
+func (s *Nd_opt_rdnss) Nd_opt_rdnss_addr() [1]unsafe.Pointer {
+	return *(*[1]unsafe.Pointer)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetNd_opt_rdnss_addr updates the Nd_opt_rdnss_addr field in the record's packed storage.
+func (s *Nd_opt_rdnss) SetNd_opt_rdnss_addr(v [1]unsafe.Pointer) {
+	*(*[1]unsafe.Pointer)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Nd_opt_route_info
@@ -6593,11 +12620,64 @@ type Nd_opt_rdnss struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_opt_route_info
 type Nd_opt_route_info struct {
-	Nd_opt_rti_type      U_int8_t
-	Nd_opt_rti_len       U_int8_t
-	Nd_opt_rti_prefixlen U_int8_t
-	Nd_opt_rti_flags     U_int8_t
-	Nd_opt_rti_lifetime  U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Nd_opt_rti_type returns the Nd_opt_rti_type field from the record's packed storage.
+func (s *Nd_opt_route_info) Nd_opt_rti_type() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_opt_rti_type updates the Nd_opt_rti_type field in the record's packed storage.
+func (s *Nd_opt_route_info) SetNd_opt_rti_type(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_opt_rti_len returns the Nd_opt_rti_len field from the record's packed storage.
+func (s *Nd_opt_route_info) Nd_opt_rti_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetNd_opt_rti_len updates the Nd_opt_rti_len field in the record's packed storage.
+func (s *Nd_opt_route_info) SetNd_opt_rti_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Nd_opt_rti_prefixlen returns the Nd_opt_rti_prefixlen field from the record's packed storage.
+func (s *Nd_opt_route_info) Nd_opt_rti_prefixlen() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetNd_opt_rti_prefixlen updates the Nd_opt_rti_prefixlen field in the record's packed storage.
+func (s *Nd_opt_route_info) SetNd_opt_rti_prefixlen(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Nd_opt_rti_flags returns the Nd_opt_rti_flags field from the record's packed storage.
+func (s *Nd_opt_route_info) Nd_opt_rti_flags() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[3]))
+}
+
+// SetNd_opt_rti_flags updates the Nd_opt_rti_flags field in the record's packed storage.
+func (s *Nd_opt_route_info) SetNd_opt_rti_flags(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[3])) = v
+}
+
+// Nd_opt_rti_lifetime returns the Nd_opt_rti_lifetime field from the record's packed storage.
+func (s *Nd_opt_route_info) Nd_opt_rti_lifetime() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetNd_opt_rti_lifetime updates the Nd_opt_rti_lifetime field in the record's packed storage.
+func (s *Nd_opt_route_info) SetNd_opt_rti_lifetime(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
 }
 
 // Nd_redirect
@@ -6605,9 +12685,44 @@ type Nd_opt_route_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_redirect
 type Nd_redirect struct {
-	Nd_rd_hdr    Icmp6_hdr
-	Nd_rd_target [4]uint32
-	Nd_rd_dst    [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [40]byte
+}
+
+// Nd_rd_hdr returns the Nd_rd_hdr field from the record's packed storage.
+func (s *Nd_redirect) Nd_rd_hdr() Icmp6_hdr {
+	return *(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_rd_hdr updates the Nd_rd_hdr field in the record's packed storage.
+func (s *Nd_redirect) SetNd_rd_hdr(v Icmp6_hdr) {
+	*(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_rd_target returns the Nd_rd_target field from the record's packed storage.
+func (s *Nd_redirect) Nd_rd_target() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetNd_rd_target updates the Nd_rd_target field in the record's packed storage.
+func (s *Nd_redirect) SetNd_rd_target(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[8])) = v
+}
+
+// Nd_rd_dst returns the Nd_rd_dst field from the record's packed storage.
+func (s *Nd_redirect) Nd_rd_dst() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[24]))
+}
+
+// SetNd_rd_dst updates the Nd_rd_dst field in the record's packed storage.
+func (s *Nd_redirect) SetNd_rd_dst(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[24])) = v
 }
 
 // Nd_router_advert
@@ -6615,9 +12730,44 @@ type Nd_redirect struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_router_advert
 type Nd_router_advert struct {
-	Nd_ra_hdr        Icmp6_hdr
-	Nd_ra_reachable  U_int32_t
-	Nd_ra_retransmit U_int32_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Nd_ra_hdr returns the Nd_ra_hdr field from the record's packed storage.
+func (s *Nd_router_advert) Nd_ra_hdr() Icmp6_hdr {
+	return *(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_ra_hdr updates the Nd_ra_hdr field in the record's packed storage.
+func (s *Nd_router_advert) SetNd_ra_hdr(v Icmp6_hdr) {
+	*(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Nd_ra_reachable returns the Nd_ra_reachable field from the record's packed storage.
+func (s *Nd_router_advert) Nd_ra_reachable() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetNd_ra_reachable updates the Nd_ra_reachable field in the record's packed storage.
+func (s *Nd_router_advert) SetNd_ra_reachable(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Nd_ra_retransmit returns the Nd_ra_retransmit field from the record's packed storage.
+func (s *Nd_router_advert) Nd_ra_retransmit() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetNd_ra_retransmit updates the Nd_ra_retransmit field in the record's packed storage.
+func (s *Nd_router_advert) SetNd_ra_retransmit(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
 }
 
 // Nd_router_solicit
@@ -6625,7 +12775,24 @@ type Nd_router_advert struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nd_router_solicit
 type Nd_router_solicit struct {
-	Nd_rs_hdr Icmp6_hdr
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Nd_rs_hdr returns the Nd_rs_hdr field from the record's packed storage.
+func (s *Nd_router_solicit) Nd_rs_hdr() Icmp6_hdr {
+	return *(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetNd_rs_hdr updates the Nd_rs_hdr field in the record's packed storage.
+func (s *Nd_router_solicit) SetNd_rs_hdr(v Icmp6_hdr) {
+	*(*Icmp6_hdr)(unsafe.Pointer(&s.storage[0])) = v
 }
 
 // Ndrv_demux_desc
@@ -6787,8 +12954,34 @@ type Nfs_export_net_args struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nfs_export_stat_desc
 type Nfs_export_stat_desc struct {
-	Rec_vers  uint32
-	Rec_count uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [12]byte
+}
+
+// Rec_vers returns the Rec_vers field from the record's packed storage.
+func (s *Nfs_export_stat_desc) Rec_vers() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetRec_vers updates the Rec_vers field in the record's packed storage.
+func (s *Nfs_export_stat_desc) SetRec_vers(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Rec_count returns the Rec_count field from the record's packed storage.
+func (s *Nfs_export_stat_desc) Rec_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[4:12]))
+}
+
+// SetRec_count updates the Rec_count field in the record's packed storage.
+func (s *Nfs_export_stat_desc) SetRec_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
 }
 
 // Nfs_export_stat_rec
@@ -6796,10 +12989,54 @@ type Nfs_export_stat_desc struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nfs_export_stat_rec
 type Nfs_export_stat_rec struct {
-	Path          [1025]int8
-	Ops           uint64
-	Bytes_read    uint64
-	Bytes_written uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [1049]byte
+}
+
+// Path returns the Path field from the record's packed storage.
+func (s *Nfs_export_stat_rec) Path() [1025]int8 {
+	return *(*[1025]int8)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetPath updates the Path field in the record's packed storage.
+func (s *Nfs_export_stat_rec) SetPath(v [1025]int8) {
+	*(*[1025]int8)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Ops returns the Ops field from the record's packed storage.
+func (s *Nfs_export_stat_rec) Ops() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[1025:1033]))
+}
+
+// SetOps updates the Ops field in the record's packed storage.
+func (s *Nfs_export_stat_rec) SetOps(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[1025:1033], uint64(v))
+}
+
+// Bytes_read returns the Bytes_read field from the record's packed storage.
+func (s *Nfs_export_stat_rec) Bytes_read() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[1033:1041]))
+}
+
+// SetBytes_read updates the Bytes_read field in the record's packed storage.
+func (s *Nfs_export_stat_rec) SetBytes_read(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[1033:1041], uint64(v))
+}
+
+// Bytes_written returns the Bytes_written field from the record's packed storage.
+func (s *Nfs_export_stat_rec) Bytes_written() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[1041:1049]))
+}
+
+// SetBytes_written updates the Bytes_written field in the record's packed storage.
+func (s *Nfs_export_stat_rec) SetBytes_written(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[1041:1049], uint64(v))
 }
 
 // Nfs_filehandle
@@ -6840,8 +13077,34 @@ type Nfs_testmapid struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nfs_user_stat_desc
 type Nfs_user_stat_desc struct {
-	Rec_vers  uint32
-	Rec_count uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Rec_vers returns the Rec_vers field from the record's packed storage.
+func (s *Nfs_user_stat_desc) Rec_vers() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetRec_vers updates the Rec_vers field in the record's packed storage.
+func (s *Nfs_user_stat_desc) SetRec_vers(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Rec_count returns the Rec_count field from the record's packed storage.
+func (s *Nfs_user_stat_desc) Rec_count() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetRec_count updates the Rec_count field in the record's packed storage.
+func (s *Nfs_user_stat_desc) SetRec_count(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
 }
 
 // Nfs_user_stat_path_rec
@@ -6858,14 +13121,94 @@ type Nfs_user_stat_path_rec struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/nfs_user_stat_user_rec
 type Nfs_user_stat_user_rec struct {
-	Rec_type      U_char
-	Uid           uint32
-	Sock          [16]uint64
-	Ops           uint64
-	Bytes_read    uint64
-	Bytes_written uint64
-	Tm_start      int64
-	Tm_last       int64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [173]byte
+}
+
+// Rec_type returns the Rec_type field from the record's packed storage.
+func (s *Nfs_user_stat_user_rec) Rec_type() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetRec_type updates the Rec_type field in the record's packed storage.
+func (s *Nfs_user_stat_user_rec) SetRec_type(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Uid returns the Uid field from the record's packed storage.
+func (s *Nfs_user_stat_user_rec) Uid() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[1:5]))
+}
+
+// SetUid updates the Uid field in the record's packed storage.
+func (s *Nfs_user_stat_user_rec) SetUid(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[1:5], uint32(v))
+}
+
+// Sock returns the Sock field from the record's packed storage.
+func (s *Nfs_user_stat_user_rec) Sock() [16]uint64 {
+	return *(*[16]uint64)(unsafe.Pointer(&s.storage[5]))
+}
+
+// SetSock updates the Sock field in the record's packed storage.
+func (s *Nfs_user_stat_user_rec) SetSock(v [16]uint64) {
+	*(*[16]uint64)(unsafe.Pointer(&s.storage[5])) = v
+}
+
+// Ops returns the Ops field from the record's packed storage.
+func (s *Nfs_user_stat_user_rec) Ops() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[133:141]))
+}
+
+// SetOps updates the Ops field in the record's packed storage.
+func (s *Nfs_user_stat_user_rec) SetOps(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[133:141], uint64(v))
+}
+
+// Bytes_read returns the Bytes_read field from the record's packed storage.
+func (s *Nfs_user_stat_user_rec) Bytes_read() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[141:149]))
+}
+
+// SetBytes_read updates the Bytes_read field in the record's packed storage.
+func (s *Nfs_user_stat_user_rec) SetBytes_read(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[141:149], uint64(v))
+}
+
+// Bytes_written returns the Bytes_written field from the record's packed storage.
+func (s *Nfs_user_stat_user_rec) Bytes_written() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[149:157]))
+}
+
+// SetBytes_written updates the Bytes_written field in the record's packed storage.
+func (s *Nfs_user_stat_user_rec) SetBytes_written(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[149:157], uint64(v))
+}
+
+// Tm_start returns the Tm_start field from the record's packed storage.
+func (s *Nfs_user_stat_user_rec) Tm_start() int64 {
+	return int64(binary.NativeEndian.Uint64(s.storage[157:165]))
+}
+
+// SetTm_start updates the Tm_start field in the record's packed storage.
+func (s *Nfs_user_stat_user_rec) SetTm_start(v int64) {
+	binary.NativeEndian.PutUint64(s.storage[157:165], uint64(v))
+}
+
+// Tm_last returns the Tm_last field from the record's packed storage.
+func (s *Nfs_user_stat_user_rec) Tm_last() int64 {
+	return int64(binary.NativeEndian.Uint64(s.storage[165:173]))
+}
+
+// SetTm_last updates the Tm_last field in the record's packed storage.
+func (s *Nfs_user_stat_user_rec) SetTm_last(v int64) {
+	binary.NativeEndian.PutUint64(s.storage[165:173], uint64(v))
 }
 
 // Nfsclntstats
@@ -6944,9 +13287,44 @@ type Nfsrvstats struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/ni_reply_fqdn
 type Ni_reply_fqdn struct {
-	Ni_fqdn_ttl     U_int32_t
-	Ni_fqdn_namelen U_int8_t
-	Ni_fqdn_name    [3]U_int8_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Ni_fqdn_ttl returns the Ni_fqdn_ttl field from the record's packed storage.
+func (s *Ni_reply_fqdn) Ni_fqdn_ttl() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetNi_fqdn_ttl updates the Ni_fqdn_ttl field in the record's packed storage.
+func (s *Ni_reply_fqdn) SetNi_fqdn_ttl(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Ni_fqdn_namelen returns the Ni_fqdn_namelen field from the record's packed storage.
+func (s *Ni_reply_fqdn) Ni_fqdn_namelen() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetNi_fqdn_namelen updates the Ni_fqdn_namelen field in the record's packed storage.
+func (s *Ni_reply_fqdn) SetNi_fqdn_namelen(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[4])) = v
+}
+
+// Ni_fqdn_name returns the Ni_fqdn_name field from the record's packed storage.
+func (s *Ni_reply_fqdn) Ni_fqdn_name() [3]U_int8_t {
+	return *(*[3]U_int8_t)(unsafe.Pointer(&s.storage[5]))
+}
+
+// SetNi_fqdn_name updates the Ni_fqdn_name field in the record's packed storage.
+func (s *Ni_reply_fqdn) SetNi_fqdn_name(v [3]U_int8_t) {
+	*(*[3]U_int8_t)(unsafe.Pointer(&s.storage[5])) = v
 }
 
 // Nlist - Describes an entry in the symbol table for 32-bit architectures. Declared in `/usr/include/mach-o/nlist.h`. See also [nlist_64](<https://developer.apple.com/documentation/kernel/nlist_64>).
@@ -7067,9 +13445,44 @@ type Persona_token struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/portlabel_info
 type Portlabel_info struct {
-	Portlabel_id     int16
-	Portlabel_flags  uint16
-	Portlabel_domain uint8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [5]byte
+}
+
+// Portlabel_id returns the Portlabel_id field from the record's packed storage.
+func (s *Portlabel_info) Portlabel_id() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[0:2]))
+}
+
+// SetPortlabel_id updates the Portlabel_id field in the record's packed storage.
+func (s *Portlabel_info) SetPortlabel_id(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[0:2], uint16(v))
+}
+
+// Portlabel_flags returns the Portlabel_flags field from the record's packed storage.
+func (s *Portlabel_info) Portlabel_flags() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetPortlabel_flags updates the Portlabel_flags field in the record's packed storage.
+func (s *Portlabel_info) SetPortlabel_flags(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Portlabel_domain returns the Portlabel_domain field from the record's packed storage.
+func (s *Portlabel_info) Portlabel_domain() uint8 {
+	return uint8(s.storage[4])
+}
+
+// SetPortlabel_domain updates the Portlabel_domain field in the record's packed storage.
+func (s *Portlabel_info) SetPortlabel_domain(v uint8) {
+	s.storage[4] = uint8(v)
 }
 
 // Prebind_cksum_command
@@ -7367,7 +13780,7 @@ type Rlimit struct {
 type Route_in6_old struct {
 	Ro_rt    unsafe.Pointer
 	Ro_flags uint32
-	Ro_dst   [7]uint32
+	Ro_dst   Sockaddr_in6
 }
 
 // Route_old
@@ -7438,14 +13851,94 @@ type Rpc_signature struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/rr_pco_match
 type Rr_pco_match struct {
-	Rpm_code     U_int8_t
-	Rpm_len      U_int8_t
-	Rpm_ordinal  U_int8_t
-	Rpm_matchlen U_int8_t
-	Rpm_minlen   U_int8_t
-	Rpm_maxlen   U_int8_t
-	Rpm_reserved U_int16_t
-	Rpm_prefix   [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Rpm_code returns the Rpm_code field from the record's packed storage.
+func (s *Rr_pco_match) Rpm_code() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetRpm_code updates the Rpm_code field in the record's packed storage.
+func (s *Rr_pco_match) SetRpm_code(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Rpm_len returns the Rpm_len field from the record's packed storage.
+func (s *Rr_pco_match) Rpm_len() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetRpm_len updates the Rpm_len field in the record's packed storage.
+func (s *Rr_pco_match) SetRpm_len(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Rpm_ordinal returns the Rpm_ordinal field from the record's packed storage.
+func (s *Rr_pco_match) Rpm_ordinal() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetRpm_ordinal updates the Rpm_ordinal field in the record's packed storage.
+func (s *Rr_pco_match) SetRpm_ordinal(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Rpm_matchlen returns the Rpm_matchlen field from the record's packed storage.
+func (s *Rr_pco_match) Rpm_matchlen() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[3]))
+}
+
+// SetRpm_matchlen updates the Rpm_matchlen field in the record's packed storage.
+func (s *Rr_pco_match) SetRpm_matchlen(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[3])) = v
+}
+
+// Rpm_minlen returns the Rpm_minlen field from the record's packed storage.
+func (s *Rr_pco_match) Rpm_minlen() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetRpm_minlen updates the Rpm_minlen field in the record's packed storage.
+func (s *Rr_pco_match) SetRpm_minlen(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[4])) = v
+}
+
+// Rpm_maxlen returns the Rpm_maxlen field from the record's packed storage.
+func (s *Rr_pco_match) Rpm_maxlen() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[5]))
+}
+
+// SetRpm_maxlen updates the Rpm_maxlen field in the record's packed storage.
+func (s *Rr_pco_match) SetRpm_maxlen(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[5])) = v
+}
+
+// Rpm_reserved returns the Rpm_reserved field from the record's packed storage.
+func (s *Rr_pco_match) Rpm_reserved() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[6:8]))
+}
+
+// SetRpm_reserved updates the Rpm_reserved field in the record's packed storage.
+func (s *Rr_pco_match) SetRpm_reserved(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[6:8], uint16(v))
+}
+
+// Rpm_prefix returns the Rpm_prefix field from the record's packed storage.
+func (s *Rr_pco_match) Rpm_prefix() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetRpm_prefix updates the Rpm_prefix field in the record's packed storage.
+func (s *Rr_pco_match) SetRpm_prefix(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Rr_pco_use
@@ -7453,14 +13946,94 @@ type Rr_pco_match struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/rr_pco_use
 type Rr_pco_use struct {
-	Rpu_uselen  U_int8_t
-	Rpu_keeplen U_int8_t
-	Rpu_ramask  U_int8_t
-	Rpu_raflags U_int8_t
-	Rpu_vltime  U_int32_t
-	Rpu_pltime  U_int32_t
-	Rpu_flags   U_int32_t
-	Rpu_prefix  [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [32]byte
+}
+
+// Rpu_uselen returns the Rpu_uselen field from the record's packed storage.
+func (s *Rr_pco_use) Rpu_uselen() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetRpu_uselen updates the Rpu_uselen field in the record's packed storage.
+func (s *Rr_pco_use) SetRpu_uselen(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Rpu_keeplen returns the Rpu_keeplen field from the record's packed storage.
+func (s *Rr_pco_use) Rpu_keeplen() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetRpu_keeplen updates the Rpu_keeplen field in the record's packed storage.
+func (s *Rr_pco_use) SetRpu_keeplen(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Rpu_ramask returns the Rpu_ramask field from the record's packed storage.
+func (s *Rr_pco_use) Rpu_ramask() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetRpu_ramask updates the Rpu_ramask field in the record's packed storage.
+func (s *Rr_pco_use) SetRpu_ramask(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Rpu_raflags returns the Rpu_raflags field from the record's packed storage.
+func (s *Rr_pco_use) Rpu_raflags() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[3]))
+}
+
+// SetRpu_raflags updates the Rpu_raflags field in the record's packed storage.
+func (s *Rr_pco_use) SetRpu_raflags(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[3])) = v
+}
+
+// Rpu_vltime returns the Rpu_vltime field from the record's packed storage.
+func (s *Rr_pco_use) Rpu_vltime() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetRpu_vltime updates the Rpu_vltime field in the record's packed storage.
+func (s *Rr_pco_use) SetRpu_vltime(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Rpu_pltime returns the Rpu_pltime field from the record's packed storage.
+func (s *Rr_pco_use) Rpu_pltime() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetRpu_pltime updates the Rpu_pltime field in the record's packed storage.
+func (s *Rr_pco_use) SetRpu_pltime(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Rpu_flags returns the Rpu_flags field from the record's packed storage.
+func (s *Rr_pco_use) Rpu_flags() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetRpu_flags updates the Rpu_flags field in the record's packed storage.
+func (s *Rr_pco_use) SetRpu_flags(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Rpu_prefix returns the Rpu_prefix field from the record's packed storage.
+func (s *Rr_pco_use) Rpu_prefix() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[16]))
+}
+
+// SetRpu_prefix updates the Rpu_prefix field in the record's packed storage.
+func (s *Rr_pco_use) SetRpu_prefix(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[16])) = v
 }
 
 // Rr_result
@@ -7468,11 +14041,64 @@ type Rr_pco_use struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/rr_result
 type Rr_result struct {
-	Rrr_flags      U_int16_t
-	Rrr_ordinal    U_int8_t
-	Rrr_matchedlen U_int8_t
-	Rrr_ifid       U_int32_t
-	Rrr_prefix     [4]uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Rrr_flags returns the Rrr_flags field from the record's packed storage.
+func (s *Rr_result) Rrr_flags() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[0:2]))
+}
+
+// SetRrr_flags updates the Rrr_flags field in the record's packed storage.
+func (s *Rr_result) SetRrr_flags(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[0:2], uint16(v))
+}
+
+// Rrr_ordinal returns the Rrr_ordinal field from the record's packed storage.
+func (s *Rr_result) Rrr_ordinal() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetRrr_ordinal updates the Rrr_ordinal field in the record's packed storage.
+func (s *Rr_result) SetRrr_ordinal(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Rrr_matchedlen returns the Rrr_matchedlen field from the record's packed storage.
+func (s *Rr_result) Rrr_matchedlen() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[3]))
+}
+
+// SetRrr_matchedlen updates the Rrr_matchedlen field in the record's packed storage.
+func (s *Rr_result) SetRrr_matchedlen(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[3])) = v
+}
+
+// Rrr_ifid returns the Rrr_ifid field from the record's packed storage.
+func (s *Rr_result) Rrr_ifid() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetRrr_ifid updates the Rrr_ifid field in the record's packed storage.
+func (s *Rr_result) SetRrr_ifid(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Rrr_prefix returns the Rrr_prefix field from the record's packed storage.
+func (s *Rr_result) Rrr_prefix() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetRrr_prefix updates the Rrr_prefix field in the record's packed storage.
+func (s *Rr_result) SetRrr_prefix(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Rslvmulti_req
@@ -8192,9 +14818,44 @@ func (s *Scattered_relocation_info) SetR_scattered(v uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/searchstate
 type Searchstate struct {
-	Ss_union_flags uint32
-	Ss_union_layer uint32
-	Ss_fsstate     [548]U_char
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [556]byte
+}
+
+// Ss_union_flags returns the Ss_union_flags field from the record's packed storage.
+func (s *Searchstate) Ss_union_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetSs_union_flags updates the Ss_union_flags field in the record's packed storage.
+func (s *Searchstate) SetSs_union_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Ss_union_layer returns the Ss_union_layer field from the record's packed storage.
+func (s *Searchstate) Ss_union_layer() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetSs_union_layer updates the Ss_union_layer field in the record's packed storage.
+func (s *Searchstate) SetSs_union_layer(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Ss_fsstate returns the Ss_fsstate field from the record's packed storage.
+func (s *Searchstate) Ss_fsstate() [548]U_char {
+	return *(*[548]U_char)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetSs_fsstate updates the Ss_fsstate field in the record's packed storage.
+func (s *Searchstate) SetSs_fsstate(v [548]U_char) {
+	*(*[548]U_char)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Section
@@ -8589,11 +15250,64 @@ type Sockaddr_un struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/sockaddr_vm
 type Sockaddr_vm struct {
-	Svm_len       uint8
-	Svm_family    uint8
-	Svm_reserved1 uint16
-	Svm_port      uint32
-	Svm_cid       uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [12]byte
+}
+
+// Svm_len returns the Svm_len field from the record's packed storage.
+func (s *Sockaddr_vm) Svm_len() uint8 {
+	return uint8(s.storage[0])
+}
+
+// SetSvm_len updates the Svm_len field in the record's packed storage.
+func (s *Sockaddr_vm) SetSvm_len(v uint8) {
+	s.storage[0] = uint8(v)
+}
+
+// Svm_family returns the Svm_family field from the record's packed storage.
+func (s *Sockaddr_vm) Svm_family() uint8 {
+	return uint8(s.storage[1])
+}
+
+// SetSvm_family updates the Svm_family field in the record's packed storage.
+func (s *Sockaddr_vm) SetSvm_family(v uint8) {
+	s.storage[1] = uint8(v)
+}
+
+// Svm_reserved1 returns the Svm_reserved1 field from the record's packed storage.
+func (s *Sockaddr_vm) Svm_reserved1() uint16 {
+	return uint16(binary.NativeEndian.Uint16(s.storage[2:4]))
+}
+
+// SetSvm_reserved1 updates the Svm_reserved1 field in the record's packed storage.
+func (s *Sockaddr_vm) SetSvm_reserved1(v uint16) {
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
+}
+
+// Svm_port returns the Svm_port field from the record's packed storage.
+func (s *Sockaddr_vm) Svm_port() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetSvm_port updates the Svm_port field in the record's packed storage.
+func (s *Sockaddr_vm) SetSvm_port(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Svm_cid returns the Svm_cid field from the record's packed storage.
+func (s *Sockaddr_vm) Svm_cid() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetSvm_cid updates the Svm_cid field in the record's packed storage.
+func (s *Sockaddr_vm) SetSvm_cid(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
 }
 
 // Sockproto
@@ -8668,8 +15382,34 @@ type Stack_snapshot_stacktop struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_cpu_architecture
 type Stackshot_cpu_architecture struct {
-	Cputype    int32
-	Cpusubtype int32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [8]byte
+}
+
+// Cputype returns the Cputype field from the record's packed storage.
+func (s *Stackshot_cpu_architecture) Cputype() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetCputype updates the Cputype field in the record's packed storage.
+func (s *Stackshot_cpu_architecture) SetCputype(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Cpusubtype returns the Cpusubtype field from the record's packed storage.
+func (s *Stackshot_cpu_architecture) Cpusubtype() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetCpusubtype updates the Cpusubtype field in the record's packed storage.
+func (s *Stackshot_cpu_architecture) SetCpusubtype(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
 }
 
 // Stackshot_cpu_times
@@ -8677,8 +15417,34 @@ type Stackshot_cpu_architecture struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_cpu_times
 type Stackshot_cpu_times struct {
-	User_usec   uint64
-	System_usec uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// User_usec returns the User_usec field from the record's packed storage.
+func (s *Stackshot_cpu_times) User_usec() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetUser_usec updates the User_usec field in the record's packed storage.
+func (s *Stackshot_cpu_times) SetUser_usec(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// System_usec returns the System_usec field from the record's packed storage.
+func (s *Stackshot_cpu_times) System_usec() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetSystem_usec updates the System_usec field in the record's packed storage.
+func (s *Stackshot_cpu_times) SetSystem_usec(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
 // Stackshot_cpu_times_v2
@@ -8686,9 +15452,44 @@ type Stackshot_cpu_times struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_cpu_times_v2
 type Stackshot_cpu_times_v2 struct {
-	User_usec     uint64
-	System_usec   uint64
-	Runnable_usec uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// User_usec returns the User_usec field from the record's packed storage.
+func (s *Stackshot_cpu_times_v2) User_usec() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetUser_usec updates the User_usec field in the record's packed storage.
+func (s *Stackshot_cpu_times_v2) SetUser_usec(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// System_usec returns the System_usec field from the record's packed storage.
+func (s *Stackshot_cpu_times_v2) System_usec() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetSystem_usec updates the System_usec field in the record's packed storage.
+func (s *Stackshot_cpu_times_v2) SetSystem_usec(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Runnable_usec returns the Runnable_usec field from the record's packed storage.
+func (s *Stackshot_cpu_times_v2) Runnable_usec() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetRunnable_usec updates the Runnable_usec field in the record's packed storage.
+func (s *Stackshot_cpu_times_v2) SetRunnable_usec(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
 }
 
 // Stackshot_duration
@@ -8696,8 +15497,34 @@ type Stackshot_cpu_times_v2 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_duration
 type Stackshot_duration struct {
-	Stackshot_duration       uint64
-	Stackshot_duration_outer uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Stackshot_duration returns the Stackshot_duration field from the record's packed storage.
+func (s *Stackshot_duration) Stackshot_duration() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetStackshot_duration updates the Stackshot_duration field in the record's packed storage.
+func (s *Stackshot_duration) SetStackshot_duration(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Stackshot_duration_outer returns the Stackshot_duration_outer field from the record's packed storage.
+func (s *Stackshot_duration) Stackshot_duration_outer() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetStackshot_duration_outer updates the Stackshot_duration_outer field in the record's packed storage.
+func (s *Stackshot_duration) SetStackshot_duration_outer(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
 // Stackshot_duration_v2
@@ -8705,9 +15532,44 @@ type Stackshot_duration struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_duration_v2
 type Stackshot_duration_v2 struct {
-	Stackshot_duration       uint64
-	Stackshot_duration_outer uint64
-	Stackshot_duration_prior uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Stackshot_duration returns the Stackshot_duration field from the record's packed storage.
+func (s *Stackshot_duration_v2) Stackshot_duration() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetStackshot_duration updates the Stackshot_duration field in the record's packed storage.
+func (s *Stackshot_duration_v2) SetStackshot_duration(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Stackshot_duration_outer returns the Stackshot_duration_outer field from the record's packed storage.
+func (s *Stackshot_duration_v2) Stackshot_duration_outer() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetStackshot_duration_outer updates the Stackshot_duration_outer field in the record's packed storage.
+func (s *Stackshot_duration_v2) SetStackshot_duration_outer(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Stackshot_duration_prior returns the Stackshot_duration_prior field from the record's packed storage.
+func (s *Stackshot_duration_v2) Stackshot_duration_prior() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetStackshot_duration_prior updates the Stackshot_duration_prior field in the record's packed storage.
+func (s *Stackshot_duration_v2) SetStackshot_duration_prior(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
 }
 
 // Stackshot_fault_stats
@@ -8715,10 +15577,54 @@ type Stackshot_duration_v2 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_fault_stats
 type Stackshot_fault_stats struct {
-	Sfs_pages_faulted_in      uint32
-	Sfs_time_spent_faulting   uint64
-	Sfs_system_max_fault_time uint64
-	Sfs_stopped_faulting      uint8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [21]byte
+}
+
+// Sfs_pages_faulted_in returns the Sfs_pages_faulted_in field from the record's packed storage.
+func (s *Stackshot_fault_stats) Sfs_pages_faulted_in() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetSfs_pages_faulted_in updates the Sfs_pages_faulted_in field in the record's packed storage.
+func (s *Stackshot_fault_stats) SetSfs_pages_faulted_in(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Sfs_time_spent_faulting returns the Sfs_time_spent_faulting field from the record's packed storage.
+func (s *Stackshot_fault_stats) Sfs_time_spent_faulting() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[4:12]))
+}
+
+// SetSfs_time_spent_faulting updates the Sfs_time_spent_faulting field in the record's packed storage.
+func (s *Stackshot_fault_stats) SetSfs_time_spent_faulting(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
+}
+
+// Sfs_system_max_fault_time returns the Sfs_system_max_fault_time field from the record's packed storage.
+func (s *Stackshot_fault_stats) Sfs_system_max_fault_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[12:20]))
+}
+
+// SetSfs_system_max_fault_time updates the Sfs_system_max_fault_time field in the record's packed storage.
+func (s *Stackshot_fault_stats) SetSfs_system_max_fault_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
+}
+
+// Sfs_stopped_faulting returns the Sfs_stopped_faulting field from the record's packed storage.
+func (s *Stackshot_fault_stats) Sfs_stopped_faulting() uint8 {
+	return uint8(s.storage[20])
+}
+
+// SetSfs_stopped_faulting updates the Sfs_stopped_faulting field in the record's packed storage.
+func (s *Stackshot_fault_stats) SetSfs_stopped_faulting(v uint8) {
+	s.storage[20] = uint8(v)
 }
 
 // Stackshot_latency_collection
@@ -8726,10 +15632,54 @@ type Stackshot_fault_stats struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_latency_collection
 type Stackshot_latency_collection struct {
-	Latency_version                         uint64
-	Setup_latency                           uint64
-	Total_task_iteration_latency            uint64
-	Total_terminated_task_iteration_latency uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [32]byte
+}
+
+// Latency_version returns the Latency_version field from the record's packed storage.
+func (s *Stackshot_latency_collection) Latency_version() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetLatency_version updates the Latency_version field in the record's packed storage.
+func (s *Stackshot_latency_collection) SetLatency_version(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Setup_latency returns the Setup_latency field from the record's packed storage.
+func (s *Stackshot_latency_collection) Setup_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetSetup_latency updates the Setup_latency field in the record's packed storage.
+func (s *Stackshot_latency_collection) SetSetup_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Total_task_iteration_latency returns the Total_task_iteration_latency field from the record's packed storage.
+func (s *Stackshot_latency_collection) Total_task_iteration_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetTotal_task_iteration_latency updates the Total_task_iteration_latency field in the record's packed storage.
+func (s *Stackshot_latency_collection) SetTotal_task_iteration_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Total_terminated_task_iteration_latency returns the Total_terminated_task_iteration_latency field from the record's packed storage.
+func (s *Stackshot_latency_collection) Total_terminated_task_iteration_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTotal_terminated_task_iteration_latency updates the Total_terminated_task_iteration_latency field in the record's packed storage.
+func (s *Stackshot_latency_collection) SetTotal_terminated_task_iteration_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
 // Stackshot_latency_collection_v2
@@ -8737,19 +15687,144 @@ type Stackshot_latency_collection struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_latency_collection_v2
 type Stackshot_latency_collection_v2 struct {
-	Latency_version                            uint64
-	Setup_latency_mt                           uint64
-	Total_task_iteration_latency_mt            uint64
-	Total_terminated_task_iteration_latency_mt uint64
-	Task_queue_building_latency_mt             uint64
-	Terminated_task_queue_building_latency_mt  uint64
-	Cpu_wait_latency_mt                        uint64
-	Main_cpu_number                            int32
-	Calling_cpu_number                         int32
-	Buffer_size                                uint64
-	Buffer_used                                uint64
-	Buffer_overhead                            uint64
-	Buffer_count                               uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [96]byte
+}
+
+// Latency_version returns the Latency_version field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Latency_version() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetLatency_version updates the Latency_version field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetLatency_version(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Setup_latency_mt returns the Setup_latency_mt field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Setup_latency_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetSetup_latency_mt updates the Setup_latency_mt field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetSetup_latency_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Total_task_iteration_latency_mt returns the Total_task_iteration_latency_mt field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Total_task_iteration_latency_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetTotal_task_iteration_latency_mt updates the Total_task_iteration_latency_mt field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetTotal_task_iteration_latency_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Total_terminated_task_iteration_latency_mt returns the Total_terminated_task_iteration_latency_mt field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Total_terminated_task_iteration_latency_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTotal_terminated_task_iteration_latency_mt updates the Total_terminated_task_iteration_latency_mt field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetTotal_terminated_task_iteration_latency_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Task_queue_building_latency_mt returns the Task_queue_building_latency_mt field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Task_queue_building_latency_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetTask_queue_building_latency_mt updates the Task_queue_building_latency_mt field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetTask_queue_building_latency_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Terminated_task_queue_building_latency_mt returns the Terminated_task_queue_building_latency_mt field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Terminated_task_queue_building_latency_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetTerminated_task_queue_building_latency_mt updates the Terminated_task_queue_building_latency_mt field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetTerminated_task_queue_building_latency_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Cpu_wait_latency_mt returns the Cpu_wait_latency_mt field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Cpu_wait_latency_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetCpu_wait_latency_mt updates the Cpu_wait_latency_mt field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetCpu_wait_latency_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Main_cpu_number returns the Main_cpu_number field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Main_cpu_number() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetMain_cpu_number updates the Main_cpu_number field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetMain_cpu_number(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Calling_cpu_number returns the Calling_cpu_number field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Calling_cpu_number() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[60:64]))
+}
+
+// SetCalling_cpu_number updates the Calling_cpu_number field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetCalling_cpu_number(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[60:64], uint32(v))
+}
+
+// Buffer_size returns the Buffer_size field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Buffer_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetBuffer_size updates the Buffer_size field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetBuffer_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// Buffer_used returns the Buffer_used field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Buffer_used() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetBuffer_used updates the Buffer_used field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetBuffer_used(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// Buffer_overhead returns the Buffer_overhead field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Buffer_overhead() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[80:88]))
+}
+
+// SetBuffer_overhead updates the Buffer_overhead field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetBuffer_overhead(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[80:88], uint64(v))
+}
+
+// Buffer_count returns the Buffer_count field from the record's packed storage.
+func (s *Stackshot_latency_collection_v2) Buffer_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[88:96]))
+}
+
+// SetBuffer_count updates the Buffer_count field in the record's packed storage.
+func (s *Stackshot_latency_collection_v2) SetBuffer_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[88:96], uint64(v))
 }
 
 // Stackshot_latency_cpu
@@ -8757,18 +15832,134 @@ type Stackshot_latency_collection_v2 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_latency_cpu
 type Stackshot_latency_cpu struct {
-	Cpu_number            int32
-	Cluster_type          int32
-	Init_latency_mt       uint64
-	Workqueue_latency_mt  uint64
-	Total_latency_mt      uint64
-	Total_cycles          uint64
-	Total_instrs          uint64
-	Tasks_processed       uint64
-	Threads_processed     uint64
-	Faulting_time_mt      uint64
-	Total_buf             uint64
-	Intercluster_buf_used uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [88]byte
+}
+
+// Cpu_number returns the Cpu_number field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Cpu_number() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetCpu_number updates the Cpu_number field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetCpu_number(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Cluster_type returns the Cluster_type field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Cluster_type() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetCluster_type updates the Cluster_type field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetCluster_type(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Init_latency_mt returns the Init_latency_mt field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Init_latency_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetInit_latency_mt updates the Init_latency_mt field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetInit_latency_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Workqueue_latency_mt returns the Workqueue_latency_mt field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Workqueue_latency_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetWorkqueue_latency_mt updates the Workqueue_latency_mt field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetWorkqueue_latency_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Total_latency_mt returns the Total_latency_mt field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Total_latency_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTotal_latency_mt updates the Total_latency_mt field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetTotal_latency_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Total_cycles returns the Total_cycles field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Total_cycles() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetTotal_cycles updates the Total_cycles field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetTotal_cycles(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Total_instrs returns the Total_instrs field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Total_instrs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetTotal_instrs updates the Total_instrs field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetTotal_instrs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Tasks_processed returns the Tasks_processed field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Tasks_processed() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetTasks_processed updates the Tasks_processed field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetTasks_processed(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Threads_processed returns the Threads_processed field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Threads_processed() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[56:64]))
+}
+
+// SetThreads_processed updates the Threads_processed field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetThreads_processed(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[56:64], uint64(v))
+}
+
+// Faulting_time_mt returns the Faulting_time_mt field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Faulting_time_mt() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetFaulting_time_mt updates the Faulting_time_mt field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetFaulting_time_mt(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// Total_buf returns the Total_buf field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Total_buf() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetTotal_buf updates the Total_buf field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetTotal_buf(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// Intercluster_buf_used returns the Intercluster_buf_used field from the record's packed storage.
+func (s *Stackshot_latency_cpu) Intercluster_buf_used() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[80:88]))
+}
+
+// SetIntercluster_buf_used updates the Intercluster_buf_used field in the record's packed storage.
+func (s *Stackshot_latency_cpu) SetIntercluster_buf_used(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[80:88], uint64(v))
 }
 
 // Stackshot_latency_task
@@ -8776,16 +15967,114 @@ type Stackshot_latency_cpu struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_latency_task
 type Stackshot_latency_task struct {
-	Task_uniqueid                  uint64
-	Setup_latency                  uint64
-	Task_thread_count_loop_latency uint64
-	Task_thread_data_loop_latency  uint64
-	Cur_tsnap_latency              uint64
-	Pmap_latency                   uint64
-	Bsd_proc_ids_latency           uint64
-	Misc_latency                   uint64
-	Misc2_latency                  uint64
-	End_latency                    uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [80]byte
+}
+
+// Task_uniqueid returns the Task_uniqueid field from the record's packed storage.
+func (s *Stackshot_latency_task) Task_uniqueid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTask_uniqueid updates the Task_uniqueid field in the record's packed storage.
+func (s *Stackshot_latency_task) SetTask_uniqueid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Setup_latency returns the Setup_latency field from the record's packed storage.
+func (s *Stackshot_latency_task) Setup_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetSetup_latency updates the Setup_latency field in the record's packed storage.
+func (s *Stackshot_latency_task) SetSetup_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Task_thread_count_loop_latency returns the Task_thread_count_loop_latency field from the record's packed storage.
+func (s *Stackshot_latency_task) Task_thread_count_loop_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetTask_thread_count_loop_latency updates the Task_thread_count_loop_latency field in the record's packed storage.
+func (s *Stackshot_latency_task) SetTask_thread_count_loop_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Task_thread_data_loop_latency returns the Task_thread_data_loop_latency field from the record's packed storage.
+func (s *Stackshot_latency_task) Task_thread_data_loop_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTask_thread_data_loop_latency updates the Task_thread_data_loop_latency field in the record's packed storage.
+func (s *Stackshot_latency_task) SetTask_thread_data_loop_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Cur_tsnap_latency returns the Cur_tsnap_latency field from the record's packed storage.
+func (s *Stackshot_latency_task) Cur_tsnap_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetCur_tsnap_latency updates the Cur_tsnap_latency field in the record's packed storage.
+func (s *Stackshot_latency_task) SetCur_tsnap_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Pmap_latency returns the Pmap_latency field from the record's packed storage.
+func (s *Stackshot_latency_task) Pmap_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetPmap_latency updates the Pmap_latency field in the record's packed storage.
+func (s *Stackshot_latency_task) SetPmap_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Bsd_proc_ids_latency returns the Bsd_proc_ids_latency field from the record's packed storage.
+func (s *Stackshot_latency_task) Bsd_proc_ids_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetBsd_proc_ids_latency updates the Bsd_proc_ids_latency field in the record's packed storage.
+func (s *Stackshot_latency_task) SetBsd_proc_ids_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Misc_latency returns the Misc_latency field from the record's packed storage.
+func (s *Stackshot_latency_task) Misc_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[56:64]))
+}
+
+// SetMisc_latency updates the Misc_latency field in the record's packed storage.
+func (s *Stackshot_latency_task) SetMisc_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[56:64], uint64(v))
+}
+
+// Misc2_latency returns the Misc2_latency field from the record's packed storage.
+func (s *Stackshot_latency_task) Misc2_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetMisc2_latency updates the Misc2_latency field in the record's packed storage.
+func (s *Stackshot_latency_task) SetMisc2_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// End_latency returns the End_latency field from the record's packed storage.
+func (s *Stackshot_latency_task) End_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetEnd_latency updates the End_latency field in the record's packed storage.
+func (s *Stackshot_latency_task) SetEnd_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
 }
 
 // Stackshot_latency_thread
@@ -8793,16 +16082,114 @@ type Stackshot_latency_task struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_latency_thread
 type Stackshot_latency_thread struct {
-	Thread_id               uint64
-	Cur_thsnap1_latency     uint64
-	Dispatch_serial_latency uint64
-	Dispatch_label_latency  uint64
-	Cur_thsnap2_latency     uint64
-	Thread_name_latency     uint64
-	Sur_times_latency       uint64
-	User_stack_latency      uint64
-	Kernel_stack_latency    uint64
-	Misc_latency            uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [80]byte
+}
+
+// Thread_id returns the Thread_id field from the record's packed storage.
+func (s *Stackshot_latency_thread) Thread_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetThread_id updates the Thread_id field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetThread_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Cur_thsnap1_latency returns the Cur_thsnap1_latency field from the record's packed storage.
+func (s *Stackshot_latency_thread) Cur_thsnap1_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetCur_thsnap1_latency updates the Cur_thsnap1_latency field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetCur_thsnap1_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Dispatch_serial_latency returns the Dispatch_serial_latency field from the record's packed storage.
+func (s *Stackshot_latency_thread) Dispatch_serial_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetDispatch_serial_latency updates the Dispatch_serial_latency field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetDispatch_serial_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Dispatch_label_latency returns the Dispatch_label_latency field from the record's packed storage.
+func (s *Stackshot_latency_thread) Dispatch_label_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetDispatch_label_latency updates the Dispatch_label_latency field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetDispatch_label_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Cur_thsnap2_latency returns the Cur_thsnap2_latency field from the record's packed storage.
+func (s *Stackshot_latency_thread) Cur_thsnap2_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetCur_thsnap2_latency updates the Cur_thsnap2_latency field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetCur_thsnap2_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Thread_name_latency returns the Thread_name_latency field from the record's packed storage.
+func (s *Stackshot_latency_thread) Thread_name_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetThread_name_latency updates the Thread_name_latency field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetThread_name_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Sur_times_latency returns the Sur_times_latency field from the record's packed storage.
+func (s *Stackshot_latency_thread) Sur_times_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetSur_times_latency updates the Sur_times_latency field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetSur_times_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// User_stack_latency returns the User_stack_latency field from the record's packed storage.
+func (s *Stackshot_latency_thread) User_stack_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[56:64]))
+}
+
+// SetUser_stack_latency updates the User_stack_latency field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetUser_stack_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[56:64], uint64(v))
+}
+
+// Kernel_stack_latency returns the Kernel_stack_latency field from the record's packed storage.
+func (s *Stackshot_latency_thread) Kernel_stack_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetKernel_stack_latency updates the Kernel_stack_latency field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetKernel_stack_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// Misc_latency returns the Misc_latency field from the record's packed storage.
+func (s *Stackshot_latency_thread) Misc_latency() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetMisc_latency updates the Misc_latency field in the record's packed storage.
+func (s *Stackshot_latency_thread) SetMisc_latency(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
 }
 
 // Stackshot_suspension_info
@@ -8810,10 +16197,54 @@ type Stackshot_latency_thread struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_suspension_info
 type Stackshot_suspension_info struct {
-	Tss_last_start uint64
-	Tss_last_end   uint64
-	Tss_count      uint64
-	Tss_duration   uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [32]byte
+}
+
+// Tss_last_start returns the Tss_last_start field from the record's packed storage.
+func (s *Stackshot_suspension_info) Tss_last_start() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTss_last_start updates the Tss_last_start field in the record's packed storage.
+func (s *Stackshot_suspension_info) SetTss_last_start(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tss_last_end returns the Tss_last_end field from the record's packed storage.
+func (s *Stackshot_suspension_info) Tss_last_end() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetTss_last_end updates the Tss_last_end field in the record's packed storage.
+func (s *Stackshot_suspension_info) SetTss_last_end(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Tss_count returns the Tss_count field from the record's packed storage.
+func (s *Stackshot_suspension_info) Tss_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetTss_count updates the Tss_count field in the record's packed storage.
+func (s *Stackshot_suspension_info) SetTss_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Tss_duration returns the Tss_duration field from the record's packed storage.
+func (s *Stackshot_suspension_info) Tss_duration() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTss_duration updates the Tss_duration field in the record's packed storage.
+func (s *Stackshot_suspension_info) SetTss_duration(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
 // Stackshot_suspension_source
@@ -8821,10 +16252,54 @@ type Stackshot_suspension_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_suspension_source
 type Stackshot_suspension_source struct {
-	Tss_time     uint64
-	Tss_tid      uint64
-	Tss_pid      int32
-	Tss_procname [65]int8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [85]byte
+}
+
+// Tss_time returns the Tss_time field from the record's packed storage.
+func (s *Stackshot_suspension_source) Tss_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTss_time updates the Tss_time field in the record's packed storage.
+func (s *Stackshot_suspension_source) SetTss_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tss_tid returns the Tss_tid field from the record's packed storage.
+func (s *Stackshot_suspension_source) Tss_tid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetTss_tid updates the Tss_tid field in the record's packed storage.
+func (s *Stackshot_suspension_source) SetTss_tid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Tss_pid returns the Tss_pid field from the record's packed storage.
+func (s *Stackshot_suspension_source) Tss_pid() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetTss_pid updates the Tss_pid field in the record's packed storage.
+func (s *Stackshot_suspension_source) SetTss_pid(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
+}
+
+// Tss_procname returns the Tss_procname field from the record's packed storage.
+func (s *Stackshot_suspension_source) Tss_procname() [65]int8 {
+	return *(*[65]int8)(unsafe.Pointer(&s.storage[20]))
+}
+
+// SetTss_procname updates the Tss_procname field in the record's packed storage.
+func (s *Stackshot_suspension_source) SetTss_procname(v [65]int8) {
+	*(*[65]int8)(unsafe.Pointer(&s.storage[20])) = v
 }
 
 // Stackshot_task_codesigning_info
@@ -8832,8 +16307,34 @@ type Stackshot_suspension_source struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/stackshot_task_codesigning_info
 type Stackshot_task_codesigning_info struct {
-	Csflags        uint64
-	Cs_trust_level uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [12]byte
+}
+
+// Csflags returns the Csflags field from the record's packed storage.
+func (s *Stackshot_task_codesigning_info) Csflags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetCsflags updates the Csflags field in the record's packed storage.
+func (s *Stackshot_task_codesigning_info) SetCsflags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Cs_trust_level returns the Cs_trust_level field from the record's packed storage.
+func (s *Stackshot_task_codesigning_info) Cs_trust_level() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetCs_trust_level updates the Cs_trust_level field in the record's packed storage.
+func (s *Stackshot_task_codesigning_info) SetCs_trust_level(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
 }
 
 // Stat
@@ -8988,19 +16489,144 @@ type Task_access_subsystem struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/task_delta_snapshot_v2
 type Task_delta_snapshot_v2 struct {
-	Tds_unique_pid                        uint64
-	Tds_ss_flags                          uint64
-	Tds_user_time_in_terminated_threads   uint64
-	Tds_system_time_in_terminated_threads uint64
-	Tds_task_size                         uint64
-	Tds_max_resident_size                 uint64
-	Tds_suspend_count                     uint32
-	Tds_faults                            uint32
-	Tds_pageins                           uint32
-	Tds_cow_faults                        uint32
-	Tds_was_throttled                     uint32
-	Tds_did_throttle                      uint32
-	Tds_latency_qos                       uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [76]byte
+}
+
+// Tds_unique_pid returns the Tds_unique_pid field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_unique_pid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTds_unique_pid updates the Tds_unique_pid field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_unique_pid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tds_ss_flags returns the Tds_ss_flags field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_ss_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetTds_ss_flags updates the Tds_ss_flags field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_ss_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Tds_user_time_in_terminated_threads returns the Tds_user_time_in_terminated_threads field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_user_time_in_terminated_threads() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetTds_user_time_in_terminated_threads updates the Tds_user_time_in_terminated_threads field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_user_time_in_terminated_threads(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Tds_system_time_in_terminated_threads returns the Tds_system_time_in_terminated_threads field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_system_time_in_terminated_threads() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTds_system_time_in_terminated_threads updates the Tds_system_time_in_terminated_threads field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_system_time_in_terminated_threads(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Tds_task_size returns the Tds_task_size field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_task_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetTds_task_size updates the Tds_task_size field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_task_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Tds_max_resident_size returns the Tds_max_resident_size field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_max_resident_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetTds_max_resident_size updates the Tds_max_resident_size field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_max_resident_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Tds_suspend_count returns the Tds_suspend_count field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_suspend_count() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[48:52]))
+}
+
+// SetTds_suspend_count updates the Tds_suspend_count field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_suspend_count(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[48:52], uint32(v))
+}
+
+// Tds_faults returns the Tds_faults field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_faults() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[52:56]))
+}
+
+// SetTds_faults updates the Tds_faults field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_faults(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[52:56], uint32(v))
+}
+
+// Tds_pageins returns the Tds_pageins field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_pageins() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetTds_pageins updates the Tds_pageins field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_pageins(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Tds_cow_faults returns the Tds_cow_faults field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_cow_faults() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[60:64]))
+}
+
+// SetTds_cow_faults updates the Tds_cow_faults field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_cow_faults(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[60:64], uint32(v))
+}
+
+// Tds_was_throttled returns the Tds_was_throttled field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_was_throttled() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[64:68]))
+}
+
+// SetTds_was_throttled updates the Tds_was_throttled field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_was_throttled(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[64:68], uint32(v))
+}
+
+// Tds_did_throttle returns the Tds_did_throttle field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_did_throttle() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[68:72]))
+}
+
+// SetTds_did_throttle updates the Tds_did_throttle field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_did_throttle(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[68:72], uint32(v))
+}
+
+// Tds_latency_qos returns the Tds_latency_qos field from the record's packed storage.
+func (s *Task_delta_snapshot_v2) Tds_latency_qos() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[72:76]))
+}
+
+// SetTds_latency_qos updates the Tds_latency_qos field in the record's packed storage.
+func (s *Task_delta_snapshot_v2) SetTds_latency_qos(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[72:76], uint32(v))
 }
 
 // Task_snapshot
@@ -9008,41 +16634,364 @@ type Task_delta_snapshot_v2 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/task_snapshot
 type Task_snapshot struct {
-	Snapshot_magic                    uint32
-	Pid                               int32
-	Uniqueid                          uint64
-	User_time_in_terminated_threads   uint64
-	System_time_in_terminated_threads uint64
-	Shared_cache_identifier           [16]uint8
-	Shared_cache_slide                uint64
-	Nloadinfos                        uint32
-	Suspend_count                     int32
-	Task_size                         int32
-	Faults                            int32
-	Pageins                           int32
-	Cow_faults                        int32
-	Ss_flags                          uint32
-	P_start_sec                       uint64
-	P_start_usec                      uint64
-	P_comm                            [17]int8
-	Was_throttled                     uint32
-	Did_throttle                      uint32
-	Latency_qos                       uint32
-	Disk_reads_count                  uint64
-	Disk_reads_size                   uint64
-	Disk_writes_count                 uint64
-	Disk_writes_size                  uint64
-	Io_priority_count                 [4]uint64
-	Io_priority_size                  [4]uint64
-	Paging_count                      uint64
-	Paging_size                       uint64
-	Non_paging_count                  uint64
-	Non_paging_size                   uint64
-	Data_count                        uint64
-	Data_size                         uint64
-	Metadata_count                    uint64
-	Metadata_size                     uint64
-	Donating_pid_count                uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [293]byte
+}
+
+// Snapshot_magic returns the Snapshot_magic field from the record's packed storage.
+func (s *Task_snapshot) Snapshot_magic() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetSnapshot_magic updates the Snapshot_magic field in the record's packed storage.
+func (s *Task_snapshot) SetSnapshot_magic(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Pid returns the Pid field from the record's packed storage.
+func (s *Task_snapshot) Pid() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetPid updates the Pid field in the record's packed storage.
+func (s *Task_snapshot) SetPid(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Uniqueid returns the Uniqueid field from the record's packed storage.
+func (s *Task_snapshot) Uniqueid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetUniqueid updates the Uniqueid field in the record's packed storage.
+func (s *Task_snapshot) SetUniqueid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// User_time_in_terminated_threads returns the User_time_in_terminated_threads field from the record's packed storage.
+func (s *Task_snapshot) User_time_in_terminated_threads() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetUser_time_in_terminated_threads updates the User_time_in_terminated_threads field in the record's packed storage.
+func (s *Task_snapshot) SetUser_time_in_terminated_threads(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// System_time_in_terminated_threads returns the System_time_in_terminated_threads field from the record's packed storage.
+func (s *Task_snapshot) System_time_in_terminated_threads() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetSystem_time_in_terminated_threads updates the System_time_in_terminated_threads field in the record's packed storage.
+func (s *Task_snapshot) SetSystem_time_in_terminated_threads(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Shared_cache_identifier returns the Shared_cache_identifier field from the record's packed storage.
+func (s *Task_snapshot) Shared_cache_identifier() [16]uint8 {
+	return *(*[16]uint8)(unsafe.Pointer(&s.storage[32]))
+}
+
+// SetShared_cache_identifier updates the Shared_cache_identifier field in the record's packed storage.
+func (s *Task_snapshot) SetShared_cache_identifier(v [16]uint8) {
+	*(*[16]uint8)(unsafe.Pointer(&s.storage[32])) = v
+}
+
+// Shared_cache_slide returns the Shared_cache_slide field from the record's packed storage.
+func (s *Task_snapshot) Shared_cache_slide() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetShared_cache_slide updates the Shared_cache_slide field in the record's packed storage.
+func (s *Task_snapshot) SetShared_cache_slide(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Nloadinfos returns the Nloadinfos field from the record's packed storage.
+func (s *Task_snapshot) Nloadinfos() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetNloadinfos updates the Nloadinfos field in the record's packed storage.
+func (s *Task_snapshot) SetNloadinfos(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Suspend_count returns the Suspend_count field from the record's packed storage.
+func (s *Task_snapshot) Suspend_count() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[60:64]))
+}
+
+// SetSuspend_count updates the Suspend_count field in the record's packed storage.
+func (s *Task_snapshot) SetSuspend_count(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[60:64], uint32(v))
+}
+
+// Task_size returns the Task_size field from the record's packed storage.
+func (s *Task_snapshot) Task_size() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[64:68]))
+}
+
+// SetTask_size updates the Task_size field in the record's packed storage.
+func (s *Task_snapshot) SetTask_size(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[64:68], uint32(v))
+}
+
+// Faults returns the Faults field from the record's packed storage.
+func (s *Task_snapshot) Faults() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[68:72]))
+}
+
+// SetFaults updates the Faults field in the record's packed storage.
+func (s *Task_snapshot) SetFaults(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[68:72], uint32(v))
+}
+
+// Pageins returns the Pageins field from the record's packed storage.
+func (s *Task_snapshot) Pageins() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[72:76]))
+}
+
+// SetPageins updates the Pageins field in the record's packed storage.
+func (s *Task_snapshot) SetPageins(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[72:76], uint32(v))
+}
+
+// Cow_faults returns the Cow_faults field from the record's packed storage.
+func (s *Task_snapshot) Cow_faults() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[76:80]))
+}
+
+// SetCow_faults updates the Cow_faults field in the record's packed storage.
+func (s *Task_snapshot) SetCow_faults(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[76:80], uint32(v))
+}
+
+// Ss_flags returns the Ss_flags field from the record's packed storage.
+func (s *Task_snapshot) Ss_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[80:84]))
+}
+
+// SetSs_flags updates the Ss_flags field in the record's packed storage.
+func (s *Task_snapshot) SetSs_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[80:84], uint32(v))
+}
+
+// P_start_sec returns the P_start_sec field from the record's packed storage.
+func (s *Task_snapshot) P_start_sec() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[84:92]))
+}
+
+// SetP_start_sec updates the P_start_sec field in the record's packed storage.
+func (s *Task_snapshot) SetP_start_sec(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[84:92], uint64(v))
+}
+
+// P_start_usec returns the P_start_usec field from the record's packed storage.
+func (s *Task_snapshot) P_start_usec() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[92:100]))
+}
+
+// SetP_start_usec updates the P_start_usec field in the record's packed storage.
+func (s *Task_snapshot) SetP_start_usec(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[92:100], uint64(v))
+}
+
+// P_comm returns the P_comm field from the record's packed storage.
+func (s *Task_snapshot) P_comm() [17]int8 {
+	return *(*[17]int8)(unsafe.Pointer(&s.storage[100]))
+}
+
+// SetP_comm updates the P_comm field in the record's packed storage.
+func (s *Task_snapshot) SetP_comm(v [17]int8) {
+	*(*[17]int8)(unsafe.Pointer(&s.storage[100])) = v
+}
+
+// Was_throttled returns the Was_throttled field from the record's packed storage.
+func (s *Task_snapshot) Was_throttled() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[117:121]))
+}
+
+// SetWas_throttled updates the Was_throttled field in the record's packed storage.
+func (s *Task_snapshot) SetWas_throttled(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[117:121], uint32(v))
+}
+
+// Did_throttle returns the Did_throttle field from the record's packed storage.
+func (s *Task_snapshot) Did_throttle() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[121:125]))
+}
+
+// SetDid_throttle updates the Did_throttle field in the record's packed storage.
+func (s *Task_snapshot) SetDid_throttle(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[121:125], uint32(v))
+}
+
+// Latency_qos returns the Latency_qos field from the record's packed storage.
+func (s *Task_snapshot) Latency_qos() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[125:129]))
+}
+
+// SetLatency_qos updates the Latency_qos field in the record's packed storage.
+func (s *Task_snapshot) SetLatency_qos(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[125:129], uint32(v))
+}
+
+// Disk_reads_count returns the Disk_reads_count field from the record's packed storage.
+func (s *Task_snapshot) Disk_reads_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[129:137]))
+}
+
+// SetDisk_reads_count updates the Disk_reads_count field in the record's packed storage.
+func (s *Task_snapshot) SetDisk_reads_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[129:137], uint64(v))
+}
+
+// Disk_reads_size returns the Disk_reads_size field from the record's packed storage.
+func (s *Task_snapshot) Disk_reads_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[137:145]))
+}
+
+// SetDisk_reads_size updates the Disk_reads_size field in the record's packed storage.
+func (s *Task_snapshot) SetDisk_reads_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[137:145], uint64(v))
+}
+
+// Disk_writes_count returns the Disk_writes_count field from the record's packed storage.
+func (s *Task_snapshot) Disk_writes_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[145:153]))
+}
+
+// SetDisk_writes_count updates the Disk_writes_count field in the record's packed storage.
+func (s *Task_snapshot) SetDisk_writes_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[145:153], uint64(v))
+}
+
+// Disk_writes_size returns the Disk_writes_size field from the record's packed storage.
+func (s *Task_snapshot) Disk_writes_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[153:161]))
+}
+
+// SetDisk_writes_size updates the Disk_writes_size field in the record's packed storage.
+func (s *Task_snapshot) SetDisk_writes_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[153:161], uint64(v))
+}
+
+// Io_priority_count returns the Io_priority_count field from the record's packed storage.
+func (s *Task_snapshot) Io_priority_count() [4]uint64 {
+	return *(*[4]uint64)(unsafe.Pointer(&s.storage[161]))
+}
+
+// SetIo_priority_count updates the Io_priority_count field in the record's packed storage.
+func (s *Task_snapshot) SetIo_priority_count(v [4]uint64) {
+	*(*[4]uint64)(unsafe.Pointer(&s.storage[161])) = v
+}
+
+// Io_priority_size returns the Io_priority_size field from the record's packed storage.
+func (s *Task_snapshot) Io_priority_size() [4]uint64 {
+	return *(*[4]uint64)(unsafe.Pointer(&s.storage[193]))
+}
+
+// SetIo_priority_size updates the Io_priority_size field in the record's packed storage.
+func (s *Task_snapshot) SetIo_priority_size(v [4]uint64) {
+	*(*[4]uint64)(unsafe.Pointer(&s.storage[193])) = v
+}
+
+// Paging_count returns the Paging_count field from the record's packed storage.
+func (s *Task_snapshot) Paging_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[225:233]))
+}
+
+// SetPaging_count updates the Paging_count field in the record's packed storage.
+func (s *Task_snapshot) SetPaging_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[225:233], uint64(v))
+}
+
+// Paging_size returns the Paging_size field from the record's packed storage.
+func (s *Task_snapshot) Paging_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[233:241]))
+}
+
+// SetPaging_size updates the Paging_size field in the record's packed storage.
+func (s *Task_snapshot) SetPaging_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[233:241], uint64(v))
+}
+
+// Non_paging_count returns the Non_paging_count field from the record's packed storage.
+func (s *Task_snapshot) Non_paging_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[241:249]))
+}
+
+// SetNon_paging_count updates the Non_paging_count field in the record's packed storage.
+func (s *Task_snapshot) SetNon_paging_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[241:249], uint64(v))
+}
+
+// Non_paging_size returns the Non_paging_size field from the record's packed storage.
+func (s *Task_snapshot) Non_paging_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[249:257]))
+}
+
+// SetNon_paging_size updates the Non_paging_size field in the record's packed storage.
+func (s *Task_snapshot) SetNon_paging_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[249:257], uint64(v))
+}
+
+// Data_count returns the Data_count field from the record's packed storage.
+func (s *Task_snapshot) Data_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[257:265]))
+}
+
+// SetData_count updates the Data_count field in the record's packed storage.
+func (s *Task_snapshot) SetData_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[257:265], uint64(v))
+}
+
+// Data_size returns the Data_size field from the record's packed storage.
+func (s *Task_snapshot) Data_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[265:273]))
+}
+
+// SetData_size updates the Data_size field in the record's packed storage.
+func (s *Task_snapshot) SetData_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[265:273], uint64(v))
+}
+
+// Metadata_count returns the Metadata_count field from the record's packed storage.
+func (s *Task_snapshot) Metadata_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[273:281]))
+}
+
+// SetMetadata_count updates the Metadata_count field in the record's packed storage.
+func (s *Task_snapshot) SetMetadata_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[273:281], uint64(v))
+}
+
+// Metadata_size returns the Metadata_size field from the record's packed storage.
+func (s *Task_snapshot) Metadata_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[281:289]))
+}
+
+// SetMetadata_size updates the Metadata_size field in the record's packed storage.
+func (s *Task_snapshot) SetMetadata_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[281:289], uint64(v))
+}
+
+// Donating_pid_count returns the Donating_pid_count field from the record's packed storage.
+func (s *Task_snapshot) Donating_pid_count() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[289:293]))
+}
+
+// SetDonating_pid_count updates the Donating_pid_count field in the record's packed storage.
+func (s *Task_snapshot) SetDonating_pid_count(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[289:293], uint32(v))
 }
 
 // Task_snapshot_v2
@@ -9050,22 +16999,174 @@ type Task_snapshot struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/task_snapshot_v2
 type Task_snapshot_v2 struct {
-	Ts_unique_pid                        uint64
-	Ts_ss_flags                          uint64
-	Ts_user_time_in_terminated_threads   uint64
-	Ts_system_time_in_terminated_threads uint64
-	Ts_p_start_sec                       uint64
-	Ts_task_size                         uint64
-	Ts_max_resident_size                 uint64
-	Ts_suspend_count                     uint32
-	Ts_faults                            uint32
-	Ts_pageins                           uint32
-	Ts_cow_faults                        uint32
-	Ts_was_throttled                     uint32
-	Ts_did_throttle                      uint32
-	Ts_latency_qos                       uint32
-	Ts_pid                               int32
-	Ts_p_comm                            [32]int8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [120]byte
+}
+
+// Ts_unique_pid returns the Ts_unique_pid field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_unique_pid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTs_unique_pid updates the Ts_unique_pid field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_unique_pid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Ts_ss_flags returns the Ts_ss_flags field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_ss_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetTs_ss_flags updates the Ts_ss_flags field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_ss_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Ts_user_time_in_terminated_threads returns the Ts_user_time_in_terminated_threads field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_user_time_in_terminated_threads() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetTs_user_time_in_terminated_threads updates the Ts_user_time_in_terminated_threads field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_user_time_in_terminated_threads(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Ts_system_time_in_terminated_threads returns the Ts_system_time_in_terminated_threads field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_system_time_in_terminated_threads() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTs_system_time_in_terminated_threads updates the Ts_system_time_in_terminated_threads field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_system_time_in_terminated_threads(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Ts_p_start_sec returns the Ts_p_start_sec field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_p_start_sec() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetTs_p_start_sec updates the Ts_p_start_sec field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_p_start_sec(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Ts_task_size returns the Ts_task_size field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_task_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetTs_task_size updates the Ts_task_size field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_task_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Ts_max_resident_size returns the Ts_max_resident_size field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_max_resident_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetTs_max_resident_size updates the Ts_max_resident_size field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_max_resident_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Ts_suspend_count returns the Ts_suspend_count field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_suspend_count() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetTs_suspend_count updates the Ts_suspend_count field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_suspend_count(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Ts_faults returns the Ts_faults field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_faults() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[60:64]))
+}
+
+// SetTs_faults updates the Ts_faults field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_faults(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[60:64], uint32(v))
+}
+
+// Ts_pageins returns the Ts_pageins field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_pageins() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[64:68]))
+}
+
+// SetTs_pageins updates the Ts_pageins field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_pageins(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[64:68], uint32(v))
+}
+
+// Ts_cow_faults returns the Ts_cow_faults field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_cow_faults() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[68:72]))
+}
+
+// SetTs_cow_faults updates the Ts_cow_faults field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_cow_faults(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[68:72], uint32(v))
+}
+
+// Ts_was_throttled returns the Ts_was_throttled field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_was_throttled() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[72:76]))
+}
+
+// SetTs_was_throttled updates the Ts_was_throttled field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_was_throttled(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[72:76], uint32(v))
+}
+
+// Ts_did_throttle returns the Ts_did_throttle field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_did_throttle() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[76:80]))
+}
+
+// SetTs_did_throttle updates the Ts_did_throttle field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_did_throttle(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[76:80], uint32(v))
+}
+
+// Ts_latency_qos returns the Ts_latency_qos field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_latency_qos() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[80:84]))
+}
+
+// SetTs_latency_qos updates the Ts_latency_qos field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_latency_qos(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[80:84], uint32(v))
+}
+
+// Ts_pid returns the Ts_pid field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_pid() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[84:88]))
+}
+
+// SetTs_pid updates the Ts_pid field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_pid(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[84:88], uint32(v))
+}
+
+// Ts_p_comm returns the Ts_p_comm field from the record's packed storage.
+func (s *Task_snapshot_v2) Ts_p_comm() [32]int8 {
+	return *(*[32]int8)(unsafe.Pointer(&s.storage[88]))
+}
+
+// SetTs_p_comm updates the Ts_p_comm field in the record's packed storage.
+func (s *Task_snapshot_v2) SetTs_p_comm(v [32]int8) {
+	*(*[32]int8)(unsafe.Pointer(&s.storage[88])) = v
 }
 
 // Tchars
@@ -9345,399 +17446,1039 @@ func (s *Tcp_connection_info) Set__pad2(v uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/tcp_info
 type Tcp_info struct {
-	Tcpi_state                      U_int8_t
-	Tcpi_options                    U_int8_t
-	Tcpi_snd_wscale                 U_int8_t
-	Tcpi_rcv_wscale                 U_int8_t
-	Tcpi_flags                      U_int32_t
-	Tcpi_rto                        U_int32_t
-	Tcpi_snd_mss                    U_int32_t
-	Tcpi_rcv_mss                    U_int32_t
-	Tcpi_rttcur                     U_int32_t
-	Tcpi_srtt                       U_int32_t
-	Tcpi_rttvar                     U_int32_t
-	Tcpi_rttbest                    U_int32_t
-	Tcpi_snd_ssthresh               U_int32_t
-	Tcpi_snd_cwnd                   U_int32_t
-	Tcpi_rcv_space                  U_int32_t
-	Tcpi_snd_wnd                    U_int32_t
-	Tcpi_snd_nxt                    U_int32_t
-	Tcpi_rcv_nxt                    U_int32_t
-	Tcpi_last_outif                 int32
-	Tcpi_snd_sbbytes                U_int32_t
-	Tcpi_txpackets                  U_int64_t
-	Tcpi_txbytes                    U_int64_t
-	Tcpi_txretransmitbytes          U_int64_t
-	Tcpi_txunacked                  U_int64_t
-	Tcpi_rxpackets                  U_int64_t
-	Tcpi_rxbytes                    U_int64_t
-	Tcpi_rxduplicatebytes           U_int64_t
-	Tcpi_rxoutoforderbytes          U_int64_t
-	Tcpi_snd_bw                     U_int64_t
-	Tcpi_synrexmits                 U_int8_t
-	Tcpi_unused1                    U_int8_t
-	Tcpi_unused2                    U_int16_t
-	Tcpi_cell_rxpackets             U_int64_t
-	Tcpi_cell_rxbytes               U_int64_t
-	Tcpi_cell_txpackets             U_int64_t
-	Tcpi_cell_txbytes               U_int64_t
-	Tcpi_wifi_rxpackets             U_int64_t
-	Tcpi_wifi_rxbytes               U_int64_t
-	Tcpi_wifi_txpackets             U_int64_t
-	Tcpi_wifi_txbytes               U_int64_t
-	Tcpi_wired_rxpackets            U_int64_t
-	Tcpi_wired_rxbytes              U_int64_t
-	Tcpi_wired_txpackets            U_int64_t
-	Tcpi_wired_txbytes              U_int64_t
-	Tcpi_connstatus                 Tcp_conn_status
-	bitfield45                      uint32
-	Tcpi_ecn_recv_ce                U_int32_t
-	Tcpi_ecn_recv_cwr               U_int32_t
-	Tcpi_rcvoopack                  U_int32_t
-	Tcpi_pawsdrop                   U_int32_t
-	Tcpi_sack_recovery_episode      U_int32_t
-	Tcpi_reordered_pkts             U_int32_t
-	Tcpi_dsack_sent                 U_int32_t
-	Tcpi_dsack_recvd                U_int32_t
-	Tcpi_flowhash                   U_int32_t
-	Tcpi_txretransmitpackets        U_int64_t
-	Tcpi_rcv_srtt                   uint32
-	Tcpi_client_accecn_state        uint32
-	Tcpi_server_accecn_state        uint32
-	Tcpi_ecn_capable_packets_sent   uint64
-	Tcpi_ecn_capable_packets_acked  uint64
-	Tcpi_ecn_capable_packets_marked uint64
-	Tcpi_ecn_capable_packets_lost   uint64
-	Tcpi_received_ce_packets        uint64
-	Tcpi_received_ect0_bytes        uint64
-	Tcpi_received_ect1_bytes        uint64
-	Tcpi_received_ce_bytes          uint64
-	Tcpi_delivered_ect0_bytes       uint64
-	Tcpi_delivered_ect1_bytes       uint64
-	Tcpi_delivered_ce_bytes         uint64
-	Tcpi_flow_control_total_time    uint64
-	Tcpi_rcvwnd_limited_total_time  uint64
-	Tcpi_pacing_rate                uint64
-	Tcpi_max_pacing_rate            uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [424]byte
 }
 
-// Tcpi_tfo_cookie_req returns the Tcpi_tfo_cookie_req bitfield.
+// Tcpi_state returns the Tcpi_state field from the record's packed storage.
+func (s *Tcp_info) Tcpi_state() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[0]))
+}
+
+// SetTcpi_state updates the Tcpi_state field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_state(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[0])) = v
+}
+
+// Tcpi_options returns the Tcpi_options field from the record's packed storage.
+func (s *Tcp_info) Tcpi_options() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[1]))
+}
+
+// SetTcpi_options updates the Tcpi_options field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_options(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[1])) = v
+}
+
+// Tcpi_snd_wscale returns the Tcpi_snd_wscale field from the record's packed storage.
+func (s *Tcp_info) Tcpi_snd_wscale() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[2]))
+}
+
+// SetTcpi_snd_wscale updates the Tcpi_snd_wscale field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_snd_wscale(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[2])) = v
+}
+
+// Tcpi_rcv_wscale returns the Tcpi_rcv_wscale field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rcv_wscale() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[3]))
+}
+
+// SetTcpi_rcv_wscale updates the Tcpi_rcv_wscale field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rcv_wscale(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[3])) = v
+}
+
+// Tcpi_flags returns the Tcpi_flags field from the record's packed storage.
+func (s *Tcp_info) Tcpi_flags() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetTcpi_flags updates the Tcpi_flags field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_flags(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Tcpi_rto returns the Tcpi_rto field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rto() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetTcpi_rto updates the Tcpi_rto field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rto(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Tcpi_snd_mss returns the Tcpi_snd_mss field from the record's packed storage.
+func (s *Tcp_info) Tcpi_snd_mss() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetTcpi_snd_mss updates the Tcpi_snd_mss field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_snd_mss(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
+}
+
+// Tcpi_rcv_mss returns the Tcpi_rcv_mss field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rcv_mss() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetTcpi_rcv_mss updates the Tcpi_rcv_mss field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rcv_mss(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
+}
+
+// Tcpi_rttcur returns the Tcpi_rttcur field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rttcur() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// SetTcpi_rttcur updates the Tcpi_rttcur field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rttcur(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
+}
+
+// Tcpi_srtt returns the Tcpi_srtt field from the record's packed storage.
+func (s *Tcp_info) Tcpi_srtt() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetTcpi_srtt updates the Tcpi_srtt field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_srtt(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// Tcpi_rttvar returns the Tcpi_rttvar field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rttvar() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetTcpi_rttvar updates the Tcpi_rttvar field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rttvar(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Tcpi_rttbest returns the Tcpi_rttbest field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rttbest() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetTcpi_rttbest updates the Tcpi_rttbest field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rttbest(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Tcpi_snd_ssthresh returns the Tcpi_snd_ssthresh field from the record's packed storage.
+func (s *Tcp_info) Tcpi_snd_ssthresh() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetTcpi_snd_ssthresh updates the Tcpi_snd_ssthresh field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_snd_ssthresh(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Tcpi_snd_cwnd returns the Tcpi_snd_cwnd field from the record's packed storage.
+func (s *Tcp_info) Tcpi_snd_cwnd() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[40:44]))
+}
+
+// SetTcpi_snd_cwnd updates the Tcpi_snd_cwnd field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_snd_cwnd(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[40:44], uint32(v))
+}
+
+// Tcpi_rcv_space returns the Tcpi_rcv_space field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rcv_space() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[44:48]))
+}
+
+// SetTcpi_rcv_space updates the Tcpi_rcv_space field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rcv_space(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[44:48], uint32(v))
+}
+
+// Tcpi_snd_wnd returns the Tcpi_snd_wnd field from the record's packed storage.
+func (s *Tcp_info) Tcpi_snd_wnd() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[48:52]))
+}
+
+// SetTcpi_snd_wnd updates the Tcpi_snd_wnd field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_snd_wnd(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[48:52], uint32(v))
+}
+
+// Tcpi_snd_nxt returns the Tcpi_snd_nxt field from the record's packed storage.
+func (s *Tcp_info) Tcpi_snd_nxt() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[52:56]))
+}
+
+// SetTcpi_snd_nxt updates the Tcpi_snd_nxt field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_snd_nxt(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[52:56], uint32(v))
+}
+
+// Tcpi_rcv_nxt returns the Tcpi_rcv_nxt field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rcv_nxt() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetTcpi_rcv_nxt updates the Tcpi_rcv_nxt field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rcv_nxt(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Tcpi_last_outif returns the Tcpi_last_outif field from the record's packed storage.
+func (s *Tcp_info) Tcpi_last_outif() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[60:64]))
+}
+
+// SetTcpi_last_outif updates the Tcpi_last_outif field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_last_outif(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[60:64], uint32(v))
+}
+
+// Tcpi_snd_sbbytes returns the Tcpi_snd_sbbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_snd_sbbytes() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[64:68]))
+}
+
+// SetTcpi_snd_sbbytes updates the Tcpi_snd_sbbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_snd_sbbytes(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[64:68], uint32(v))
+}
+
+// Tcpi_txpackets returns the Tcpi_txpackets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_txpackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[68:76]))
+}
+
+// SetTcpi_txpackets updates the Tcpi_txpackets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_txpackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[68:76], uint64(v))
+}
+
+// Tcpi_txbytes returns the Tcpi_txbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_txbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[76:84]))
+}
+
+// SetTcpi_txbytes updates the Tcpi_txbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_txbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[76:84], uint64(v))
+}
+
+// Tcpi_txretransmitbytes returns the Tcpi_txretransmitbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_txretransmitbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[84:92]))
+}
+
+// SetTcpi_txretransmitbytes updates the Tcpi_txretransmitbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_txretransmitbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[84:92], uint64(v))
+}
+
+// Tcpi_txunacked returns the Tcpi_txunacked field from the record's packed storage.
+func (s *Tcp_info) Tcpi_txunacked() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[92:100]))
+}
+
+// SetTcpi_txunacked updates the Tcpi_txunacked field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_txunacked(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[92:100], uint64(v))
+}
+
+// Tcpi_rxpackets returns the Tcpi_rxpackets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rxpackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[100:108]))
+}
+
+// SetTcpi_rxpackets updates the Tcpi_rxpackets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rxpackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[100:108], uint64(v))
+}
+
+// Tcpi_rxbytes returns the Tcpi_rxbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rxbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[108:116]))
+}
+
+// SetTcpi_rxbytes updates the Tcpi_rxbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rxbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[108:116], uint64(v))
+}
+
+// Tcpi_rxduplicatebytes returns the Tcpi_rxduplicatebytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rxduplicatebytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[116:124]))
+}
+
+// SetTcpi_rxduplicatebytes updates the Tcpi_rxduplicatebytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rxduplicatebytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[116:124], uint64(v))
+}
+
+// Tcpi_rxoutoforderbytes returns the Tcpi_rxoutoforderbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rxoutoforderbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[124:132]))
+}
+
+// SetTcpi_rxoutoforderbytes updates the Tcpi_rxoutoforderbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rxoutoforderbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[124:132], uint64(v))
+}
+
+// Tcpi_snd_bw returns the Tcpi_snd_bw field from the record's packed storage.
+func (s *Tcp_info) Tcpi_snd_bw() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[132:140]))
+}
+
+// SetTcpi_snd_bw updates the Tcpi_snd_bw field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_snd_bw(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[132:140], uint64(v))
+}
+
+// Tcpi_synrexmits returns the Tcpi_synrexmits field from the record's packed storage.
+func (s *Tcp_info) Tcpi_synrexmits() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[140]))
+}
+
+// SetTcpi_synrexmits updates the Tcpi_synrexmits field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_synrexmits(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[140])) = v
+}
+
+// Tcpi_unused1 returns the Tcpi_unused1 field from the record's packed storage.
+func (s *Tcp_info) Tcpi_unused1() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[141]))
+}
+
+// SetTcpi_unused1 updates the Tcpi_unused1 field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_unused1(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[141])) = v
+}
+
+// Tcpi_unused2 returns the Tcpi_unused2 field from the record's packed storage.
+func (s *Tcp_info) Tcpi_unused2() U_int16_t {
+	return U_int16_t(binary.NativeEndian.Uint16(s.storage[142:144]))
+}
+
+// SetTcpi_unused2 updates the Tcpi_unused2 field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_unused2(v U_int16_t) {
+	binary.NativeEndian.PutUint16(s.storage[142:144], uint16(v))
+}
+
+// Tcpi_cell_rxpackets returns the Tcpi_cell_rxpackets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_cell_rxpackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[144:152]))
+}
+
+// SetTcpi_cell_rxpackets updates the Tcpi_cell_rxpackets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_cell_rxpackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[144:152], uint64(v))
+}
+
+// Tcpi_cell_rxbytes returns the Tcpi_cell_rxbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_cell_rxbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[152:160]))
+}
+
+// SetTcpi_cell_rxbytes updates the Tcpi_cell_rxbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_cell_rxbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[152:160], uint64(v))
+}
+
+// Tcpi_cell_txpackets returns the Tcpi_cell_txpackets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_cell_txpackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[160:168]))
+}
+
+// SetTcpi_cell_txpackets updates the Tcpi_cell_txpackets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_cell_txpackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[160:168], uint64(v))
+}
+
+// Tcpi_cell_txbytes returns the Tcpi_cell_txbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_cell_txbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[168:176]))
+}
+
+// SetTcpi_cell_txbytes updates the Tcpi_cell_txbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_cell_txbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[168:176], uint64(v))
+}
+
+// Tcpi_wifi_rxpackets returns the Tcpi_wifi_rxpackets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_wifi_rxpackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[176:184]))
+}
+
+// SetTcpi_wifi_rxpackets updates the Tcpi_wifi_rxpackets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_wifi_rxpackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[176:184], uint64(v))
+}
+
+// Tcpi_wifi_rxbytes returns the Tcpi_wifi_rxbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_wifi_rxbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[184:192]))
+}
+
+// SetTcpi_wifi_rxbytes updates the Tcpi_wifi_rxbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_wifi_rxbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[184:192], uint64(v))
+}
+
+// Tcpi_wifi_txpackets returns the Tcpi_wifi_txpackets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_wifi_txpackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[192:200]))
+}
+
+// SetTcpi_wifi_txpackets updates the Tcpi_wifi_txpackets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_wifi_txpackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[192:200], uint64(v))
+}
+
+// Tcpi_wifi_txbytes returns the Tcpi_wifi_txbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_wifi_txbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[200:208]))
+}
+
+// SetTcpi_wifi_txbytes updates the Tcpi_wifi_txbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_wifi_txbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[200:208], uint64(v))
+}
+
+// Tcpi_wired_rxpackets returns the Tcpi_wired_rxpackets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_wired_rxpackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[208:216]))
+}
+
+// SetTcpi_wired_rxpackets updates the Tcpi_wired_rxpackets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_wired_rxpackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[208:216], uint64(v))
+}
+
+// Tcpi_wired_rxbytes returns the Tcpi_wired_rxbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_wired_rxbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[216:224]))
+}
+
+// SetTcpi_wired_rxbytes updates the Tcpi_wired_rxbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_wired_rxbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[216:224], uint64(v))
+}
+
+// Tcpi_wired_txpackets returns the Tcpi_wired_txpackets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_wired_txpackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[224:232]))
+}
+
+// SetTcpi_wired_txpackets updates the Tcpi_wired_txpackets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_wired_txpackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[224:232], uint64(v))
+}
+
+// Tcpi_wired_txbytes returns the Tcpi_wired_txbytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_wired_txbytes() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[232:240]))
+}
+
+// SetTcpi_wired_txbytes updates the Tcpi_wired_txbytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_wired_txbytes(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[232:240], uint64(v))
+}
+
+// Tcpi_connstatus returns the Tcpi_connstatus field from the record's packed storage.
+func (s *Tcp_info) Tcpi_connstatus() Tcp_conn_status {
+	return *(*Tcp_conn_status)(unsafe.Pointer(&s.storage[240]))
+}
+
+// SetTcpi_connstatus updates the Tcpi_connstatus field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_connstatus(v Tcp_conn_status) {
+	*(*Tcp_conn_status)(unsafe.Pointer(&s.storage[240])) = v
+}
+
+// Tcpi_tfo_cookie_req returns the Tcpi_tfo_cookie_req bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_cookie_req() uint32 {
-	return (s.bitfield45 >> 0) & ((1 << 1) - 1)
+	return uint32((s.storage[244] >> 0) & 0x1)
 }
 
-// SetTcpi_tfo_cookie_req updates the Tcpi_tfo_cookie_req bitfield.
+// SetTcpi_tfo_cookie_req updates the Tcpi_tfo_cookie_req bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_cookie_req(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 0)) | ((v & mask) << 0)
+	s.storage[244] = (s.storage[244] &^ uint8(0x1<<0)) | uint8((uint8(v)&0x1)<<0)
 }
 
-// Tcpi_tfo_cookie_rcv returns the Tcpi_tfo_cookie_rcv bitfield.
+// Tcpi_tfo_cookie_rcv returns the Tcpi_tfo_cookie_rcv bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_cookie_rcv() uint32 {
-	return (s.bitfield45 >> 1) & ((1 << 1) - 1)
+	return uint32((s.storage[244] >> 1) & 0x1)
 }
 
-// SetTcpi_tfo_cookie_rcv updates the Tcpi_tfo_cookie_rcv bitfield.
+// SetTcpi_tfo_cookie_rcv updates the Tcpi_tfo_cookie_rcv bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_cookie_rcv(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 1)) | ((v & mask) << 1)
+	s.storage[244] = (s.storage[244] &^ uint8(0x1<<1)) | uint8((uint8(v)&0x1)<<1)
 }
 
-// Tcpi_tfo_syn_loss returns the Tcpi_tfo_syn_loss bitfield.
+// Tcpi_tfo_syn_loss returns the Tcpi_tfo_syn_loss bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_syn_loss() uint32 {
-	return (s.bitfield45 >> 2) & ((1 << 1) - 1)
+	return uint32((s.storage[244] >> 2) & 0x1)
 }
 
-// SetTcpi_tfo_syn_loss updates the Tcpi_tfo_syn_loss bitfield.
+// SetTcpi_tfo_syn_loss updates the Tcpi_tfo_syn_loss bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_syn_loss(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 2)) | ((v & mask) << 2)
+	s.storage[244] = (s.storage[244] &^ uint8(0x1<<2)) | uint8((uint8(v)&0x1)<<2)
 }
 
-// Tcpi_tfo_syn_data_sent returns the Tcpi_tfo_syn_data_sent bitfield.
+// Tcpi_tfo_syn_data_sent returns the Tcpi_tfo_syn_data_sent bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_syn_data_sent() uint32 {
-	return (s.bitfield45 >> 3) & ((1 << 1) - 1)
+	return uint32((s.storage[244] >> 3) & 0x1)
 }
 
-// SetTcpi_tfo_syn_data_sent updates the Tcpi_tfo_syn_data_sent bitfield.
+// SetTcpi_tfo_syn_data_sent updates the Tcpi_tfo_syn_data_sent bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_syn_data_sent(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 3)) | ((v & mask) << 3)
+	s.storage[244] = (s.storage[244] &^ uint8(0x1<<3)) | uint8((uint8(v)&0x1)<<3)
 }
 
-// Tcpi_tfo_syn_data_acked returns the Tcpi_tfo_syn_data_acked bitfield.
+// Tcpi_tfo_syn_data_acked returns the Tcpi_tfo_syn_data_acked bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_syn_data_acked() uint32 {
-	return (s.bitfield45 >> 4) & ((1 << 1) - 1)
+	return uint32((s.storage[244] >> 4) & 0x1)
 }
 
-// SetTcpi_tfo_syn_data_acked updates the Tcpi_tfo_syn_data_acked bitfield.
+// SetTcpi_tfo_syn_data_acked updates the Tcpi_tfo_syn_data_acked bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_syn_data_acked(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 4)) | ((v & mask) << 4)
+	s.storage[244] = (s.storage[244] &^ uint8(0x1<<4)) | uint8((uint8(v)&0x1)<<4)
 }
 
-// Tcpi_tfo_syn_data_rcv returns the Tcpi_tfo_syn_data_rcv bitfield.
+// Tcpi_tfo_syn_data_rcv returns the Tcpi_tfo_syn_data_rcv bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_syn_data_rcv() uint32 {
-	return (s.bitfield45 >> 5) & ((1 << 1) - 1)
+	return uint32((s.storage[244] >> 5) & 0x1)
 }
 
-// SetTcpi_tfo_syn_data_rcv updates the Tcpi_tfo_syn_data_rcv bitfield.
+// SetTcpi_tfo_syn_data_rcv updates the Tcpi_tfo_syn_data_rcv bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_syn_data_rcv(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 5)) | ((v & mask) << 5)
+	s.storage[244] = (s.storage[244] &^ uint8(0x1<<5)) | uint8((uint8(v)&0x1)<<5)
 }
 
-// Tcpi_tfo_cookie_req_rcv returns the Tcpi_tfo_cookie_req_rcv bitfield.
+// Tcpi_tfo_cookie_req_rcv returns the Tcpi_tfo_cookie_req_rcv bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_cookie_req_rcv() uint32 {
-	return (s.bitfield45 >> 6) & ((1 << 1) - 1)
+	return uint32((s.storage[244] >> 6) & 0x1)
 }
 
-// SetTcpi_tfo_cookie_req_rcv updates the Tcpi_tfo_cookie_req_rcv bitfield.
+// SetTcpi_tfo_cookie_req_rcv updates the Tcpi_tfo_cookie_req_rcv bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_cookie_req_rcv(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 6)) | ((v & mask) << 6)
+	s.storage[244] = (s.storage[244] &^ uint8(0x1<<6)) | uint8((uint8(v)&0x1)<<6)
 }
 
-// Tcpi_tfo_cookie_sent returns the Tcpi_tfo_cookie_sent bitfield.
+// Tcpi_tfo_cookie_sent returns the Tcpi_tfo_cookie_sent bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_cookie_sent() uint32 {
-	return (s.bitfield45 >> 7) & ((1 << 1) - 1)
+	return uint32((s.storage[244] >> 7) & 0x1)
 }
 
-// SetTcpi_tfo_cookie_sent updates the Tcpi_tfo_cookie_sent bitfield.
+// SetTcpi_tfo_cookie_sent updates the Tcpi_tfo_cookie_sent bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_cookie_sent(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 7)) | ((v & mask) << 7)
+	s.storage[244] = (s.storage[244] &^ uint8(0x1<<7)) | uint8((uint8(v)&0x1)<<7)
 }
 
-// Tcpi_tfo_cookie_invalid returns the Tcpi_tfo_cookie_invalid bitfield.
+// Tcpi_tfo_cookie_invalid returns the Tcpi_tfo_cookie_invalid bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_cookie_invalid() uint32 {
-	return (s.bitfield45 >> 8) & ((1 << 1) - 1)
+	return uint32((s.storage[245] >> 0) & 0x1)
 }
 
-// SetTcpi_tfo_cookie_invalid updates the Tcpi_tfo_cookie_invalid bitfield.
+// SetTcpi_tfo_cookie_invalid updates the Tcpi_tfo_cookie_invalid bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_cookie_invalid(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 8)) | ((v & mask) << 8)
+	s.storage[245] = (s.storage[245] &^ uint8(0x1<<0)) | uint8((uint8(v)&0x1)<<0)
 }
 
-// Tcpi_tfo_cookie_wrong returns the Tcpi_tfo_cookie_wrong bitfield.
+// Tcpi_tfo_cookie_wrong returns the Tcpi_tfo_cookie_wrong bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_cookie_wrong() uint32 {
-	return (s.bitfield45 >> 9) & ((1 << 1) - 1)
+	return uint32((s.storage[245] >> 1) & 0x1)
 }
 
-// SetTcpi_tfo_cookie_wrong updates the Tcpi_tfo_cookie_wrong bitfield.
+// SetTcpi_tfo_cookie_wrong updates the Tcpi_tfo_cookie_wrong bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_cookie_wrong(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 9)) | ((v & mask) << 9)
+	s.storage[245] = (s.storage[245] &^ uint8(0x1<<1)) | uint8((uint8(v)&0x1)<<1)
 }
 
-// Tcpi_tfo_no_cookie_rcv returns the Tcpi_tfo_no_cookie_rcv bitfield.
+// Tcpi_tfo_no_cookie_rcv returns the Tcpi_tfo_no_cookie_rcv bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_no_cookie_rcv() uint32 {
-	return (s.bitfield45 >> 10) & ((1 << 1) - 1)
+	return uint32((s.storage[245] >> 2) & 0x1)
 }
 
-// SetTcpi_tfo_no_cookie_rcv updates the Tcpi_tfo_no_cookie_rcv bitfield.
+// SetTcpi_tfo_no_cookie_rcv updates the Tcpi_tfo_no_cookie_rcv bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_no_cookie_rcv(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 10)) | ((v & mask) << 10)
+	s.storage[245] = (s.storage[245] &^ uint8(0x1<<2)) | uint8((uint8(v)&0x1)<<2)
 }
 
-// Tcpi_tfo_heuristics_disable returns the Tcpi_tfo_heuristics_disable bitfield.
+// Tcpi_tfo_heuristics_disable returns the Tcpi_tfo_heuristics_disable bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_heuristics_disable() uint32 {
-	return (s.bitfield45 >> 11) & ((1 << 1) - 1)
+	return uint32((s.storage[245] >> 3) & 0x1)
 }
 
-// SetTcpi_tfo_heuristics_disable updates the Tcpi_tfo_heuristics_disable bitfield.
+// SetTcpi_tfo_heuristics_disable updates the Tcpi_tfo_heuristics_disable bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_heuristics_disable(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 11)) | ((v & mask) << 11)
+	s.storage[245] = (s.storage[245] &^ uint8(0x1<<3)) | uint8((uint8(v)&0x1)<<3)
 }
 
-// Tcpi_tfo_send_blackhole returns the Tcpi_tfo_send_blackhole bitfield.
+// Tcpi_tfo_send_blackhole returns the Tcpi_tfo_send_blackhole bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_send_blackhole() uint32 {
-	return (s.bitfield45 >> 12) & ((1 << 1) - 1)
+	return uint32((s.storage[245] >> 4) & 0x1)
 }
 
-// SetTcpi_tfo_send_blackhole updates the Tcpi_tfo_send_blackhole bitfield.
+// SetTcpi_tfo_send_blackhole updates the Tcpi_tfo_send_blackhole bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_send_blackhole(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 12)) | ((v & mask) << 12)
+	s.storage[245] = (s.storage[245] &^ uint8(0x1<<4)) | uint8((uint8(v)&0x1)<<4)
 }
 
-// Tcpi_tfo_recv_blackhole returns the Tcpi_tfo_recv_blackhole bitfield.
+// Tcpi_tfo_recv_blackhole returns the Tcpi_tfo_recv_blackhole bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_recv_blackhole() uint32 {
-	return (s.bitfield45 >> 13) & ((1 << 1) - 1)
+	return uint32((s.storage[245] >> 5) & 0x1)
 }
 
-// SetTcpi_tfo_recv_blackhole updates the Tcpi_tfo_recv_blackhole bitfield.
+// SetTcpi_tfo_recv_blackhole updates the Tcpi_tfo_recv_blackhole bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_recv_blackhole(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 13)) | ((v & mask) << 13)
+	s.storage[245] = (s.storage[245] &^ uint8(0x1<<5)) | uint8((uint8(v)&0x1)<<5)
 }
 
-// Tcpi_tfo_onebyte_proxy returns the Tcpi_tfo_onebyte_proxy bitfield.
+// Tcpi_tfo_onebyte_proxy returns the Tcpi_tfo_onebyte_proxy bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_tfo_onebyte_proxy() uint32 {
-	return (s.bitfield45 >> 14) & ((1 << 1) - 1)
+	return uint32((s.storage[245] >> 6) & 0x1)
 }
 
-// SetTcpi_tfo_onebyte_proxy updates the Tcpi_tfo_onebyte_proxy bitfield.
+// SetTcpi_tfo_onebyte_proxy updates the Tcpi_tfo_onebyte_proxy bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_tfo_onebyte_proxy(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 14)) | ((v & mask) << 14)
+	s.storage[245] = (s.storage[245] &^ uint8(0x1<<6)) | uint8((uint8(v)&0x1)<<6)
 }
 
-// Tcpi_ecn_client_setup returns the Tcpi_ecn_client_setup bitfield.
+// Tcpi_ecn_client_setup returns the Tcpi_ecn_client_setup bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_ecn_client_setup() uint32 {
-	return (s.bitfield45 >> 15) & ((1 << 1) - 1)
+	return uint32((s.storage[245] >> 7) & 0x1)
 }
 
-// SetTcpi_ecn_client_setup updates the Tcpi_ecn_client_setup bitfield.
+// SetTcpi_ecn_client_setup updates the Tcpi_ecn_client_setup bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_ecn_client_setup(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 15)) | ((v & mask) << 15)
+	s.storage[245] = (s.storage[245] &^ uint8(0x1<<7)) | uint8((uint8(v)&0x1)<<7)
 }
 
-// Tcpi_ecn_server_setup returns the Tcpi_ecn_server_setup bitfield.
+// Tcpi_ecn_server_setup returns the Tcpi_ecn_server_setup bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_ecn_server_setup() uint32 {
-	return (s.bitfield45 >> 16) & ((1 << 1) - 1)
+	return uint32((s.storage[246] >> 0) & 0x1)
 }
 
-// SetTcpi_ecn_server_setup updates the Tcpi_ecn_server_setup bitfield.
+// SetTcpi_ecn_server_setup updates the Tcpi_ecn_server_setup bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_ecn_server_setup(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 16)) | ((v & mask) << 16)
+	s.storage[246] = (s.storage[246] &^ uint8(0x1<<0)) | uint8((uint8(v)&0x1)<<0)
 }
 
-// Tcpi_ecn_success returns the Tcpi_ecn_success bitfield.
+// Tcpi_ecn_success returns the Tcpi_ecn_success bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_ecn_success() uint32 {
-	return (s.bitfield45 >> 17) & ((1 << 1) - 1)
+	return uint32((s.storage[246] >> 1) & 0x1)
 }
 
-// SetTcpi_ecn_success updates the Tcpi_ecn_success bitfield.
+// SetTcpi_ecn_success updates the Tcpi_ecn_success bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_ecn_success(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 17)) | ((v & mask) << 17)
+	s.storage[246] = (s.storage[246] &^ uint8(0x1<<1)) | uint8((uint8(v)&0x1)<<1)
 }
 
-// Tcpi_ecn_lost_syn returns the Tcpi_ecn_lost_syn bitfield.
+// Tcpi_ecn_lost_syn returns the Tcpi_ecn_lost_syn bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_ecn_lost_syn() uint32 {
-	return (s.bitfield45 >> 18) & ((1 << 1) - 1)
+	return uint32((s.storage[246] >> 2) & 0x1)
 }
 
-// SetTcpi_ecn_lost_syn updates the Tcpi_ecn_lost_syn bitfield.
+// SetTcpi_ecn_lost_syn updates the Tcpi_ecn_lost_syn bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_ecn_lost_syn(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 18)) | ((v & mask) << 18)
+	s.storage[246] = (s.storage[246] &^ uint8(0x1<<2)) | uint8((uint8(v)&0x1)<<2)
 }
 
-// Tcpi_ecn_lost_synack returns the Tcpi_ecn_lost_synack bitfield.
+// Tcpi_ecn_lost_synack returns the Tcpi_ecn_lost_synack bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_ecn_lost_synack() uint32 {
-	return (s.bitfield45 >> 19) & ((1 << 1) - 1)
+	return uint32((s.storage[246] >> 3) & 0x1)
 }
 
-// SetTcpi_ecn_lost_synack updates the Tcpi_ecn_lost_synack bitfield.
+// SetTcpi_ecn_lost_synack updates the Tcpi_ecn_lost_synack bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_ecn_lost_synack(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 19)) | ((v & mask) << 19)
+	s.storage[246] = (s.storage[246] &^ uint8(0x1<<3)) | uint8((uint8(v)&0x1)<<3)
 }
 
-// Tcpi_local_peer returns the Tcpi_local_peer bitfield.
+// Tcpi_local_peer returns the Tcpi_local_peer bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_local_peer() uint32 {
-	return (s.bitfield45 >> 20) & ((1 << 1) - 1)
+	return uint32((s.storage[246] >> 4) & 0x1)
 }
 
-// SetTcpi_local_peer updates the Tcpi_local_peer bitfield.
+// SetTcpi_local_peer updates the Tcpi_local_peer bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_local_peer(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 20)) | ((v & mask) << 20)
+	s.storage[246] = (s.storage[246] &^ uint8(0x1<<4)) | uint8((uint8(v)&0x1)<<4)
 }
 
-// Tcpi_if_cell returns the Tcpi_if_cell bitfield.
+// Tcpi_if_cell returns the Tcpi_if_cell bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_if_cell() uint32 {
-	return (s.bitfield45 >> 21) & ((1 << 1) - 1)
+	return uint32((s.storage[246] >> 5) & 0x1)
 }
 
-// SetTcpi_if_cell updates the Tcpi_if_cell bitfield.
+// SetTcpi_if_cell updates the Tcpi_if_cell bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_if_cell(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 21)) | ((v & mask) << 21)
+	s.storage[246] = (s.storage[246] &^ uint8(0x1<<5)) | uint8((uint8(v)&0x1)<<5)
 }
 
-// Tcpi_if_wifi returns the Tcpi_if_wifi bitfield.
+// Tcpi_if_wifi returns the Tcpi_if_wifi bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_if_wifi() uint32 {
-	return (s.bitfield45 >> 22) & ((1 << 1) - 1)
+	return uint32((s.storage[246] >> 6) & 0x1)
 }
 
-// SetTcpi_if_wifi updates the Tcpi_if_wifi bitfield.
+// SetTcpi_if_wifi updates the Tcpi_if_wifi bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_if_wifi(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 22)) | ((v & mask) << 22)
+	s.storage[246] = (s.storage[246] &^ uint8(0x1<<6)) | uint8((uint8(v)&0x1)<<6)
 }
 
-// Tcpi_if_wired returns the Tcpi_if_wired bitfield.
+// Tcpi_if_wired returns the Tcpi_if_wired bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_if_wired() uint32 {
-	return (s.bitfield45 >> 23) & ((1 << 1) - 1)
+	return uint32((s.storage[246] >> 7) & 0x1)
 }
 
-// SetTcpi_if_wired updates the Tcpi_if_wired bitfield.
+// SetTcpi_if_wired updates the Tcpi_if_wired bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_if_wired(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 23)) | ((v & mask) << 23)
+	s.storage[246] = (s.storage[246] &^ uint8(0x1<<7)) | uint8((uint8(v)&0x1)<<7)
 }
 
-// Tcpi_if_wifi_infra returns the Tcpi_if_wifi_infra bitfield.
+// Tcpi_if_wifi_infra returns the Tcpi_if_wifi_infra bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_if_wifi_infra() uint32 {
-	return (s.bitfield45 >> 24) & ((1 << 1) - 1)
+	return uint32((s.storage[247] >> 0) & 0x1)
 }
 
-// SetTcpi_if_wifi_infra updates the Tcpi_if_wifi_infra bitfield.
+// SetTcpi_if_wifi_infra updates the Tcpi_if_wifi_infra bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_if_wifi_infra(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 24)) | ((v & mask) << 24)
+	s.storage[247] = (s.storage[247] &^ uint8(0x1<<0)) | uint8((uint8(v)&0x1)<<0)
 }
 
-// Tcpi_if_wifi_awdl returns the Tcpi_if_wifi_awdl bitfield.
+// Tcpi_if_wifi_awdl returns the Tcpi_if_wifi_awdl bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_if_wifi_awdl() uint32 {
-	return (s.bitfield45 >> 25) & ((1 << 1) - 1)
+	return uint32((s.storage[247] >> 1) & 0x1)
 }
 
-// SetTcpi_if_wifi_awdl updates the Tcpi_if_wifi_awdl bitfield.
+// SetTcpi_if_wifi_awdl updates the Tcpi_if_wifi_awdl bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_if_wifi_awdl(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 25)) | ((v & mask) << 25)
+	s.storage[247] = (s.storage[247] &^ uint8(0x1<<1)) | uint8((uint8(v)&0x1)<<1)
 }
 
-// Tcpi_snd_background returns the Tcpi_snd_background bitfield.
+// Tcpi_snd_background returns the Tcpi_snd_background bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_snd_background() uint32 {
-	return (s.bitfield45 >> 26) & ((1 << 1) - 1)
+	return uint32((s.storage[247] >> 2) & 0x1)
 }
 
-// SetTcpi_snd_background updates the Tcpi_snd_background bitfield.
+// SetTcpi_snd_background updates the Tcpi_snd_background bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_snd_background(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 26)) | ((v & mask) << 26)
+	s.storage[247] = (s.storage[247] &^ uint8(0x1<<2)) | uint8((uint8(v)&0x1)<<2)
 }
 
-// Tcpi_rcv_background returns the Tcpi_rcv_background bitfield.
+// Tcpi_rcv_background returns the Tcpi_rcv_background bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_rcv_background() uint32 {
-	return (s.bitfield45 >> 27) & ((1 << 1) - 1)
+	return uint32((s.storage[247] >> 3) & 0x1)
 }
 
-// SetTcpi_rcv_background updates the Tcpi_rcv_background bitfield.
+// SetTcpi_rcv_background updates the Tcpi_rcv_background bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_rcv_background(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 27)) | ((v & mask) << 27)
+	s.storage[247] = (s.storage[247] &^ uint8(0x1<<3)) | uint8((uint8(v)&0x1)<<3)
 }
 
-// Tcpi_l4s_enabled returns the Tcpi_l4s_enabled bitfield.
+// Tcpi_l4s_enabled returns the Tcpi_l4s_enabled bitfield from the record's packed storage.
 func (s *Tcp_info) Tcpi_l4s_enabled() uint32 {
-	return (s.bitfield45 >> 28) & ((1 << 1) - 1)
+	return uint32((s.storage[247] >> 4) & 0x1)
 }
 
-// SetTcpi_l4s_enabled updates the Tcpi_l4s_enabled bitfield.
+// SetTcpi_l4s_enabled updates the Tcpi_l4s_enabled bitfield in the record's packed storage.
 func (s *Tcp_info) SetTcpi_l4s_enabled(v uint32) {
-	const mask uint32 = (1 << 1) - 1
-	s.bitfield45 = (s.bitfield45 &^ (mask << 28)) | ((v & mask) << 28)
+	s.storage[247] = (s.storage[247] &^ uint8(0x1<<4)) | uint8((uint8(v)&0x1)<<4)
+}
+
+// Tcpi_ecn_recv_ce returns the Tcpi_ecn_recv_ce field from the record's packed storage.
+func (s *Tcp_info) Tcpi_ecn_recv_ce() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[248:252]))
+}
+
+// SetTcpi_ecn_recv_ce updates the Tcpi_ecn_recv_ce field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_ecn_recv_ce(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[248:252], uint32(v))
+}
+
+// Tcpi_ecn_recv_cwr returns the Tcpi_ecn_recv_cwr field from the record's packed storage.
+func (s *Tcp_info) Tcpi_ecn_recv_cwr() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[252:256]))
+}
+
+// SetTcpi_ecn_recv_cwr updates the Tcpi_ecn_recv_cwr field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_ecn_recv_cwr(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[252:256], uint32(v))
+}
+
+// Tcpi_rcvoopack returns the Tcpi_rcvoopack field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rcvoopack() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[256:260]))
+}
+
+// SetTcpi_rcvoopack updates the Tcpi_rcvoopack field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rcvoopack(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[256:260], uint32(v))
+}
+
+// Tcpi_pawsdrop returns the Tcpi_pawsdrop field from the record's packed storage.
+func (s *Tcp_info) Tcpi_pawsdrop() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[260:264]))
+}
+
+// SetTcpi_pawsdrop updates the Tcpi_pawsdrop field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_pawsdrop(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[260:264], uint32(v))
+}
+
+// Tcpi_sack_recovery_episode returns the Tcpi_sack_recovery_episode field from the record's packed storage.
+func (s *Tcp_info) Tcpi_sack_recovery_episode() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[264:268]))
+}
+
+// SetTcpi_sack_recovery_episode updates the Tcpi_sack_recovery_episode field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_sack_recovery_episode(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[264:268], uint32(v))
+}
+
+// Tcpi_reordered_pkts returns the Tcpi_reordered_pkts field from the record's packed storage.
+func (s *Tcp_info) Tcpi_reordered_pkts() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[268:272]))
+}
+
+// SetTcpi_reordered_pkts updates the Tcpi_reordered_pkts field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_reordered_pkts(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[268:272], uint32(v))
+}
+
+// Tcpi_dsack_sent returns the Tcpi_dsack_sent field from the record's packed storage.
+func (s *Tcp_info) Tcpi_dsack_sent() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[272:276]))
+}
+
+// SetTcpi_dsack_sent updates the Tcpi_dsack_sent field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_dsack_sent(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[272:276], uint32(v))
+}
+
+// Tcpi_dsack_recvd returns the Tcpi_dsack_recvd field from the record's packed storage.
+func (s *Tcp_info) Tcpi_dsack_recvd() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[276:280]))
+}
+
+// SetTcpi_dsack_recvd updates the Tcpi_dsack_recvd field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_dsack_recvd(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[276:280], uint32(v))
+}
+
+// Tcpi_flowhash returns the Tcpi_flowhash field from the record's packed storage.
+func (s *Tcp_info) Tcpi_flowhash() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[280:284]))
+}
+
+// SetTcpi_flowhash updates the Tcpi_flowhash field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_flowhash(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[280:284], uint32(v))
+}
+
+// Tcpi_txretransmitpackets returns the Tcpi_txretransmitpackets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_txretransmitpackets() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[284:292]))
+}
+
+// SetTcpi_txretransmitpackets updates the Tcpi_txretransmitpackets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_txretransmitpackets(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[284:292], uint64(v))
+}
+
+// Tcpi_rcv_srtt returns the Tcpi_rcv_srtt field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rcv_srtt() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[292:296]))
+}
+
+// SetTcpi_rcv_srtt updates the Tcpi_rcv_srtt field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rcv_srtt(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[292:296], uint32(v))
+}
+
+// Tcpi_client_accecn_state returns the Tcpi_client_accecn_state field from the record's packed storage.
+func (s *Tcp_info) Tcpi_client_accecn_state() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[296:300]))
+}
+
+// SetTcpi_client_accecn_state updates the Tcpi_client_accecn_state field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_client_accecn_state(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[296:300], uint32(v))
+}
+
+// Tcpi_server_accecn_state returns the Tcpi_server_accecn_state field from the record's packed storage.
+func (s *Tcp_info) Tcpi_server_accecn_state() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[300:304]))
+}
+
+// SetTcpi_server_accecn_state updates the Tcpi_server_accecn_state field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_server_accecn_state(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[300:304], uint32(v))
+}
+
+// Tcpi_ecn_capable_packets_sent returns the Tcpi_ecn_capable_packets_sent field from the record's packed storage.
+func (s *Tcp_info) Tcpi_ecn_capable_packets_sent() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[304:312]))
+}
+
+// SetTcpi_ecn_capable_packets_sent updates the Tcpi_ecn_capable_packets_sent field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_ecn_capable_packets_sent(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[304:312], uint64(v))
+}
+
+// Tcpi_ecn_capable_packets_acked returns the Tcpi_ecn_capable_packets_acked field from the record's packed storage.
+func (s *Tcp_info) Tcpi_ecn_capable_packets_acked() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[312:320]))
+}
+
+// SetTcpi_ecn_capable_packets_acked updates the Tcpi_ecn_capable_packets_acked field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_ecn_capable_packets_acked(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[312:320], uint64(v))
+}
+
+// Tcpi_ecn_capable_packets_marked returns the Tcpi_ecn_capable_packets_marked field from the record's packed storage.
+func (s *Tcp_info) Tcpi_ecn_capable_packets_marked() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[320:328]))
+}
+
+// SetTcpi_ecn_capable_packets_marked updates the Tcpi_ecn_capable_packets_marked field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_ecn_capable_packets_marked(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[320:328], uint64(v))
+}
+
+// Tcpi_ecn_capable_packets_lost returns the Tcpi_ecn_capable_packets_lost field from the record's packed storage.
+func (s *Tcp_info) Tcpi_ecn_capable_packets_lost() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[328:336]))
+}
+
+// SetTcpi_ecn_capable_packets_lost updates the Tcpi_ecn_capable_packets_lost field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_ecn_capable_packets_lost(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[328:336], uint64(v))
+}
+
+// Tcpi_received_ce_packets returns the Tcpi_received_ce_packets field from the record's packed storage.
+func (s *Tcp_info) Tcpi_received_ce_packets() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[336:344]))
+}
+
+// SetTcpi_received_ce_packets updates the Tcpi_received_ce_packets field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_received_ce_packets(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[336:344], uint64(v))
+}
+
+// Tcpi_received_ect0_bytes returns the Tcpi_received_ect0_bytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_received_ect0_bytes() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[344:352]))
+}
+
+// SetTcpi_received_ect0_bytes updates the Tcpi_received_ect0_bytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_received_ect0_bytes(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[344:352], uint64(v))
+}
+
+// Tcpi_received_ect1_bytes returns the Tcpi_received_ect1_bytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_received_ect1_bytes() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[352:360]))
+}
+
+// SetTcpi_received_ect1_bytes updates the Tcpi_received_ect1_bytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_received_ect1_bytes(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[352:360], uint64(v))
+}
+
+// Tcpi_received_ce_bytes returns the Tcpi_received_ce_bytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_received_ce_bytes() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[360:368]))
+}
+
+// SetTcpi_received_ce_bytes updates the Tcpi_received_ce_bytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_received_ce_bytes(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[360:368], uint64(v))
+}
+
+// Tcpi_delivered_ect0_bytes returns the Tcpi_delivered_ect0_bytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_delivered_ect0_bytes() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[368:376]))
+}
+
+// SetTcpi_delivered_ect0_bytes updates the Tcpi_delivered_ect0_bytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_delivered_ect0_bytes(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[368:376], uint64(v))
+}
+
+// Tcpi_delivered_ect1_bytes returns the Tcpi_delivered_ect1_bytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_delivered_ect1_bytes() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[376:384]))
+}
+
+// SetTcpi_delivered_ect1_bytes updates the Tcpi_delivered_ect1_bytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_delivered_ect1_bytes(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[376:384], uint64(v))
+}
+
+// Tcpi_delivered_ce_bytes returns the Tcpi_delivered_ce_bytes field from the record's packed storage.
+func (s *Tcp_info) Tcpi_delivered_ce_bytes() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[384:392]))
+}
+
+// SetTcpi_delivered_ce_bytes updates the Tcpi_delivered_ce_bytes field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_delivered_ce_bytes(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[384:392], uint64(v))
+}
+
+// Tcpi_flow_control_total_time returns the Tcpi_flow_control_total_time field from the record's packed storage.
+func (s *Tcp_info) Tcpi_flow_control_total_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[392:400]))
+}
+
+// SetTcpi_flow_control_total_time updates the Tcpi_flow_control_total_time field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_flow_control_total_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[392:400], uint64(v))
+}
+
+// Tcpi_rcvwnd_limited_total_time returns the Tcpi_rcvwnd_limited_total_time field from the record's packed storage.
+func (s *Tcp_info) Tcpi_rcvwnd_limited_total_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[400:408]))
+}
+
+// SetTcpi_rcvwnd_limited_total_time updates the Tcpi_rcvwnd_limited_total_time field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_rcvwnd_limited_total_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[400:408], uint64(v))
+}
+
+// Tcpi_pacing_rate returns the Tcpi_pacing_rate field from the record's packed storage.
+func (s *Tcp_info) Tcpi_pacing_rate() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[408:416]))
+}
+
+// SetTcpi_pacing_rate updates the Tcpi_pacing_rate field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_pacing_rate(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[408:416], uint64(v))
+}
+
+// Tcpi_max_pacing_rate returns the Tcpi_max_pacing_rate field from the record's packed storage.
+func (s *Tcp_info) Tcpi_max_pacing_rate() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[416:424]))
+}
+
+// SetTcpi_max_pacing_rate updates the Tcpi_max_pacing_rate field in the record's packed storage.
+func (s *Tcp_info) SetTcpi_max_pacing_rate(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[416:424], uint64(v))
 }
 
 // Tcp_measure_bw_burst
@@ -10196,9 +18937,44 @@ type Thread_command struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_crash_exclaves_info
 type Thread_crash_exclaves_info struct {
-	Tcei_scid      uint64
-	Tcei_thread_id uint64
-	Tcei_flags     uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [20]byte
+}
+
+// Tcei_scid returns the Tcei_scid field from the record's packed storage.
+func (s *Thread_crash_exclaves_info) Tcei_scid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTcei_scid updates the Tcei_scid field in the record's packed storage.
+func (s *Thread_crash_exclaves_info) SetTcei_scid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tcei_thread_id returns the Tcei_thread_id field from the record's packed storage.
+func (s *Thread_crash_exclaves_info) Tcei_thread_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetTcei_thread_id updates the Tcei_thread_id field in the record's packed storage.
+func (s *Thread_crash_exclaves_info) SetTcei_thread_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Tcei_flags returns the Tcei_flags field from the record's packed storage.
+func (s *Thread_crash_exclaves_info) Tcei_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[16:20]))
+}
+
+// SetTcei_flags updates the Tcei_flags field in the record's packed storage.
+func (s *Thread_crash_exclaves_info) SetTcei_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[16:20], uint32(v))
 }
 
 // Thread_delta_snapshot_v2
@@ -10206,18 +18982,134 @@ type Thread_crash_exclaves_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_delta_snapshot_v2
 type Thread_delta_snapshot_v2 struct {
-	Tds_thread_id               uint64
-	Tds_voucher_identifier      uint64
-	Tds_ss_flags                uint64
-	Tds_last_made_runnable_time uint64
-	Tds_state                   uint32
-	Tds_sched_flags             uint32
-	Tds_base_priority           int16
-	Tds_sched_priority          int16
-	Tds_eqos                    uint8
-	Tds_rqos                    uint8
-	Tds_rqos_override           uint8
-	Tds_io_tier                 uint8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [48]byte
+}
+
+// Tds_thread_id returns the Tds_thread_id field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_thread_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTds_thread_id updates the Tds_thread_id field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_thread_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tds_voucher_identifier returns the Tds_voucher_identifier field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_voucher_identifier() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetTds_voucher_identifier updates the Tds_voucher_identifier field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_voucher_identifier(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Tds_ss_flags returns the Tds_ss_flags field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_ss_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetTds_ss_flags updates the Tds_ss_flags field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_ss_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Tds_last_made_runnable_time returns the Tds_last_made_runnable_time field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_last_made_runnable_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTds_last_made_runnable_time updates the Tds_last_made_runnable_time field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_last_made_runnable_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Tds_state returns the Tds_state field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_state() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetTds_state updates the Tds_state field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_state(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Tds_sched_flags returns the Tds_sched_flags field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_sched_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetTds_sched_flags updates the Tds_sched_flags field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_sched_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Tds_base_priority returns the Tds_base_priority field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_base_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[40:42]))
+}
+
+// SetTds_base_priority updates the Tds_base_priority field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_base_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[40:42], uint16(v))
+}
+
+// Tds_sched_priority returns the Tds_sched_priority field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_sched_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[42:44]))
+}
+
+// SetTds_sched_priority updates the Tds_sched_priority field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_sched_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[42:44], uint16(v))
+}
+
+// Tds_eqos returns the Tds_eqos field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_eqos() uint8 {
+	return uint8(s.storage[44])
+}
+
+// SetTds_eqos updates the Tds_eqos field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_eqos(v uint8) {
+	s.storage[44] = uint8(v)
+}
+
+// Tds_rqos returns the Tds_rqos field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_rqos() uint8 {
+	return uint8(s.storage[45])
+}
+
+// SetTds_rqos updates the Tds_rqos field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_rqos(v uint8) {
+	s.storage[45] = uint8(v)
+}
+
+// Tds_rqos_override returns the Tds_rqos_override field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_rqos_override() uint8 {
+	return uint8(s.storage[46])
+}
+
+// SetTds_rqos_override updates the Tds_rqos_override field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_rqos_override(v uint8) {
+	s.storage[46] = uint8(v)
+}
+
+// Tds_io_tier returns the Tds_io_tier field from the record's packed storage.
+func (s *Thread_delta_snapshot_v2) Tds_io_tier() uint8 {
+	return uint8(s.storage[47])
+}
+
+// SetTds_io_tier updates the Tds_io_tier field in the record's packed storage.
+func (s *Thread_delta_snapshot_v2) SetTds_io_tier(v uint8) {
+	s.storage[47] = uint8(v)
 }
 
 // Thread_delta_snapshot_v3
@@ -10225,20 +19117,154 @@ type Thread_delta_snapshot_v2 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_delta_snapshot_v3
 type Thread_delta_snapshot_v3 struct {
-	Tds_thread_id               uint64
-	Tds_voucher_identifier      uint64
-	Tds_ss_flags                uint64
-	Tds_last_made_runnable_time uint64
-	Tds_state                   uint32
-	Tds_sched_flags             uint32
-	Tds_base_priority           int16
-	Tds_sched_priority          int16
-	Tds_eqos                    uint8
-	Tds_rqos                    uint8
-	Tds_rqos_override           uint8
-	Tds_io_tier                 uint8
-	Tds_requested_policy        uint64
-	Tds_effective_policy        uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [64]byte
+}
+
+// Tds_thread_id returns the Tds_thread_id field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_thread_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTds_thread_id updates the Tds_thread_id field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_thread_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tds_voucher_identifier returns the Tds_voucher_identifier field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_voucher_identifier() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetTds_voucher_identifier updates the Tds_voucher_identifier field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_voucher_identifier(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Tds_ss_flags returns the Tds_ss_flags field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_ss_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetTds_ss_flags updates the Tds_ss_flags field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_ss_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Tds_last_made_runnable_time returns the Tds_last_made_runnable_time field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_last_made_runnable_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTds_last_made_runnable_time updates the Tds_last_made_runnable_time field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_last_made_runnable_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Tds_state returns the Tds_state field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_state() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetTds_state updates the Tds_state field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_state(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// Tds_sched_flags returns the Tds_sched_flags field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_sched_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[36:40]))
+}
+
+// SetTds_sched_flags updates the Tds_sched_flags field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_sched_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[36:40], uint32(v))
+}
+
+// Tds_base_priority returns the Tds_base_priority field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_base_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[40:42]))
+}
+
+// SetTds_base_priority updates the Tds_base_priority field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_base_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[40:42], uint16(v))
+}
+
+// Tds_sched_priority returns the Tds_sched_priority field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_sched_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[42:44]))
+}
+
+// SetTds_sched_priority updates the Tds_sched_priority field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_sched_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[42:44], uint16(v))
+}
+
+// Tds_eqos returns the Tds_eqos field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_eqos() uint8 {
+	return uint8(s.storage[44])
+}
+
+// SetTds_eqos updates the Tds_eqos field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_eqos(v uint8) {
+	s.storage[44] = uint8(v)
+}
+
+// Tds_rqos returns the Tds_rqos field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_rqos() uint8 {
+	return uint8(s.storage[45])
+}
+
+// SetTds_rqos updates the Tds_rqos field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_rqos(v uint8) {
+	s.storage[45] = uint8(v)
+}
+
+// Tds_rqos_override returns the Tds_rqos_override field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_rqos_override() uint8 {
+	return uint8(s.storage[46])
+}
+
+// SetTds_rqos_override updates the Tds_rqos_override field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_rqos_override(v uint8) {
+	s.storage[46] = uint8(v)
+}
+
+// Tds_io_tier returns the Tds_io_tier field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_io_tier() uint8 {
+	return uint8(s.storage[47])
+}
+
+// SetTds_io_tier updates the Tds_io_tier field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_io_tier(v uint8) {
+	s.storage[47] = uint8(v)
+}
+
+// Tds_requested_policy returns the Tds_requested_policy field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_requested_policy() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetTds_requested_policy updates the Tds_requested_policy field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_requested_policy(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Tds_effective_policy returns the Tds_effective_policy field from the record's packed storage.
+func (s *Thread_delta_snapshot_v3) Tds_effective_policy() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[56:64]))
+}
+
+// SetTds_effective_policy updates the Tds_effective_policy field in the record's packed storage.
+func (s *Thread_delta_snapshot_v3) SetTds_effective_policy(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[56:64], uint64(v))
 }
 
 // Thread_exclaves_info
@@ -10246,9 +19272,44 @@ type Thread_delta_snapshot_v3 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_exclaves_info
 type Thread_exclaves_info struct {
-	Tei_scid          uint64
-	Tei_thread_offset uint32
-	Tei_flags         uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [16]byte
+}
+
+// Tei_scid returns the Tei_scid field from the record's packed storage.
+func (s *Thread_exclaves_info) Tei_scid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTei_scid updates the Tei_scid field in the record's packed storage.
+func (s *Thread_exclaves_info) SetTei_scid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tei_thread_offset returns the Tei_thread_offset field from the record's packed storage.
+func (s *Thread_exclaves_info) Tei_thread_offset() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetTei_thread_offset updates the Tei_thread_offset field in the record's packed storage.
+func (s *Thread_exclaves_info) SetTei_thread_offset(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Tei_flags returns the Tei_flags field from the record's packed storage.
+func (s *Thread_exclaves_info) Tei_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[12:16]))
+}
+
+// SetTei_flags updates the Tei_flags field in the record's packed storage.
+func (s *Thread_exclaves_info) SetTei_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[12:16], uint32(v))
 }
 
 // Thread_group_snapshot
@@ -10256,8 +19317,34 @@ type Thread_exclaves_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_group_snapshot
 type Thread_group_snapshot struct {
-	Tgs_id   uint64
-	Tgs_name [16]int8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Tgs_id returns the Tgs_id field from the record's packed storage.
+func (s *Thread_group_snapshot) Tgs_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTgs_id updates the Tgs_id field in the record's packed storage.
+func (s *Thread_group_snapshot) SetTgs_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tgs_name returns the Tgs_name field from the record's packed storage.
+func (s *Thread_group_snapshot) Tgs_name() [16]int8 {
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetTgs_name updates the Tgs_name field in the record's packed storage.
+func (s *Thread_group_snapshot) SetTgs_name(v [16]int8) {
+	*(*[16]int8)(unsafe.Pointer(&s.storage[8])) = v
 }
 
 // Thread_group_snapshot_v2
@@ -10265,9 +19352,44 @@ type Thread_group_snapshot struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_group_snapshot_v2
 type Thread_group_snapshot_v2 struct {
-	Tgs_id    uint64
-	Tgs_name  [16]int8
-	Tgs_flags uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [32]byte
+}
+
+// Tgs_id returns the Tgs_id field from the record's packed storage.
+func (s *Thread_group_snapshot_v2) Tgs_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTgs_id updates the Tgs_id field in the record's packed storage.
+func (s *Thread_group_snapshot_v2) SetTgs_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tgs_name returns the Tgs_name field from the record's packed storage.
+func (s *Thread_group_snapshot_v2) Tgs_name() [16]int8 {
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetTgs_name updates the Tgs_name field in the record's packed storage.
+func (s *Thread_group_snapshot_v2) SetTgs_name(v [16]int8) {
+	*(*[16]int8)(unsafe.Pointer(&s.storage[8])) = v
+}
+
+// Tgs_flags returns the Tgs_flags field from the record's packed storage.
+func (s *Thread_group_snapshot_v2) Tgs_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTgs_flags updates the Tgs_flags field in the record's packed storage.
+func (s *Thread_group_snapshot_v2) SetTgs_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
 // Thread_group_snapshot_v3
@@ -10275,10 +19397,54 @@ type Thread_group_snapshot_v2 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_group_snapshot_v3
 type Thread_group_snapshot_v3 struct {
-	Tgs_id        uint64
-	Tgs_name      [16]int8
-	Tgs_flags     uint64
-	Tgs_name_cont [16]int8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [48]byte
+}
+
+// Tgs_id returns the Tgs_id field from the record's packed storage.
+func (s *Thread_group_snapshot_v3) Tgs_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTgs_id updates the Tgs_id field in the record's packed storage.
+func (s *Thread_group_snapshot_v3) SetTgs_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tgs_name returns the Tgs_name field from the record's packed storage.
+func (s *Thread_group_snapshot_v3) Tgs_name() [16]int8 {
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetTgs_name updates the Tgs_name field in the record's packed storage.
+func (s *Thread_group_snapshot_v3) SetTgs_name(v [16]int8) {
+	*(*[16]int8)(unsafe.Pointer(&s.storage[8])) = v
+}
+
+// Tgs_flags returns the Tgs_flags field from the record's packed storage.
+func (s *Thread_group_snapshot_v3) Tgs_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetTgs_flags updates the Tgs_flags field in the record's packed storage.
+func (s *Thread_group_snapshot_v3) SetTgs_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Tgs_name_cont returns the Tgs_name_cont field from the record's packed storage.
+func (s *Thread_group_snapshot_v3) Tgs_name_cont() [16]int8 {
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[32]))
+}
+
+// SetTgs_name_cont updates the Tgs_name_cont field in the record's packed storage.
+func (s *Thread_group_snapshot_v3) SetTgs_name_cont(v [16]int8) {
+	*(*[16]int8)(unsafe.Pointer(&s.storage[32])) = v
 }
 
 // Thread_snapshot
@@ -10286,41 +19452,364 @@ type Thread_group_snapshot_v3 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_snapshot
 type Thread_snapshot struct {
-	Snapshot_magic     uint32
-	Nkern_frames       uint32
-	Nuser_frames       uint32
-	Wait_event         uint64
-	Continuation       uint64
-	Thread_id          uint64
-	User_time          uint64
-	System_time        uint64
-	State              int32
-	Priority           int32
-	Sched_pri          int32
-	Sched_flags        int32
-	Ss_flags           int8
-	Ts_qos             int8
-	Ts_rqos            int8
-	Ts_rqos_override   int8
-	Io_tier            int8
-	_reserved          [3]int8
-	Disk_reads_count   uint64
-	Disk_reads_size    uint64
-	Disk_writes_count  uint64
-	Disk_writes_size   uint64
-	Io_priority_count  [4]uint64
-	Io_priority_size   [4]uint64
-	Paging_count       uint64
-	Paging_size        uint64
-	Non_paging_count   uint64
-	Non_paging_size    uint64
-	Data_count         uint64
-	Data_size          uint64
-	Metadata_count     uint64
-	Metadata_size      uint64
-	Voucher_identifier uint64
-	Total_syscalls     uint64
-	Pth_name           [64]int8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [316]byte
+}
+
+// Snapshot_magic returns the Snapshot_magic field from the record's packed storage.
+func (s *Thread_snapshot) Snapshot_magic() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetSnapshot_magic updates the Snapshot_magic field in the record's packed storage.
+func (s *Thread_snapshot) SetSnapshot_magic(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Nkern_frames returns the Nkern_frames field from the record's packed storage.
+func (s *Thread_snapshot) Nkern_frames() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetNkern_frames updates the Nkern_frames field in the record's packed storage.
+func (s *Thread_snapshot) SetNkern_frames(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Nuser_frames returns the Nuser_frames field from the record's packed storage.
+func (s *Thread_snapshot) Nuser_frames() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[8:12]))
+}
+
+// SetNuser_frames updates the Nuser_frames field in the record's packed storage.
+func (s *Thread_snapshot) SetNuser_frames(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+}
+
+// Wait_event returns the Wait_event field from the record's packed storage.
+func (s *Thread_snapshot) Wait_event() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[12:20]))
+}
+
+// SetWait_event updates the Wait_event field in the record's packed storage.
+func (s *Thread_snapshot) SetWait_event(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
+}
+
+// Continuation returns the Continuation field from the record's packed storage.
+func (s *Thread_snapshot) Continuation() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[20:28]))
+}
+
+// SetContinuation updates the Continuation field in the record's packed storage.
+func (s *Thread_snapshot) SetContinuation(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[20:28], uint64(v))
+}
+
+// Thread_id returns the Thread_id field from the record's packed storage.
+func (s *Thread_snapshot) Thread_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[28:36]))
+}
+
+// SetThread_id updates the Thread_id field in the record's packed storage.
+func (s *Thread_snapshot) SetThread_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[28:36], uint64(v))
+}
+
+// User_time returns the User_time field from the record's packed storage.
+func (s *Thread_snapshot) User_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[36:44]))
+}
+
+// SetUser_time updates the User_time field in the record's packed storage.
+func (s *Thread_snapshot) SetUser_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[36:44], uint64(v))
+}
+
+// System_time returns the System_time field from the record's packed storage.
+func (s *Thread_snapshot) System_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[44:52]))
+}
+
+// SetSystem_time updates the System_time field in the record's packed storage.
+func (s *Thread_snapshot) SetSystem_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[44:52], uint64(v))
+}
+
+// State returns the State field from the record's packed storage.
+func (s *Thread_snapshot) State() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[52:56]))
+}
+
+// SetState updates the State field in the record's packed storage.
+func (s *Thread_snapshot) SetState(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[52:56], uint32(v))
+}
+
+// Priority returns the Priority field from the record's packed storage.
+func (s *Thread_snapshot) Priority() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[56:60]))
+}
+
+// SetPriority updates the Priority field in the record's packed storage.
+func (s *Thread_snapshot) SetPriority(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[56:60], uint32(v))
+}
+
+// Sched_pri returns the Sched_pri field from the record's packed storage.
+func (s *Thread_snapshot) Sched_pri() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[60:64]))
+}
+
+// SetSched_pri updates the Sched_pri field in the record's packed storage.
+func (s *Thread_snapshot) SetSched_pri(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[60:64], uint32(v))
+}
+
+// Sched_flags returns the Sched_flags field from the record's packed storage.
+func (s *Thread_snapshot) Sched_flags() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[64:68]))
+}
+
+// SetSched_flags updates the Sched_flags field in the record's packed storage.
+func (s *Thread_snapshot) SetSched_flags(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[64:68], uint32(v))
+}
+
+// Ss_flags returns the Ss_flags field from the record's packed storage.
+func (s *Thread_snapshot) Ss_flags() int8 {
+	return int8(s.storage[68])
+}
+
+// SetSs_flags updates the Ss_flags field in the record's packed storage.
+func (s *Thread_snapshot) SetSs_flags(v int8) {
+	s.storage[68] = uint8(v)
+}
+
+// Ts_qos returns the Ts_qos field from the record's packed storage.
+func (s *Thread_snapshot) Ts_qos() int8 {
+	return int8(s.storage[69])
+}
+
+// SetTs_qos updates the Ts_qos field in the record's packed storage.
+func (s *Thread_snapshot) SetTs_qos(v int8) {
+	s.storage[69] = uint8(v)
+}
+
+// Ts_rqos returns the Ts_rqos field from the record's packed storage.
+func (s *Thread_snapshot) Ts_rqos() int8 {
+	return int8(s.storage[70])
+}
+
+// SetTs_rqos updates the Ts_rqos field in the record's packed storage.
+func (s *Thread_snapshot) SetTs_rqos(v int8) {
+	s.storage[70] = uint8(v)
+}
+
+// Ts_rqos_override returns the Ts_rqos_override field from the record's packed storage.
+func (s *Thread_snapshot) Ts_rqos_override() int8 {
+	return int8(s.storage[71])
+}
+
+// SetTs_rqos_override updates the Ts_rqos_override field in the record's packed storage.
+func (s *Thread_snapshot) SetTs_rqos_override(v int8) {
+	s.storage[71] = uint8(v)
+}
+
+// Io_tier returns the Io_tier field from the record's packed storage.
+func (s *Thread_snapshot) Io_tier() int8 {
+	return int8(s.storage[72])
+}
+
+// SetIo_tier updates the Io_tier field in the record's packed storage.
+func (s *Thread_snapshot) SetIo_tier(v int8) {
+	s.storage[72] = uint8(v)
+}
+
+// _reserved returns the _reserved field from the record's packed storage.
+func (s *Thread_snapshot) _reserved() [3]int8 {
+	return *(*[3]int8)(unsafe.Pointer(&s.storage[73]))
+}
+
+// Set_reserved updates the _reserved field in the record's packed storage.
+func (s *Thread_snapshot) Set_reserved(v [3]int8) {
+	*(*[3]int8)(unsafe.Pointer(&s.storage[73])) = v
+}
+
+// Disk_reads_count returns the Disk_reads_count field from the record's packed storage.
+func (s *Thread_snapshot) Disk_reads_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[76:84]))
+}
+
+// SetDisk_reads_count updates the Disk_reads_count field in the record's packed storage.
+func (s *Thread_snapshot) SetDisk_reads_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[76:84], uint64(v))
+}
+
+// Disk_reads_size returns the Disk_reads_size field from the record's packed storage.
+func (s *Thread_snapshot) Disk_reads_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[84:92]))
+}
+
+// SetDisk_reads_size updates the Disk_reads_size field in the record's packed storage.
+func (s *Thread_snapshot) SetDisk_reads_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[84:92], uint64(v))
+}
+
+// Disk_writes_count returns the Disk_writes_count field from the record's packed storage.
+func (s *Thread_snapshot) Disk_writes_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[92:100]))
+}
+
+// SetDisk_writes_count updates the Disk_writes_count field in the record's packed storage.
+func (s *Thread_snapshot) SetDisk_writes_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[92:100], uint64(v))
+}
+
+// Disk_writes_size returns the Disk_writes_size field from the record's packed storage.
+func (s *Thread_snapshot) Disk_writes_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[100:108]))
+}
+
+// SetDisk_writes_size updates the Disk_writes_size field in the record's packed storage.
+func (s *Thread_snapshot) SetDisk_writes_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[100:108], uint64(v))
+}
+
+// Io_priority_count returns the Io_priority_count field from the record's packed storage.
+func (s *Thread_snapshot) Io_priority_count() [4]uint64 {
+	return *(*[4]uint64)(unsafe.Pointer(&s.storage[108]))
+}
+
+// SetIo_priority_count updates the Io_priority_count field in the record's packed storage.
+func (s *Thread_snapshot) SetIo_priority_count(v [4]uint64) {
+	*(*[4]uint64)(unsafe.Pointer(&s.storage[108])) = v
+}
+
+// Io_priority_size returns the Io_priority_size field from the record's packed storage.
+func (s *Thread_snapshot) Io_priority_size() [4]uint64 {
+	return *(*[4]uint64)(unsafe.Pointer(&s.storage[140]))
+}
+
+// SetIo_priority_size updates the Io_priority_size field in the record's packed storage.
+func (s *Thread_snapshot) SetIo_priority_size(v [4]uint64) {
+	*(*[4]uint64)(unsafe.Pointer(&s.storage[140])) = v
+}
+
+// Paging_count returns the Paging_count field from the record's packed storage.
+func (s *Thread_snapshot) Paging_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[172:180]))
+}
+
+// SetPaging_count updates the Paging_count field in the record's packed storage.
+func (s *Thread_snapshot) SetPaging_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[172:180], uint64(v))
+}
+
+// Paging_size returns the Paging_size field from the record's packed storage.
+func (s *Thread_snapshot) Paging_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[180:188]))
+}
+
+// SetPaging_size updates the Paging_size field in the record's packed storage.
+func (s *Thread_snapshot) SetPaging_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[180:188], uint64(v))
+}
+
+// Non_paging_count returns the Non_paging_count field from the record's packed storage.
+func (s *Thread_snapshot) Non_paging_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[188:196]))
+}
+
+// SetNon_paging_count updates the Non_paging_count field in the record's packed storage.
+func (s *Thread_snapshot) SetNon_paging_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[188:196], uint64(v))
+}
+
+// Non_paging_size returns the Non_paging_size field from the record's packed storage.
+func (s *Thread_snapshot) Non_paging_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[196:204]))
+}
+
+// SetNon_paging_size updates the Non_paging_size field in the record's packed storage.
+func (s *Thread_snapshot) SetNon_paging_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[196:204], uint64(v))
+}
+
+// Data_count returns the Data_count field from the record's packed storage.
+func (s *Thread_snapshot) Data_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[204:212]))
+}
+
+// SetData_count updates the Data_count field in the record's packed storage.
+func (s *Thread_snapshot) SetData_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[204:212], uint64(v))
+}
+
+// Data_size returns the Data_size field from the record's packed storage.
+func (s *Thread_snapshot) Data_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[212:220]))
+}
+
+// SetData_size updates the Data_size field in the record's packed storage.
+func (s *Thread_snapshot) SetData_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[212:220], uint64(v))
+}
+
+// Metadata_count returns the Metadata_count field from the record's packed storage.
+func (s *Thread_snapshot) Metadata_count() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[220:228]))
+}
+
+// SetMetadata_count updates the Metadata_count field in the record's packed storage.
+func (s *Thread_snapshot) SetMetadata_count(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[220:228], uint64(v))
+}
+
+// Metadata_size returns the Metadata_size field from the record's packed storage.
+func (s *Thread_snapshot) Metadata_size() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[228:236]))
+}
+
+// SetMetadata_size updates the Metadata_size field in the record's packed storage.
+func (s *Thread_snapshot) SetMetadata_size(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[228:236], uint64(v))
+}
+
+// Voucher_identifier returns the Voucher_identifier field from the record's packed storage.
+func (s *Thread_snapshot) Voucher_identifier() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[236:244]))
+}
+
+// SetVoucher_identifier updates the Voucher_identifier field in the record's packed storage.
+func (s *Thread_snapshot) SetVoucher_identifier(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[236:244], uint64(v))
+}
+
+// Total_syscalls returns the Total_syscalls field from the record's packed storage.
+func (s *Thread_snapshot) Total_syscalls() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[244:252]))
+}
+
+// SetTotal_syscalls updates the Total_syscalls field in the record's packed storage.
+func (s *Thread_snapshot) SetTotal_syscalls(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[244:252], uint64(v))
+}
+
+// Pth_name returns the Pth_name field from the record's packed storage.
+func (s *Thread_snapshot) Pth_name() [64]int8 {
+	return *(*[64]int8)(unsafe.Pointer(&s.storage[252]))
+}
+
+// SetPth_name updates the Pth_name field in the record's packed storage.
+func (s *Thread_snapshot) SetPth_name(v [64]int8) {
+	*(*[64]int8)(unsafe.Pointer(&s.storage[252])) = v
 }
 
 // Thread_snapshot_v2
@@ -10328,25 +19817,204 @@ type Thread_snapshot struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_snapshot_v2
 type Thread_snapshot_v2 struct {
-	Ths_thread_id               uint64
-	Ths_wait_event              uint64
-	Ths_continuation            uint64
-	Ths_total_syscalls          uint64
-	Ths_voucher_identifier      uint64
-	Ths_dqserialnum             uint64
-	Ths_user_time               uint64
-	Ths_sys_time                uint64
-	Ths_ss_flags                uint64
-	Ths_last_run_time           uint64
-	Ths_last_made_runnable_time uint64
-	Ths_state                   uint32
-	Ths_sched_flags             uint32
-	Ths_base_priority           int16
-	Ths_sched_priority          int16
-	Ths_eqos                    uint8
-	Ths_rqos                    uint8
-	Ths_rqos_override           uint8
-	Ths_io_tier                 uint8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [104]byte
+}
+
+// Ths_thread_id returns the Ths_thread_id field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_thread_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetThs_thread_id updates the Ths_thread_id field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_thread_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Ths_wait_event returns the Ths_wait_event field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_wait_event() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetThs_wait_event updates the Ths_wait_event field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_wait_event(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Ths_continuation returns the Ths_continuation field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_continuation() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetThs_continuation updates the Ths_continuation field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_continuation(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Ths_total_syscalls returns the Ths_total_syscalls field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_total_syscalls() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetThs_total_syscalls updates the Ths_total_syscalls field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_total_syscalls(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Ths_voucher_identifier returns the Ths_voucher_identifier field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_voucher_identifier() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetThs_voucher_identifier updates the Ths_voucher_identifier field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_voucher_identifier(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Ths_dqserialnum returns the Ths_dqserialnum field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_dqserialnum() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetThs_dqserialnum updates the Ths_dqserialnum field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_dqserialnum(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Ths_user_time returns the Ths_user_time field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_user_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetThs_user_time updates the Ths_user_time field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_user_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Ths_sys_time returns the Ths_sys_time field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_sys_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[56:64]))
+}
+
+// SetThs_sys_time updates the Ths_sys_time field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_sys_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[56:64], uint64(v))
+}
+
+// Ths_ss_flags returns the Ths_ss_flags field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_ss_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetThs_ss_flags updates the Ths_ss_flags field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_ss_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// Ths_last_run_time returns the Ths_last_run_time field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_last_run_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetThs_last_run_time updates the Ths_last_run_time field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_last_run_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// Ths_last_made_runnable_time returns the Ths_last_made_runnable_time field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_last_made_runnable_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[80:88]))
+}
+
+// SetThs_last_made_runnable_time updates the Ths_last_made_runnable_time field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_last_made_runnable_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[80:88], uint64(v))
+}
+
+// Ths_state returns the Ths_state field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_state() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[88:92]))
+}
+
+// SetThs_state updates the Ths_state field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_state(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[88:92], uint32(v))
+}
+
+// Ths_sched_flags returns the Ths_sched_flags field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_sched_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[92:96]))
+}
+
+// SetThs_sched_flags updates the Ths_sched_flags field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_sched_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[92:96], uint32(v))
+}
+
+// Ths_base_priority returns the Ths_base_priority field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_base_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[96:98]))
+}
+
+// SetThs_base_priority updates the Ths_base_priority field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_base_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[96:98], uint16(v))
+}
+
+// Ths_sched_priority returns the Ths_sched_priority field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_sched_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[98:100]))
+}
+
+// SetThs_sched_priority updates the Ths_sched_priority field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_sched_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[98:100], uint16(v))
+}
+
+// Ths_eqos returns the Ths_eqos field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_eqos() uint8 {
+	return uint8(s.storage[100])
+}
+
+// SetThs_eqos updates the Ths_eqos field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_eqos(v uint8) {
+	s.storage[100] = uint8(v)
+}
+
+// Ths_rqos returns the Ths_rqos field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_rqos() uint8 {
+	return uint8(s.storage[101])
+}
+
+// SetThs_rqos updates the Ths_rqos field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_rqos(v uint8) {
+	s.storage[101] = uint8(v)
+}
+
+// Ths_rqos_override returns the Ths_rqos_override field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_rqos_override() uint8 {
+	return uint8(s.storage[102])
+}
+
+// SetThs_rqos_override updates the Ths_rqos_override field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_rqos_override(v uint8) {
+	s.storage[102] = uint8(v)
+}
+
+// Ths_io_tier returns the Ths_io_tier field from the record's packed storage.
+func (s *Thread_snapshot_v2) Ths_io_tier() uint8 {
+	return uint8(s.storage[103])
+}
+
+// SetThs_io_tier updates the Ths_io_tier field in the record's packed storage.
+func (s *Thread_snapshot_v2) SetThs_io_tier(v uint8) {
+	s.storage[103] = uint8(v)
 }
 
 // Thread_snapshot_v3
@@ -10354,26 +20022,214 @@ type Thread_snapshot_v2 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_snapshot_v3
 type Thread_snapshot_v3 struct {
-	Ths_thread_id               uint64
-	Ths_wait_event              uint64
-	Ths_continuation            uint64
-	Ths_total_syscalls          uint64
-	Ths_voucher_identifier      uint64
-	Ths_dqserialnum             uint64
-	Ths_user_time               uint64
-	Ths_sys_time                uint64
-	Ths_ss_flags                uint64
-	Ths_last_run_time           uint64
-	Ths_last_made_runnable_time uint64
-	Ths_state                   uint32
-	Ths_sched_flags             uint32
-	Ths_base_priority           int16
-	Ths_sched_priority          int16
-	Ths_eqos                    uint8
-	Ths_rqos                    uint8
-	Ths_rqos_override           uint8
-	Ths_io_tier                 uint8
-	Ths_thread_t                uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [112]byte
+}
+
+// Ths_thread_id returns the Ths_thread_id field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_thread_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetThs_thread_id updates the Ths_thread_id field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_thread_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Ths_wait_event returns the Ths_wait_event field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_wait_event() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetThs_wait_event updates the Ths_wait_event field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_wait_event(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Ths_continuation returns the Ths_continuation field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_continuation() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetThs_continuation updates the Ths_continuation field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_continuation(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Ths_total_syscalls returns the Ths_total_syscalls field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_total_syscalls() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetThs_total_syscalls updates the Ths_total_syscalls field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_total_syscalls(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Ths_voucher_identifier returns the Ths_voucher_identifier field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_voucher_identifier() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetThs_voucher_identifier updates the Ths_voucher_identifier field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_voucher_identifier(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Ths_dqserialnum returns the Ths_dqserialnum field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_dqserialnum() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetThs_dqserialnum updates the Ths_dqserialnum field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_dqserialnum(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Ths_user_time returns the Ths_user_time field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_user_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetThs_user_time updates the Ths_user_time field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_user_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Ths_sys_time returns the Ths_sys_time field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_sys_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[56:64]))
+}
+
+// SetThs_sys_time updates the Ths_sys_time field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_sys_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[56:64], uint64(v))
+}
+
+// Ths_ss_flags returns the Ths_ss_flags field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_ss_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetThs_ss_flags updates the Ths_ss_flags field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_ss_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// Ths_last_run_time returns the Ths_last_run_time field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_last_run_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetThs_last_run_time updates the Ths_last_run_time field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_last_run_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// Ths_last_made_runnable_time returns the Ths_last_made_runnable_time field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_last_made_runnable_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[80:88]))
+}
+
+// SetThs_last_made_runnable_time updates the Ths_last_made_runnable_time field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_last_made_runnable_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[80:88], uint64(v))
+}
+
+// Ths_state returns the Ths_state field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_state() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[88:92]))
+}
+
+// SetThs_state updates the Ths_state field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_state(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[88:92], uint32(v))
+}
+
+// Ths_sched_flags returns the Ths_sched_flags field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_sched_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[92:96]))
+}
+
+// SetThs_sched_flags updates the Ths_sched_flags field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_sched_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[92:96], uint32(v))
+}
+
+// Ths_base_priority returns the Ths_base_priority field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_base_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[96:98]))
+}
+
+// SetThs_base_priority updates the Ths_base_priority field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_base_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[96:98], uint16(v))
+}
+
+// Ths_sched_priority returns the Ths_sched_priority field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_sched_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[98:100]))
+}
+
+// SetThs_sched_priority updates the Ths_sched_priority field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_sched_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[98:100], uint16(v))
+}
+
+// Ths_eqos returns the Ths_eqos field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_eqos() uint8 {
+	return uint8(s.storage[100])
+}
+
+// SetThs_eqos updates the Ths_eqos field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_eqos(v uint8) {
+	s.storage[100] = uint8(v)
+}
+
+// Ths_rqos returns the Ths_rqos field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_rqos() uint8 {
+	return uint8(s.storage[101])
+}
+
+// SetThs_rqos updates the Ths_rqos field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_rqos(v uint8) {
+	s.storage[101] = uint8(v)
+}
+
+// Ths_rqos_override returns the Ths_rqos_override field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_rqos_override() uint8 {
+	return uint8(s.storage[102])
+}
+
+// SetThs_rqos_override updates the Ths_rqos_override field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_rqos_override(v uint8) {
+	s.storage[102] = uint8(v)
+}
+
+// Ths_io_tier returns the Ths_io_tier field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_io_tier() uint8 {
+	return uint8(s.storage[103])
+}
+
+// SetThs_io_tier updates the Ths_io_tier field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_io_tier(v uint8) {
+	s.storage[103] = uint8(v)
+}
+
+// Ths_thread_t returns the Ths_thread_t field from the record's packed storage.
+func (s *Thread_snapshot_v3) Ths_thread_t() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[104:112]))
+}
+
+// SetThs_thread_t updates the Ths_thread_t field in the record's packed storage.
+func (s *Thread_snapshot_v3) SetThs_thread_t(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[104:112], uint64(v))
 }
 
 // Thread_snapshot_v4
@@ -10381,28 +20237,234 @@ type Thread_snapshot_v3 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/thread_snapshot_v4
 type Thread_snapshot_v4 struct {
-	Ths_thread_id               uint64
-	Ths_wait_event              uint64
-	Ths_continuation            uint64
-	Ths_total_syscalls          uint64
-	Ths_voucher_identifier      uint64
-	Ths_dqserialnum             uint64
-	Ths_user_time               uint64
-	Ths_sys_time                uint64
-	Ths_ss_flags                uint64
-	Ths_last_run_time           uint64
-	Ths_last_made_runnable_time uint64
-	Ths_state                   uint32
-	Ths_sched_flags             uint32
-	Ths_base_priority           int16
-	Ths_sched_priority          int16
-	Ths_eqos                    uint8
-	Ths_rqos                    uint8
-	Ths_rqos_override           uint8
-	Ths_io_tier                 uint8
-	Ths_thread_t                uint64
-	Ths_requested_policy        uint64
-	Ths_effective_policy        uint64
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [128]byte
+}
+
+// Ths_thread_id returns the Ths_thread_id field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_thread_id() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetThs_thread_id updates the Ths_thread_id field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_thread_id(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Ths_wait_event returns the Ths_wait_event field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_wait_event() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetThs_wait_event updates the Ths_wait_event field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_wait_event(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Ths_continuation returns the Ths_continuation field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_continuation() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetThs_continuation updates the Ths_continuation field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_continuation(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Ths_total_syscalls returns the Ths_total_syscalls field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_total_syscalls() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[24:32]))
+}
+
+// SetThs_total_syscalls updates the Ths_total_syscalls field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_total_syscalls(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
+}
+
+// Ths_voucher_identifier returns the Ths_voucher_identifier field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_voucher_identifier() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[32:40]))
+}
+
+// SetThs_voucher_identifier updates the Ths_voucher_identifier field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_voucher_identifier(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
+}
+
+// Ths_dqserialnum returns the Ths_dqserialnum field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_dqserialnum() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[40:48]))
+}
+
+// SetThs_dqserialnum updates the Ths_dqserialnum field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_dqserialnum(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[40:48], uint64(v))
+}
+
+// Ths_user_time returns the Ths_user_time field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_user_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[48:56]))
+}
+
+// SetThs_user_time updates the Ths_user_time field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_user_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[48:56], uint64(v))
+}
+
+// Ths_sys_time returns the Ths_sys_time field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_sys_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[56:64]))
+}
+
+// SetThs_sys_time updates the Ths_sys_time field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_sys_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[56:64], uint64(v))
+}
+
+// Ths_ss_flags returns the Ths_ss_flags field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_ss_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[64:72]))
+}
+
+// SetThs_ss_flags updates the Ths_ss_flags field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_ss_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[64:72], uint64(v))
+}
+
+// Ths_last_run_time returns the Ths_last_run_time field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_last_run_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetThs_last_run_time updates the Ths_last_run_time field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_last_run_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// Ths_last_made_runnable_time returns the Ths_last_made_runnable_time field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_last_made_runnable_time() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[80:88]))
+}
+
+// SetThs_last_made_runnable_time updates the Ths_last_made_runnable_time field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_last_made_runnable_time(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[80:88], uint64(v))
+}
+
+// Ths_state returns the Ths_state field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_state() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[88:92]))
+}
+
+// SetThs_state updates the Ths_state field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_state(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[88:92], uint32(v))
+}
+
+// Ths_sched_flags returns the Ths_sched_flags field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_sched_flags() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[92:96]))
+}
+
+// SetThs_sched_flags updates the Ths_sched_flags field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_sched_flags(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[92:96], uint32(v))
+}
+
+// Ths_base_priority returns the Ths_base_priority field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_base_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[96:98]))
+}
+
+// SetThs_base_priority updates the Ths_base_priority field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_base_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[96:98], uint16(v))
+}
+
+// Ths_sched_priority returns the Ths_sched_priority field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_sched_priority() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[98:100]))
+}
+
+// SetThs_sched_priority updates the Ths_sched_priority field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_sched_priority(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[98:100], uint16(v))
+}
+
+// Ths_eqos returns the Ths_eqos field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_eqos() uint8 {
+	return uint8(s.storage[100])
+}
+
+// SetThs_eqos updates the Ths_eqos field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_eqos(v uint8) {
+	s.storage[100] = uint8(v)
+}
+
+// Ths_rqos returns the Ths_rqos field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_rqos() uint8 {
+	return uint8(s.storage[101])
+}
+
+// SetThs_rqos updates the Ths_rqos field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_rqos(v uint8) {
+	s.storage[101] = uint8(v)
+}
+
+// Ths_rqos_override returns the Ths_rqos_override field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_rqos_override() uint8 {
+	return uint8(s.storage[102])
+}
+
+// SetThs_rqos_override updates the Ths_rqos_override field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_rqos_override(v uint8) {
+	s.storage[102] = uint8(v)
+}
+
+// Ths_io_tier returns the Ths_io_tier field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_io_tier() uint8 {
+	return uint8(s.storage[103])
+}
+
+// SetThs_io_tier updates the Ths_io_tier field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_io_tier(v uint8) {
+	s.storage[103] = uint8(v)
+}
+
+// Ths_thread_t returns the Ths_thread_t field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_thread_t() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[104:112]))
+}
+
+// SetThs_thread_t updates the Ths_thread_t field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_thread_t(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[104:112], uint64(v))
+}
+
+// Ths_requested_policy returns the Ths_requested_policy field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_requested_policy() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[112:120]))
+}
+
+// SetThs_requested_policy updates the Ths_requested_policy field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_requested_policy(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[112:120], uint64(v))
+}
+
+// Ths_effective_policy returns the Ths_effective_policy field from the record's packed storage.
+func (s *Thread_snapshot_v4) Ths_effective_policy() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[120:128]))
+}
+
+// SetThs_effective_policy updates the Ths_effective_policy field in the record's packed storage.
+func (s *Thread_snapshot_v4) SetThs_effective_policy(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[120:128], uint64(v))
 }
 
 // Thsc_cpi
@@ -10530,11 +20592,64 @@ type Tlv_descriptor struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/transitioning_task_snapshot
 type Transitioning_task_snapshot struct {
-	Tts_unique_pid      uint64
-	Tts_ss_flags        uint64
-	Tts_transition_type uint64
-	Tts_pid             int32
-	Tts_p_comm          [32]int8
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [60]byte
+}
+
+// Tts_unique_pid returns the Tts_unique_pid field from the record's packed storage.
+func (s *Transitioning_task_snapshot) Tts_unique_pid() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetTts_unique_pid updates the Tts_unique_pid field in the record's packed storage.
+func (s *Transitioning_task_snapshot) SetTts_unique_pid(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Tts_ss_flags returns the Tts_ss_flags field from the record's packed storage.
+func (s *Transitioning_task_snapshot) Tts_ss_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetTts_ss_flags updates the Tts_ss_flags field in the record's packed storage.
+func (s *Transitioning_task_snapshot) SetTts_ss_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Tts_transition_type returns the Tts_transition_type field from the record's packed storage.
+func (s *Transitioning_task_snapshot) Tts_transition_type() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetTts_transition_type updates the Tts_transition_type field in the record's packed storage.
+func (s *Transitioning_task_snapshot) SetTts_transition_type(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
+}
+
+// Tts_pid returns the Tts_pid field from the record's packed storage.
+func (s *Transitioning_task_snapshot) Tts_pid() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[24:28]))
+}
+
+// SetTts_pid updates the Tts_pid field in the record's packed storage.
+func (s *Transitioning_task_snapshot) SetTts_pid(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[24:28], uint32(v))
+}
+
+// Tts_p_comm returns the Tts_p_comm field from the record's packed storage.
+func (s *Transitioning_task_snapshot) Tts_p_comm() [32]int8 {
+	return *(*[32]int8)(unsafe.Pointer(&s.storage[28]))
+}
+
+// SetTts_p_comm updates the Tts_p_comm field in the record's packed storage.
+func (s *Transitioning_task_snapshot) SetTts_p_comm(v [32]int8) {
+	*(*[32]int8)(unsafe.Pointer(&s.storage[28])) = v
 }
 
 // Trust_cache_entry1
@@ -10552,9 +20667,44 @@ type Trust_cache_entry1 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/trust_cache_module1
 type Trust_cache_module1 struct {
-	Version     uint32
-	Uuid        [16]uint8
-	Num_entries uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+	storage [24]byte
+}
+
+// Version returns the Version field from the record's packed storage.
+func (s *Trust_cache_module1) Version() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetVersion updates the Version field in the record's packed storage.
+func (s *Trust_cache_module1) SetVersion(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Uuid returns the Uuid field from the record's packed storage.
+func (s *Trust_cache_module1) Uuid() [16]uint8 {
+	return *(*[16]uint8)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetUuid updates the Uuid field in the record's packed storage.
+func (s *Trust_cache_module1) SetUuid(v [16]uint8) {
+	*(*[16]uint8)(unsafe.Pointer(&s.storage[4])) = v
+}
+
+// Num_entries returns the Num_entries field from the record's packed storage.
+func (s *Trust_cache_module1) Num_entries() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[20:24]))
+}
+
+// SetNum_entries updates the Num_entries field in the record's packed storage.
+func (s *Trust_cache_module1) SetNum_entries(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[20:24], uint32(v))
 }
 
 // Tsegqe_head
@@ -10828,8 +20978,8 @@ type User_termios struct {
 	C_cflag  User_tcflag_t
 	C_lflag  User_tcflag_t
 	C_cc     [20]Cc_t
-	C_ispeed uint64
-	C_ospeed uint64
+	C_ispeed User_speed_t
+	C_ospeed User_speed_t
 }
 
 // Utun_stats_param
@@ -10922,22 +21072,179 @@ type Vfsquery struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/vfsstatfs
 type Vfsstatfs struct {
-	F_bsize       uint32
-	F_iosize      uintptr
-	F_blocks      uint64
-	F_bfree       uint64
-	F_bavail      uint64
-	F_bused       uint64
-	F_files       uint64
-	F_ffree       uint64
-	F_fsid        Fsid_t
-	F_owner       uint32
-	F_flags       uint64
-	F_fstypename  [16]int8
-	F_mntonname   [1024]int8
-	F_mntfromname [1024]int8
-	F_fssubtype   uint32
-	F_reserved    unsafe.Pointer
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [2164]byte
+}
+
+// F_bsize returns the F_bsize field from the record's packed storage.
+func (s *Vfsstatfs) F_bsize() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetF_bsize updates the F_bsize field in the record's packed storage.
+func (s *Vfsstatfs) SetF_bsize(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// F_iosize returns the F_iosize field from the record's packed storage.
+func (s *Vfsstatfs) F_iosize() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[4:12]))
+}
+
+// SetF_iosize updates the F_iosize field in the record's packed storage.
+func (s *Vfsstatfs) SetF_iosize(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
+}
+
+// F_blocks returns the F_blocks field from the record's packed storage.
+func (s *Vfsstatfs) F_blocks() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[12:20]))
+}
+
+// SetF_blocks updates the F_blocks field in the record's packed storage.
+func (s *Vfsstatfs) SetF_blocks(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
+}
+
+// F_bfree returns the F_bfree field from the record's packed storage.
+func (s *Vfsstatfs) F_bfree() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[20:28]))
+}
+
+// SetF_bfree updates the F_bfree field in the record's packed storage.
+func (s *Vfsstatfs) SetF_bfree(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[20:28], uint64(v))
+}
+
+// F_bavail returns the F_bavail field from the record's packed storage.
+func (s *Vfsstatfs) F_bavail() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[28:36]))
+}
+
+// SetF_bavail updates the F_bavail field in the record's packed storage.
+func (s *Vfsstatfs) SetF_bavail(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[28:36], uint64(v))
+}
+
+// F_bused returns the F_bused field from the record's packed storage.
+func (s *Vfsstatfs) F_bused() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[36:44]))
+}
+
+// SetF_bused updates the F_bused field in the record's packed storage.
+func (s *Vfsstatfs) SetF_bused(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[36:44], uint64(v))
+}
+
+// F_files returns the F_files field from the record's packed storage.
+func (s *Vfsstatfs) F_files() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[44:52]))
+}
+
+// SetF_files updates the F_files field in the record's packed storage.
+func (s *Vfsstatfs) SetF_files(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[44:52], uint64(v))
+}
+
+// F_ffree returns the F_ffree field from the record's packed storage.
+func (s *Vfsstatfs) F_ffree() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[52:60]))
+}
+
+// SetF_ffree updates the F_ffree field in the record's packed storage.
+func (s *Vfsstatfs) SetF_ffree(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[52:60], uint64(v))
+}
+
+// F_fsid returns the F_fsid field from the record's packed storage.
+func (s *Vfsstatfs) F_fsid() Fsid_t {
+	return *(*Fsid_t)(unsafe.Pointer(&s.storage[60]))
+}
+
+// SetF_fsid updates the F_fsid field in the record's packed storage.
+func (s *Vfsstatfs) SetF_fsid(v Fsid_t) {
+	*(*Fsid_t)(unsafe.Pointer(&s.storage[60])) = v
+}
+
+// F_owner returns the F_owner field from the record's packed storage.
+func (s *Vfsstatfs) F_owner() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[68:72]))
+}
+
+// SetF_owner updates the F_owner field in the record's packed storage.
+func (s *Vfsstatfs) SetF_owner(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[68:72], uint32(v))
+}
+
+// F_flags returns the F_flags field from the record's packed storage.
+func (s *Vfsstatfs) F_flags() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[72:80]))
+}
+
+// SetF_flags updates the F_flags field in the record's packed storage.
+func (s *Vfsstatfs) SetF_flags(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[72:80], uint64(v))
+}
+
+// F_fstypename returns the F_fstypename field from the record's packed storage.
+func (s *Vfsstatfs) F_fstypename() [16]int8 {
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[80]))
+}
+
+// SetF_fstypename updates the F_fstypename field in the record's packed storage.
+func (s *Vfsstatfs) SetF_fstypename(v [16]int8) {
+	*(*[16]int8)(unsafe.Pointer(&s.storage[80])) = v
+}
+
+// F_mntonname returns the F_mntonname field from the record's packed storage.
+func (s *Vfsstatfs) F_mntonname() [1024]int8 {
+	return *(*[1024]int8)(unsafe.Pointer(&s.storage[96]))
+}
+
+// SetF_mntonname updates the F_mntonname field in the record's packed storage.
+func (s *Vfsstatfs) SetF_mntonname(v [1024]int8) {
+	*(*[1024]int8)(unsafe.Pointer(&s.storage[96])) = v
+}
+
+// F_mntfromname returns the F_mntfromname field from the record's packed storage.
+func (s *Vfsstatfs) F_mntfromname() [1024]int8 {
+	return *(*[1024]int8)(unsafe.Pointer(&s.storage[1120]))
+}
+
+// SetF_mntfromname updates the F_mntfromname field in the record's packed storage.
+func (s *Vfsstatfs) SetF_mntfromname(v [1024]int8) {
+	*(*[1024]int8)(unsafe.Pointer(&s.storage[1120])) = v
+}
+
+// F_fssubtype returns the F_fssubtype field from the record's packed storage.
+func (s *Vfsstatfs) F_fssubtype() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[2144:2148]))
+}
+
+// SetF_fssubtype updates the F_fssubtype field in the record's packed storage.
+func (s *Vfsstatfs) SetF_fssubtype(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[2144:2148], uint32(v))
+}
+
+// F_reserved returns the F_reserved field from the record's packed storage.
+func (s *Vfsstatfs) F_reserved() [16]byte {
+	return *(*[16]byte)(unsafe.Pointer(&s.storage[2148]))
+}
+
+// SetF_reserved updates the F_reserved field in the record's packed storage.
+func (s *Vfsstatfs) SetF_reserved(v [16]byte) {
+	*(*[16]byte)(unsafe.Pointer(&s.storage[2148])) = v
 }
 
 // Vlanreq
@@ -11096,10 +21403,59 @@ type XdrbufCStruct struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/xinpcb
 type Xinpcb struct {
-	Xi_len            U_int32_t
-	Xi_inp            Inpcb
-	Xi_socket         Xsocket
-	Xi_alignment_hack U_quad_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [320]byte
+}
+
+// Xi_len returns the Xi_len field from the record's packed storage.
+func (s *Xinpcb) Xi_len() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetXi_len updates the Xi_len field in the record's packed storage.
+func (s *Xinpcb) SetXi_len(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Xi_inp returns the Xi_inp field from the record's packed storage.
+func (s *Xinpcb) Xi_inp() Inpcb {
+	return *(*Inpcb)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetXi_inp updates the Xi_inp field in the record's packed storage.
+func (s *Xinpcb) SetXi_inp(v Inpcb) {
+	*(*Inpcb)(unsafe.Pointer(&s.storage[4])) = v
+}
+
+// Xi_socket returns the Xi_socket field from the record's packed storage.
+func (s *Xinpcb) Xi_socket() Xsocket {
+	return *(*Xsocket)(unsafe.Pointer(&s.storage[212]))
+}
+
+// SetXi_socket updates the Xi_socket field in the record's packed storage.
+func (s *Xinpcb) SetXi_socket(v Xsocket) {
+	*(*Xsocket)(unsafe.Pointer(&s.storage[212])) = v
+}
+
+// Xi_alignment_hack returns the Xi_alignment_hack field from the record's packed storage.
+func (s *Xinpcb) Xi_alignment_hack() U_quad_t {
+	return U_quad_t(binary.NativeEndian.Uint64(s.storage[312:320]))
+}
+
+// SetXi_alignment_hack updates the Xi_alignment_hack field in the record's packed storage.
+func (s *Xinpcb) SetXi_alignment_hack(v U_quad_t) {
+	binary.NativeEndian.PutUint64(s.storage[312:320], uint64(v))
 }
 
 // Xinpcb64
@@ -11107,30 +21463,259 @@ type Xinpcb struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/xinpcb64
 type Xinpcb64 struct {
-	Xi_len            U_int64_t
-	Xi_inpp           U_int64_t
-	Inp_fport         U_short
-	Inp_lport         U_short
-	Inp_list          Inpcb64_list_entry
-	Inp_ppcb          U_int64_t
-	Inp_pcbinfo       U_int64_t
-	Inp_portlist      Inpcb64_list_entry
-	Inp_phd           U_int64_t
-	Inp_gencnt        Inp_gen_t
-	Inp_flags         int32
-	Inp_flow          U_int32_t
-	Inp_vflag         U_char
-	Inp_ip_ttl        U_char
-	Inp_ip_p          U_char
-	Inp_dependfaddr   [4]uint32
-	Inp_dependladdr   [4]uint32
-	Inp4_ip_tos       U_char
-	Inp6_hlim         U_int8_t
-	Inp6_cksum        int32
-	Inp6_ifindex      U_short
-	Inp6_hops         int16
-	Xi_socket         Xsocket64
-	Xi_alignment_hack U_quad_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [260]byte
+}
+
+// Xi_len returns the Xi_len field from the record's packed storage.
+func (s *Xinpcb64) Xi_len() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetXi_len updates the Xi_len field in the record's packed storage.
+func (s *Xinpcb64) SetXi_len(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// Xi_inpp returns the Xi_inpp field from the record's packed storage.
+func (s *Xinpcb64) Xi_inpp() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetXi_inpp updates the Xi_inpp field in the record's packed storage.
+func (s *Xinpcb64) SetXi_inpp(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Inp_fport returns the Inp_fport field from the record's packed storage.
+func (s *Xinpcb64) Inp_fport() U_short {
+	return U_short(binary.NativeEndian.Uint16(s.storage[16:18]))
+}
+
+// SetInp_fport updates the Inp_fport field in the record's packed storage.
+func (s *Xinpcb64) SetInp_fport(v U_short) {
+	binary.NativeEndian.PutUint16(s.storage[16:18], uint16(v))
+}
+
+// Inp_lport returns the Inp_lport field from the record's packed storage.
+func (s *Xinpcb64) Inp_lport() U_short {
+	return U_short(binary.NativeEndian.Uint16(s.storage[18:20]))
+}
+
+// SetInp_lport updates the Inp_lport field in the record's packed storage.
+func (s *Xinpcb64) SetInp_lport(v U_short) {
+	binary.NativeEndian.PutUint16(s.storage[18:20], uint16(v))
+}
+
+// Inp_list returns the Inp_list field from the record's packed storage.
+func (s *Xinpcb64) Inp_list() Inpcb64_list_entry {
+	return *(*Inpcb64_list_entry)(unsafe.Pointer(&s.storage[20]))
+}
+
+// SetInp_list updates the Inp_list field in the record's packed storage.
+func (s *Xinpcb64) SetInp_list(v Inpcb64_list_entry) {
+	*(*Inpcb64_list_entry)(unsafe.Pointer(&s.storage[20])) = v
+}
+
+// Inp_ppcb returns the Inp_ppcb field from the record's packed storage.
+func (s *Xinpcb64) Inp_ppcb() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[36:44]))
+}
+
+// SetInp_ppcb updates the Inp_ppcb field in the record's packed storage.
+func (s *Xinpcb64) SetInp_ppcb(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[36:44], uint64(v))
+}
+
+// Inp_pcbinfo returns the Inp_pcbinfo field from the record's packed storage.
+func (s *Xinpcb64) Inp_pcbinfo() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[44:52]))
+}
+
+// SetInp_pcbinfo updates the Inp_pcbinfo field in the record's packed storage.
+func (s *Xinpcb64) SetInp_pcbinfo(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[44:52], uint64(v))
+}
+
+// Inp_portlist returns the Inp_portlist field from the record's packed storage.
+func (s *Xinpcb64) Inp_portlist() Inpcb64_list_entry {
+	return *(*Inpcb64_list_entry)(unsafe.Pointer(&s.storage[52]))
+}
+
+// SetInp_portlist updates the Inp_portlist field in the record's packed storage.
+func (s *Xinpcb64) SetInp_portlist(v Inpcb64_list_entry) {
+	*(*Inpcb64_list_entry)(unsafe.Pointer(&s.storage[52])) = v
+}
+
+// Inp_phd returns the Inp_phd field from the record's packed storage.
+func (s *Xinpcb64) Inp_phd() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[68:76]))
+}
+
+// SetInp_phd updates the Inp_phd field in the record's packed storage.
+func (s *Xinpcb64) SetInp_phd(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[68:76], uint64(v))
+}
+
+// Inp_gencnt returns the Inp_gencnt field from the record's packed storage.
+func (s *Xinpcb64) Inp_gencnt() Inp_gen_t {
+	return Inp_gen_t(binary.NativeEndian.Uint64(s.storage[76:84]))
+}
+
+// SetInp_gencnt updates the Inp_gencnt field in the record's packed storage.
+func (s *Xinpcb64) SetInp_gencnt(v Inp_gen_t) {
+	binary.NativeEndian.PutUint64(s.storage[76:84], uint64(v))
+}
+
+// Inp_flags returns the Inp_flags field from the record's packed storage.
+func (s *Xinpcb64) Inp_flags() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[84:88]))
+}
+
+// SetInp_flags updates the Inp_flags field in the record's packed storage.
+func (s *Xinpcb64) SetInp_flags(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[84:88], uint32(v))
+}
+
+// Inp_flow returns the Inp_flow field from the record's packed storage.
+func (s *Xinpcb64) Inp_flow() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[88:92]))
+}
+
+// SetInp_flow updates the Inp_flow field in the record's packed storage.
+func (s *Xinpcb64) SetInp_flow(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[88:92], uint32(v))
+}
+
+// Inp_vflag returns the Inp_vflag field from the record's packed storage.
+func (s *Xinpcb64) Inp_vflag() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[92]))
+}
+
+// SetInp_vflag updates the Inp_vflag field in the record's packed storage.
+func (s *Xinpcb64) SetInp_vflag(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[92])) = v
+}
+
+// Inp_ip_ttl returns the Inp_ip_ttl field from the record's packed storage.
+func (s *Xinpcb64) Inp_ip_ttl() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[93]))
+}
+
+// SetInp_ip_ttl updates the Inp_ip_ttl field in the record's packed storage.
+func (s *Xinpcb64) SetInp_ip_ttl(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[93])) = v
+}
+
+// Inp_ip_p returns the Inp_ip_p field from the record's packed storage.
+func (s *Xinpcb64) Inp_ip_p() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[94]))
+}
+
+// SetInp_ip_p updates the Inp_ip_p field in the record's packed storage.
+func (s *Xinpcb64) SetInp_ip_p(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[94])) = v
+}
+
+// Inp_dependfaddr returns the Inp_dependfaddr field from the record's packed storage.
+func (s *Xinpcb64) Inp_dependfaddr() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[96]))
+}
+
+// SetInp_dependfaddr updates the Inp_dependfaddr field in the record's packed storage.
+func (s *Xinpcb64) SetInp_dependfaddr(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[96])) = v
+}
+
+// Inp_dependladdr returns the Inp_dependladdr field from the record's packed storage.
+func (s *Xinpcb64) Inp_dependladdr() [4]uint32 {
+	return *(*[4]uint32)(unsafe.Pointer(&s.storage[112]))
+}
+
+// SetInp_dependladdr updates the Inp_dependladdr field in the record's packed storage.
+func (s *Xinpcb64) SetInp_dependladdr(v [4]uint32) {
+	*(*[4]uint32)(unsafe.Pointer(&s.storage[112])) = v
+}
+
+// Inp4_ip_tos returns the Inp4_ip_tos field from the record's packed storage.
+func (s *Xinpcb64) Inp4_ip_tos() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[128]))
+}
+
+// SetInp4_ip_tos updates the Inp4_ip_tos field in the record's packed storage.
+func (s *Xinpcb64) SetInp4_ip_tos(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[128])) = v
+}
+
+// Inp6_hlim returns the Inp6_hlim field from the record's packed storage.
+func (s *Xinpcb64) Inp6_hlim() U_int8_t {
+	return *(*U_int8_t)(unsafe.Pointer(&s.storage[132]))
+}
+
+// SetInp6_hlim updates the Inp6_hlim field in the record's packed storage.
+func (s *Xinpcb64) SetInp6_hlim(v U_int8_t) {
+	*(*U_int8_t)(unsafe.Pointer(&s.storage[132])) = v
+}
+
+// Inp6_cksum returns the Inp6_cksum field from the record's packed storage.
+func (s *Xinpcb64) Inp6_cksum() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[136:140]))
+}
+
+// SetInp6_cksum updates the Inp6_cksum field in the record's packed storage.
+func (s *Xinpcb64) SetInp6_cksum(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[136:140], uint32(v))
+}
+
+// Inp6_ifindex returns the Inp6_ifindex field from the record's packed storage.
+func (s *Xinpcb64) Inp6_ifindex() U_short {
+	return U_short(binary.NativeEndian.Uint16(s.storage[140:142]))
+}
+
+// SetInp6_ifindex updates the Inp6_ifindex field in the record's packed storage.
+func (s *Xinpcb64) SetInp6_ifindex(v U_short) {
+	binary.NativeEndian.PutUint16(s.storage[140:142], uint16(v))
+}
+
+// Inp6_hops returns the Inp6_hops field from the record's packed storage.
+func (s *Xinpcb64) Inp6_hops() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[142:144]))
+}
+
+// SetInp6_hops updates the Inp6_hops field in the record's packed storage.
+func (s *Xinpcb64) SetInp6_hops(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[142:144], uint16(v))
+}
+
+// Xi_socket returns the Xi_socket field from the record's packed storage.
+func (s *Xinpcb64) Xi_socket() Xsocket64 {
+	return *(*Xsocket64)(unsafe.Pointer(&s.storage[144]))
+}
+
+// SetXi_socket updates the Xi_socket field in the record's packed storage.
+func (s *Xinpcb64) SetXi_socket(v Xsocket64) {
+	*(*Xsocket64)(unsafe.Pointer(&s.storage[144])) = v
+}
+
+// Xi_alignment_hack returns the Xi_alignment_hack field from the record's packed storage.
+func (s *Xinpcb64) Xi_alignment_hack() U_quad_t {
+	return U_quad_t(binary.NativeEndian.Uint64(s.storage[252:260]))
+}
+
+// SetXi_alignment_hack updates the Xi_alignment_hack field in the record's packed storage.
+func (s *Xinpcb64) SetXi_alignment_hack(v U_quad_t) {
+	binary.NativeEndian.PutUint64(s.storage[252:260], uint64(v))
 }
 
 // Xinpgen
@@ -11138,10 +21723,59 @@ type Xinpcb64 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/xinpgen
 type Xinpgen struct {
-	Xig_len   U_int32_t
-	Xig_count U_int
-	Xig_gen   Inp_gen_t
-	Xig_sogen So_gen_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [24]byte
+}
+
+// Xig_len returns the Xig_len field from the record's packed storage.
+func (s *Xinpgen) Xig_len() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetXig_len updates the Xig_len field in the record's packed storage.
+func (s *Xinpgen) SetXig_len(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Xig_count returns the Xig_count field from the record's packed storage.
+func (s *Xinpgen) Xig_count() U_int {
+	return U_int(binary.NativeEndian.Uint32(s.storage[4:8]))
+}
+
+// SetXig_count updates the Xig_count field in the record's packed storage.
+func (s *Xinpgen) SetXig_count(v U_int) {
+	binary.NativeEndian.PutUint32(s.storage[4:8], uint32(v))
+}
+
+// Xig_gen returns the Xig_gen field from the record's packed storage.
+func (s *Xinpgen) Xig_gen() Inp_gen_t {
+	return Inp_gen_t(binary.NativeEndian.Uint64(s.storage[8:16]))
+}
+
+// SetXig_gen updates the Xig_gen field in the record's packed storage.
+func (s *Xinpgen) SetXig_gen(v Inp_gen_t) {
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
+}
+
+// Xig_sogen returns the Xig_sogen field from the record's packed storage.
+func (s *Xinpgen) Xig_sogen() So_gen_t {
+	return So_gen_t(binary.NativeEndian.Uint64(s.storage[16:24]))
+}
+
+// SetXig_sogen updates the Xig_sogen field in the record's packed storage.
+func (s *Xinpgen) SetXig_sogen(v So_gen_t) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
 }
 
 // Xsockbuf
@@ -11189,25 +21823,209 @@ type Xsocket struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/xsocket64
 type Xsocket64 struct {
-	Xso_len      U_int32_t
-	Xso_so       U_int64_t
-	So_type      int16
-	So_options   int16
-	So_linger    int16
-	So_state     int16
-	So_pcb       U_int64_t
-	Xso_protocol int32
-	Xso_family   int32
-	So_qlen      int16
-	So_incqlen   int16
-	So_qlimit    int16
-	So_timeo     int16
-	So_error     U_short
-	So_pgid      int32
-	So_oobmark   U_int32_t
-	So_rcv       Xsockbuf
-	So_snd       Xsockbuf
-	So_uid       uint32
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [108]byte
+}
+
+// Xso_len returns the Xso_len field from the record's packed storage.
+func (s *Xsocket64) Xso_len() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetXso_len updates the Xso_len field in the record's packed storage.
+func (s *Xsocket64) SetXso_len(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Xso_so returns the Xso_so field from the record's packed storage.
+func (s *Xsocket64) Xso_so() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[4:12]))
+}
+
+// SetXso_so updates the Xso_so field in the record's packed storage.
+func (s *Xsocket64) SetXso_so(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
+}
+
+// So_type returns the So_type field from the record's packed storage.
+func (s *Xsocket64) So_type() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[12:14]))
+}
+
+// SetSo_type updates the So_type field in the record's packed storage.
+func (s *Xsocket64) SetSo_type(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[12:14], uint16(v))
+}
+
+// So_options returns the So_options field from the record's packed storage.
+func (s *Xsocket64) So_options() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[14:16]))
+}
+
+// SetSo_options updates the So_options field in the record's packed storage.
+func (s *Xsocket64) SetSo_options(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[14:16], uint16(v))
+}
+
+// So_linger returns the So_linger field from the record's packed storage.
+func (s *Xsocket64) So_linger() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[16:18]))
+}
+
+// SetSo_linger updates the So_linger field in the record's packed storage.
+func (s *Xsocket64) SetSo_linger(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[16:18], uint16(v))
+}
+
+// So_state returns the So_state field from the record's packed storage.
+func (s *Xsocket64) So_state() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[18:20]))
+}
+
+// SetSo_state updates the So_state field in the record's packed storage.
+func (s *Xsocket64) SetSo_state(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[18:20], uint16(v))
+}
+
+// So_pcb returns the So_pcb field from the record's packed storage.
+func (s *Xsocket64) So_pcb() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[20:28]))
+}
+
+// SetSo_pcb updates the So_pcb field in the record's packed storage.
+func (s *Xsocket64) SetSo_pcb(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[20:28], uint64(v))
+}
+
+// Xso_protocol returns the Xso_protocol field from the record's packed storage.
+func (s *Xsocket64) Xso_protocol() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[28:32]))
+}
+
+// SetXso_protocol updates the Xso_protocol field in the record's packed storage.
+func (s *Xsocket64) SetXso_protocol(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[28:32], uint32(v))
+}
+
+// Xso_family returns the Xso_family field from the record's packed storage.
+func (s *Xsocket64) Xso_family() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[32:36]))
+}
+
+// SetXso_family updates the Xso_family field in the record's packed storage.
+func (s *Xsocket64) SetXso_family(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[32:36], uint32(v))
+}
+
+// So_qlen returns the So_qlen field from the record's packed storage.
+func (s *Xsocket64) So_qlen() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[36:38]))
+}
+
+// SetSo_qlen updates the So_qlen field in the record's packed storage.
+func (s *Xsocket64) SetSo_qlen(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[36:38], uint16(v))
+}
+
+// So_incqlen returns the So_incqlen field from the record's packed storage.
+func (s *Xsocket64) So_incqlen() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[38:40]))
+}
+
+// SetSo_incqlen updates the So_incqlen field in the record's packed storage.
+func (s *Xsocket64) SetSo_incqlen(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[38:40], uint16(v))
+}
+
+// So_qlimit returns the So_qlimit field from the record's packed storage.
+func (s *Xsocket64) So_qlimit() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[40:42]))
+}
+
+// SetSo_qlimit updates the So_qlimit field in the record's packed storage.
+func (s *Xsocket64) SetSo_qlimit(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[40:42], uint16(v))
+}
+
+// So_timeo returns the So_timeo field from the record's packed storage.
+func (s *Xsocket64) So_timeo() int16 {
+	return int16(binary.NativeEndian.Uint16(s.storage[42:44]))
+}
+
+// SetSo_timeo updates the So_timeo field in the record's packed storage.
+func (s *Xsocket64) SetSo_timeo(v int16) {
+	binary.NativeEndian.PutUint16(s.storage[42:44], uint16(v))
+}
+
+// So_error returns the So_error field from the record's packed storage.
+func (s *Xsocket64) So_error() U_short {
+	return U_short(binary.NativeEndian.Uint16(s.storage[44:48]))
+}
+
+// SetSo_error updates the So_error field in the record's packed storage.
+func (s *Xsocket64) SetSo_error(v U_short) {
+	binary.NativeEndian.PutUint16(s.storage[44:48], uint16(v))
+}
+
+// So_pgid returns the So_pgid field from the record's packed storage.
+func (s *Xsocket64) So_pgid() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[48:52]))
+}
+
+// SetSo_pgid updates the So_pgid field in the record's packed storage.
+func (s *Xsocket64) SetSo_pgid(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[48:52], uint32(v))
+}
+
+// So_oobmark returns the So_oobmark field from the record's packed storage.
+func (s *Xsocket64) So_oobmark() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[52:56]))
+}
+
+// SetSo_oobmark updates the So_oobmark field in the record's packed storage.
+func (s *Xsocket64) SetSo_oobmark(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[52:56], uint32(v))
+}
+
+// So_rcv returns the So_rcv field from the record's packed storage.
+func (s *Xsocket64) So_rcv() Xsockbuf {
+	return *(*Xsockbuf)(unsafe.Pointer(&s.storage[56]))
+}
+
+// SetSo_rcv updates the So_rcv field in the record's packed storage.
+func (s *Xsocket64) SetSo_rcv(v Xsockbuf) {
+	*(*Xsockbuf)(unsafe.Pointer(&s.storage[56])) = v
+}
+
+// So_snd returns the So_snd field from the record's packed storage.
+func (s *Xsocket64) So_snd() Xsockbuf {
+	return *(*Xsockbuf)(unsafe.Pointer(&s.storage[80]))
+}
+
+// SetSo_snd updates the So_snd field in the record's packed storage.
+func (s *Xsocket64) SetSo_snd(v Xsockbuf) {
+	*(*Xsockbuf)(unsafe.Pointer(&s.storage[80])) = v
+}
+
+// So_uid returns the So_uid field from the record's packed storage.
+func (s *Xsocket64) So_uid() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[104:108]))
+}
+
+// SetSo_uid updates the So_uid field in the record's packed storage.
+func (s *Xsocket64) SetSo_uid(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[104:108], uint32(v))
 }
 
 // Xtcpcb
@@ -11215,11 +22033,69 @@ type Xsocket64 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/xtcpcb
 type Xtcpcb struct {
-	Xt_len            U_int32_t
-	Xt_inp            Inpcb
-	Xt_tp             Tcpcb
-	Xt_socket         Xsocket
-	Xt_alignment_hack U_quad_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [524]byte
+}
+
+// Xt_len returns the Xt_len field from the record's packed storage.
+func (s *Xtcpcb) Xt_len() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetXt_len updates the Xt_len field in the record's packed storage.
+func (s *Xtcpcb) SetXt_len(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Xt_inp returns the Xt_inp field from the record's packed storage.
+func (s *Xtcpcb) Xt_inp() Inpcb {
+	return *(*Inpcb)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetXt_inp updates the Xt_inp field in the record's packed storage.
+func (s *Xtcpcb) SetXt_inp(v Inpcb) {
+	*(*Inpcb)(unsafe.Pointer(&s.storage[4])) = v
+}
+
+// Xt_tp returns the Xt_tp field from the record's packed storage.
+func (s *Xtcpcb) Xt_tp() Tcpcb {
+	return *(*Tcpcb)(unsafe.Pointer(&s.storage[212]))
+}
+
+// SetXt_tp updates the Xt_tp field in the record's packed storage.
+func (s *Xtcpcb) SetXt_tp(v Tcpcb) {
+	*(*Tcpcb)(unsafe.Pointer(&s.storage[212])) = v
+}
+
+// Xt_socket returns the Xt_socket field from the record's packed storage.
+func (s *Xtcpcb) Xt_socket() Xsocket {
+	return *(*Xsocket)(unsafe.Pointer(&s.storage[416]))
+}
+
+// SetXt_socket updates the Xt_socket field in the record's packed storage.
+func (s *Xtcpcb) SetXt_socket(v Xsocket) {
+	*(*Xsocket)(unsafe.Pointer(&s.storage[416])) = v
+}
+
+// Xt_alignment_hack returns the Xt_alignment_hack field from the record's packed storage.
+func (s *Xtcpcb) Xt_alignment_hack() U_quad_t {
+	return U_quad_t(binary.NativeEndian.Uint64(s.storage[516:524]))
+}
+
+// SetXt_alignment_hack updates the Xt_alignment_hack field in the record's packed storage.
+func (s *Xtcpcb) SetXt_alignment_hack(v U_quad_t) {
+	binary.NativeEndian.PutUint64(s.storage[516:524], uint64(v))
 }
 
 // Xtcpcb64
@@ -11227,59 +22103,549 @@ type Xtcpcb struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/xtcpcb64
 type Xtcpcb64 struct {
-	Xt_len            U_int32_t
-	Xt_inpcb          Xinpcb64
-	T_segq            U_int64_t
-	T_dupacks         int32
-	T_timer           [4]int32
-	T_state           int32
-	T_flags           U_int
-	T_force           int32
-	Snd_una           Tcp_seq
-	Snd_max           Tcp_seq
-	Snd_nxt           Tcp_seq
-	Snd_up            Tcp_seq
-	Snd_wl1           Tcp_seq
-	Snd_wl2           Tcp_seq
-	Iss               Tcp_seq
-	Irs               Tcp_seq
-	Rcv_nxt           Tcp_seq
-	Rcv_adv           Tcp_seq
-	Rcv_wnd           U_int32_t
-	Rcv_up            Tcp_seq
-	Snd_wnd           U_int32_t
-	Snd_cwnd          U_int32_t
-	Snd_ssthresh      U_int32_t
-	T_maxopd          U_int
-	T_rcvtime         U_int32_t
-	T_starttime       U_int32_t
-	T_rtttime         int32
-	T_rtseq           Tcp_seq
-	T_rxtcur          int32
-	T_maxseg          U_int
-	T_srtt            int32
-	T_rttvar          int32
-	T_rxtshift        int32
-	T_rttmin          U_int
-	T_rttupdated      U_int32_t
-	Max_sndwnd        U_int32_t
-	T_softerror       int32
-	T_oobflags        int8
-	T_iobc            int8
-	Snd_scale         U_char
-	Rcv_scale         U_char
-	Request_r_scale   U_char
-	Requested_s_scale U_char
-	Ts_recent         U_int32_t
-	Ts_recent_age     U_int32_t
-	Last_ack_sent     Tcp_seq
-	Cc_send           Tcp_cc
-	Cc_recv           Tcp_cc
-	Snd_recover       Tcp_seq
-	Snd_cwnd_prev     U_int32_t
-	Snd_ssthresh_prev U_int32_t
-	T_badrxtwin       U_int32_t
-	Xt_alignment_hack U_quad_t
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint32
+	storage [472]byte
+}
+
+// Xt_len returns the Xt_len field from the record's packed storage.
+func (s *Xtcpcb64) Xt_len() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[0:4]))
+}
+
+// SetXt_len updates the Xt_len field in the record's packed storage.
+func (s *Xtcpcb64) SetXt_len(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[0:4], uint32(v))
+}
+
+// Xt_inpcb returns the Xt_inpcb field from the record's packed storage.
+func (s *Xtcpcb64) Xt_inpcb() Xinpcb64 {
+	return *(*Xinpcb64)(unsafe.Pointer(&s.storage[4]))
+}
+
+// SetXt_inpcb updates the Xt_inpcb field in the record's packed storage.
+func (s *Xtcpcb64) SetXt_inpcb(v Xinpcb64) {
+	*(*Xinpcb64)(unsafe.Pointer(&s.storage[4])) = v
+}
+
+// T_segq returns the T_segq field from the record's packed storage.
+func (s *Xtcpcb64) T_segq() U_int64_t {
+	return U_int64_t(binary.NativeEndian.Uint64(s.storage[264:272]))
+}
+
+// SetT_segq updates the T_segq field in the record's packed storage.
+func (s *Xtcpcb64) SetT_segq(v U_int64_t) {
+	binary.NativeEndian.PutUint64(s.storage[264:272], uint64(v))
+}
+
+// T_dupacks returns the T_dupacks field from the record's packed storage.
+func (s *Xtcpcb64) T_dupacks() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[272:276]))
+}
+
+// SetT_dupacks updates the T_dupacks field in the record's packed storage.
+func (s *Xtcpcb64) SetT_dupacks(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[272:276], uint32(v))
+}
+
+// T_timer returns the T_timer field from the record's packed storage.
+func (s *Xtcpcb64) T_timer() [4]int32 {
+	return *(*[4]int32)(unsafe.Pointer(&s.storage[276]))
+}
+
+// SetT_timer updates the T_timer field in the record's packed storage.
+func (s *Xtcpcb64) SetT_timer(v [4]int32) {
+	*(*[4]int32)(unsafe.Pointer(&s.storage[276])) = v
+}
+
+// T_state returns the T_state field from the record's packed storage.
+func (s *Xtcpcb64) T_state() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[292:296]))
+}
+
+// SetT_state updates the T_state field in the record's packed storage.
+func (s *Xtcpcb64) SetT_state(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[292:296], uint32(v))
+}
+
+// T_flags returns the T_flags field from the record's packed storage.
+func (s *Xtcpcb64) T_flags() U_int {
+	return U_int(binary.NativeEndian.Uint32(s.storage[296:300]))
+}
+
+// SetT_flags updates the T_flags field in the record's packed storage.
+func (s *Xtcpcb64) SetT_flags(v U_int) {
+	binary.NativeEndian.PutUint32(s.storage[296:300], uint32(v))
+}
+
+// T_force returns the T_force field from the record's packed storage.
+func (s *Xtcpcb64) T_force() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[300:304]))
+}
+
+// SetT_force updates the T_force field in the record's packed storage.
+func (s *Xtcpcb64) SetT_force(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[300:304], uint32(v))
+}
+
+// Snd_una returns the Snd_una field from the record's packed storage.
+func (s *Xtcpcb64) Snd_una() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[304:308]))
+}
+
+// SetSnd_una updates the Snd_una field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_una(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[304:308], uint32(v))
+}
+
+// Snd_max returns the Snd_max field from the record's packed storage.
+func (s *Xtcpcb64) Snd_max() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[308:312]))
+}
+
+// SetSnd_max updates the Snd_max field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_max(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[308:312], uint32(v))
+}
+
+// Snd_nxt returns the Snd_nxt field from the record's packed storage.
+func (s *Xtcpcb64) Snd_nxt() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[312:316]))
+}
+
+// SetSnd_nxt updates the Snd_nxt field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_nxt(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[312:316], uint32(v))
+}
+
+// Snd_up returns the Snd_up field from the record's packed storage.
+func (s *Xtcpcb64) Snd_up() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[316:320]))
+}
+
+// SetSnd_up updates the Snd_up field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_up(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[316:320], uint32(v))
+}
+
+// Snd_wl1 returns the Snd_wl1 field from the record's packed storage.
+func (s *Xtcpcb64) Snd_wl1() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[320:324]))
+}
+
+// SetSnd_wl1 updates the Snd_wl1 field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_wl1(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[320:324], uint32(v))
+}
+
+// Snd_wl2 returns the Snd_wl2 field from the record's packed storage.
+func (s *Xtcpcb64) Snd_wl2() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[324:328]))
+}
+
+// SetSnd_wl2 updates the Snd_wl2 field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_wl2(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[324:328], uint32(v))
+}
+
+// Iss returns the Iss field from the record's packed storage.
+func (s *Xtcpcb64) Iss() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[328:332]))
+}
+
+// SetIss updates the Iss field in the record's packed storage.
+func (s *Xtcpcb64) SetIss(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[328:332], uint32(v))
+}
+
+// Irs returns the Irs field from the record's packed storage.
+func (s *Xtcpcb64) Irs() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[332:336]))
+}
+
+// SetIrs updates the Irs field in the record's packed storage.
+func (s *Xtcpcb64) SetIrs(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[332:336], uint32(v))
+}
+
+// Rcv_nxt returns the Rcv_nxt field from the record's packed storage.
+func (s *Xtcpcb64) Rcv_nxt() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[336:340]))
+}
+
+// SetRcv_nxt updates the Rcv_nxt field in the record's packed storage.
+func (s *Xtcpcb64) SetRcv_nxt(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[336:340], uint32(v))
+}
+
+// Rcv_adv returns the Rcv_adv field from the record's packed storage.
+func (s *Xtcpcb64) Rcv_adv() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[340:344]))
+}
+
+// SetRcv_adv updates the Rcv_adv field in the record's packed storage.
+func (s *Xtcpcb64) SetRcv_adv(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[340:344], uint32(v))
+}
+
+// Rcv_wnd returns the Rcv_wnd field from the record's packed storage.
+func (s *Xtcpcb64) Rcv_wnd() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[344:348]))
+}
+
+// SetRcv_wnd updates the Rcv_wnd field in the record's packed storage.
+func (s *Xtcpcb64) SetRcv_wnd(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[344:348], uint32(v))
+}
+
+// Rcv_up returns the Rcv_up field from the record's packed storage.
+func (s *Xtcpcb64) Rcv_up() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[348:352]))
+}
+
+// SetRcv_up updates the Rcv_up field in the record's packed storage.
+func (s *Xtcpcb64) SetRcv_up(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[348:352], uint32(v))
+}
+
+// Snd_wnd returns the Snd_wnd field from the record's packed storage.
+func (s *Xtcpcb64) Snd_wnd() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[352:356]))
+}
+
+// SetSnd_wnd updates the Snd_wnd field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_wnd(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[352:356], uint32(v))
+}
+
+// Snd_cwnd returns the Snd_cwnd field from the record's packed storage.
+func (s *Xtcpcb64) Snd_cwnd() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[356:360]))
+}
+
+// SetSnd_cwnd updates the Snd_cwnd field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_cwnd(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[356:360], uint32(v))
+}
+
+// Snd_ssthresh returns the Snd_ssthresh field from the record's packed storage.
+func (s *Xtcpcb64) Snd_ssthresh() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[360:364]))
+}
+
+// SetSnd_ssthresh updates the Snd_ssthresh field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_ssthresh(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[360:364], uint32(v))
+}
+
+// T_maxopd returns the T_maxopd field from the record's packed storage.
+func (s *Xtcpcb64) T_maxopd() U_int {
+	return U_int(binary.NativeEndian.Uint32(s.storage[364:368]))
+}
+
+// SetT_maxopd updates the T_maxopd field in the record's packed storage.
+func (s *Xtcpcb64) SetT_maxopd(v U_int) {
+	binary.NativeEndian.PutUint32(s.storage[364:368], uint32(v))
+}
+
+// T_rcvtime returns the T_rcvtime field from the record's packed storage.
+func (s *Xtcpcb64) T_rcvtime() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[368:372]))
+}
+
+// SetT_rcvtime updates the T_rcvtime field in the record's packed storage.
+func (s *Xtcpcb64) SetT_rcvtime(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[368:372], uint32(v))
+}
+
+// T_starttime returns the T_starttime field from the record's packed storage.
+func (s *Xtcpcb64) T_starttime() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[372:376]))
+}
+
+// SetT_starttime updates the T_starttime field in the record's packed storage.
+func (s *Xtcpcb64) SetT_starttime(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[372:376], uint32(v))
+}
+
+// T_rtttime returns the T_rtttime field from the record's packed storage.
+func (s *Xtcpcb64) T_rtttime() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[376:380]))
+}
+
+// SetT_rtttime updates the T_rtttime field in the record's packed storage.
+func (s *Xtcpcb64) SetT_rtttime(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[376:380], uint32(v))
+}
+
+// T_rtseq returns the T_rtseq field from the record's packed storage.
+func (s *Xtcpcb64) T_rtseq() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[380:384]))
+}
+
+// SetT_rtseq updates the T_rtseq field in the record's packed storage.
+func (s *Xtcpcb64) SetT_rtseq(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[380:384], uint32(v))
+}
+
+// T_rxtcur returns the T_rxtcur field from the record's packed storage.
+func (s *Xtcpcb64) T_rxtcur() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[384:388]))
+}
+
+// SetT_rxtcur updates the T_rxtcur field in the record's packed storage.
+func (s *Xtcpcb64) SetT_rxtcur(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[384:388], uint32(v))
+}
+
+// T_maxseg returns the T_maxseg field from the record's packed storage.
+func (s *Xtcpcb64) T_maxseg() U_int {
+	return U_int(binary.NativeEndian.Uint32(s.storage[388:392]))
+}
+
+// SetT_maxseg updates the T_maxseg field in the record's packed storage.
+func (s *Xtcpcb64) SetT_maxseg(v U_int) {
+	binary.NativeEndian.PutUint32(s.storage[388:392], uint32(v))
+}
+
+// T_srtt returns the T_srtt field from the record's packed storage.
+func (s *Xtcpcb64) T_srtt() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[392:396]))
+}
+
+// SetT_srtt updates the T_srtt field in the record's packed storage.
+func (s *Xtcpcb64) SetT_srtt(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[392:396], uint32(v))
+}
+
+// T_rttvar returns the T_rttvar field from the record's packed storage.
+func (s *Xtcpcb64) T_rttvar() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[396:400]))
+}
+
+// SetT_rttvar updates the T_rttvar field in the record's packed storage.
+func (s *Xtcpcb64) SetT_rttvar(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[396:400], uint32(v))
+}
+
+// T_rxtshift returns the T_rxtshift field from the record's packed storage.
+func (s *Xtcpcb64) T_rxtshift() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[400:404]))
+}
+
+// SetT_rxtshift updates the T_rxtshift field in the record's packed storage.
+func (s *Xtcpcb64) SetT_rxtshift(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[400:404], uint32(v))
+}
+
+// T_rttmin returns the T_rttmin field from the record's packed storage.
+func (s *Xtcpcb64) T_rttmin() U_int {
+	return U_int(binary.NativeEndian.Uint32(s.storage[404:408]))
+}
+
+// SetT_rttmin updates the T_rttmin field in the record's packed storage.
+func (s *Xtcpcb64) SetT_rttmin(v U_int) {
+	binary.NativeEndian.PutUint32(s.storage[404:408], uint32(v))
+}
+
+// T_rttupdated returns the T_rttupdated field from the record's packed storage.
+func (s *Xtcpcb64) T_rttupdated() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[408:412]))
+}
+
+// SetT_rttupdated updates the T_rttupdated field in the record's packed storage.
+func (s *Xtcpcb64) SetT_rttupdated(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[408:412], uint32(v))
+}
+
+// Max_sndwnd returns the Max_sndwnd field from the record's packed storage.
+func (s *Xtcpcb64) Max_sndwnd() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[412:416]))
+}
+
+// SetMax_sndwnd updates the Max_sndwnd field in the record's packed storage.
+func (s *Xtcpcb64) SetMax_sndwnd(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[412:416], uint32(v))
+}
+
+// T_softerror returns the T_softerror field from the record's packed storage.
+func (s *Xtcpcb64) T_softerror() int32 {
+	return int32(binary.NativeEndian.Uint32(s.storage[416:420]))
+}
+
+// SetT_softerror updates the T_softerror field in the record's packed storage.
+func (s *Xtcpcb64) SetT_softerror(v int32) {
+	binary.NativeEndian.PutUint32(s.storage[416:420], uint32(v))
+}
+
+// T_oobflags returns the T_oobflags field from the record's packed storage.
+func (s *Xtcpcb64) T_oobflags() int8 {
+	return int8(s.storage[420])
+}
+
+// SetT_oobflags updates the T_oobflags field in the record's packed storage.
+func (s *Xtcpcb64) SetT_oobflags(v int8) {
+	s.storage[420] = uint8(v)
+}
+
+// T_iobc returns the T_iobc field from the record's packed storage.
+func (s *Xtcpcb64) T_iobc() int8 {
+	return int8(s.storage[421])
+}
+
+// SetT_iobc updates the T_iobc field in the record's packed storage.
+func (s *Xtcpcb64) SetT_iobc(v int8) {
+	s.storage[421] = uint8(v)
+}
+
+// Snd_scale returns the Snd_scale field from the record's packed storage.
+func (s *Xtcpcb64) Snd_scale() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[422]))
+}
+
+// SetSnd_scale updates the Snd_scale field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_scale(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[422])) = v
+}
+
+// Rcv_scale returns the Rcv_scale field from the record's packed storage.
+func (s *Xtcpcb64) Rcv_scale() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[423]))
+}
+
+// SetRcv_scale updates the Rcv_scale field in the record's packed storage.
+func (s *Xtcpcb64) SetRcv_scale(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[423])) = v
+}
+
+// Request_r_scale returns the Request_r_scale field from the record's packed storage.
+func (s *Xtcpcb64) Request_r_scale() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[424]))
+}
+
+// SetRequest_r_scale updates the Request_r_scale field in the record's packed storage.
+func (s *Xtcpcb64) SetRequest_r_scale(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[424])) = v
+}
+
+// Requested_s_scale returns the Requested_s_scale field from the record's packed storage.
+func (s *Xtcpcb64) Requested_s_scale() U_char {
+	return *(*U_char)(unsafe.Pointer(&s.storage[425]))
+}
+
+// SetRequested_s_scale updates the Requested_s_scale field in the record's packed storage.
+func (s *Xtcpcb64) SetRequested_s_scale(v U_char) {
+	*(*U_char)(unsafe.Pointer(&s.storage[425])) = v
+}
+
+// Ts_recent returns the Ts_recent field from the record's packed storage.
+func (s *Xtcpcb64) Ts_recent() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[428:432]))
+}
+
+// SetTs_recent updates the Ts_recent field in the record's packed storage.
+func (s *Xtcpcb64) SetTs_recent(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[428:432], uint32(v))
+}
+
+// Ts_recent_age returns the Ts_recent_age field from the record's packed storage.
+func (s *Xtcpcb64) Ts_recent_age() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[432:436]))
+}
+
+// SetTs_recent_age updates the Ts_recent_age field in the record's packed storage.
+func (s *Xtcpcb64) SetTs_recent_age(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[432:436], uint32(v))
+}
+
+// Last_ack_sent returns the Last_ack_sent field from the record's packed storage.
+func (s *Xtcpcb64) Last_ack_sent() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[436:440]))
+}
+
+// SetLast_ack_sent updates the Last_ack_sent field in the record's packed storage.
+func (s *Xtcpcb64) SetLast_ack_sent(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[436:440], uint32(v))
+}
+
+// Cc_send returns the Cc_send field from the record's packed storage.
+func (s *Xtcpcb64) Cc_send() Tcp_cc {
+	return Tcp_cc(binary.NativeEndian.Uint32(s.storage[440:444]))
+}
+
+// SetCc_send updates the Cc_send field in the record's packed storage.
+func (s *Xtcpcb64) SetCc_send(v Tcp_cc) {
+	binary.NativeEndian.PutUint32(s.storage[440:444], uint32(v))
+}
+
+// Cc_recv returns the Cc_recv field from the record's packed storage.
+func (s *Xtcpcb64) Cc_recv() Tcp_cc {
+	return Tcp_cc(binary.NativeEndian.Uint32(s.storage[444:448]))
+}
+
+// SetCc_recv updates the Cc_recv field in the record's packed storage.
+func (s *Xtcpcb64) SetCc_recv(v Tcp_cc) {
+	binary.NativeEndian.PutUint32(s.storage[444:448], uint32(v))
+}
+
+// Snd_recover returns the Snd_recover field from the record's packed storage.
+func (s *Xtcpcb64) Snd_recover() Tcp_seq {
+	return Tcp_seq(binary.NativeEndian.Uint32(s.storage[448:452]))
+}
+
+// SetSnd_recover updates the Snd_recover field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_recover(v Tcp_seq) {
+	binary.NativeEndian.PutUint32(s.storage[448:452], uint32(v))
+}
+
+// Snd_cwnd_prev returns the Snd_cwnd_prev field from the record's packed storage.
+func (s *Xtcpcb64) Snd_cwnd_prev() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[452:456]))
+}
+
+// SetSnd_cwnd_prev updates the Snd_cwnd_prev field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_cwnd_prev(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[452:456], uint32(v))
+}
+
+// Snd_ssthresh_prev returns the Snd_ssthresh_prev field from the record's packed storage.
+func (s *Xtcpcb64) Snd_ssthresh_prev() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[456:460]))
+}
+
+// SetSnd_ssthresh_prev updates the Snd_ssthresh_prev field in the record's packed storage.
+func (s *Xtcpcb64) SetSnd_ssthresh_prev(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[456:460], uint32(v))
+}
+
+// T_badrxtwin returns the T_badrxtwin field from the record's packed storage.
+func (s *Xtcpcb64) T_badrxtwin() U_int32_t {
+	return U_int32_t(binary.NativeEndian.Uint32(s.storage[460:464]))
+}
+
+// SetT_badrxtwin updates the T_badrxtwin field in the record's packed storage.
+func (s *Xtcpcb64) SetT_badrxtwin(v U_int32_t) {
+	binary.NativeEndian.PutUint32(s.storage[460:464], uint32(v))
+}
+
+// Xt_alignment_hack returns the Xt_alignment_hack field from the record's packed storage.
+func (s *Xtcpcb64) Xt_alignment_hack() U_quad_t {
+	return U_quad_t(binary.NativeEndian.Uint64(s.storage[464:472]))
+}
+
+// SetXt_alignment_hack updates the Xt_alignment_hack field in the record's packed storage.
+func (s *Xtcpcb64) SetXt_alignment_hack(v U_quad_t) {
+	binary.NativeEndian.PutUint64(s.storage[464:472], uint64(v))
 }
 
 // Xucred

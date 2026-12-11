@@ -94,8 +94,12 @@ func NewMPSNDArrayQuantizedMatrixMultiplication() MPSNDArrayQuantizedMatrixMulti
 	return rv
 }
 
-// Deprecated: use NewMPSNDArrayQuantizedMatrixMultiplication instead.
-var NewNDArrayQuantizedMatrixMultiplication = NewMPSNDArrayQuantizedMatrixMultiplication
+// Deprecated: Use [NewMPSNDArrayQuantizedMatrixMultiplication] instead.
+//
+//go:fix inline
+func NewNDArrayQuantizedMatrixMultiplication() MPSNDArrayQuantizedMatrixMultiplication {
+	return NewMPSNDArrayQuantizedMatrixMultiplication()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayQuantizedMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSNDArrayQuantizedMatrixMultiplication {
@@ -104,8 +108,12 @@ func NewMPSNDArrayQuantizedMatrixMultiplicationWithCoder(aDecoder foundation.INS
 	return MPSNDArrayQuantizedMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayQuantizedMatrixMultiplicationWithCoder instead.
-var NewNDArrayQuantizedMatrixMultiplicationWithCoder = NewMPSNDArrayQuantizedMatrixMultiplicationWithCoder
+// Deprecated: Use [NewMPSNDArrayQuantizedMatrixMultiplicationWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayQuantizedMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSNDArrayQuantizedMatrixMultiplication {
+	return NewMPSNDArrayQuantizedMatrixMultiplicationWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(coder:device:)
 func NewMPSNDArrayQuantizedMatrixMultiplicationWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayQuantizedMatrixMultiplication {
@@ -114,8 +122,12 @@ func NewMPSNDArrayQuantizedMatrixMultiplicationWithCoderDevice(coder foundation.
 	return MPSNDArrayQuantizedMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayQuantizedMatrixMultiplicationWithCoderDevice instead.
-var NewNDArrayQuantizedMatrixMultiplicationWithCoderDevice = NewMPSNDArrayQuantizedMatrixMultiplicationWithCoderDevice
+// Deprecated: Use [NewMPSNDArrayQuantizedMatrixMultiplicationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayQuantizedMatrixMultiplicationWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayQuantizedMatrixMultiplication {
+	return NewMPSNDArrayQuantizedMatrixMultiplicationWithCoderDevice(coder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -138,8 +150,12 @@ func NewMPSNDArrayQuantizedMatrixMultiplicationWithDevice(device metal.MTLDevice
 	return MPSNDArrayQuantizedMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayQuantizedMatrixMultiplicationWithDevice instead.
-var NewNDArrayQuantizedMatrixMultiplicationWithDevice = NewMPSNDArrayQuantizedMatrixMultiplicationWithDevice
+// Deprecated: Use [NewMPSNDArrayQuantizedMatrixMultiplicationWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayQuantizedMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSNDArrayQuantizedMatrixMultiplication {
+	return NewMPSNDArrayQuantizedMatrixMultiplicationWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayQuantizedMatrixMultiplication/init(device:leftQuantizationDescriptor:rightQuantizationDescriptor:)
 func NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor(device metal.MTLDevice, leftQuantizationDescriptor IMPSNDArrayQuantizationDescriptor, rightQuantizationDescriptor IMPSNDArrayQuantizationDescriptor) MPSNDArrayQuantizedMatrixMultiplication {
@@ -148,8 +164,12 @@ func NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceLeftQuantizationDescrip
 	return MPSNDArrayQuantizedMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor instead.
-var NewNDArrayQuantizedMatrixMultiplicationWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor = NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor
+// Deprecated: Use [NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor] instead.
+//
+//go:fix inline
+func NewNDArrayQuantizedMatrixMultiplicationWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor(device metal.MTLDevice, leftQuantizationDescriptor IMPSNDArrayQuantizationDescriptor, rightQuantizationDescriptor IMPSNDArrayQuantizationDescriptor) MPSNDArrayQuantizedMatrixMultiplication {
+	return NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor(device, leftQuantizationDescriptor, rightQuantizationDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
 func NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayQuantizedMatrixMultiplication {
@@ -158,8 +178,12 @@ func NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceSourceCount(device meta
 	return MPSNDArrayQuantizedMatrixMultiplicationFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceSourceCount instead.
-var NewNDArrayQuantizedMatrixMultiplicationWithDeviceSourceCount = NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceSourceCount
+// Deprecated: Use [NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayQuantizedMatrixMultiplicationWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayQuantizedMatrixMultiplication {
+	return NewMPSNDArrayQuantizedMatrixMultiplicationWithDeviceSourceCount(device, count)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayQuantizedMatrixMultiplication/init(device:leftQuantizationDescriptor:rightQuantizationDescriptor:)
 func (n MPSNDArrayQuantizedMatrixMultiplication) InitWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor(device metal.MTLDevice, leftQuantizationDescriptor IMPSNDArrayQuantizationDescriptor, rightQuantizationDescriptor IMPSNDArrayQuantizationDescriptor) MPSNDArrayQuantizedMatrixMultiplication {

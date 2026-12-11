@@ -88,8 +88,12 @@ func NewMPSNNReduceFeatureChannelsArgumentMax() MPSNNReduceFeatureChannelsArgume
 	return rv
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsArgumentMax instead.
-var NewReduceFeatureChannelsArgumentMax = NewMPSNNReduceFeatureChannelsArgumentMax
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMax] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMax() MPSNNReduceFeatureChannelsArgumentMax {
+	return NewMPSNNReduceFeatureChannelsArgumentMax()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceFeatureChannelsArgumentMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsArgumentMax {
@@ -98,8 +102,12 @@ func NewMPSNNReduceFeatureChannelsArgumentMaxWithCoder(aDecoder foundation.INSCo
 	return MPSNNReduceFeatureChannelsArgumentMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsArgumentMaxWithCoder instead.
-var NewReduceFeatureChannelsArgumentMaxWithCoder = NewMPSNNReduceFeatureChannelsArgumentMaxWithCoder
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMaxWithCoder] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsArgumentMax {
+	return NewMPSNNReduceFeatureChannelsArgumentMaxWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsArgumentMax/init(coder:device:)
 func NewMPSNNReduceFeatureChannelsArgumentMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMax {
@@ -108,8 +116,12 @@ func NewMPSNNReduceFeatureChannelsArgumentMaxWithCoderDevice(aDecoder foundation
 	return MPSNNReduceFeatureChannelsArgumentMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsArgumentMaxWithCoderDevice instead.
-var NewReduceFeatureChannelsArgumentMaxWithCoderDevice = NewMPSNNReduceFeatureChannelsArgumentMaxWithCoderDevice
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMax {
+	return NewMPSNNReduceFeatureChannelsArgumentMaxWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsArgumentMax/init(device:)
 func NewMPSNNReduceFeatureChannelsArgumentMaxWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMax {
@@ -118,5 +130,9 @@ func NewMPSNNReduceFeatureChannelsArgumentMaxWithDevice(device metal.MTLDevice) 
 	return MPSNNReduceFeatureChannelsArgumentMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceFeatureChannelsArgumentMaxWithDevice instead.
-var NewReduceFeatureChannelsArgumentMaxWithDevice = NewMPSNNReduceFeatureChannelsArgumentMaxWithDevice
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMaxWithDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMaxWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMax {
+	return NewMPSNNReduceFeatureChannelsArgumentMaxWithDevice(device)
+}

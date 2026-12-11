@@ -9,6 +9,7 @@ import (
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/dispatch"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 type unavailableSymbolError struct {
@@ -101,6 +102,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the OpenDirectory C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the OpenDirectory C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the OpenDirectory symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -127,16 +142,24 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _oDContextGetTypeID func() uint
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+var _oDContextGetTypeIDSymbol uintptr
 var _oDContextGetTypeIDErr error
 
 // TryODContextGetTypeID is like [ODContextGetTypeID] but returns an error
 // instead of panicking if ODContextGetTypeID is unavailable at run time.
 func TryODContextGetTypeID() (uint, error) {
-	if _oDContextGetTypeID == nil {
+	if _oDContextGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("ODContextGetTypeID", "", _oDContextGetTypeIDErr)
 	}
-	return _oDContextGetTypeID(), nil
+	_r1 := appleffi.Call0(_oDContextGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // ODContextGetTypeID returns the type ID for the Open Directory context.
@@ -170,6 +193,8 @@ func TryODNodeAddAccountPolicy(node ODNodeRef, policy corefoundation.CFDictionar
 // It panics if ODNodeAddAccountPolicy is unavailable at run time;
 // use [TryODNodeAddAccountPolicy] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeAddAccountPolicy(_:_:_:_:)
 func ODNodeAddAccountPolicy(node ODNodeRef, policy corefoundation.CFDictionaryRef, category ODPolicyCategoryType, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODNodeAddAccountPolicy(node, policy, category, err)
@@ -179,22 +204,25 @@ func ODNodeAddAccountPolicy(node ODNodeRef, policy corefoundation.CFDictionaryRe
 	return result
 }
 
-var _oDNodeCopyAccountPolicies func(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDNodeCopyAccountPoliciesSymbol uintptr
 var _oDNodeCopyAccountPoliciesErr error
 
 // TryODNodeCopyAccountPolicies is like [ODNodeCopyAccountPolicies] but returns an error
 // instead of panicking if ODNodeCopyAccountPolicies is unavailable at run time.
 func TryODNodeCopyAccountPolicies(node ODNodeRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDNodeCopyAccountPolicies == nil {
+	if _oDNodeCopyAccountPoliciesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODNodeCopyAccountPolicies", "10.10", _oDNodeCopyAccountPoliciesErr)
 	}
-	return _oDNodeCopyAccountPolicies(node, err), nil
+	_r1 := appleffi.Call2(_oDNodeCopyAccountPoliciesSymbol, uintptr(node), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODNodeCopyAccountPolicies.
 //
 // It panics if ODNodeCopyAccountPolicies is unavailable at run time;
 // use [TryODNodeCopyAccountPolicies] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCopyAccountPolicies(_:_:)
 func ODNodeCopyAccountPolicies(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef {
@@ -205,22 +233,25 @@ func ODNodeCopyAccountPolicies(node ODNodeRef, err *corefoundation.CFErrorRef) c
 	return result
 }
 
-var _oDNodeCopyDetails func(node ODNodeRef, keys corefoundation.CFArrayRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDNodeCopyDetailsSymbol uintptr
 var _oDNodeCopyDetailsErr error
 
 // TryODNodeCopyDetails is like [ODNodeCopyDetails] but returns an error
 // instead of panicking if ODNodeCopyDetails is unavailable at run time.
 func TryODNodeCopyDetails(node ODNodeRef, keys corefoundation.CFArrayRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDNodeCopyDetails == nil {
+	if _oDNodeCopyDetailsSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODNodeCopyDetails", "10.6", _oDNodeCopyDetailsErr)
 	}
-	return _oDNodeCopyDetails(node, keys, err), nil
+	_r1 := appleffi.Call3(_oDNodeCopyDetailsSymbol, uintptr(node), uintptr(keys), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODNodeCopyDetails returns a dictionary containing details about a node.
 //
 // It panics if ODNodeCopyDetails is unavailable at run time;
 // use [TryODNodeCopyDetails] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCopyDetails(_:_:_:)
 func ODNodeCopyDetails(node ODNodeRef, keys corefoundation.CFArrayRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef {
@@ -231,22 +262,25 @@ func ODNodeCopyDetails(node ODNodeRef, keys corefoundation.CFArrayRef, err *core
 	return result
 }
 
-var _oDNodeCopyPolicies func(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDNodeCopyPoliciesSymbol uintptr
 var _oDNodeCopyPoliciesErr error
 
 // TryODNodeCopyPolicies is like [ODNodeCopyPolicies] but returns an error
 // instead of panicking if ODNodeCopyPolicies is unavailable at run time.
 func TryODNodeCopyPolicies(node ODNodeRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDNodeCopyPolicies == nil {
+	if _oDNodeCopyPoliciesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODNodeCopyPolicies", "10.9", _oDNodeCopyPoliciesErr)
 	}
-	return _oDNodeCopyPolicies(node, err), nil
+	_r1 := appleffi.Call2(_oDNodeCopyPoliciesSymbol, uintptr(node), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODNodeCopyPolicies.
 //
 // It panics if ODNodeCopyPolicies is unavailable at run time;
 // use [TryODNodeCopyPolicies] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -276,6 +310,8 @@ func TryODNodeCopyRecord(node ODNodeRef, recordType unsafe.Pointer, recordName c
 // It panics if ODNodeCopyRecord is unavailable at run time;
 // use [TryODNodeCopyRecord] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCopyRecord(_:_:_:_:_:)
 func ODNodeCopyRecord(node ODNodeRef, recordType unsafe.Pointer, recordName corefoundation.CFStringRef, attributes corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) ODRecordRef {
 	result, callErr := TryODNodeCopyRecord(node, recordType, recordName, attributes, err)
@@ -285,22 +321,25 @@ func ODNodeCopyRecord(node ODNodeRef, recordType unsafe.Pointer, recordName core
 	return result
 }
 
-var _oDNodeCopySubnodeNames func(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef
+var _oDNodeCopySubnodeNamesSymbol uintptr
 var _oDNodeCopySubnodeNamesErr error
 
 // TryODNodeCopySubnodeNames is like [ODNodeCopySubnodeNames] but returns an error
 // instead of panicking if ODNodeCopySubnodeNames is unavailable at run time.
 func TryODNodeCopySubnodeNames(node ODNodeRef, err *corefoundation.CFErrorRef) (corefoundation.CFArrayRef, error) {
-	if _oDNodeCopySubnodeNames == nil {
+	if _oDNodeCopySubnodeNamesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("ODNodeCopySubnodeNames", "10.6", _oDNodeCopySubnodeNamesErr)
 	}
-	return _oDNodeCopySubnodeNames(node, err), nil
+	_r1 := appleffi.Call2(_oDNodeCopySubnodeNamesSymbol, uintptr(node), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // ODNodeCopySubnodeNames returns the names of subnodes for a given node.
 //
 // It panics if ODNodeCopySubnodeNames is unavailable at run time;
 // use [TryODNodeCopySubnodeNames] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCopySubnodeNames(_:_:)
 func ODNodeCopySubnodeNames(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef {
@@ -311,22 +350,25 @@ func ODNodeCopySubnodeNames(node ODNodeRef, err *corefoundation.CFErrorRef) core
 	return result
 }
 
-var _oDNodeCopySupportedAttributes func(node ODNodeRef, recordType unsafe.Pointer, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef
+var _oDNodeCopySupportedAttributesSymbol uintptr
 var _oDNodeCopySupportedAttributesErr error
 
 // TryODNodeCopySupportedAttributes is like [ODNodeCopySupportedAttributes] but returns an error
 // instead of panicking if ODNodeCopySupportedAttributes is unavailable at run time.
 func TryODNodeCopySupportedAttributes(node ODNodeRef, recordType unsafe.Pointer, err *corefoundation.CFErrorRef) (corefoundation.CFArrayRef, error) {
-	if _oDNodeCopySupportedAttributes == nil {
+	if _oDNodeCopySupportedAttributesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("ODNodeCopySupportedAttributes", "10.6", _oDNodeCopySupportedAttributesErr)
 	}
-	return _oDNodeCopySupportedAttributes(node, recordType, err), nil
+	_r1 := appleffi.Call3(_oDNodeCopySupportedAttributesSymbol, uintptr(node), uintptr(recordType), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // ODNodeCopySupportedAttributes returns an array of attribute types supported by a given node.
 //
 // It panics if ODNodeCopySupportedAttributes is unavailable at run time;
 // use [TryODNodeCopySupportedAttributes] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCopySupportedAttributes(_:_:_:)
 func ODNodeCopySupportedAttributes(node ODNodeRef, recordType unsafe.Pointer, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef {
@@ -337,22 +379,25 @@ func ODNodeCopySupportedAttributes(node ODNodeRef, recordType unsafe.Pointer, er
 	return result
 }
 
-var _oDNodeCopySupportedPolicies func(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDNodeCopySupportedPoliciesSymbol uintptr
 var _oDNodeCopySupportedPoliciesErr error
 
 // TryODNodeCopySupportedPolicies is like [ODNodeCopySupportedPolicies] but returns an error
 // instead of panicking if ODNodeCopySupportedPolicies is unavailable at run time.
 func TryODNodeCopySupportedPolicies(node ODNodeRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDNodeCopySupportedPolicies == nil {
+	if _oDNodeCopySupportedPoliciesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODNodeCopySupportedPolicies", "10.9", _oDNodeCopySupportedPoliciesErr)
 	}
-	return _oDNodeCopySupportedPolicies(node, err), nil
+	_r1 := appleffi.Call2(_oDNodeCopySupportedPoliciesSymbol, uintptr(node), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODNodeCopySupportedPolicies.
 //
 // It panics if ODNodeCopySupportedPolicies is unavailable at run time;
 // use [TryODNodeCopySupportedPolicies] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -365,22 +410,25 @@ func ODNodeCopySupportedPolicies(node ODNodeRef, err *corefoundation.CFErrorRef)
 	return result
 }
 
-var _oDNodeCopySupportedRecordTypes func(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef
+var _oDNodeCopySupportedRecordTypesSymbol uintptr
 var _oDNodeCopySupportedRecordTypesErr error
 
 // TryODNodeCopySupportedRecordTypes is like [ODNodeCopySupportedRecordTypes] but returns an error
 // instead of panicking if ODNodeCopySupportedRecordTypes is unavailable at run time.
 func TryODNodeCopySupportedRecordTypes(node ODNodeRef, err *corefoundation.CFErrorRef) (corefoundation.CFArrayRef, error) {
-	if _oDNodeCopySupportedRecordTypes == nil {
+	if _oDNodeCopySupportedRecordTypesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("ODNodeCopySupportedRecordTypes", "10.6", _oDNodeCopySupportedRecordTypesErr)
 	}
-	return _oDNodeCopySupportedRecordTypes(node, err), nil
+	_r1 := appleffi.Call2(_oDNodeCopySupportedRecordTypesSymbol, uintptr(node), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // ODNodeCopySupportedRecordTypes returns an array of the record types supported by a given node.
 //
 // It panics if ODNodeCopySupportedRecordTypes is unavailable at run time;
 // use [TryODNodeCopySupportedRecordTypes] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCopySupportedRecordTypes(_:_:)
 func ODNodeCopySupportedRecordTypes(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef {
@@ -391,22 +439,25 @@ func ODNodeCopySupportedRecordTypes(node ODNodeRef, err *corefoundation.CFErrorR
 	return result
 }
 
-var _oDNodeCopyUnreachableSubnodeNames func(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef
+var _oDNodeCopyUnreachableSubnodeNamesSymbol uintptr
 var _oDNodeCopyUnreachableSubnodeNamesErr error
 
 // TryODNodeCopyUnreachableSubnodeNames is like [ODNodeCopyUnreachableSubnodeNames] but returns an error
 // instead of panicking if ODNodeCopyUnreachableSubnodeNames is unavailable at run time.
 func TryODNodeCopyUnreachableSubnodeNames(node ODNodeRef, err *corefoundation.CFErrorRef) (corefoundation.CFArrayRef, error) {
-	if _oDNodeCopyUnreachableSubnodeNames == nil {
+	if _oDNodeCopyUnreachableSubnodeNamesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("ODNodeCopyUnreachableSubnodeNames", "10.6", _oDNodeCopyUnreachableSubnodeNamesErr)
 	}
-	return _oDNodeCopyUnreachableSubnodeNames(node, err), nil
+	_r1 := appleffi.Call2(_oDNodeCopyUnreachableSubnodeNamesSymbol, uintptr(node), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // ODNodeCopyUnreachableSubnodeNames returns an array of the subnodes of a given node that are currently unreachable.
 //
 // It panics if ODNodeCopyUnreachableSubnodeNames is unavailable at run time;
 // use [TryODNodeCopyUnreachableSubnodeNames] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCopyUnreachableSubnodeNames(_:_:)
 func ODNodeCopyUnreachableSubnodeNames(node ODNodeRef, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef {
@@ -417,22 +468,25 @@ func ODNodeCopyUnreachableSubnodeNames(node ODNodeRef, err *corefoundation.CFErr
 	return result
 }
 
-var _oDNodeCreateCopy func(allocator corefoundation.CFAllocatorRef, node ODNodeRef, err *corefoundation.CFErrorRef) ODNodeRef
+var _oDNodeCreateCopySymbol uintptr
 var _oDNodeCreateCopyErr error
 
 // TryODNodeCreateCopy is like [ODNodeCreateCopy] but returns an error
 // instead of panicking if ODNodeCreateCopy is unavailable at run time.
 func TryODNodeCreateCopy(allocator corefoundation.CFAllocatorRef, node ODNodeRef, err *corefoundation.CFErrorRef) (ODNodeRef, error) {
-	if _oDNodeCreateCopy == nil {
+	if _oDNodeCreateCopySymbol == 0 {
 		return *new(ODNodeRef), symbolCallError("ODNodeCreateCopy", "10.6", _oDNodeCreateCopyErr)
 	}
-	return _oDNodeCreateCopy(allocator, node, err), nil
+	_r1 := appleffi.Call3(_oDNodeCreateCopySymbol, uintptr(allocator), uintptr(node), uintptr(unsafe.Pointer(err)))
+	return ODNodeRef(_r1), nil
 }
 
 // ODNodeCreateCopy returns a copy of an existing node.
 //
 // It panics if ODNodeCreateCopy is unavailable at run time;
 // use [TryODNodeCreateCopy] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCreateCopy(_:_:_:)
 func ODNodeCreateCopy(allocator corefoundation.CFAllocatorRef, node ODNodeRef, err *corefoundation.CFErrorRef) ODNodeRef {
@@ -443,22 +497,25 @@ func ODNodeCreateCopy(allocator corefoundation.CFAllocatorRef, node ODNodeRef, e
 	return result
 }
 
-var _oDNodeCreateRecord func(node ODNodeRef, recordType unsafe.Pointer, recordName corefoundation.CFStringRef, attributeDict corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) ODRecordRef
+var _oDNodeCreateRecordSymbol uintptr
 var _oDNodeCreateRecordErr error
 
 // TryODNodeCreateRecord is like [ODNodeCreateRecord] but returns an error
 // instead of panicking if ODNodeCreateRecord is unavailable at run time.
 func TryODNodeCreateRecord(node ODNodeRef, recordType unsafe.Pointer, recordName corefoundation.CFStringRef, attributeDict corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (ODRecordRef, error) {
-	if _oDNodeCreateRecord == nil {
+	if _oDNodeCreateRecordSymbol == 0 {
 		return *new(ODRecordRef), symbolCallError("ODNodeCreateRecord", "10.6", _oDNodeCreateRecordErr)
 	}
-	return _oDNodeCreateRecord(node, recordType, recordName, attributeDict, err), nil
+	_r1 := appleffi.Call5(_oDNodeCreateRecordSymbol, uintptr(node), uintptr(recordType), uintptr(recordName), uintptr(attributeDict), uintptr(unsafe.Pointer(err)))
+	return ODRecordRef(_r1), nil
 }
 
 // ODNodeCreateRecord creates a record in a specified node with specified properties.
 //
 // It panics if ODNodeCreateRecord is unavailable at run time;
 // use [TryODNodeCreateRecord] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCreateRecord(_:_:_:_:_:)
 func ODNodeCreateRecord(node ODNodeRef, recordType unsafe.Pointer, recordName corefoundation.CFStringRef, attributeDict corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) ODRecordRef {
@@ -469,22 +526,25 @@ func ODNodeCreateRecord(node ODNodeRef, recordType unsafe.Pointer, recordName co
 	return result
 }
 
-var _oDNodeCreateWithName func(allocator corefoundation.CFAllocatorRef, session ODSessionRef, nodeName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) ODNodeRef
+var _oDNodeCreateWithNameSymbol uintptr
 var _oDNodeCreateWithNameErr error
 
 // TryODNodeCreateWithName is like [ODNodeCreateWithName] but returns an error
 // instead of panicking if ODNodeCreateWithName is unavailable at run time.
 func TryODNodeCreateWithName(allocator corefoundation.CFAllocatorRef, session ODSessionRef, nodeName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (ODNodeRef, error) {
-	if _oDNodeCreateWithName == nil {
+	if _oDNodeCreateWithNameSymbol == 0 {
 		return *new(ODNodeRef), symbolCallError("ODNodeCreateWithName", "10.6", _oDNodeCreateWithNameErr)
 	}
-	return _oDNodeCreateWithName(allocator, session, nodeName, err), nil
+	_r1 := appleffi.Call4(_oDNodeCreateWithNameSymbol, uintptr(allocator), uintptr(session), uintptr(nodeName), uintptr(unsafe.Pointer(err)))
+	return ODNodeRef(_r1), nil
 }
 
 // ODNodeCreateWithName returns a new node created with a specified name.
 //
 // It panics if ODNodeCreateWithName is unavailable at run time;
 // use [TryODNodeCreateWithName] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCreateWithName(_:_:_:_:)
 func ODNodeCreateWithName(allocator corefoundation.CFAllocatorRef, session ODSessionRef, nodeName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) ODNodeRef {
@@ -495,22 +555,25 @@ func ODNodeCreateWithName(allocator corefoundation.CFAllocatorRef, session ODSes
 	return result
 }
 
-var _oDNodeCreateWithNodeType func(allocator corefoundation.CFAllocatorRef, session ODSessionRef, nodeType ODNodeType, err *corefoundation.CFErrorRef) ODNodeRef
+var _oDNodeCreateWithNodeTypeSymbol uintptr
 var _oDNodeCreateWithNodeTypeErr error
 
 // TryODNodeCreateWithNodeType is like [ODNodeCreateWithNodeType] but returns an error
 // instead of panicking if ODNodeCreateWithNodeType is unavailable at run time.
 func TryODNodeCreateWithNodeType(allocator corefoundation.CFAllocatorRef, session ODSessionRef, nodeType ODNodeType, err *corefoundation.CFErrorRef) (ODNodeRef, error) {
-	if _oDNodeCreateWithNodeType == nil {
+	if _oDNodeCreateWithNodeTypeSymbol == 0 {
 		return *new(ODNodeRef), symbolCallError("ODNodeCreateWithNodeType", "10.6", _oDNodeCreateWithNodeTypeErr)
 	}
-	return _oDNodeCreateWithNodeType(allocator, session, nodeType, err), nil
+	_r1 := appleffi.Call4(_oDNodeCreateWithNodeTypeSymbol, uintptr(allocator), uintptr(session), uintptr(nodeType), uintptr(unsafe.Pointer(err)))
+	return ODNodeRef(_r1), nil
 }
 
 // ODNodeCreateWithNodeType returns a new node created with a specified type.
 //
 // It panics if ODNodeCreateWithNodeType is unavailable at run time;
 // use [TryODNodeCreateWithNodeType] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCreateWithNodeType(_:_:_:_:)
 func ODNodeCreateWithNodeType(allocator corefoundation.CFAllocatorRef, session ODSessionRef, nodeType ODNodeType, err *corefoundation.CFErrorRef) ODNodeRef {
@@ -521,22 +584,25 @@ func ODNodeCreateWithNodeType(allocator corefoundation.CFAllocatorRef, session O
 	return result
 }
 
-var _oDNodeCustomCall func(node ODNodeRef, customCode int, data corefoundation.CFDataRef, err *corefoundation.CFErrorRef) corefoundation.CFDataRef
+var _oDNodeCustomCallSymbol uintptr
 var _oDNodeCustomCallErr error
 
 // TryODNodeCustomCall is like [ODNodeCustomCall] but returns an error
 // instead of panicking if ODNodeCustomCall is unavailable at run time.
 func TryODNodeCustomCall(node ODNodeRef, customCode int, data corefoundation.CFDataRef, err *corefoundation.CFErrorRef) (corefoundation.CFDataRef, error) {
-	if _oDNodeCustomCall == nil {
+	if _oDNodeCustomCallSymbol == 0 {
 		return *new(corefoundation.CFDataRef), symbolCallError("ODNodeCustomCall", "10.6", _oDNodeCustomCallErr)
 	}
-	return _oDNodeCustomCall(node, customCode, data, err), nil
+	_r1 := appleffi.Call4(_oDNodeCustomCallSymbol, uintptr(node), uintptr(customCode), uintptr(data), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDataRef(_r1), nil
 }
 
 // ODNodeCustomCall returns the result of a custom call to a node.
 //
 // It panics if ODNodeCustomCall is unavailable at run time;
 // use [TryODNodeCustomCall] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCustomCall(_:_:_:_:)
 func ODNodeCustomCall(node ODNodeRef, customCode int, data corefoundation.CFDataRef, err *corefoundation.CFErrorRef) corefoundation.CFDataRef {
@@ -564,6 +630,8 @@ func TryODNodeCustomFunction(node ODNodeRef, function corefoundation.CFStringRef
 // It panics if ODNodeCustomFunction is unavailable at run time;
 // use [TryODNodeCustomFunction] to get an error instead.
 //
+// Introduced in macOS 10.9.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeCustomFunction(_:_:_:_:)
 func ODNodeCustomFunction(node ODNodeRef, function corefoundation.CFStringRef, payload corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) corefoundation.CFTypeRef {
 	result, callErr := TryODNodeCustomFunction(node, function, payload, err)
@@ -573,22 +641,25 @@ func ODNodeCustomFunction(node ODNodeRef, function corefoundation.CFStringRef, p
 	return result
 }
 
-var _oDNodeGetName func(node ODNodeRef) corefoundation.CFStringRef
+var _oDNodeGetNameSymbol uintptr
 var _oDNodeGetNameErr error
 
 // TryODNodeGetName is like [ODNodeGetName] but returns an error
 // instead of panicking if ODNodeGetName is unavailable at run time.
 func TryODNodeGetName(node ODNodeRef) (corefoundation.CFStringRef, error) {
-	if _oDNodeGetName == nil {
+	if _oDNodeGetNameSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("ODNodeGetName", "10.6", _oDNodeGetNameErr)
 	}
-	return _oDNodeGetName(node), nil
+	_r1 := appleffi.Call1(_oDNodeGetNameSymbol, uintptr(node))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // ODNodeGetName returns the name of a node.
 //
 // It panics if ODNodeGetName is unavailable at run time;
 // use [TryODNodeGetName] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeGetName(_:)
 func ODNodeGetName(node ODNodeRef) corefoundation.CFStringRef {
@@ -599,22 +670,25 @@ func ODNodeGetName(node ODNodeRef) corefoundation.CFStringRef {
 	return result
 }
 
-var _oDNodeGetTypeID func() uint
+var _oDNodeGetTypeIDSymbol uintptr
 var _oDNodeGetTypeIDErr error
 
 // TryODNodeGetTypeID is like [ODNodeGetTypeID] but returns an error
 // instead of panicking if ODNodeGetTypeID is unavailable at run time.
 func TryODNodeGetTypeID() (uint, error) {
-	if _oDNodeGetTypeID == nil {
+	if _oDNodeGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("ODNodeGetTypeID", "10.6", _oDNodeGetTypeIDErr)
 	}
-	return _oDNodeGetTypeID(), nil
+	_r1 := appleffi.Call0(_oDNodeGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // ODNodeGetTypeID returns the type ID for an Open Directory node.
 //
 // It panics if ODNodeGetTypeID is unavailable at run time;
 // use [TryODNodeGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeGetTypeID()
 func ODNodeGetTypeID() uint {
@@ -625,22 +699,25 @@ func ODNodeGetTypeID() uint {
 	return result
 }
 
-var _oDNodePasswordContentCheck func(node ODNodeRef, password corefoundation.CFStringRef, recordName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool
+var _oDNodePasswordContentCheckSymbol uintptr
 var _oDNodePasswordContentCheckErr error
 
 // TryODNodePasswordContentCheck is like [ODNodePasswordContentCheck] but returns an error
 // instead of panicking if ODNodePasswordContentCheck is unavailable at run time.
 func TryODNodePasswordContentCheck(node ODNodeRef, password corefoundation.CFStringRef, recordName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDNodePasswordContentCheck == nil {
+	if _oDNodePasswordContentCheckSymbol == 0 {
 		return false, symbolCallError("ODNodePasswordContentCheck", "10.10", _oDNodePasswordContentCheckErr)
 	}
-	return _oDNodePasswordContentCheck(node, password, recordName, err), nil
+	_r1 := appleffi.Call4(_oDNodePasswordContentCheckSymbol, uintptr(node), uintptr(password), uintptr(recordName), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODNodePasswordContentCheck.
 //
 // It panics if ODNodePasswordContentCheck is unavailable at run time;
 // use [TryODNodePasswordContentCheck] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodePasswordContentCheck(_:_:_:_:)
 func ODNodePasswordContentCheck(node ODNodeRef, password corefoundation.CFStringRef, recordName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool {
@@ -668,6 +745,8 @@ func TryODNodeRemoveAccountPolicy(node ODNodeRef, policy corefoundation.CFDictio
 // It panics if ODNodeRemoveAccountPolicy is unavailable at run time;
 // use [TryODNodeRemoveAccountPolicy] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeRemoveAccountPolicy(_:_:_:_:)
 func ODNodeRemoveAccountPolicy(node ODNodeRef, policy corefoundation.CFDictionaryRef, category ODPolicyCategoryType, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODNodeRemoveAccountPolicy(node, policy, category, err)
@@ -694,6 +773,8 @@ func TryODNodeRemovePolicy(node ODNodeRef, policyType ODPolicyType, err *corefou
 // It panics if ODNodeRemovePolicy is unavailable at run time;
 // use [TryODNodeRemovePolicy] to get an error instead.
 //
+// Introduced in macOS 10.9.
+//
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeRemovePolicy(_:_:_:)
@@ -705,22 +786,25 @@ func ODNodeRemovePolicy(node ODNodeRef, policyType ODPolicyType, err *corefounda
 	return result
 }
 
-var _oDNodeSetAccountPolicies func(node ODNodeRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) bool
+var _oDNodeSetAccountPoliciesSymbol uintptr
 var _oDNodeSetAccountPoliciesErr error
 
 // TryODNodeSetAccountPolicies is like [ODNodeSetAccountPolicies] but returns an error
 // instead of panicking if ODNodeSetAccountPolicies is unavailable at run time.
 func TryODNodeSetAccountPolicies(node ODNodeRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDNodeSetAccountPolicies == nil {
+	if _oDNodeSetAccountPoliciesSymbol == 0 {
 		return false, symbolCallError("ODNodeSetAccountPolicies", "10.10", _oDNodeSetAccountPoliciesErr)
 	}
-	return _oDNodeSetAccountPolicies(node, policies, err), nil
+	_r1 := appleffi.Call3(_oDNodeSetAccountPoliciesSymbol, uintptr(node), uintptr(policies), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODNodeSetAccountPolicies.
 //
 // It panics if ODNodeSetAccountPolicies is unavailable at run time;
 // use [TryODNodeSetAccountPolicies] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeSetAccountPolicies(_:_:_:)
 func ODNodeSetAccountPolicies(node ODNodeRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) bool {
@@ -731,22 +815,25 @@ func ODNodeSetAccountPolicies(node ODNodeRef, policies corefoundation.CFDictiona
 	return result
 }
 
-var _oDNodeSetCredentials func(node ODNodeRef, recordType unsafe.Pointer, recordName corefoundation.CFStringRef, password corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool
+var _oDNodeSetCredentialsSymbol uintptr
 var _oDNodeSetCredentialsErr error
 
 // TryODNodeSetCredentials is like [ODNodeSetCredentials] but returns an error
 // instead of panicking if ODNodeSetCredentials is unavailable at run time.
 func TryODNodeSetCredentials(node ODNodeRef, recordType unsafe.Pointer, recordName corefoundation.CFStringRef, password corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDNodeSetCredentials == nil {
+	if _oDNodeSetCredentialsSymbol == 0 {
 		return false, symbolCallError("ODNodeSetCredentials", "10.6", _oDNodeSetCredentialsErr)
 	}
-	return _oDNodeSetCredentials(node, recordType, recordName, password, err), nil
+	_r1 := appleffi.Call5(_oDNodeSetCredentialsSymbol, uintptr(node), uintptr(recordType), uintptr(recordName), uintptr(password), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODNodeSetCredentials sets credentials for interacting with a node.
 //
 // It panics if ODNodeSetCredentials is unavailable at run time;
 // use [TryODNodeSetCredentials] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeSetCredentials(_:_:_:_:_:)
 func ODNodeSetCredentials(node ODNodeRef, recordType unsafe.Pointer, recordName corefoundation.CFStringRef, password corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool {
@@ -774,6 +861,8 @@ func TryODNodeSetCredentialsExtended(node ODNodeRef, recordType unsafe.Pointer, 
 // It panics if ODNodeSetCredentialsExtended is unavailable at run time;
 // use [TryODNodeSetCredentialsExtended] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeSetCredentialsExtended(_:_:_:_:_:_:_:)
 func ODNodeSetCredentialsExtended(node ODNodeRef, recordType unsafe.Pointer, authType ODAuthenticationType, authItems corefoundation.CFArrayRef, outAuthItems *corefoundation.CFArrayRef, outContext *ODContextRef, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODNodeSetCredentialsExtended(node, recordType, authType, authItems, outAuthItems, outContext, err)
@@ -783,22 +872,25 @@ func ODNodeSetCredentialsExtended(node ODNodeRef, recordType unsafe.Pointer, aut
 	return result
 }
 
-var _oDNodeSetCredentialsUsingKerberosCache func(node ODNodeRef, cacheName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool
+var _oDNodeSetCredentialsUsingKerberosCacheSymbol uintptr
 var _oDNodeSetCredentialsUsingKerberosCacheErr error
 
 // TryODNodeSetCredentialsUsingKerberosCache is like [ODNodeSetCredentialsUsingKerberosCache] but returns an error
 // instead of panicking if ODNodeSetCredentialsUsingKerberosCache is unavailable at run time.
 func TryODNodeSetCredentialsUsingKerberosCache(node ODNodeRef, cacheName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDNodeSetCredentialsUsingKerberosCache == nil {
+	if _oDNodeSetCredentialsUsingKerberosCacheSymbol == 0 {
 		return false, symbolCallError("ODNodeSetCredentialsUsingKerberosCache", "10.6", _oDNodeSetCredentialsUsingKerberosCacheErr)
 	}
-	return _oDNodeSetCredentialsUsingKerberosCache(node, cacheName, err), nil
+	_r1 := appleffi.Call3(_oDNodeSetCredentialsUsingKerberosCacheSymbol, uintptr(node), uintptr(cacheName), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODNodeSetCredentialsUsingKerberosCache sets credentials for interacting with a node with the Kerberos cache.
 //
 // It panics if ODNodeSetCredentialsUsingKerberosCache is unavailable at run time;
 // use [TryODNodeSetCredentialsUsingKerberosCache] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -811,22 +903,25 @@ func ODNodeSetCredentialsUsingKerberosCache(node ODNodeRef, cacheName corefounda
 	return result
 }
 
-var _oDNodeSetPolicies func(node ODNodeRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) bool
+var _oDNodeSetPoliciesSymbol uintptr
 var _oDNodeSetPoliciesErr error
 
 // TryODNodeSetPolicies is like [ODNodeSetPolicies] but returns an error
 // instead of panicking if ODNodeSetPolicies is unavailable at run time.
 func TryODNodeSetPolicies(node ODNodeRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDNodeSetPolicies == nil {
+	if _oDNodeSetPoliciesSymbol == 0 {
 		return false, symbolCallError("ODNodeSetPolicies", "10.9", _oDNodeSetPoliciesErr)
 	}
-	return _oDNodeSetPolicies(node, policies, err), nil
+	_r1 := appleffi.Call3(_oDNodeSetPoliciesSymbol, uintptr(node), uintptr(policies), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODNodeSetPolicies.
 //
 // It panics if ODNodeSetPolicies is unavailable at run time;
 // use [TryODNodeSetPolicies] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -856,6 +951,8 @@ func TryODNodeSetPolicy(node ODNodeRef, policyType ODPolicyType, value corefound
 // It panics if ODNodeSetPolicy is unavailable at run time;
 // use [TryODNodeSetPolicy] to get an error instead.
 //
+// Introduced in macOS 10.9.
+//
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODNodeSetPolicy(_:_:_:_:)
@@ -867,22 +964,25 @@ func ODNodeSetPolicy(node ODNodeRef, policyType ODPolicyType, value corefoundati
 	return result
 }
 
-var _oDQueryCopyResults func(query ODQueryRef, allowPartialResults bool, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef
+var _oDQueryCopyResultsSymbol uintptr
 var _oDQueryCopyResultsErr error
 
 // TryODQueryCopyResults is like [ODQueryCopyResults] but returns an error
 // instead of panicking if ODQueryCopyResults is unavailable at run time.
 func TryODQueryCopyResults(query ODQueryRef, allowPartialResults bool, err *corefoundation.CFErrorRef) (corefoundation.CFArrayRef, error) {
-	if _oDQueryCopyResults == nil {
+	if _oDQueryCopyResultsSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("ODQueryCopyResults", "10.6", _oDQueryCopyResultsErr)
 	}
-	return _oDQueryCopyResults(query, allowPartialResults, err), nil
+	_r1 := appleffi.Call3(_oDQueryCopyResultsSymbol, uintptr(query), ffiBoolToUintptr(allowPartialResults), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // ODQueryCopyResults returns results from a query synchronously.
 //
 // It panics if ODQueryCopyResults is unavailable at run time;
 // use [TryODQueryCopyResults] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQueryCopyResults(_:_:_:)
 func ODQueryCopyResults(query ODQueryRef, allowPartialResults bool, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef {
@@ -910,6 +1010,8 @@ func TryODQueryCreateWithNode(allocator corefoundation.CFAllocatorRef, node ODNo
 // It panics if ODQueryCreateWithNode is unavailable at run time;
 // use [TryODQueryCreateWithNode] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQueryCreateWithNode(_:_:_:_:_:_:_:_:_:)
 func ODQueryCreateWithNode(allocator corefoundation.CFAllocatorRef, node ODNodeRef, recordTypeOrList corefoundation.CFTypeRef, attribute unsafe.Pointer, matchType ODMatchType, queryValueOrList corefoundation.CFTypeRef, returnAttributeOrList corefoundation.CFTypeRef, maxResults int, err *corefoundation.CFErrorRef) ODQueryRef {
 	result, callErr := TryODQueryCreateWithNode(allocator, node, recordTypeOrList, attribute, matchType, queryValueOrList, returnAttributeOrList, maxResults, err)
@@ -936,6 +1038,8 @@ func TryODQueryCreateWithNodeType(allocator corefoundation.CFAllocatorRef, nodeT
 // It panics if ODQueryCreateWithNodeType is unavailable at run time;
 // use [TryODQueryCreateWithNodeType] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQueryCreateWithNodeType(_:_:_:_:_:_:_:_:_:)
 func ODQueryCreateWithNodeType(allocator corefoundation.CFAllocatorRef, nodeType ODNodeType, recordTypeOrList corefoundation.CFTypeRef, attribute unsafe.Pointer, matchType ODMatchType, queryValueOrList corefoundation.CFTypeRef, returnAttributeOrList corefoundation.CFTypeRef, maxResults int, err *corefoundation.CFErrorRef) ODQueryRef {
 	result, callErr := TryODQueryCreateWithNodeType(allocator, nodeType, recordTypeOrList, attribute, matchType, queryValueOrList, returnAttributeOrList, maxResults, err)
@@ -945,22 +1049,25 @@ func ODQueryCreateWithNodeType(allocator corefoundation.CFAllocatorRef, nodeType
 	return result
 }
 
-var _oDQueryGetTypeID func() uint
+var _oDQueryGetTypeIDSymbol uintptr
 var _oDQueryGetTypeIDErr error
 
 // TryODQueryGetTypeID is like [ODQueryGetTypeID] but returns an error
 // instead of panicking if ODQueryGetTypeID is unavailable at run time.
 func TryODQueryGetTypeID() (uint, error) {
-	if _oDQueryGetTypeID == nil {
+	if _oDQueryGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("ODQueryGetTypeID", "10.6", _oDQueryGetTypeIDErr)
 	}
-	return _oDQueryGetTypeID(), nil
+	_r1 := appleffi.Call0(_oDQueryGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // ODQueryGetTypeID returns the type ID for an Open Directory query.
 //
 // It panics if ODQueryGetTypeID is unavailable at run time;
 // use [TryODQueryGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQueryGetTypeID()
 func ODQueryGetTypeID() uint {
@@ -971,16 +1078,16 @@ func ODQueryGetTypeID() uint {
 	return result
 }
 
-var _oDQueryScheduleWithRunLoop func(query ODQueryRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
+var _oDQueryScheduleWithRunLoopSymbol uintptr
 var _oDQueryScheduleWithRunLoopErr error
 
 // TryODQueryScheduleWithRunLoop is like [ODQueryScheduleWithRunLoop] but returns an error
 // instead of panicking if ODQueryScheduleWithRunLoop is unavailable at run time.
 func TryODQueryScheduleWithRunLoop(query ODQueryRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
-	if _oDQueryScheduleWithRunLoop == nil {
+	if _oDQueryScheduleWithRunLoopSymbol == 0 {
 		return symbolCallError("ODQueryScheduleWithRunLoop", "10.6", _oDQueryScheduleWithRunLoopErr)
 	}
-	_oDQueryScheduleWithRunLoop(query, runLoop, runLoopMode)
+	appleffi.Call3(_oDQueryScheduleWithRunLoopSymbol, uintptr(query), uintptr(runLoop), uintptr(runLoopMode))
 	return nil
 }
 
@@ -988,6 +1095,8 @@ func TryODQueryScheduleWithRunLoop(query ODQueryRef, runLoop corefoundation.CFRu
 //
 // It panics if ODQueryScheduleWithRunLoop is unavailable at run time;
 // use [TryODQueryScheduleWithRunLoop] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQueryScheduleWithRunLoop(_:_:_:)
 func ODQueryScheduleWithRunLoop(query ODQueryRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) {
@@ -1014,6 +1123,8 @@ func TryODQuerySetCallback(query ODQueryRef, callback ODQueryCallback, userInfo 
 // It panics if ODQuerySetCallback is unavailable at run time;
 // use [TryODQuerySetCallback] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQuerySetCallback(_:_:_:)
 func ODQuerySetCallback(query ODQueryRef, callback ODQueryCallback, userInfo unsafe.Pointer) {
 	if callErr := TryODQuerySetCallback(query, callback, userInfo); callErr != nil {
@@ -1039,6 +1150,8 @@ func TryODQuerySetDispatchQueue(query ODQueryRef, queue dispatch.Queue) error {
 // It panics if ODQuerySetDispatchQueue is unavailable at run time;
 // use [TryODQuerySetDispatchQueue] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQuerySetDispatchQueue(_:_:)
 func ODQuerySetDispatchQueue(query ODQueryRef, queue dispatch.Queue) {
 	if callErr := TryODQuerySetDispatchQueue(query, queue); callErr != nil {
@@ -1046,16 +1159,16 @@ func ODQuerySetDispatchQueue(query ODQueryRef, queue dispatch.Queue) {
 	}
 }
 
-var _oDQuerySynchronize func(query ODQueryRef)
+var _oDQuerySynchronizeSymbol uintptr
 var _oDQuerySynchronizeErr error
 
 // TryODQuerySynchronize is like [ODQuerySynchronize] but returns an error
 // instead of panicking if ODQuerySynchronize is unavailable at run time.
 func TryODQuerySynchronize(query ODQueryRef) error {
-	if _oDQuerySynchronize == nil {
+	if _oDQuerySynchronizeSymbol == 0 {
 		return symbolCallError("ODQuerySynchronize", "10.6", _oDQuerySynchronizeErr)
 	}
-	_oDQuerySynchronize(query)
+	appleffi.Call1(_oDQuerySynchronizeSymbol, uintptr(query))
 	return nil
 }
 
@@ -1064,6 +1177,8 @@ func TryODQuerySynchronize(query ODQueryRef) error {
 // It panics if ODQuerySynchronize is unavailable at run time;
 // use [TryODQuerySynchronize] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQuerySynchronize(_:)
 func ODQuerySynchronize(query ODQueryRef) {
 	if callErr := TryODQuerySynchronize(query); callErr != nil {
@@ -1071,16 +1186,16 @@ func ODQuerySynchronize(query ODQueryRef) {
 	}
 }
 
-var _oDQueryUnscheduleFromRunLoop func(query ODQueryRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
+var _oDQueryUnscheduleFromRunLoopSymbol uintptr
 var _oDQueryUnscheduleFromRunLoopErr error
 
 // TryODQueryUnscheduleFromRunLoop is like [ODQueryUnscheduleFromRunLoop] but returns an error
 // instead of panicking if ODQueryUnscheduleFromRunLoop is unavailable at run time.
 func TryODQueryUnscheduleFromRunLoop(query ODQueryRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
-	if _oDQueryUnscheduleFromRunLoop == nil {
+	if _oDQueryUnscheduleFromRunLoopSymbol == 0 {
 		return symbolCallError("ODQueryUnscheduleFromRunLoop", "10.6", _oDQueryUnscheduleFromRunLoopErr)
 	}
-	_oDQueryUnscheduleFromRunLoop(query, runLoop, runLoopMode)
+	appleffi.Call3(_oDQueryUnscheduleFromRunLoopSymbol, uintptr(query), uintptr(runLoop), uintptr(runLoopMode))
 	return nil
 }
 
@@ -1088,6 +1203,8 @@ func TryODQueryUnscheduleFromRunLoop(query ODQueryRef, runLoop corefoundation.CF
 //
 // It panics if ODQueryUnscheduleFromRunLoop is unavailable at run time;
 // use [TryODQueryUnscheduleFromRunLoop] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQueryUnscheduleFromRunLoop(_:_:_:)
 func ODQueryUnscheduleFromRunLoop(query ODQueryRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) {
@@ -1113,6 +1230,8 @@ func TryODRecordAddAccountPolicy(record ODRecordRef, policy corefoundation.CFDic
 // It panics if ODRecordAddAccountPolicy is unavailable at run time;
 // use [TryODRecordAddAccountPolicy] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordAddAccountPolicy(_:_:_:_:)
 func ODRecordAddAccountPolicy(record ODRecordRef, policy corefoundation.CFDictionaryRef, category ODPolicyCategoryType, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODRecordAddAccountPolicy(record, policy, category, err)
@@ -1122,22 +1241,25 @@ func ODRecordAddAccountPolicy(record ODRecordRef, policy corefoundation.CFDictio
 	return result
 }
 
-var _oDRecordAddMember func(group ODRecordRef, member ODRecordRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordAddMemberSymbol uintptr
 var _oDRecordAddMemberErr error
 
 // TryODRecordAddMember is like [ODRecordAddMember] but returns an error
 // instead of panicking if ODRecordAddMember is unavailable at run time.
 func TryODRecordAddMember(group ODRecordRef, member ODRecordRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordAddMember == nil {
+	if _oDRecordAddMemberSymbol == 0 {
 		return false, symbolCallError("ODRecordAddMember", "10.6", _oDRecordAddMemberErr)
 	}
-	return _oDRecordAddMember(group, member, err), nil
+	_r1 := appleffi.Call3(_oDRecordAddMemberSymbol, uintptr(group), uintptr(member), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordAddMember adds a record as a member of a group record.
 //
 // It panics if ODRecordAddMember is unavailable at run time;
 // use [TryODRecordAddMember] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordAddMember(_:_:_:)
 func ODRecordAddMember(group ODRecordRef, member ODRecordRef, err *corefoundation.CFErrorRef) bool {
@@ -1165,6 +1287,8 @@ func TryODRecordAddValue(record ODRecordRef, attribute unsafe.Pointer, value cor
 // It panics if ODRecordAddValue is unavailable at run time;
 // use [TryODRecordAddValue] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordAddValue(_:_:_:_:)
 func ODRecordAddValue(record ODRecordRef, attribute unsafe.Pointer, value corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODRecordAddValue(record, attribute, value, err)
@@ -1174,22 +1298,25 @@ func ODRecordAddValue(record ODRecordRef, attribute unsafe.Pointer, value corefo
 	return result
 }
 
-var _oDRecordAuthenticationAllowed func(record ODRecordRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordAuthenticationAllowedSymbol uintptr
 var _oDRecordAuthenticationAllowedErr error
 
 // TryODRecordAuthenticationAllowed is like [ODRecordAuthenticationAllowed] but returns an error
 // instead of panicking if ODRecordAuthenticationAllowed is unavailable at run time.
 func TryODRecordAuthenticationAllowed(record ODRecordRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordAuthenticationAllowed == nil {
+	if _oDRecordAuthenticationAllowedSymbol == 0 {
 		return false, symbolCallError("ODRecordAuthenticationAllowed", "10.10", _oDRecordAuthenticationAllowedErr)
 	}
-	return _oDRecordAuthenticationAllowed(record, err), nil
+	_r1 := appleffi.Call2(_oDRecordAuthenticationAllowedSymbol, uintptr(record), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordAuthenticationAllowed.
 //
 // It panics if ODRecordAuthenticationAllowed is unavailable at run time;
 // use [TryODRecordAuthenticationAllowed] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordAuthenticationAllowed(_:_:)
 func ODRecordAuthenticationAllowed(record ODRecordRef, err *corefoundation.CFErrorRef) bool {
@@ -1200,22 +1327,25 @@ func ODRecordAuthenticationAllowed(record ODRecordRef, err *corefoundation.CFErr
 	return result
 }
 
-var _oDRecordChangePassword func(record ODRecordRef, oldPassword corefoundation.CFStringRef, newPassword corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordChangePasswordSymbol uintptr
 var _oDRecordChangePasswordErr error
 
 // TryODRecordChangePassword is like [ODRecordChangePassword] but returns an error
 // instead of panicking if ODRecordChangePassword is unavailable at run time.
 func TryODRecordChangePassword(record ODRecordRef, oldPassword corefoundation.CFStringRef, newPassword corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordChangePassword == nil {
+	if _oDRecordChangePasswordSymbol == 0 {
 		return false, symbolCallError("ODRecordChangePassword", "10.6", _oDRecordChangePasswordErr)
 	}
-	return _oDRecordChangePassword(record, oldPassword, newPassword, err), nil
+	_r1 := appleffi.Call4(_oDRecordChangePasswordSymbol, uintptr(record), uintptr(oldPassword), uintptr(newPassword), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordChangePassword changes the password of a record.
 //
 // It panics if ODRecordChangePassword is unavailable at run time;
 // use [TryODRecordChangePassword] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordChangePassword(_:_:_:_:)
 func ODRecordChangePassword(record ODRecordRef, oldPassword corefoundation.CFStringRef, newPassword corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool {
@@ -1226,22 +1356,25 @@ func ODRecordChangePassword(record ODRecordRef, oldPassword corefoundation.CFStr
 	return result
 }
 
-var _oDRecordContainsMember func(group ODRecordRef, member ODRecordRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordContainsMemberSymbol uintptr
 var _oDRecordContainsMemberErr error
 
 // TryODRecordContainsMember is like [ODRecordContainsMember] but returns an error
 // instead of panicking if ODRecordContainsMember is unavailable at run time.
 func TryODRecordContainsMember(group ODRecordRef, member ODRecordRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordContainsMember == nil {
+	if _oDRecordContainsMemberSymbol == 0 {
 		return false, symbolCallError("ODRecordContainsMember", "10.6", _oDRecordContainsMemberErr)
 	}
-	return _oDRecordContainsMember(group, member, err), nil
+	_r1 := appleffi.Call3(_oDRecordContainsMemberSymbol, uintptr(group), uintptr(member), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordContainsMember returns whether a group record contains a given record.
 //
 // It panics if ODRecordContainsMember is unavailable at run time;
 // use [TryODRecordContainsMember] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordContainsMember(_:_:_:)
 func ODRecordContainsMember(group ODRecordRef, member ODRecordRef, err *corefoundation.CFErrorRef) bool {
@@ -1252,22 +1385,25 @@ func ODRecordContainsMember(group ODRecordRef, member ODRecordRef, err *corefoun
 	return result
 }
 
-var _oDRecordCopyAccountPolicies func(record ODRecordRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDRecordCopyAccountPoliciesSymbol uintptr
 var _oDRecordCopyAccountPoliciesErr error
 
 // TryODRecordCopyAccountPolicies is like [ODRecordCopyAccountPolicies] but returns an error
 // instead of panicking if ODRecordCopyAccountPolicies is unavailable at run time.
 func TryODRecordCopyAccountPolicies(record ODRecordRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDRecordCopyAccountPolicies == nil {
+	if _oDRecordCopyAccountPoliciesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODRecordCopyAccountPolicies", "10.10", _oDRecordCopyAccountPoliciesErr)
 	}
-	return _oDRecordCopyAccountPolicies(record, err), nil
+	_r1 := appleffi.Call2(_oDRecordCopyAccountPoliciesSymbol, uintptr(record), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODRecordCopyAccountPolicies.
 //
 // It panics if ODRecordCopyAccountPolicies is unavailable at run time;
 // use [TryODRecordCopyAccountPolicies] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordCopyAccountPolicies(_:_:)
 func ODRecordCopyAccountPolicies(record ODRecordRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef {
@@ -1278,22 +1414,25 @@ func ODRecordCopyAccountPolicies(record ODRecordRef, err *corefoundation.CFError
 	return result
 }
 
-var _oDRecordCopyDetails func(record ODRecordRef, attributes corefoundation.CFArrayRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDRecordCopyDetailsSymbol uintptr
 var _oDRecordCopyDetailsErr error
 
 // TryODRecordCopyDetails is like [ODRecordCopyDetails] but returns an error
 // instead of panicking if ODRecordCopyDetails is unavailable at run time.
 func TryODRecordCopyDetails(record ODRecordRef, attributes corefoundation.CFArrayRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDRecordCopyDetails == nil {
+	if _oDRecordCopyDetailsSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODRecordCopyDetails", "10.6", _oDRecordCopyDetailsErr)
 	}
-	return _oDRecordCopyDetails(record, attributes, err), nil
+	_r1 := appleffi.Call3(_oDRecordCopyDetailsSymbol, uintptr(record), uintptr(attributes), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODRecordCopyDetails returns the values of a record’s attributes.
 //
 // It panics if ODRecordCopyDetails is unavailable at run time;
 // use [TryODRecordCopyDetails] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordCopyDetails(_:_:_:)
 func ODRecordCopyDetails(record ODRecordRef, attributes corefoundation.CFArrayRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef {
@@ -1304,22 +1443,25 @@ func ODRecordCopyDetails(record ODRecordRef, attributes corefoundation.CFArrayRe
 	return result
 }
 
-var _oDRecordCopyEffectivePolicies func(record ODRecordRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDRecordCopyEffectivePoliciesSymbol uintptr
 var _oDRecordCopyEffectivePoliciesErr error
 
 // TryODRecordCopyEffectivePolicies is like [ODRecordCopyEffectivePolicies] but returns an error
 // instead of panicking if ODRecordCopyEffectivePolicies is unavailable at run time.
 func TryODRecordCopyEffectivePolicies(record ODRecordRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDRecordCopyEffectivePolicies == nil {
+	if _oDRecordCopyEffectivePoliciesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODRecordCopyEffectivePolicies", "10.9", _oDRecordCopyEffectivePoliciesErr)
 	}
-	return _oDRecordCopyEffectivePolicies(record, err), nil
+	_r1 := appleffi.Call2(_oDRecordCopyEffectivePoliciesSymbol, uintptr(record), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODRecordCopyEffectivePolicies.
 //
 // It panics if ODRecordCopyEffectivePolicies is unavailable at run time;
 // use [TryODRecordCopyEffectivePolicies] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -1332,22 +1474,25 @@ func ODRecordCopyEffectivePolicies(record ODRecordRef, err *corefoundation.CFErr
 	return result
 }
 
-var _oDRecordCopyPasswordPolicy func(allocator corefoundation.CFAllocatorRef, record ODRecordRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDRecordCopyPasswordPolicySymbol uintptr
 var _oDRecordCopyPasswordPolicyErr error
 
 // TryODRecordCopyPasswordPolicy is like [ODRecordCopyPasswordPolicy] but returns an error
 // instead of panicking if ODRecordCopyPasswordPolicy is unavailable at run time.
 func TryODRecordCopyPasswordPolicy(allocator corefoundation.CFAllocatorRef, record ODRecordRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDRecordCopyPasswordPolicy == nil {
+	if _oDRecordCopyPasswordPolicySymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODRecordCopyPasswordPolicy", "10.6", _oDRecordCopyPasswordPolicyErr)
 	}
-	return _oDRecordCopyPasswordPolicy(allocator, record, err), nil
+	_r1 := appleffi.Call3(_oDRecordCopyPasswordPolicySymbol, uintptr(allocator), uintptr(record), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODRecordCopyPasswordPolicy returns the password policies of a record.
 //
 // It panics if ODRecordCopyPasswordPolicy is unavailable at run time;
 // use [TryODRecordCopyPasswordPolicy] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1360,22 +1505,25 @@ func ODRecordCopyPasswordPolicy(allocator corefoundation.CFAllocatorRef, record 
 	return result
 }
 
-var _oDRecordCopyPolicies func(record ODRecordRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDRecordCopyPoliciesSymbol uintptr
 var _oDRecordCopyPoliciesErr error
 
 // TryODRecordCopyPolicies is like [ODRecordCopyPolicies] but returns an error
 // instead of panicking if ODRecordCopyPolicies is unavailable at run time.
 func TryODRecordCopyPolicies(record ODRecordRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDRecordCopyPolicies == nil {
+	if _oDRecordCopyPoliciesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODRecordCopyPolicies", "10.9", _oDRecordCopyPoliciesErr)
 	}
-	return _oDRecordCopyPolicies(record, err), nil
+	_r1 := appleffi.Call2(_oDRecordCopyPoliciesSymbol, uintptr(record), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODRecordCopyPolicies.
 //
 // It panics if ODRecordCopyPolicies is unavailable at run time;
 // use [TryODRecordCopyPolicies] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -1388,22 +1536,25 @@ func ODRecordCopyPolicies(record ODRecordRef, err *corefoundation.CFErrorRef) co
 	return result
 }
 
-var _oDRecordCopySupportedPolicies func(record ODRecordRef, err *corefoundation.CFErrorRef) corefoundation.CFDictionaryRef
+var _oDRecordCopySupportedPoliciesSymbol uintptr
 var _oDRecordCopySupportedPoliciesErr error
 
 // TryODRecordCopySupportedPolicies is like [ODRecordCopySupportedPolicies] but returns an error
 // instead of panicking if ODRecordCopySupportedPolicies is unavailable at run time.
 func TryODRecordCopySupportedPolicies(record ODRecordRef, err *corefoundation.CFErrorRef) (corefoundation.CFDictionaryRef, error) {
-	if _oDRecordCopySupportedPolicies == nil {
+	if _oDRecordCopySupportedPoliciesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ODRecordCopySupportedPolicies", "10.9", _oDRecordCopySupportedPoliciesErr)
 	}
-	return _oDRecordCopySupportedPolicies(record, err), nil
+	_r1 := appleffi.Call2(_oDRecordCopySupportedPoliciesSymbol, uintptr(record), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ODRecordCopySupportedPolicies.
 //
 // It panics if ODRecordCopySupportedPolicies is unavailable at run time;
 // use [TryODRecordCopySupportedPolicies] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -1416,22 +1567,25 @@ func ODRecordCopySupportedPolicies(record ODRecordRef, err *corefoundation.CFErr
 	return result
 }
 
-var _oDRecordCopyValues func(record ODRecordRef, attribute unsafe.Pointer, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef
+var _oDRecordCopyValuesSymbol uintptr
 var _oDRecordCopyValuesErr error
 
 // TryODRecordCopyValues is like [ODRecordCopyValues] but returns an error
 // instead of panicking if ODRecordCopyValues is unavailable at run time.
 func TryODRecordCopyValues(record ODRecordRef, attribute unsafe.Pointer, err *corefoundation.CFErrorRef) (corefoundation.CFArrayRef, error) {
-	if _oDRecordCopyValues == nil {
+	if _oDRecordCopyValuesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("ODRecordCopyValues", "10.6", _oDRecordCopyValuesErr)
 	}
-	return _oDRecordCopyValues(record, attribute, err), nil
+	_r1 := appleffi.Call3(_oDRecordCopyValuesSymbol, uintptr(record), uintptr(attribute), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // ODRecordCopyValues returns the value of a single attribute of a record.
 //
 // It panics if ODRecordCopyValues is unavailable at run time;
 // use [TryODRecordCopyValues] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordCopyValues(_:_:_:)
 func ODRecordCopyValues(record ODRecordRef, attribute unsafe.Pointer, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef {
@@ -1442,22 +1596,25 @@ func ODRecordCopyValues(record ODRecordRef, attribute unsafe.Pointer, err *coref
 	return result
 }
 
-var _oDRecordDelete func(record ODRecordRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordDeleteSymbol uintptr
 var _oDRecordDeleteErr error
 
 // TryODRecordDelete is like [ODRecordDelete] but returns an error
 // instead of panicking if ODRecordDelete is unavailable at run time.
 func TryODRecordDelete(record ODRecordRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordDelete == nil {
+	if _oDRecordDeleteSymbol == 0 {
 		return false, symbolCallError("ODRecordDelete", "10.6", _oDRecordDeleteErr)
 	}
-	return _oDRecordDelete(record, err), nil
+	_r1 := appleffi.Call2(_oDRecordDeleteSymbol, uintptr(record), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordDelete deletes a record from a node and invalidates the record.
 //
 // It panics if ODRecordDelete is unavailable at run time;
 // use [TryODRecordDelete] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordDelete(_:_:)
 func ODRecordDelete(record ODRecordRef, err *corefoundation.CFErrorRef) bool {
@@ -1468,22 +1625,25 @@ func ODRecordDelete(record ODRecordRef, err *corefoundation.CFErrorRef) bool {
 	return result
 }
 
-var _oDRecordGetRecordName func(record ODRecordRef) corefoundation.CFStringRef
+var _oDRecordGetRecordNameSymbol uintptr
 var _oDRecordGetRecordNameErr error
 
 // TryODRecordGetRecordName is like [ODRecordGetRecordName] but returns an error
 // instead of panicking if ODRecordGetRecordName is unavailable at run time.
 func TryODRecordGetRecordName(record ODRecordRef) (corefoundation.CFStringRef, error) {
-	if _oDRecordGetRecordName == nil {
+	if _oDRecordGetRecordNameSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("ODRecordGetRecordName", "10.6", _oDRecordGetRecordNameErr)
 	}
-	return _oDRecordGetRecordName(record), nil
+	_r1 := appleffi.Call1(_oDRecordGetRecordNameSymbol, uintptr(record))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // ODRecordGetRecordName returns the official name of a record.
 //
 // It panics if ODRecordGetRecordName is unavailable at run time;
 // use [TryODRecordGetRecordName] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordGetRecordName(_:)
 func ODRecordGetRecordName(record ODRecordRef) corefoundation.CFStringRef {
@@ -1494,22 +1654,25 @@ func ODRecordGetRecordName(record ODRecordRef) corefoundation.CFStringRef {
 	return result
 }
 
-var _oDRecordGetRecordType func(record ODRecordRef) corefoundation.CFStringRef
+var _oDRecordGetRecordTypeSymbol uintptr
 var _oDRecordGetRecordTypeErr error
 
 // TryODRecordGetRecordType is like [ODRecordGetRecordType] but returns an error
 // instead of panicking if ODRecordGetRecordType is unavailable at run time.
 func TryODRecordGetRecordType(record ODRecordRef) (corefoundation.CFStringRef, error) {
-	if _oDRecordGetRecordType == nil {
+	if _oDRecordGetRecordTypeSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("ODRecordGetRecordType", "10.6", _oDRecordGetRecordTypeErr)
 	}
-	return _oDRecordGetRecordType(record), nil
+	_r1 := appleffi.Call1(_oDRecordGetRecordTypeSymbol, uintptr(record))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // ODRecordGetRecordType returns the type of a record.
 //
 // It panics if ODRecordGetRecordType is unavailable at run time;
 // use [TryODRecordGetRecordType] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordGetRecordType(_:)
 func ODRecordGetRecordType(record ODRecordRef) corefoundation.CFStringRef {
@@ -1520,22 +1683,25 @@ func ODRecordGetRecordType(record ODRecordRef) corefoundation.CFStringRef {
 	return result
 }
 
-var _oDRecordGetTypeID func() uint
+var _oDRecordGetTypeIDSymbol uintptr
 var _oDRecordGetTypeIDErr error
 
 // TryODRecordGetTypeID is like [ODRecordGetTypeID] but returns an error
 // instead of panicking if ODRecordGetTypeID is unavailable at run time.
 func TryODRecordGetTypeID() (uint, error) {
-	if _oDRecordGetTypeID == nil {
+	if _oDRecordGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("ODRecordGetTypeID", "10.6", _oDRecordGetTypeIDErr)
 	}
-	return _oDRecordGetTypeID(), nil
+	_r1 := appleffi.Call0(_oDRecordGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // ODRecordGetTypeID returns the type ID for a record.
 //
 // It panics if ODRecordGetTypeID is unavailable at run time;
 // use [TryODRecordGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordGetTypeID()
 func ODRecordGetTypeID() uint {
@@ -1546,22 +1712,25 @@ func ODRecordGetTypeID() uint {
 	return result
 }
 
-var _oDRecordPasswordChangeAllowed func(record ODRecordRef, newPassword corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordPasswordChangeAllowedSymbol uintptr
 var _oDRecordPasswordChangeAllowedErr error
 
 // TryODRecordPasswordChangeAllowed is like [ODRecordPasswordChangeAllowed] but returns an error
 // instead of panicking if ODRecordPasswordChangeAllowed is unavailable at run time.
 func TryODRecordPasswordChangeAllowed(record ODRecordRef, newPassword corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordPasswordChangeAllowed == nil {
+	if _oDRecordPasswordChangeAllowedSymbol == 0 {
 		return false, symbolCallError("ODRecordPasswordChangeAllowed", "10.10", _oDRecordPasswordChangeAllowedErr)
 	}
-	return _oDRecordPasswordChangeAllowed(record, newPassword, err), nil
+	_r1 := appleffi.Call3(_oDRecordPasswordChangeAllowedSymbol, uintptr(record), uintptr(newPassword), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordPasswordChangeAllowed.
 //
 // It panics if ODRecordPasswordChangeAllowed is unavailable at run time;
 // use [TryODRecordPasswordChangeAllowed] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordPasswordChangeAllowed(_:_:_:)
 func ODRecordPasswordChangeAllowed(record ODRecordRef, newPassword corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool {
@@ -1589,6 +1758,8 @@ func TryODRecordRemoveAccountPolicy(record ODRecordRef, policy corefoundation.CF
 // It panics if ODRecordRemoveAccountPolicy is unavailable at run time;
 // use [TryODRecordRemoveAccountPolicy] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordRemoveAccountPolicy(_:_:_:_:)
 func ODRecordRemoveAccountPolicy(record ODRecordRef, policy corefoundation.CFDictionaryRef, category ODPolicyCategoryType, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODRecordRemoveAccountPolicy(record, policy, category, err)
@@ -1598,22 +1769,25 @@ func ODRecordRemoveAccountPolicy(record ODRecordRef, policy corefoundation.CFDic
 	return result
 }
 
-var _oDRecordRemoveMember func(group ODRecordRef, member ODRecordRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordRemoveMemberSymbol uintptr
 var _oDRecordRemoveMemberErr error
 
 // TryODRecordRemoveMember is like [ODRecordRemoveMember] but returns an error
 // instead of panicking if ODRecordRemoveMember is unavailable at run time.
 func TryODRecordRemoveMember(group ODRecordRef, member ODRecordRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordRemoveMember == nil {
+	if _oDRecordRemoveMemberSymbol == 0 {
 		return false, symbolCallError("ODRecordRemoveMember", "10.6", _oDRecordRemoveMemberErr)
 	}
-	return _oDRecordRemoveMember(group, member, err), nil
+	_r1 := appleffi.Call3(_oDRecordRemoveMemberSymbol, uintptr(group), uintptr(member), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordRemoveMember removes a record as a member from a specified group record.
 //
 // It panics if ODRecordRemoveMember is unavailable at run time;
 // use [TryODRecordRemoveMember] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordRemoveMember(_:_:_:)
 func ODRecordRemoveMember(group ODRecordRef, member ODRecordRef, err *corefoundation.CFErrorRef) bool {
@@ -1640,6 +1814,8 @@ func TryODRecordRemovePolicy(record ODRecordRef, policy ODPolicyType, err *coref
 //
 // It panics if ODRecordRemovePolicy is unavailable at run time;
 // use [TryODRecordRemovePolicy] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -1669,6 +1845,8 @@ func TryODRecordRemoveValue(record ODRecordRef, attribute unsafe.Pointer, value 
 // It panics if ODRecordRemoveValue is unavailable at run time;
 // use [TryODRecordRemoveValue] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordRemoveValue(_:_:_:_:)
 func ODRecordRemoveValue(record ODRecordRef, attribute unsafe.Pointer, value corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODRecordRemoveValue(record, attribute, value, err)
@@ -1678,22 +1856,25 @@ func ODRecordRemoveValue(record ODRecordRef, attribute unsafe.Pointer, value cor
 	return result
 }
 
-var _oDRecordSecondsUntilAuthenticationsExpire func(record ODRecordRef) int64
+var _oDRecordSecondsUntilAuthenticationsExpireSymbol uintptr
 var _oDRecordSecondsUntilAuthenticationsExpireErr error
 
 // TryODRecordSecondsUntilAuthenticationsExpire is like [ODRecordSecondsUntilAuthenticationsExpire] but returns an error
 // instead of panicking if ODRecordSecondsUntilAuthenticationsExpire is unavailable at run time.
 func TryODRecordSecondsUntilAuthenticationsExpire(record ODRecordRef) (int64, error) {
-	if _oDRecordSecondsUntilAuthenticationsExpire == nil {
+	if _oDRecordSecondsUntilAuthenticationsExpireSymbol == 0 {
 		return 0, symbolCallError("ODRecordSecondsUntilAuthenticationsExpire", "10.10", _oDRecordSecondsUntilAuthenticationsExpireErr)
 	}
-	return _oDRecordSecondsUntilAuthenticationsExpire(record), nil
+	_r1 := appleffi.Call1(_oDRecordSecondsUntilAuthenticationsExpireSymbol, uintptr(record))
+	return int64(_r1), nil
 }
 
 // ODRecordSecondsUntilAuthenticationsExpire.
 //
 // It panics if ODRecordSecondsUntilAuthenticationsExpire is unavailable at run time;
 // use [TryODRecordSecondsUntilAuthenticationsExpire] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordSecondsUntilAuthenticationsExpire(_:)
 func ODRecordSecondsUntilAuthenticationsExpire(record ODRecordRef) int64 {
@@ -1704,22 +1885,25 @@ func ODRecordSecondsUntilAuthenticationsExpire(record ODRecordRef) int64 {
 	return result
 }
 
-var _oDRecordSecondsUntilPasswordExpires func(record ODRecordRef) int64
+var _oDRecordSecondsUntilPasswordExpiresSymbol uintptr
 var _oDRecordSecondsUntilPasswordExpiresErr error
 
 // TryODRecordSecondsUntilPasswordExpires is like [ODRecordSecondsUntilPasswordExpires] but returns an error
 // instead of panicking if ODRecordSecondsUntilPasswordExpires is unavailable at run time.
 func TryODRecordSecondsUntilPasswordExpires(record ODRecordRef) (int64, error) {
-	if _oDRecordSecondsUntilPasswordExpires == nil {
+	if _oDRecordSecondsUntilPasswordExpiresSymbol == 0 {
 		return 0, symbolCallError("ODRecordSecondsUntilPasswordExpires", "10.10", _oDRecordSecondsUntilPasswordExpiresErr)
 	}
-	return _oDRecordSecondsUntilPasswordExpires(record), nil
+	_r1 := appleffi.Call1(_oDRecordSecondsUntilPasswordExpiresSymbol, uintptr(record))
+	return int64(_r1), nil
 }
 
 // ODRecordSecondsUntilPasswordExpires.
 //
 // It panics if ODRecordSecondsUntilPasswordExpires is unavailable at run time;
 // use [TryODRecordSecondsUntilPasswordExpires] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordSecondsUntilPasswordExpires(_:)
 func ODRecordSecondsUntilPasswordExpires(record ODRecordRef) int64 {
@@ -1730,22 +1914,25 @@ func ODRecordSecondsUntilPasswordExpires(record ODRecordRef) int64 {
 	return result
 }
 
-var _oDRecordSetAccountPolicies func(record ODRecordRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordSetAccountPoliciesSymbol uintptr
 var _oDRecordSetAccountPoliciesErr error
 
 // TryODRecordSetAccountPolicies is like [ODRecordSetAccountPolicies] but returns an error
 // instead of panicking if ODRecordSetAccountPolicies is unavailable at run time.
 func TryODRecordSetAccountPolicies(record ODRecordRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordSetAccountPolicies == nil {
+	if _oDRecordSetAccountPoliciesSymbol == 0 {
 		return false, symbolCallError("ODRecordSetAccountPolicies", "10.10", _oDRecordSetAccountPoliciesErr)
 	}
-	return _oDRecordSetAccountPolicies(record, policies, err), nil
+	_r1 := appleffi.Call3(_oDRecordSetAccountPoliciesSymbol, uintptr(record), uintptr(policies), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordSetAccountPolicies.
 //
 // It panics if ODRecordSetAccountPolicies is unavailable at run time;
 // use [TryODRecordSetAccountPolicies] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordSetAccountPolicies(_:_:_:)
 func ODRecordSetAccountPolicies(record ODRecordRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) bool {
@@ -1756,22 +1943,25 @@ func ODRecordSetAccountPolicies(record ODRecordRef, policies corefoundation.CFDi
 	return result
 }
 
-var _oDRecordSetNodeCredentials func(record ODRecordRef, username corefoundation.CFStringRef, password corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordSetNodeCredentialsSymbol uintptr
 var _oDRecordSetNodeCredentialsErr error
 
 // TryODRecordSetNodeCredentials is like [ODRecordSetNodeCredentials] but returns an error
 // instead of panicking if ODRecordSetNodeCredentials is unavailable at run time.
 func TryODRecordSetNodeCredentials(record ODRecordRef, username corefoundation.CFStringRef, password corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordSetNodeCredentials == nil {
+	if _oDRecordSetNodeCredentialsSymbol == 0 {
 		return false, symbolCallError("ODRecordSetNodeCredentials", "10.6", _oDRecordSetNodeCredentialsErr)
 	}
-	return _oDRecordSetNodeCredentials(record, username, password, err), nil
+	_r1 := appleffi.Call4(_oDRecordSetNodeCredentialsSymbol, uintptr(record), uintptr(username), uintptr(password), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordSetNodeCredentials sets node authentication credentials for a given record.
 //
 // It panics if ODRecordSetNodeCredentials is unavailable at run time;
 // use [TryODRecordSetNodeCredentials] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordSetNodeCredentials(_:_:_:_:)
 func ODRecordSetNodeCredentials(record ODRecordRef, username corefoundation.CFStringRef, password corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool {
@@ -1799,6 +1989,8 @@ func TryODRecordSetNodeCredentialsExtended(record ODRecordRef, recordType unsafe
 // It panics if ODRecordSetNodeCredentialsExtended is unavailable at run time;
 // use [TryODRecordSetNodeCredentialsExtended] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordSetNodeCredentialsExtended(_:_:_:_:_:_:_:)
 func ODRecordSetNodeCredentialsExtended(record ODRecordRef, recordType unsafe.Pointer, authType ODAuthenticationType, authItems corefoundation.CFArrayRef, outAuthItems *corefoundation.CFArrayRef, outContext *ODContextRef, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODRecordSetNodeCredentialsExtended(record, recordType, authType, authItems, outAuthItems, outContext, err)
@@ -1808,22 +2000,25 @@ func ODRecordSetNodeCredentialsExtended(record ODRecordRef, recordType unsafe.Po
 	return result
 }
 
-var _oDRecordSetNodeCredentialsUsingKerberosCache func(record ODRecordRef, cacheName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordSetNodeCredentialsUsingKerberosCacheSymbol uintptr
 var _oDRecordSetNodeCredentialsUsingKerberosCacheErr error
 
 // TryODRecordSetNodeCredentialsUsingKerberosCache is like [ODRecordSetNodeCredentialsUsingKerberosCache] but returns an error
 // instead of panicking if ODRecordSetNodeCredentialsUsingKerberosCache is unavailable at run time.
 func TryODRecordSetNodeCredentialsUsingKerberosCache(record ODRecordRef, cacheName corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordSetNodeCredentialsUsingKerberosCache == nil {
+	if _oDRecordSetNodeCredentialsUsingKerberosCacheSymbol == 0 {
 		return false, symbolCallError("ODRecordSetNodeCredentialsUsingKerberosCache", "10.6", _oDRecordSetNodeCredentialsUsingKerberosCacheErr)
 	}
-	return _oDRecordSetNodeCredentialsUsingKerberosCache(record, cacheName, err), nil
+	_r1 := appleffi.Call3(_oDRecordSetNodeCredentialsUsingKerberosCacheSymbol, uintptr(record), uintptr(cacheName), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordSetNodeCredentialsUsingKerberosCache sets credentials for interacting with a record’s node with the Kerberos cache.
 //
 // It panics if ODRecordSetNodeCredentialsUsingKerberosCache is unavailable at run time;
 // use [TryODRecordSetNodeCredentialsUsingKerberosCache] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -1836,22 +2031,25 @@ func ODRecordSetNodeCredentialsUsingKerberosCache(record ODRecordRef, cacheName 
 	return result
 }
 
-var _oDRecordSetPolicies func(record ODRecordRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordSetPoliciesSymbol uintptr
 var _oDRecordSetPoliciesErr error
 
 // TryODRecordSetPolicies is like [ODRecordSetPolicies] but returns an error
 // instead of panicking if ODRecordSetPolicies is unavailable at run time.
 func TryODRecordSetPolicies(record ODRecordRef, policies corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordSetPolicies == nil {
+	if _oDRecordSetPoliciesSymbol == 0 {
 		return false, symbolCallError("ODRecordSetPolicies", "10.9", _oDRecordSetPoliciesErr)
 	}
-	return _oDRecordSetPolicies(record, policies, err), nil
+	_r1 := appleffi.Call3(_oDRecordSetPoliciesSymbol, uintptr(record), uintptr(policies), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordSetPolicies.
 //
 // It panics if ODRecordSetPolicies is unavailable at run time;
 // use [TryODRecordSetPolicies] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -1881,6 +2079,8 @@ func TryODRecordSetPolicy(record ODRecordRef, policy ODPolicyType, value corefou
 // It panics if ODRecordSetPolicy is unavailable at run time;
 // use [TryODRecordSetPolicy] to get an error instead.
 //
+// Introduced in macOS 10.9.
+//
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordSetPolicy(_:_:_:_:)
@@ -1909,6 +2109,8 @@ func TryODRecordSetValue(record ODRecordRef, attribute unsafe.Pointer, valueOrVa
 // It panics if ODRecordSetValue is unavailable at run time;
 // use [TryODRecordSetValue] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordSetValue(_:_:_:_:)
 func ODRecordSetValue(record ODRecordRef, attribute unsafe.Pointer, valueOrValues corefoundation.CFTypeRef, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODRecordSetValue(record, attribute, valueOrValues, err)
@@ -1918,22 +2120,25 @@ func ODRecordSetValue(record ODRecordRef, attribute unsafe.Pointer, valueOrValue
 	return result
 }
 
-var _oDRecordSynchronize func(record ODRecordRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordSynchronizeSymbol uintptr
 var _oDRecordSynchronizeErr error
 
 // TryODRecordSynchronize is like [ODRecordSynchronize] but returns an error
 // instead of panicking if ODRecordSynchronize is unavailable at run time.
 func TryODRecordSynchronize(record ODRecordRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordSynchronize == nil {
+	if _oDRecordSynchronizeSymbol == 0 {
 		return false, symbolCallError("ODRecordSynchronize", "10.6", _oDRecordSynchronizeErr)
 	}
-	return _oDRecordSynchronize(record, err), nil
+	_r1 := appleffi.Call2(_oDRecordSynchronizeSymbol, uintptr(record), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordSynchronize synchronizes a record with the directory to get current data and commit changes.
 //
 // It panics if ODRecordSynchronize is unavailable at run time;
 // use [TryODRecordSynchronize] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordSynchronize(_:_:)
 func ODRecordSynchronize(record ODRecordRef, err *corefoundation.CFErrorRef) bool {
@@ -1944,22 +2149,25 @@ func ODRecordSynchronize(record ODRecordRef, err *corefoundation.CFErrorRef) boo
 	return result
 }
 
-var _oDRecordVerifyPassword func(record ODRecordRef, password corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool
+var _oDRecordVerifyPasswordSymbol uintptr
 var _oDRecordVerifyPasswordErr error
 
 // TryODRecordVerifyPassword is like [ODRecordVerifyPassword] but returns an error
 // instead of panicking if ODRecordVerifyPassword is unavailable at run time.
 func TryODRecordVerifyPassword(record ODRecordRef, password corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
-	if _oDRecordVerifyPassword == nil {
+	if _oDRecordVerifyPasswordSymbol == 0 {
 		return false, symbolCallError("ODRecordVerifyPassword", "10.6", _oDRecordVerifyPasswordErr)
 	}
-	return _oDRecordVerifyPassword(record, password, err), nil
+	_r1 := appleffi.Call3(_oDRecordVerifyPasswordSymbol, uintptr(record), uintptr(password), uintptr(unsafe.Pointer(err)))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordVerifyPassword verifies a given password for a record.
 //
 // It panics if ODRecordVerifyPassword is unavailable at run time;
 // use [TryODRecordVerifyPassword] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordVerifyPassword(_:_:_:)
 func ODRecordVerifyPassword(record ODRecordRef, password corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool {
@@ -1987,6 +2195,8 @@ func TryODRecordVerifyPasswordExtended(record ODRecordRef, authType ODAuthentica
 // It panics if ODRecordVerifyPasswordExtended is unavailable at run time;
 // use [TryODRecordVerifyPasswordExtended] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordVerifyPasswordExtended(_:_:_:_:_:_:)
 func ODRecordVerifyPasswordExtended(record ODRecordRef, authType ODAuthenticationType, authItems corefoundation.CFArrayRef, outAuthItems *corefoundation.CFArrayRef, outContext *ODContextRef, err *corefoundation.CFErrorRef) bool {
 	result, callErr := TryODRecordVerifyPasswordExtended(record, authType, authItems, outAuthItems, outContext, err)
@@ -1996,22 +2206,25 @@ func ODRecordVerifyPasswordExtended(record ODRecordRef, authType ODAuthenticatio
 	return result
 }
 
-var _oDRecordWillAuthenticationsExpire func(record ODRecordRef, willExpireIn uint64) bool
+var _oDRecordWillAuthenticationsExpireSymbol uintptr
 var _oDRecordWillAuthenticationsExpireErr error
 
 // TryODRecordWillAuthenticationsExpire is like [ODRecordWillAuthenticationsExpire] but returns an error
 // instead of panicking if ODRecordWillAuthenticationsExpire is unavailable at run time.
 func TryODRecordWillAuthenticationsExpire(record ODRecordRef, willExpireIn uint64) (bool, error) {
-	if _oDRecordWillAuthenticationsExpire == nil {
+	if _oDRecordWillAuthenticationsExpireSymbol == 0 {
 		return false, symbolCallError("ODRecordWillAuthenticationsExpire", "10.10", _oDRecordWillAuthenticationsExpireErr)
 	}
-	return _oDRecordWillAuthenticationsExpire(record, willExpireIn), nil
+	_r1 := appleffi.Call2(_oDRecordWillAuthenticationsExpireSymbol, uintptr(record), uintptr(willExpireIn))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordWillAuthenticationsExpire.
 //
 // It panics if ODRecordWillAuthenticationsExpire is unavailable at run time;
 // use [TryODRecordWillAuthenticationsExpire] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordWillAuthenticationsExpire(_:_:)
 func ODRecordWillAuthenticationsExpire(record ODRecordRef, willExpireIn uint64) bool {
@@ -2022,22 +2235,25 @@ func ODRecordWillAuthenticationsExpire(record ODRecordRef, willExpireIn uint64) 
 	return result
 }
 
-var _oDRecordWillPasswordExpire func(record ODRecordRef, willExpireIn uint64) bool
+var _oDRecordWillPasswordExpireSymbol uintptr
 var _oDRecordWillPasswordExpireErr error
 
 // TryODRecordWillPasswordExpire is like [ODRecordWillPasswordExpire] but returns an error
 // instead of panicking if ODRecordWillPasswordExpire is unavailable at run time.
 func TryODRecordWillPasswordExpire(record ODRecordRef, willExpireIn uint64) (bool, error) {
-	if _oDRecordWillPasswordExpire == nil {
+	if _oDRecordWillPasswordExpireSymbol == 0 {
 		return false, symbolCallError("ODRecordWillPasswordExpire", "10.10", _oDRecordWillPasswordExpireErr)
 	}
-	return _oDRecordWillPasswordExpire(record, willExpireIn), nil
+	_r1 := appleffi.Call2(_oDRecordWillPasswordExpireSymbol, uintptr(record), uintptr(willExpireIn))
+	return byte(_r1) != 0, nil
 }
 
 // ODRecordWillPasswordExpire.
 //
 // It panics if ODRecordWillPasswordExpire is unavailable at run time;
 // use [TryODRecordWillPasswordExpire] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordWillPasswordExpire(_:_:)
 func ODRecordWillPasswordExpire(record ODRecordRef, willExpireIn uint64) bool {
@@ -2048,22 +2264,25 @@ func ODRecordWillPasswordExpire(record ODRecordRef, willExpireIn uint64) bool {
 	return result
 }
 
-var _oDSessionCopyNodeNames func(allocator corefoundation.CFAllocatorRef, session ODSessionRef, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef
+var _oDSessionCopyNodeNamesSymbol uintptr
 var _oDSessionCopyNodeNamesErr error
 
 // TryODSessionCopyNodeNames is like [ODSessionCopyNodeNames] but returns an error
 // instead of panicking if ODSessionCopyNodeNames is unavailable at run time.
 func TryODSessionCopyNodeNames(allocator corefoundation.CFAllocatorRef, session ODSessionRef, err *corefoundation.CFErrorRef) (corefoundation.CFArrayRef, error) {
-	if _oDSessionCopyNodeNames == nil {
+	if _oDSessionCopyNodeNamesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("ODSessionCopyNodeNames", "10.6", _oDSessionCopyNodeNamesErr)
 	}
-	return _oDSessionCopyNodeNames(allocator, session, err), nil
+	_r1 := appleffi.Call3(_oDSessionCopyNodeNamesSymbol, uintptr(allocator), uintptr(session), uintptr(unsafe.Pointer(err)))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // ODSessionCopyNodeNames returns the names of nodes registered in a given session.
 //
 // It panics if ODSessionCopyNodeNames is unavailable at run time;
 // use [TryODSessionCopyNodeNames] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODSessionCopyNodeNames(_:_:_:)
 func ODSessionCopyNodeNames(allocator corefoundation.CFAllocatorRef, session ODSessionRef, err *corefoundation.CFErrorRef) corefoundation.CFArrayRef {
@@ -2074,22 +2293,25 @@ func ODSessionCopyNodeNames(allocator corefoundation.CFAllocatorRef, session ODS
 	return result
 }
 
-var _oDSessionCreate func(allocator corefoundation.CFAllocatorRef, options corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) ODSessionRef
+var _oDSessionCreateSymbol uintptr
 var _oDSessionCreateErr error
 
 // TryODSessionCreate is like [ODSessionCreate] but returns an error
 // instead of panicking if ODSessionCreate is unavailable at run time.
 func TryODSessionCreate(allocator corefoundation.CFAllocatorRef, options corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (ODSessionRef, error) {
-	if _oDSessionCreate == nil {
+	if _oDSessionCreateSymbol == 0 {
 		return *new(ODSessionRef), symbolCallError("ODSessionCreate", "10.6", _oDSessionCreateErr)
 	}
-	return _oDSessionCreate(allocator, options, err), nil
+	_r1 := appleffi.Call3(_oDSessionCreateSymbol, uintptr(allocator), uintptr(options), uintptr(unsafe.Pointer(err)))
+	return ODSessionRef(_r1), nil
 }
 
 // ODSessionCreate creates a session to be passed to node functions.
 //
 // It panics if ODSessionCreate is unavailable at run time;
 // use [TryODSessionCreate] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODSessionCreate(_:_:_:)
 func ODSessionCreate(allocator corefoundation.CFAllocatorRef, options corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) ODSessionRef {
@@ -2100,22 +2322,25 @@ func ODSessionCreate(allocator corefoundation.CFAllocatorRef, options corefounda
 	return result
 }
 
-var _oDSessionGetTypeID func() uint
+var _oDSessionGetTypeIDSymbol uintptr
 var _oDSessionGetTypeIDErr error
 
 // TryODSessionGetTypeID is like [ODSessionGetTypeID] but returns an error
 // instead of panicking if ODSessionGetTypeID is unavailable at run time.
 func TryODSessionGetTypeID() (uint, error) {
-	if _oDSessionGetTypeID == nil {
+	if _oDSessionGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("ODSessionGetTypeID", "10.6", _oDSessionGetTypeIDErr)
 	}
-	return _oDSessionGetTypeID(), nil
+	_r1 := appleffi.Call0(_oDSessionGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // ODSessionGetTypeID returns the type ID for a session.
 //
 // It panics if ODSessionGetTypeID is unavailable at run time;
 // use [TryODSessionGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODSessionGetTypeID()
 func ODSessionGetTypeID() uint {
@@ -2130,80 +2355,80 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_oDContextGetTypeID, &_oDContextGetTypeIDErr, frameworkHandle, "ODContextGetTypeID", "")
+	registerSymbol(&_oDContextGetTypeIDSymbol, &_oDContextGetTypeIDErr, frameworkHandle, "ODContextGetTypeID", "")
 	registerFunc(&_oDNodeAddAccountPolicy, &_oDNodeAddAccountPolicyErr, frameworkHandle, "ODNodeAddAccountPolicy", "10.10")
-	registerFunc(&_oDNodeCopyAccountPolicies, &_oDNodeCopyAccountPoliciesErr, frameworkHandle, "ODNodeCopyAccountPolicies", "10.10")
-	registerFunc(&_oDNodeCopyDetails, &_oDNodeCopyDetailsErr, frameworkHandle, "ODNodeCopyDetails", "10.6")
-	registerFunc(&_oDNodeCopyPolicies, &_oDNodeCopyPoliciesErr, frameworkHandle, "ODNodeCopyPolicies", "10.9")
+	registerSymbol(&_oDNodeCopyAccountPoliciesSymbol, &_oDNodeCopyAccountPoliciesErr, frameworkHandle, "ODNodeCopyAccountPolicies", "10.10")
+	registerSymbol(&_oDNodeCopyDetailsSymbol, &_oDNodeCopyDetailsErr, frameworkHandle, "ODNodeCopyDetails", "10.6")
+	registerSymbol(&_oDNodeCopyPoliciesSymbol, &_oDNodeCopyPoliciesErr, frameworkHandle, "ODNodeCopyPolicies", "10.9")
 	registerFunc(&_oDNodeCopyRecord, &_oDNodeCopyRecordErr, frameworkHandle, "ODNodeCopyRecord", "10.6")
-	registerFunc(&_oDNodeCopySubnodeNames, &_oDNodeCopySubnodeNamesErr, frameworkHandle, "ODNodeCopySubnodeNames", "10.6")
-	registerFunc(&_oDNodeCopySupportedAttributes, &_oDNodeCopySupportedAttributesErr, frameworkHandle, "ODNodeCopySupportedAttributes", "10.6")
-	registerFunc(&_oDNodeCopySupportedPolicies, &_oDNodeCopySupportedPoliciesErr, frameworkHandle, "ODNodeCopySupportedPolicies", "10.9")
-	registerFunc(&_oDNodeCopySupportedRecordTypes, &_oDNodeCopySupportedRecordTypesErr, frameworkHandle, "ODNodeCopySupportedRecordTypes", "10.6")
-	registerFunc(&_oDNodeCopyUnreachableSubnodeNames, &_oDNodeCopyUnreachableSubnodeNamesErr, frameworkHandle, "ODNodeCopyUnreachableSubnodeNames", "10.6")
-	registerFunc(&_oDNodeCreateCopy, &_oDNodeCreateCopyErr, frameworkHandle, "ODNodeCreateCopy", "10.6")
-	registerFunc(&_oDNodeCreateRecord, &_oDNodeCreateRecordErr, frameworkHandle, "ODNodeCreateRecord", "10.6")
-	registerFunc(&_oDNodeCreateWithName, &_oDNodeCreateWithNameErr, frameworkHandle, "ODNodeCreateWithName", "10.6")
-	registerFunc(&_oDNodeCreateWithNodeType, &_oDNodeCreateWithNodeTypeErr, frameworkHandle, "ODNodeCreateWithNodeType", "10.6")
-	registerFunc(&_oDNodeCustomCall, &_oDNodeCustomCallErr, frameworkHandle, "ODNodeCustomCall", "10.6")
+	registerSymbol(&_oDNodeCopySubnodeNamesSymbol, &_oDNodeCopySubnodeNamesErr, frameworkHandle, "ODNodeCopySubnodeNames", "10.6")
+	registerSymbol(&_oDNodeCopySupportedAttributesSymbol, &_oDNodeCopySupportedAttributesErr, frameworkHandle, "ODNodeCopySupportedAttributes", "10.6")
+	registerSymbol(&_oDNodeCopySupportedPoliciesSymbol, &_oDNodeCopySupportedPoliciesErr, frameworkHandle, "ODNodeCopySupportedPolicies", "10.9")
+	registerSymbol(&_oDNodeCopySupportedRecordTypesSymbol, &_oDNodeCopySupportedRecordTypesErr, frameworkHandle, "ODNodeCopySupportedRecordTypes", "10.6")
+	registerSymbol(&_oDNodeCopyUnreachableSubnodeNamesSymbol, &_oDNodeCopyUnreachableSubnodeNamesErr, frameworkHandle, "ODNodeCopyUnreachableSubnodeNames", "10.6")
+	registerSymbol(&_oDNodeCreateCopySymbol, &_oDNodeCreateCopyErr, frameworkHandle, "ODNodeCreateCopy", "10.6")
+	registerSymbol(&_oDNodeCreateRecordSymbol, &_oDNodeCreateRecordErr, frameworkHandle, "ODNodeCreateRecord", "10.6")
+	registerSymbol(&_oDNodeCreateWithNameSymbol, &_oDNodeCreateWithNameErr, frameworkHandle, "ODNodeCreateWithName", "10.6")
+	registerSymbol(&_oDNodeCreateWithNodeTypeSymbol, &_oDNodeCreateWithNodeTypeErr, frameworkHandle, "ODNodeCreateWithNodeType", "10.6")
+	registerSymbol(&_oDNodeCustomCallSymbol, &_oDNodeCustomCallErr, frameworkHandle, "ODNodeCustomCall", "10.6")
 	registerFunc(&_oDNodeCustomFunction, &_oDNodeCustomFunctionErr, frameworkHandle, "ODNodeCustomFunction", "10.9")
-	registerFunc(&_oDNodeGetName, &_oDNodeGetNameErr, frameworkHandle, "ODNodeGetName", "10.6")
-	registerFunc(&_oDNodeGetTypeID, &_oDNodeGetTypeIDErr, frameworkHandle, "ODNodeGetTypeID", "10.6")
-	registerFunc(&_oDNodePasswordContentCheck, &_oDNodePasswordContentCheckErr, frameworkHandle, "ODNodePasswordContentCheck", "10.10")
+	registerSymbol(&_oDNodeGetNameSymbol, &_oDNodeGetNameErr, frameworkHandle, "ODNodeGetName", "10.6")
+	registerSymbol(&_oDNodeGetTypeIDSymbol, &_oDNodeGetTypeIDErr, frameworkHandle, "ODNodeGetTypeID", "10.6")
+	registerSymbol(&_oDNodePasswordContentCheckSymbol, &_oDNodePasswordContentCheckErr, frameworkHandle, "ODNodePasswordContentCheck", "10.10")
 	registerFunc(&_oDNodeRemoveAccountPolicy, &_oDNodeRemoveAccountPolicyErr, frameworkHandle, "ODNodeRemoveAccountPolicy", "10.10")
 	registerFunc(&_oDNodeRemovePolicy, &_oDNodeRemovePolicyErr, frameworkHandle, "ODNodeRemovePolicy", "10.9")
-	registerFunc(&_oDNodeSetAccountPolicies, &_oDNodeSetAccountPoliciesErr, frameworkHandle, "ODNodeSetAccountPolicies", "10.10")
-	registerFunc(&_oDNodeSetCredentials, &_oDNodeSetCredentialsErr, frameworkHandle, "ODNodeSetCredentials", "10.6")
+	registerSymbol(&_oDNodeSetAccountPoliciesSymbol, &_oDNodeSetAccountPoliciesErr, frameworkHandle, "ODNodeSetAccountPolicies", "10.10")
+	registerSymbol(&_oDNodeSetCredentialsSymbol, &_oDNodeSetCredentialsErr, frameworkHandle, "ODNodeSetCredentials", "10.6")
 	registerFunc(&_oDNodeSetCredentialsExtended, &_oDNodeSetCredentialsExtendedErr, frameworkHandle, "ODNodeSetCredentialsExtended", "10.6")
-	registerFunc(&_oDNodeSetCredentialsUsingKerberosCache, &_oDNodeSetCredentialsUsingKerberosCacheErr, frameworkHandle, "ODNodeSetCredentialsUsingKerberosCache", "10.6")
-	registerFunc(&_oDNodeSetPolicies, &_oDNodeSetPoliciesErr, frameworkHandle, "ODNodeSetPolicies", "10.9")
+	registerSymbol(&_oDNodeSetCredentialsUsingKerberosCacheSymbol, &_oDNodeSetCredentialsUsingKerberosCacheErr, frameworkHandle, "ODNodeSetCredentialsUsingKerberosCache", "10.6")
+	registerSymbol(&_oDNodeSetPoliciesSymbol, &_oDNodeSetPoliciesErr, frameworkHandle, "ODNodeSetPolicies", "10.9")
 	registerFunc(&_oDNodeSetPolicy, &_oDNodeSetPolicyErr, frameworkHandle, "ODNodeSetPolicy", "10.9")
-	registerFunc(&_oDQueryCopyResults, &_oDQueryCopyResultsErr, frameworkHandle, "ODQueryCopyResults", "10.6")
+	registerSymbol(&_oDQueryCopyResultsSymbol, &_oDQueryCopyResultsErr, frameworkHandle, "ODQueryCopyResults", "10.6")
 	registerFunc(&_oDQueryCreateWithNode, &_oDQueryCreateWithNodeErr, frameworkHandle, "ODQueryCreateWithNode", "10.6")
 	registerFunc(&_oDQueryCreateWithNodeType, &_oDQueryCreateWithNodeTypeErr, frameworkHandle, "ODQueryCreateWithNodeType", "10.6")
-	registerFunc(&_oDQueryGetTypeID, &_oDQueryGetTypeIDErr, frameworkHandle, "ODQueryGetTypeID", "10.6")
-	registerFunc(&_oDQueryScheduleWithRunLoop, &_oDQueryScheduleWithRunLoopErr, frameworkHandle, "ODQueryScheduleWithRunLoop", "10.6")
+	registerSymbol(&_oDQueryGetTypeIDSymbol, &_oDQueryGetTypeIDErr, frameworkHandle, "ODQueryGetTypeID", "10.6")
+	registerSymbol(&_oDQueryScheduleWithRunLoopSymbol, &_oDQueryScheduleWithRunLoopErr, frameworkHandle, "ODQueryScheduleWithRunLoop", "10.6")
 	registerFunc(&_oDQuerySetCallback, &_oDQuerySetCallbackErr, frameworkHandle, "ODQuerySetCallback", "10.6")
 	registerFunc(&_oDQuerySetDispatchQueue, &_oDQuerySetDispatchQueueErr, frameworkHandle, "ODQuerySetDispatchQueue", "10.6")
-	registerFunc(&_oDQuerySynchronize, &_oDQuerySynchronizeErr, frameworkHandle, "ODQuerySynchronize", "10.6")
-	registerFunc(&_oDQueryUnscheduleFromRunLoop, &_oDQueryUnscheduleFromRunLoopErr, frameworkHandle, "ODQueryUnscheduleFromRunLoop", "10.6")
+	registerSymbol(&_oDQuerySynchronizeSymbol, &_oDQuerySynchronizeErr, frameworkHandle, "ODQuerySynchronize", "10.6")
+	registerSymbol(&_oDQueryUnscheduleFromRunLoopSymbol, &_oDQueryUnscheduleFromRunLoopErr, frameworkHandle, "ODQueryUnscheduleFromRunLoop", "10.6")
 	registerFunc(&_oDRecordAddAccountPolicy, &_oDRecordAddAccountPolicyErr, frameworkHandle, "ODRecordAddAccountPolicy", "10.10")
-	registerFunc(&_oDRecordAddMember, &_oDRecordAddMemberErr, frameworkHandle, "ODRecordAddMember", "10.6")
+	registerSymbol(&_oDRecordAddMemberSymbol, &_oDRecordAddMemberErr, frameworkHandle, "ODRecordAddMember", "10.6")
 	registerFunc(&_oDRecordAddValue, &_oDRecordAddValueErr, frameworkHandle, "ODRecordAddValue", "10.6")
-	registerFunc(&_oDRecordAuthenticationAllowed, &_oDRecordAuthenticationAllowedErr, frameworkHandle, "ODRecordAuthenticationAllowed", "10.10")
-	registerFunc(&_oDRecordChangePassword, &_oDRecordChangePasswordErr, frameworkHandle, "ODRecordChangePassword", "10.6")
-	registerFunc(&_oDRecordContainsMember, &_oDRecordContainsMemberErr, frameworkHandle, "ODRecordContainsMember", "10.6")
-	registerFunc(&_oDRecordCopyAccountPolicies, &_oDRecordCopyAccountPoliciesErr, frameworkHandle, "ODRecordCopyAccountPolicies", "10.10")
-	registerFunc(&_oDRecordCopyDetails, &_oDRecordCopyDetailsErr, frameworkHandle, "ODRecordCopyDetails", "10.6")
-	registerFunc(&_oDRecordCopyEffectivePolicies, &_oDRecordCopyEffectivePoliciesErr, frameworkHandle, "ODRecordCopyEffectivePolicies", "10.9")
-	registerFunc(&_oDRecordCopyPasswordPolicy, &_oDRecordCopyPasswordPolicyErr, frameworkHandle, "ODRecordCopyPasswordPolicy", "10.6")
-	registerFunc(&_oDRecordCopyPolicies, &_oDRecordCopyPoliciesErr, frameworkHandle, "ODRecordCopyPolicies", "10.9")
-	registerFunc(&_oDRecordCopySupportedPolicies, &_oDRecordCopySupportedPoliciesErr, frameworkHandle, "ODRecordCopySupportedPolicies", "10.9")
-	registerFunc(&_oDRecordCopyValues, &_oDRecordCopyValuesErr, frameworkHandle, "ODRecordCopyValues", "10.6")
-	registerFunc(&_oDRecordDelete, &_oDRecordDeleteErr, frameworkHandle, "ODRecordDelete", "10.6")
-	registerFunc(&_oDRecordGetRecordName, &_oDRecordGetRecordNameErr, frameworkHandle, "ODRecordGetRecordName", "10.6")
-	registerFunc(&_oDRecordGetRecordType, &_oDRecordGetRecordTypeErr, frameworkHandle, "ODRecordGetRecordType", "10.6")
-	registerFunc(&_oDRecordGetTypeID, &_oDRecordGetTypeIDErr, frameworkHandle, "ODRecordGetTypeID", "10.6")
-	registerFunc(&_oDRecordPasswordChangeAllowed, &_oDRecordPasswordChangeAllowedErr, frameworkHandle, "ODRecordPasswordChangeAllowed", "10.10")
+	registerSymbol(&_oDRecordAuthenticationAllowedSymbol, &_oDRecordAuthenticationAllowedErr, frameworkHandle, "ODRecordAuthenticationAllowed", "10.10")
+	registerSymbol(&_oDRecordChangePasswordSymbol, &_oDRecordChangePasswordErr, frameworkHandle, "ODRecordChangePassword", "10.6")
+	registerSymbol(&_oDRecordContainsMemberSymbol, &_oDRecordContainsMemberErr, frameworkHandle, "ODRecordContainsMember", "10.6")
+	registerSymbol(&_oDRecordCopyAccountPoliciesSymbol, &_oDRecordCopyAccountPoliciesErr, frameworkHandle, "ODRecordCopyAccountPolicies", "10.10")
+	registerSymbol(&_oDRecordCopyDetailsSymbol, &_oDRecordCopyDetailsErr, frameworkHandle, "ODRecordCopyDetails", "10.6")
+	registerSymbol(&_oDRecordCopyEffectivePoliciesSymbol, &_oDRecordCopyEffectivePoliciesErr, frameworkHandle, "ODRecordCopyEffectivePolicies", "10.9")
+	registerSymbol(&_oDRecordCopyPasswordPolicySymbol, &_oDRecordCopyPasswordPolicyErr, frameworkHandle, "ODRecordCopyPasswordPolicy", "10.6")
+	registerSymbol(&_oDRecordCopyPoliciesSymbol, &_oDRecordCopyPoliciesErr, frameworkHandle, "ODRecordCopyPolicies", "10.9")
+	registerSymbol(&_oDRecordCopySupportedPoliciesSymbol, &_oDRecordCopySupportedPoliciesErr, frameworkHandle, "ODRecordCopySupportedPolicies", "10.9")
+	registerSymbol(&_oDRecordCopyValuesSymbol, &_oDRecordCopyValuesErr, frameworkHandle, "ODRecordCopyValues", "10.6")
+	registerSymbol(&_oDRecordDeleteSymbol, &_oDRecordDeleteErr, frameworkHandle, "ODRecordDelete", "10.6")
+	registerSymbol(&_oDRecordGetRecordNameSymbol, &_oDRecordGetRecordNameErr, frameworkHandle, "ODRecordGetRecordName", "10.6")
+	registerSymbol(&_oDRecordGetRecordTypeSymbol, &_oDRecordGetRecordTypeErr, frameworkHandle, "ODRecordGetRecordType", "10.6")
+	registerSymbol(&_oDRecordGetTypeIDSymbol, &_oDRecordGetTypeIDErr, frameworkHandle, "ODRecordGetTypeID", "10.6")
+	registerSymbol(&_oDRecordPasswordChangeAllowedSymbol, &_oDRecordPasswordChangeAllowedErr, frameworkHandle, "ODRecordPasswordChangeAllowed", "10.10")
 	registerFunc(&_oDRecordRemoveAccountPolicy, &_oDRecordRemoveAccountPolicyErr, frameworkHandle, "ODRecordRemoveAccountPolicy", "10.10")
-	registerFunc(&_oDRecordRemoveMember, &_oDRecordRemoveMemberErr, frameworkHandle, "ODRecordRemoveMember", "10.6")
+	registerSymbol(&_oDRecordRemoveMemberSymbol, &_oDRecordRemoveMemberErr, frameworkHandle, "ODRecordRemoveMember", "10.6")
 	registerFunc(&_oDRecordRemovePolicy, &_oDRecordRemovePolicyErr, frameworkHandle, "ODRecordRemovePolicy", "10.9")
 	registerFunc(&_oDRecordRemoveValue, &_oDRecordRemoveValueErr, frameworkHandle, "ODRecordRemoveValue", "10.6")
-	registerFunc(&_oDRecordSecondsUntilAuthenticationsExpire, &_oDRecordSecondsUntilAuthenticationsExpireErr, frameworkHandle, "ODRecordSecondsUntilAuthenticationsExpire", "10.10")
-	registerFunc(&_oDRecordSecondsUntilPasswordExpires, &_oDRecordSecondsUntilPasswordExpiresErr, frameworkHandle, "ODRecordSecondsUntilPasswordExpires", "10.10")
-	registerFunc(&_oDRecordSetAccountPolicies, &_oDRecordSetAccountPoliciesErr, frameworkHandle, "ODRecordSetAccountPolicies", "10.10")
-	registerFunc(&_oDRecordSetNodeCredentials, &_oDRecordSetNodeCredentialsErr, frameworkHandle, "ODRecordSetNodeCredentials", "10.6")
+	registerSymbol(&_oDRecordSecondsUntilAuthenticationsExpireSymbol, &_oDRecordSecondsUntilAuthenticationsExpireErr, frameworkHandle, "ODRecordSecondsUntilAuthenticationsExpire", "10.10")
+	registerSymbol(&_oDRecordSecondsUntilPasswordExpiresSymbol, &_oDRecordSecondsUntilPasswordExpiresErr, frameworkHandle, "ODRecordSecondsUntilPasswordExpires", "10.10")
+	registerSymbol(&_oDRecordSetAccountPoliciesSymbol, &_oDRecordSetAccountPoliciesErr, frameworkHandle, "ODRecordSetAccountPolicies", "10.10")
+	registerSymbol(&_oDRecordSetNodeCredentialsSymbol, &_oDRecordSetNodeCredentialsErr, frameworkHandle, "ODRecordSetNodeCredentials", "10.6")
 	registerFunc(&_oDRecordSetNodeCredentialsExtended, &_oDRecordSetNodeCredentialsExtendedErr, frameworkHandle, "ODRecordSetNodeCredentialsExtended", "10.6")
-	registerFunc(&_oDRecordSetNodeCredentialsUsingKerberosCache, &_oDRecordSetNodeCredentialsUsingKerberosCacheErr, frameworkHandle, "ODRecordSetNodeCredentialsUsingKerberosCache", "10.6")
-	registerFunc(&_oDRecordSetPolicies, &_oDRecordSetPoliciesErr, frameworkHandle, "ODRecordSetPolicies", "10.9")
+	registerSymbol(&_oDRecordSetNodeCredentialsUsingKerberosCacheSymbol, &_oDRecordSetNodeCredentialsUsingKerberosCacheErr, frameworkHandle, "ODRecordSetNodeCredentialsUsingKerberosCache", "10.6")
+	registerSymbol(&_oDRecordSetPoliciesSymbol, &_oDRecordSetPoliciesErr, frameworkHandle, "ODRecordSetPolicies", "10.9")
 	registerFunc(&_oDRecordSetPolicy, &_oDRecordSetPolicyErr, frameworkHandle, "ODRecordSetPolicy", "10.9")
 	registerFunc(&_oDRecordSetValue, &_oDRecordSetValueErr, frameworkHandle, "ODRecordSetValue", "10.6")
-	registerFunc(&_oDRecordSynchronize, &_oDRecordSynchronizeErr, frameworkHandle, "ODRecordSynchronize", "10.6")
-	registerFunc(&_oDRecordVerifyPassword, &_oDRecordVerifyPasswordErr, frameworkHandle, "ODRecordVerifyPassword", "10.6")
+	registerSymbol(&_oDRecordSynchronizeSymbol, &_oDRecordSynchronizeErr, frameworkHandle, "ODRecordSynchronize", "10.6")
+	registerSymbol(&_oDRecordVerifyPasswordSymbol, &_oDRecordVerifyPasswordErr, frameworkHandle, "ODRecordVerifyPassword", "10.6")
 	registerFunc(&_oDRecordVerifyPasswordExtended, &_oDRecordVerifyPasswordExtendedErr, frameworkHandle, "ODRecordVerifyPasswordExtended", "10.6")
-	registerFunc(&_oDRecordWillAuthenticationsExpire, &_oDRecordWillAuthenticationsExpireErr, frameworkHandle, "ODRecordWillAuthenticationsExpire", "10.10")
-	registerFunc(&_oDRecordWillPasswordExpire, &_oDRecordWillPasswordExpireErr, frameworkHandle, "ODRecordWillPasswordExpire", "10.10")
-	registerFunc(&_oDSessionCopyNodeNames, &_oDSessionCopyNodeNamesErr, frameworkHandle, "ODSessionCopyNodeNames", "10.6")
-	registerFunc(&_oDSessionCreate, &_oDSessionCreateErr, frameworkHandle, "ODSessionCreate", "10.6")
-	registerFunc(&_oDSessionGetTypeID, &_oDSessionGetTypeIDErr, frameworkHandle, "ODSessionGetTypeID", "10.6")
+	registerSymbol(&_oDRecordWillAuthenticationsExpireSymbol, &_oDRecordWillAuthenticationsExpireErr, frameworkHandle, "ODRecordWillAuthenticationsExpire", "10.10")
+	registerSymbol(&_oDRecordWillPasswordExpireSymbol, &_oDRecordWillPasswordExpireErr, frameworkHandle, "ODRecordWillPasswordExpire", "10.10")
+	registerSymbol(&_oDSessionCopyNodeNamesSymbol, &_oDSessionCopyNodeNamesErr, frameworkHandle, "ODSessionCopyNodeNames", "10.6")
+	registerSymbol(&_oDSessionCreateSymbol, &_oDSessionCreateErr, frameworkHandle, "ODSessionCreate", "10.6")
+	registerSymbol(&_oDSessionGetTypeIDSymbol, &_oDSessionGetTypeIDErr, frameworkHandle, "ODSessionGetTypeID", "10.6")
 }

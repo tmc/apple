@@ -86,8 +86,12 @@ func NewMPSCNNFullyConnectedNode() MPSCNNFullyConnectedNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNFullyConnectedNode instead.
-var NewCNNFullyConnectedNode = NewMPSCNNFullyConnectedNode
+// Deprecated: Use [NewMPSCNNFullyConnectedNode] instead.
+//
+//go:fix inline
+func NewCNNFullyConnectedNode() MPSCNNFullyConnectedNode {
+	return NewMPSCNNFullyConnectedNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNFullyConnectedNode/init(source:weights:)
 func NewMPSCNNFullyConnectedNodeWithSourceWeights(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource) MPSCNNFullyConnectedNode {
@@ -96,5 +100,9 @@ func NewMPSCNNFullyConnectedNodeWithSourceWeights(sourceNode IMPSNNImageNode, we
 	return MPSCNNFullyConnectedNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNFullyConnectedNodeWithSourceWeights instead.
-var NewCNNFullyConnectedNodeWithSourceWeights = NewMPSCNNFullyConnectedNodeWithSourceWeights
+// Deprecated: Use [NewMPSCNNFullyConnectedNodeWithSourceWeights] instead.
+//
+//go:fix inline
+func NewCNNFullyConnectedNodeWithSourceWeights(sourceNode IMPSNNImageNode, weights MPSCNNConvolutionDataSource) MPSCNNFullyConnectedNode {
+	return NewMPSCNNFullyConnectedNodeWithSourceWeights(sourceNode, weights)
+}

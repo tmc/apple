@@ -128,8 +128,12 @@ func NewMPSCNNBatchNormalizationState() MPSCNNBatchNormalizationState {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationState instead.
-var NewCNNBatchNormalizationState = NewMPSCNNBatchNormalizationState
+// Deprecated: Use [NewMPSCNNBatchNormalizationState] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationState() MPSCNNBatchNormalizationState {
+	return NewMPSCNNBatchNormalizationState()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSCNNBatchNormalizationStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNBatchNormalizationState {
@@ -138,8 +142,12 @@ func NewMPSCNNBatchNormalizationStateWithDeviceBufferSize(device metal.MTLDevice
 	return MPSCNNBatchNormalizationStateFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStateWithDeviceBufferSize instead.
-var NewCNNBatchNormalizationStateWithDeviceBufferSize = NewMPSCNNBatchNormalizationStateWithDeviceBufferSize
+// Deprecated: Use [NewMPSCNNBatchNormalizationStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNBatchNormalizationState {
+	return NewMPSCNNBatchNormalizationStateWithDeviceBufferSize(device, bufferSize)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSCNNBatchNormalizationStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNBatchNormalizationState {
@@ -148,8 +156,12 @@ func NewMPSCNNBatchNormalizationStateWithDeviceResourceList(device metal.MTLDevi
 	return MPSCNNBatchNormalizationStateFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStateWithDeviceResourceList instead.
-var NewCNNBatchNormalizationStateWithDeviceResourceList = NewMPSCNNBatchNormalizationStateWithDeviceResourceList
+// Deprecated: Use [NewMPSCNNBatchNormalizationStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNBatchNormalizationState {
+	return NewMPSCNNBatchNormalizationStateWithDeviceResourceList(device, resourceList)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSCNNBatchNormalizationStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNBatchNormalizationState {
@@ -158,8 +170,12 @@ func NewMPSCNNBatchNormalizationStateWithDeviceTextureDescriptor(device metal.MT
 	return MPSCNNBatchNormalizationStateFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStateWithDeviceTextureDescriptor instead.
-var NewCNNBatchNormalizationStateWithDeviceTextureDescriptor = NewMPSCNNBatchNormalizationStateWithDeviceTextureDescriptor
+// Deprecated: Use [NewMPSCNNBatchNormalizationStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNBatchNormalizationState {
+	return NewMPSCNNBatchNormalizationStateWithDeviceTextureDescriptor(device, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSCNNBatchNormalizationStateWithResource(resource metal.MTLResource) MPSCNNBatchNormalizationState {
@@ -168,8 +184,12 @@ func NewMPSCNNBatchNormalizationStateWithResource(resource metal.MTLResource) MP
 	return MPSCNNBatchNormalizationStateFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStateWithResource instead.
-var NewCNNBatchNormalizationStateWithResource = NewMPSCNNBatchNormalizationStateWithResource
+// Deprecated: Use [NewMPSCNNBatchNormalizationStateWithResource] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStateWithResource(resource metal.MTLResource) MPSCNNBatchNormalizationState {
+	return NewMPSCNNBatchNormalizationStateWithResource(resource)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSCNNBatchNormalizationStateWithResources(resources []objectivec.IObject) MPSCNNBatchNormalizationState {
@@ -178,8 +198,12 @@ func NewMPSCNNBatchNormalizationStateWithResources(resources []objectivec.IObjec
 	return MPSCNNBatchNormalizationStateFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNBatchNormalizationStateWithResources instead.
-var NewCNNBatchNormalizationStateWithResources = NewMPSCNNBatchNormalizationStateWithResources
+// Deprecated: Use [NewMPSCNNBatchNormalizationStateWithResources] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStateWithResources(resources []objectivec.IObject) MPSCNNBatchNormalizationState {
+	return NewMPSCNNBatchNormalizationStateWithResources(resources)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationState/beta()
 func (c MPSCNNBatchNormalizationState) Beta() metal.MTLBuffer {

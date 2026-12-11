@@ -149,8 +149,12 @@ func NewMPSNNOptimizerStochasticGradientDescent() MPSNNOptimizerStochasticGradie
 	return rv
 }
 
-// Deprecated: use NewMPSNNOptimizerStochasticGradientDescent instead.
-var NewOptimizerStochasticGradientDescent = NewMPSNNOptimizerStochasticGradientDescent
+// Deprecated: Use [NewMPSNNOptimizerStochasticGradientDescent] instead.
+//
+//go:fix inline
+func NewOptimizerStochasticGradientDescent() MPSNNOptimizerStochasticGradientDescent {
+	return NewMPSNNOptimizerStochasticGradientDescent()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNOptimizerStochasticGradientDescentWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizerStochasticGradientDescent {
@@ -159,8 +163,12 @@ func NewMPSNNOptimizerStochasticGradientDescentWithCoder(aDecoder foundation.INS
 	return MPSNNOptimizerStochasticGradientDescentFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerStochasticGradientDescentWithCoder instead.
-var NewOptimizerStochasticGradientDescentWithCoder = NewMPSNNOptimizerStochasticGradientDescentWithCoder
+// Deprecated: Use [NewMPSNNOptimizerStochasticGradientDescentWithCoder] instead.
+//
+//go:fix inline
+func NewOptimizerStochasticGradientDescentWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizerStochasticGradientDescent {
+	return NewMPSNNOptimizerStochasticGradientDescentWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
 func NewMPSNNOptimizerStochasticGradientDescentWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizerStochasticGradientDescent {
@@ -169,8 +177,12 @@ func NewMPSNNOptimizerStochasticGradientDescentWithCoderDevice(aDecoder foundati
 	return MPSNNOptimizerStochasticGradientDescentFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerStochasticGradientDescentWithCoderDevice instead.
-var NewOptimizerStochasticGradientDescentWithCoderDevice = NewMPSNNOptimizerStochasticGradientDescentWithCoderDevice
+// Deprecated: Use [NewMPSNNOptimizerStochasticGradientDescentWithCoderDevice] instead.
+//
+//go:fix inline
+func NewOptimizerStochasticGradientDescentWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizerStochasticGradientDescent {
+	return NewMPSNNOptimizerStochasticGradientDescentWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -193,8 +205,12 @@ func NewMPSNNOptimizerStochasticGradientDescentWithDevice(device metal.MTLDevice
 	return MPSNNOptimizerStochasticGradientDescentFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerStochasticGradientDescentWithDevice instead.
-var NewOptimizerStochasticGradientDescentWithDevice = NewMPSNNOptimizerStochasticGradientDescentWithDevice
+// Deprecated: Use [NewMPSNNOptimizerStochasticGradientDescentWithDevice] instead.
+//
+//go:fix inline
+func NewOptimizerStochasticGradientDescentWithDevice(device metal.MTLDevice) MPSNNOptimizerStochasticGradientDescent {
+	return NewMPSNNOptimizerStochasticGradientDescentWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/init(device:learningRate:)
 func NewMPSNNOptimizerStochasticGradientDescentWithDeviceLearningRate(device metal.MTLDevice, learningRate float32) MPSNNOptimizerStochasticGradientDescent {
@@ -203,8 +219,12 @@ func NewMPSNNOptimizerStochasticGradientDescentWithDeviceLearningRate(device met
 	return MPSNNOptimizerStochasticGradientDescentFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerStochasticGradientDescentWithDeviceLearningRate instead.
-var NewOptimizerStochasticGradientDescentWithDeviceLearningRate = NewMPSNNOptimizerStochasticGradientDescentWithDeviceLearningRate
+// Deprecated: Use [NewMPSNNOptimizerStochasticGradientDescentWithDeviceLearningRate] instead.
+//
+//go:fix inline
+func NewOptimizerStochasticGradientDescentWithDeviceLearningRate(device metal.MTLDevice, learningRate float32) MPSNNOptimizerStochasticGradientDescent {
+	return NewMPSNNOptimizerStochasticGradientDescentWithDeviceLearningRate(device, learningRate)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/init(device:momentumScale:useNesterovMomentum:optimizerDescriptor:)
 func NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNesterovMomentumOptimizerDescriptor(device metal.MTLDevice, momentumScale float32, useNesterovMomentum bool, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerStochasticGradientDescent {
@@ -213,8 +233,12 @@ func NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNestero
 	return MPSNNOptimizerStochasticGradientDescentFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNesterovMomentumOptimizerDescriptor instead.
-var NewOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNesterovMomentumOptimizerDescriptor = NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNesterovMomentumOptimizerDescriptor
+// Deprecated: Use [NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNesterovMomentumOptimizerDescriptor] instead.
+//
+//go:fix inline
+func NewOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNesterovMomentumOptimizerDescriptor(device metal.MTLDevice, momentumScale float32, useNesterovMomentum bool, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerStochasticGradientDescent {
+	return NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNesterovMomentumOptimizerDescriptor(device, momentumScale, useNesterovMomentum, optimizerDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/init(device:momentumScale:useNestrovMomentum:optimizerDescriptor:)
 func NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNestrovMomentumOptimizerDescriptor(device metal.MTLDevice, momentumScale float32, useNestrovMomentum bool, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerStochasticGradientDescent {
@@ -223,8 +247,12 @@ func NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNestrov
 	return MPSNNOptimizerStochasticGradientDescentFromID(rv)
 }
 
-// Deprecated: use NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNestrovMomentumOptimizerDescriptor instead.
-var NewOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNestrovMomentumOptimizerDescriptor = NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNestrovMomentumOptimizerDescriptor
+// Deprecated: Use [NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNestrovMomentumOptimizerDescriptor] instead.
+//
+//go:fix inline
+func NewOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNestrovMomentumOptimizerDescriptor(device metal.MTLDevice, momentumScale float32, useNestrovMomentum bool, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerStochasticGradientDescent {
+	return NewMPSNNOptimizerStochasticGradientDescentWithDeviceMomentumScaleUseNestrovMomentumOptimizerDescriptor(device, momentumScale, useNestrovMomentum, optimizerDescriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/init(device:learningRate:)
 func (o MPSNNOptimizerStochasticGradientDescent) InitWithDeviceLearningRate(device metal.MTLDevice, learningRate float32) MPSNNOptimizerStochasticGradientDescent {

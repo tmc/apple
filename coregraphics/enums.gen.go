@@ -623,6 +623,19 @@ func (e CGError) String() string {
 	}
 }
 
+// Error implements the error interface for [CGError].
+func (e CGError) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KCGErrorSuccess], or e as a Go error otherwise.
+func (e CGError) Err() error {
+	if e == KCGErrorSuccess {
+		return nil
+	}
+	return e
+}
+
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventField
 type CGEventField uint32
 
@@ -2088,6 +2101,28 @@ func (e CGTextDrawingMode) String() string {
 		return "KCGTextStrokeClip"
 	default:
 		return fmt.Sprintf("CGTextDrawingMode(%d)", e)
+	}
+}
+
+// Deprecated: Deprecated.
+// See: https://developer.apple.com/documentation/CoreGraphics/CGTextEncoding
+type CGTextEncoding int32
+
+const (
+	// Deprecated.
+	KCGEncodingFontSpecific CGTextEncoding = 0
+	// Deprecated.
+	KCGEncodingMacRoman CGTextEncoding = 1
+)
+
+func (e CGTextEncoding) String() string {
+	switch e {
+	case KCGEncodingFontSpecific:
+		return "KCGEncodingFontSpecific"
+	case KCGEncodingMacRoman:
+		return "KCGEncodingMacRoman"
+	default:
+		return fmt.Sprintf("CGTextEncoding(%d)", e)
 	}
 }
 

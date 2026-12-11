@@ -104,8 +104,12 @@ func NewVNImageAestheticsScoresObservation() VNImageAestheticsScoresObservation 
 	return rv
 }
 
-// Deprecated: use NewVNImageAestheticsScoresObservation instead.
-var NewImageAestheticsScoresObservation = NewVNImageAestheticsScoresObservation
+// Deprecated: Use [NewVNImageAestheticsScoresObservation] instead.
+//
+//go:fix inline
+func NewImageAestheticsScoresObservation() VNImageAestheticsScoresObservation {
+	return NewVNImageAestheticsScoresObservation()
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNImageAestheticsScoresObservationWithCoder(coder foundation.INSCoder) VNImageAestheticsScoresObservation {
@@ -114,8 +118,12 @@ func NewVNImageAestheticsScoresObservationWithCoder(coder foundation.INSCoder) V
 	return VNImageAestheticsScoresObservationFromID(rv)
 }
 
-// Deprecated: use NewVNImageAestheticsScoresObservationWithCoder instead.
-var NewImageAestheticsScoresObservationWithCoder = NewVNImageAestheticsScoresObservationWithCoder
+// Deprecated: Use [NewVNImageAestheticsScoresObservationWithCoder] instead.
+//
+//go:fix inline
+func NewImageAestheticsScoresObservationWithCoder(coder foundation.INSCoder) VNImageAestheticsScoresObservation {
+	return NewVNImageAestheticsScoresObservationWithCoder(coder)
+}
 
 // A score which incorporates aesthetic score, failure score, and utility
 // labels.

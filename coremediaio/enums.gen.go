@@ -629,7 +629,7 @@ const (
 	KCMIODevicePropertyLatency                              KCMIODeviceProperty = 'l'<<24 | 't'<<16 | 'n'<<8 | 'c' // 'ltnc'
 	KCMIODevicePropertyLinkedAndSyncedCoreAudioDeviceUID    KCMIODeviceProperty = 'p'<<24 | 'l'<<16 | 's'<<8 | 'd' // 'plsd'
 	KCMIODevicePropertyLinkedCoreAudioDeviceUID             KCMIODeviceProperty = 'p'<<24 | 'l'<<16 | 'u'<<8 | 'd' // 'plud'
-	KCMIODevicePropertyLocationValue                        KCMIODeviceProperty = 'd'<<24 | 'l'<<16 | 'o'<<8 | 'c' // 'dloc'
+	KCMIODevicePropertyLocation                             KCMIODeviceProperty = 'd'<<24 | 'l'<<16 | 'o'<<8 | 'c' // 'dloc'
 	KCMIODevicePropertyModelUID                             KCMIODeviceProperty = 'm'<<24 | 'u'<<16 | 'i'<<8 | 'd' // 'muid'
 	KCMIODevicePropertyPlugIn                               KCMIODeviceProperty = 'p'<<24 | 'l'<<16 | 'u'<<8 | 'g' // 'plug'
 	KCMIODevicePropertySMPTETimeCallback                    KCMIODeviceProperty = 'p'<<24 | 'm'<<16 | 's'<<8 | 'c' // 'pmsc'
@@ -686,8 +686,8 @@ func (e KCMIODeviceProperty) String() string {
 		return "KCMIODevicePropertyLinkedAndSyncedCoreAudioDeviceUID"
 	case KCMIODevicePropertyLinkedCoreAudioDeviceUID:
 		return "KCMIODevicePropertyLinkedCoreAudioDeviceUID"
-	case KCMIODevicePropertyLocationValue:
-		return "KCMIODevicePropertyLocationValue"
+	case KCMIODevicePropertyLocation:
+		return "KCMIODevicePropertyLocation"
 	case KCMIODevicePropertyModelUID:
 		return "KCMIODevicePropertyModelUID"
 	case KCMIODevicePropertyPlugIn:
@@ -709,17 +709,17 @@ func (e KCMIODeviceProperty) String() string {
 	}
 }
 
-type KCMIODevicePropertyLocation uint32
+type KCMIODevicePropertyLocationConstants uint32
 
 const (
-	KCMIODevicePropertyLocationBuiltInDisplay         KCMIODevicePropertyLocation = 1
-	KCMIODevicePropertyLocationExternalDevice         KCMIODevicePropertyLocation = 3
-	KCMIODevicePropertyLocationExternalDisplay        KCMIODevicePropertyLocation = 2
-	KCMIODevicePropertyLocationExternalWirelessDevice KCMIODevicePropertyLocation = 4
-	KCMIODevicePropertyLocationUnknown                KCMIODevicePropertyLocation = 0
+	KCMIODevicePropertyLocationBuiltInDisplay         KCMIODevicePropertyLocationConstants = 1
+	KCMIODevicePropertyLocationExternalDevice         KCMIODevicePropertyLocationConstants = 3
+	KCMIODevicePropertyLocationExternalDisplay        KCMIODevicePropertyLocationConstants = 2
+	KCMIODevicePropertyLocationExternalWirelessDevice KCMIODevicePropertyLocationConstants = 4
+	KCMIODevicePropertyLocationUnknown                KCMIODevicePropertyLocationConstants = 0
 )
 
-func (e KCMIODevicePropertyLocation) String() string {
+func (e KCMIODevicePropertyLocationConstants) String() string {
 	switch e {
 	case KCMIODevicePropertyLocationBuiltInDisplay:
 		return "KCMIODevicePropertyLocationBuiltInDisplay"
@@ -732,7 +732,7 @@ func (e KCMIODevicePropertyLocation) String() string {
 	case KCMIODevicePropertyLocationUnknown:
 		return "KCMIODevicePropertyLocationUnknown"
 	default:
-		return fmt.Sprintf("KCMIODevicePropertyLocation(%d)", e)
+		return fmt.Sprintf("KCMIODevicePropertyLocationConstants(%d)", e)
 	}
 }
 
@@ -878,6 +878,19 @@ func (e KCMIOHardwareNoErrorConstants) String() string {
 	default:
 		return fmt.Sprintf("KCMIOHardwareNoErrorConstants(%d)", e)
 	}
+}
+
+// Error implements the error interface for [KCMIOHardwareNoErrorConstants].
+func (e KCMIOHardwareNoErrorConstants) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KCMIOHardwareNoError], or e as a Go error otherwise.
+func (e KCMIOHardwareNoErrorConstants) Err() error {
+	if e == KCMIOHardwareNoError {
+		return nil
+	}
+	return e
 }
 
 type KCMIOHardwareProperty uint32
@@ -1044,18 +1057,18 @@ func (e KCMIOObjectPropertySelectorWildcardConstants) String() string {
 	}
 }
 
-type KCMIOPlugInClassI uint32
+type KCMIOPlugInClass uint32
 
 const (
-	KCMIOPlugInClassID KCMIOPlugInClassI = 'a'<<24 | 'p'<<16 | 'l'<<8 | 'g' // 'aplg'
+	KCMIOPlugInClassID KCMIOPlugInClass = 'a'<<24 | 'p'<<16 | 'l'<<8 | 'g' // 'aplg'
 )
 
-func (e KCMIOPlugInClassI) String() string {
+func (e KCMIOPlugInClass) String() string {
 	switch e {
 	case KCMIOPlugInClassID:
 		return "KCMIOPlugInClassID"
 	default:
-		return fmt.Sprintf("KCMIOPlugInClassI(%d)", e)
+		return fmt.Sprintf("KCMIOPlugInClass(%d)", e)
 	}
 }
 

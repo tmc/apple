@@ -100,8 +100,12 @@ func NewMPSCNNUpsamplingNearestGradient() MPSCNNUpsamplingNearestGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearestGradient instead.
-var NewCNNUpsamplingNearestGradient = NewMPSCNNUpsamplingNearestGradient
+// Deprecated: Use [NewMPSCNNUpsamplingNearestGradient] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestGradient() MPSCNNUpsamplingNearestGradient {
+	return NewMPSCNNUpsamplingNearestGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNUpsamplingNearestGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingNearestGradient {
@@ -110,8 +114,12 @@ func NewMPSCNNUpsamplingNearestGradientWithCoder(aDecoder foundation.INSCoder) M
 	return MPSCNNUpsamplingNearestGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearestGradientWithCoder instead.
-var NewCNNUpsamplingNearestGradientWithCoder = NewMPSCNNUpsamplingNearestGradientWithCoder
+// Deprecated: Use [NewMPSCNNUpsamplingNearestGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingNearestGradient {
+	return NewMPSCNNUpsamplingNearestGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
 func NewMPSCNNUpsamplingNearestGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingNearestGradient {
@@ -120,8 +128,12 @@ func NewMPSCNNUpsamplingNearestGradientWithCoderDevice(aDecoder foundation.INSCo
 	return MPSCNNUpsamplingNearestGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearestGradientWithCoderDevice instead.
-var NewCNNUpsamplingNearestGradientWithCoderDevice = NewMPSCNNUpsamplingNearestGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNUpsamplingNearestGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingNearestGradient {
+	return NewMPSCNNUpsamplingNearestGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNUpsamplingNearestGradientWithDevice(device metal.MTLDevice) MPSCNNUpsamplingNearestGradient {
@@ -130,8 +142,12 @@ func NewMPSCNNUpsamplingNearestGradientWithDevice(device metal.MTLDevice) MPSCNN
 	return MPSCNNUpsamplingNearestGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearestGradientWithDevice instead.
-var NewCNNUpsamplingNearestGradientWithDevice = NewMPSCNNUpsamplingNearestGradientWithDevice
+// Deprecated: Use [NewMPSCNNUpsamplingNearestGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestGradientWithDevice(device metal.MTLDevice) MPSCNNUpsamplingNearestGradient {
+	return NewMPSCNNUpsamplingNearestGradientWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingNearestGradient/init(device:integerScaleFactorX:integerScaleFactorY:)
 func NewMPSCNNUpsamplingNearestGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingNearestGradient {
@@ -140,8 +156,12 @@ func NewMPSCNNUpsamplingNearestGradientWithDeviceIntegerScaleFactorXIntegerScale
 	return MPSCNNUpsamplingNearestGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNUpsamplingNearestGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY instead.
-var NewCNNUpsamplingNearestGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY = NewMPSCNNUpsamplingNearestGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY
+// Deprecated: Use [NewMPSCNNUpsamplingNearestGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingNearestGradient {
+	return NewMPSCNNUpsamplingNearestGradientWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device, integerScaleFactorX, integerScaleFactorY)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingNearestGradient/init(device:integerScaleFactorX:integerScaleFactorY:)
 func (c MPSCNNUpsamplingNearestGradient) InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingNearestGradient {

@@ -82,8 +82,12 @@ func NewMPSNNInitialGradient() MPSNNInitialGradient {
 	return rv
 }
 
-// Deprecated: use NewMPSNNInitialGradient instead.
-var NewInitialGradient = NewMPSNNInitialGradient
+// Deprecated: Use [NewMPSNNInitialGradient] instead.
+//
+//go:fix inline
+func NewInitialGradient() MPSNNInitialGradient {
+	return NewMPSNNInitialGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNInitialGradientWithCoder(aDecoder foundation.INSCoder) MPSNNInitialGradient {
@@ -92,8 +96,12 @@ func NewMPSNNInitialGradientWithCoder(aDecoder foundation.INSCoder) MPSNNInitial
 	return MPSNNInitialGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSNNInitialGradientWithCoder instead.
-var NewInitialGradientWithCoder = NewMPSNNInitialGradientWithCoder
+// Deprecated: Use [NewMPSNNInitialGradientWithCoder] instead.
+//
+//go:fix inline
+func NewInitialGradientWithCoder(aDecoder foundation.INSCoder) MPSNNInitialGradient {
+	return NewMPSNNInitialGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
 func NewMPSNNInitialGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNInitialGradient {
@@ -102,8 +110,12 @@ func NewMPSNNInitialGradientWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSNNInitialGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSNNInitialGradientWithCoderDevice instead.
-var NewInitialGradientWithCoderDevice = NewMPSNNInitialGradientWithCoderDevice
+// Deprecated: Use [NewMPSNNInitialGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewInitialGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNInitialGradient {
+	return NewMPSNNInitialGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNInitialGradient/init(device:)
 func NewMPSNNInitialGradientWithDevice(device metal.MTLDevice) MPSNNInitialGradient {
@@ -112,5 +124,9 @@ func NewMPSNNInitialGradientWithDevice(device metal.MTLDevice) MPSNNInitialGradi
 	return MPSNNInitialGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSNNInitialGradientWithDevice instead.
-var NewInitialGradientWithDevice = NewMPSNNInitialGradientWithDevice
+// Deprecated: Use [NewMPSNNInitialGradientWithDevice] instead.
+//
+//go:fix inline
+func NewInitialGradientWithDevice(device metal.MTLDevice) MPSNNInitialGradient {
+	return NewMPSNNInitialGradientWithDevice(device)
+}

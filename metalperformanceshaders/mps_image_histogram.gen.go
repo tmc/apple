@@ -69,8 +69,11 @@ func (mc MPSImageHistogramClass) Alloc() MPSImageHistogram {
 //
 // # Properties
 //
+//   - [MPSImageHistogram.ClipRectSource]: The source rectangle to use when reading data.
+//   - [MPSImageHistogram.SetClipRectSource]
 //   - [MPSImageHistogram.ZeroHistogram]: Determines whether to zero-initialize the histogram results.
 //   - [MPSImageHistogram.SetZeroHistogram]
+//   - [MPSImageHistogram.HistogramInfo]: A structure describing the histogram content.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogram
 //
@@ -100,8 +103,11 @@ func MPSImageHistogramFromID(id objc.ID) MPSImageHistogram {
 //
 // # Properties
 //
+//   - [IMPSImageHistogram.ClipRectSource]: The source rectangle to use when reading data.
+//   - [IMPSImageHistogram.SetClipRectSource]
 //   - [IMPSImageHistogram.ZeroHistogram]: Determines whether to zero-initialize the histogram results.
 //   - [IMPSImageHistogram.SetZeroHistogram]
+//   - [IMPSImageHistogram.HistogramInfo]: A structure describing the histogram content.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogram
 type IMPSImageHistogram interface {
@@ -118,9 +124,14 @@ type IMPSImageHistogram interface {
 
 	// Topic: Properties
 
+	// The source rectangle to use when reading data.
+	ClipRectSource() metal.MTLRegion
+	SetClipRectSource(value metal.MTLRegion)
 	// Determines whether to zero-initialize the histogram results.
 	ZeroHistogram() bool
 	SetZeroHistogram(value bool)
+	// A structure describing the histogram content.
+	HistogramInfo() MPSImageHistogramInfo
 }
 
 // Init initializes the instance.
@@ -142,8 +153,12 @@ func NewMPSImageHistogram() MPSImageHistogram {
 	return rv
 }
 
-// Deprecated: use NewMPSImageHistogram instead.
-var NewImageHistogram = NewMPSImageHistogram
+// Deprecated: Use [NewMPSImageHistogram] instead.
+//
+//go:fix inline
+func NewImageHistogram() MPSImageHistogram {
+	return NewMPSImageHistogram()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageHistogramWithCoder(aDecoder foundation.INSCoder) MPSImageHistogram {
@@ -152,8 +167,12 @@ func NewMPSImageHistogramWithCoder(aDecoder foundation.INSCoder) MPSImageHistogr
 	return MPSImageHistogramFromID(rv)
 }
 
-// Deprecated: use NewMPSImageHistogramWithCoder instead.
-var NewImageHistogramWithCoder = NewMPSImageHistogramWithCoder
+// Deprecated: Use [NewMPSImageHistogramWithCoder] instead.
+//
+//go:fix inline
+func NewImageHistogramWithCoder(aDecoder foundation.INSCoder) MPSImageHistogram {
+	return NewMPSImageHistogramWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogram/init(coder:device:)
 func NewMPSImageHistogramWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogram {
@@ -162,8 +181,12 @@ func NewMPSImageHistogramWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSImageHistogramFromID(rv)
 }
 
-// Deprecated: use NewMPSImageHistogramWithCoderDevice instead.
-var NewImageHistogramWithCoderDevice = NewMPSImageHistogramWithCoderDevice
+// Deprecated: Use [NewMPSImageHistogramWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageHistogramWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogram {
+	return NewMPSImageHistogramWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -186,8 +209,12 @@ func NewMPSImageHistogramWithDevice(device metal.MTLDevice) MPSImageHistogram {
 	return MPSImageHistogramFromID(rv)
 }
 
-// Deprecated: use NewMPSImageHistogramWithDevice instead.
-var NewImageHistogramWithDevice = NewMPSImageHistogramWithDevice
+// Deprecated: Use [NewMPSImageHistogramWithDevice] instead.
+//
+//go:fix inline
+func NewImageHistogramWithDevice(device metal.MTLDevice) MPSImageHistogram {
+	return NewMPSImageHistogramWithDevice(device)
+}
 
 // Initializes a histogram with specific information.
 //
@@ -206,8 +233,12 @@ func NewMPSImageHistogramWithDeviceHistogramInfo(device metal.MTLDevice, histogr
 	return MPSImageHistogramFromID(rv)
 }
 
-// Deprecated: use NewMPSImageHistogramWithDeviceHistogramInfo instead.
-var NewImageHistogramWithDeviceHistogramInfo = NewMPSImageHistogramWithDeviceHistogramInfo
+// Deprecated: Use [NewMPSImageHistogramWithDeviceHistogramInfo] instead.
+//
+//go:fix inline
+func NewImageHistogramWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogram {
+	return NewMPSImageHistogramWithDeviceHistogramInfo(device, histogramInfo)
+}
 
 // Initializes a histogram with specific information.
 //
@@ -276,6 +307,30 @@ func (i MPSImageHistogram) HistogramSizeForSourceFormat(sourceFormat metal.MTLPi
 	return rv
 }
 
+// The source rectangle to use when reading data.
+//
+// # Discussion
+//
+// This value indicates which part of the source image to read from. If the
+// value of `clipRectSource` does not lie completely within the source image,
+// then the intersection of the image bounds and the value of `clipRectSource`
+// will be used. The value of `clipRectSource` replaces the
+// [MPSUnaryImageKernel.Offset] value for this filter, which is ignored.
+//
+// The default value is [MPSRectNoClip], indicating that the entire source
+// texture is used.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogram/clipRectSource
+//
+// [MPSRectNoClip]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRectNoClip
+func (i MPSImageHistogram) ClipRectSource() metal.MTLRegion {
+	rv := objc.Send[metal.MTLRegion](i.ID, objc.Sel("clipRectSource"))
+	return metal.MTLRegion(rv)
+}
+func (i MPSImageHistogram) SetClipRectSource(value metal.MTLRegion) {
+	objc.Send[struct{}](i.ID, objc.Sel("setClipRectSource:"), value)
+}
+
 // Determines whether to zero-initialize the histogram results.
 //
 // # Discussion
@@ -292,4 +347,16 @@ func (i MPSImageHistogram) ZeroHistogram() bool {
 }
 func (i MPSImageHistogram) SetZeroHistogram(value bool) {
 	objc.Send[struct{}](i.ID, objc.Sel("setZeroHistogram:"), value)
+}
+
+// A structure describing the histogram content.
+//
+// # Discussion
+//
+// Returns a structure describing the format of the histogram.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogram/histogramInfo
+func (i MPSImageHistogram) HistogramInfo() MPSImageHistogramInfo {
+	rv := objc.Send[MPSImageHistogramInfo](i.ID, objc.Sel("histogramInfo"))
+	return MPSImageHistogramInfo(rv)
 }

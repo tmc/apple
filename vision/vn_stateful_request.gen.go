@@ -3,8 +3,10 @@
 package vision
 
 import (
+	"context"
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -43,9 +45,14 @@ func (vc VNStatefulRequestClass) Alloc() VNStatefulRequest {
 
 // An abstract request type that builds evidence of a condition over time.
 //
+// # Initializing a Request
+//
+//   - [VNStatefulRequest.InitWithFrameAnalysisSpacingCompletionHandler]: Initializes a video-based request.
+//
 // # Configuring the Request
 //
 //   - [VNStatefulRequest.MinimumLatencyFrameCount]: The minimum number of frames a request processes before reporting an observation.
+//   - [VNStatefulRequest.FrameAnalysisSpacing]: A time value that indicates the interval between analysis operations.
 //
 // See: https://developer.apple.com/documentation/Vision/VNStatefulRequest
 type VNStatefulRequest struct {
@@ -64,18 +71,30 @@ func VNStatefulRequestFromID(id objc.ID) VNStatefulRequest {
 
 // An interface definition for the [VNStatefulRequest] class.
 //
+// # Initializing a Request
+//
+//   - [IVNStatefulRequest.InitWithFrameAnalysisSpacingCompletionHandler]: Initializes a video-based request.
+//
 // # Configuring the Request
 //
 //   - [IVNStatefulRequest.MinimumLatencyFrameCount]: The minimum number of frames a request processes before reporting an observation.
+//   - [IVNStatefulRequest.FrameAnalysisSpacing]: A time value that indicates the interval between analysis operations.
 //
 // See: https://developer.apple.com/documentation/Vision/VNStatefulRequest
 type IVNStatefulRequest interface {
 	IVNImageBasedRequest
 
+	// Topic: Initializing a Request
+
+	// Initializes a video-based request.
+	InitWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNStatefulRequest
+
 	// Topic: Configuring the Request
 
 	// The minimum number of frames a request processes before reporting an observation.
 	MinimumLatencyFrameCount() int
+	// A time value that indicates the interval between analysis operations.
+	FrameAnalysisSpacing() coremedia.CMTime
 }
 
 // Init initializes the instance.
@@ -97,8 +116,12 @@ func NewVNStatefulRequest() VNStatefulRequest {
 	return rv
 }
 
-// Deprecated: use NewVNStatefulRequest instead.
-var NewStatefulRequest = NewVNStatefulRequest
+// Deprecated: Use [NewVNStatefulRequest] instead.
+//
+//go:fix inline
+func NewStatefulRequest() VNStatefulRequest {
+	return NewVNStatefulRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -119,8 +142,62 @@ func NewVNStatefulRequestWithCompletionHandler(completionHandler VNRequestErrorH
 	return VNStatefulRequestFromID(rv)
 }
 
-// Deprecated: use NewVNStatefulRequestWithCompletionHandler instead.
-var NewStatefulRequestWithCompletionHandler = NewVNStatefulRequestWithCompletionHandler
+// Deprecated: Use [NewVNStatefulRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewStatefulRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNStatefulRequest {
+	return NewVNStatefulRequestWithCompletionHandler(completionHandler)
+}
+
+// Initializes a video-based request.
+//
+// frameAnalysisSpacing: A [CMTime] value that indicates the duration between analysis operations.
+// Increase this value to reduce the number of frames analyzed on slower
+// devices. Set this argument to [zero] to analyze all frames.
+//
+// completionHandler: A closure that’s invoked after the request has completed its processing.
+// The system invokes the completion handler on the same dispatch queue as the
+// request performs its processing.
+//
+// See: https://developer.apple.com/documentation/Vision/VNStatefulRequest/init(frameAnalysisSpacing:completionHandler:)
+//
+// [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func NewVNStatefulRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNStatefulRequest {
+	_block1, _cleanup1 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup1()
+	instance := getVNStatefulRequestClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
+	return VNStatefulRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNStatefulRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewStatefulRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNStatefulRequest {
+	return NewVNStatefulRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
+}
+
+// Initializes a video-based request.
+//
+// frameAnalysisSpacing: A [CMTime] value that indicates the duration between analysis operations.
+// Increase this value to reduce the number of frames analyzed on slower
+// devices. Set this argument to [zero] to analyze all frames.
+//
+// completionHandler: A closure that’s invoked after the request has completed its processing.
+// The system invokes the completion handler on the same dispatch queue as the
+// request performs its processing.
+//
+// See: https://developer.apple.com/documentation/Vision/VNStatefulRequest/init(frameAnalysisSpacing:completionHandler:)
+//
+// [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func (s VNStatefulRequest) InitWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNStatefulRequest {
+	_block1, _cleanup1 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup1()
+	rv := objc.Send[VNStatefulRequest](s.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
+	return rv
+}
 
 // The minimum number of frames a request processes before reporting an
 // observation.
@@ -136,4 +213,31 @@ var NewStatefulRequestWithCompletionHandler = NewVNStatefulRequestWithCompletion
 func (s VNStatefulRequest) MinimumLatencyFrameCount() int {
 	rv := objc.Send[int](s.ID, objc.Sel("minimumLatencyFrameCount"))
 	return rv
+}
+
+// A time value that indicates the interval between analysis operations.
+//
+// See: https://developer.apple.com/documentation/Vision/VNStatefulRequest/frameAnalysisSpacing
+func (s VNStatefulRequest) FrameAnalysisSpacing() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](s.ID, objc.Sel("frameAnalysisSpacing"))
+	return coremedia.CMTime(rv)
+}
+
+// InitWithFrameAnalysisSpacing is a synchronous wrapper around [VNStatefulRequest.InitWithFrameAnalysisSpacingCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s VNStatefulRequest) InitWithFrameAnalysisSpacing(ctx context.Context, frameAnalysisSpacing coremedia.CMTime) (*VNRequest, error) {
+	type result struct {
+		val *VNRequest
+		err error
+	}
+	done := make(chan result, 1)
+	s.InitWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, func(val *VNRequest, err error) {
+		done <- result{val, err}
+	})
+	select {
+	case r := <-done:
+		return r.val, r.err
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
 }

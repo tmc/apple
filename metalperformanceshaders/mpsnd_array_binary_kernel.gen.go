@@ -46,8 +46,16 @@ func (mc MPSNDArrayBinaryKernelClass) Alloc() MPSNDArrayBinaryKernel {
 
 // # Instance Properties
 //
+//   - [MPSNDArrayBinaryKernel.PrimaryDilationRates]
 //   - [MPSNDArrayBinaryKernel.PrimaryEdgeMode]
+//   - [MPSNDArrayBinaryKernel.PrimaryKernelSizes]
+//   - [MPSNDArrayBinaryKernel.PrimaryOffsets]
+//   - [MPSNDArrayBinaryKernel.PrimaryStrides]
+//   - [MPSNDArrayBinaryKernel.SecondaryDilationRates]
 //   - [MPSNDArrayBinaryKernel.SecondaryEdgeMode]
+//   - [MPSNDArrayBinaryKernel.SecondaryKernelSizes]
+//   - [MPSNDArrayBinaryKernel.SecondaryOffsets]
+//   - [MPSNDArrayBinaryKernel.SecondaryStrides]
 //
 // # Instance Methods
 //
@@ -73,8 +81,16 @@ func MPSNDArrayBinaryKernelFromID(id objc.ID) MPSNDArrayBinaryKernel {
 //
 // # Instance Properties
 //
+//   - [IMPSNDArrayBinaryKernel.PrimaryDilationRates]
 //   - [IMPSNDArrayBinaryKernel.PrimaryEdgeMode]
+//   - [IMPSNDArrayBinaryKernel.PrimaryKernelSizes]
+//   - [IMPSNDArrayBinaryKernel.PrimaryOffsets]
+//   - [IMPSNDArrayBinaryKernel.PrimaryStrides]
+//   - [IMPSNDArrayBinaryKernel.SecondaryDilationRates]
 //   - [IMPSNDArrayBinaryKernel.SecondaryEdgeMode]
+//   - [IMPSNDArrayBinaryKernel.SecondaryKernelSizes]
+//   - [IMPSNDArrayBinaryKernel.SecondaryOffsets]
+//   - [IMPSNDArrayBinaryKernel.SecondaryStrides]
 //
 // # Instance Methods
 //
@@ -89,8 +105,16 @@ type IMPSNDArrayBinaryKernel interface {
 
 	// Topic: Instance Properties
 
+	PrimaryDilationRates() MPSNDArraySizes
 	PrimaryEdgeMode() MPSImageEdgeMode
+	PrimaryKernelSizes() MPSNDArraySizes
+	PrimaryOffsets() MPSNDArrayOffsets
+	PrimaryStrides() MPSNDArrayOffsets
+	SecondaryDilationRates() MPSNDArraySizes
 	SecondaryEdgeMode() MPSImageEdgeMode
+	SecondaryKernelSizes() MPSNDArraySizes
+	SecondaryOffsets() MPSNDArrayOffsets
+	SecondaryStrides() MPSNDArrayOffsets
 
 	// Topic: Instance Methods
 
@@ -119,8 +143,12 @@ func NewMPSNDArrayBinaryKernel() MPSNDArrayBinaryKernel {
 	return rv
 }
 
-// Deprecated: use NewMPSNDArrayBinaryKernel instead.
-var NewNDArrayBinaryKernel = NewMPSNDArrayBinaryKernel
+// Deprecated: Use [NewMPSNDArrayBinaryKernel] instead.
+//
+//go:fix inline
+func NewNDArrayBinaryKernel() MPSNDArrayBinaryKernel {
+	return NewMPSNDArrayBinaryKernel()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNDArrayBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayBinaryKernel {
@@ -129,8 +157,12 @@ func NewMPSNDArrayBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArray
 	return MPSNDArrayBinaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayBinaryKernelWithCoder instead.
-var NewNDArrayBinaryKernelWithCoder = NewMPSNDArrayBinaryKernelWithCoder
+// Deprecated: Use [NewMPSNDArrayBinaryKernelWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayBinaryKernel {
+	return NewMPSNDArrayBinaryKernelWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/init(coder:device:)
 func NewMPSNDArrayBinaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayBinaryKernel {
@@ -139,8 +171,12 @@ func NewMPSNDArrayBinaryKernelWithCoderDevice(coder foundation.INSCoder, device 
 	return MPSNDArrayBinaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayBinaryKernelWithCoderDevice instead.
-var NewNDArrayBinaryKernelWithCoderDevice = NewMPSNDArrayBinaryKernelWithCoderDevice
+// Deprecated: Use [NewMPSNDArrayBinaryKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayBinaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayBinaryKernel {
+	return NewMPSNDArrayBinaryKernelWithCoderDevice(coder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/init(device:)
 func NewMPSNDArrayBinaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayBinaryKernel {
@@ -149,8 +185,12 @@ func NewMPSNDArrayBinaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayBinar
 	return MPSNDArrayBinaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayBinaryKernelWithDevice instead.
-var NewNDArrayBinaryKernelWithDevice = NewMPSNDArrayBinaryKernelWithDevice
+// Deprecated: Use [NewMPSNDArrayBinaryKernelWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayBinaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayBinaryKernel {
+	return NewMPSNDArrayBinaryKernelWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
 func NewMPSNDArrayBinaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayBinaryKernel {
@@ -159,8 +199,12 @@ func NewMPSNDArrayBinaryKernelWithDeviceSourceCount(device metal.MTLDevice, coun
 	return MPSNDArrayBinaryKernelFromID(rv)
 }
 
-// Deprecated: use NewMPSNDArrayBinaryKernelWithDeviceSourceCount instead.
-var NewNDArrayBinaryKernelWithDeviceSourceCount = NewMPSNDArrayBinaryKernelWithDeviceSourceCount
+// Deprecated: Use [NewMPSNDArrayBinaryKernelWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayBinaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayBinaryKernel {
+	return NewMPSNDArrayBinaryKernelWithDeviceSourceCount(device, count)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/encode(to:primarySourceArray:secondarySourceArray:)
 func (n MPSNDArrayBinaryKernel) EncodeToCommandBufferPrimarySourceArraySecondarySourceArray(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray) IMPSNDArray {
@@ -184,14 +228,62 @@ func (n MPSNDArrayBinaryKernel) EncodeToCommandBufferPrimarySourceArraySecondary
 	return MPSNDArrayFromID(rv)
 }
 
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/primaryDilationRates
+func (n MPSNDArrayBinaryKernel) PrimaryDilationRates() MPSNDArraySizes {
+	rv := objc.Send[MPSNDArraySizes](n.ID, objc.Sel("primaryDilationRates"))
+	return MPSNDArraySizes(rv)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/primaryEdgeMode
 func (n MPSNDArrayBinaryKernel) PrimaryEdgeMode() MPSImageEdgeMode {
 	rv := objc.Send[MPSImageEdgeMode](n.ID, objc.Sel("primaryEdgeMode"))
 	return MPSImageEdgeMode(rv)
 }
 
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/primaryKernelSizes
+func (n MPSNDArrayBinaryKernel) PrimaryKernelSizes() MPSNDArraySizes {
+	rv := objc.Send[MPSNDArraySizes](n.ID, objc.Sel("primaryKernelSizes"))
+	return MPSNDArraySizes(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/primaryOffsets
+func (n MPSNDArrayBinaryKernel) PrimaryOffsets() MPSNDArrayOffsets {
+	rv := objc.Send[MPSNDArrayOffsets](n.ID, objc.Sel("primaryOffsets"))
+	return MPSNDArrayOffsets(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/primaryStrides
+func (n MPSNDArrayBinaryKernel) PrimaryStrides() MPSNDArrayOffsets {
+	rv := objc.Send[MPSNDArrayOffsets](n.ID, objc.Sel("primaryStrides"))
+	return MPSNDArrayOffsets(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/secondaryDilationRates
+func (n MPSNDArrayBinaryKernel) SecondaryDilationRates() MPSNDArraySizes {
+	rv := objc.Send[MPSNDArraySizes](n.ID, objc.Sel("secondaryDilationRates"))
+	return MPSNDArraySizes(rv)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/secondaryEdgeMode
 func (n MPSNDArrayBinaryKernel) SecondaryEdgeMode() MPSImageEdgeMode {
 	rv := objc.Send[MPSImageEdgeMode](n.ID, objc.Sel("secondaryEdgeMode"))
 	return MPSImageEdgeMode(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/secondaryKernelSizes
+func (n MPSNDArrayBinaryKernel) SecondaryKernelSizes() MPSNDArraySizes {
+	rv := objc.Send[MPSNDArraySizes](n.ID, objc.Sel("secondaryKernelSizes"))
+	return MPSNDArraySizes(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/secondaryOffsets
+func (n MPSNDArrayBinaryKernel) SecondaryOffsets() MPSNDArrayOffsets {
+	rv := objc.Send[MPSNDArrayOffsets](n.ID, objc.Sel("secondaryOffsets"))
+	return MPSNDArrayOffsets(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/secondaryStrides
+func (n MPSNDArrayBinaryKernel) SecondaryStrides() MPSNDArrayOffsets {
+	rv := objc.Send[MPSNDArrayOffsets](n.ID, objc.Sel("secondaryStrides"))
+	return MPSNDArrayOffsets(rv)
 }

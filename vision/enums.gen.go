@@ -204,6 +204,19 @@ func (e VNErrorCode) String() string {
 	}
 }
 
+// Error implements the error interface for [VNErrorCode].
+func (e VNErrorCode) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [VNErrorOK], or e as a Go error otherwise.
+func (e VNErrorCode) Err() error {
+	if e == VNErrorOK {
+		return nil
+	}
+	return e
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNGenerateOpticalFlowRequest/ComputationAccuracy-swift.enum
 type VNGenerateOpticalFlowRequestComputationAccuracy uint
 

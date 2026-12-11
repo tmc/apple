@@ -86,8 +86,12 @@ func NewMPSImageAdd() MPSImageAdd {
 	return rv
 }
 
-// Deprecated: use NewMPSImageAdd instead.
-var NewImageAdd = NewMPSImageAdd
+// Deprecated: Use [NewMPSImageAdd] instead.
+//
+//go:fix inline
+func NewImageAdd() MPSImageAdd {
+	return NewMPSImageAdd()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageAddWithCoder(aDecoder foundation.INSCoder) MPSImageAdd {
@@ -96,8 +100,12 @@ func NewMPSImageAddWithCoder(aDecoder foundation.INSCoder) MPSImageAdd {
 	return MPSImageAddFromID(rv)
 }
 
-// Deprecated: use NewMPSImageAddWithCoder instead.
-var NewImageAddWithCoder = NewMPSImageAddWithCoder
+// Deprecated: Use [NewMPSImageAddWithCoder] instead.
+//
+//go:fix inline
+func NewImageAddWithCoder(aDecoder foundation.INSCoder) MPSImageAdd {
+	return NewMPSImageAddWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(coder:device:)
 func NewMPSImageAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAdd {
@@ -106,8 +114,12 @@ func NewMPSImageAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MT
 	return MPSImageAddFromID(rv)
 }
 
-// Deprecated: use NewMPSImageAddWithCoderDevice instead.
-var NewImageAddWithCoderDevice = NewMPSImageAddWithCoderDevice
+// Deprecated: Use [NewMPSImageAddWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAdd {
+	return NewMPSImageAddWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageAdd/init(device:)
 func NewMPSImageAddWithDevice(device metal.MTLDevice) MPSImageAdd {
@@ -116,5 +128,9 @@ func NewMPSImageAddWithDevice(device metal.MTLDevice) MPSImageAdd {
 	return MPSImageAddFromID(rv)
 }
 
-// Deprecated: use NewMPSImageAddWithDevice instead.
-var NewImageAddWithDevice = NewMPSImageAddWithDevice
+// Deprecated: Use [NewMPSImageAddWithDevice] instead.
+//
+//go:fix inline
+func NewImageAddWithDevice(device metal.MTLDevice) MPSImageAdd {
+	return NewMPSImageAddWithDevice(device)
+}

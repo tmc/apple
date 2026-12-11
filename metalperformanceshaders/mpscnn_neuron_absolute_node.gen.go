@@ -96,8 +96,12 @@ func NewMPSCNNNeuronAbsoluteNode() MPSCNNNeuronAbsoluteNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNNeuronAbsoluteNode instead.
-var NewCNNNeuronAbsoluteNode = NewMPSCNNNeuronAbsoluteNode
+// Deprecated: Use [NewMPSCNNNeuronAbsoluteNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronAbsoluteNode() MPSCNNNeuronAbsoluteNode {
+	return NewMPSCNNNeuronAbsoluteNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronAbsoluteNode/init(source:)
 func NewMPSCNNNeuronAbsoluteNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronAbsoluteNode {
@@ -106,8 +110,12 @@ func NewMPSCNNNeuronAbsoluteNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeu
 	return MPSCNNNeuronAbsoluteNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronAbsoluteNodeWithSource instead.
-var NewCNNNeuronAbsoluteNodeWithSource = NewMPSCNNNeuronAbsoluteNodeWithSource
+// Deprecated: Use [NewMPSCNNNeuronAbsoluteNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNeuronAbsoluteNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronAbsoluteNode {
+	return NewMPSCNNNeuronAbsoluteNodeWithSource(sourceNode)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
 func NewMPSCNNNeuronAbsoluteNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronAbsoluteNode {
@@ -115,8 +123,12 @@ func NewMPSCNNNeuronAbsoluteNodeWithSourceDescriptor(sourceNode IMPSNNImageNode,
 	return MPSCNNNeuronAbsoluteNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNNeuronAbsoluteNodeWithSourceDescriptor instead.
-var NewCNNNeuronAbsoluteNodeWithSourceDescriptor = NewMPSCNNNeuronAbsoluteNodeWithSourceDescriptor
+// Deprecated: Use [NewMPSCNNNeuronAbsoluteNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronAbsoluteNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronAbsoluteNode {
+	return NewMPSCNNNeuronAbsoluteNodeWithSourceDescriptor(sourceNode, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronAbsoluteNode/init(source:)
 func (c MPSCNNNeuronAbsoluteNode) InitWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronAbsoluteNode {

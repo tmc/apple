@@ -93,8 +93,12 @@ func NewMPSCNNPoolingL2Norm() MPSCNNPoolingL2Norm {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNPoolingL2Norm instead.
-var NewCNNPoolingL2Norm = NewMPSCNNPoolingL2Norm
+// Deprecated: Use [NewMPSCNNPoolingL2Norm] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2Norm() MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2Norm()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNPoolingL2NormWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingL2Norm {
@@ -103,8 +107,12 @@ func NewMPSCNNPoolingL2NormWithCoder(aDecoder foundation.INSCoder) MPSCNNPooling
 	return MPSCNNPoolingL2NormFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNPoolingL2NormWithCoder instead.
-var NewCNNPoolingL2NormWithCoder = NewMPSCNNPoolingL2NormWithCoder
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithCoder] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithCoder(aDecoder)
+}
 
 // Initializes an L2-norm pooling filter.
 //
@@ -115,8 +123,12 @@ func NewMPSCNNPoolingL2NormWithCoderDevice(aDecoder foundation.INSCoder, device 
 	return MPSCNNPoolingL2NormFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNPoolingL2NormWithCoderDevice instead.
-var NewCNNPoolingL2NormWithCoderDevice = NewMPSCNNPoolingL2NormWithCoderDevice
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNPoolingL2NormWithDevice(device metal.MTLDevice) MPSCNNPoolingL2Norm {
@@ -125,8 +137,12 @@ func NewMPSCNNPoolingL2NormWithDevice(device metal.MTLDevice) MPSCNNPoolingL2Nor
 	return MPSCNNPoolingL2NormFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNPoolingL2NormWithDevice instead.
-var NewCNNPoolingL2NormWithDevice = NewMPSCNNPoolingL2NormWithDevice
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithDevice(device metal.MTLDevice) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithDevice(device)
+}
 
 // Initializes a pooling filter.
 //
@@ -151,8 +167,12 @@ func NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeight(device metal.MTLDev
 	return MPSCNNPoolingL2NormFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeight instead.
-var NewCNNPoolingL2NormWithDeviceKernelWidthKernelHeight = NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeight
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
 
 // Initializes an L2-norm pooling filter.
 //
@@ -163,5 +183,9 @@ func NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrid
 	return MPSCNNPoolingL2NormFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY instead.
-var NewCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY = NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
+}

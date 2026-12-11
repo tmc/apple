@@ -1690,28 +1690,28 @@ func (e KFFTDirection) String() string {
 	}
 }
 
-type KRotate0DegreesClockwiseConstants uint32
+type KRotate uint32
 
 const (
 	// KRotate0DegreesClockwise: A constant that specifies rotation by 0° (that is, copy without rotating).
-	KRotate0DegreesClockwise KRotate0DegreesClockwiseConstants = 0
+	KRotate0DegreesClockwise KRotate = 0
 	// KRotate0DegreesCounterClockwise: A constant that specifies rotation by 0° (that is, copy without rotating).
-	KRotate0DegreesCounterClockwise KRotate0DegreesClockwiseConstants = 0
+	KRotate0DegreesCounterClockwise KRotate = 0
 	// KRotate180DegreesClockwise: A constant that specifies rotation by 180° clockwise.
-	KRotate180DegreesClockwise KRotate0DegreesClockwiseConstants = 2
+	KRotate180DegreesClockwise KRotate = 2
 	// KRotate180DegreesCounterClockwise: A constant that specifies rotation by 180° counterclockwise.
-	KRotate180DegreesCounterClockwise KRotate0DegreesClockwiseConstants = 2
+	KRotate180DegreesCounterClockwise KRotate = 2
 	// KRotate270DegreesClockwise: A constant that specifies rotation by 270° clockwise.
-	KRotate270DegreesClockwise KRotate0DegreesClockwiseConstants = 1
+	KRotate270DegreesClockwise KRotate = 1
 	// KRotate270DegreesCounterClockwise: A constant that specifies rotation by 270° counterclockwise.
-	KRotate270DegreesCounterClockwise KRotate0DegreesClockwiseConstants = 3
+	KRotate270DegreesCounterClockwise KRotate = 3
 	// KRotate90DegreesClockwise: A constant that specifies rotation by 90° clockwise.
-	KRotate90DegreesClockwise KRotate0DegreesClockwiseConstants = 3
+	KRotate90DegreesClockwise KRotate = 3
 	// KRotate90DegreesCounterClockwise: A constant that specifies rotation by 90° counterclockwise.
-	KRotate90DegreesCounterClockwise KRotate0DegreesClockwiseConstants = 1
+	KRotate90DegreesCounterClockwise KRotate = 1
 )
 
-func (e KRotate0DegreesClockwiseConstants) String() string {
+func (e KRotate) String() string {
 	switch e {
 	case KRotate0DegreesClockwise:
 		return "KRotate0DegreesClockwise"
@@ -1722,7 +1722,7 @@ func (e KRotate0DegreesClockwiseConstants) String() string {
 	case KRotate270DegreesCounterClockwise:
 		return "KRotate270DegreesCounterClockwise"
 	default:
-		return fmt.Sprintf("KRotate0DegreesClockwiseConstants(%d)", e)
+		return fmt.Sprintf("KRotate(%d)", e)
 	}
 }
 
@@ -2115,6 +2115,19 @@ func (e KvImageNoErrorConstants) String() string {
 	default:
 		return fmt.Sprintf("KvImageNoErrorConstants(%d)", e)
 	}
+}
+
+// Error implements the error interface for [KvImageNoErrorConstants].
+func (e KvImageNoErrorConstants) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [KvImageNoError], or e as a Go error otherwise.
+func (e KvImageNoErrorConstants) Err() error {
+	if e == KvImageNoError {
+		return nil
+	}
+	return e
 }
 
 type KvImageNoFlagsConstants uint32
@@ -2537,6 +2550,19 @@ func (e SparseStatus_t) String() string {
 	default:
 		return fmt.Sprintf("SparseStatus_t(%d)", e)
 	}
+}
+
+// Error implements the error interface for [SparseStatus_t].
+func (e SparseStatus_t) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [SparseStatusOK], or e as a Go error otherwise.
+func (e SparseStatus_t) Err() error {
+	if e == SparseStatusOK {
+		return nil
+	}
+	return e
 }
 
 // See: https://developer.apple.com/documentation/Accelerate/SparseSubfactor_t

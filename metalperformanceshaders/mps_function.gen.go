@@ -136,8 +136,12 @@ func NewMPSFunction() MPSFunction {
 	return rv
 }
 
-// Deprecated: use NewMPSFunction instead.
-var NewFunction = NewMPSFunction
+// Deprecated: Use [NewMPSFunction] instead.
+//
+//go:fix inline
+func NewFunction() MPSFunction {
+	return NewMPSFunction()
+}
 
 // # Discussion
 //
@@ -155,8 +159,12 @@ func NewMPSFunctionWithCoder(aDecoder foundation.INSCoder) MPSFunction {
 	return MPSFunctionFromID(rv)
 }
 
-// Deprecated: use NewMPSFunctionWithCoder instead.
-var NewFunctionWithCoder = NewMPSFunctionWithCoder
+// Deprecated: Use [NewMPSFunctionWithCoder] instead.
+//
+//go:fix inline
+func NewFunctionWithCoder(aDecoder foundation.INSCoder) MPSFunction {
+	return NewMPSFunctionWithCoder(aDecoder)
+}
 
 // # Discussion
 //
@@ -238,8 +246,8 @@ func (f MPSFunction) Device() metal.MTLDevice {
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFunction/error
 func (f MPSFunction) Error() foundation.NSError {
-	rv := objc.Send[foundation.NSError](f.ID, objc.Sel("error"))
-	return foundation.NSError(rv)
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 
 // A MTLFunction that you can link into your shader

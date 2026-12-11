@@ -140,8 +140,12 @@ func NewMPSNNFilterNode() MPSNNFilterNode {
 	return rv
 }
 
-// Deprecated: use NewMPSNNFilterNode instead.
-var NewFilterNode = NewMPSNNFilterNode
+// Deprecated: Use [NewMPSNNFilterNode] instead.
+//
+//go:fix inline
+func NewFilterNode() MPSNNFilterNode {
+	return NewMPSNNFilterNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNFilterNode/gradientFilter(withSource:)
 func (f MPSNNFilterNode) GradientFilterWithSource(gradientImage IMPSNNImageNode) IMPSNNGradientFilterNode {

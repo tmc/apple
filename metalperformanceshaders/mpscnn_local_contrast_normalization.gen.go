@@ -184,8 +184,12 @@ func NewMPSCNNLocalContrastNormalization() MPSCNNLocalContrastNormalization {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalization instead.
-var NewCNNLocalContrastNormalization = NewMPSCNNLocalContrastNormalization
+// Deprecated: Use [NewMPSCNNLocalContrastNormalization] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalization() MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalization()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNLocalContrastNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalization {
@@ -194,8 +198,12 @@ func NewMPSCNNLocalContrastNormalizationWithCoder(aDecoder foundation.INSCoder) 
 	return MPSCNNLocalContrastNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationWithCoder instead.
-var NewCNNLocalContrastNormalizationWithCoder = NewMPSCNNLocalContrastNormalizationWithCoder
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalizationWithCoder(aDecoder)
+}
 
 // Initializes a local contrast normalization kernel.
 //
@@ -206,8 +214,12 @@ func NewMPSCNNLocalContrastNormalizationWithCoderDevice(aDecoder foundation.INSC
 	return MPSCNNLocalContrastNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationWithCoderDevice instead.
-var NewCNNLocalContrastNormalizationWithCoderDevice = NewMPSCNNLocalContrastNormalizationWithCoderDevice
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalizationWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNLocalContrastNormalizationWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalization {
@@ -216,8 +228,12 @@ func NewMPSCNNLocalContrastNormalizationWithDevice(device metal.MTLDevice) MPSCN
 	return MPSCNNLocalContrastNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationWithDevice instead.
-var NewCNNLocalContrastNormalizationWithDevice = NewMPSCNNLocalContrastNormalizationWithDevice
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalizationWithDevice(device)
+}
 
 // Initializes a local contrast normalization kernel.
 //
@@ -240,8 +256,12 @@ func NewMPSCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight(device
 	return MPSCNNLocalContrastNormalizationFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight instead.
-var NewCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight = NewMPSCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
 
 // Initializes a local contrast normalization kernel.
 //

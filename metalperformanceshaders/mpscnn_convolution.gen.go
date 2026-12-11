@@ -178,8 +178,12 @@ func NewMPSCNNConvolution() MPSCNNConvolution {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNConvolution instead.
-var NewCNNConvolution = NewMPSCNNConvolution
+// Deprecated: Use [NewMPSCNNConvolution] instead.
+//
+//go:fix inline
+func NewCNNConvolution() MPSCNNConvolution {
+	return NewMPSCNNConvolution()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolution {
@@ -188,8 +192,12 @@ func NewMPSCNNConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNConvoluti
 	return MPSCNNConvolutionFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionWithCoder instead.
-var NewCNNConvolutionWithCoder = NewMPSCNNConvolutionWithCoder
+// Deprecated: Use [NewMPSCNNConvolutionWithCoder] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/init(coder:device:)
 func NewMPSCNNConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolution {
@@ -198,8 +206,12 @@ func NewMPSCNNConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device me
 	return MPSCNNConvolutionFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionWithCoderDevice instead.
-var NewCNNConvolutionWithCoderDevice = NewMPSCNNConvolutionWithCoderDevice
+// Deprecated: Use [NewMPSCNNConvolutionWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
 func NewMPSCNNConvolutionWithDevice(device metal.MTLDevice) MPSCNNConvolution {
@@ -208,8 +220,12 @@ func NewMPSCNNConvolutionWithDevice(device metal.MTLDevice) MPSCNNConvolution {
 	return MPSCNNConvolutionFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionWithDevice instead.
-var NewCNNConvolutionWithDevice = NewMPSCNNConvolutionWithDevice
+// Deprecated: Use [NewMPSCNNConvolutionWithDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithDevice(device metal.MTLDevice) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithDevice(device)
+}
 
 // Initializes a convolution kernel.
 //
@@ -252,8 +268,12 @@ func NewMPSCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFl
 	return MPSCNNConvolutionFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags instead.
-var NewCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags = NewMPSCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags
+// Deprecated: Use [NewMPSCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(device metal.MTLDevice, convolutionDescriptor IMPSCNNConvolutionDescriptor, kernelWeights *float32, biasTerms *float32, flags MPSCNNConvolutionFlags) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(device, convolutionDescriptor, kernelWeights, biasTerms, flags)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/init(device:weights:)
 func NewMPSCNNConvolutionWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolution {
@@ -262,8 +282,12 @@ func NewMPSCNNConvolutionWithDeviceWeights(device metal.MTLDevice, weights MPSCN
 	return MPSCNNConvolutionFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNConvolutionWithDeviceWeights instead.
-var NewCNNConvolutionWithDeviceWeights = NewMPSCNNConvolutionWithDeviceWeights
+// Deprecated: Use [NewMPSCNNConvolutionWithDeviceWeights] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithDeviceWeights(device, weights)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/init(device:weights:)
 func (c MPSCNNConvolution) InitWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolution {

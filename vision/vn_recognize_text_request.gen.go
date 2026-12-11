@@ -166,8 +166,12 @@ func NewVNRecognizeTextRequest() VNRecognizeTextRequest {
 	return rv
 }
 
-// Deprecated: use NewVNRecognizeTextRequest instead.
-var NewRecognizeTextRequest = NewVNRecognizeTextRequest
+// Deprecated: Use [NewVNRecognizeTextRequest] instead.
+//
+//go:fix inline
+func NewRecognizeTextRequest() VNRecognizeTextRequest {
+	return NewVNRecognizeTextRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -188,8 +192,12 @@ func NewVNRecognizeTextRequestWithCompletionHandler(completionHandler VNRequestE
 	return VNRecognizeTextRequestFromID(rv)
 }
 
-// Deprecated: use NewVNRecognizeTextRequestWithCompletionHandler instead.
-var NewRecognizeTextRequestWithCompletionHandler = NewVNRecognizeTextRequestWithCompletionHandler
+// Deprecated: Use [NewVNRecognizeTextRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewRecognizeTextRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeTextRequest {
+	return NewVNRecognizeTextRequestWithCompletionHandler(completionHandler)
+}
 
 // Returns the identifiers of the languages that the request supports.
 //

@@ -91,6 +91,19 @@ func (e CBATTError) String() string {
 	}
 }
 
+// Error implements the error interface for [CBATTError].
+func (e CBATTError) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [CBATTErrorSuccess], or e as a Go error otherwise.
+func (e CBATTError) Err() error {
+	if e == CBATTErrorSuccess {
+		return nil
+	}
+	return e
+}
+
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBAttributePermissions
 type CBAttributePermissions uint
 
@@ -124,12 +137,15 @@ func (e CBAttributePermissions) String() string {
 type CBCentralManagerFeature uint
 
 const (
+	CBCentralManagerFeatureChannelSounding CBCentralManagerFeature = 1024
 	// CBCentralManagerFeatureExtendedScanAndConnect: The hardware supports extended scans and enhanced connection creation.
 	CBCentralManagerFeatureExtendedScanAndConnect CBCentralManagerFeature = 1
 )
 
 func (e CBCentralManagerFeature) String() string {
 	switch e {
+	case CBCentralManagerFeatureChannelSounding:
+		return "CBCentralManagerFeatureChannelSounding"
 	case CBCentralManagerFeatureExtendedScanAndConnect:
 		return "CBCentralManagerFeatureExtendedScanAndConnect"
 	default:
@@ -275,7 +291,9 @@ type CBError int
 
 const (
 	// CBErrorAlreadyAdvertising: The peripheral is already advertising.
-	CBErrorAlreadyAdvertising CBError = 9
+	CBErrorAlreadyAdvertising                 CBError = 9
+	CBErrorChannelSoundingConfigurationFailed CBError = 19
+	CBErrorChannelSoundingProcedureFailed     CBError = 20
 	// CBErrorConnectionFailed: The connection failed.
 	CBErrorConnectionFailed CBError = 10
 	// CBErrorConnectionLimitReached: The device already has the maximum number of connections.
@@ -314,6 +332,10 @@ func (e CBError) String() string {
 	switch e {
 	case CBErrorAlreadyAdvertising:
 		return "CBErrorAlreadyAdvertising"
+	case CBErrorChannelSoundingConfigurationFailed:
+		return "CBErrorChannelSoundingConfigurationFailed"
+	case CBErrorChannelSoundingProcedureFailed:
+		return "CBErrorChannelSoundingProcedureFailed"
 	case CBErrorConnectionFailed:
 		return "CBErrorConnectionFailed"
 	case CBErrorConnectionLimitReached:

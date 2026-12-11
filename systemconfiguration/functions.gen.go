@@ -199,8 +199,6 @@ func TryCNMarkPortalOffline(interfaceName corefoundation.CFStringRef) (bool, err
 //
 // Introduced in macOS 10.8.
 //
-// Deprecated: Deprecated.
-//
 // See: https://developer.apple.com/documentation/SystemConfiguration/CNMarkPortalOffline
 func CNMarkPortalOffline(interfaceName corefoundation.CFStringRef) bool {
 	result, callErr := TryCNMarkPortalOffline(interfaceName)
@@ -230,8 +228,6 @@ func TryCNMarkPortalOnline(interfaceName corefoundation.CFStringRef) (bool, erro
 //
 // Introduced in macOS 10.8.
 //
-// Deprecated: Deprecated.
-//
 // See: https://developer.apple.com/documentation/SystemConfiguration/CNMarkPortalOnline
 func CNMarkPortalOnline(interfaceName corefoundation.CFStringRef) bool {
 	result, callErr := TryCNMarkPortalOnline(interfaceName)
@@ -260,8 +256,6 @@ func TryCNSetSupportedSSIDs(ssidArray corefoundation.CFArrayRef) (bool, error) {
 // use [TryCNSetSupportedSSIDs] to get an error instead.
 //
 // Introduced in macOS 10.8.
-//
-// Deprecated: Deprecated.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/CNSetSupportedSSIDs
 func CNSetSupportedSSIDs(ssidArray corefoundation.CFArrayRef) bool {

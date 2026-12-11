@@ -207,6 +207,19 @@ func (e EsClearCacheResult) String() string {
 	}
 }
 
+// Error implements the error interface for [EsClearCacheResult].
+func (e EsClearCacheResult) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [EsClearCacheResultSuccess], or e as a Go error otherwise.
+func (e EsClearCacheResult) Err() error {
+	if e == EsClearCacheResultSuccess {
+		return nil
+	}
+	return e
+}
+
 // See: https://developer.apple.com/documentation/EndpointSecurity/es_cs_validation_category_t
 type EsCsValidationCategory int32
 
@@ -278,6 +291,8 @@ func (e EsDestinationType) String() string {
 type EsEventType int32
 
 const (
+	EsEventTypeAuthBootstrapCheckIn EsEventType = 158
+	EsEventTypeAuthBootstrapLookUp  EsEventType = 160
 	// EsEventTypeAuthChdir: An identifier for a process that requests permission from the operating system to change the working directory for the process.
 	EsEventTypeAuthChdir EsEventType = 50
 	// EsEventTypeAuthChroot: An identifier for a process that requests permission from the operating system to change the root directory for the process.
@@ -365,14 +380,17 @@ const (
 	// EsEventTypeAuthUnlink: An identifier for a process that requests permission from the operating system to delete a file.
 	EsEventTypeAuthUnlink EsEventType = 8
 	// EsEventTypeAuthUtimes: An identifier for a process that requests permission from the operating system to change a file’s access or modification time.
-	EsEventTypeAuthUtimes EsEventType = 58
+	EsEventTypeAuthUtimes     EsEventType = 58
+	EsEventTypeAuthXPCConnect EsEventType = 157
 	// EsEventTypeLast: A value that indicates the last member of the enumeration.
-	EsEventTypeLast EsEventType = 157
+	EsEventTypeLast EsEventType = 172
 	// EsEventTypeNotifyAccess: An identifier for a process that notifies endpoint security that it is checking a file’s access permission.
 	EsEventTypeNotifyAccess                 EsEventType = 55
 	EsEventTypeNotifyAuthentication         EsEventType = 111
 	EsEventTypeNotifyAuthorizationJudgement EsEventType = 130
 	EsEventTypeNotifyAuthorizationPetition  EsEventType = 129
+	EsEventTypeNotifyBootstrapCheckIn       EsEventType = 159
+	EsEventTypeNotifyBootstrapLookUp        EsEventType = 161
 	EsEventTypeNotifyBtmLaunchItemAdd       EsEventType = 124
 	EsEventTypeNotifyBtmLaunchItemRemove    EsEventType = 125
 	// EsEventTypeNotifyChdir: An identifier for a process that notifies endpoint security that it is changing the working directory for the process.
@@ -541,6 +559,15 @@ const (
 	EsEventTypeNotifyXpMalwareRemediated EsEventType = 113
 	EsEventTypeReserved0                 EsEventType = 148
 	EsEventTypeReserved1                 EsEventType = 149
+	EsEventTypeReserved10                EsEventType = 163
+	EsEventTypeReserved11                EsEventType = 164
+	EsEventTypeReserved12                EsEventType = 165
+	EsEventTypeReserved13                EsEventType = 166
+	EsEventTypeReserved14                EsEventType = 167
+	EsEventTypeReserved15                EsEventType = 168
+	EsEventTypeReserved16                EsEventType = 169
+	EsEventTypeReserved17                EsEventType = 170
+	EsEventTypeReserved18                EsEventType = 171
 	EsEventTypeReserved2                 EsEventType = 150
 	EsEventTypeReserved3                 EsEventType = 151
 	EsEventTypeReserved4                 EsEventType = 152
@@ -548,10 +575,15 @@ const (
 	EsEventTypeReserved6                 EsEventType = 154
 	EsEventTypeReserved7                 EsEventType = 155
 	EsEventTypeReserved8                 EsEventType = 156
+	EsEventTypeReserved9                 EsEventType = 162
 )
 
 func (e EsEventType) String() string {
 	switch e {
+	case EsEventTypeAuthBootstrapCheckIn:
+		return "EsEventTypeAuthBootstrapCheckIn"
+	case EsEventTypeAuthBootstrapLookUp:
+		return "EsEventTypeAuthBootstrapLookUp"
 	case EsEventTypeAuthChdir:
 		return "EsEventTypeAuthChdir"
 	case EsEventTypeAuthChroot:
@@ -640,6 +672,8 @@ func (e EsEventType) String() string {
 		return "EsEventTypeAuthUnlink"
 	case EsEventTypeAuthUtimes:
 		return "EsEventTypeAuthUtimes"
+	case EsEventTypeAuthXPCConnect:
+		return "EsEventTypeAuthXPCConnect"
 	case EsEventTypeLast:
 		return "EsEventTypeLast"
 	case EsEventTypeNotifyAccess:
@@ -650,6 +684,10 @@ func (e EsEventType) String() string {
 		return "EsEventTypeNotifyAuthorizationJudgement"
 	case EsEventTypeNotifyAuthorizationPetition:
 		return "EsEventTypeNotifyAuthorizationPetition"
+	case EsEventTypeNotifyBootstrapCheckIn:
+		return "EsEventTypeNotifyBootstrapCheckIn"
+	case EsEventTypeNotifyBootstrapLookUp:
+		return "EsEventTypeNotifyBootstrapLookUp"
 	case EsEventTypeNotifyBtmLaunchItemAdd:
 		return "EsEventTypeNotifyBtmLaunchItemAdd"
 	case EsEventTypeNotifyBtmLaunchItemRemove:
@@ -854,6 +892,24 @@ func (e EsEventType) String() string {
 		return "EsEventTypeReserved0"
 	case EsEventTypeReserved1:
 		return "EsEventTypeReserved1"
+	case EsEventTypeReserved10:
+		return "EsEventTypeReserved10"
+	case EsEventTypeReserved11:
+		return "EsEventTypeReserved11"
+	case EsEventTypeReserved12:
+		return "EsEventTypeReserved12"
+	case EsEventTypeReserved13:
+		return "EsEventTypeReserved13"
+	case EsEventTypeReserved14:
+		return "EsEventTypeReserved14"
+	case EsEventTypeReserved15:
+		return "EsEventTypeReserved15"
+	case EsEventTypeReserved16:
+		return "EsEventTypeReserved16"
+	case EsEventTypeReserved17:
+		return "EsEventTypeReserved17"
+	case EsEventTypeReserved18:
+		return "EsEventTypeReserved18"
 	case EsEventTypeReserved2:
 		return "EsEventTypeReserved2"
 	case EsEventTypeReserved3:
@@ -868,6 +924,8 @@ func (e EsEventType) String() string {
 		return "EsEventTypeReserved7"
 	case EsEventTypeReserved8:
 		return "EsEventTypeReserved8"
+	case EsEventTypeReserved9:
+		return "EsEventTypeReserved9"
 	default:
 		return fmt.Sprintf("EsEventType(%d)", e)
 	}
@@ -1058,6 +1116,19 @@ func (e EsNewClientResult) String() string {
 	default:
 		return fmt.Sprintf("EsNewClientResult(%d)", e)
 	}
+}
+
+// Error implements the error interface for [EsNewClientResult].
+func (e EsNewClientResult) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [EsNewClientResultSuccess], or e as a Go error otherwise.
+func (e EsNewClientResult) Err() error {
+	if e == EsNewClientResultSuccess {
+		return nil
+	}
+	return e
 }
 
 // See: https://developer.apple.com/documentation/EndpointSecurity/es_od_account_type_t
@@ -1297,6 +1368,19 @@ func (e EsRespondResult) String() string {
 	}
 }
 
+// Error implements the error interface for [EsRespondResult].
+func (e EsRespondResult) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [EsRespondResultSuccess], or e as a Go error otherwise.
+func (e EsRespondResult) Err() error {
+	if e == EsRespondResultSuccess {
+		return nil
+	}
+	return e
+}
+
 // See: https://developer.apple.com/documentation/EndpointSecurity/es_result_type_t
 type EsResultType int32
 
@@ -1337,6 +1421,19 @@ func (e EsReturn) String() string {
 	default:
 		return fmt.Sprintf("EsReturn(%d)", e)
 	}
+}
+
+// Error implements the error interface for [EsReturn].
+func (e EsReturn) Error() string {
+	return e.String()
+}
+
+// Err returns nil if e is [EsReturnSuccess], or e as a Go error otherwise.
+func (e EsReturn) Err() error {
+	if e == EsReturnSuccess {
+		return nil
+	}
+	return e
 }
 
 // See: https://developer.apple.com/documentation/EndpointSecurity/es_set_or_clear_t

@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -55,6 +56,7 @@ func (vc VNVideoProcessorClass) Alloc() VNVideoProcessor {
 //
 //   - [VNVideoProcessor.AddRequestProcessingOptionsError]: Adds a request with processing options to the video processor.
 //   - [VNVideoProcessor.RemoveRequestError]: Removes a Vision request from the video processor’s request queue.
+//   - [VNVideoProcessor.AnalyzeTimeRangeError]: Analyzes a time range of video content.
 //   - [VNVideoProcessor.Cancel]: Cancels the video processing.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVideoProcessor
@@ -82,6 +84,7 @@ func VNVideoProcessorFromID(id objc.ID) VNVideoProcessor {
 //
 //   - [IVNVideoProcessor.AddRequestProcessingOptionsError]: Adds a request with processing options to the video processor.
 //   - [IVNVideoProcessor.RemoveRequestError]: Removes a Vision request from the video processor’s request queue.
+//   - [IVNVideoProcessor.AnalyzeTimeRangeError]: Analyzes a time range of video content.
 //   - [IVNVideoProcessor.Cancel]: Cancels the video processing.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVideoProcessor
@@ -99,6 +102,8 @@ type IVNVideoProcessor interface {
 	AddRequestProcessingOptionsError(request IVNRequest, processingOptions IVNVideoProcessorRequestProcessingOptions) (bool, error)
 	// Removes a Vision request from the video processor’s request queue.
 	RemoveRequestError(request IVNRequest) (bool, error)
+	// Analyzes a time range of video content.
+	AnalyzeTimeRangeError(timeRange coremedia.CMTimeRange) (bool, error)
 	// Cancels the video processing.
 	Cancel()
 }
@@ -122,8 +127,12 @@ func NewVNVideoProcessor() VNVideoProcessor {
 	return rv
 }
 
-// Deprecated: use NewVNVideoProcessor instead.
-var NewVideoProcessor = NewVNVideoProcessor
+// Deprecated: Use [NewVNVideoProcessor] instead.
+//
+//go:fix inline
+func NewVideoProcessor() VNVideoProcessor {
+	return NewVNVideoProcessor()
+}
 
 // Creates a video processor to perform Vision requests against the specified
 // video asset.
@@ -138,8 +147,12 @@ func NewVNVideoProcessorWithURL(videoURL foundation.NSURL) VNVideoProcessor {
 	return VNVideoProcessorFromID(rv)
 }
 
-// Deprecated: use NewVNVideoProcessorWithURL instead.
-var NewVideoProcessorWithURL = NewVNVideoProcessorWithURL
+// Deprecated: Use [NewVNVideoProcessorWithURL] instead.
+//
+//go:fix inline
+func NewVideoProcessorWithURL(videoURL foundation.NSURL) VNVideoProcessor {
+	return NewVNVideoProcessorWithURL(videoURL)
+}
 
 // Creates a video processor to perform Vision requests against the specified
 // video asset.
@@ -194,6 +207,32 @@ func (v VNVideoProcessor) RemoveRequestError(request IVNRequest) (bool, error) {
 	}
 	if !rv {
 		return false, errors.New("removeRequest:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+
+// Analyzes a time range of video content.
+//
+// timeRange: The time range to analyze. The value must be within the time range of the
+// video asset.
+//
+// # Discussion
+//
+// The system executes this method synchronously, so you typically call it
+// from a separate dispatch queue. It returns when the video processor
+// finishes analyzing the time range or if an error prevents processing.
+//
+// See: https://developer.apple.com/documentation/Vision/VNVideoProcessor/analyze(_:)
+func (v VNVideoProcessor) AnalyzeTimeRangeError(timeRange coremedia.CMTimeRange) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[bool](v.ID, objc.Sel("analyzeTimeRange:error:"), timeRange, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("analyzeTimeRange:error: returned NO with nil NSError")
 	}
 	return rv, nil
 

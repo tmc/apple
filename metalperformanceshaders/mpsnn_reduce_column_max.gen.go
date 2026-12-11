@@ -88,8 +88,12 @@ func NewMPSNNReduceColumnMax() MPSNNReduceColumnMax {
 	return rv
 }
 
-// Deprecated: use NewMPSNNReduceColumnMax instead.
-var NewReduceColumnMax = NewMPSNNReduceColumnMax
+// Deprecated: Use [NewMPSNNReduceColumnMax] instead.
+//
+//go:fix inline
+func NewReduceColumnMax() MPSNNReduceColumnMax {
+	return NewMPSNNReduceColumnMax()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSNNReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMax {
@@ -98,8 +102,12 @@ func NewMPSNNReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceC
 	return MPSNNReduceColumnMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceColumnMaxWithCoder instead.
-var NewReduceColumnMaxWithCoder = NewMPSNNReduceColumnMaxWithCoder
+// Deprecated: Use [NewMPSNNReduceColumnMaxWithCoder] instead.
+//
+//go:fix inline
+func NewReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMax {
+	return NewMPSNNReduceColumnMaxWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMax/init(coder:device:)
 func NewMPSNNReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMax {
@@ -108,8 +116,12 @@ func NewMPSNNReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device
 	return MPSNNReduceColumnMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceColumnMaxWithCoderDevice instead.
-var NewReduceColumnMaxWithCoderDevice = NewMPSNNReduceColumnMaxWithCoderDevice
+// Deprecated: Use [NewMPSNNReduceColumnMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMax {
+	return NewMPSNNReduceColumnMaxWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMax/init(device:)
 func NewMPSNNReduceColumnMaxWithDevice(device metal.MTLDevice) MPSNNReduceColumnMax {
@@ -118,5 +130,9 @@ func NewMPSNNReduceColumnMaxWithDevice(device metal.MTLDevice) MPSNNReduceColumn
 	return MPSNNReduceColumnMaxFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReduceColumnMaxWithDevice instead.
-var NewReduceColumnMaxWithDevice = NewMPSNNReduceColumnMaxWithDevice
+// Deprecated: Use [NewMPSNNReduceColumnMaxWithDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMaxWithDevice(device metal.MTLDevice) MPSNNReduceColumnMax {
+	return NewMPSNNReduceColumnMaxWithDevice(device)
+}

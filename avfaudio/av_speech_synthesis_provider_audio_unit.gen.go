@@ -65,8 +65,7 @@ func (ac AVSpeechSynthesisProviderAudioUnitClass) Alloc() AVSpeechSynthesisProvi
 //
 // # Supplying metadata
 //
-//   - [AVSpeechSynthesisProviderAudioUnit.SpeechSynthesisOutputMetadataBlock]: A block that subclasses use to send marker information to the host.
-//   - [AVSpeechSynthesisProviderAudioUnit.SetSpeechSynthesisOutputMetadataBlock]
+//   - [AVSpeechSynthesisProviderAudioUnit.SetSpeechSynthesisOutputMetadataBlock]: A block that subclasses use to send marker information to the host.
 //
 // # Getting and setting voices
 //
@@ -100,8 +99,7 @@ func AVSpeechSynthesisProviderAudioUnitFromID(id objc.ID) AVSpeechSynthesisProvi
 //
 // # Supplying metadata
 //
-//   - [IAVSpeechSynthesisProviderAudioUnit.SpeechSynthesisOutputMetadataBlock]: A block that subclasses use to send marker information to the host.
-//   - [IAVSpeechSynthesisProviderAudioUnit.SetSpeechSynthesisOutputMetadataBlock]
+//   - [IAVSpeechSynthesisProviderAudioUnit.SetSpeechSynthesisOutputMetadataBlock]: A block that subclasses use to send marker information to the host.
 //
 // # Getting and setting voices
 //
@@ -124,7 +122,6 @@ type IAVSpeechSynthesisProviderAudioUnit interface {
 	// Topic: Supplying metadata
 
 	// A block that subclasses use to send marker information to the host.
-	SpeechSynthesisOutputMetadataBlock() AVSpeechSynthesisMarkerArrayAVSpeechSynthesisProviderRequestHandler
 	SetSpeechSynthesisOutputMetadataBlock(value AVSpeechSynthesisMarkerArrayAVSpeechSynthesisProviderRequestHandler)
 
 	// Topic: Getting and setting voices
@@ -208,11 +205,6 @@ func (s AVSpeechSynthesisProviderAudioUnit) CancelSpeechRequest() {
 // replaces that audio buffer range’s marker data.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisProviderAudioUnit/speechSynthesisOutputMetadataBlock
-func (s AVSpeechSynthesisProviderAudioUnit) SpeechSynthesisOutputMetadataBlock() AVSpeechSynthesisMarkerArrayAVSpeechSynthesisProviderRequestHandler {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("speechSynthesisOutputMetadataBlock"))
-	_ = rv
-	return nil
-}
 func (s AVSpeechSynthesisProviderAudioUnit) SetSpeechSynthesisOutputMetadataBlock(value AVSpeechSynthesisMarkerArrayAVSpeechSynthesisProviderRequestHandler) {
 	block, cleanup := NewAVSpeechSynthesisMarkerArrayAVSpeechSynthesisProviderRequestBlock(value)
 	defer cleanup()

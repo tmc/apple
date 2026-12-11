@@ -86,8 +86,12 @@ func NewMPSCNNInstanceNormalizationGradient() MPSCNNInstanceNormalizationGradien
 	return rv
 }
 
-// Deprecated: use NewMPSCNNInstanceNormalizationGradient instead.
-var NewCNNInstanceNormalizationGradient = NewMPSCNNInstanceNormalizationGradient
+// Deprecated: Use [NewMPSCNNInstanceNormalizationGradient] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationGradient() MPSCNNInstanceNormalizationGradient {
+	return NewMPSCNNInstanceNormalizationGradient()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSCNNInstanceNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNInstanceNormalizationGradient {
@@ -96,8 +100,12 @@ func NewMPSCNNInstanceNormalizationGradientWithCoder(aDecoder foundation.INSCode
 	return MPSCNNInstanceNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNInstanceNormalizationGradientWithCoder instead.
-var NewCNNInstanceNormalizationGradientWithCoder = NewMPSCNNInstanceNormalizationGradientWithCoder
+// Deprecated: Use [NewMPSCNNInstanceNormalizationGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNInstanceNormalizationGradient {
+	return NewMPSCNNInstanceNormalizationGradientWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
 func NewMPSCNNInstanceNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNInstanceNormalizationGradient {
@@ -106,8 +114,12 @@ func NewMPSCNNInstanceNormalizationGradientWithCoderDevice(aDecoder foundation.I
 	return MPSCNNInstanceNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNInstanceNormalizationGradientWithCoderDevice instead.
-var NewCNNInstanceNormalizationGradientWithCoderDevice = NewMPSCNNInstanceNormalizationGradientWithCoderDevice
+// Deprecated: Use [NewMPSCNNInstanceNormalizationGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNInstanceNormalizationGradient {
+	return NewMPSCNNInstanceNormalizationGradientWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
 func NewMPSCNNInstanceNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNInstanceNormalizationGradient {
@@ -116,5 +128,9 @@ func NewMPSCNNInstanceNormalizationGradientWithDevice(device metal.MTLDevice) MP
 	return MPSCNNInstanceNormalizationGradientFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNInstanceNormalizationGradientWithDevice instead.
-var NewCNNInstanceNormalizationGradientWithDevice = NewMPSCNNInstanceNormalizationGradientWithDevice
+// Deprecated: Use [NewMPSCNNInstanceNormalizationGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNInstanceNormalizationGradient {
+	return NewMPSCNNInstanceNormalizationGradientWithDevice(device)
+}

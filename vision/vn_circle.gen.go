@@ -135,8 +135,12 @@ func NewVNCircle() VNCircle {
 	return rv
 }
 
-// Deprecated: use NewVNCircle instead.
-var NewCircle = NewVNCircle
+// Deprecated: Use [NewVNCircle] instead.
+//
+//go:fix inline
+func NewCircle() VNCircle {
+	return NewVNCircle()
+}
 
 // Creates a circle with the specified center and diameter.
 //
@@ -151,8 +155,12 @@ func NewVNCircleWithCenterDiameter(center IVNPoint, diameter float64) VNCircle {
 	return VNCircleFromID(rv)
 }
 
-// Deprecated: use NewVNCircleWithCenterDiameter instead.
-var NewCircleWithCenterDiameter = NewVNCircleWithCenterDiameter
+// Deprecated: Use [NewVNCircleWithCenterDiameter] instead.
+//
+//go:fix inline
+func NewCircleWithCenterDiameter(center IVNPoint, diameter float64) VNCircle {
+	return NewVNCircleWithCenterDiameter(center, diameter)
+}
 
 // Creates a circle with the specified center and radius.
 //
@@ -167,8 +175,12 @@ func NewVNCircleWithCenterRadius(center IVNPoint, radius float64) VNCircle {
 	return VNCircleFromID(rv)
 }
 
-// Deprecated: use NewVNCircleWithCenterRadius instead.
-var NewCircleWithCenterRadius = NewVNCircleWithCenterRadius
+// Deprecated: Use [NewVNCircleWithCenterRadius] instead.
+//
+//go:fix inline
+func NewCircleWithCenterRadius(center IVNPoint, radius float64) VNCircle {
+	return NewVNCircleWithCenterRadius(center, radius)
+}
 
 // See: https://developer.apple.com/documentation/Vision/VNCircle/init(coder:)
 func NewVNCircleWithCoder(coder foundation.INSCoder) VNCircle {
@@ -177,8 +189,12 @@ func NewVNCircleWithCoder(coder foundation.INSCoder) VNCircle {
 	return VNCircleFromID(rv)
 }
 
-// Deprecated: use NewVNCircleWithCoder instead.
-var NewCircleWithCoder = NewVNCircleWithCoder
+// Deprecated: Use [NewVNCircleWithCoder] instead.
+//
+//go:fix inline
+func NewCircleWithCoder(coder foundation.INSCoder) VNCircle {
+	return NewVNCircleWithCoder(coder)
+}
 
 // Creates a circle with the specified center and radius.
 //

@@ -52,6 +52,9 @@ func (mc MPSImageNormalizedHistogramClass) Alloc() MPSImageNormalizedHistogram {
 //
 // # Instance Properties
 //
+//   - [MPSImageNormalizedHistogram.ClipRectSource]
+//   - [MPSImageNormalizedHistogram.SetClipRectSource]
+//   - [MPSImageNormalizedHistogram.HistogramInfo]
 //   - [MPSImageNormalizedHistogram.ZeroHistogram]
 //   - [MPSImageNormalizedHistogram.SetZeroHistogram]
 //
@@ -83,6 +86,9 @@ func MPSImageNormalizedHistogramFromID(id objc.ID) MPSImageNormalizedHistogram {
 //
 // # Instance Properties
 //
+//   - [IMPSImageNormalizedHistogram.ClipRectSource]
+//   - [IMPSImageNormalizedHistogram.SetClipRectSource]
+//   - [IMPSImageNormalizedHistogram.HistogramInfo]
 //   - [IMPSImageNormalizedHistogram.ZeroHistogram]
 //   - [IMPSImageNormalizedHistogram.SetZeroHistogram]
 //
@@ -101,6 +107,9 @@ type IMPSImageNormalizedHistogram interface {
 
 	// Topic: Instance Properties
 
+	ClipRectSource() metal.MTLRegion
+	SetClipRectSource(value metal.MTLRegion)
+	HistogramInfo() MPSImageHistogramInfo
 	ZeroHistogram() bool
 	SetZeroHistogram(value bool)
 
@@ -129,8 +138,12 @@ func NewMPSImageNormalizedHistogram() MPSImageNormalizedHistogram {
 	return rv
 }
 
-// Deprecated: use NewMPSImageNormalizedHistogram instead.
-var NewImageNormalizedHistogram = NewMPSImageNormalizedHistogram
+// Deprecated: Use [NewMPSImageNormalizedHistogram] instead.
+//
+//go:fix inline
+func NewImageNormalizedHistogram() MPSImageNormalizedHistogram {
+	return NewMPSImageNormalizedHistogram()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageNormalizedHistogramWithCoder(aDecoder foundation.INSCoder) MPSImageNormalizedHistogram {
@@ -139,8 +152,12 @@ func NewMPSImageNormalizedHistogramWithCoder(aDecoder foundation.INSCoder) MPSIm
 	return MPSImageNormalizedHistogramFromID(rv)
 }
 
-// Deprecated: use NewMPSImageNormalizedHistogramWithCoder instead.
-var NewImageNormalizedHistogramWithCoder = NewMPSImageNormalizedHistogramWithCoder
+// Deprecated: Use [NewMPSImageNormalizedHistogramWithCoder] instead.
+//
+//go:fix inline
+func NewImageNormalizedHistogramWithCoder(aDecoder foundation.INSCoder) MPSImageNormalizedHistogram {
+	return NewMPSImageNormalizedHistogramWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageNormalizedHistogram/init(coder:device:)
 func NewMPSImageNormalizedHistogramWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageNormalizedHistogram {
@@ -149,8 +166,12 @@ func NewMPSImageNormalizedHistogramWithCoderDevice(aDecoder foundation.INSCoder,
 	return MPSImageNormalizedHistogramFromID(rv)
 }
 
-// Deprecated: use NewMPSImageNormalizedHistogramWithCoderDevice instead.
-var NewImageNormalizedHistogramWithCoderDevice = NewMPSImageNormalizedHistogramWithCoderDevice
+// Deprecated: Use [NewMPSImageNormalizedHistogramWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageNormalizedHistogramWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageNormalizedHistogram {
+	return NewMPSImageNormalizedHistogramWithCoderDevice(aDecoder, device)
+}
 
 // Initializes a new kernel object.
 //
@@ -173,8 +194,12 @@ func NewMPSImageNormalizedHistogramWithDevice(device metal.MTLDevice) MPSImageNo
 	return MPSImageNormalizedHistogramFromID(rv)
 }
 
-// Deprecated: use NewMPSImageNormalizedHistogramWithDevice instead.
-var NewImageNormalizedHistogramWithDevice = NewMPSImageNormalizedHistogramWithDevice
+// Deprecated: Use [NewMPSImageNormalizedHistogramWithDevice] instead.
+//
+//go:fix inline
+func NewImageNormalizedHistogramWithDevice(device metal.MTLDevice) MPSImageNormalizedHistogram {
+	return NewMPSImageNormalizedHistogramWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageNormalizedHistogram/init(device:histogramInfo:)
 func NewMPSImageNormalizedHistogramWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageNormalizedHistogram {
@@ -183,8 +208,12 @@ func NewMPSImageNormalizedHistogramWithDeviceHistogramInfo(device metal.MTLDevic
 	return MPSImageNormalizedHistogramFromID(rv)
 }
 
-// Deprecated: use NewMPSImageNormalizedHistogramWithDeviceHistogramInfo instead.
-var NewImageNormalizedHistogramWithDeviceHistogramInfo = NewMPSImageNormalizedHistogramWithDeviceHistogramInfo
+// Deprecated: Use [NewMPSImageNormalizedHistogramWithDeviceHistogramInfo] instead.
+//
+//go:fix inline
+func NewImageNormalizedHistogramWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageNormalizedHistogram {
+	return NewMPSImageNormalizedHistogramWithDeviceHistogramInfo(device, histogramInfo)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageNormalizedHistogram/init(device:histogramInfo:)
 func (i MPSImageNormalizedHistogram) InitWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageNormalizedHistogram {
@@ -201,6 +230,21 @@ func (i MPSImageNormalizedHistogram) EncodeToCommandBufferSourceTextureMinmaxTex
 func (i MPSImageNormalizedHistogram) HistogramSizeForSourceFormat(sourceFormat metal.MTLPixelFormat) uintptr {
 	rv := objc.Send[uintptr](i.ID, objc.Sel("histogramSizeForSourceFormat:"), sourceFormat)
 	return rv
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageNormalizedHistogram/clipRectSource
+func (i MPSImageNormalizedHistogram) ClipRectSource() metal.MTLRegion {
+	rv := objc.Send[metal.MTLRegion](i.ID, objc.Sel("clipRectSource"))
+	return metal.MTLRegion(rv)
+}
+func (i MPSImageNormalizedHistogram) SetClipRectSource(value metal.MTLRegion) {
+	objc.Send[struct{}](i.ID, objc.Sel("setClipRectSource:"), value)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageNormalizedHistogram/histogramInfo
+func (i MPSImageNormalizedHistogram) HistogramInfo() MPSImageHistogramInfo {
+	rv := objc.Send[MPSImageHistogramInfo](i.ID, objc.Sel("histogramInfo"))
+	return MPSImageHistogramInfo(rv)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageNormalizedHistogram/zeroHistogram

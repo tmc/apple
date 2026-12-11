@@ -86,8 +86,12 @@ func NewMPSRNNMatrixTrainingState() MPSRNNMatrixTrainingState {
 	return rv
 }
 
-// Deprecated: use NewMPSRNNMatrixTrainingState instead.
-var NewRNNMatrixTrainingState = NewMPSRNNMatrixTrainingState
+// Deprecated: Use [NewMPSRNNMatrixTrainingState] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingState() MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingState()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
 func NewMPSRNNMatrixTrainingStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNMatrixTrainingState {
@@ -96,8 +100,12 @@ func NewMPSRNNMatrixTrainingStateWithDeviceBufferSize(device metal.MTLDevice, bu
 	return MPSRNNMatrixTrainingStateFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixTrainingStateWithDeviceBufferSize instead.
-var NewRNNMatrixTrainingStateWithDeviceBufferSize = NewMPSRNNMatrixTrainingStateWithDeviceBufferSize
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithDeviceBufferSize(device, bufferSize)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
 func NewMPSRNNMatrixTrainingStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNMatrixTrainingState {
@@ -106,8 +114,12 @@ func NewMPSRNNMatrixTrainingStateWithDeviceResourceList(device metal.MTLDevice, 
 	return MPSRNNMatrixTrainingStateFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixTrainingStateWithDeviceResourceList instead.
-var NewRNNMatrixTrainingStateWithDeviceResourceList = NewMPSRNNMatrixTrainingStateWithDeviceResourceList
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithDeviceResourceList(device, resourceList)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
 func NewMPSRNNMatrixTrainingStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNMatrixTrainingState {
@@ -116,8 +128,12 @@ func NewMPSRNNMatrixTrainingStateWithDeviceTextureDescriptor(device metal.MTLDev
 	return MPSRNNMatrixTrainingStateFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixTrainingStateWithDeviceTextureDescriptor instead.
-var NewRNNMatrixTrainingStateWithDeviceTextureDescriptor = NewMPSRNNMatrixTrainingStateWithDeviceTextureDescriptor
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithDeviceTextureDescriptor(device, descriptor)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
 func NewMPSRNNMatrixTrainingStateWithResource(resource metal.MTLResource) MPSRNNMatrixTrainingState {
@@ -126,8 +142,12 @@ func NewMPSRNNMatrixTrainingStateWithResource(resource metal.MTLResource) MPSRNN
 	return MPSRNNMatrixTrainingStateFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixTrainingStateWithResource instead.
-var NewRNNMatrixTrainingStateWithResource = NewMPSRNNMatrixTrainingStateWithResource
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithResource] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithResource(resource metal.MTLResource) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithResource(resource)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
 func NewMPSRNNMatrixTrainingStateWithResources(resources []objectivec.IObject) MPSRNNMatrixTrainingState {
@@ -136,5 +156,9 @@ func NewMPSRNNMatrixTrainingStateWithResources(resources []objectivec.IObject) M
 	return MPSRNNMatrixTrainingStateFromID(rv)
 }
 
-// Deprecated: use NewMPSRNNMatrixTrainingStateWithResources instead.
-var NewRNNMatrixTrainingStateWithResources = NewMPSRNNMatrixTrainingStateWithResources
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithResources] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithResources(resources []objectivec.IObject) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithResources(resources)
+}

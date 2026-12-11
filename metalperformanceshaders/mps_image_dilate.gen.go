@@ -134,8 +134,12 @@ func NewMPSImageDilate() MPSImageDilate {
 	return rv
 }
 
-// Deprecated: use NewMPSImageDilate instead.
-var NewImageDilate = NewMPSImageDilate
+// Deprecated: Use [NewMPSImageDilate] instead.
+//
+//go:fix inline
+func NewImageDilate() MPSImageDilate {
+	return NewMPSImageDilate()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
 func NewMPSImageDilateWithCoder(aDecoder foundation.INSCoder) MPSImageDilate {
@@ -144,8 +148,12 @@ func NewMPSImageDilateWithCoder(aDecoder foundation.INSCoder) MPSImageDilate {
 	return MPSImageDilateFromID(rv)
 }
 
-// Deprecated: use NewMPSImageDilateWithCoder instead.
-var NewImageDilateWithCoder = NewMPSImageDilateWithCoder
+// Deprecated: Use [NewMPSImageDilateWithCoder] instead.
+//
+//go:fix inline
+func NewImageDilateWithCoder(aDecoder foundation.INSCoder) MPSImageDilate {
+	return NewMPSImageDilateWithCoder(aDecoder)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageDilate/init(coder:device:)
 func NewMPSImageDilateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageDilate {
@@ -154,8 +162,12 @@ func NewMPSImageDilateWithCoderDevice(aDecoder foundation.INSCoder, device metal
 	return MPSImageDilateFromID(rv)
 }
 
-// Deprecated: use NewMPSImageDilateWithCoderDevice instead.
-var NewImageDilateWithCoderDevice = NewMPSImageDilateWithCoderDevice
+// Deprecated: Use [NewMPSImageDilateWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageDilateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageDilate {
+	return NewMPSImageDilateWithCoderDevice(aDecoder, device)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
 func NewMPSImageDilateWithDevice(device metal.MTLDevice) MPSImageDilate {
@@ -164,8 +176,12 @@ func NewMPSImageDilateWithDevice(device metal.MTLDevice) MPSImageDilate {
 	return MPSImageDilateFromID(rv)
 }
 
-// Deprecated: use NewMPSImageDilateWithDevice instead.
-var NewImageDilateWithDevice = NewMPSImageDilateWithDevice
+// Deprecated: Use [NewMPSImageDilateWithDevice] instead.
+//
+//go:fix inline
+func NewImageDilateWithDevice(device metal.MTLDevice) MPSImageDilate {
+	return NewMPSImageDilateWithDevice(device)
+}
 
 // Initializes the kernel with a specified width, height, and weight values.
 //
@@ -202,8 +218,12 @@ func NewMPSImageDilateWithDeviceKernelWidthKernelHeightValues(device metal.MTLDe
 	return MPSImageDilateFromID(rv)
 }
 
-// Deprecated: use NewMPSImageDilateWithDeviceKernelWidthKernelHeightValues instead.
-var NewImageDilateWithDeviceKernelWidthKernelHeightValues = NewMPSImageDilateWithDeviceKernelWidthKernelHeightValues
+// Deprecated: Use [NewMPSImageDilateWithDeviceKernelWidthKernelHeightValues] instead.
+//
+//go:fix inline
+func NewImageDilateWithDeviceKernelWidthKernelHeightValues(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, values *float32) MPSImageDilate {
+	return NewMPSImageDilateWithDeviceKernelWidthKernelHeightValues(device, kernelWidth, kernelHeight, values)
+}
 
 // Initializes the kernel with a specified width, height, and weight values.
 //

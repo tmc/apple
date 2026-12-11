@@ -4,7 +4,6 @@ package applicationservices_test
 
 import (
 	"fmt"
-	"unsafe"
 
 	"github.com/tmc/apple/applicationservices"
 	"github.com/tmc/apple/corefoundation"
@@ -25,7 +24,7 @@ func ExampleHIShapeCreateWithRect() {
 		Origin: corefoundation.CGPoint{X: 10, Y: 20},
 		Size:   corefoundation.CGSize{Width: 100, Height: 50},
 	}
-	shape := applicationservices.HIShapeCreateWithRect(unsafe.Pointer(&rect))
+	shape := applicationservices.HIShapeCreateWithRect(&rect)
 	empty := applicationservices.HIShapeIsEmpty(shape)
 	fmt.Printf("Shape is empty: %t\n", empty)
 

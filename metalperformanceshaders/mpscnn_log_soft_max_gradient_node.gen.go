@@ -96,8 +96,12 @@ func NewMPSCNNLogSoftMaxGradientNode() MPSCNNLogSoftMaxGradientNode {
 	return rv
 }
 
-// Deprecated: use NewMPSCNNLogSoftMaxGradientNode instead.
-var NewCNNLogSoftMaxGradientNode = NewMPSCNNLogSoftMaxGradientNode
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradientNode] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradientNode() MPSCNNLogSoftMaxGradientNode {
+	return NewMPSCNNLogSoftMaxGradientNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLogSoftMaxGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func NewMPSCNNLogSoftMaxGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSCNNLogSoftMaxGradientNode {
@@ -106,8 +110,12 @@ func NewMPSCNNLogSoftMaxGradientNodeWithSourceGradientSourceImageGradientState(s
 	return MPSCNNLogSoftMaxGradientNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSCNNLogSoftMaxGradientNodeWithSourceGradientSourceImageGradientState instead.
-var NewCNNLogSoftMaxGradientNodeWithSourceGradientSourceImageGradientState = NewMPSCNNLogSoftMaxGradientNodeWithSourceGradientSourceImageGradientState
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradientNodeWithSourceGradientSourceImageGradientState] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSCNNLogSoftMaxGradientNode {
+	return NewMPSCNNLogSoftMaxGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient, sourceImage, gradientState)
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLogSoftMaxGradientNode/init(sourceGradient:sourceImage:gradientState:)
 func (c MPSCNNLogSoftMaxGradientNode) InitWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSCNNLogSoftMaxGradientNode {

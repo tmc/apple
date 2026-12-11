@@ -80,8 +80,12 @@ func NewMPSNNReductionFeatureChannelsMeanNode() MPSNNReductionFeatureChannelsMea
 	return rv
 }
 
-// Deprecated: use NewMPSNNReductionFeatureChannelsMeanNode instead.
-var NewReductionFeatureChannelsMeanNode = NewMPSNNReductionFeatureChannelsMeanNode
+// Deprecated: Use [NewMPSNNReductionFeatureChannelsMeanNode] instead.
+//
+//go:fix inline
+func NewReductionFeatureChannelsMeanNode() MPSNNReductionFeatureChannelsMeanNode {
+	return NewMPSNNReductionFeatureChannelsMeanNode()
+}
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
 func NewMPSNNReductionFeatureChannelsMeanNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsMeanNode {
@@ -90,5 +94,9 @@ func NewMPSNNReductionFeatureChannelsMeanNodeWithSource(sourceNode IMPSNNImageNo
 	return MPSNNReductionFeatureChannelsMeanNodeFromID(rv)
 }
 
-// Deprecated: use NewMPSNNReductionFeatureChannelsMeanNodeWithSource instead.
-var NewReductionFeatureChannelsMeanNodeWithSource = NewMPSNNReductionFeatureChannelsMeanNodeWithSource
+// Deprecated: Use [NewMPSNNReductionFeatureChannelsMeanNodeWithSource] instead.
+//
+//go:fix inline
+func NewReductionFeatureChannelsMeanNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsMeanNode {
+	return NewMPSNNReductionFeatureChannelsMeanNodeWithSource(sourceNode)
+}

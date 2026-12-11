@@ -159,8 +159,12 @@ func NewVNSequenceRequestHandler() VNSequenceRequestHandler {
 	return rv
 }
 
-// Deprecated: use NewVNSequenceRequestHandler instead.
-var NewSequenceRequestHandler = NewVNSequenceRequestHandler
+// Deprecated: Use [NewVNSequenceRequestHandler] instead.
+//
+//go:fix inline
+func NewSequenceRequestHandler() VNSequenceRequestHandler {
+	return NewVNSequenceRequestHandler()
+}
 
 // Schedules Vision requests to be performed on a Core Graphics image.
 //

@@ -89,8 +89,12 @@ func NewVNDetectFaceRectanglesRequest() VNDetectFaceRectanglesRequest {
 	return rv
 }
 
-// Deprecated: use NewVNDetectFaceRectanglesRequest instead.
-var NewDetectFaceRectanglesRequest = NewVNDetectFaceRectanglesRequest
+// Deprecated: Use [NewVNDetectFaceRectanglesRequest] instead.
+//
+//go:fix inline
+func NewDetectFaceRectanglesRequest() VNDetectFaceRectanglesRequest {
+	return NewVNDetectFaceRectanglesRequest()
+}
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -111,5 +115,9 @@ func NewVNDetectFaceRectanglesRequestWithCompletionHandler(completionHandler VNR
 	return VNDetectFaceRectanglesRequestFromID(rv)
 }
 
-// Deprecated: use NewVNDetectFaceRectanglesRequestWithCompletionHandler instead.
-var NewDetectFaceRectanglesRequestWithCompletionHandler = NewVNDetectFaceRectanglesRequestWithCompletionHandler
+// Deprecated: Use [NewVNDetectFaceRectanglesRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectFaceRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectFaceRectanglesRequest {
+	return NewVNDetectFaceRectanglesRequestWithCompletionHandler(completionHandler)
+}

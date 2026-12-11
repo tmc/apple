@@ -160,8 +160,12 @@ func NewMPSImageDescriptor() MPSImageDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMPSImageDescriptor instead.
-var NewImageDescriptor = NewMPSImageDescriptor
+// Deprecated: Use [NewMPSImageDescriptor] instead.
+//
+//go:fix inline
+func NewImageDescriptor() MPSImageDescriptor {
+	return NewMPSImageDescriptor()
+}
 
 // Creates an image descriptor for a single image.
 //
@@ -183,8 +187,12 @@ func NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFor
 	return MPSImageDescriptorFromID(rv)
 }
 
-// Deprecated: use NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels instead.
-var NewImageDescriptorWithChannelFormatWidthHeightFeatureChannels = NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels
+// Deprecated: Use [NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels] instead.
+//
+//go:fix inline
+func NewImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint) MPSImageDescriptor {
+	return NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFormat, width, height, featureChannels)
+}
 
 // Creates an image descriptor for an image container with options to set
 // texture usage and batch size (number of images).
@@ -211,8 +219,12 @@ func NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfIma
 	return MPSImageDescriptorFromID(rv)
 }
 
-// Deprecated: use NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage instead.
-var NewImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage = NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage
+// Deprecated: Use [NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage] instead.
+//
+//go:fix inline
+func NewImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint, numberOfImages uint, usage metal.MTLTextureUsage) MPSImageDescriptor {
+	return NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage(channelFormat, width, height, featureChannels, numberOfImages, usage)
+}
 
 // The width of the image.
 //
