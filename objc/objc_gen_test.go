@@ -12,6 +12,14 @@ import (
 
 var _ func(Class, SEL, IMP, string) bool = AddMethod
 
+func TestEnsureLibObjCConcurrent(t *testing.T) {
+	var wg sync.WaitGroup
+	for range 32 {
+		wg.Go(ensureLibObjC)
+	}
+	wg.Wait()
+}
+
 func TestGetClassIsExact(t *testing.T) {
 	const (
 		exactName = "_GoGetClassExactTest"
