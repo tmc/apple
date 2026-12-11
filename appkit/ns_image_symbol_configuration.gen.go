@@ -124,12 +124,8 @@ func NewNSImageSymbolConfiguration() NSImageSymbolConfiguration {
 	return rv
 }
 
-// Deprecated: Use [NewNSImageSymbolConfiguration] instead.
-//
-//go:fix inline
-func NewImageSymbolConfiguration() NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfiguration()
-}
+// Deprecated: use NewNSImageSymbolConfiguration instead.
+var NewImageSymbolConfiguration = NewNSImageSymbolConfiguration
 
 // Create a configuration with a specific color rendering mode.
 //
@@ -139,12 +135,8 @@ func NewNSImageSymbolConfigurationWithColorRenderingMode(mode NSImageSymbolColor
 	return NSImageSymbolConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageSymbolConfigurationWithColorRenderingMode] instead.
-//
-//go:fix inline
-func NewImageSymbolConfigurationWithColorRenderingMode(mode NSImageSymbolColorRenderingMode) NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfigurationWithColorRenderingMode(mode)
-}
+// Deprecated: use NewNSImageSymbolConfigurationWithColorRenderingMode instead.
+var NewImageSymbolConfigurationWithColorRenderingMode = NewNSImageSymbolConfigurationWithColorRenderingMode
 
 // Creates a hierarchical color configuration using the color you specify.
 //
@@ -173,12 +165,8 @@ func NewNSImageSymbolConfigurationWithHierarchicalColor(hierarchicalColor INSCol
 	return NSImageSymbolConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageSymbolConfigurationWithHierarchicalColor] instead.
-//
-//go:fix inline
-func NewImageSymbolConfigurationWithHierarchicalColor(hierarchicalColor INSColor) NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfigurationWithHierarchicalColor(hierarchicalColor)
-}
+// Deprecated: use NewNSImageSymbolConfigurationWithHierarchicalColor instead.
+var NewImageSymbolConfigurationWithHierarchicalColor = NewNSImageSymbolConfigurationWithHierarchicalColor
 
 // Creates a color configuration by specifying a palette of colors.
 //
@@ -207,12 +195,8 @@ func NewNSImageSymbolConfigurationWithPaletteColors(paletteColors []NSColor) NSI
 	return NSImageSymbolConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageSymbolConfigurationWithPaletteColors] instead.
-//
-//go:fix inline
-func NewImageSymbolConfigurationWithPaletteColors(paletteColors []NSColor) NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfigurationWithPaletteColors(paletteColors)
-}
+// Deprecated: use NewNSImageSymbolConfigurationWithPaletteColors instead.
+var NewImageSymbolConfigurationWithPaletteColors = NewNSImageSymbolConfigurationWithPaletteColors
 
 // Creates a symbol configuration with the specified point size and font
 // weight.
@@ -223,12 +207,8 @@ func NewNSImageSymbolConfigurationWithPointSizeWeight(pointSize float64, weight 
 	return NSImageSymbolConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageSymbolConfigurationWithPointSizeWeight] instead.
-//
-//go:fix inline
-func NewImageSymbolConfigurationWithPointSizeWeight(pointSize float64, weight NSFontWeight) NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfigurationWithPointSizeWeight(pointSize, weight)
-}
+// Deprecated: use NewNSImageSymbolConfigurationWithPointSizeWeight instead.
+var NewImageSymbolConfigurationWithPointSizeWeight = NewNSImageSymbolConfigurationWithPointSizeWeight
 
 // Creates a symbol configuration with the specified point size, font weight,
 // and symbol scale.
@@ -239,12 +219,8 @@ func NewNSImageSymbolConfigurationWithPointSizeWeightScale(pointSize float64, we
 	return NSImageSymbolConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageSymbolConfigurationWithPointSizeWeightScale] instead.
-//
-//go:fix inline
-func NewImageSymbolConfigurationWithPointSizeWeightScale(pointSize float64, weight NSFontWeight, scale NSImageSymbolScale) NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfigurationWithPointSizeWeightScale(pointSize, weight, scale)
-}
+// Deprecated: use NewNSImageSymbolConfigurationWithPointSizeWeightScale instead.
+var NewImageSymbolConfigurationWithPointSizeWeightScale = NewNSImageSymbolConfigurationWithPointSizeWeightScale
 
 // Creates a symbol configuration using the scale you specify.
 //
@@ -260,12 +236,8 @@ func NewNSImageSymbolConfigurationWithScale(scale NSImageSymbolScale) NSImageSym
 	return NSImageSymbolConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageSymbolConfigurationWithScale] instead.
-//
-//go:fix inline
-func NewImageSymbolConfigurationWithScale(scale NSImageSymbolScale) NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfigurationWithScale(scale)
-}
+// Deprecated: use NewNSImageSymbolConfigurationWithScale instead.
+var NewImageSymbolConfigurationWithScale = NewNSImageSymbolConfigurationWithScale
 
 // Creates a symbol configuration with the specified text style.
 //
@@ -275,12 +247,8 @@ func NewNSImageSymbolConfigurationWithTextStyle(style NSFontTextStyle) NSImageSy
 	return NSImageSymbolConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageSymbolConfigurationWithTextStyle] instead.
-//
-//go:fix inline
-func NewImageSymbolConfigurationWithTextStyle(style NSFontTextStyle) NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfigurationWithTextStyle(style)
-}
+// Deprecated: use NewNSImageSymbolConfigurationWithTextStyle instead.
+var NewImageSymbolConfigurationWithTextStyle = NewNSImageSymbolConfigurationWithTextStyle
 
 // Creates a symbol configuration with the specified text style and symbol
 // scale.
@@ -291,12 +259,8 @@ func NewNSImageSymbolConfigurationWithTextStyleScale(style NSFontTextStyle, scal
 	return NSImageSymbolConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageSymbolConfigurationWithTextStyleScale] instead.
-//
-//go:fix inline
-func NewImageSymbolConfigurationWithTextStyleScale(style NSFontTextStyle, scale NSImageSymbolScale) NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfigurationWithTextStyleScale(style, scale)
-}
+// Deprecated: use NewNSImageSymbolConfigurationWithTextStyleScale instead.
+var NewImageSymbolConfigurationWithTextStyleScale = NewNSImageSymbolConfigurationWithTextStyleScale
 
 // Create a configuration with a specified variable value mode.
 //
@@ -306,12 +270,8 @@ func NewNSImageSymbolConfigurationWithVariableValueMode(variableValueMode NSImag
 	return NSImageSymbolConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageSymbolConfigurationWithVariableValueMode] instead.
-//
-//go:fix inline
-func NewImageSymbolConfigurationWithVariableValueMode(variableValueMode NSImageSymbolVariableValueMode) NSImageSymbolConfiguration {
-	return NewNSImageSymbolConfigurationWithVariableValueMode(variableValueMode)
-}
+// Deprecated: use NewNSImageSymbolConfigurationWithVariableValueMode instead.
+var NewImageSymbolConfigurationWithVariableValueMode = NewNSImageSymbolConfigurationWithVariableValueMode
 
 // Creates a configuration object by applying the values from the
 // configuration you specify.

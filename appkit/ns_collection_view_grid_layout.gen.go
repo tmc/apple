@@ -192,12 +192,8 @@ func NewNSCollectionViewGridLayout() NSCollectionViewGridLayout {
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionViewGridLayout] instead.
-//
-//go:fix inline
-func NewCollectionViewGridLayout() NSCollectionViewGridLayout {
-	return NewNSCollectionViewGridLayout()
-}
+// Deprecated: use NewNSCollectionViewGridLayout instead.
+var NewCollectionViewGridLayout = NewNSCollectionViewGridLayout
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
 func NewNSCollectionViewGridLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewGridLayout {
@@ -206,12 +202,8 @@ func NewNSCollectionViewGridLayoutWithCoder(coder foundation.INSCoder) NSCollect
 	return NSCollectionViewGridLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewGridLayoutWithCoder] instead.
-//
-//go:fix inline
-func NewCollectionViewGridLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewGridLayout {
-	return NewNSCollectionViewGridLayoutWithCoder(coder)
-}
+// Deprecated: use NewNSCollectionViewGridLayoutWithCoder instead.
+var NewCollectionViewGridLayoutWithCoder = NewNSCollectionViewGridLayoutWithCoder
 
 // The maximum number of rows to display in the collection view’s visible
 // area.

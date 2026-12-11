@@ -349,12 +349,8 @@ func NewNSSegmentedControl() NSSegmentedControl {
 	return rv
 }
 
-// Deprecated: Use [NewNSSegmentedControl] instead.
-//
-//go:fix inline
-func NewSegmentedControl() NSSegmentedControl {
-	return NewNSSegmentedControl()
-}
+// Deprecated: use NewNSSegmentedControl instead.
+var NewSegmentedControl = NewNSSegmentedControl
 
 // Initializes a control with data in an unarchiver.
 //
@@ -365,12 +361,8 @@ func NewNSSegmentedControlWithCoder(coder foundation.INSCoder) NSSegmentedContro
 	return NSSegmentedControlFromID(rv)
 }
 
-// Deprecated: Use [NewNSSegmentedControlWithCoder] instead.
-//
-//go:fix inline
-func NewSegmentedControlWithCoder(coder foundation.INSCoder) NSSegmentedControl {
-	return NewNSSegmentedControlWithCoder(coder)
-}
+// Deprecated: use NewNSSegmentedControlWithCoder instead.
+var NewSegmentedControlWithCoder = NewNSSegmentedControlWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -398,12 +390,8 @@ func NewNSSegmentedControlWithFrame(frameRect corefoundation.CGRect) NSSegmented
 	return NSSegmentedControlFromID(rv)
 }
 
-// Deprecated: Use [NewNSSegmentedControlWithFrame] instead.
-//
-//go:fix inline
-func NewSegmentedControlWithFrame(frameRect corefoundation.CGRect) NSSegmentedControl {
-	return NewNSSegmentedControlWithFrame(frameRect)
-}
+// Deprecated: use NewNSSegmentedControlWithFrame instead.
+var NewSegmentedControlWithFrame = NewNSSegmentedControlWithFrame
 
 // Creates a standard segmented control containing one segment for each of the
 // provided images.
@@ -432,12 +420,8 @@ func NewNSSegmentedControlWithImagesTrackingModeTargetAction(images []NSImage, t
 	return NSSegmentedControlFromID(rv)
 }
 
-// Deprecated: Use [NewNSSegmentedControlWithImagesTrackingModeTargetAction] instead.
-//
-//go:fix inline
-func NewSegmentedControlWithImagesTrackingModeTargetAction(images []NSImage, trackingMode NSSegmentSwitchTracking, target objectivec.IObject, action objc.SEL) NSSegmentedControl {
-	return NewNSSegmentedControlWithImagesTrackingModeTargetAction(images, trackingMode, target, action)
-}
+// Deprecated: use NewNSSegmentedControlWithImagesTrackingModeTargetAction instead.
+var NewSegmentedControlWithImagesTrackingModeTargetAction = NewNSSegmentedControlWithImagesTrackingModeTargetAction
 
 // Creates a standard segmented control containing one segment for each of the
 // provided labels.
@@ -461,12 +445,8 @@ func NewNSSegmentedControlWithLabelsTrackingModeTargetAction(labels []string, tr
 	return NSSegmentedControlFromID(rv)
 }
 
-// Deprecated: Use [NewNSSegmentedControlWithLabelsTrackingModeTargetAction] instead.
-//
-//go:fix inline
-func NewSegmentedControlWithLabelsTrackingModeTargetAction(labels []string, trackingMode NSSegmentSwitchTracking, target objectivec.IObject, action objc.SEL) NSSegmentedControl {
-	return NewNSSegmentedControlWithLabelsTrackingModeTargetAction(labels, trackingMode, target, action)
-}
+// Deprecated: use NewNSSegmentedControlWithLabelsTrackingModeTargetAction instead.
+var NewSegmentedControlWithLabelsTrackingModeTargetAction = NewNSSegmentedControlWithLabelsTrackingModeTargetAction
 
 // Returns the label of the specified segment.
 //

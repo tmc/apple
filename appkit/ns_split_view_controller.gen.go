@@ -208,12 +208,8 @@ func NewNSSplitViewController() NSSplitViewController {
 	return rv
 }
 
-// Deprecated: Use [NewNSSplitViewController] instead.
-//
-//go:fix inline
-func NewSplitViewController() NSSplitViewController {
-	return NewNSSplitViewController()
-}
+// Deprecated: use NewNSSplitViewController instead.
+var NewSplitViewController = NewNSSplitViewController
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
 func NewNSSplitViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewController {
@@ -222,12 +218,8 @@ func NewNSSplitViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewCon
 	return NSSplitViewControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSSplitViewControllerWithCoder] instead.
-//
-//go:fix inline
-func NewSplitViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewController {
-	return NewNSSplitViewControllerWithCoder(coder)
-}
+// Deprecated: use NewNSSplitViewControllerWithCoder instead.
+var NewSplitViewControllerWithCoder = NewNSSplitViewControllerWithCoder
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -263,12 +255,8 @@ func NewNSSplitViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundle
 	return NSSplitViewControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSSplitViewControllerWithNibNameBundle] instead.
-//
-//go:fix inline
-func NewSplitViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSSplitViewController {
-	return NewNSSplitViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
-}
+// Deprecated: use NewNSSplitViewControllerWithNibNameBundle instead.
+var NewSplitViewControllerWithNibNameBundle = NewNSSplitViewControllerWithNibNameBundle
 
 // Returns the corresponding split view item for the specified child view
 // controller of the split view controller.

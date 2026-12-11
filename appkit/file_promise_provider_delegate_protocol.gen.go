@@ -85,7 +85,8 @@ func (o NSFilePromiseProviderDelegateObject) FilePromiseProviderFileNameForType(
 // [NSFileCoordinator]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator
 // [OperationQueue]: https://developer.apple.com/documentation/Foundation/OperationQueue
 func (o NSFilePromiseProviderDelegateObject) FilePromiseProviderWritePromiseToURLCompletionHandler(filePromiseProvider INSFilePromiseProvider, url foundation.NSURL, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("filePromiseProvider:writePromiseToURL:completionHandler:"), filePromiseProvider, url, _block2)
 }
 
@@ -101,8 +102,8 @@ func (o NSFilePromiseProviderDelegateObject) FilePromiseProviderWritePromiseToUR
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFilePromiseProviderDelegate/operationQueue(for:)
 func (o NSFilePromiseProviderDelegateObject) OperationQueueForFilePromiseProvider(filePromiseProvider INSFilePromiseProvider) foundation.OperationQueue {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("operationQueueForFilePromiseProvider:"), filePromiseProvider)
-	return foundation.NSOperationQueueFromID(rv)
+	rv := objc.Send[foundation.NSOperationQueue](o.ID, objc.Sel("operationQueueForFilePromiseProvider:"), filePromiseProvider)
+	return foundation.OperationQueue(rv)
 }
 
 // NSFilePromiseProviderDelegateConfig holds optional typed callbacks for [NSFilePromiseProviderDelegate] methods.
@@ -122,12 +123,9 @@ type NSFilePromiseProviderDelegateConfig struct {
 
 // NewNSFilePromiseProviderDelegate creates an Objective-C object implementing the [NSFilePromiseProviderDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSFilePromiseProviderDelegateObject] satisfies the [NSFilePromiseProviderDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -136,42 +134,48 @@ type NSFilePromiseProviderDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsfilepromiseproviderdelegate
 func NewNSFilePromiseProviderDelegate(config NSFilePromiseProviderDelegateConfig) NSFilePromiseProviderDelegateObject {
-	instance, err := delegateClassNSFilePromiseProviderDelegate.New(&config, []bool{
-		config.OperationQueueForFilePromiseProvider != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSFilePromiseProviderDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSFilePromiseProviderDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.OperationQueueForFilePromiseProvider != nil {
+		fn := config.OperationQueueForFilePromiseProvider
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("operationQueueForFilePromiseProvider:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, filePromiseProviderID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSFilePromiseProviderDelegate", "operationQueueForFilePromiseProvider:")
+					}
+				}()
+				filePromiseProvider := NSFilePromiseProviderFromID(filePromiseProviderID)
+				_delegateResult := fn(filePromiseProvider).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSFilePromiseProviderDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSFilePromiseProviderDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSFilePromiseProviderDelegateObjectFromID(instance)
 }
-
-// delegateClassNSFilePromiseProviderDelegate holds the Objective-C classes behind
-// [NewNSFilePromiseProviderDelegate]. Its methods are shared by every object and find the
-// object's [NSFilePromiseProviderDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSFilePromiseProviderDelegate = objc.NewDelegateClass("NSFilePromiseProviderDelegate",
-	objc.DelegateMethod{
-		Selector: "operationQueueForFilePromiseProvider:",
-		Fn: func(self objc.ID, _cmd objc.SEL, filePromiseProviderID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFilePromiseProviderDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.OperationQueueForFilePromiseProvider == nil {
-				return
-			}
-			fn := _delegateConfig.OperationQueueForFilePromiseProvider
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSFilePromiseProviderDelegate", "operationQueueForFilePromiseProvider:")
-				}
-			}()
-			filePromiseProvider := NSFilePromiseProviderFromID(filePromiseProviderID)
-			_delegateResult = fn(filePromiseProvider).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

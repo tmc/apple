@@ -1284,9 +1284,6 @@ type IconSelectorValue = uint32
 // See: https://developer.apple.com/documentation/applicationservices/icontransformtype
 type IconTransformType = int16
 
-// See: https://developer.apple.com/documentation/applicationservices/launchflags
-type LaunchFlags = uint16
-
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/applicationservices/ncmconcatprofileset

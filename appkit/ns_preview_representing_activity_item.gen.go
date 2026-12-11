@@ -121,12 +121,8 @@ func NewNSPreviewRepresentingActivityItem() NSPreviewRepresentingActivityItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSPreviewRepresentingActivityItem] instead.
-//
-//go:fix inline
-func NewPreviewRepresentingActivityItem() NSPreviewRepresentingActivityItem {
-	return NewNSPreviewRepresentingActivityItem()
-}
+// Deprecated: use NewNSPreviewRepresentingActivityItem instead.
+var NewPreviewRepresentingActivityItem = NewNSPreviewRepresentingActivityItem
 
 // Creates a metadata object with the title, image, and icon for a shareable
 // item.
@@ -158,12 +154,8 @@ func NewNSPreviewRepresentingActivityItemWithItemTitleImageIcon(item objectivec.
 	return NSPreviewRepresentingActivityItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSPreviewRepresentingActivityItemWithItemTitleImageIcon] instead.
-//
-//go:fix inline
-func NewPreviewRepresentingActivityItemWithItemTitleImageIcon(item objectivec.IObject, title string, image INSImage, icon INSImage) NSPreviewRepresentingActivityItem {
-	return NewNSPreviewRepresentingActivityItemWithItemTitleImageIcon(item, title, image, icon)
-}
+// Deprecated: use NewNSPreviewRepresentingActivityItemWithItemTitleImageIcon instead.
+var NewPreviewRepresentingActivityItemWithItemTitleImageIcon = NewNSPreviewRepresentingActivityItemWithItemTitleImageIcon
 
 // Creates a metadata object that provides a title and images for a shareable
 // item.
@@ -195,12 +187,8 @@ func NewNSPreviewRepresentingActivityItemWithItemTitleImageProviderIconProvider(
 	return NSPreviewRepresentingActivityItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSPreviewRepresentingActivityItemWithItemTitleImageProviderIconProvider] instead.
-//
-//go:fix inline
-func NewPreviewRepresentingActivityItemWithItemTitleImageProviderIconProvider(item objectivec.IObject, title string, imageProvider foundation.NSItemProvider, iconProvider foundation.NSItemProvider) NSPreviewRepresentingActivityItem {
-	return NewNSPreviewRepresentingActivityItemWithItemTitleImageProviderIconProvider(item, title, imageProvider, iconProvider)
-}
+// Deprecated: use NewNSPreviewRepresentingActivityItemWithItemTitleImageProviderIconProvider instead.
+var NewPreviewRepresentingActivityItemWithItemTitleImageProviderIconProvider = NewNSPreviewRepresentingActivityItemWithItemTitleImageProviderIconProvider
 
 // Creates a metadata object with the title, image, and icon for a shareable
 // item.
@@ -264,16 +252,16 @@ func (p NSPreviewRepresentingActivityItem) InitWithItemTitleImageProviderIconPro
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPreviewRepresentableActivityItem/iconProvider
 func (p NSPreviewRepresentingActivityItem) IconProvider() foundation.NSItemProvider {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("iconProvider"))
-	return foundation.NSItemProviderFromID(rv)
+	rv := objc.Send[foundation.NSItemProvider](p.ID, objc.Sel("iconProvider"))
+	return foundation.NSItemProvider(rv)
 }
 
 // An object that provides a visual representation of the item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPreviewRepresentableActivityItem/imageProvider
 func (p NSPreviewRepresentingActivityItem) ImageProvider() foundation.NSItemProvider {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("imageProvider"))
-	return foundation.NSItemProviderFromID(rv)
+	rv := objc.Send[foundation.NSItemProvider](p.ID, objc.Sel("imageProvider"))
+	return foundation.NSItemProvider(rv)
 }
 
 // The app-specific item you want to share.

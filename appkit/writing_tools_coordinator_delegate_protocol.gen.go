@@ -125,7 +125,8 @@ func NSWritingToolsCoordinatorDelegateObjectFromID(id objc.ID) NSWritingToolsCoo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Delegate-swift.protocol/writingToolsCoordinator(_:requestsContextsFor:completion:)
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequestsContextsForScopeCompletion(writingToolsCoordinator INSWritingToolsCoordinator, scope NSWritingToolsCoordinatorContextScope, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:requestsContextsForScope:completion:"), writingToolsCoordinator, scope, _block2)
 }
 
@@ -191,7 +192,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequests
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Delegate-swift.protocol/writingToolsCoordinator(_:replace:in:proposedText:reason:animationParameters:completion:)
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorReplaceRangeInContextProposedTextReasonAnimationParametersCompletion(writingToolsCoordinator INSWritingToolsCoordinator, range_ foundation.NSRange, context objectivec.IObject, replacementText foundation.NSAttributedString, reason NSWritingToolsCoordinatorTextReplacementReason, animationParameters objectivec.IObject, completion AttributedStringHandler) {
-	_block6, _ := NewAttributedStringBlock(completion)
+	_block6, _cleanup6 := NewAttributedStringBlock(completion)
+	defer _cleanup6()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:replaceRange:inContext:proposedText:reason:animationParameters:completion:"), writingToolsCoordinator, range_, context, replacementText, reason, animationParameters, _block6)
 }
 
@@ -224,7 +226,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorReplaceR
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Delegate-swift.protocol/writingToolsCoordinator(_:select:in:completion:)
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorSelectRangesInContextCompletion(writingToolsCoordinator INSWritingToolsCoordinator, ranges []foundation.NSValue, context objectivec.IObject, completion VoidHandler) {
-	_block3, _ := NewVoidBlock(completion)
+	_block3, _cleanup3 := NewVoidBlock(completion)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:selectRanges:inContext:completion:"), writingToolsCoordinator, ranges, context, _block3)
 }
 
@@ -282,7 +285,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorSelectRa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Delegate-swift.protocol/writingToolsCoordinator(_:requestsPreviewFor:of:in:completion:)
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequestsPreviewForTextAnimationOfRangeInContextCompletion(writingToolsCoordinator INSWritingToolsCoordinator, textAnimation NSWritingToolsCoordinatorTextAnimation, range_ foundation.NSRange, context objectivec.IObject, completion NSTextPreviewArrayHandler) {
-	_block4, _ := NewNSTextPreviewArrayBlock(completion)
+	_block4, _cleanup4 := NewNSTextPreviewArrayBlock(completion)
+	defer _cleanup4()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:requestsPreviewForTextAnimation:ofRange:inContext:completion:"), writingToolsCoordinator, textAnimation, range_, context, _block4)
 }
 
@@ -332,7 +336,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequests
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Delegate-swift.protocol/writingToolsCoordinator(_:requestsPreviewFor:in:completion:)
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequestsPreviewForRectInContextCompletion(writingToolsCoordinator INSWritingToolsCoordinator, rect corefoundation.CGRect, context objectivec.IObject, completion TextPreviewHandler) {
-	_block3, _ := NewTextPreviewBlock(completion)
+	_block3, _cleanup3 := NewTextPreviewBlock(completion)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:requestsPreviewForRect:inContext:completion:"), writingToolsCoordinator, rect, context, _block3)
 }
 
@@ -390,7 +395,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequests
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Delegate-swift.protocol/writingToolsCoordinator(_:prepareFor:for:in:completion:)
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorPrepareForTextAnimationForRangeInContextCompletion(writingToolsCoordinator INSWritingToolsCoordinator, textAnimation NSWritingToolsCoordinatorTextAnimation, range_ foundation.NSRange, context objectivec.IObject, completion VoidHandler) {
-	_block4, _ := NewVoidBlock(completion)
+	_block4, _cleanup4 := NewVoidBlock(completion)
+	defer _cleanup4()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:prepareForTextAnimation:forRange:inContext:completion:"), writingToolsCoordinator, textAnimation, range_, context, _block4)
 }
 
@@ -434,7 +440,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorPrepareF
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Delegate-swift.protocol/writingToolsCoordinator(_:finish:for:in:completion:)
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorFinishTextAnimationForRangeInContextCompletion(writingToolsCoordinator INSWritingToolsCoordinator, textAnimation NSWritingToolsCoordinatorTextAnimation, range_ foundation.NSRange, context objectivec.IObject, completion VoidHandler) {
-	_block4, _ := NewVoidBlock(completion)
+	_block4, _cleanup4 := NewVoidBlock(completion)
+	defer _cleanup4()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:finishTextAnimation:forRange:inContext:completion:"), writingToolsCoordinator, textAnimation, range_, context, _block4)
 }
 
@@ -484,7 +491,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorFinishTe
 //
 // [NSTextLayoutManager]: https://developer.apple.com/documentation/UIKit/NSTextLayoutManager
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequestsBoundingBezierPathsForRangeInContextCompletion(writingToolsCoordinator INSWritingToolsCoordinator, range_ foundation.NSRange, context objectivec.IObject, completion NSBezierPathArrayHandler) {
-	_block3, _ := NewNSBezierPathArrayBlock(completion)
+	_block3, _cleanup3 := NewNSBezierPathArrayBlock(completion)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:requestsBoundingBezierPathsForRange:inContext:completion:"), writingToolsCoordinator, range_, context, _block3)
 }
 
@@ -531,7 +539,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequests
 //
 // [NSTextLayoutManager]: https://developer.apple.com/documentation/UIKit/NSTextLayoutManager
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequestsUnderlinePathsForRangeInContextCompletion(writingToolsCoordinator INSWritingToolsCoordinator, range_ foundation.NSRange, context objectivec.IObject, completion NSBezierPathArrayHandler) {
-	_block3, _ := NewNSBezierPathArrayBlock(completion)
+	_block3, _cleanup3 := NewNSBezierPathArrayBlock(completion)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:requestsUnderlinePathsForRange:inContext:completion:"), writingToolsCoordinator, range_, context, _block3)
 }
 
@@ -556,7 +565,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequests
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Delegate-swift.protocol/writingToolsCoordinator(_:willChangeTo:completion:)
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorWillChangeToStateCompletion(writingToolsCoordinator INSWritingToolsCoordinator, newState NSWritingToolsCoordinatorState, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:willChangeToState:completion:"), writingToolsCoordinator, newState, _block2)
 }
 
@@ -603,7 +613,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorWillChan
 //
 // [NSRange]: https://developer.apple.com/documentation/Foundation/NSRange-c.struct
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequestsRangeInContextWithIdentifierForPointCompletion(writingToolsCoordinator INSWritingToolsCoordinator, point corefoundation.CGPoint, completion NSRangeUUIDHandler) {
-	_block2, _ := NewNSRangeUUIDBlock(completion)
+	_block2, _cleanup2 := NewNSRangeUUIDBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:requestsRangeInContextWithIdentifierForPoint:completion:"), writingToolsCoordinator, point, _block2)
 }
 
@@ -660,7 +671,8 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequests
 //
 // [NSRange]: https://developer.apple.com/documentation/Foundation/NSRange-c.struct
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequestsSingleContainerSubrangesOfRangeInContextCompletion(writingToolsCoordinator INSWritingToolsCoordinator, range_ foundation.NSRange, context objectivec.IObject, completion NSValueArrayHandler) {
-	_block3, _ := NewNSValueArrayBlock(completion)
+	_block3, _cleanup3 := NewNSValueArrayBlock(completion)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:requestsSingleContainerSubrangesOfRange:inContext:completion:"), writingToolsCoordinator, range_, context, _block3)
 }
 
@@ -704,6 +716,7 @@ func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequests
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Delegate-swift.protocol/writingToolsCoordinator(_:requestsDecorationContainerViewFor:in:completion:)
 func (o NSWritingToolsCoordinatorDelegateObject) WritingToolsCoordinatorRequestsDecorationContainerViewForRangeInContextCompletion(writingToolsCoordinator INSWritingToolsCoordinator, range_ foundation.NSRange, context objectivec.IObject, completion ViewHandler) {
-	_block3, _ := NewViewBlock(completion)
+	_block3, _cleanup3 := NewViewBlock(completion)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("writingToolsCoordinator:requestsDecorationContainerViewForRange:inContext:completion:"), writingToolsCoordinator, range_, context, _block3)
 }

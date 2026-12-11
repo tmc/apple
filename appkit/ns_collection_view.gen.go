@@ -728,12 +728,8 @@ func NewNSCollectionView() NSCollectionView {
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionView] instead.
-//
-//go:fix inline
-func NewCollectionView() NSCollectionView {
-	return NewNSCollectionView()
-}
+// Deprecated: use NewNSCollectionView instead.
+var NewCollectionView = NewNSCollectionView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -750,12 +746,8 @@ func NewNSCollectionViewWithCoder(coder foundation.INSCoder) NSCollectionView {
 	return NSCollectionViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewWithCoder] instead.
-//
-//go:fix inline
-func NewCollectionViewWithCoder(coder foundation.INSCoder) NSCollectionView {
-	return NewNSCollectionViewWithCoder(coder)
-}
+// Deprecated: use NewNSCollectionViewWithCoder instead.
+var NewCollectionViewWithCoder = NewNSCollectionViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -779,12 +771,8 @@ func NewNSCollectionViewWithFrame(frameRect corefoundation.CGRect) NSCollectionV
 	return NSCollectionViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewWithFrame] instead.
-//
-//go:fix inline
-func NewCollectionViewWithFrame(frameRect corefoundation.CGRect) NSCollectionView {
-	return NewNSCollectionViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSCollectionViewWithFrame instead.
+var NewCollectionViewWithFrame = NewNSCollectionViewWithFrame
 
 // Creates or returns a reusable item object of the specified type.
 //
@@ -1452,8 +1440,8 @@ func (c NSCollectionView) IndexPathsForVisibleSupplementaryElementsOfKind(elemen
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/indexPath(for:)
 func (c NSCollectionView) IndexPathForItem(item INSCollectionViewItem) foundation.NSIndexPath {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPathForItem:"), item)
-	return foundation.NSIndexPathFromID(rv)
+	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPathForItem:"), item)
+	return foundation.NSIndexPath(rv)
 }
 
 // Returns the index path of the item at the specified point.
@@ -1475,8 +1463,8 @@ func (c NSCollectionView) IndexPathForItem(item INSCollectionViewItem) foundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/indexPathForItem(at:)
 func (c NSCollectionView) IndexPathForItemAtPoint(point corefoundation.CGPoint) foundation.NSIndexPath {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPathForItemAtPoint:"), point)
-	return foundation.NSIndexPathFromID(rv)
+	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPathForItemAtPoint:"), point)
+	return foundation.NSIndexPath(rv)
 }
 
 // Returns the item associated with the specified index path.
@@ -1637,7 +1625,8 @@ func (c NSCollectionView) LayoutAttributesForSupplementaryElementOfKindAtIndexPa
 func (c NSCollectionView) PerformBatchUpdatesCompletionHandler(updates VoidHandler, completionHandler BoolHandler) {
 	_block0, _cleanup0 := NewVoidBlock(updates)
 	defer _cleanup0()
-	_block1, _ := NewBoolBlock(completionHandler)
+	_block1, _cleanup1 := NewBoolBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("performBatchUpdates:completionHandler:"), _block0, _block1)
 }
 
@@ -2212,8 +2201,8 @@ func (c NSCollectionView) SetItemPrototype(value INSCollectionViewItem) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/selectionIndexes
 func (c NSCollectionView) SelectionIndexes() foundation.NSIndexSet {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("selectionIndexes"))
-	return foundation.NSIndexSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSIndexSet](c.ID, objc.Sel("selectionIndexes"))
+	return foundation.NSIndexSet(rv)
 }
 func (c NSCollectionView) SetSelectionIndexes(value foundation.NSIndexSet) {
 	objc.Send[struct{}](c.ID, objc.Sel("setSelectionIndexes:"), value)

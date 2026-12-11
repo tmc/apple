@@ -48,22 +48,22 @@ type NSAccessibilityProtocol interface {
 	// Returns the range of characters for the glyph that includes the specified character.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-	AccessibilityRangeForIndex(index int) foundation.Range
+	AccessibilityRangeForIndex(index int) foundation.NSRange
 
 	// Returns a range of characters that all have the same style as the specified character.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-	AccessibilityStyleRangeForIndex(index int) foundation.Range
+	AccessibilityStyleRangeForIndex(index int) foundation.NSRange
 
 	// Returns the range of characters in the specified line.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-	AccessibilityRangeForLine(line int) foundation.Range
+	AccessibilityRangeForLine(line int) foundation.NSRange
 
 	// Returns the range of characters for the glyph at the specified point.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range
+	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange
 
 	// Returns the cell at the specified column and row.
 	//
@@ -220,8 +220,8 @@ type NSAccessibilityProtocol interface {
 	// The column index range of the cell.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilityColumnIndexRange
-	AccessibilityColumnIndexRange() foundation.Range
-	SetAccessibilityColumnIndexRange(value foundation.Range)
+	AccessibilityColumnIndexRange() foundation.NSRange
+	SetAccessibilityColumnIndexRange(value foundation.NSRange)
 
 	// The column titles for the accessibility element.
 	//
@@ -628,8 +628,8 @@ type NSAccessibilityProtocol interface {
 	// The row index range of the cell.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilityRowIndexRange
-	AccessibilityRowIndexRange() foundation.Range
-	SetAccessibilityRowIndexRange(value foundation.Range)
+	AccessibilityRowIndexRange() foundation.NSRange
+	SetAccessibilityRowIndexRange(value foundation.NSRange)
 
 	// The row accessibility elements for the table or outline.
 	//
@@ -694,8 +694,8 @@ type NSAccessibilityProtocol interface {
 	// The range of the currently selected text.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilitySelectedTextRange
-	AccessibilitySelectedTextRange() foundation.Range
-	SetAccessibilitySelectedTextRange(value foundation.Range)
+	AccessibilitySelectedTextRange() foundation.NSRange
+	SetAccessibilitySelectedTextRange(value foundation.NSRange)
 
 	// An array of ranges for the currently selected text.
 	//
@@ -712,8 +712,8 @@ type NSAccessibilityProtocol interface {
 	// The range of characters that the accessibility element displays.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilitySharedCharacterRange
-	AccessibilitySharedCharacterRange() foundation.Range
-	SetAccessibilitySharedCharacterRange(value foundation.Range)
+	AccessibilitySharedCharacterRange() foundation.NSRange
+	SetAccessibilitySharedCharacterRange(value foundation.NSRange)
 
 	// An array of elements that shares the keyboard focus with the accessibility element.
 	//
@@ -844,8 +844,8 @@ type NSAccessibilityProtocol interface {
 	// The range of visible characters in the document.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilityVisibleCharacterRange
-	AccessibilityVisibleCharacterRange() foundation.Range
-	SetAccessibilityVisibleCharacterRange(value foundation.Range)
+	AccessibilityVisibleCharacterRange() foundation.NSRange
+	SetAccessibilityVisibleCharacterRange(value foundation.NSRange)
 
 	// The accessibility element’s visible child accessibility elements.
 	//
@@ -946,8 +946,8 @@ func (o NSAccessibilityProtocolObject) AccessibilityStringForRange(range_ founda
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityAttributedString(for:)
 func (o NSAccessibilityProtocolObject) AccessibilityAttributedStringForRange(range_ foundation.NSRange) foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
+	return rv
 }
 
 // Returns the rich text format (RTF) data that describes the specified range
@@ -961,8 +961,8 @@ func (o NSAccessibilityProtocolObject) AccessibilityAttributedStringForRange(ran
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRTF(for:)
 func (o NSAccessibilityProtocolObject) AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilityRTFForRange:"), range_)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](o.ID, objc.Sel("accessibilityRTFForRange:"), range_)
+	return rv
 }
 
 // Returns the rectangle that encloses the specified range of characters.
@@ -1014,9 +1014,9 @@ func (o NSAccessibilityProtocolObject) AccessibilityLineForIndex(index int) int 
 // additional characters if that character is part of a multicharacter glyph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-func (o NSAccessibilityProtocolObject) AccessibilityRangeForIndex(index int) foundation.Range {
+func (o NSAccessibilityProtocolObject) AccessibilityRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return rv
 }
 
 // Returns a range of characters that all have the same style as the specified
@@ -1037,9 +1037,9 @@ func (o NSAccessibilityProtocolObject) AccessibilityRangeForIndex(index int) fou
 // returns only the specified character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-func (o NSAccessibilityProtocolObject) AccessibilityStyleRangeForIndex(index int) foundation.Range {
+func (o NSAccessibilityProtocolObject) AccessibilityStyleRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityStyleRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return rv
 }
 
 // Returns the range of characters in the specified line.
@@ -1052,9 +1052,9 @@ func (o NSAccessibilityProtocolObject) AccessibilityStyleRangeForIndex(index int
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-func (o NSAccessibilityProtocolObject) AccessibilityRangeForLine(line int) foundation.Range {
+func (o NSAccessibilityProtocolObject) AccessibilityRangeForLine(line int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityRangeForLine:"), line)
-	return foundation.Range(rv)
+	return rv
 }
 
 // Returns the range of characters for the glyph at the specified point.
@@ -1066,9 +1066,9 @@ func (o NSAccessibilityProtocolObject) AccessibilityRangeForLine(line int) found
 // The range of characters that make up the glyph at the given point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-func (o NSAccessibilityProtocolObject) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range {
+func (o NSAccessibilityProtocolObject) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityRangeForPosition:"), point)
-	return foundation.Range(rv)
+	return rv
 }
 
 // Returns the cell at the specified column and row.
@@ -1556,12 +1556,12 @@ func (o NSAccessibilityProtocolObject) SetAccessibilityColumnHeaderUIElements(va
 // table. Use this property in the elements representing a table’s cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilityColumnIndexRange
-func (o NSAccessibilityProtocolObject) AccessibilityColumnIndexRange() foundation.Range {
+func (o NSAccessibilityProtocolObject) AccessibilityColumnIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityColumnIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
-func (o NSAccessibilityProtocolObject) SetAccessibilityColumnIndexRange(value foundation.Range) {
+func (o NSAccessibilityProtocolObject) SetAccessibilityColumnIndexRange(value foundation.NSRange) {
 	objc.Send[struct{}](o.ID, objc.Sel("setAccessibilityColumnIndexRange:"), value)
 }
 
@@ -2611,12 +2611,12 @@ func (o NSAccessibilityProtocolObject) SetAccessibilityRowHeaderUIElements(value
 // table. Use this property in the elements representing a table’s cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilityRowIndexRange
-func (o NSAccessibilityProtocolObject) AccessibilityRowIndexRange() foundation.Range {
+func (o NSAccessibilityProtocolObject) AccessibilityRowIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityRowIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
-func (o NSAccessibilityProtocolObject) SetAccessibilityRowIndexRange(value foundation.Range) {
+func (o NSAccessibilityProtocolObject) SetAccessibilityRowIndexRange(value foundation.NSRange) {
 	objc.Send[struct{}](o.ID, objc.Sel("setAccessibilityRowIndexRange:"), value)
 }
 
@@ -2763,12 +2763,12 @@ func (o NSAccessibilityProtocolObject) SetAccessibilitySelectedText(value string
 // The range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilitySelectedTextRange
-func (o NSAccessibilityProtocolObject) AccessibilitySelectedTextRange() foundation.Range {
+func (o NSAccessibilityProtocolObject) AccessibilitySelectedTextRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilitySelectedTextRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
-func (o NSAccessibilityProtocolObject) SetAccessibilitySelectedTextRange(value foundation.Range) {
+func (o NSAccessibilityProtocolObject) SetAccessibilitySelectedTextRange(value foundation.NSRange) {
 	objc.Send[struct{}](o.ID, objc.Sel("setAccessibilitySelectedTextRange:"), value)
 }
 
@@ -2814,12 +2814,12 @@ func (o NSAccessibilityProtocolObject) SetAccessibilityServesAsTitleForUIElement
 // pages.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilitySharedCharacterRange
-func (o NSAccessibilityProtocolObject) AccessibilitySharedCharacterRange() foundation.Range {
+func (o NSAccessibilityProtocolObject) AccessibilitySharedCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilitySharedCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
-func (o NSAccessibilityProtocolObject) SetAccessibilitySharedCharacterRange(value foundation.Range) {
+func (o NSAccessibilityProtocolObject) SetAccessibilitySharedCharacterRange(value foundation.NSRange) {
 	objc.Send[struct{}](o.ID, objc.Sel("setAccessibilitySharedCharacterRange:"), value)
 }
 
@@ -3002,8 +3002,8 @@ func (o NSAccessibilityProtocolObject) SetAccessibilityTopLevelUIElement(value o
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilityURL
 func (o NSAccessibilityProtocolObject) AccessibilityURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilityURL"))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](o.ID, objc.Sel("accessibilityURL"))
+	return foundation.NSURL(rv)
 }
 
 func (o NSAccessibilityProtocolObject) SetAccessibilityURL(value foundation.NSURL) {
@@ -3167,12 +3167,12 @@ func (o NSAccessibilityProtocolObject) SetAccessibilityVisibleCells(value founda
 // horizontally clipped are included in this range.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-c.protocol/accessibilityVisibleCharacterRange
-func (o NSAccessibilityProtocolObject) AccessibilityVisibleCharacterRange() foundation.Range {
+func (o NSAccessibilityProtocolObject) AccessibilityVisibleCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
-func (o NSAccessibilityProtocolObject) SetAccessibilityVisibleCharacterRange(value foundation.Range) {
+func (o NSAccessibilityProtocolObject) SetAccessibilityVisibleCharacterRange(value foundation.NSRange) {
 	objc.Send[struct{}](o.ID, objc.Sel("setAccessibilityVisibleCharacterRange:"), value)
 }
 

@@ -253,7 +253,7 @@ type INSTextStorage interface {
 	// A mask that describes the kinds of edits pending for the text storage object.
 	EditedMask() NSTextStorageEditActions
 	// The range of text that contains changes.
-	EditedRange() foundation.Range
+	EditedRange() foundation.NSRange
 	// The difference between the current length of the edited range and its length before editing.
 	ChangeInLength() int
 
@@ -313,12 +313,8 @@ func NewNSTextStorage() NSTextStorage {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextStorage] instead.
-//
-//go:fix inline
-func NewTextStorage() NSTextStorage {
-	return NewNSTextStorage()
-}
+// Deprecated: use NewNSTextStorage instead.
+var NewTextStorage = NewNSTextStorage
 
 // Initializes an instance with a property list object and a type string.
 //
@@ -352,12 +348,8 @@ func NewNSTextStorageWithPasteboardPropertyListOfType(propertyList objectivec.IO
 	return NSTextStorageFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextStorageWithPasteboardPropertyListOfType] instead.
-//
-//go:fix inline
-func NewTextStorageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSTextStorage {
-	return NewNSTextStorageWithPasteboardPropertyListOfType(propertyList, type_)
-}
+// Deprecated: use NewNSTextStorageWithPasteboardPropertyListOfType instead.
+var NewTextStorageWithPasteboardPropertyListOfType = NewNSTextStorageWithPasteboardPropertyListOfType
 
 // Adds a layout manager to the text storage object’s set of layout
 // managers.
@@ -436,7 +428,8 @@ func (t NSTextStorage) EditedRangeChangeInLength(editedMask NSTextStorageEditAct
 // attributes. After this, it posts an [didProcessEditingNotification] to the
 // default notification center (which results in the delegate receiving a
 // [TextStorageDidProcessEditingRangeChangeInLength] message). Finally, it
-// sends a [textStorage(_:edited:range:changeInLength:invalidatedRange:)]
+// sends a
+// [NSLayoutManager.TextStorageEditedRangeChangeInLengthInvalidatedRange]
 // message to each of the receiver’s layout managers using the argument
 // values provided.
 //
@@ -445,7 +438,6 @@ func (t NSTextStorage) EditedRangeChangeInLength(editedMask NSTextStorageEditAct
 // [beginEditing()]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString/beginEditing()
 // [didProcessEditingNotification]: https://developer.apple.com/documentation/AppKit/NSTextStorage/didProcessEditingNotification
 // [endEditing()]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString/endEditing()
-// [textStorage(_:edited:range:changeInLength:invalidatedRange:)]: https://developer.apple.com/documentation/AppKit/NSLayoutManager/textStorage(_:edited:range:changeInLength:invalidatedRange:)
 // [willProcessEditingNotification]: https://developer.apple.com/documentation/AppKit/NSTextStorage/willProcessEditingNotification
 func (t NSTextStorage) ProcessEditing() {
 	objc.Send[struct{}](t.ID, objc.Sel("processEditing"))
@@ -726,9 +718,9 @@ func (t NSTextStorage) EditedMask() NSTextStorageEditActions {
 // notification methods.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextStorage/editedRange
-func (t NSTextStorage) EditedRange() foundation.Range {
+func (t NSTextStorage) EditedRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("editedRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // The difference between the current length of the edited range and its

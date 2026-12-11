@@ -4,11 +4,14 @@ package coregraphics
 
 import (
 	"fmt"
+	"math"
+	"runtime"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/dispatch"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -104,6 +107,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the CoreGraphics C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the CoreGraphics C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the CoreGraphics symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -130,22 +147,40 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _cGAcquireDisplayFadeReservation func(seconds CGDisplayReservationInterval, token *CGDisplayFadeReservationToken) CGError
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+var _cGAcquireDisplayFadeReservationSymbol uintptr
 var _cGAcquireDisplayFadeReservationErr error
 
 // TryCGAcquireDisplayFadeReservation is like [CGAcquireDisplayFadeReservation] but returns an error
 // instead of panicking if CGAcquireDisplayFadeReservation is unavailable at run time.
 func TryCGAcquireDisplayFadeReservation(seconds CGDisplayReservationInterval, token *CGDisplayFadeReservationToken) (CGError, error) {
-	if _cGAcquireDisplayFadeReservation == nil {
+	if _cGAcquireDisplayFadeReservationSymbol == 0 {
 		return *new(CGError), symbolCallError("CGAcquireDisplayFadeReservation", "10.2", _cGAcquireDisplayFadeReservationErr)
 	}
-	return _cGAcquireDisplayFadeReservation(seconds, token), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if token != nil {
+		_pinner.Pin(token)
+	}
+	_args[0] = uintptr(math.Float32bits(float32(seconds)))
+	_args[1] = uintptr(unsafe.Pointer(token))
+	_r1, _, _ := appleffi.Call(_cGAcquireDisplayFadeReservationSymbol, 2, &_args, 0x1)
+	return CGError(_r1), nil
 }
 
 // CGAcquireDisplayFadeReservation reserves the fade hardware for a specified time interval.
 //
 // It panics if CGAcquireDisplayFadeReservation is unavailable at run time;
 // use [TryCGAcquireDisplayFadeReservation] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAcquireDisplayFadeReservation(_:_:)
 func CGAcquireDisplayFadeReservation(seconds CGDisplayReservationInterval, token *CGDisplayFadeReservationToken) CGError {
@@ -173,6 +208,8 @@ func TryCGAffineTransformConcat(t1 corefoundation.CGAffineTransform, t2 corefoun
 // It panics if CGAffineTransformConcat is unavailable at run time;
 // use [TryCGAffineTransformConcat] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformConcat(_:_:)
 func CGAffineTransformConcat(t1 corefoundation.CGAffineTransform, t2 corefoundation.CGAffineTransform) corefoundation.CGAffineTransform {
 	result, callErr := TryCGAffineTransformConcat(t1, t2)
@@ -182,14 +219,14 @@ func CGAffineTransformConcat(t1 corefoundation.CGAffineTransform, t2 corefoundat
 	return result
 }
 
-var _cGAffineTransformDecompose func(transform corefoundation.CGAffineTransform) uintptr
+var _cGAffineTransformDecompose func(transform corefoundation.CGAffineTransform) corefoundation.CGAffineTransformComponents
 var _cGAffineTransformDecomposeErr error
 
 // TryCGAffineTransformDecompose is like [CGAffineTransformDecompose] but returns an error
 // instead of panicking if CGAffineTransformDecompose is unavailable at run time.
-func TryCGAffineTransformDecompose(transform corefoundation.CGAffineTransform) (uintptr, error) {
+func TryCGAffineTransformDecompose(transform corefoundation.CGAffineTransform) (corefoundation.CGAffineTransformComponents, error) {
 	if _cGAffineTransformDecompose == nil {
-		return 0, symbolCallError("CGAffineTransformDecompose", "13.0", _cGAffineTransformDecomposeErr)
+		return corefoundation.CGAffineTransformComponents{}, symbolCallError("CGAffineTransformDecompose", "13.0", _cGAffineTransformDecomposeErr)
 	}
 	return _cGAffineTransformDecompose(transform), nil
 }
@@ -199,8 +236,10 @@ func TryCGAffineTransformDecompose(transform corefoundation.CGAffineTransform) (
 // It panics if CGAffineTransformDecompose is unavailable at run time;
 // use [TryCGAffineTransformDecompose] to get an error instead.
 //
+// Introduced in macOS 13.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformDecompose
-func CGAffineTransformDecompose(transform corefoundation.CGAffineTransform) uintptr {
+func CGAffineTransformDecompose(transform corefoundation.CGAffineTransform) corefoundation.CGAffineTransformComponents {
 	result, callErr := TryCGAffineTransformDecompose(transform)
 	if callErr != nil {
 		panic(callErr)
@@ -224,6 +263,8 @@ func TryCGAffineTransformEqualToTransform(t1 corefoundation.CGAffineTransform, t
 //
 // It panics if CGAffineTransformEqualToTransform is unavailable at run time;
 // use [TryCGAffineTransformEqualToTransform] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformEqualToTransform(_:_:)
 func CGAffineTransformEqualToTransform(t1 corefoundation.CGAffineTransform, t2 corefoundation.CGAffineTransform) bool {
@@ -251,6 +292,8 @@ func TryCGAffineTransformInvert(t corefoundation.CGAffineTransform) (corefoundat
 // It panics if CGAffineTransformInvert is unavailable at run time;
 // use [TryCGAffineTransformInvert] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformInvert(_:)
 func CGAffineTransformInvert(t corefoundation.CGAffineTransform) corefoundation.CGAffineTransform {
 	result, callErr := TryCGAffineTransformInvert(t)
@@ -276,6 +319,8 @@ func TryCGAffineTransformIsIdentity(t corefoundation.CGAffineTransform) (bool, e
 //
 // It panics if CGAffineTransformIsIdentity is unavailable at run time;
 // use [TryCGAffineTransformIsIdentity] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformIsIdentity(_:)
 func CGAffineTransformIsIdentity(t corefoundation.CGAffineTransform) bool {
@@ -303,6 +348,8 @@ func TryCGAffineTransformMake(a float64, b float64, c float64, d float64, tx flo
 // It panics if CGAffineTransformMake is unavailable at run time;
 // use [TryCGAffineTransformMake] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformMake(_:_:_:_:_:_:)
 func CGAffineTransformMake(a float64, b float64, c float64, d float64, tx float64, ty float64) corefoundation.CGAffineTransform {
 	result, callErr := TryCGAffineTransformMake(a, b, c, d, tx, ty)
@@ -328,6 +375,8 @@ func TryCGAffineTransformMakeRotation(angle float64) (corefoundation.CGAffineTra
 //
 // It panics if CGAffineTransformMakeRotation is unavailable at run time;
 // use [TryCGAffineTransformMakeRotation] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformMakeRotation(_:)
 func CGAffineTransformMakeRotation(angle float64) corefoundation.CGAffineTransform {
@@ -355,6 +404,8 @@ func TryCGAffineTransformMakeScale(sx float64, sy float64) (corefoundation.CGAff
 // It panics if CGAffineTransformMakeScale is unavailable at run time;
 // use [TryCGAffineTransformMakeScale] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformMakeScale(_:_:)
 func CGAffineTransformMakeScale(sx float64, sy float64) corefoundation.CGAffineTransform {
 	result, callErr := TryCGAffineTransformMakeScale(sx, sy)
@@ -381,6 +432,8 @@ func TryCGAffineTransformMakeTranslation(tx float64, ty float64) (corefoundation
 // It panics if CGAffineTransformMakeTranslation is unavailable at run time;
 // use [TryCGAffineTransformMakeTranslation] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformMakeTranslation(_:_:)
 func CGAffineTransformMakeTranslation(tx float64, ty float64) corefoundation.CGAffineTransform {
 	result, callErr := TryCGAffineTransformMakeTranslation(tx, ty)
@@ -390,12 +443,12 @@ func CGAffineTransformMakeTranslation(tx float64, ty float64) corefoundation.CGA
 	return result
 }
 
-var _cGAffineTransformMakeWithComponents func(components uintptr) corefoundation.CGAffineTransform
+var _cGAffineTransformMakeWithComponents func(components corefoundation.CGAffineTransformComponents) corefoundation.CGAffineTransform
 var _cGAffineTransformMakeWithComponentsErr error
 
 // TryCGAffineTransformMakeWithComponents is like [CGAffineTransformMakeWithComponents] but returns an error
 // instead of panicking if CGAffineTransformMakeWithComponents is unavailable at run time.
-func TryCGAffineTransformMakeWithComponents(components uintptr) (corefoundation.CGAffineTransform, error) {
+func TryCGAffineTransformMakeWithComponents(components corefoundation.CGAffineTransformComponents) (corefoundation.CGAffineTransform, error) {
 	if _cGAffineTransformMakeWithComponents == nil {
 		return corefoundation.CGAffineTransform{}, symbolCallError("CGAffineTransformMakeWithComponents", "13.0", _cGAffineTransformMakeWithComponentsErr)
 	}
@@ -407,8 +460,10 @@ func TryCGAffineTransformMakeWithComponents(components uintptr) (corefoundation.
 // It panics if CGAffineTransformMakeWithComponents is unavailable at run time;
 // use [TryCGAffineTransformMakeWithComponents] to get an error instead.
 //
+// Introduced in macOS 13.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformMakeWithComponents
-func CGAffineTransformMakeWithComponents(components uintptr) corefoundation.CGAffineTransform {
+func CGAffineTransformMakeWithComponents(components corefoundation.CGAffineTransformComponents) corefoundation.CGAffineTransform {
 	result, callErr := TryCGAffineTransformMakeWithComponents(components)
 	if callErr != nil {
 		panic(callErr)
@@ -432,6 +487,8 @@ func TryCGAffineTransformRotate(t corefoundation.CGAffineTransform, angle float6
 //
 // It panics if CGAffineTransformRotate is unavailable at run time;
 // use [TryCGAffineTransformRotate] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformRotate(_:_:)
 func CGAffineTransformRotate(t corefoundation.CGAffineTransform, angle float64) corefoundation.CGAffineTransform {
@@ -459,6 +516,8 @@ func TryCGAffineTransformScale(t corefoundation.CGAffineTransform, sx float64, s
 // It panics if CGAffineTransformScale is unavailable at run time;
 // use [TryCGAffineTransformScale] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformScale(_:_:_:)
 func CGAffineTransformScale(t corefoundation.CGAffineTransform, sx float64, sy float64) corefoundation.CGAffineTransform {
 	result, callErr := TryCGAffineTransformScale(t, sx, sy)
@@ -485,6 +544,8 @@ func TryCGAffineTransformTranslate(t corefoundation.CGAffineTransform, tx float6
 // It panics if CGAffineTransformTranslate is unavailable at run time;
 // use [TryCGAffineTransformTranslate] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformTranslate(_:_:_:)
 func CGAffineTransformTranslate(t corefoundation.CGAffineTransform, tx float64, ty float64) corefoundation.CGAffineTransform {
 	result, callErr := TryCGAffineTransformTranslate(t, tx, ty)
@@ -494,22 +555,25 @@ func CGAffineTransformTranslate(t corefoundation.CGAffineTransform, tx float64, 
 	return result
 }
 
-var _cGAssociateMouseAndMouseCursorPosition func(connected int32) CGError
+var _cGAssociateMouseAndMouseCursorPositionSymbol uintptr
 var _cGAssociateMouseAndMouseCursorPositionErr error
 
 // TryCGAssociateMouseAndMouseCursorPosition is like [CGAssociateMouseAndMouseCursorPosition] but returns an error
 // instead of panicking if CGAssociateMouseAndMouseCursorPosition is unavailable at run time.
 func TryCGAssociateMouseAndMouseCursorPosition(connected int32) (CGError, error) {
-	if _cGAssociateMouseAndMouseCursorPosition == nil {
+	if _cGAssociateMouseAndMouseCursorPositionSymbol == 0 {
 		return *new(CGError), symbolCallError("CGAssociateMouseAndMouseCursorPosition", "10.0", _cGAssociateMouseAndMouseCursorPositionErr)
 	}
-	return _cGAssociateMouseAndMouseCursorPosition(connected), nil
+	_r1 := appleffi.Call1(_cGAssociateMouseAndMouseCursorPositionSymbol, uintptr(connected))
+	return CGError(_r1), nil
 }
 
 // CGAssociateMouseAndMouseCursorPosition connects or disconnects the mouse and cursor while an application is in the foreground.
 //
 // It panics if CGAssociateMouseAndMouseCursorPosition is unavailable at run time;
 // use [TryCGAssociateMouseAndMouseCursorPosition] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGAssociateMouseAndMouseCursorPosition(_:)
 func CGAssociateMouseAndMouseCursorPosition(connected int32) CGError {
@@ -520,22 +584,25 @@ func CGAssociateMouseAndMouseCursorPosition(connected int32) CGError {
 	return result
 }
 
-var _cGBeginDisplayConfiguration func(config *CGDisplayConfigRef) CGError
+var _cGBeginDisplayConfigurationSymbol uintptr
 var _cGBeginDisplayConfigurationErr error
 
 // TryCGBeginDisplayConfiguration is like [CGBeginDisplayConfiguration] but returns an error
 // instead of panicking if CGBeginDisplayConfiguration is unavailable at run time.
 func TryCGBeginDisplayConfiguration(config *CGDisplayConfigRef) (CGError, error) {
-	if _cGBeginDisplayConfiguration == nil {
+	if _cGBeginDisplayConfigurationSymbol == 0 {
 		return *new(CGError), symbolCallError("CGBeginDisplayConfiguration", "10.0", _cGBeginDisplayConfigurationErr)
 	}
-	return _cGBeginDisplayConfiguration(config), nil
+	_r1 := appleffi.Call1(_cGBeginDisplayConfigurationSymbol, uintptr(unsafe.Pointer(config)))
+	return CGError(_r1), nil
 }
 
 // CGBeginDisplayConfiguration begins a new set of display configuration changes.
 //
 // It panics if CGBeginDisplayConfiguration is unavailable at run time;
 // use [TryCGBeginDisplayConfiguration] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGBeginDisplayConfiguration(_:)
 func CGBeginDisplayConfiguration(config *CGDisplayConfigRef) CGError {
@@ -563,6 +630,8 @@ func TryCGBitmapContextCreate(data unsafe.Pointer, width uintptr, height uintptr
 // It panics if CGBitmapContextCreate is unavailable at run time;
 // use [TryCGBitmapContextCreate] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)-10b3i
 func CGBitmapContextCreate(data unsafe.Pointer, width uintptr, height uintptr, bitsPerComponent uintptr, bytesPerRow uintptr, space CGColorSpaceRef, bitmapInfo CGBitmapInfo) CGContextRef {
 	result, callErr := TryCGBitmapContextCreate(data, width, height, bitsPerComponent, bytesPerRow, space, bitmapInfo)
@@ -588,6 +657,8 @@ func TryCGBitmapContextCreateAdaptive(width uintptr, height uintptr, auxiliaryIn
 //
 // It panics if CGBitmapContextCreateAdaptive is unavailable at run time;
 // use [TryCGBitmapContextCreateAdaptive] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGBitmapContextCreateAdaptive
 func CGBitmapContextCreateAdaptive(width uintptr, height uintptr, auxiliaryInfo corefoundation.CFDictionaryRef, onResolve bool) CGContextRef {
@@ -615,6 +686,8 @@ func TryCGBitmapContextCreateImage(context CGContextRef) (CGImageRef, error) {
 // It panics if CGBitmapContextCreateImage is unavailable at run time;
 // use [TryCGBitmapContextCreateImage] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/makeImage()
 func CGBitmapContextCreateImage(context CGContextRef) CGImageRef {
 	result, callErr := TryCGBitmapContextCreateImage(context)
@@ -640,6 +713,8 @@ func TryCGBitmapContextCreateWithData(data unsafe.Pointer, width uintptr, height
 //
 // It panics if CGBitmapContextCreateWithData is unavailable at run time;
 // use [TryCGBitmapContextCreateWithData] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:releaseCallback:releaseInfo:)-4yzt5
 func CGBitmapContextCreateWithData(data unsafe.Pointer, width uintptr, height uintptr, bitsPerComponent uintptr, bytesPerRow uintptr, space CGColorSpaceRef, bitmapInfo CGBitmapInfo, releaseCallback CGBitmapContextReleaseDataCallback, releaseInfo unsafe.Pointer) CGContextRef {
@@ -667,6 +742,8 @@ func TryCGBitmapContextGetAlphaInfo(context CGContextRef) (CGImageAlphaInfo, err
 // It panics if CGBitmapContextGetAlphaInfo is unavailable at run time;
 // use [TryCGBitmapContextGetAlphaInfo] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/alphaInfo
 func CGBitmapContextGetAlphaInfo(context CGContextRef) CGImageAlphaInfo {
 	result, callErr := TryCGBitmapContextGetAlphaInfo(context)
@@ -692,6 +769,8 @@ func TryCGBitmapContextGetBitmapInfo(context CGContextRef) (CGBitmapInfo, error)
 //
 // It panics if CGBitmapContextGetBitmapInfo is unavailable at run time;
 // use [TryCGBitmapContextGetBitmapInfo] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/bitmapInfo
 func CGBitmapContextGetBitmapInfo(context CGContextRef) CGBitmapInfo {
@@ -719,6 +798,8 @@ func TryCGBitmapContextGetBitsPerComponent(context CGContextRef) (uintptr, error
 // It panics if CGBitmapContextGetBitsPerComponent is unavailable at run time;
 // use [TryCGBitmapContextGetBitsPerComponent] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/bitsPerComponent
 func CGBitmapContextGetBitsPerComponent(context CGContextRef) uintptr {
 	result, callErr := TryCGBitmapContextGetBitsPerComponent(context)
@@ -744,6 +825,8 @@ func TryCGBitmapContextGetBitsPerPixel(context CGContextRef) (uintptr, error) {
 //
 // It panics if CGBitmapContextGetBitsPerPixel is unavailable at run time;
 // use [TryCGBitmapContextGetBitsPerPixel] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/bitsPerPixel
 func CGBitmapContextGetBitsPerPixel(context CGContextRef) uintptr {
@@ -771,6 +854,8 @@ func TryCGBitmapContextGetBytesPerRow(context CGContextRef) (uintptr, error) {
 // It panics if CGBitmapContextGetBytesPerRow is unavailable at run time;
 // use [TryCGBitmapContextGetBytesPerRow] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/bytesPerRow
 func CGBitmapContextGetBytesPerRow(context CGContextRef) uintptr {
 	result, callErr := TryCGBitmapContextGetBytesPerRow(context)
@@ -796,6 +881,8 @@ func TryCGBitmapContextGetColorSpace(context CGContextRef) (CGColorSpaceRef, err
 //
 // It panics if CGBitmapContextGetColorSpace is unavailable at run time;
 // use [TryCGBitmapContextGetColorSpace] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/colorSpace
 func CGBitmapContextGetColorSpace(context CGContextRef) CGColorSpaceRef {
@@ -823,6 +910,8 @@ func TryCGBitmapContextGetData(context CGContextRef) (unsafe.Pointer, error) {
 // It panics if CGBitmapContextGetData is unavailable at run time;
 // use [TryCGBitmapContextGetData] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/data
 func CGBitmapContextGetData(context CGContextRef) unsafe.Pointer {
 	result, callErr := TryCGBitmapContextGetData(context)
@@ -848,6 +937,8 @@ func TryCGBitmapContextGetHeight(context CGContextRef) (uintptr, error) {
 //
 // It panics if CGBitmapContextGetHeight is unavailable at run time;
 // use [TryCGBitmapContextGetHeight] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/height
 func CGBitmapContextGetHeight(context CGContextRef) uintptr {
@@ -875,6 +966,8 @@ func TryCGBitmapContextGetWidth(context CGContextRef) (uintptr, error) {
 // It panics if CGBitmapContextGetWidth is unavailable at run time;
 // use [TryCGBitmapContextGetWidth] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/width
 func CGBitmapContextGetWidth(context CGContextRef) uintptr {
 	result, callErr := TryCGBitmapContextGetWidth(context)
@@ -901,6 +994,8 @@ func TryCGCancelDisplayConfiguration(config CGDisplayConfigRef) (CGError, error)
 // It panics if CGCancelDisplayConfiguration is unavailable at run time;
 // use [TryCGCancelDisplayConfiguration] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGCancelDisplayConfiguration(_:)
 func CGCancelDisplayConfiguration(config CGDisplayConfigRef) CGError {
 	result, callErr := TryCGCancelDisplayConfiguration(config)
@@ -910,22 +1005,25 @@ func CGCancelDisplayConfiguration(config CGDisplayConfigRef) CGError {
 	return result
 }
 
-var _cGCaptureAllDisplays func() CGError
+var _cGCaptureAllDisplaysSymbol uintptr
 var _cGCaptureAllDisplaysErr error
 
 // TryCGCaptureAllDisplays is like [CGCaptureAllDisplays] but returns an error
 // instead of panicking if CGCaptureAllDisplays is unavailable at run time.
 func TryCGCaptureAllDisplays() (CGError, error) {
-	if _cGCaptureAllDisplays == nil {
+	if _cGCaptureAllDisplaysSymbol == 0 {
 		return *new(CGError), symbolCallError("CGCaptureAllDisplays", "10.0", _cGCaptureAllDisplaysErr)
 	}
-	return _cGCaptureAllDisplays(), nil
+	_r1 := appleffi.Call0(_cGCaptureAllDisplaysSymbol)
+	return CGError(_r1), nil
 }
 
 // CGCaptureAllDisplays obtains exclusive use of all active displays, preventing other applications and system services from using the display or changing its configuration.
 //
 // It panics if CGCaptureAllDisplays is unavailable at run time;
 // use [TryCGCaptureAllDisplays] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGCaptureAllDisplays()
 func CGCaptureAllDisplays() CGError {
@@ -936,22 +1034,25 @@ func CGCaptureAllDisplays() CGError {
 	return result
 }
 
-var _cGCaptureAllDisplaysWithOptions func(options CGCaptureOptions) CGError
+var _cGCaptureAllDisplaysWithOptionsSymbol uintptr
 var _cGCaptureAllDisplaysWithOptionsErr error
 
 // TryCGCaptureAllDisplaysWithOptions is like [CGCaptureAllDisplaysWithOptions] but returns an error
 // instead of panicking if CGCaptureAllDisplaysWithOptions is unavailable at run time.
 func TryCGCaptureAllDisplaysWithOptions(options CGCaptureOptions) (CGError, error) {
-	if _cGCaptureAllDisplaysWithOptions == nil {
+	if _cGCaptureAllDisplaysWithOptionsSymbol == 0 {
 		return *new(CGError), symbolCallError("CGCaptureAllDisplaysWithOptions", "10.3", _cGCaptureAllDisplaysWithOptionsErr)
 	}
-	return _cGCaptureAllDisplaysWithOptions(options), nil
+	_r1 := appleffi.Call1(_cGCaptureAllDisplaysWithOptionsSymbol, uintptr(options))
+	return CGError(_r1), nil
 }
 
 // CGCaptureAllDisplaysWithOptions captures all attached displays, using the specified options.
 //
 // It panics if CGCaptureAllDisplaysWithOptions is unavailable at run time;
 // use [TryCGCaptureAllDisplaysWithOptions] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGCaptureAllDisplaysWithOptions(_:)
 func CGCaptureAllDisplaysWithOptions(options CGCaptureOptions) CGError {
@@ -979,6 +1080,8 @@ func TryCGColorConversionInfoConvertData(info CGColorConversionInfoRef, width ui
 // It panics if CGColorConversionInfoConvertData is unavailable at run time;
 // use [TryCGColorConversionInfoConvertData] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorConversionInfo/convert(width:height:to:format:from:format:options:)
 func CGColorConversionInfoConvertData(info CGColorConversionInfoRef, width uintptr, height uintptr, dst_data unsafe.Pointer, dst_format CGColorBufferFormat, src_data unsafe.Pointer, src_format CGColorBufferFormat, options corefoundation.CFDictionaryRef) bool {
 	result, callErr := TryCGColorConversionInfoConvertData(info, width, height, dst_data, dst_format, src_data, src_format, options)
@@ -1004,6 +1107,8 @@ func TryCGColorConversionInfoCreate(src CGColorSpaceRef, dst CGColorSpaceRef) (C
 //
 // It panics if CGColorConversionInfoCreate is unavailable at run time;
 // use [TryCGColorConversionInfoCreate] to get an error instead.
+//
+// Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorConversionInfo/init(src:dst:)
 func CGColorConversionInfoCreate(src CGColorSpaceRef, dst CGColorSpaceRef) CGColorConversionInfoRef {
@@ -1031,6 +1136,10 @@ func TryCGColorConversionInfoCreateForToneMapping(from CGColorSpaceRef, source_h
 // It panics if CGColorConversionInfoCreateForToneMapping is unavailable at run time;
 // use [TryCGColorConversionInfoCreateForToneMapping] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
+// Deprecated: declared Swift name 'init(src:srcHeadroom:dst:dstHeadroom:toneMapping:options:)' was adjusted to 'init(src:srcHeadroom:dst:dstHeadroom:toneMapping:options:_:)' because it does not have the correct number of parameters (6 vs. 7); please report this to its maintainer
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorConversionInfo/init(src:srcHeadroom:dst:dstHeadroom:toneMapping:options:_:)
 func CGColorConversionInfoCreateForToneMapping(from CGColorSpaceRef, source_headroom float32, to CGColorSpaceRef, target_headroom float32, method CGToneMapping, options corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) CGColorConversionInfoRef {
 	result, callErr := TryCGColorConversionInfoCreateForToneMapping(from, source_headroom, to, target_headroom, method, options, err)
@@ -1056,6 +1165,8 @@ func TryCGColorConversionInfoCreateFromList(options corefoundation.CFDictionaryR
 //
 // It panics if CGColorConversionInfoCreateFromList is unavailable at run time;
 // use [TryCGColorConversionInfoCreateFromList] to get an error instead.
+//
+// Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorConversionInfoCreateFromList
 func CGColorConversionInfoCreateFromList(options corefoundation.CFDictionaryRef, arg1 CGColorSpaceRef, arg2 CGColorConversionInfoTransformType, arg3 CGColorRenderingIntent) CGColorConversionInfoRef {
@@ -1083,6 +1194,8 @@ func TryCGColorConversionInfoCreateFromListWithArguments(options corefoundation.
 // It panics if CGColorConversionInfoCreateFromListWithArguments is unavailable at run time;
 // use [TryCGColorConversionInfoCreateFromListWithArguments] to get an error instead.
 //
+// Introduced in macOS 10.13.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorConversionInfoCreateFromListWithArguments
 func CGColorConversionInfoCreateFromListWithArguments(options corefoundation.CFDictionaryRef, arg1 CGColorSpaceRef, arg2 CGColorConversionInfoTransformType, arg3 CGColorRenderingIntent, arg4 kernel.Va_list) CGColorConversionInfoRef {
 	result, callErr := TryCGColorConversionInfoCreateFromListWithArguments(options, arg1, arg2, arg3, arg4)
@@ -1109,6 +1222,8 @@ func TryCGColorConversionInfoCreateWithOptions(src CGColorSpaceRef, dst CGColorS
 // It panics if CGColorConversionInfoCreateWithOptions is unavailable at run time;
 // use [TryCGColorConversionInfoCreateWithOptions] to get an error instead.
 //
+// Introduced in macOS 10.14.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorConversionInfo/init(optionsSrc:dst:options:)
 func CGColorConversionInfoCreateWithOptions(src CGColorSpaceRef, dst CGColorSpaceRef, options corefoundation.CFDictionaryRef) CGColorConversionInfoRef {
 	result, callErr := TryCGColorConversionInfoCreateWithOptions(src, dst, options)
@@ -1118,16 +1233,17 @@ func CGColorConversionInfoCreateWithOptions(src CGColorSpaceRef, dst CGColorSpac
 	return result
 }
 
-var _cGColorConversionInfoGetTypeID func() uint
+var _cGColorConversionInfoGetTypeIDSymbol uintptr
 var _cGColorConversionInfoGetTypeIDErr error
 
 // TryCGColorConversionInfoGetTypeID is like [CGColorConversionInfoGetTypeID] but returns an error
 // instead of panicking if CGColorConversionInfoGetTypeID is unavailable at run time.
 func TryCGColorConversionInfoGetTypeID() (uint, error) {
-	if _cGColorConversionInfoGetTypeID == nil {
+	if _cGColorConversionInfoGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGColorConversionInfoGetTypeID", "", _cGColorConversionInfoGetTypeIDErr)
 	}
-	return _cGColorConversionInfoGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGColorConversionInfoGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGColorConversionInfoGetTypeID returns the Core Foundation type identifier for a color conversion info data type.
@@ -1161,6 +1277,8 @@ func TryCGColorCreate(space CGColorSpaceRef, components *float64) (CGColorRef, e
 // It panics if CGColorCreate is unavailable at run time;
 // use [TryCGColorCreate] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/init(colorSpace:components:)
 func CGColorCreate(space CGColorSpaceRef, components *float64) CGColorRef {
 	result, callErr := TryCGColorCreate(space, components)
@@ -1186,6 +1304,8 @@ func TryCGColorCreateCopy(color CGColorRef) (CGColorRef, error) {
 //
 // It panics if CGColorCreateCopy is unavailable at run time;
 // use [TryCGColorCreateCopy] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/copy()
 func CGColorCreateCopy(color CGColorRef) CGColorRef {
@@ -1213,6 +1333,8 @@ func TryCGColorCreateCopyByMatchingToColorSpace(arg0 CGColorSpaceRef, intent CGC
 // It panics if CGColorCreateCopyByMatchingToColorSpace is unavailable at run time;
 // use [TryCGColorCreateCopyByMatchingToColorSpace] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/converted(to:intent:options:)
 func CGColorCreateCopyByMatchingToColorSpace(arg0 CGColorSpaceRef, intent CGColorRenderingIntent, color CGColorRef, options corefoundation.CFDictionaryRef) CGColorRef {
 	result, callErr := TryCGColorCreateCopyByMatchingToColorSpace(arg0, intent, color, options)
@@ -1238,6 +1360,8 @@ func TryCGColorCreateCopyWithAlpha(color CGColorRef, alpha float64) (CGColorRef,
 //
 // It panics if CGColorCreateCopyWithAlpha is unavailable at run time;
 // use [TryCGColorCreateCopyWithAlpha] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/copy(alpha:)
 func CGColorCreateCopyWithAlpha(color CGColorRef, alpha float64) CGColorRef {
@@ -1265,6 +1389,8 @@ func TryCGColorCreateGenericCMYK(cyan float64, magenta float64, yellow float64, 
 // It panics if CGColorCreateGenericCMYK is unavailable at run time;
 // use [TryCGColorCreateGenericCMYK] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/init(genericCMYKCyan:magenta:yellow:black:alpha:)
 func CGColorCreateGenericCMYK(cyan float64, magenta float64, yellow float64, black float64, alpha float64) CGColorRef {
 	result, callErr := TryCGColorCreateGenericCMYK(cyan, magenta, yellow, black, alpha)
@@ -1290,6 +1416,8 @@ func TryCGColorCreateGenericGray(gray float64, alpha float64) (CGColorRef, error
 //
 // It panics if CGColorCreateGenericGray is unavailable at run time;
 // use [TryCGColorCreateGenericGray] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/init(gray:alpha:)
 func CGColorCreateGenericGray(gray float64, alpha float64) CGColorRef {
@@ -1317,6 +1445,8 @@ func TryCGColorCreateGenericGrayGamma2_2(gray float64, alpha float64) (CGColorRe
 // It panics if CGColorCreateGenericGrayGamma2_2 is unavailable at run time;
 // use [TryCGColorCreateGenericGrayGamma2_2] to get an error instead.
 //
+// Introduced in macOS 10.15.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/init(genericGrayGamma2_2Gray:alpha:)
 func CGColorCreateGenericGrayGamma2_2(gray float64, alpha float64) CGColorRef {
 	result, callErr := TryCGColorCreateGenericGrayGamma2_2(gray, alpha)
@@ -1342,6 +1472,8 @@ func TryCGColorCreateGenericRGB(red float64, green float64, blue float64, alpha 
 //
 // It panics if CGColorCreateGenericRGB is unavailable at run time;
 // use [TryCGColorCreateGenericRGB] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/init(red:green:blue:alpha:)
 func CGColorCreateGenericRGB(red float64, green float64, blue float64, alpha float64) CGColorRef {
@@ -1369,6 +1501,8 @@ func TryCGColorCreateSRGB(red float64, green float64, blue float64, alpha float6
 // It panics if CGColorCreateSRGB is unavailable at run time;
 // use [TryCGColorCreateSRGB] to get an error instead.
 //
+// Introduced in macOS 10.15.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/init(srgbRed:green:blue:alpha:)
 func CGColorCreateSRGB(red float64, green float64, blue float64, alpha float64) CGColorRef {
 	result, callErr := TryCGColorCreateSRGB(red, green, blue, alpha)
@@ -1394,6 +1528,8 @@ func TryCGColorCreateWithContentHeadroom(headroom float32, space CGColorSpaceRef
 //
 // It panics if CGColorCreateWithContentHeadroom is unavailable at run time;
 // use [TryCGColorCreateWithContentHeadroom] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/init(headroom:colorSpace:red:green:blue:alpha:)
 func CGColorCreateWithContentHeadroom(headroom float32, space CGColorSpaceRef, red float64, green float64, blue float64, alpha float64) CGColorRef {
@@ -1421,6 +1557,8 @@ func TryCGColorCreateWithPattern(space CGColorSpaceRef, pattern CGPatternRef, co
 // It panics if CGColorCreateWithPattern is unavailable at run time;
 // use [TryCGColorCreateWithPattern] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/init(patternSpace:pattern:components:)
 func CGColorCreateWithPattern(space CGColorSpaceRef, pattern CGPatternRef, components *float64) CGColorRef {
 	result, callErr := TryCGColorCreateWithPattern(space, pattern, components)
@@ -1446,6 +1584,8 @@ func TryCGColorEqualToColor(color1 CGColorRef, color2 CGColorRef) (bool, error) 
 //
 // It panics if CGColorEqualToColor is unavailable at run time;
 // use [TryCGColorEqualToColor] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorEqualToColor
 func CGColorEqualToColor(color1 CGColorRef, color2 CGColorRef) bool {
@@ -1473,6 +1613,8 @@ func TryCGColorGetAlpha(color CGColorRef) (float64, error) {
 // It panics if CGColorGetAlpha is unavailable at run time;
 // use [TryCGColorGetAlpha] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/alpha
 func CGColorGetAlpha(color CGColorRef) float64 {
 	result, callErr := TryCGColorGetAlpha(color)
@@ -1498,6 +1640,8 @@ func TryCGColorGetColorSpace(color CGColorRef) (CGColorSpaceRef, error) {
 //
 // It panics if CGColorGetColorSpace is unavailable at run time;
 // use [TryCGColorGetColorSpace] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/colorSpace
 func CGColorGetColorSpace(color CGColorRef) CGColorSpaceRef {
@@ -1525,6 +1669,8 @@ func TryCGColorGetComponents(color CGColorRef) (*float64, error) {
 // It panics if CGColorGetComponents is unavailable at run time;
 // use [TryCGColorGetComponents] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorGetComponents
 func CGColorGetComponents(color CGColorRef) *float64 {
 	result, callErr := TryCGColorGetComponents(color)
@@ -1550,6 +1696,8 @@ func TryCGColorGetConstantColor(colorName corefoundation.CFStringRef) (CGColorRe
 //
 // It panics if CGColorGetConstantColor is unavailable at run time;
 // use [TryCGColorGetConstantColor] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorGetConstantColor
 func CGColorGetConstantColor(colorName corefoundation.CFStringRef) CGColorRef {
@@ -1577,6 +1725,8 @@ func TryCGColorGetContentHeadroom(color CGColorRef) (float32, error) {
 // It panics if CGColorGetContentHeadroom is unavailable at run time;
 // use [TryCGColorGetContentHeadroom] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/contentHeadroom
 func CGColorGetContentHeadroom(color CGColorRef) float32 {
 	result, callErr := TryCGColorGetContentHeadroom(color)
@@ -1602,6 +1752,8 @@ func TryCGColorGetNumberOfComponents(color CGColorRef) (uintptr, error) {
 //
 // It panics if CGColorGetNumberOfComponents is unavailable at run time;
 // use [TryCGColorGetNumberOfComponents] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/numberOfComponents
 func CGColorGetNumberOfComponents(color CGColorRef) uintptr {
@@ -1629,6 +1781,8 @@ func TryCGColorGetPattern(color CGColorRef) (CGPatternRef, error) {
 // It panics if CGColorGetPattern is unavailable at run time;
 // use [TryCGColorGetPattern] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/pattern
 func CGColorGetPattern(color CGColorRef) CGPatternRef {
 	result, callErr := TryCGColorGetPattern(color)
@@ -1638,22 +1792,25 @@ func CGColorGetPattern(color CGColorRef) CGPatternRef {
 	return result
 }
 
-var _cGColorGetTypeID func() uint
+var _cGColorGetTypeIDSymbol uintptr
 var _cGColorGetTypeIDErr error
 
 // TryCGColorGetTypeID is like [CGColorGetTypeID] but returns an error
 // instead of panicking if CGColorGetTypeID is unavailable at run time.
 func TryCGColorGetTypeID() (uint, error) {
-	if _cGColorGetTypeID == nil {
+	if _cGColorGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGColorGetTypeID", "10.3", _cGColorGetTypeIDErr)
 	}
-	return _cGColorGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGColorGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGColorGetTypeID returns the Core Foundation type identifier for a color data type.
 //
 // It panics if CGColorGetTypeID is unavailable at run time;
 // use [TryCGColorGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColor/typeID
 func CGColorGetTypeID() uint {
@@ -1682,6 +1839,8 @@ func TryCGColorRelease(color CGColorRef) error {
 // It panics if CGColorRelease is unavailable at run time;
 // use [TryCGColorRelease] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorRelease
 func CGColorRelease(color CGColorRef) {
 	if callErr := TryCGColorRelease(color); callErr != nil {
@@ -1705,6 +1864,8 @@ func TryCGColorRetain(color CGColorRef) (CGColorRef, error) {
 //
 // It panics if CGColorRetain is unavailable at run time;
 // use [TryCGColorRetain] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorRetain
 func CGColorRetain(color CGColorRef) CGColorRef {
@@ -1732,6 +1893,8 @@ func TryCGColorSpaceCopyBaseColorSpace(space CGColorSpaceRef) (CGColorSpaceRef, 
 // It panics if CGColorSpaceCopyBaseColorSpace is unavailable at run time;
 // use [TryCGColorSpaceCopyBaseColorSpace] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceCopyBaseColorSpace(_:)
 func CGColorSpaceCopyBaseColorSpace(space CGColorSpaceRef) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCopyBaseColorSpace(space)
@@ -1758,6 +1921,8 @@ func TryCGColorSpaceCopyICCData(space CGColorSpaceRef) (corefoundation.CFDataRef
 // It panics if CGColorSpaceCopyICCData is unavailable at run time;
 // use [TryCGColorSpaceCopyICCData] to get an error instead.
 //
+// Introduced in macOS 10.12.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/copyICCData()
 func CGColorSpaceCopyICCData(space CGColorSpaceRef) corefoundation.CFDataRef {
 	result, callErr := TryCGColorSpaceCopyICCData(space)
@@ -1783,6 +1948,8 @@ func TryCGColorSpaceCopyICCProfile(space CGColorSpaceRef) (corefoundation.CFData
 //
 // It panics if CGColorSpaceCopyICCProfile is unavailable at run time;
 // use [TryCGColorSpaceCopyICCProfile] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 10.13. Use [copyICCData()](<https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/copyICCData()>) instead.
 //
@@ -1812,6 +1979,8 @@ func TryCGColorSpaceCopyName(space CGColorSpaceRef) (corefoundation.CFStringRef,
 // It panics if CGColorSpaceCopyName is unavailable at run time;
 // use [TryCGColorSpaceCopyName] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/name
 func CGColorSpaceCopyName(space CGColorSpaceRef) corefoundation.CFStringRef {
 	result, callErr := TryCGColorSpaceCopyName(space)
@@ -1838,6 +2007,8 @@ func TryCGColorSpaceCopyPropertyList(space CGColorSpaceRef) (corefoundation.CFPr
 // It panics if CGColorSpaceCopyPropertyList is unavailable at run time;
 // use [TryCGColorSpaceCopyPropertyList] to get an error instead.
 //
+// Introduced in macOS 10.12.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/copyPropertyList()
 func CGColorSpaceCopyPropertyList(space CGColorSpaceRef) corefoundation.CFPropertyListRef {
 	result, callErr := TryCGColorSpaceCopyPropertyList(space)
@@ -1847,12 +2018,12 @@ func CGColorSpaceCopyPropertyList(space CGColorSpaceRef) corefoundation.CFProper
 	return result
 }
 
-var _cGColorSpaceCreateCalibratedGray func(whitePoint float64, blackPoint float64, gamma float64) CGColorSpaceRef
+var _cGColorSpaceCreateCalibratedGray func(whitePoint *float64, blackPoint *float64, gamma float64) CGColorSpaceRef
 var _cGColorSpaceCreateCalibratedGrayErr error
 
 // TryCGColorSpaceCreateCalibratedGray is like [CGColorSpaceCreateCalibratedGray] but returns an error
 // instead of panicking if CGColorSpaceCreateCalibratedGray is unavailable at run time.
-func TryCGColorSpaceCreateCalibratedGray(whitePoint float64, blackPoint float64, gamma float64) (CGColorSpaceRef, error) {
+func TryCGColorSpaceCreateCalibratedGray(whitePoint *float64, blackPoint *float64, gamma float64) (CGColorSpaceRef, error) {
 	if _cGColorSpaceCreateCalibratedGray == nil {
 		return *new(CGColorSpaceRef), symbolCallError("CGColorSpaceCreateCalibratedGray", "10.0", _cGColorSpaceCreateCalibratedGrayErr)
 	}
@@ -1864,8 +2035,10 @@ func TryCGColorSpaceCreateCalibratedGray(whitePoint float64, blackPoint float64,
 // It panics if CGColorSpaceCreateCalibratedGray is unavailable at run time;
 // use [TryCGColorSpaceCreateCalibratedGray] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(calibratedGrayWhitePoint:blackPoint:gamma:)
-func CGColorSpaceCreateCalibratedGray(whitePoint float64, blackPoint float64, gamma float64) CGColorSpaceRef {
+func CGColorSpaceCreateCalibratedGray(whitePoint *float64, blackPoint *float64, gamma float64) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateCalibratedGray(whitePoint, blackPoint, gamma)
 	if callErr != nil {
 		panic(callErr)
@@ -1873,12 +2046,12 @@ func CGColorSpaceCreateCalibratedGray(whitePoint float64, blackPoint float64, ga
 	return result
 }
 
-var _cGColorSpaceCreateCalibratedRGB func(whitePoint float64, blackPoint float64, gamma float64, matrix float64) CGColorSpaceRef
+var _cGColorSpaceCreateCalibratedRGB func(whitePoint *float64, blackPoint *float64, gamma *float64, matrix *float64) CGColorSpaceRef
 var _cGColorSpaceCreateCalibratedRGBErr error
 
 // TryCGColorSpaceCreateCalibratedRGB is like [CGColorSpaceCreateCalibratedRGB] but returns an error
 // instead of panicking if CGColorSpaceCreateCalibratedRGB is unavailable at run time.
-func TryCGColorSpaceCreateCalibratedRGB(whitePoint float64, blackPoint float64, gamma float64, matrix float64) (CGColorSpaceRef, error) {
+func TryCGColorSpaceCreateCalibratedRGB(whitePoint *float64, blackPoint *float64, gamma *float64, matrix *float64) (CGColorSpaceRef, error) {
 	if _cGColorSpaceCreateCalibratedRGB == nil {
 		return *new(CGColorSpaceRef), symbolCallError("CGColorSpaceCreateCalibratedRGB", "10.0", _cGColorSpaceCreateCalibratedRGBErr)
 	}
@@ -1890,8 +2063,10 @@ func TryCGColorSpaceCreateCalibratedRGB(whitePoint float64, blackPoint float64, 
 // It panics if CGColorSpaceCreateCalibratedRGB is unavailable at run time;
 // use [TryCGColorSpaceCreateCalibratedRGB] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(calibratedRGBWhitePoint:blackPoint:gamma:matrix:)
-func CGColorSpaceCreateCalibratedRGB(whitePoint float64, blackPoint float64, gamma float64, matrix float64) CGColorSpaceRef {
+func CGColorSpaceCreateCalibratedRGB(whitePoint *float64, blackPoint *float64, gamma *float64, matrix *float64) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateCalibratedRGB(whitePoint, blackPoint, gamma, matrix)
 	if callErr != nil {
 		panic(callErr)
@@ -1915,6 +2090,8 @@ func TryCGColorSpaceCreateCopyWithStandardRange(space CGColorSpaceRef) (CGColorS
 //
 // It panics if CGColorSpaceCreateCopyWithStandardRange is unavailable at run time;
 // use [TryCGColorSpaceCreateCopyWithStandardRange] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceCreateCopyWithStandardRange(_:)
 func CGColorSpaceCreateCopyWithStandardRange(space CGColorSpaceRef) CGColorSpaceRef {
@@ -1942,6 +2119,8 @@ func TryCGColorSpaceCreateDeviceCMYK() (CGColorSpaceRef, error) {
 // It panics if CGColorSpaceCreateDeviceCMYK is unavailable at run time;
 // use [TryCGColorSpaceCreateDeviceCMYK] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceCreateDeviceCMYK()
 func CGColorSpaceCreateDeviceCMYK() CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateDeviceCMYK()
@@ -1967,6 +2146,8 @@ func TryCGColorSpaceCreateDeviceGray() (CGColorSpaceRef, error) {
 //
 // It panics if CGColorSpaceCreateDeviceGray is unavailable at run time;
 // use [TryCGColorSpaceCreateDeviceGray] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceCreateDeviceGray()
 func CGColorSpaceCreateDeviceGray() CGColorSpaceRef {
@@ -1994,6 +2175,8 @@ func TryCGColorSpaceCreateDeviceRGB() (CGColorSpaceRef, error) {
 // It panics if CGColorSpaceCreateDeviceRGB is unavailable at run time;
 // use [TryCGColorSpaceCreateDeviceRGB] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceCreateDeviceRGB()
 func CGColorSpaceCreateDeviceRGB() CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateDeviceRGB()
@@ -2019,6 +2202,8 @@ func TryCGColorSpaceCreateExtended(space CGColorSpaceRef) (CGColorSpaceRef, erro
 //
 // It panics if CGColorSpaceCreateExtended is unavailable at run time;
 // use [TryCGColorSpaceCreateExtended] to get an error instead.
+//
+// Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceCreateExtended(_:)
 func CGColorSpaceCreateExtended(space CGColorSpaceRef) CGColorSpaceRef {
@@ -2046,6 +2231,8 @@ func TryCGColorSpaceCreateExtendedLinearized(space CGColorSpaceRef) (CGColorSpac
 // It panics if CGColorSpaceCreateExtendedLinearized is unavailable at run time;
 // use [TryCGColorSpaceCreateExtendedLinearized] to get an error instead.
 //
+// Introduced in macOS 11.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceCreateExtendedLinearized(_:)
 func CGColorSpaceCreateExtendedLinearized(space CGColorSpaceRef) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateExtendedLinearized(space)
@@ -2071,6 +2258,8 @@ func TryCGColorSpaceCreateICCBased(nComponents uintptr, range_ *float64, profile
 //
 // It panics if CGColorSpaceCreateICCBased is unavailable at run time;
 // use [TryCGColorSpaceCreateICCBased] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(iccBasedNComponents:range:profile:alternate:)
 func CGColorSpaceCreateICCBased(nComponents uintptr, range_ *float64, profile CGDataProviderRef, alternate CGColorSpaceRef) CGColorSpaceRef {
@@ -2098,6 +2287,8 @@ func TryCGColorSpaceCreateIndexed(baseSpace CGColorSpaceRef, lastIndex uintptr, 
 // It panics if CGColorSpaceCreateIndexed is unavailable at run time;
 // use [TryCGColorSpaceCreateIndexed] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(indexedBaseSpace:last:colorTable:)
 func CGColorSpaceCreateIndexed(baseSpace CGColorSpaceRef, lastIndex uintptr, colorTable []byte) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateIndexed(baseSpace, lastIndex, colorTable)
@@ -2107,12 +2298,12 @@ func CGColorSpaceCreateIndexed(baseSpace CGColorSpaceRef, lastIndex uintptr, col
 	return result
 }
 
-var _cGColorSpaceCreateLab func(whitePoint float64, blackPoint float64, range_ float64) CGColorSpaceRef
+var _cGColorSpaceCreateLab func(whitePoint *float64, blackPoint *float64, range_ *float64) CGColorSpaceRef
 var _cGColorSpaceCreateLabErr error
 
 // TryCGColorSpaceCreateLab is like [CGColorSpaceCreateLab] but returns an error
 // instead of panicking if CGColorSpaceCreateLab is unavailable at run time.
-func TryCGColorSpaceCreateLab(whitePoint float64, blackPoint float64, range_ float64) (CGColorSpaceRef, error) {
+func TryCGColorSpaceCreateLab(whitePoint *float64, blackPoint *float64, range_ *float64) (CGColorSpaceRef, error) {
 	if _cGColorSpaceCreateLab == nil {
 		return *new(CGColorSpaceRef), symbolCallError("CGColorSpaceCreateLab", "10.0", _cGColorSpaceCreateLabErr)
 	}
@@ -2124,8 +2315,10 @@ func TryCGColorSpaceCreateLab(whitePoint float64, blackPoint float64, range_ flo
 // It panics if CGColorSpaceCreateLab is unavailable at run time;
 // use [TryCGColorSpaceCreateLab] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(labWhitePoint:blackPoint:range:)
-func CGColorSpaceCreateLab(whitePoint float64, blackPoint float64, range_ float64) CGColorSpaceRef {
+func CGColorSpaceCreateLab(whitePoint *float64, blackPoint *float64, range_ *float64) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateLab(whitePoint, blackPoint, range_)
 	if callErr != nil {
 		panic(callErr)
@@ -2149,6 +2342,8 @@ func TryCGColorSpaceCreateLinearized(space CGColorSpaceRef) (CGColorSpaceRef, er
 //
 // It panics if CGColorSpaceCreateLinearized is unavailable at run time;
 // use [TryCGColorSpaceCreateLinearized] to get an error instead.
+//
+// Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceCreateLinearized(_:)
 func CGColorSpaceCreateLinearized(space CGColorSpaceRef) CGColorSpaceRef {
@@ -2176,6 +2371,8 @@ func TryCGColorSpaceCreatePattern(baseSpace CGColorSpaceRef) (CGColorSpaceRef, e
 // It panics if CGColorSpaceCreatePattern is unavailable at run time;
 // use [TryCGColorSpaceCreatePattern] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(patternBaseSpace:)
 func CGColorSpaceCreatePattern(baseSpace CGColorSpaceRef) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreatePattern(baseSpace)
@@ -2201,6 +2398,8 @@ func TryCGColorSpaceCreateWithColorSyncProfile(arg0 ColorSyncProfileRef, options
 //
 // It panics if CGColorSpaceCreateWithColorSyncProfile is unavailable at run time;
 // use [TryCGColorSpaceCreateWithColorSyncProfile] to get an error instead.
+//
+// Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceCreateWithColorSyncProfile(_:_:)
 func CGColorSpaceCreateWithColorSyncProfile(arg0 ColorSyncProfileRef, options corefoundation.CFDictionaryRef) CGColorSpaceRef {
@@ -2228,6 +2427,8 @@ func TryCGColorSpaceCreateWithICCData(data corefoundation.CFTypeRef) (CGColorSpa
 // It panics if CGColorSpaceCreateWithICCData is unavailable at run time;
 // use [TryCGColorSpaceCreateWithICCData] to get an error instead.
 //
+// Introduced in macOS 10.12.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(iccData:)
 func CGColorSpaceCreateWithICCData(data corefoundation.CFTypeRef) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateWithICCData(data)
@@ -2253,6 +2454,8 @@ func TryCGColorSpaceCreateWithICCProfile(data corefoundation.CFDataRef) (CGColor
 //
 // It panics if CGColorSpaceCreateWithICCProfile is unavailable at run time;
 // use [TryCGColorSpaceCreateWithICCProfile] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 10.13. Use [init(iccData:)](<https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(iccData:)>) instead.
 //
@@ -2282,6 +2485,8 @@ func TryCGColorSpaceCreateWithName(name corefoundation.CFStringRef) (CGColorSpac
 // It panics if CGColorSpaceCreateWithName is unavailable at run time;
 // use [TryCGColorSpaceCreateWithName] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(name:)
 func CGColorSpaceCreateWithName(name corefoundation.CFStringRef) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateWithName(name)
@@ -2307,6 +2512,8 @@ func TryCGColorSpaceCreateWithPlatformColorSpace(ref unsafe.Pointer) (CGColorSpa
 //
 // It panics if CGColorSpaceCreateWithPlatformColorSpace is unavailable at run time;
 // use [TryCGColorSpaceCreateWithPlatformColorSpace] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 12.0. No longer supported
 //
@@ -2336,6 +2543,8 @@ func TryCGColorSpaceCreateWithPropertyList(plist corefoundation.CFPropertyListRe
 // It panics if CGColorSpaceCreateWithPropertyList is unavailable at run time;
 // use [TryCGColorSpaceCreateWithPropertyList] to get an error instead.
 //
+// Introduced in macOS 10.12.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(propertyListPlist:)
 func CGColorSpaceCreateWithPropertyList(plist corefoundation.CFPropertyListRef) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateWithPropertyList(plist)
@@ -2361,6 +2570,8 @@ func TryCGColorSpaceGetBaseColorSpace(space CGColorSpaceRef) (CGColorSpaceRef, e
 //
 // It panics if CGColorSpaceGetBaseColorSpace is unavailable at run time;
 // use [TryCGColorSpaceGetBaseColorSpace] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/baseColorSpace
 func CGColorSpaceGetBaseColorSpace(space CGColorSpaceRef) CGColorSpaceRef {
@@ -2389,6 +2600,8 @@ func TryCGColorSpaceGetColorTable(space CGColorSpaceRef, table []byte) error {
 // It panics if CGColorSpaceGetColorTable is unavailable at run time;
 // use [TryCGColorSpaceGetColorTable] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceGetColorTable
 func CGColorSpaceGetColorTable(space CGColorSpaceRef, table []byte) {
 	if callErr := TryCGColorSpaceGetColorTable(space, table); callErr != nil {
@@ -2412,6 +2625,8 @@ func TryCGColorSpaceGetColorTableCount(space CGColorSpaceRef) (uintptr, error) {
 //
 // It panics if CGColorSpaceGetColorTableCount is unavailable at run time;
 // use [TryCGColorSpaceGetColorTableCount] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceGetColorTableCount
 func CGColorSpaceGetColorTableCount(space CGColorSpaceRef) uintptr {
@@ -2439,6 +2654,8 @@ func TryCGColorSpaceGetModel(space CGColorSpaceRef) (CGColorSpaceModel, error) {
 // It panics if CGColorSpaceGetModel is unavailable at run time;
 // use [TryCGColorSpaceGetModel] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/model
 func CGColorSpaceGetModel(space CGColorSpaceRef) CGColorSpaceModel {
 	result, callErr := TryCGColorSpaceGetModel(space)
@@ -2464,6 +2681,8 @@ func TryCGColorSpaceGetName(space CGColorSpaceRef) (corefoundation.CFStringRef, 
 //
 // It panics if CGColorSpaceGetName is unavailable at run time;
 // use [TryCGColorSpaceGetName] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceGetName
 func CGColorSpaceGetName(space CGColorSpaceRef) corefoundation.CFStringRef {
@@ -2491,6 +2710,8 @@ func TryCGColorSpaceGetNumberOfComponents(space CGColorSpaceRef) (uintptr, error
 // It panics if CGColorSpaceGetNumberOfComponents is unavailable at run time;
 // use [TryCGColorSpaceGetNumberOfComponents] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/numberOfComponents
 func CGColorSpaceGetNumberOfComponents(space CGColorSpaceRef) uintptr {
 	result, callErr := TryCGColorSpaceGetNumberOfComponents(space)
@@ -2500,22 +2721,25 @@ func CGColorSpaceGetNumberOfComponents(space CGColorSpaceRef) uintptr {
 	return result
 }
 
-var _cGColorSpaceGetTypeID func() uint
+var _cGColorSpaceGetTypeIDSymbol uintptr
 var _cGColorSpaceGetTypeIDErr error
 
 // TryCGColorSpaceGetTypeID is like [CGColorSpaceGetTypeID] but returns an error
 // instead of panicking if CGColorSpaceGetTypeID is unavailable at run time.
 func TryCGColorSpaceGetTypeID() (uint, error) {
-	if _cGColorSpaceGetTypeID == nil {
+	if _cGColorSpaceGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGColorSpaceGetTypeID", "10.2", _cGColorSpaceGetTypeIDErr)
 	}
-	return _cGColorSpaceGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGColorSpaceGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGColorSpaceGetTypeID returns the Core Foundation type identifier for Quartz color spaces.
 //
 // It panics if CGColorSpaceGetTypeID is unavailable at run time;
 // use [TryCGColorSpaceGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/typeID
 func CGColorSpaceGetTypeID() uint {
@@ -2543,6 +2767,8 @@ func TryCGColorSpaceIsHDR(arg0 CGColorSpaceRef) (bool, error) {
 // It panics if CGColorSpaceIsHDR is unavailable at run time;
 // use [TryCGColorSpaceIsHDR] to get an error instead.
 //
+// Introduced in macOS 10.15.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/isHDR()
 func CGColorSpaceIsHDR(arg0 CGColorSpaceRef) bool {
 	result, callErr := TryCGColorSpaceIsHDR(arg0)
@@ -2568,6 +2794,8 @@ func TryCGColorSpaceIsHLGBased(s CGColorSpaceRef) (bool, error) {
 //
 // It panics if CGColorSpaceIsHLGBased is unavailable at run time;
 // use [TryCGColorSpaceIsHLGBased] to get an error instead.
+//
+// Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceIsHLGBased(_:)
 func CGColorSpaceIsHLGBased(s CGColorSpaceRef) bool {
@@ -2595,6 +2823,8 @@ func TryCGColorSpaceIsPQBased(s CGColorSpaceRef) (bool, error) {
 // It panics if CGColorSpaceIsPQBased is unavailable at run time;
 // use [TryCGColorSpaceIsPQBased] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceIsPQBased(_:)
 func CGColorSpaceIsPQBased(s CGColorSpaceRef) bool {
 	result, callErr := TryCGColorSpaceIsPQBased(s)
@@ -2620,6 +2850,8 @@ func TryCGColorSpaceIsWideGamutRGB(arg0 CGColorSpaceRef) (bool, error) {
 //
 // It panics if CGColorSpaceIsWideGamutRGB is unavailable at run time;
 // use [TryCGColorSpaceIsWideGamutRGB] to get an error instead.
+//
+// Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/isWideGamutRGB
 func CGColorSpaceIsWideGamutRGB(arg0 CGColorSpaceRef) bool {
@@ -2648,6 +2880,8 @@ func TryCGColorSpaceRelease(space CGColorSpaceRef) error {
 // It panics if CGColorSpaceRelease is unavailable at run time;
 // use [TryCGColorSpaceRelease] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceRelease
 func CGColorSpaceRelease(space CGColorSpaceRef) {
 	if callErr := TryCGColorSpaceRelease(space); callErr != nil {
@@ -2671,6 +2905,8 @@ func TryCGColorSpaceRetain(space CGColorSpaceRef) (CGColorSpaceRef, error) {
 //
 // It panics if CGColorSpaceRetain is unavailable at run time;
 // use [TryCGColorSpaceRetain] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceRetain
 func CGColorSpaceRetain(space CGColorSpaceRef) CGColorSpaceRef {
@@ -2698,6 +2934,8 @@ func TryCGColorSpaceSupportsOutput(space CGColorSpaceRef) (bool, error) {
 // It panics if CGColorSpaceSupportsOutput is unavailable at run time;
 // use [TryCGColorSpaceSupportsOutput] to get an error instead.
 //
+// Introduced in macOS 10.12.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/supportsOutput
 func CGColorSpaceSupportsOutput(space CGColorSpaceRef) bool {
 	result, callErr := TryCGColorSpaceSupportsOutput(space)
@@ -2723,6 +2961,8 @@ func TryCGColorSpaceUsesExtendedRange(space CGColorSpaceRef) (bool, error) {
 //
 // It panics if CGColorSpaceUsesExtendedRange is unavailable at run time;
 // use [TryCGColorSpaceUsesExtendedRange] to get an error instead.
+//
+// Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceUsesExtendedRange(_:)
 func CGColorSpaceUsesExtendedRange(space CGColorSpaceRef) bool {
@@ -2750,6 +2990,8 @@ func TryCGColorSpaceUsesITUR_2100TF(arg0 CGColorSpaceRef) (bool, error) {
 // It panics if CGColorSpaceUsesITUR_2100TF is unavailable at run time;
 // use [TryCGColorSpaceUsesITUR_2100TF] to get an error instead.
 //
+// Introduced in macOS 11.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpaceUsesITUR_2100TF(_:)
 func CGColorSpaceUsesITUR_2100TF(arg0 CGColorSpaceRef) bool {
 	result, callErr := TryCGColorSpaceUsesITUR_2100TF(arg0)
@@ -2775,6 +3017,8 @@ func TryCGCompleteDisplayConfiguration(config CGDisplayConfigRef, option CGConfi
 //
 // It panics if CGCompleteDisplayConfiguration is unavailable at run time;
 // use [TryCGCompleteDisplayConfiguration] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGCompleteDisplayConfiguration(_:_:)
 func CGCompleteDisplayConfiguration(config CGDisplayConfigRef, option CGConfigureOption) CGError {
@@ -2802,6 +3046,8 @@ func TryCGConfigureDisplayFadeEffect(config CGDisplayConfigRef, fadeOutSeconds C
 // It panics if CGConfigureDisplayFadeEffect is unavailable at run time;
 // use [TryCGConfigureDisplayFadeEffect] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGConfigureDisplayFadeEffect(_:_:_:_:_:_:)
 func CGConfigureDisplayFadeEffect(config CGDisplayConfigRef, fadeOutSeconds CGDisplayFadeInterval, fadeInSeconds CGDisplayFadeInterval, fadeRed float32, fadeGreen float32, fadeBlue float32) CGError {
 	result, callErr := TryCGConfigureDisplayFadeEffect(config, fadeOutSeconds, fadeInSeconds, fadeRed, fadeGreen, fadeBlue)
@@ -2827,6 +3073,8 @@ func TryCGConfigureDisplayMirrorOfDisplay(config CGDisplayConfigRef, display CGD
 //
 // It panics if CGConfigureDisplayMirrorOfDisplay is unavailable at run time;
 // use [TryCGConfigureDisplayMirrorOfDisplay] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGConfigureDisplayMirrorOfDisplay(_:_:_:)
 func CGConfigureDisplayMirrorOfDisplay(config CGDisplayConfigRef, display CGDirectDisplayID, master CGDirectDisplayID) CGError {
@@ -2854,6 +3102,8 @@ func TryCGConfigureDisplayOrigin(config CGDisplayConfigRef, display CGDirectDisp
 // It panics if CGConfigureDisplayOrigin is unavailable at run time;
 // use [TryCGConfigureDisplayOrigin] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGConfigureDisplayOrigin(_:_:_:_:)
 func CGConfigureDisplayOrigin(config CGDisplayConfigRef, display CGDirectDisplayID, x int32, y int32) CGError {
 	result, callErr := TryCGConfigureDisplayOrigin(config, display, x, y)
@@ -2880,6 +3130,8 @@ func TryCGConfigureDisplayStereoOperation(config CGDisplayConfigRef, display CGD
 // It panics if CGConfigureDisplayStereoOperation is unavailable at run time;
 // use [TryCGConfigureDisplayStereoOperation] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGConfigureDisplayStereoOperation(_:_:_:_:)
 func CGConfigureDisplayStereoOperation(config CGDisplayConfigRef, display CGDirectDisplayID, stereo int32, forceBlueLine int32) CGError {
 	result, callErr := TryCGConfigureDisplayStereoOperation(config, display, stereo, forceBlueLine)
@@ -2905,6 +3157,8 @@ func TryCGConfigureDisplayWithDisplayMode(config CGDisplayConfigRef, display CGD
 //
 // It panics if CGConfigureDisplayWithDisplayMode is unavailable at run time;
 // use [TryCGConfigureDisplayWithDisplayMode] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGConfigureDisplayWithDisplayMode(_:_:_:_:)
 func CGConfigureDisplayWithDisplayMode(config CGDisplayConfigRef, display CGDirectDisplayID, mode CGDisplayModeRef, options corefoundation.CFDictionaryRef) CGError {
@@ -2933,6 +3187,8 @@ func TryCGContextAddArc(c CGContextRef, x float64, y float64, radius float64, st
 // It panics if CGContextAddArc is unavailable at run time;
 // use [TryCGContextAddArc] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextAddArc
 func CGContextAddArc(c CGContextRef, x float64, y float64, radius float64, startAngle float64, endAngle float64, clockwise int32) {
 	if callErr := TryCGContextAddArc(c, x, y, radius, startAngle, endAngle, clockwise); callErr != nil {
@@ -2957,6 +3213,8 @@ func TryCGContextAddArcToPoint(c CGContextRef, x1 float64, y1 float64, x2 float6
 //
 // It panics if CGContextAddArcToPoint is unavailable at run time;
 // use [TryCGContextAddArcToPoint] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextAddArcToPoint
 func CGContextAddArcToPoint(c CGContextRef, x1 float64, y1 float64, x2 float64, y2 float64, radius float64) {
@@ -2983,6 +3241,8 @@ func TryCGContextAddCurveToPoint(c CGContextRef, cp1x float64, cp1y float64, cp2
 // It panics if CGContextAddCurveToPoint is unavailable at run time;
 // use [TryCGContextAddCurveToPoint] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextAddCurveToPoint
 func CGContextAddCurveToPoint(c CGContextRef, cp1x float64, cp1y float64, cp2x float64, cp2y float64, x float64, y float64) {
 	if callErr := TryCGContextAddCurveToPoint(c, cp1x, cp1y, cp2x, cp2y, x, y); callErr != nil {
@@ -3007,6 +3267,8 @@ func TryCGContextAddEllipseInRect(c CGContextRef, rect corefoundation.CGRect) er
 //
 // It panics if CGContextAddEllipseInRect is unavailable at run time;
 // use [TryCGContextAddEllipseInRect] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/addEllipse(in:)
 func CGContextAddEllipseInRect(c CGContextRef, rect corefoundation.CGRect) {
@@ -3033,6 +3295,8 @@ func TryCGContextAddLineToPoint(c CGContextRef, x float64, y float64) error {
 // It panics if CGContextAddLineToPoint is unavailable at run time;
 // use [TryCGContextAddLineToPoint] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextAddLineToPoint
 func CGContextAddLineToPoint(c CGContextRef, x float64, y float64) {
 	if callErr := TryCGContextAddLineToPoint(c, x, y); callErr != nil {
@@ -3057,6 +3321,8 @@ func TryCGContextAddLines(c CGContextRef, points *corefoundation.CGPoint, count 
 //
 // It panics if CGContextAddLines is unavailable at run time;
 // use [TryCGContextAddLines] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextAddLines
 func CGContextAddLines(c CGContextRef, points *corefoundation.CGPoint, count uintptr) {
@@ -3083,6 +3349,8 @@ func TryCGContextAddPath(c CGContextRef, path CGPathRef) error {
 // It panics if CGContextAddPath is unavailable at run time;
 // use [TryCGContextAddPath] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/addPath(_:)
 func CGContextAddPath(c CGContextRef, path CGPathRef) {
 	if callErr := TryCGContextAddPath(c, path); callErr != nil {
@@ -3107,6 +3375,8 @@ func TryCGContextAddQuadCurveToPoint(c CGContextRef, cpx float64, cpy float64, x
 //
 // It panics if CGContextAddQuadCurveToPoint is unavailable at run time;
 // use [TryCGContextAddQuadCurveToPoint] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextAddQuadCurveToPoint
 func CGContextAddQuadCurveToPoint(c CGContextRef, cpx float64, cpy float64, x float64, y float64) {
@@ -3133,6 +3403,8 @@ func TryCGContextAddRect(c CGContextRef, rect corefoundation.CGRect) error {
 // It panics if CGContextAddRect is unavailable at run time;
 // use [TryCGContextAddRect] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/addRect(_:)
 func CGContextAddRect(c CGContextRef, rect corefoundation.CGRect) {
 	if callErr := TryCGContextAddRect(c, rect); callErr != nil {
@@ -3157,6 +3429,8 @@ func TryCGContextAddRects(c CGContextRef, rects *corefoundation.CGRect, count ui
 //
 // It panics if CGContextAddRects is unavailable at run time;
 // use [TryCGContextAddRects] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextAddRects
 func CGContextAddRects(c CGContextRef, rects *corefoundation.CGRect, count uintptr) {
@@ -3183,6 +3457,8 @@ func TryCGContextBeginPage(c CGContextRef, mediaBox *corefoundation.CGRect) erro
 // It panics if CGContextBeginPage is unavailable at run time;
 // use [TryCGContextBeginPage] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/beginPage(mediaBox:)
 func CGContextBeginPage(c CGContextRef, mediaBox *corefoundation.CGRect) {
 	if callErr := TryCGContextBeginPage(c, mediaBox); callErr != nil {
@@ -3207,6 +3483,8 @@ func TryCGContextBeginPath(c CGContextRef) error {
 //
 // It panics if CGContextBeginPath is unavailable at run time;
 // use [TryCGContextBeginPath] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/beginPath()
 func CGContextBeginPath(c CGContextRef) {
@@ -3233,6 +3511,8 @@ func TryCGContextBeginTransparencyLayer(c CGContextRef, auxiliaryInfo corefounda
 // It panics if CGContextBeginTransparencyLayer is unavailable at run time;
 // use [TryCGContextBeginTransparencyLayer] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/beginTransparencyLayer(auxiliaryInfo:)
 func CGContextBeginTransparencyLayer(c CGContextRef, auxiliaryInfo corefoundation.CFDictionaryRef) {
 	if callErr := TryCGContextBeginTransparencyLayer(c, auxiliaryInfo); callErr != nil {
@@ -3257,6 +3537,8 @@ func TryCGContextBeginTransparencyLayerWithRect(c CGContextRef, rect corefoundat
 //
 // It panics if CGContextBeginTransparencyLayerWithRect is unavailable at run time;
 // use [TryCGContextBeginTransparencyLayerWithRect] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/beginTransparencyLayer(in:auxiliaryInfo:)
 func CGContextBeginTransparencyLayerWithRect(c CGContextRef, rect corefoundation.CGRect, auxInfo corefoundation.CFDictionaryRef) {
@@ -3283,6 +3565,8 @@ func TryCGContextClearRect(c CGContextRef, rect corefoundation.CGRect) error {
 // It panics if CGContextClearRect is unavailable at run time;
 // use [TryCGContextClearRect] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/clear(_:)
 func CGContextClearRect(c CGContextRef, rect corefoundation.CGRect) {
 	if callErr := TryCGContextClearRect(c, rect); callErr != nil {
@@ -3307,6 +3591,8 @@ func TryCGContextClip(c CGContextRef) error {
 //
 // It panics if CGContextClip is unavailable at run time;
 // use [TryCGContextClip] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextClip
 func CGContextClip(c CGContextRef) {
@@ -3333,6 +3619,8 @@ func TryCGContextClipToMask(c CGContextRef, rect corefoundation.CGRect, mask CGI
 // It panics if CGContextClipToMask is unavailable at run time;
 // use [TryCGContextClipToMask] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/clip(to:mask:)
 func CGContextClipToMask(c CGContextRef, rect corefoundation.CGRect, mask CGImageRef) {
 	if callErr := TryCGContextClipToMask(c, rect, mask); callErr != nil {
@@ -3357,6 +3645,8 @@ func TryCGContextClipToRect(c CGContextRef, rect corefoundation.CGRect) error {
 //
 // It panics if CGContextClipToRect is unavailable at run time;
 // use [TryCGContextClipToRect] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/clip(to:)-7cbwq
 func CGContextClipToRect(c CGContextRef, rect corefoundation.CGRect) {
@@ -3383,6 +3673,8 @@ func TryCGContextClipToRects(c CGContextRef, rects *corefoundation.CGRect, count
 // It panics if CGContextClipToRects is unavailable at run time;
 // use [TryCGContextClipToRects] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextClipToRects
 func CGContextClipToRects(c CGContextRef, rects *corefoundation.CGRect, count uintptr) {
 	if callErr := TryCGContextClipToRects(c, rects, count); callErr != nil {
@@ -3407,6 +3699,8 @@ func TryCGContextClosePath(c CGContextRef) error {
 //
 // It panics if CGContextClosePath is unavailable at run time;
 // use [TryCGContextClosePath] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/closePath()
 func CGContextClosePath(c CGContextRef) {
@@ -3433,6 +3727,8 @@ func TryCGContextConcatCTM(c CGContextRef, transform corefoundation.CGAffineTran
 // It panics if CGContextConcatCTM is unavailable at run time;
 // use [TryCGContextConcatCTM] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/concatenate(_:)
 func CGContextConcatCTM(c CGContextRef, transform corefoundation.CGAffineTransform) {
 	if callErr := TryCGContextConcatCTM(c, transform); callErr != nil {
@@ -3456,6 +3752,8 @@ func TryCGContextConvertPointToDeviceSpace(c CGContextRef, point corefoundation.
 //
 // It panics if CGContextConvertPointToDeviceSpace is unavailable at run time;
 // use [TryCGContextConvertPointToDeviceSpace] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/convertToDeviceSpace(_:)-53m7u
 func CGContextConvertPointToDeviceSpace(c CGContextRef, point corefoundation.CGPoint) corefoundation.CGPoint {
@@ -3483,6 +3781,8 @@ func TryCGContextConvertPointToUserSpace(c CGContextRef, point corefoundation.CG
 // It panics if CGContextConvertPointToUserSpace is unavailable at run time;
 // use [TryCGContextConvertPointToUserSpace] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/convertToUserSpace(_:)-3mtg3
 func CGContextConvertPointToUserSpace(c CGContextRef, point corefoundation.CGPoint) corefoundation.CGPoint {
 	result, callErr := TryCGContextConvertPointToUserSpace(c, point)
@@ -3508,6 +3808,8 @@ func TryCGContextConvertRectToDeviceSpace(c CGContextRef, rect corefoundation.CG
 //
 // It panics if CGContextConvertRectToDeviceSpace is unavailable at run time;
 // use [TryCGContextConvertRectToDeviceSpace] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/convertToDeviceSpace(_:)-91x5g
 func CGContextConvertRectToDeviceSpace(c CGContextRef, rect corefoundation.CGRect) corefoundation.CGRect {
@@ -3535,6 +3837,8 @@ func TryCGContextConvertRectToUserSpace(c CGContextRef, rect corefoundation.CGRe
 // It panics if CGContextConvertRectToUserSpace is unavailable at run time;
 // use [TryCGContextConvertRectToUserSpace] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/convertToUserSpace(_:)-1hk5r
 func CGContextConvertRectToUserSpace(c CGContextRef, rect corefoundation.CGRect) corefoundation.CGRect {
 	result, callErr := TryCGContextConvertRectToUserSpace(c, rect)
@@ -3560,6 +3864,8 @@ func TryCGContextConvertSizeToDeviceSpace(c CGContextRef, size corefoundation.CG
 //
 // It panics if CGContextConvertSizeToDeviceSpace is unavailable at run time;
 // use [TryCGContextConvertSizeToDeviceSpace] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/convertToDeviceSpace(_:)-224h2
 func CGContextConvertSizeToDeviceSpace(c CGContextRef, size corefoundation.CGSize) corefoundation.CGSize {
@@ -3587,6 +3893,8 @@ func TryCGContextConvertSizeToUserSpace(c CGContextRef, size corefoundation.CGSi
 // It panics if CGContextConvertSizeToUserSpace is unavailable at run time;
 // use [TryCGContextConvertSizeToUserSpace] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/convertToUserSpace(_:)-693ur
 func CGContextConvertSizeToUserSpace(c CGContextRef, size corefoundation.CGSize) corefoundation.CGSize {
 	result, callErr := TryCGContextConvertSizeToUserSpace(c, size)
@@ -3612,6 +3920,8 @@ func TryCGContextCopyPath(c CGContextRef) (CGPathRef, error) {
 //
 // It panics if CGContextCopyPath is unavailable at run time;
 // use [TryCGContextCopyPath] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/path
 func CGContextCopyPath(c CGContextRef) CGPathRef {
@@ -3640,6 +3950,8 @@ func TryCGContextDrawConicGradient(c CGContextRef, gradient CGGradientRef, cente
 // It panics if CGContextDrawConicGradient is unavailable at run time;
 // use [TryCGContextDrawConicGradient] to get an error instead.
 //
+// Introduced in macOS 14.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextDrawConicGradient(_:_:_:_:)
 func CGContextDrawConicGradient(c CGContextRef, gradient CGGradientRef, center corefoundation.CGPoint, angle float64) {
 	if callErr := TryCGContextDrawConicGradient(c, gradient, center, angle); callErr != nil {
@@ -3665,6 +3977,8 @@ func TryCGContextDrawImage(c CGContextRef, rect corefoundation.CGRect, image CGI
 // It panics if CGContextDrawImage is unavailable at run time;
 // use [TryCGContextDrawImage] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextDrawImage
 func CGContextDrawImage(c CGContextRef, rect corefoundation.CGRect, image CGImageRef) {
 	if callErr := TryCGContextDrawImage(c, rect, image); callErr != nil {
@@ -3688,6 +4002,8 @@ func TryCGContextDrawImageApplyingToneMapping(c CGContextRef, r corefoundation.C
 //
 // It panics if CGContextDrawImageApplyingToneMapping is unavailable at run time;
 // use [TryCGContextDrawImageApplyingToneMapping] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextDrawImageApplyingToneMapping
 func CGContextDrawImageApplyingToneMapping(c CGContextRef, r corefoundation.CGRect, image CGImageRef, method CGToneMapping, options corefoundation.CFDictionaryRef) bool {
@@ -3716,6 +4032,8 @@ func TryCGContextDrawLayerAtPoint(context CGContextRef, point corefoundation.CGP
 // It panics if CGContextDrawLayerAtPoint is unavailable at run time;
 // use [TryCGContextDrawLayerAtPoint] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextDrawLayerAtPoint
 func CGContextDrawLayerAtPoint(context CGContextRef, point corefoundation.CGPoint, layer CGLayerRef) {
 	if callErr := TryCGContextDrawLayerAtPoint(context, point, layer); callErr != nil {
@@ -3740,6 +4058,8 @@ func TryCGContextDrawLayerInRect(context CGContextRef, rect corefoundation.CGRec
 //
 // It panics if CGContextDrawLayerInRect is unavailable at run time;
 // use [TryCGContextDrawLayerInRect] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextDrawLayerInRect
 func CGContextDrawLayerInRect(context CGContextRef, rect corefoundation.CGRect, layer CGLayerRef) {
@@ -3766,6 +4086,8 @@ func TryCGContextDrawLinearGradient(c CGContextRef, gradient CGGradientRef, star
 // It panics if CGContextDrawLinearGradient is unavailable at run time;
 // use [TryCGContextDrawLinearGradient] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/drawLinearGradient(_:start:end:options:)
 func CGContextDrawLinearGradient(c CGContextRef, gradient CGGradientRef, startPoint corefoundation.CGPoint, endPoint corefoundation.CGPoint, options CGGradientDrawingOptions) {
 	if callErr := TryCGContextDrawLinearGradient(c, gradient, startPoint, endPoint, options); callErr != nil {
@@ -3790,6 +4112,8 @@ func TryCGContextDrawPDFDocument(c CGContextRef, rect corefoundation.CGRect, doc
 //
 // It panics if CGContextDrawPDFDocument is unavailable at run time;
 // use [TryCGContextDrawPDFDocument] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -3818,6 +4142,8 @@ func TryCGContextDrawPDFPage(c CGContextRef, page CGPDFPageRef) error {
 // It panics if CGContextDrawPDFPage is unavailable at run time;
 // use [TryCGContextDrawPDFPage] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/drawPDFPage(_:)
 func CGContextDrawPDFPage(c CGContextRef, page CGPDFPageRef) {
 	if callErr := TryCGContextDrawPDFPage(c, page); callErr != nil {
@@ -3842,6 +4168,8 @@ func TryCGContextDrawPath(c CGContextRef, mode CGPathDrawingMode) error {
 //
 // It panics if CGContextDrawPath is unavailable at run time;
 // use [TryCGContextDrawPath] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/drawPath(using:)
 func CGContextDrawPath(c CGContextRef, mode CGPathDrawingMode) {
@@ -3868,6 +4196,8 @@ func TryCGContextDrawRadialGradient(c CGContextRef, gradient CGGradientRef, star
 // It panics if CGContextDrawRadialGradient is unavailable at run time;
 // use [TryCGContextDrawRadialGradient] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/drawRadialGradient(_:startCenter:startRadius:endCenter:endRadius:options:)
 func CGContextDrawRadialGradient(c CGContextRef, gradient CGGradientRef, startCenter corefoundation.CGPoint, startRadius float64, endCenter corefoundation.CGPoint, endRadius float64, options CGGradientDrawingOptions) {
 	if callErr := TryCGContextDrawRadialGradient(c, gradient, startCenter, startRadius, endCenter, endRadius, options); callErr != nil {
@@ -3892,6 +4222,8 @@ func TryCGContextDrawShading(c CGContextRef, shading CGShadingRef) error {
 //
 // It panics if CGContextDrawShading is unavailable at run time;
 // use [TryCGContextDrawShading] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/drawShading(_:)
 func CGContextDrawShading(c CGContextRef, shading CGShadingRef) {
@@ -3918,6 +4250,8 @@ func TryCGContextDrawTiledImage(c CGContextRef, rect corefoundation.CGRect, imag
 // It panics if CGContextDrawTiledImage is unavailable at run time;
 // use [TryCGContextDrawTiledImage] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextDrawTiledImage
 func CGContextDrawTiledImage(c CGContextRef, rect corefoundation.CGRect, image CGImageRef) {
 	if callErr := TryCGContextDrawTiledImage(c, rect, image); callErr != nil {
@@ -3942,6 +4276,8 @@ func TryCGContextEOClip(c CGContextRef) error {
 //
 // It panics if CGContextEOClip is unavailable at run time;
 // use [TryCGContextEOClip] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextEOClip
 func CGContextEOClip(c CGContextRef) {
@@ -3968,6 +4304,8 @@ func TryCGContextEOFillPath(c CGContextRef) error {
 // It panics if CGContextEOFillPath is unavailable at run time;
 // use [TryCGContextEOFillPath] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextEOFillPath
 func CGContextEOFillPath(c CGContextRef) {
 	if callErr := TryCGContextEOFillPath(c); callErr != nil {
@@ -3992,6 +4330,8 @@ func TryCGContextEndPage(c CGContextRef) error {
 //
 // It panics if CGContextEndPage is unavailable at run time;
 // use [TryCGContextEndPage] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/endPage()
 func CGContextEndPage(c CGContextRef) {
@@ -4018,6 +4358,8 @@ func TryCGContextEndTransparencyLayer(c CGContextRef) error {
 // It panics if CGContextEndTransparencyLayer is unavailable at run time;
 // use [TryCGContextEndTransparencyLayer] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/endTransparencyLayer()
 func CGContextEndTransparencyLayer(c CGContextRef) {
 	if callErr := TryCGContextEndTransparencyLayer(c); callErr != nil {
@@ -4042,6 +4384,8 @@ func TryCGContextFillEllipseInRect(c CGContextRef, rect corefoundation.CGRect) e
 //
 // It panics if CGContextFillEllipseInRect is unavailable at run time;
 // use [TryCGContextFillEllipseInRect] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/fillEllipse(in:)
 func CGContextFillEllipseInRect(c CGContextRef, rect corefoundation.CGRect) {
@@ -4068,6 +4412,8 @@ func TryCGContextFillPath(c CGContextRef) error {
 // It panics if CGContextFillPath is unavailable at run time;
 // use [TryCGContextFillPath] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextFillPath
 func CGContextFillPath(c CGContextRef) {
 	if callErr := TryCGContextFillPath(c); callErr != nil {
@@ -4092,6 +4438,8 @@ func TryCGContextFillRect(c CGContextRef, rect corefoundation.CGRect) error {
 //
 // It panics if CGContextFillRect is unavailable at run time;
 // use [TryCGContextFillRect] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/fill(_:)-7a0rk
 func CGContextFillRect(c CGContextRef, rect corefoundation.CGRect) {
@@ -4118,6 +4466,8 @@ func TryCGContextFillRects(c CGContextRef, rects *corefoundation.CGRect, count u
 // It panics if CGContextFillRects is unavailable at run time;
 // use [TryCGContextFillRects] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextFillRects
 func CGContextFillRects(c CGContextRef, rects *corefoundation.CGRect, count uintptr) {
 	if callErr := TryCGContextFillRects(c, rects, count); callErr != nil {
@@ -4143,6 +4493,8 @@ func TryCGContextFlush(c CGContextRef) error {
 // It panics if CGContextFlush is unavailable at run time;
 // use [TryCGContextFlush] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/flush()
 func CGContextFlush(c CGContextRef) {
 	if callErr := TryCGContextFlush(c); callErr != nil {
@@ -4166,6 +4518,8 @@ func TryCGContextGetCTM(c CGContextRef) (corefoundation.CGAffineTransform, error
 //
 // It panics if CGContextGetCTM is unavailable at run time;
 // use [TryCGContextGetCTM] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/ctm
 func CGContextGetCTM(c CGContextRef) corefoundation.CGAffineTransform {
@@ -4193,6 +4547,8 @@ func TryCGContextGetClipBoundingBox(c CGContextRef) (corefoundation.CGRect, erro
 // It panics if CGContextGetClipBoundingBox is unavailable at run time;
 // use [TryCGContextGetClipBoundingBox] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/boundingBoxOfClipPath
 func CGContextGetClipBoundingBox(c CGContextRef) corefoundation.CGRect {
 	result, callErr := TryCGContextGetClipBoundingBox(c)
@@ -4218,6 +4574,8 @@ func TryCGContextGetContentToneMappingInfo(c CGContextRef) (CGContentToneMapping
 //
 // It panics if CGContextGetContentToneMappingInfo is unavailable at run time;
 // use [TryCGContextGetContentToneMappingInfo] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextGetContentToneMappingInfo
 func CGContextGetContentToneMappingInfo(c CGContextRef) CGContentToneMappingInfo {
@@ -4245,6 +4603,8 @@ func TryCGContextGetEDRTargetHeadroom(c CGContextRef) (float32, error) {
 // It panics if CGContextGetEDRTargetHeadroom is unavailable at run time;
 // use [TryCGContextGetEDRTargetHeadroom] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextGetEDRTargetHeadroom(_:)
 func CGContextGetEDRTargetHeadroom(c CGContextRef) float32 {
 	result, callErr := TryCGContextGetEDRTargetHeadroom(c)
@@ -4270,6 +4630,8 @@ func TryCGContextGetInterpolationQuality(c CGContextRef) (CGInterpolationQuality
 //
 // It panics if CGContextGetInterpolationQuality is unavailable at run time;
 // use [TryCGContextGetInterpolationQuality] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/interpolationQuality
 func CGContextGetInterpolationQuality(c CGContextRef) CGInterpolationQuality {
@@ -4297,6 +4659,8 @@ func TryCGContextGetPathBoundingBox(c CGContextRef) (corefoundation.CGRect, erro
 // It panics if CGContextGetPathBoundingBox is unavailable at run time;
 // use [TryCGContextGetPathBoundingBox] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/boundingBoxOfPath
 func CGContextGetPathBoundingBox(c CGContextRef) corefoundation.CGRect {
 	result, callErr := TryCGContextGetPathBoundingBox(c)
@@ -4322,6 +4686,8 @@ func TryCGContextGetPathCurrentPoint(c CGContextRef) (corefoundation.CGPoint, er
 //
 // It panics if CGContextGetPathCurrentPoint is unavailable at run time;
 // use [TryCGContextGetPathCurrentPoint] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/currentPointOfPath
 func CGContextGetPathCurrentPoint(c CGContextRef) corefoundation.CGPoint {
@@ -4349,6 +4715,8 @@ func TryCGContextGetTextMatrix(c CGContextRef) (corefoundation.CGAffineTransform
 // It panics if CGContextGetTextMatrix is unavailable at run time;
 // use [TryCGContextGetTextMatrix] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/textMatrix
 func CGContextGetTextMatrix(c CGContextRef) corefoundation.CGAffineTransform {
 	result, callErr := TryCGContextGetTextMatrix(c)
@@ -4375,6 +4743,8 @@ func TryCGContextGetTextPosition(c CGContextRef) (corefoundation.CGPoint, error)
 // It panics if CGContextGetTextPosition is unavailable at run time;
 // use [TryCGContextGetTextPosition] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextGetTextPosition
 func CGContextGetTextPosition(c CGContextRef) corefoundation.CGPoint {
 	result, callErr := TryCGContextGetTextPosition(c)
@@ -4384,22 +4754,25 @@ func CGContextGetTextPosition(c CGContextRef) corefoundation.CGPoint {
 	return result
 }
 
-var _cGContextGetTypeID func() uint
+var _cGContextGetTypeIDSymbol uintptr
 var _cGContextGetTypeIDErr error
 
 // TryCGContextGetTypeID is like [CGContextGetTypeID] but returns an error
 // instead of panicking if CGContextGetTypeID is unavailable at run time.
 func TryCGContextGetTypeID() (uint, error) {
-	if _cGContextGetTypeID == nil {
+	if _cGContextGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGContextGetTypeID", "10.2", _cGContextGetTypeIDErr)
 	}
-	return _cGContextGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGContextGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGContextGetTypeID returns the type identifier for a graphics context.
 //
 // It panics if CGContextGetTypeID is unavailable at run time;
 // use [TryCGContextGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/typeID
 func CGContextGetTypeID() uint {
@@ -4427,6 +4800,8 @@ func TryCGContextGetUserSpaceToDeviceSpaceTransform(c CGContextRef) (corefoundat
 // It panics if CGContextGetUserSpaceToDeviceSpaceTransform is unavailable at run time;
 // use [TryCGContextGetUserSpaceToDeviceSpaceTransform] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/userSpaceToDeviceSpaceTransform
 func CGContextGetUserSpaceToDeviceSpaceTransform(c CGContextRef) corefoundation.CGAffineTransform {
 	result, callErr := TryCGContextGetUserSpaceToDeviceSpaceTransform(c)
@@ -4452,6 +4827,8 @@ func TryCGContextIsPathEmpty(c CGContextRef) (bool, error) {
 //
 // It panics if CGContextIsPathEmpty is unavailable at run time;
 // use [TryCGContextIsPathEmpty] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/isPathEmpty
 func CGContextIsPathEmpty(c CGContextRef) bool {
@@ -4480,6 +4857,8 @@ func TryCGContextMoveToPoint(c CGContextRef, x float64, y float64) error {
 // It panics if CGContextMoveToPoint is unavailable at run time;
 // use [TryCGContextMoveToPoint] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextMoveToPoint
 func CGContextMoveToPoint(c CGContextRef, x float64, y float64) {
 	if callErr := TryCGContextMoveToPoint(c, x, y); callErr != nil {
@@ -4503,6 +4882,8 @@ func TryCGContextPathContainsPoint(c CGContextRef, point corefoundation.CGPoint,
 //
 // It panics if CGContextPathContainsPoint is unavailable at run time;
 // use [TryCGContextPathContainsPoint] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/pathContains(_:mode:)
 func CGContextPathContainsPoint(c CGContextRef, point corefoundation.CGPoint, mode CGPathDrawingMode) bool {
@@ -4531,6 +4912,8 @@ func TryCGContextRelease(c CGContextRef) error {
 // It panics if CGContextRelease is unavailable at run time;
 // use [TryCGContextRelease] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextRelease
 func CGContextRelease(c CGContextRef) {
 	if callErr := TryCGContextRelease(c); callErr != nil {
@@ -4555,6 +4938,8 @@ func TryCGContextReplacePathWithStrokedPath(c CGContextRef) error {
 //
 // It panics if CGContextReplacePathWithStrokedPath is unavailable at run time;
 // use [TryCGContextReplacePathWithStrokedPath] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/replacePathWithStrokedPath()
 func CGContextReplacePathWithStrokedPath(c CGContextRef) {
@@ -4606,6 +4991,8 @@ func TryCGContextRestoreGState(c CGContextRef) error {
 // It panics if CGContextRestoreGState is unavailable at run time;
 // use [TryCGContextRestoreGState] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/restoreGState()
 func CGContextRestoreGState(c CGContextRef) {
 	if callErr := TryCGContextRestoreGState(c); callErr != nil {
@@ -4629,6 +5016,8 @@ func TryCGContextRetain(c CGContextRef) (CGContextRef, error) {
 //
 // It panics if CGContextRetain is unavailable at run time;
 // use [TryCGContextRetain] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextRetain
 func CGContextRetain(c CGContextRef) CGContextRef {
@@ -4657,6 +5046,8 @@ func TryCGContextRotateCTM(c CGContextRef, angle float64) error {
 // It panics if CGContextRotateCTM is unavailable at run time;
 // use [TryCGContextRotateCTM] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/rotate(by:)
 func CGContextRotateCTM(c CGContextRef, angle float64) {
 	if callErr := TryCGContextRotateCTM(c, angle); callErr != nil {
@@ -4681,6 +5072,8 @@ func TryCGContextSaveGState(c CGContextRef) error {
 //
 // It panics if CGContextSaveGState is unavailable at run time;
 // use [TryCGContextSaveGState] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/saveGState()
 func CGContextSaveGState(c CGContextRef) {
@@ -4707,6 +5100,8 @@ func TryCGContextScaleCTM(c CGContextRef, sx float64, sy float64) error {
 // It panics if CGContextScaleCTM is unavailable at run time;
 // use [TryCGContextScaleCTM] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/scaleBy(x:y:)
 func CGContextScaleCTM(c CGContextRef, sx float64, sy float64) {
 	if callErr := TryCGContextScaleCTM(c, sx, sy); callErr != nil {
@@ -4731,6 +5126,8 @@ func TryCGContextSetAllowsAntialiasing(c CGContextRef, allowsAntialiasing bool) 
 //
 // It panics if CGContextSetAllowsAntialiasing is unavailable at run time;
 // use [TryCGContextSetAllowsAntialiasing] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setAllowsAntialiasing(_:)
 func CGContextSetAllowsAntialiasing(c CGContextRef, allowsAntialiasing bool) {
@@ -4757,6 +5154,8 @@ func TryCGContextSetAllowsFontSmoothing(c CGContextRef, allowsFontSmoothing bool
 // It panics if CGContextSetAllowsFontSmoothing is unavailable at run time;
 // use [TryCGContextSetAllowsFontSmoothing] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setAllowsFontSmoothing(_:)
 func CGContextSetAllowsFontSmoothing(c CGContextRef, allowsFontSmoothing bool) {
 	if callErr := TryCGContextSetAllowsFontSmoothing(c, allowsFontSmoothing); callErr != nil {
@@ -4781,6 +5180,8 @@ func TryCGContextSetAllowsFontSubpixelPositioning(c CGContextRef, allowsFontSubp
 //
 // It panics if CGContextSetAllowsFontSubpixelPositioning is unavailable at run time;
 // use [TryCGContextSetAllowsFontSubpixelPositioning] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setAllowsFontSubpixelPositioning(_:)
 func CGContextSetAllowsFontSubpixelPositioning(c CGContextRef, allowsFontSubpixelPositioning bool) {
@@ -4807,6 +5208,8 @@ func TryCGContextSetAllowsFontSubpixelQuantization(c CGContextRef, allowsFontSub
 // It panics if CGContextSetAllowsFontSubpixelQuantization is unavailable at run time;
 // use [TryCGContextSetAllowsFontSubpixelQuantization] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setAllowsFontSubpixelQuantization(_:)
 func CGContextSetAllowsFontSubpixelQuantization(c CGContextRef, allowsFontSubpixelQuantization bool) {
 	if callErr := TryCGContextSetAllowsFontSubpixelQuantization(c, allowsFontSubpixelQuantization); callErr != nil {
@@ -4831,6 +5234,8 @@ func TryCGContextSetAlpha(c CGContextRef, alpha float64) error {
 //
 // It panics if CGContextSetAlpha is unavailable at run time;
 // use [TryCGContextSetAlpha] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setAlpha(_:)
 func CGContextSetAlpha(c CGContextRef, alpha float64) {
@@ -4857,6 +5262,8 @@ func TryCGContextSetBlendMode(c CGContextRef, mode CGBlendMode) error {
 // It panics if CGContextSetBlendMode is unavailable at run time;
 // use [TryCGContextSetBlendMode] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setBlendMode(_:)
 func CGContextSetBlendMode(c CGContextRef, mode CGBlendMode) {
 	if callErr := TryCGContextSetBlendMode(c, mode); callErr != nil {
@@ -4881,6 +5288,8 @@ func TryCGContextSetCMYKFillColor(c CGContextRef, cyan float64, magenta float64,
 //
 // It panics if CGContextSetCMYKFillColor is unavailable at run time;
 // use [TryCGContextSetCMYKFillColor] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFillColor(cyan:magenta:yellow:black:alpha:)
 func CGContextSetCMYKFillColor(c CGContextRef, cyan float64, magenta float64, yellow float64, black float64, alpha float64) {
@@ -4907,6 +5316,8 @@ func TryCGContextSetCMYKStrokeColor(c CGContextRef, cyan float64, magenta float6
 // It panics if CGContextSetCMYKStrokeColor is unavailable at run time;
 // use [TryCGContextSetCMYKStrokeColor] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setStrokeColor(cyan:magenta:yellow:black:alpha:)
 func CGContextSetCMYKStrokeColor(c CGContextRef, cyan float64, magenta float64, yellow float64, black float64, alpha float64) {
 	if callErr := TryCGContextSetCMYKStrokeColor(c, cyan, magenta, yellow, black, alpha); callErr != nil {
@@ -4931,6 +5342,8 @@ func TryCGContextSetCharacterSpacing(c CGContextRef, spacing float64) error {
 //
 // It panics if CGContextSetCharacterSpacing is unavailable at run time;
 // use [TryCGContextSetCharacterSpacing] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setCharacterSpacing(_:)
 func CGContextSetCharacterSpacing(c CGContextRef, spacing float64) {
@@ -4957,6 +5370,8 @@ func TryCGContextSetContentToneMappingInfo(c CGContextRef, info CGContentToneMap
 // It panics if CGContextSetContentToneMappingInfo is unavailable at run time;
 // use [TryCGContextSetContentToneMappingInfo] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextSetContentToneMappingInfo
 func CGContextSetContentToneMappingInfo(c CGContextRef, info CGContentToneMappingInfo) {
 	if callErr := TryCGContextSetContentToneMappingInfo(c, info); callErr != nil {
@@ -4980,6 +5395,8 @@ func TryCGContextSetEDRTargetHeadroom(c CGContextRef, headroom float32) (bool, e
 //
 // It panics if CGContextSetEDRTargetHeadroom is unavailable at run time;
 // use [TryCGContextSetEDRTargetHeadroom] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setEDRTargetHeadroom(_:)
 func CGContextSetEDRTargetHeadroom(c CGContextRef, headroom float32) bool {
@@ -5008,6 +5425,8 @@ func TryCGContextSetFillColor(c CGContextRef, components *float64) error {
 // It panics if CGContextSetFillColor is unavailable at run time;
 // use [TryCGContextSetFillColor] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFillColor(_:)-756dy
 func CGContextSetFillColor(c CGContextRef, components *float64) {
 	if callErr := TryCGContextSetFillColor(c, components); callErr != nil {
@@ -5032,6 +5451,8 @@ func TryCGContextSetFillColorSpace(c CGContextRef, space CGColorSpaceRef) error 
 //
 // It panics if CGContextSetFillColorSpace is unavailable at run time;
 // use [TryCGContextSetFillColorSpace] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFillColorSpace(_:)
 func CGContextSetFillColorSpace(c CGContextRef, space CGColorSpaceRef) {
@@ -5058,6 +5479,8 @@ func TryCGContextSetFillColorWithColor(c CGContextRef, color CGColorRef) error {
 // It panics if CGContextSetFillColorWithColor is unavailable at run time;
 // use [TryCGContextSetFillColorWithColor] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFillColor(_:)-8lhn8
 func CGContextSetFillColorWithColor(c CGContextRef, color CGColorRef) {
 	if callErr := TryCGContextSetFillColorWithColor(c, color); callErr != nil {
@@ -5082,6 +5505,8 @@ func TryCGContextSetFillPattern(c CGContextRef, pattern CGPatternRef, components
 //
 // It panics if CGContextSetFillPattern is unavailable at run time;
 // use [TryCGContextSetFillPattern] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFillPattern(_:colorComponents:)
 func CGContextSetFillPattern(c CGContextRef, pattern CGPatternRef, components *float64) {
@@ -5108,6 +5533,8 @@ func TryCGContextSetFlatness(c CGContextRef, flatness float64) error {
 // It panics if CGContextSetFlatness is unavailable at run time;
 // use [TryCGContextSetFlatness] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFlatness(_:)
 func CGContextSetFlatness(c CGContextRef, flatness float64) {
 	if callErr := TryCGContextSetFlatness(c, flatness); callErr != nil {
@@ -5132,6 +5559,8 @@ func TryCGContextSetFont(c CGContextRef, font CGFontRef) error {
 //
 // It panics if CGContextSetFont is unavailable at run time;
 // use [TryCGContextSetFont] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFont(_:)
 func CGContextSetFont(c CGContextRef, font CGFontRef) {
@@ -5158,6 +5587,8 @@ func TryCGContextSetFontSize(c CGContextRef, size float64) error {
 // It panics if CGContextSetFontSize is unavailable at run time;
 // use [TryCGContextSetFontSize] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFontSize(_:)
 func CGContextSetFontSize(c CGContextRef, size float64) {
 	if callErr := TryCGContextSetFontSize(c, size); callErr != nil {
@@ -5182,6 +5613,8 @@ func TryCGContextSetGrayFillColor(c CGContextRef, gray float64, alpha float64) e
 //
 // It panics if CGContextSetGrayFillColor is unavailable at run time;
 // use [TryCGContextSetGrayFillColor] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFillColor(gray:alpha:)
 func CGContextSetGrayFillColor(c CGContextRef, gray float64, alpha float64) {
@@ -5208,6 +5641,8 @@ func TryCGContextSetGrayStrokeColor(c CGContextRef, gray float64, alpha float64)
 // It panics if CGContextSetGrayStrokeColor is unavailable at run time;
 // use [TryCGContextSetGrayStrokeColor] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setStrokeColor(gray:alpha:)
 func CGContextSetGrayStrokeColor(c CGContextRef, gray float64, alpha float64) {
 	if callErr := TryCGContextSetGrayStrokeColor(c, gray, alpha); callErr != nil {
@@ -5232,6 +5667,8 @@ func TryCGContextSetInterpolationQuality(c CGContextRef, quality CGInterpolation
 //
 // It panics if CGContextSetInterpolationQuality is unavailable at run time;
 // use [TryCGContextSetInterpolationQuality] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextSetInterpolationQuality
 func CGContextSetInterpolationQuality(c CGContextRef, quality CGInterpolationQuality) {
@@ -5258,6 +5695,8 @@ func TryCGContextSetLineCap(c CGContextRef, cap_ CGLineCap) error {
 // It panics if CGContextSetLineCap is unavailable at run time;
 // use [TryCGContextSetLineCap] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setLineCap(_:)
 func CGContextSetLineCap(c CGContextRef, cap_ CGLineCap) {
 	if callErr := TryCGContextSetLineCap(c, cap_); callErr != nil {
@@ -5282,6 +5721,8 @@ func TryCGContextSetLineDash(c CGContextRef, phase float64, lengths *float64, co
 //
 // It panics if CGContextSetLineDash is unavailable at run time;
 // use [TryCGContextSetLineDash] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextSetLineDash
 func CGContextSetLineDash(c CGContextRef, phase float64, lengths *float64, count uintptr) {
@@ -5308,6 +5749,8 @@ func TryCGContextSetLineJoin(c CGContextRef, join CGLineJoin) error {
 // It panics if CGContextSetLineJoin is unavailable at run time;
 // use [TryCGContextSetLineJoin] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setLineJoin(_:)
 func CGContextSetLineJoin(c CGContextRef, join CGLineJoin) {
 	if callErr := TryCGContextSetLineJoin(c, join); callErr != nil {
@@ -5332,6 +5775,8 @@ func TryCGContextSetLineWidth(c CGContextRef, width float64) error {
 //
 // It panics if CGContextSetLineWidth is unavailable at run time;
 // use [TryCGContextSetLineWidth] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setLineWidth(_:)
 func CGContextSetLineWidth(c CGContextRef, width float64) {
@@ -5358,6 +5803,8 @@ func TryCGContextSetMiterLimit(c CGContextRef, limit float64) error {
 // It panics if CGContextSetMiterLimit is unavailable at run time;
 // use [TryCGContextSetMiterLimit] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setMiterLimit(_:)
 func CGContextSetMiterLimit(c CGContextRef, limit float64) {
 	if callErr := TryCGContextSetMiterLimit(c, limit); callErr != nil {
@@ -5382,6 +5829,8 @@ func TryCGContextSetPatternPhase(c CGContextRef, phase corefoundation.CGSize) er
 //
 // It panics if CGContextSetPatternPhase is unavailable at run time;
 // use [TryCGContextSetPatternPhase] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setPatternPhase(_:)
 func CGContextSetPatternPhase(c CGContextRef, phase corefoundation.CGSize) {
@@ -5408,6 +5857,8 @@ func TryCGContextSetRGBFillColor(c CGContextRef, red float64, green float64, blu
 // It panics if CGContextSetRGBFillColor is unavailable at run time;
 // use [TryCGContextSetRGBFillColor] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setFillColor(red:green:blue:alpha:)
 func CGContextSetRGBFillColor(c CGContextRef, red float64, green float64, blue float64, alpha float64) {
 	if callErr := TryCGContextSetRGBFillColor(c, red, green, blue, alpha); callErr != nil {
@@ -5432,6 +5883,8 @@ func TryCGContextSetRGBStrokeColor(c CGContextRef, red float64, green float64, b
 //
 // It panics if CGContextSetRGBStrokeColor is unavailable at run time;
 // use [TryCGContextSetRGBStrokeColor] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setStrokeColor(red:green:blue:alpha:)
 func CGContextSetRGBStrokeColor(c CGContextRef, red float64, green float64, blue float64, alpha float64) {
@@ -5458,6 +5911,8 @@ func TryCGContextSetRenderingIntent(c CGContextRef, intent CGColorRenderingInten
 // It panics if CGContextSetRenderingIntent is unavailable at run time;
 // use [TryCGContextSetRenderingIntent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setRenderingIntent(_:)
 func CGContextSetRenderingIntent(c CGContextRef, intent CGColorRenderingIntent) {
 	if callErr := TryCGContextSetRenderingIntent(c, intent); callErr != nil {
@@ -5482,6 +5937,8 @@ func TryCGContextSetShadow(c CGContextRef, offset corefoundation.CGSize, blur fl
 //
 // It panics if CGContextSetShadow is unavailable at run time;
 // use [TryCGContextSetShadow] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setShadow(offset:blur:)
 func CGContextSetShadow(c CGContextRef, offset corefoundation.CGSize, blur float64) {
@@ -5508,6 +5965,8 @@ func TryCGContextSetShadowWithColor(c CGContextRef, offset corefoundation.CGSize
 // It panics if CGContextSetShadowWithColor is unavailable at run time;
 // use [TryCGContextSetShadowWithColor] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setShadow(offset:blur:color:)
 func CGContextSetShadowWithColor(c CGContextRef, offset corefoundation.CGSize, blur float64, color CGColorRef) {
 	if callErr := TryCGContextSetShadowWithColor(c, offset, blur, color); callErr != nil {
@@ -5532,6 +5991,8 @@ func TryCGContextSetShouldAntialias(c CGContextRef, shouldAntialias bool) error 
 //
 // It panics if CGContextSetShouldAntialias is unavailable at run time;
 // use [TryCGContextSetShouldAntialias] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setShouldAntialias(_:)
 func CGContextSetShouldAntialias(c CGContextRef, shouldAntialias bool) {
@@ -5558,6 +6019,8 @@ func TryCGContextSetShouldSmoothFonts(c CGContextRef, shouldSmoothFonts bool) er
 // It panics if CGContextSetShouldSmoothFonts is unavailable at run time;
 // use [TryCGContextSetShouldSmoothFonts] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setShouldSmoothFonts(_:)
 func CGContextSetShouldSmoothFonts(c CGContextRef, shouldSmoothFonts bool) {
 	if callErr := TryCGContextSetShouldSmoothFonts(c, shouldSmoothFonts); callErr != nil {
@@ -5582,6 +6045,8 @@ func TryCGContextSetShouldSubpixelPositionFonts(c CGContextRef, shouldSubpixelPo
 //
 // It panics if CGContextSetShouldSubpixelPositionFonts is unavailable at run time;
 // use [TryCGContextSetShouldSubpixelPositionFonts] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setShouldSubpixelPositionFonts(_:)
 func CGContextSetShouldSubpixelPositionFonts(c CGContextRef, shouldSubpixelPositionFonts bool) {
@@ -5608,6 +6073,8 @@ func TryCGContextSetShouldSubpixelQuantizeFonts(c CGContextRef, shouldSubpixelQu
 // It panics if CGContextSetShouldSubpixelQuantizeFonts is unavailable at run time;
 // use [TryCGContextSetShouldSubpixelQuantizeFonts] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setShouldSubpixelQuantizeFonts(_:)
 func CGContextSetShouldSubpixelQuantizeFonts(c CGContextRef, shouldSubpixelQuantizeFonts bool) {
 	if callErr := TryCGContextSetShouldSubpixelQuantizeFonts(c, shouldSubpixelQuantizeFonts); callErr != nil {
@@ -5632,6 +6099,8 @@ func TryCGContextSetStrokeColor(c CGContextRef, components *float64) error {
 //
 // It panics if CGContextSetStrokeColor is unavailable at run time;
 // use [TryCGContextSetStrokeColor] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setStrokeColor(_:)-4pd8p
 func CGContextSetStrokeColor(c CGContextRef, components *float64) {
@@ -5658,6 +6127,8 @@ func TryCGContextSetStrokeColorSpace(c CGContextRef, space CGColorSpaceRef) erro
 // It panics if CGContextSetStrokeColorSpace is unavailable at run time;
 // use [TryCGContextSetStrokeColorSpace] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setStrokeColorSpace(_:)
 func CGContextSetStrokeColorSpace(c CGContextRef, space CGColorSpaceRef) {
 	if callErr := TryCGContextSetStrokeColorSpace(c, space); callErr != nil {
@@ -5682,6 +6153,8 @@ func TryCGContextSetStrokeColorWithColor(c CGContextRef, color CGColorRef) error
 //
 // It panics if CGContextSetStrokeColorWithColor is unavailable at run time;
 // use [TryCGContextSetStrokeColorWithColor] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setStrokeColor(_:)-1sskg
 func CGContextSetStrokeColorWithColor(c CGContextRef, color CGColorRef) {
@@ -5708,6 +6181,8 @@ func TryCGContextSetStrokePattern(c CGContextRef, pattern CGPatternRef, componen
 // It panics if CGContextSetStrokePattern is unavailable at run time;
 // use [TryCGContextSetStrokePattern] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setStrokePattern(_:colorComponents:)
 func CGContextSetStrokePattern(c CGContextRef, pattern CGPatternRef, components *float64) {
 	if callErr := TryCGContextSetStrokePattern(c, pattern, components); callErr != nil {
@@ -5732,6 +6207,8 @@ func TryCGContextSetTextDrawingMode(c CGContextRef, mode CGTextDrawingMode) erro
 //
 // It panics if CGContextSetTextDrawingMode is unavailable at run time;
 // use [TryCGContextSetTextDrawingMode] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setTextDrawingMode(_:)
 func CGContextSetTextDrawingMode(c CGContextRef, mode CGTextDrawingMode) {
@@ -5758,6 +6235,8 @@ func TryCGContextSetTextMatrix(c CGContextRef, t corefoundation.CGAffineTransfor
 // It panics if CGContextSetTextMatrix is unavailable at run time;
 // use [TryCGContextSetTextMatrix] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextSetTextMatrix
 func CGContextSetTextMatrix(c CGContextRef, t corefoundation.CGAffineTransform) {
 	if callErr := TryCGContextSetTextMatrix(c, t); callErr != nil {
@@ -5782,6 +6261,8 @@ func TryCGContextSetTextPosition(c CGContextRef, x float64, y float64) error {
 //
 // It panics if CGContextSetTextPosition is unavailable at run time;
 // use [TryCGContextSetTextPosition] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextSetTextPosition
 func CGContextSetTextPosition(c CGContextRef, x float64, y float64) {
@@ -5808,6 +6289,8 @@ func TryCGContextShowGlyphsAtPositions(c CGContextRef, glyphs *CGGlyph, Lpositio
 // It panics if CGContextShowGlyphsAtPositions is unavailable at run time;
 // use [TryCGContextShowGlyphsAtPositions] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextShowGlyphsAtPositions
 func CGContextShowGlyphsAtPositions(c CGContextRef, glyphs *CGGlyph, Lpositions *corefoundation.CGPoint, count uintptr) {
 	if callErr := TryCGContextShowGlyphsAtPositions(c, glyphs, Lpositions, count); callErr != nil {
@@ -5832,6 +6315,8 @@ func TryCGContextStrokeEllipseInRect(c CGContextRef, rect corefoundation.CGRect)
 //
 // It panics if CGContextStrokeEllipseInRect is unavailable at run time;
 // use [TryCGContextStrokeEllipseInRect] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/strokeEllipse(in:)
 func CGContextStrokeEllipseInRect(c CGContextRef, rect corefoundation.CGRect) {
@@ -5858,6 +6343,8 @@ func TryCGContextStrokeLineSegments(c CGContextRef, points *corefoundation.CGPoi
 // It panics if CGContextStrokeLineSegments is unavailable at run time;
 // use [TryCGContextStrokeLineSegments] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContextStrokeLineSegments
 func CGContextStrokeLineSegments(c CGContextRef, points *corefoundation.CGPoint, count uintptr) {
 	if callErr := TryCGContextStrokeLineSegments(c, points, count); callErr != nil {
@@ -5882,6 +6369,8 @@ func TryCGContextStrokePath(c CGContextRef) error {
 //
 // It panics if CGContextStrokePath is unavailable at run time;
 // use [TryCGContextStrokePath] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/strokePath()
 func CGContextStrokePath(c CGContextRef) {
@@ -5908,6 +6397,8 @@ func TryCGContextStrokeRect(c CGContextRef, rect corefoundation.CGRect) error {
 // It panics if CGContextStrokeRect is unavailable at run time;
 // use [TryCGContextStrokeRect] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/stroke(_:)
 func CGContextStrokeRect(c CGContextRef, rect corefoundation.CGRect) {
 	if callErr := TryCGContextStrokeRect(c, rect); callErr != nil {
@@ -5932,6 +6423,8 @@ func TryCGContextStrokeRectWithWidth(c CGContextRef, rect corefoundation.CGRect,
 //
 // It panics if CGContextStrokeRectWithWidth is unavailable at run time;
 // use [TryCGContextStrokeRectWithWidth] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/stroke(_:width:)
 func CGContextStrokeRectWithWidth(c CGContextRef, rect corefoundation.CGRect, width float64) {
@@ -5958,6 +6451,8 @@ func TryCGContextSynchronize(c CGContextRef) error {
 // It panics if CGContextSynchronize is unavailable at run time;
 // use [TryCGContextSynchronize] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/synchronize()
 func CGContextSynchronize(c CGContextRef) {
 	if callErr := TryCGContextSynchronize(c); callErr != nil {
@@ -5983,6 +6478,8 @@ func TryCGContextSynchronizeAttributes(c CGContextRef) error {
 // It panics if CGContextSynchronizeAttributes is unavailable at run time;
 // use [TryCGContextSynchronizeAttributes] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/synchronizeAttributes()
 func CGContextSynchronizeAttributes(c CGContextRef) {
 	if callErr := TryCGContextSynchronizeAttributes(c); callErr != nil {
@@ -6007,6 +6504,8 @@ func TryCGContextTranslateCTM(c CGContextRef, tx float64, ty float64) error {
 //
 // It panics if CGContextTranslateCTM is unavailable at run time;
 // use [TryCGContextTranslateCTM] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/translateBy(x:y:)
 func CGContextTranslateCTM(c CGContextRef, tx float64, ty float64) {
@@ -6058,6 +6557,8 @@ func TryCGDataConsumerCreate(info unsafe.Pointer, cbks *CGDataConsumerCallbacks)
 // It panics if CGDataConsumerCreate is unavailable at run time;
 // use [TryCGDataConsumerCreate] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataConsumer/init(info:cbks:)
 func CGDataConsumerCreate(info unsafe.Pointer, cbks *CGDataConsumerCallbacks) CGDataConsumerRef {
 	result, callErr := TryCGDataConsumerCreate(info, cbks)
@@ -6083,6 +6584,8 @@ func TryCGDataConsumerCreateWithCFData(data corefoundation.CFMutableDataRef) (CG
 //
 // It panics if CGDataConsumerCreateWithCFData is unavailable at run time;
 // use [TryCGDataConsumerCreateWithCFData] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataConsumer/init(data:)
 func CGDataConsumerCreateWithCFData(data corefoundation.CFMutableDataRef) CGDataConsumerRef {
@@ -6110,6 +6613,8 @@ func TryCGDataConsumerCreateWithURL(url corefoundation.CFURLRef) (CGDataConsumer
 // It panics if CGDataConsumerCreateWithURL is unavailable at run time;
 // use [TryCGDataConsumerCreateWithURL] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataConsumer/init(url:)
 func CGDataConsumerCreateWithURL(url corefoundation.CFURLRef) CGDataConsumerRef {
 	result, callErr := TryCGDataConsumerCreateWithURL(url)
@@ -6119,22 +6624,25 @@ func CGDataConsumerCreateWithURL(url corefoundation.CFURLRef) CGDataConsumerRef 
 	return result
 }
 
-var _cGDataConsumerGetTypeID func() uint
+var _cGDataConsumerGetTypeIDSymbol uintptr
 var _cGDataConsumerGetTypeIDErr error
 
 // TryCGDataConsumerGetTypeID is like [CGDataConsumerGetTypeID] but returns an error
 // instead of panicking if CGDataConsumerGetTypeID is unavailable at run time.
 func TryCGDataConsumerGetTypeID() (uint, error) {
-	if _cGDataConsumerGetTypeID == nil {
+	if _cGDataConsumerGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGDataConsumerGetTypeID", "10.2", _cGDataConsumerGetTypeIDErr)
 	}
-	return _cGDataConsumerGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGDataConsumerGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGDataConsumerGetTypeID returns the Core Foundation type identifier for Core Graphics data consumers.
 //
 // It panics if CGDataConsumerGetTypeID is unavailable at run time;
 // use [TryCGDataConsumerGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataConsumer/typeID
 func CGDataConsumerGetTypeID() uint {
@@ -6163,6 +6671,8 @@ func TryCGDataConsumerRelease(consumer CGDataConsumerRef) error {
 // It panics if CGDataConsumerRelease is unavailable at run time;
 // use [TryCGDataConsumerRelease] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataConsumerRelease
 func CGDataConsumerRelease(consumer CGDataConsumerRef) {
 	if callErr := TryCGDataConsumerRelease(consumer); callErr != nil {
@@ -6186,6 +6696,8 @@ func TryCGDataConsumerRetain(consumer CGDataConsumerRef) (CGDataConsumerRef, err
 //
 // It panics if CGDataConsumerRetain is unavailable at run time;
 // use [TryCGDataConsumerRetain] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataConsumerRetain
 func CGDataConsumerRetain(consumer CGDataConsumerRef) CGDataConsumerRef {
@@ -6213,6 +6725,8 @@ func TryCGDataProviderCopyData(provider CGDataProviderRef) (corefoundation.CFDat
 // It panics if CGDataProviderCopyData is unavailable at run time;
 // use [TryCGDataProviderCopyData] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProvider/data
 func CGDataProviderCopyData(provider CGDataProviderRef) corefoundation.CFDataRef {
 	result, callErr := TryCGDataProviderCopyData(provider)
@@ -6238,6 +6752,8 @@ func TryCGDataProviderCreateDirect(info unsafe.Pointer, size int64, callbacks *C
 //
 // It panics if CGDataProviderCreateDirect is unavailable at run time;
 // use [TryCGDataProviderCreateDirect] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProvider/init(directInfo:size:callbacks:)
 func CGDataProviderCreateDirect(info unsafe.Pointer, size int64, callbacks *CGDataProviderDirectCallbacks) CGDataProviderRef {
@@ -6265,6 +6781,8 @@ func TryCGDataProviderCreateSequential(info unsafe.Pointer, callbacks *CGDataPro
 // It panics if CGDataProviderCreateSequential is unavailable at run time;
 // use [TryCGDataProviderCreateSequential] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProvider/init(sequentialInfo:callbacks:)
 func CGDataProviderCreateSequential(info unsafe.Pointer, callbacks *CGDataProviderSequentialCallbacks) CGDataProviderRef {
 	result, callErr := TryCGDataProviderCreateSequential(info, callbacks)
@@ -6290,6 +6808,8 @@ func TryCGDataProviderCreateWithCFData(data corefoundation.CFDataRef) (CGDataPro
 //
 // It panics if CGDataProviderCreateWithCFData is unavailable at run time;
 // use [TryCGDataProviderCreateWithCFData] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProvider/init(data:)
 func CGDataProviderCreateWithCFData(data corefoundation.CFDataRef) CGDataProviderRef {
@@ -6317,6 +6837,8 @@ func TryCGDataProviderCreateWithData(info unsafe.Pointer, data unsafe.Pointer, s
 // It panics if CGDataProviderCreateWithData is unavailable at run time;
 // use [TryCGDataProviderCreateWithData] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProvider/init(dataInfo:data:size:releaseData:)
 func CGDataProviderCreateWithData(info unsafe.Pointer, data unsafe.Pointer, size uintptr, releaseData CGDataProviderReleaseDataCallback) CGDataProviderRef {
 	result, callErr := TryCGDataProviderCreateWithData(info, data, size, releaseData)
@@ -6342,6 +6864,8 @@ func TryCGDataProviderCreateWithFilename(filename string) (CGDataProviderRef, er
 //
 // It panics if CGDataProviderCreateWithFilename is unavailable at run time;
 // use [TryCGDataProviderCreateWithFilename] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProvider/init(filename:)
 func CGDataProviderCreateWithFilename(filename string) CGDataProviderRef {
@@ -6369,6 +6893,8 @@ func TryCGDataProviderCreateWithURL(url corefoundation.CFURLRef) (CGDataProvider
 // It panics if CGDataProviderCreateWithURL is unavailable at run time;
 // use [TryCGDataProviderCreateWithURL] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProvider/init(url:)
 func CGDataProviderCreateWithURL(url corefoundation.CFURLRef) CGDataProviderRef {
 	result, callErr := TryCGDataProviderCreateWithURL(url)
@@ -6395,6 +6921,8 @@ func TryCGDataProviderGetInfo(provider CGDataProviderRef) (unsafe.Pointer, error
 // It panics if CGDataProviderGetInfo is unavailable at run time;
 // use [TryCGDataProviderGetInfo] to get an error instead.
 //
+// Introduced in macOS 10.13.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProvider/info
 func CGDataProviderGetInfo(provider CGDataProviderRef) unsafe.Pointer {
 	result, callErr := TryCGDataProviderGetInfo(provider)
@@ -6404,22 +6932,25 @@ func CGDataProviderGetInfo(provider CGDataProviderRef) unsafe.Pointer {
 	return result
 }
 
-var _cGDataProviderGetTypeID func() uint
+var _cGDataProviderGetTypeIDSymbol uintptr
 var _cGDataProviderGetTypeIDErr error
 
 // TryCGDataProviderGetTypeID is like [CGDataProviderGetTypeID] but returns an error
 // instead of panicking if CGDataProviderGetTypeID is unavailable at run time.
 func TryCGDataProviderGetTypeID() (uint, error) {
-	if _cGDataProviderGetTypeID == nil {
+	if _cGDataProviderGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGDataProviderGetTypeID", "10.2", _cGDataProviderGetTypeIDErr)
 	}
-	return _cGDataProviderGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGDataProviderGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGDataProviderGetTypeID returns the Core Foundation type identifier for data providers.
 //
 // It panics if CGDataProviderGetTypeID is unavailable at run time;
 // use [TryCGDataProviderGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProvider/typeID
 func CGDataProviderGetTypeID() uint {
@@ -6448,6 +6979,8 @@ func TryCGDataProviderRelease(provider CGDataProviderRef) error {
 // It panics if CGDataProviderRelease is unavailable at run time;
 // use [TryCGDataProviderRelease] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProviderRelease
 func CGDataProviderRelease(provider CGDataProviderRef) {
 	if callErr := TryCGDataProviderRelease(provider); callErr != nil {
@@ -6471,6 +7004,8 @@ func TryCGDataProviderRetain(provider CGDataProviderRef) (CGDataProviderRef, err
 //
 // It panics if CGDataProviderRetain is unavailable at run time;
 // use [TryCGDataProviderRetain] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDataProviderRetain
 func CGDataProviderRetain(provider CGDataProviderRef) CGDataProviderRef {
@@ -6499,6 +7034,8 @@ func TryCGDirectDisplayCopyCurrentMetalDevice(display CGDirectDisplayID) (object
 // It panics if CGDirectDisplayCopyCurrentMetalDevice is unavailable at run time;
 // use [TryCGDirectDisplayCopyCurrentMetalDevice] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDirectDisplayCopyCurrentMetalDevice(_:)
 func CGDirectDisplayCopyCurrentMetalDevice(display CGDirectDisplayID) objectivec.IObject {
 	result, callErr := TryCGDirectDisplayCopyCurrentMetalDevice(display)
@@ -6525,6 +7062,8 @@ func TryCGDisplayBounds(display CGDirectDisplayID) (corefoundation.CGRect, error
 // It panics if CGDisplayBounds is unavailable at run time;
 // use [TryCGDisplayBounds] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayBounds(_:)
 func CGDisplayBounds(display CGDirectDisplayID) corefoundation.CGRect {
 	result, callErr := TryCGDisplayBounds(display)
@@ -6534,22 +7073,25 @@ func CGDisplayBounds(display CGDirectDisplayID) corefoundation.CGRect {
 	return result
 }
 
-var _cGDisplayCapture func(display CGDirectDisplayID) CGError
+var _cGDisplayCaptureSymbol uintptr
 var _cGDisplayCaptureErr error
 
 // TryCGDisplayCapture is like [CGDisplayCapture] but returns an error
 // instead of panicking if CGDisplayCapture is unavailable at run time.
 func TryCGDisplayCapture(display CGDirectDisplayID) (CGError, error) {
-	if _cGDisplayCapture == nil {
+	if _cGDisplayCaptureSymbol == 0 {
 		return *new(CGError), symbolCallError("CGDisplayCapture", "10.0", _cGDisplayCaptureErr)
 	}
-	return _cGDisplayCapture(display), nil
+	_r1 := appleffi.Call1(_cGDisplayCaptureSymbol, uintptr(display))
+	return CGError(_r1), nil
 }
 
 // CGDisplayCapture obtains exclusive use of a display, preventing other applications and system services from using the display or changing its configuration.
 //
 // It panics if CGDisplayCapture is unavailable at run time;
 // use [TryCGDisplayCapture] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayCapture(_:)
 func CGDisplayCapture(display CGDirectDisplayID) CGError {
@@ -6560,22 +7102,25 @@ func CGDisplayCapture(display CGDirectDisplayID) CGError {
 	return result
 }
 
-var _cGDisplayCaptureWithOptions func(display CGDirectDisplayID, options CGCaptureOptions) CGError
+var _cGDisplayCaptureWithOptionsSymbol uintptr
 var _cGDisplayCaptureWithOptionsErr error
 
 // TryCGDisplayCaptureWithOptions is like [CGDisplayCaptureWithOptions] but returns an error
 // instead of panicking if CGDisplayCaptureWithOptions is unavailable at run time.
 func TryCGDisplayCaptureWithOptions(display CGDirectDisplayID, options CGCaptureOptions) (CGError, error) {
-	if _cGDisplayCaptureWithOptions == nil {
+	if _cGDisplayCaptureWithOptionsSymbol == 0 {
 		return *new(CGError), symbolCallError("CGDisplayCaptureWithOptions", "10.3", _cGDisplayCaptureWithOptionsErr)
 	}
-	return _cGDisplayCaptureWithOptions(display, options), nil
+	_r1 := appleffi.Call2(_cGDisplayCaptureWithOptionsSymbol, uintptr(display), uintptr(options))
+	return CGError(_r1), nil
 }
 
 // CGDisplayCaptureWithOptions obtains exclusive use of a display for an application using the options you specify.
 //
 // It panics if CGDisplayCaptureWithOptions is unavailable at run time;
 // use [TryCGDisplayCaptureWithOptions] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayCaptureWithOptions(_:_:)
 func CGDisplayCaptureWithOptions(display CGDirectDisplayID, options CGCaptureOptions) CGError {
@@ -6586,22 +7131,25 @@ func CGDisplayCaptureWithOptions(display CGDirectDisplayID, options CGCaptureOpt
 	return result
 }
 
-var _cGDisplayCopyAllDisplayModes func(display CGDirectDisplayID, options corefoundation.CFDictionaryRef) corefoundation.CFArrayRef
+var _cGDisplayCopyAllDisplayModesSymbol uintptr
 var _cGDisplayCopyAllDisplayModesErr error
 
 // TryCGDisplayCopyAllDisplayModes is like [CGDisplayCopyAllDisplayModes] but returns an error
 // instead of panicking if CGDisplayCopyAllDisplayModes is unavailable at run time.
 func TryCGDisplayCopyAllDisplayModes(display CGDirectDisplayID, options corefoundation.CFDictionaryRef) (corefoundation.CFArrayRef, error) {
-	if _cGDisplayCopyAllDisplayModes == nil {
+	if _cGDisplayCopyAllDisplayModesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CGDisplayCopyAllDisplayModes", "10.6", _cGDisplayCopyAllDisplayModesErr)
 	}
-	return _cGDisplayCopyAllDisplayModes(display, options), nil
+	_r1 := appleffi.Call2(_cGDisplayCopyAllDisplayModesSymbol, uintptr(display), uintptr(options))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // CGDisplayCopyAllDisplayModes returns information about the currently available display modes.
 //
 // It panics if CGDisplayCopyAllDisplayModes is unavailable at run time;
 // use [TryCGDisplayCopyAllDisplayModes] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayCopyAllDisplayModes(_:_:)
 func CGDisplayCopyAllDisplayModes(display CGDirectDisplayID, options corefoundation.CFDictionaryRef) corefoundation.CFArrayRef {
@@ -6629,6 +7177,8 @@ func TryCGDisplayCopyColorSpace(display CGDirectDisplayID) (CGColorSpaceRef, err
 // It panics if CGDisplayCopyColorSpace is unavailable at run time;
 // use [TryCGDisplayCopyColorSpace] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayCopyColorSpace(_:)
 func CGDisplayCopyColorSpace(display CGDirectDisplayID) CGColorSpaceRef {
 	result, callErr := TryCGDisplayCopyColorSpace(display)
@@ -6654,6 +7204,8 @@ func TryCGDisplayCopyDisplayMode(display CGDirectDisplayID) (CGDisplayModeRef, e
 //
 // It panics if CGDisplayCopyDisplayMode is unavailable at run time;
 // use [TryCGDisplayCopyDisplayMode] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayCopyDisplayMode(_:)
 func CGDisplayCopyDisplayMode(display CGDirectDisplayID) CGDisplayModeRef {
@@ -6720,22 +7272,34 @@ func CGDisplayCreateImageForRect(display CGDirectDisplayID, rect corefoundation.
 	return result
 }
 
-var _cGDisplayFade func(token CGDisplayFadeReservationToken, duration CGDisplayFadeInterval, startBlend CGDisplayBlendFraction, endBlend CGDisplayBlendFraction, redBlend float32, greenBlend float32, blueBlend float32, synchronous int32) CGError
+var _cGDisplayFadeSymbol uintptr
 var _cGDisplayFadeErr error
 
 // TryCGDisplayFade is like [CGDisplayFade] but returns an error
 // instead of panicking if CGDisplayFade is unavailable at run time.
 func TryCGDisplayFade(token CGDisplayFadeReservationToken, duration CGDisplayFadeInterval, startBlend CGDisplayBlendFraction, endBlend CGDisplayBlendFraction, redBlend float32, greenBlend float32, blueBlend float32, synchronous int32) (CGError, error) {
-	if _cGDisplayFade == nil {
+	if _cGDisplayFadeSymbol == 0 {
 		return *new(CGError), symbolCallError("CGDisplayFade", "10.2", _cGDisplayFadeErr)
 	}
-	return _cGDisplayFade(token, duration, startBlend, endBlend, redBlend, greenBlend, blueBlend, synchronous), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(token)
+	_args[1] = uintptr(math.Float32bits(float32(duration)))
+	_args[2] = uintptr(math.Float32bits(float32(startBlend)))
+	_args[3] = uintptr(math.Float32bits(float32(endBlend)))
+	_args[4] = uintptr(math.Float32bits(redBlend))
+	_args[5] = uintptr(math.Float32bits(greenBlend))
+	_args[6] = uintptr(math.Float32bits(blueBlend))
+	_args[7] = uintptr(synchronous)
+	_r1, _, _ := appleffi.Call(_cGDisplayFadeSymbol, 8, &_args, 0x7e)
+	return CGError(_r1), nil
 }
 
 // CGDisplayFade performs a single fade operation.
 //
 // It panics if CGDisplayFade is unavailable at run time;
 // use [TryCGDisplayFade] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayFade(_:_:_:_:_:_:_:_:)
 func CGDisplayFade(token CGDisplayFadeReservationToken, duration CGDisplayFadeInterval, startBlend CGDisplayBlendFraction, endBlend CGDisplayBlendFraction, redBlend float32, greenBlend float32, blueBlend float32, synchronous int32) CGError {
@@ -6746,22 +7310,25 @@ func CGDisplayFade(token CGDisplayFadeReservationToken, duration CGDisplayFadeIn
 	return result
 }
 
-var _cGDisplayGammaTableCapacity func(display CGDirectDisplayID) uint32
+var _cGDisplayGammaTableCapacitySymbol uintptr
 var _cGDisplayGammaTableCapacityErr error
 
 // TryCGDisplayGammaTableCapacity is like [CGDisplayGammaTableCapacity] but returns an error
 // instead of panicking if CGDisplayGammaTableCapacity is unavailable at run time.
 func TryCGDisplayGammaTableCapacity(display CGDirectDisplayID) (uint32, error) {
-	if _cGDisplayGammaTableCapacity == nil {
+	if _cGDisplayGammaTableCapacitySymbol == 0 {
 		return 0, symbolCallError("CGDisplayGammaTableCapacity", "10.3", _cGDisplayGammaTableCapacityErr)
 	}
-	return _cGDisplayGammaTableCapacity(display), nil
+	_r1 := appleffi.Call1(_cGDisplayGammaTableCapacitySymbol, uintptr(display))
+	return uint32(_r1), nil
 }
 
 // CGDisplayGammaTableCapacity returns the capacity, or number of entries, in the gamma table for a display.
 //
 // It panics if CGDisplayGammaTableCapacity is unavailable at run time;
 // use [TryCGDisplayGammaTableCapacity] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayGammaTableCapacity(_:)
 func CGDisplayGammaTableCapacity(display CGDirectDisplayID) uint32 {
@@ -6789,6 +7356,8 @@ func TryCGDisplayGetDrawingContext(display CGDirectDisplayID) (CGContextRef, err
 // It panics if CGDisplayGetDrawingContext is unavailable at run time;
 // use [TryCGDisplayGetDrawingContext] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayGetDrawingContext(_:)
 func CGDisplayGetDrawingContext(display CGDirectDisplayID) CGContextRef {
 	result, callErr := TryCGDisplayGetDrawingContext(display)
@@ -6798,22 +7367,25 @@ func CGDisplayGetDrawingContext(display CGDirectDisplayID) CGContextRef {
 	return result
 }
 
-var _cGDisplayHideCursor func(display CGDirectDisplayID) CGError
+var _cGDisplayHideCursorSymbol uintptr
 var _cGDisplayHideCursorErr error
 
 // TryCGDisplayHideCursor is like [CGDisplayHideCursor] but returns an error
 // instead of panicking if CGDisplayHideCursor is unavailable at run time.
 func TryCGDisplayHideCursor(display CGDirectDisplayID) (CGError, error) {
-	if _cGDisplayHideCursor == nil {
+	if _cGDisplayHideCursorSymbol == 0 {
 		return *new(CGError), symbolCallError("CGDisplayHideCursor", "10.0", _cGDisplayHideCursorErr)
 	}
-	return _cGDisplayHideCursor(display), nil
+	_r1 := appleffi.Call1(_cGDisplayHideCursorSymbol, uintptr(display))
+	return CGError(_r1), nil
 }
 
 // CGDisplayHideCursor hides the mouse cursor, and increments the hide cursor count.
 //
 // It panics if CGDisplayHideCursor is unavailable at run time;
 // use [TryCGDisplayHideCursor] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayHideCursor(_:)
 func CGDisplayHideCursor(display CGDirectDisplayID) CGError {
@@ -6824,22 +7396,25 @@ func CGDisplayHideCursor(display CGDirectDisplayID) CGError {
 	return result
 }
 
-var _cGDisplayIDToOpenGLDisplayMask func(display CGDirectDisplayID) CGOpenGLDisplayMask
+var _cGDisplayIDToOpenGLDisplayMaskSymbol uintptr
 var _cGDisplayIDToOpenGLDisplayMaskErr error
 
 // TryCGDisplayIDToOpenGLDisplayMask is like [CGDisplayIDToOpenGLDisplayMask] but returns an error
 // instead of panicking if CGDisplayIDToOpenGLDisplayMask is unavailable at run time.
 func TryCGDisplayIDToOpenGLDisplayMask(display CGDirectDisplayID) (CGOpenGLDisplayMask, error) {
-	if _cGDisplayIDToOpenGLDisplayMask == nil {
+	if _cGDisplayIDToOpenGLDisplayMaskSymbol == 0 {
 		return *new(CGOpenGLDisplayMask), symbolCallError("CGDisplayIDToOpenGLDisplayMask", "10.0", _cGDisplayIDToOpenGLDisplayMaskErr)
 	}
-	return _cGDisplayIDToOpenGLDisplayMask(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIDToOpenGLDisplayMaskSymbol, uintptr(display))
+	return CGOpenGLDisplayMask(_r1), nil
 }
 
 // CGDisplayIDToOpenGLDisplayMask maps a display ID to an OpenGL display mask.
 //
 // It panics if CGDisplayIDToOpenGLDisplayMask is unavailable at run time;
 // use [TryCGDisplayIDToOpenGLDisplayMask] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIDToOpenGLDisplayMask(_:)
 func CGDisplayIDToOpenGLDisplayMask(display CGDirectDisplayID) CGOpenGLDisplayMask {
@@ -6850,22 +7425,25 @@ func CGDisplayIDToOpenGLDisplayMask(display CGDirectDisplayID) CGOpenGLDisplayMa
 	return result
 }
 
-var _cGDisplayIsActive func(display CGDirectDisplayID) int32
+var _cGDisplayIsActiveSymbol uintptr
 var _cGDisplayIsActiveErr error
 
 // TryCGDisplayIsActive is like [CGDisplayIsActive] but returns an error
 // instead of panicking if CGDisplayIsActive is unavailable at run time.
 func TryCGDisplayIsActive(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayIsActive == nil {
+	if _cGDisplayIsActiveSymbol == 0 {
 		return 0, symbolCallError("CGDisplayIsActive", "10.2", _cGDisplayIsActiveErr)
 	}
-	return _cGDisplayIsActive(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIsActiveSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayIsActive returns a Boolean value indicating whether a display is active.
 //
 // It panics if CGDisplayIsActive is unavailable at run time;
 // use [TryCGDisplayIsActive] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIsActive(_:)
 func CGDisplayIsActive(display CGDirectDisplayID) int32 {
@@ -6876,22 +7454,25 @@ func CGDisplayIsActive(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayIsAlwaysInMirrorSet func(display CGDirectDisplayID) int32
+var _cGDisplayIsAlwaysInMirrorSetSymbol uintptr
 var _cGDisplayIsAlwaysInMirrorSetErr error
 
 // TryCGDisplayIsAlwaysInMirrorSet is like [CGDisplayIsAlwaysInMirrorSet] but returns an error
 // instead of panicking if CGDisplayIsAlwaysInMirrorSet is unavailable at run time.
 func TryCGDisplayIsAlwaysInMirrorSet(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayIsAlwaysInMirrorSet == nil {
+	if _cGDisplayIsAlwaysInMirrorSetSymbol == 0 {
 		return 0, symbolCallError("CGDisplayIsAlwaysInMirrorSet", "10.2", _cGDisplayIsAlwaysInMirrorSetErr)
 	}
-	return _cGDisplayIsAlwaysInMirrorSet(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIsAlwaysInMirrorSetSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayIsAlwaysInMirrorSet returns a Boolean value indicating whether a display is always in a mirroring set.
 //
 // It panics if CGDisplayIsAlwaysInMirrorSet is unavailable at run time;
 // use [TryCGDisplayIsAlwaysInMirrorSet] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIsAlwaysInMirrorSet(_:)
 func CGDisplayIsAlwaysInMirrorSet(display CGDirectDisplayID) int32 {
@@ -6902,22 +7483,25 @@ func CGDisplayIsAlwaysInMirrorSet(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayIsAsleep func(display CGDirectDisplayID) int32
+var _cGDisplayIsAsleepSymbol uintptr
 var _cGDisplayIsAsleepErr error
 
 // TryCGDisplayIsAsleep is like [CGDisplayIsAsleep] but returns an error
 // instead of panicking if CGDisplayIsAsleep is unavailable at run time.
 func TryCGDisplayIsAsleep(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayIsAsleep == nil {
+	if _cGDisplayIsAsleepSymbol == 0 {
 		return 0, symbolCallError("CGDisplayIsAsleep", "10.2", _cGDisplayIsAsleepErr)
 	}
-	return _cGDisplayIsAsleep(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIsAsleepSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayIsAsleep returns a Boolean value indicating whether a display is sleeping (and is therefore not drawable).
 //
 // It panics if CGDisplayIsAsleep is unavailable at run time;
 // use [TryCGDisplayIsAsleep] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIsAsleep(_:)
 func CGDisplayIsAsleep(display CGDirectDisplayID) int32 {
@@ -6928,22 +7512,25 @@ func CGDisplayIsAsleep(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayIsBuiltin func(display CGDirectDisplayID) int32
+var _cGDisplayIsBuiltinSymbol uintptr
 var _cGDisplayIsBuiltinErr error
 
 // TryCGDisplayIsBuiltin is like [CGDisplayIsBuiltin] but returns an error
 // instead of panicking if CGDisplayIsBuiltin is unavailable at run time.
 func TryCGDisplayIsBuiltin(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayIsBuiltin == nil {
+	if _cGDisplayIsBuiltinSymbol == 0 {
 		return 0, symbolCallError("CGDisplayIsBuiltin", "10.2", _cGDisplayIsBuiltinErr)
 	}
-	return _cGDisplayIsBuiltin(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIsBuiltinSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayIsBuiltin returns a Boolean value indicating whether a display is built-in, such as the internal display in portable systems.
 //
 // It panics if CGDisplayIsBuiltin is unavailable at run time;
 // use [TryCGDisplayIsBuiltin] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIsBuiltin(_:)
 func CGDisplayIsBuiltin(display CGDirectDisplayID) int32 {
@@ -6954,22 +7541,25 @@ func CGDisplayIsBuiltin(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayIsInHWMirrorSet func(display CGDirectDisplayID) int32
+var _cGDisplayIsInHWMirrorSetSymbol uintptr
 var _cGDisplayIsInHWMirrorSetErr error
 
 // TryCGDisplayIsInHWMirrorSet is like [CGDisplayIsInHWMirrorSet] but returns an error
 // instead of panicking if CGDisplayIsInHWMirrorSet is unavailable at run time.
 func TryCGDisplayIsInHWMirrorSet(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayIsInHWMirrorSet == nil {
+	if _cGDisplayIsInHWMirrorSetSymbol == 0 {
 		return 0, symbolCallError("CGDisplayIsInHWMirrorSet", "10.2", _cGDisplayIsInHWMirrorSetErr)
 	}
-	return _cGDisplayIsInHWMirrorSet(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIsInHWMirrorSetSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayIsInHWMirrorSet returns a Boolean value indicating whether a display is in a hardware mirroring set.
 //
 // It panics if CGDisplayIsInHWMirrorSet is unavailable at run time;
 // use [TryCGDisplayIsInHWMirrorSet] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIsInHWMirrorSet(_:)
 func CGDisplayIsInHWMirrorSet(display CGDirectDisplayID) int32 {
@@ -6980,22 +7570,25 @@ func CGDisplayIsInHWMirrorSet(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayIsInMirrorSet func(display CGDirectDisplayID) int32
+var _cGDisplayIsInMirrorSetSymbol uintptr
 var _cGDisplayIsInMirrorSetErr error
 
 // TryCGDisplayIsInMirrorSet is like [CGDisplayIsInMirrorSet] but returns an error
 // instead of panicking if CGDisplayIsInMirrorSet is unavailable at run time.
 func TryCGDisplayIsInMirrorSet(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayIsInMirrorSet == nil {
+	if _cGDisplayIsInMirrorSetSymbol == 0 {
 		return 0, symbolCallError("CGDisplayIsInMirrorSet", "10.2", _cGDisplayIsInMirrorSetErr)
 	}
-	return _cGDisplayIsInMirrorSet(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIsInMirrorSetSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayIsInMirrorSet returns a Boolean value indicating whether a display is in a mirroring set.
 //
 // It panics if CGDisplayIsInMirrorSet is unavailable at run time;
 // use [TryCGDisplayIsInMirrorSet] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIsInMirrorSet(_:)
 func CGDisplayIsInMirrorSet(display CGDirectDisplayID) int32 {
@@ -7006,22 +7599,25 @@ func CGDisplayIsInMirrorSet(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayIsMain func(display CGDirectDisplayID) int32
+var _cGDisplayIsMainSymbol uintptr
 var _cGDisplayIsMainErr error
 
 // TryCGDisplayIsMain is like [CGDisplayIsMain] but returns an error
 // instead of panicking if CGDisplayIsMain is unavailable at run time.
 func TryCGDisplayIsMain(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayIsMain == nil {
+	if _cGDisplayIsMainSymbol == 0 {
 		return 0, symbolCallError("CGDisplayIsMain", "10.2", _cGDisplayIsMainErr)
 	}
-	return _cGDisplayIsMain(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIsMainSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayIsMain returns a Boolean value indicating whether a display is the main display.
 //
 // It panics if CGDisplayIsMain is unavailable at run time;
 // use [TryCGDisplayIsMain] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIsMain(_:)
 func CGDisplayIsMain(display CGDirectDisplayID) int32 {
@@ -7032,22 +7628,25 @@ func CGDisplayIsMain(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayIsOnline func(display CGDirectDisplayID) int32
+var _cGDisplayIsOnlineSymbol uintptr
 var _cGDisplayIsOnlineErr error
 
 // TryCGDisplayIsOnline is like [CGDisplayIsOnline] but returns an error
 // instead of panicking if CGDisplayIsOnline is unavailable at run time.
 func TryCGDisplayIsOnline(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayIsOnline == nil {
+	if _cGDisplayIsOnlineSymbol == 0 {
 		return 0, symbolCallError("CGDisplayIsOnline", "10.2", _cGDisplayIsOnlineErr)
 	}
-	return _cGDisplayIsOnline(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIsOnlineSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayIsOnline returns a Boolean value indicating whether a display is connected or online.
 //
 // It panics if CGDisplayIsOnline is unavailable at run time;
 // use [TryCGDisplayIsOnline] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIsOnline(_:)
 func CGDisplayIsOnline(display CGDirectDisplayID) int32 {
@@ -7058,22 +7657,25 @@ func CGDisplayIsOnline(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayIsStereo func(display CGDirectDisplayID) int32
+var _cGDisplayIsStereoSymbol uintptr
 var _cGDisplayIsStereoErr error
 
 // TryCGDisplayIsStereo is like [CGDisplayIsStereo] but returns an error
 // instead of panicking if CGDisplayIsStereo is unavailable at run time.
 func TryCGDisplayIsStereo(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayIsStereo == nil {
+	if _cGDisplayIsStereoSymbol == 0 {
 		return 0, symbolCallError("CGDisplayIsStereo", "10.4", _cGDisplayIsStereoErr)
 	}
-	return _cGDisplayIsStereo(display), nil
+	_r1 := appleffi.Call1(_cGDisplayIsStereoSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayIsStereo returns a Boolean value indicating whether a display is running in a stereo graphics mode.
 //
 // It panics if CGDisplayIsStereo is unavailable at run time;
 // use [TryCGDisplayIsStereo] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayIsStereo(_:)
 func CGDisplayIsStereo(display CGDirectDisplayID) int32 {
@@ -7084,22 +7686,25 @@ func CGDisplayIsStereo(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayMirrorsDisplay func(display CGDirectDisplayID) CGDirectDisplayID
+var _cGDisplayMirrorsDisplaySymbol uintptr
 var _cGDisplayMirrorsDisplayErr error
 
 // TryCGDisplayMirrorsDisplay is like [CGDisplayMirrorsDisplay] but returns an error
 // instead of panicking if CGDisplayMirrorsDisplay is unavailable at run time.
 func TryCGDisplayMirrorsDisplay(display CGDirectDisplayID) (CGDirectDisplayID, error) {
-	if _cGDisplayMirrorsDisplay == nil {
+	if _cGDisplayMirrorsDisplaySymbol == 0 {
 		return *new(CGDirectDisplayID), symbolCallError("CGDisplayMirrorsDisplay", "10.2", _cGDisplayMirrorsDisplayErr)
 	}
-	return _cGDisplayMirrorsDisplay(display), nil
+	_r1 := appleffi.Call1(_cGDisplayMirrorsDisplaySymbol, uintptr(display))
+	return CGDirectDisplayID(_r1), nil
 }
 
 // CGDisplayMirrorsDisplay for a secondary display in a mirroring set, returns the primary display.
 //
 // It panics if CGDisplayMirrorsDisplay is unavailable at run time;
 // use [TryCGDisplayMirrorsDisplay] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMirrorsDisplay(_:)
 func CGDisplayMirrorsDisplay(display CGDirectDisplayID) CGDirectDisplayID {
@@ -7126,6 +7731,8 @@ func TryCGDisplayModeCopyPixelEncoding(mode CGDisplayModeRef) (corefoundation.CF
 //
 // It panics if CGDisplayModeCopyPixelEncoding is unavailable at run time;
 // use [TryCGDisplayModeCopyPixelEncoding] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 10.11. No longer supported
 //
@@ -7155,6 +7762,8 @@ func TryCGDisplayModeGetHeight(mode CGDisplayModeRef) (uintptr, error) {
 // It panics if CGDisplayModeGetHeight is unavailable at run time;
 // use [TryCGDisplayModeGetHeight] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/height
 func CGDisplayModeGetHeight(mode CGDisplayModeRef) uintptr {
 	result, callErr := TryCGDisplayModeGetHeight(mode)
@@ -7180,6 +7789,8 @@ func TryCGDisplayModeGetIODisplayModeID(mode CGDisplayModeRef) (int32, error) {
 //
 // It panics if CGDisplayModeGetIODisplayModeID is unavailable at run time;
 // use [TryCGDisplayModeGetIODisplayModeID] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/ioDisplayModeID
 func CGDisplayModeGetIODisplayModeID(mode CGDisplayModeRef) int32 {
@@ -7207,6 +7818,8 @@ func TryCGDisplayModeGetIOFlags(mode CGDisplayModeRef) (uint32, error) {
 // It panics if CGDisplayModeGetIOFlags is unavailable at run time;
 // use [TryCGDisplayModeGetIOFlags] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/ioFlags
 func CGDisplayModeGetIOFlags(mode CGDisplayModeRef) uint32 {
 	result, callErr := TryCGDisplayModeGetIOFlags(mode)
@@ -7232,6 +7845,8 @@ func TryCGDisplayModeGetPixelHeight(mode CGDisplayModeRef) (uintptr, error) {
 //
 // It panics if CGDisplayModeGetPixelHeight is unavailable at run time;
 // use [TryCGDisplayModeGetPixelHeight] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/pixelHeight
 func CGDisplayModeGetPixelHeight(mode CGDisplayModeRef) uintptr {
@@ -7259,6 +7874,8 @@ func TryCGDisplayModeGetPixelWidth(mode CGDisplayModeRef) (uintptr, error) {
 // It panics if CGDisplayModeGetPixelWidth is unavailable at run time;
 // use [TryCGDisplayModeGetPixelWidth] to get an error instead.
 //
+// Introduced in macOS 10.8.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/pixelWidth
 func CGDisplayModeGetPixelWidth(mode CGDisplayModeRef) uintptr {
 	result, callErr := TryCGDisplayModeGetPixelWidth(mode)
@@ -7285,6 +7902,8 @@ func TryCGDisplayModeGetRefreshRate(mode CGDisplayModeRef) (float64, error) {
 // It panics if CGDisplayModeGetRefreshRate is unavailable at run time;
 // use [TryCGDisplayModeGetRefreshRate] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/refreshRate
 func CGDisplayModeGetRefreshRate(mode CGDisplayModeRef) float64 {
 	result, callErr := TryCGDisplayModeGetRefreshRate(mode)
@@ -7294,22 +7913,25 @@ func CGDisplayModeGetRefreshRate(mode CGDisplayModeRef) float64 {
 	return result
 }
 
-var _cGDisplayModeGetTypeID func() uint
+var _cGDisplayModeGetTypeIDSymbol uintptr
 var _cGDisplayModeGetTypeIDErr error
 
 // TryCGDisplayModeGetTypeID is like [CGDisplayModeGetTypeID] but returns an error
 // instead of panicking if CGDisplayModeGetTypeID is unavailable at run time.
 func TryCGDisplayModeGetTypeID() (uint, error) {
-	if _cGDisplayModeGetTypeID == nil {
+	if _cGDisplayModeGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGDisplayModeGetTypeID", "10.6", _cGDisplayModeGetTypeIDErr)
 	}
-	return _cGDisplayModeGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGDisplayModeGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGDisplayModeGetTypeID returns the type identifier of Quartz display modes.
 //
 // It panics if CGDisplayModeGetTypeID is unavailable at run time;
 // use [TryCGDisplayModeGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/typeID
 func CGDisplayModeGetTypeID() uint {
@@ -7337,6 +7959,8 @@ func TryCGDisplayModeGetWidth(mode CGDisplayModeRef) (uintptr, error) {
 // It panics if CGDisplayModeGetWidth is unavailable at run time;
 // use [TryCGDisplayModeGetWidth] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/width
 func CGDisplayModeGetWidth(mode CGDisplayModeRef) uintptr {
 	result, callErr := TryCGDisplayModeGetWidth(mode)
@@ -7362,6 +7986,8 @@ func TryCGDisplayModeIsUsableForDesktopGUI(mode CGDisplayModeRef) (bool, error) 
 //
 // It panics if CGDisplayModeIsUsableForDesktopGUI is unavailable at run time;
 // use [TryCGDisplayModeIsUsableForDesktopGUI] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/isUsableForDesktopGUI()
 func CGDisplayModeIsUsableForDesktopGUI(mode CGDisplayModeRef) bool {
@@ -7390,6 +8016,8 @@ func TryCGDisplayModeRelease(mode CGDisplayModeRef) error {
 // It panics if CGDisplayModeRelease is unavailable at run time;
 // use [TryCGDisplayModeRelease] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayModeRelease
 func CGDisplayModeRelease(mode CGDisplayModeRef) {
 	if callErr := TryCGDisplayModeRelease(mode); callErr != nil {
@@ -7414,6 +8042,8 @@ func TryCGDisplayModeRetain(mode CGDisplayModeRef) (CGDisplayModeRef, error) {
 // It panics if CGDisplayModeRetain is unavailable at run time;
 // use [TryCGDisplayModeRetain] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayModeRetain
 func CGDisplayModeRetain(mode CGDisplayModeRef) CGDisplayModeRef {
 	result, callErr := TryCGDisplayModeRetain(mode)
@@ -7423,22 +8053,25 @@ func CGDisplayModeRetain(mode CGDisplayModeRef) CGDisplayModeRef {
 	return result
 }
 
-var _cGDisplayModelNumber func(display CGDirectDisplayID) uint32
+var _cGDisplayModelNumberSymbol uintptr
 var _cGDisplayModelNumberErr error
 
 // TryCGDisplayModelNumber is like [CGDisplayModelNumber] but returns an error
 // instead of panicking if CGDisplayModelNumber is unavailable at run time.
 func TryCGDisplayModelNumber(display CGDirectDisplayID) (uint32, error) {
-	if _cGDisplayModelNumber == nil {
+	if _cGDisplayModelNumberSymbol == 0 {
 		return 0, symbolCallError("CGDisplayModelNumber", "10.2", _cGDisplayModelNumberErr)
 	}
-	return _cGDisplayModelNumber(display), nil
+	_r1 := appleffi.Call1(_cGDisplayModelNumberSymbol, uintptr(display))
+	return uint32(_r1), nil
 }
 
 // CGDisplayModelNumber returns the model number of a display monitor.
 //
 // It panics if CGDisplayModelNumber is unavailable at run time;
 // use [TryCGDisplayModelNumber] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayModelNumber(_:)
 func CGDisplayModelNumber(display CGDirectDisplayID) uint32 {
@@ -7466,6 +8099,8 @@ func TryCGDisplayMoveCursorToPoint(display CGDirectDisplayID, point corefoundati
 // It panics if CGDisplayMoveCursorToPoint is unavailable at run time;
 // use [TryCGDisplayMoveCursorToPoint] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMoveCursorToPoint(_:_:)
 func CGDisplayMoveCursorToPoint(display CGDirectDisplayID, point corefoundation.CGPoint) CGError {
 	result, callErr := TryCGDisplayMoveCursorToPoint(display, point)
@@ -7475,22 +8110,25 @@ func CGDisplayMoveCursorToPoint(display CGDirectDisplayID, point corefoundation.
 	return result
 }
 
-var _cGDisplayPixelsHigh func(display CGDirectDisplayID) uintptr
+var _cGDisplayPixelsHighSymbol uintptr
 var _cGDisplayPixelsHighErr error
 
 // TryCGDisplayPixelsHigh is like [CGDisplayPixelsHigh] but returns an error
 // instead of panicking if CGDisplayPixelsHigh is unavailable at run time.
 func TryCGDisplayPixelsHigh(display CGDirectDisplayID) (uintptr, error) {
-	if _cGDisplayPixelsHigh == nil {
+	if _cGDisplayPixelsHighSymbol == 0 {
 		return 0, symbolCallError("CGDisplayPixelsHigh", "10.0", _cGDisplayPixelsHighErr)
 	}
-	return _cGDisplayPixelsHigh(display), nil
+	_r1 := appleffi.Call1(_cGDisplayPixelsHighSymbol, uintptr(display))
+	return _r1, nil
 }
 
 // CGDisplayPixelsHigh returns the display height in pixel units.
 //
 // It panics if CGDisplayPixelsHigh is unavailable at run time;
 // use [TryCGDisplayPixelsHigh] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayPixelsHigh(_:)
 func CGDisplayPixelsHigh(display CGDirectDisplayID) uintptr {
@@ -7501,22 +8139,25 @@ func CGDisplayPixelsHigh(display CGDirectDisplayID) uintptr {
 	return result
 }
 
-var _cGDisplayPixelsWide func(display CGDirectDisplayID) uintptr
+var _cGDisplayPixelsWideSymbol uintptr
 var _cGDisplayPixelsWideErr error
 
 // TryCGDisplayPixelsWide is like [CGDisplayPixelsWide] but returns an error
 // instead of panicking if CGDisplayPixelsWide is unavailable at run time.
 func TryCGDisplayPixelsWide(display CGDirectDisplayID) (uintptr, error) {
-	if _cGDisplayPixelsWide == nil {
+	if _cGDisplayPixelsWideSymbol == 0 {
 		return 0, symbolCallError("CGDisplayPixelsWide", "10.0", _cGDisplayPixelsWideErr)
 	}
-	return _cGDisplayPixelsWide(display), nil
+	_r1 := appleffi.Call1(_cGDisplayPixelsWideSymbol, uintptr(display))
+	return _r1, nil
 }
 
 // CGDisplayPixelsWide returns the display width in pixel units.
 //
 // It panics if CGDisplayPixelsWide is unavailable at run time;
 // use [TryCGDisplayPixelsWide] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayPixelsWide(_:)
 func CGDisplayPixelsWide(display CGDirectDisplayID) uintptr {
@@ -7527,22 +8168,25 @@ func CGDisplayPixelsWide(display CGDirectDisplayID) uintptr {
 	return result
 }
 
-var _cGDisplayPrimaryDisplay func(display CGDirectDisplayID) CGDirectDisplayID
+var _cGDisplayPrimaryDisplaySymbol uintptr
 var _cGDisplayPrimaryDisplayErr error
 
 // TryCGDisplayPrimaryDisplay is like [CGDisplayPrimaryDisplay] but returns an error
 // instead of panicking if CGDisplayPrimaryDisplay is unavailable at run time.
 func TryCGDisplayPrimaryDisplay(display CGDirectDisplayID) (CGDirectDisplayID, error) {
-	if _cGDisplayPrimaryDisplay == nil {
+	if _cGDisplayPrimaryDisplaySymbol == 0 {
 		return *new(CGDirectDisplayID), symbolCallError("CGDisplayPrimaryDisplay", "10.2", _cGDisplayPrimaryDisplayErr)
 	}
-	return _cGDisplayPrimaryDisplay(display), nil
+	_r1 := appleffi.Call1(_cGDisplayPrimaryDisplaySymbol, uintptr(display))
+	return CGDirectDisplayID(_r1), nil
 }
 
 // CGDisplayPrimaryDisplay returns the primary display in a hardware mirroring set.
 //
 // It panics if CGDisplayPrimaryDisplay is unavailable at run time;
 // use [TryCGDisplayPrimaryDisplay] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayPrimaryDisplay(_:)
 func CGDisplayPrimaryDisplay(display CGDirectDisplayID) CGDirectDisplayID {
@@ -7570,6 +8214,8 @@ func TryCGDisplayRegisterReconfigurationCallback(callback CGDisplayReconfigurati
 // It panics if CGDisplayRegisterReconfigurationCallback is unavailable at run time;
 // use [TryCGDisplayRegisterReconfigurationCallback] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayRegisterReconfigurationCallback(_:_:)
 func CGDisplayRegisterReconfigurationCallback(callback CGDisplayReconfigurationCallBack, userInfo unsafe.Pointer) CGError {
 	result, callErr := TryCGDisplayRegisterReconfigurationCallback(callback, userInfo)
@@ -7579,22 +8225,25 @@ func CGDisplayRegisterReconfigurationCallback(callback CGDisplayReconfigurationC
 	return result
 }
 
-var _cGDisplayRelease func(display CGDirectDisplayID) CGError
+var _cGDisplayReleaseSymbol uintptr
 var _cGDisplayReleaseErr error
 
 // TryCGDisplayRelease is like [CGDisplayRelease] but returns an error
 // instead of panicking if CGDisplayRelease is unavailable at run time.
 func TryCGDisplayRelease(display CGDirectDisplayID) (CGError, error) {
-	if _cGDisplayRelease == nil {
+	if _cGDisplayReleaseSymbol == 0 {
 		return *new(CGError), symbolCallError("CGDisplayRelease", "10.0", _cGDisplayReleaseErr)
 	}
-	return _cGDisplayRelease(display), nil
+	_r1 := appleffi.Call1(_cGDisplayReleaseSymbol, uintptr(display))
+	return CGError(_r1), nil
 }
 
 // CGDisplayRelease releases a captured display.
 //
 // It panics if CGDisplayRelease is unavailable at run time;
 // use [TryCGDisplayRelease] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayRelease(_:)
 func CGDisplayRelease(display CGDirectDisplayID) CGError {
@@ -7622,6 +8271,8 @@ func TryCGDisplayRemoveReconfigurationCallback(callback CGDisplayReconfiguration
 // It panics if CGDisplayRemoveReconfigurationCallback is unavailable at run time;
 // use [TryCGDisplayRemoveReconfigurationCallback] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayRemoveReconfigurationCallback(_:_:)
 func CGDisplayRemoveReconfigurationCallback(callback CGDisplayReconfigurationCallBack, userInfo unsafe.Pointer) CGError {
 	result, callErr := TryCGDisplayRemoveReconfigurationCallback(callback, userInfo)
@@ -7631,16 +8282,16 @@ func CGDisplayRemoveReconfigurationCallback(callback CGDisplayReconfigurationCal
 	return result
 }
 
-var _cGDisplayRestoreColorSyncSettings func()
+var _cGDisplayRestoreColorSyncSettingsSymbol uintptr
 var _cGDisplayRestoreColorSyncSettingsErr error
 
 // TryCGDisplayRestoreColorSyncSettings is like [CGDisplayRestoreColorSyncSettings] but returns an error
 // instead of panicking if CGDisplayRestoreColorSyncSettings is unavailable at run time.
 func TryCGDisplayRestoreColorSyncSettings() error {
-	if _cGDisplayRestoreColorSyncSettings == nil {
+	if _cGDisplayRestoreColorSyncSettingsSymbol == 0 {
 		return symbolCallError("CGDisplayRestoreColorSyncSettings", "10.0", _cGDisplayRestoreColorSyncSettingsErr)
 	}
-	_cGDisplayRestoreColorSyncSettings()
+	appleffi.Call0(_cGDisplayRestoreColorSyncSettingsSymbol)
 	return nil
 }
 
@@ -7649,6 +8300,8 @@ func TryCGDisplayRestoreColorSyncSettings() error {
 // It panics if CGDisplayRestoreColorSyncSettings is unavailable at run time;
 // use [TryCGDisplayRestoreColorSyncSettings] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayRestoreColorSyncSettings()
 func CGDisplayRestoreColorSyncSettings() {
 	if callErr := TryCGDisplayRestoreColorSyncSettings(); callErr != nil {
@@ -7656,22 +8309,27 @@ func CGDisplayRestoreColorSyncSettings() {
 	}
 }
 
-var _cGDisplayRotation func(display CGDirectDisplayID) float64
+var _cGDisplayRotationSymbol uintptr
 var _cGDisplayRotationErr error
 
 // TryCGDisplayRotation is like [CGDisplayRotation] but returns an error
 // instead of panicking if CGDisplayRotation is unavailable at run time.
 func TryCGDisplayRotation(display CGDirectDisplayID) (float64, error) {
-	if _cGDisplayRotation == nil {
+	if _cGDisplayRotationSymbol == 0 {
 		return 0.0, symbolCallError("CGDisplayRotation", "10.5", _cGDisplayRotationErr)
 	}
-	return _cGDisplayRotation(display), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(display)
+	_, _rf1 := appleffi.CallFloat(_cGDisplayRotationSymbol, 1, &_args, 0)
+	return math.Float64frombits(uint64(_rf1)), nil
 }
 
 // CGDisplayRotation returns the rotation angle of a display in degrees.
 //
 // It panics if CGDisplayRotation is unavailable at run time;
 // use [TryCGDisplayRotation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayRotation(_:)
 func CGDisplayRotation(display CGDirectDisplayID) float64 {
@@ -7699,6 +8357,8 @@ func TryCGDisplayScreenSize(display CGDirectDisplayID) (corefoundation.CGSize, e
 // It panics if CGDisplayScreenSize is unavailable at run time;
 // use [TryCGDisplayScreenSize] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayScreenSize(_:)
 func CGDisplayScreenSize(display CGDirectDisplayID) corefoundation.CGSize {
 	result, callErr := TryCGDisplayScreenSize(display)
@@ -7708,22 +8368,25 @@ func CGDisplayScreenSize(display CGDirectDisplayID) corefoundation.CGSize {
 	return result
 }
 
-var _cGDisplaySerialNumber func(display CGDirectDisplayID) uint32
+var _cGDisplaySerialNumberSymbol uintptr
 var _cGDisplaySerialNumberErr error
 
 // TryCGDisplaySerialNumber is like [CGDisplaySerialNumber] but returns an error
 // instead of panicking if CGDisplaySerialNumber is unavailable at run time.
 func TryCGDisplaySerialNumber(display CGDirectDisplayID) (uint32, error) {
-	if _cGDisplaySerialNumber == nil {
+	if _cGDisplaySerialNumberSymbol == 0 {
 		return 0, symbolCallError("CGDisplaySerialNumber", "10.2", _cGDisplaySerialNumberErr)
 	}
-	return _cGDisplaySerialNumber(display), nil
+	_r1 := appleffi.Call1(_cGDisplaySerialNumberSymbol, uintptr(display))
+	return uint32(_r1), nil
 }
 
 // CGDisplaySerialNumber returns the serial number of a display monitor.
 //
 // It panics if CGDisplaySerialNumber is unavailable at run time;
 // use [TryCGDisplaySerialNumber] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplaySerialNumber(_:)
 func CGDisplaySerialNumber(display CGDirectDisplayID) uint32 {
@@ -7751,6 +8414,8 @@ func TryCGDisplaySetDisplayMode(display CGDirectDisplayID, mode CGDisplayModeRef
 // It panics if CGDisplaySetDisplayMode is unavailable at run time;
 // use [TryCGDisplaySetDisplayMode] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplaySetDisplayMode(_:_:_:)
 func CGDisplaySetDisplayMode(display CGDirectDisplayID, mode CGDisplayModeRef, options corefoundation.CFDictionaryRef) CGError {
 	result, callErr := TryCGDisplaySetDisplayMode(display, mode, options)
@@ -7760,22 +8425,25 @@ func CGDisplaySetDisplayMode(display CGDirectDisplayID, mode CGDisplayModeRef, o
 	return result
 }
 
-var _cGDisplaySetStereoOperation func(display CGDirectDisplayID, stereo int32, forceBlueLine int32, option CGConfigureOption) CGError
+var _cGDisplaySetStereoOperationSymbol uintptr
 var _cGDisplaySetStereoOperationErr error
 
 // TryCGDisplaySetStereoOperation is like [CGDisplaySetStereoOperation] but returns an error
 // instead of panicking if CGDisplaySetStereoOperation is unavailable at run time.
 func TryCGDisplaySetStereoOperation(display CGDirectDisplayID, stereo int32, forceBlueLine int32, option CGConfigureOption) (CGError, error) {
-	if _cGDisplaySetStereoOperation == nil {
+	if _cGDisplaySetStereoOperationSymbol == 0 {
 		return *new(CGError), symbolCallError("CGDisplaySetStereoOperation", "10.4", _cGDisplaySetStereoOperationErr)
 	}
-	return _cGDisplaySetStereoOperation(display, stereo, forceBlueLine, option), nil
+	_r1 := appleffi.Call4(_cGDisplaySetStereoOperationSymbol, uintptr(display), uintptr(stereo), uintptr(forceBlueLine), uintptr(option))
+	return CGError(_r1), nil
 }
 
 // CGDisplaySetStereoOperation immediately enables or disables stereo operation for a display.
 //
 // It panics if CGDisplaySetStereoOperation is unavailable at run time;
 // use [TryCGDisplaySetStereoOperation] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplaySetStereoOperation(_:_:_:_:)
 func CGDisplaySetStereoOperation(display CGDirectDisplayID, stereo int32, forceBlueLine int32, option CGConfigureOption) CGError {
@@ -7786,22 +8454,25 @@ func CGDisplaySetStereoOperation(display CGDirectDisplayID, stereo int32, forceB
 	return result
 }
 
-var _cGDisplayShowCursor func(display CGDirectDisplayID) CGError
+var _cGDisplayShowCursorSymbol uintptr
 var _cGDisplayShowCursorErr error
 
 // TryCGDisplayShowCursor is like [CGDisplayShowCursor] but returns an error
 // instead of panicking if CGDisplayShowCursor is unavailable at run time.
 func TryCGDisplayShowCursor(display CGDirectDisplayID) (CGError, error) {
-	if _cGDisplayShowCursor == nil {
+	if _cGDisplayShowCursorSymbol == 0 {
 		return *new(CGError), symbolCallError("CGDisplayShowCursor", "10.0", _cGDisplayShowCursorErr)
 	}
-	return _cGDisplayShowCursor(display), nil
+	_r1 := appleffi.Call1(_cGDisplayShowCursorSymbol, uintptr(display))
+	return CGError(_r1), nil
 }
 
 // CGDisplayShowCursor decrements the hide cursor count, and shows the mouse cursor if the count is `0`.
 //
 // It panics if CGDisplayShowCursor is unavailable at run time;
 // use [TryCGDisplayShowCursor] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayShowCursor(_:)
 func CGDisplayShowCursor(display CGDirectDisplayID) CGError {
@@ -7821,8 +8492,8 @@ func TryCGDisplayStreamCreate(display CGDirectDisplayID, outputWidth uintptr, ou
 	if _cGDisplayStreamCreate == nil {
 		return *new(CGDisplayStreamRef), symbolCallError("CGDisplayStreamCreate", "", _cGDisplayStreamCreateErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 CGDisplayStreamFrameStatus, blockArg1 uint64, blockArg2 objc.ID, blockArg3 *CGDisplayStreamUpdateRef) {
-		handler(blockArg0, blockArg1, objectivec.ObjectFromID(blockArg2), blockArg3)
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 CGDisplayStreamFrameStatus, blockArg1 uint64, blockArg2 unsafe.Pointer, blockArg3 *CGDisplayStreamUpdateRef) {
+		handler(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
@@ -7854,8 +8525,8 @@ func TryCGDisplayStreamCreateWithDispatchQueue(display CGDirectDisplayID, output
 	if _cGDisplayStreamCreateWithDispatchQueue == nil {
 		return *new(CGDisplayStreamRef), symbolCallError("CGDisplayStreamCreateWithDispatchQueue", "", _cGDisplayStreamCreateWithDispatchQueueErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 CGDisplayStreamFrameStatus, blockArg1 uint64, blockArg2 objc.ID, blockArg3 *CGDisplayStreamUpdateRef) {
-		handler(blockArg0, blockArg1, objectivec.ObjectFromID(blockArg2), blockArg3)
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 CGDisplayStreamFrameStatus, blockArg1 uint64, blockArg2 unsafe.Pointer, blockArg3 *CGDisplayStreamUpdateRef) {
+		handler(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
@@ -7906,16 +8577,17 @@ func CGDisplayStreamGetRunLoopSource(displayStream CGDisplayStreamRef) corefound
 	return result
 }
 
-var _cGDisplayStreamGetTypeID func() uint
+var _cGDisplayStreamGetTypeIDSymbol uintptr
 var _cGDisplayStreamGetTypeIDErr error
 
 // TryCGDisplayStreamGetTypeID is like [CGDisplayStreamGetTypeID] but returns an error
 // instead of panicking if CGDisplayStreamGetTypeID is unavailable at run time.
 func TryCGDisplayStreamGetTypeID() (uint, error) {
-	if _cGDisplayStreamGetTypeID == nil {
+	if _cGDisplayStreamGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGDisplayStreamGetTypeID", "", _cGDisplayStreamGetTypeIDErr)
 	}
-	return _cGDisplayStreamGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGDisplayStreamGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGDisplayStreamGetTypeID returns the type identifier of a Quartz display stream.
@@ -7990,16 +8662,17 @@ func CGDisplayStreamStop(displayStream CGDisplayStreamRef) CGError {
 	return result
 }
 
-var _cGDisplayStreamUpdateCreateMergedUpdate func(firstUpdate CGDisplayStreamUpdateRef, secondUpdate CGDisplayStreamUpdateRef) CGDisplayStreamUpdateRef
+var _cGDisplayStreamUpdateCreateMergedUpdateSymbol uintptr
 var _cGDisplayStreamUpdateCreateMergedUpdateErr error
 
 // TryCGDisplayStreamUpdateCreateMergedUpdate is like [CGDisplayStreamUpdateCreateMergedUpdate] but returns an error
 // instead of panicking if CGDisplayStreamUpdateCreateMergedUpdate is unavailable at run time.
 func TryCGDisplayStreamUpdateCreateMergedUpdate(firstUpdate CGDisplayStreamUpdateRef, secondUpdate CGDisplayStreamUpdateRef) (CGDisplayStreamUpdateRef, error) {
-	if _cGDisplayStreamUpdateCreateMergedUpdate == nil {
+	if _cGDisplayStreamUpdateCreateMergedUpdateSymbol == 0 {
 		return *new(CGDisplayStreamUpdateRef), symbolCallError("CGDisplayStreamUpdateCreateMergedUpdate", "", _cGDisplayStreamUpdateCreateMergedUpdateErr)
 	}
-	return _cGDisplayStreamUpdateCreateMergedUpdate(firstUpdate, secondUpdate), nil
+	_r1 := appleffi.Call2(_cGDisplayStreamUpdateCreateMergedUpdateSymbol, uintptr(firstUpdate), uintptr(secondUpdate))
+	return CGDisplayStreamUpdateRef(_r1), nil
 }
 
 // CGDisplayStreamUpdateCreateMergedUpdate combines two updates into a new update that includes the metadata for both source updates.
@@ -8018,16 +8691,17 @@ func CGDisplayStreamUpdateCreateMergedUpdate(firstUpdate CGDisplayStreamUpdateRe
 	return result
 }
 
-var _cGDisplayStreamUpdateGetDropCount func(updateRef CGDisplayStreamUpdateRef) uintptr
+var _cGDisplayStreamUpdateGetDropCountSymbol uintptr
 var _cGDisplayStreamUpdateGetDropCountErr error
 
 // TryCGDisplayStreamUpdateGetDropCount is like [CGDisplayStreamUpdateGetDropCount] but returns an error
 // instead of panicking if CGDisplayStreamUpdateGetDropCount is unavailable at run time.
 func TryCGDisplayStreamUpdateGetDropCount(updateRef CGDisplayStreamUpdateRef) (uintptr, error) {
-	if _cGDisplayStreamUpdateGetDropCount == nil {
+	if _cGDisplayStreamUpdateGetDropCountSymbol == 0 {
 		return 0, symbolCallError("CGDisplayStreamUpdateGetDropCount", "", _cGDisplayStreamUpdateGetDropCountErr)
 	}
-	return _cGDisplayStreamUpdateGetDropCount(updateRef), nil
+	_r1 := appleffi.Call1(_cGDisplayStreamUpdateGetDropCountSymbol, uintptr(updateRef))
+	return _r1, nil
 }
 
 // CGDisplayStreamUpdateGetDropCount returns the number of frames that have been dropped since the last call to your update handler.
@@ -8046,16 +8720,16 @@ func CGDisplayStreamUpdateGetDropCount(updateRef CGDisplayStreamUpdateRef) uintp
 	return result
 }
 
-var _cGDisplayStreamUpdateGetMovedRectsDelta func(updateRef CGDisplayStreamUpdateRef, dx *float64, dy *float64)
+var _cGDisplayStreamUpdateGetMovedRectsDeltaSymbol uintptr
 var _cGDisplayStreamUpdateGetMovedRectsDeltaErr error
 
 // TryCGDisplayStreamUpdateGetMovedRectsDelta is like [CGDisplayStreamUpdateGetMovedRectsDelta] but returns an error
 // instead of panicking if CGDisplayStreamUpdateGetMovedRectsDelta is unavailable at run time.
 func TryCGDisplayStreamUpdateGetMovedRectsDelta(updateRef CGDisplayStreamUpdateRef, dx *float64, dy *float64) error {
-	if _cGDisplayStreamUpdateGetMovedRectsDelta == nil {
+	if _cGDisplayStreamUpdateGetMovedRectsDeltaSymbol == 0 {
 		return symbolCallError("CGDisplayStreamUpdateGetMovedRectsDelta", "", _cGDisplayStreamUpdateGetMovedRectsDeltaErr)
 	}
-	_cGDisplayStreamUpdateGetMovedRectsDelta(updateRef, dx, dy)
+	appleffi.Call3(_cGDisplayStreamUpdateGetMovedRectsDeltaSymbol, uintptr(updateRef), uintptr(unsafe.Pointer(dx)), uintptr(unsafe.Pointer(dy)))
 	return nil
 }
 
@@ -8073,16 +8747,17 @@ func CGDisplayStreamUpdateGetMovedRectsDelta(updateRef CGDisplayStreamUpdateRef,
 	}
 }
 
-var _cGDisplayStreamUpdateGetRects func(updateRef CGDisplayStreamUpdateRef, rectType CGDisplayStreamUpdateRectType, rectCount *uintptr) *corefoundation.CGRect
+var _cGDisplayStreamUpdateGetRectsSymbol uintptr
 var _cGDisplayStreamUpdateGetRectsErr error
 
 // TryCGDisplayStreamUpdateGetRects is like [CGDisplayStreamUpdateGetRects] but returns an error
 // instead of panicking if CGDisplayStreamUpdateGetRects is unavailable at run time.
 func TryCGDisplayStreamUpdateGetRects(updateRef CGDisplayStreamUpdateRef, rectType CGDisplayStreamUpdateRectType, rectCount *uintptr) (*corefoundation.CGRect, error) {
-	if _cGDisplayStreamUpdateGetRects == nil {
+	if _cGDisplayStreamUpdateGetRectsSymbol == 0 {
 		return nil, symbolCallError("CGDisplayStreamUpdateGetRects", "", _cGDisplayStreamUpdateGetRectsErr)
 	}
-	return _cGDisplayStreamUpdateGetRects(updateRef, rectType, rectCount), nil
+	_r1 := appleffi.Call3(_cGDisplayStreamUpdateGetRectsSymbol, uintptr(updateRef), uintptr(rectType), uintptr(unsafe.Pointer(rectCount)))
+	return *(*(*corefoundation.CGRect))(unsafe.Pointer(&_r1)), nil
 }
 
 // CGDisplayStreamUpdateGetRects returns an array of rectangles that describe where the frame has changed since the previous frame.
@@ -8101,16 +8776,17 @@ func CGDisplayStreamUpdateGetRects(updateRef CGDisplayStreamUpdateRef, rectType 
 	return result
 }
 
-var _cGDisplayStreamUpdateGetTypeID func() uint
+var _cGDisplayStreamUpdateGetTypeIDSymbol uintptr
 var _cGDisplayStreamUpdateGetTypeIDErr error
 
 // TryCGDisplayStreamUpdateGetTypeID is like [CGDisplayStreamUpdateGetTypeID] but returns an error
 // instead of panicking if CGDisplayStreamUpdateGetTypeID is unavailable at run time.
 func TryCGDisplayStreamUpdateGetTypeID() (uint, error) {
-	if _cGDisplayStreamUpdateGetTypeID == nil {
+	if _cGDisplayStreamUpdateGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGDisplayStreamUpdateGetTypeID", "", _cGDisplayStreamUpdateGetTypeIDErr)
 	}
-	return _cGDisplayStreamUpdateGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGDisplayStreamUpdateGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGDisplayStreamUpdateGetTypeID returns the type identifier of a Quartz display stream update.
@@ -8129,22 +8805,25 @@ func CGDisplayStreamUpdateGetTypeID() uint {
 	return result
 }
 
-var _cGDisplayUnitNumber func(display CGDirectDisplayID) uint32
+var _cGDisplayUnitNumberSymbol uintptr
 var _cGDisplayUnitNumberErr error
 
 // TryCGDisplayUnitNumber is like [CGDisplayUnitNumber] but returns an error
 // instead of panicking if CGDisplayUnitNumber is unavailable at run time.
 func TryCGDisplayUnitNumber(display CGDirectDisplayID) (uint32, error) {
-	if _cGDisplayUnitNumber == nil {
+	if _cGDisplayUnitNumberSymbol == 0 {
 		return 0, symbolCallError("CGDisplayUnitNumber", "10.2", _cGDisplayUnitNumberErr)
 	}
-	return _cGDisplayUnitNumber(display), nil
+	_r1 := appleffi.Call1(_cGDisplayUnitNumberSymbol, uintptr(display))
+	return uint32(_r1), nil
 }
 
 // CGDisplayUnitNumber returns the logical unit number of a display.
 //
 // It panics if CGDisplayUnitNumber is unavailable at run time;
 // use [TryCGDisplayUnitNumber] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayUnitNumber(_:)
 func CGDisplayUnitNumber(display CGDirectDisplayID) uint32 {
@@ -8155,22 +8834,25 @@ func CGDisplayUnitNumber(display CGDirectDisplayID) uint32 {
 	return result
 }
 
-var _cGDisplayUsesOpenGLAcceleration func(display CGDirectDisplayID) int32
+var _cGDisplayUsesOpenGLAccelerationSymbol uintptr
 var _cGDisplayUsesOpenGLAccelerationErr error
 
 // TryCGDisplayUsesOpenGLAcceleration is like [CGDisplayUsesOpenGLAcceleration] but returns an error
 // instead of panicking if CGDisplayUsesOpenGLAcceleration is unavailable at run time.
 func TryCGDisplayUsesOpenGLAcceleration(display CGDirectDisplayID) (int32, error) {
-	if _cGDisplayUsesOpenGLAcceleration == nil {
+	if _cGDisplayUsesOpenGLAccelerationSymbol == 0 {
 		return 0, symbolCallError("CGDisplayUsesOpenGLAcceleration", "10.2", _cGDisplayUsesOpenGLAccelerationErr)
 	}
-	return _cGDisplayUsesOpenGLAcceleration(display), nil
+	_r1 := appleffi.Call1(_cGDisplayUsesOpenGLAccelerationSymbol, uintptr(display))
+	return int32(_r1), nil
 }
 
 // CGDisplayUsesOpenGLAcceleration returns a Boolean value indicating whether Quartz is using OpenGL-based window acceleration (Quartz Extreme) to render in a display.
 //
 // It panics if CGDisplayUsesOpenGLAcceleration is unavailable at run time;
 // use [TryCGDisplayUsesOpenGLAcceleration] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayUsesOpenGLAcceleration(_:)
 func CGDisplayUsesOpenGLAcceleration(display CGDirectDisplayID) int32 {
@@ -8181,22 +8863,25 @@ func CGDisplayUsesOpenGLAcceleration(display CGDirectDisplayID) int32 {
 	return result
 }
 
-var _cGDisplayVendorNumber func(display CGDirectDisplayID) uint32
+var _cGDisplayVendorNumberSymbol uintptr
 var _cGDisplayVendorNumberErr error
 
 // TryCGDisplayVendorNumber is like [CGDisplayVendorNumber] but returns an error
 // instead of panicking if CGDisplayVendorNumber is unavailable at run time.
 func TryCGDisplayVendorNumber(display CGDirectDisplayID) (uint32, error) {
-	if _cGDisplayVendorNumber == nil {
+	if _cGDisplayVendorNumberSymbol == 0 {
 		return 0, symbolCallError("CGDisplayVendorNumber", "10.2", _cGDisplayVendorNumberErr)
 	}
-	return _cGDisplayVendorNumber(display), nil
+	_r1 := appleffi.Call1(_cGDisplayVendorNumberSymbol, uintptr(display))
+	return uint32(_r1), nil
 }
 
 // CGDisplayVendorNumber returns the vendor number of the specified display’s monitor.
 //
 // It panics if CGDisplayVendorNumber is unavailable at run time;
 // use [TryCGDisplayVendorNumber] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayVendorNumber(_:)
 func CGDisplayVendorNumber(display CGDirectDisplayID) uint32 {
@@ -8207,22 +8892,25 @@ func CGDisplayVendorNumber(display CGDirectDisplayID) uint32 {
 	return result
 }
 
-var _cGEXRToneMappingGammaGetDefaultOptions func() corefoundation.CFDictionaryRef
+var _cGEXRToneMappingGammaGetDefaultOptionsSymbol uintptr
 var _cGEXRToneMappingGammaGetDefaultOptionsErr error
 
 // TryCGEXRToneMappingGammaGetDefaultOptions is like [CGEXRToneMappingGammaGetDefaultOptions] but returns an error
 // instead of panicking if CGEXRToneMappingGammaGetDefaultOptions is unavailable at run time.
 func TryCGEXRToneMappingGammaGetDefaultOptions() (corefoundation.CFDictionaryRef, error) {
-	if _cGEXRToneMappingGammaGetDefaultOptions == nil {
+	if _cGEXRToneMappingGammaGetDefaultOptionsSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CGEXRToneMappingGammaGetDefaultOptions", "26.0", _cGEXRToneMappingGammaGetDefaultOptionsErr)
 	}
-	return _cGEXRToneMappingGammaGetDefaultOptions(), nil
+	_r1 := appleffi.Call0(_cGEXRToneMappingGammaGetDefaultOptionsSymbol)
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // CGEXRToneMappingGammaGetDefaultOptions.
 //
 // It panics if CGEXRToneMappingGammaGetDefaultOptions is unavailable at run time;
 // use [TryCGEXRToneMappingGammaGetDefaultOptions] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEXRToneMappingGammaGetDefaultOptions
 func CGEXRToneMappingGammaGetDefaultOptions() corefoundation.CFDictionaryRef {
@@ -8275,6 +8963,8 @@ func TryCGEventCreate(source CGEventSourceRef) (CGEventRef, error) {
 // It panics if CGEventCreate is unavailable at run time;
 // use [TryCGEventCreate] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/init(source:)
 func CGEventCreate(source CGEventSourceRef) CGEventRef {
 	result, callErr := TryCGEventCreate(source)
@@ -8300,6 +8990,8 @@ func TryCGEventCreateCopy(event CGEventRef) (CGEventRef, error) {
 //
 // It panics if CGEventCreateCopy is unavailable at run time;
 // use [TryCGEventCreateCopy] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/copy()
 func CGEventCreateCopy(event CGEventRef) CGEventRef {
@@ -8327,6 +9019,8 @@ func TryCGEventCreateData(allocator corefoundation.CFAllocatorRef, event CGEvent
 // It panics if CGEventCreateData is unavailable at run time;
 // use [TryCGEventCreateData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventCreateData
 func CGEventCreateData(allocator corefoundation.CFAllocatorRef, event CGEventRef) corefoundation.CFDataRef {
 	result, callErr := TryCGEventCreateData(allocator, event)
@@ -8352,6 +9046,8 @@ func TryCGEventCreateFromData(allocator corefoundation.CFAllocatorRef, data core
 //
 // It panics if CGEventCreateFromData is unavailable at run time;
 // use [TryCGEventCreateFromData] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/init(withDataAllocator:data:)
 func CGEventCreateFromData(allocator corefoundation.CFAllocatorRef, data corefoundation.CFDataRef) CGEventRef {
@@ -8379,6 +9075,8 @@ func TryCGEventCreateKeyboardEvent(source CGEventSourceRef, virtualKey CGKeyCode
 // It panics if CGEventCreateKeyboardEvent is unavailable at run time;
 // use [TryCGEventCreateKeyboardEvent] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/init(keyboardEventSource:virtualKey:keyDown:)
 func CGEventCreateKeyboardEvent(source CGEventSourceRef, virtualKey CGKeyCode, keyDown bool) CGEventRef {
 	result, callErr := TryCGEventCreateKeyboardEvent(source, virtualKey, keyDown)
@@ -8404,6 +9102,8 @@ func TryCGEventCreateMouseEvent(source CGEventSourceRef, mouseType CGEventType, 
 //
 // It panics if CGEventCreateMouseEvent is unavailable at run time;
 // use [TryCGEventCreateMouseEvent] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/init(mouseEventSource:mouseType:mouseCursorPosition:mouseButton:)
 func CGEventCreateMouseEvent(source CGEventSourceRef, mouseType CGEventType, mouseCursorPosition corefoundation.CGPoint, mouseButton CGMouseButton) CGEventRef {
@@ -8431,6 +9131,8 @@ func TryCGEventCreateScrollWheelEvent(source CGEventSourceRef, units CGScrollEve
 // It panics if CGEventCreateScrollWheelEvent is unavailable at run time;
 // use [TryCGEventCreateScrollWheelEvent] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventCreateScrollWheelEvent
 func CGEventCreateScrollWheelEvent(source CGEventSourceRef, units CGScrollEventUnit, wheelCount uint32, wheel1 int32) CGEventRef {
 	result, callErr := TryCGEventCreateScrollWheelEvent(source, units, wheelCount, wheel1)
@@ -8456,6 +9158,8 @@ func TryCGEventCreateScrollWheelEvent2(source CGEventSourceRef, units CGScrollEv
 //
 // It panics if CGEventCreateScrollWheelEvent2 is unavailable at run time;
 // use [TryCGEventCreateScrollWheelEvent2] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/init(scrollWheelEvent2Source:units:wheelCount:wheel1:wheel2:wheel3:)
 func CGEventCreateScrollWheelEvent2(source CGEventSourceRef, units CGScrollEventUnit, wheelCount uint32, wheel1 int32, wheel2 int32, wheel3 int32) CGEventRef {
@@ -8483,6 +9187,8 @@ func TryCGEventCreateSourceFromEvent(event CGEventRef) (CGEventSourceRef, error)
 // It panics if CGEventCreateSourceFromEvent is unavailable at run time;
 // use [TryCGEventCreateSourceFromEvent] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/init(event:)
 func CGEventCreateSourceFromEvent(event CGEventRef) CGEventSourceRef {
 	result, callErr := TryCGEventCreateSourceFromEvent(event)
@@ -8508,6 +9214,8 @@ func TryCGEventGetDoubleValueField(event CGEventRef, field CGEventField) (float6
 //
 // It panics if CGEventGetDoubleValueField is unavailable at run time;
 // use [TryCGEventGetDoubleValueField] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/getDoubleValueField(_:)
 func CGEventGetDoubleValueField(event CGEventRef, field CGEventField) float64 {
@@ -8535,6 +9243,8 @@ func TryCGEventGetFlags(event CGEventRef) (CGEventFlags, error) {
 // It panics if CGEventGetFlags is unavailable at run time;
 // use [TryCGEventGetFlags] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/flags
 func CGEventGetFlags(event CGEventRef) CGEventFlags {
 	result, callErr := TryCGEventGetFlags(event)
@@ -8560,6 +9270,8 @@ func TryCGEventGetIntegerValueField(event CGEventRef, field CGEventField) (int64
 //
 // It panics if CGEventGetIntegerValueField is unavailable at run time;
 // use [TryCGEventGetIntegerValueField] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/getIntegerValueField(_:)
 func CGEventGetIntegerValueField(event CGEventRef, field CGEventField) int64 {
@@ -8587,6 +9299,8 @@ func TryCGEventGetLocation(event CGEventRef) (corefoundation.CGPoint, error) {
 // It panics if CGEventGetLocation is unavailable at run time;
 // use [TryCGEventGetLocation] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/location
 func CGEventGetLocation(event CGEventRef) corefoundation.CGPoint {
 	result, callErr := TryCGEventGetLocation(event)
@@ -8612,6 +9326,8 @@ func TryCGEventGetTimestamp(event CGEventRef) (CGEventTimestamp, error) {
 //
 // It panics if CGEventGetTimestamp is unavailable at run time;
 // use [TryCGEventGetTimestamp] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/timestamp
 func CGEventGetTimestamp(event CGEventRef) CGEventTimestamp {
@@ -8639,6 +9355,8 @@ func TryCGEventGetType(event CGEventRef) (CGEventType, error) {
 // It panics if CGEventGetType is unavailable at run time;
 // use [TryCGEventGetType] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/type
 func CGEventGetType(event CGEventRef) CGEventType {
 	result, callErr := TryCGEventGetType(event)
@@ -8648,22 +9366,25 @@ func CGEventGetType(event CGEventRef) CGEventType {
 	return result
 }
 
-var _cGEventGetTypeID func() uint
+var _cGEventGetTypeIDSymbol uintptr
 var _cGEventGetTypeIDErr error
 
 // TryCGEventGetTypeID is like [CGEventGetTypeID] but returns an error
 // instead of panicking if CGEventGetTypeID is unavailable at run time.
 func TryCGEventGetTypeID() (uint, error) {
-	if _cGEventGetTypeID == nil {
+	if _cGEventGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGEventGetTypeID", "10.4", _cGEventGetTypeIDErr)
 	}
-	return _cGEventGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGEventGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGEventGetTypeID returns the type identifier for the opaque type [CGEventRef].
 //
 // It panics if CGEventGetTypeID is unavailable at run time;
 // use [TryCGEventGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/typeID
 func CGEventGetTypeID() uint {
@@ -8690,6 +9411,8 @@ func TryCGEventGetUnflippedLocation(event CGEventRef) (corefoundation.CGPoint, e
 //
 // It panics if CGEventGetUnflippedLocation is unavailable at run time;
 // use [TryCGEventGetUnflippedLocation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/unflippedLocation
 func CGEventGetUnflippedLocation(event CGEventRef) corefoundation.CGPoint {
@@ -8718,6 +9441,8 @@ func TryCGEventKeyboardGetUnicodeString(event CGEventRef, maxStringLength uint, 
 // It panics if CGEventKeyboardGetUnicodeString is unavailable at run time;
 // use [TryCGEventKeyboardGetUnicodeString] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/keyboardGetUnicodeString(maxStringLength:actualStringLength:unicodeString:)
 func CGEventKeyboardGetUnicodeString(event CGEventRef, maxStringLength uint, actualStringLength *uint, unicodeString *uint16) {
 	if callErr := TryCGEventKeyboardGetUnicodeString(event, maxStringLength, actualStringLength, unicodeString); callErr != nil {
@@ -8742,6 +9467,8 @@ func TryCGEventKeyboardSetUnicodeString(event CGEventRef, stringLength uint, uni
 //
 // It panics if CGEventKeyboardSetUnicodeString is unavailable at run time;
 // use [TryCGEventKeyboardSetUnicodeString] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/keyboardSetUnicodeString(stringLength:unicodeString:)
 func CGEventKeyboardSetUnicodeString(event CGEventRef, stringLength uint, unicodeString *uint16) {
@@ -8768,6 +9495,8 @@ func TryCGEventPost(tap CGEventTapLocation, event CGEventRef) error {
 // It panics if CGEventPost is unavailable at run time;
 // use [TryCGEventPost] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/post(tap:)
 func CGEventPost(tap CGEventTapLocation, event CGEventRef) {
 	if callErr := TryCGEventPost(tap, event); callErr != nil {
@@ -8792,6 +9521,8 @@ func TryCGEventPostToPSN(processSerialNumber unsafe.Pointer, event CGEventRef) e
 //
 // It panics if CGEventPostToPSN is unavailable at run time;
 // use [TryCGEventPostToPSN] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/postToPSN(processSerialNumber:)
 func CGEventPostToPSN(processSerialNumber unsafe.Pointer, event CGEventRef) {
@@ -8818,6 +9549,8 @@ func TryCGEventPostToPid(pid int32, event CGEventRef) error {
 // It panics if CGEventPostToPid is unavailable at run time;
 // use [TryCGEventPostToPid] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/postToPid(_:)
 func CGEventPostToPid(pid int32, event CGEventRef) {
 	if callErr := TryCGEventPostToPid(pid, event); callErr != nil {
@@ -8842,6 +9575,8 @@ func TryCGEventSetDoubleValueField(event CGEventRef, field CGEventField, value f
 //
 // It panics if CGEventSetDoubleValueField is unavailable at run time;
 // use [TryCGEventSetDoubleValueField] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/setDoubleValueField(_:value:)
 func CGEventSetDoubleValueField(event CGEventRef, field CGEventField, value float64) {
@@ -8868,6 +9603,8 @@ func TryCGEventSetFlags(event CGEventRef, flags CGEventFlags) error {
 // It panics if CGEventSetFlags is unavailable at run time;
 // use [TryCGEventSetFlags] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSetFlags
 func CGEventSetFlags(event CGEventRef, flags CGEventFlags) {
 	if callErr := TryCGEventSetFlags(event, flags); callErr != nil {
@@ -8892,6 +9629,8 @@ func TryCGEventSetIntegerValueField(event CGEventRef, field CGEventField, value 
 //
 // It panics if CGEventSetIntegerValueField is unavailable at run time;
 // use [TryCGEventSetIntegerValueField] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/setIntegerValueField(_:value:)
 func CGEventSetIntegerValueField(event CGEventRef, field CGEventField, value int64) {
@@ -8918,6 +9657,8 @@ func TryCGEventSetLocation(event CGEventRef, location corefoundation.CGPoint) er
 // It panics if CGEventSetLocation is unavailable at run time;
 // use [TryCGEventSetLocation] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSetLocation
 func CGEventSetLocation(event CGEventRef, location corefoundation.CGPoint) {
 	if callErr := TryCGEventSetLocation(event, location); callErr != nil {
@@ -8942,6 +9683,8 @@ func TryCGEventSetSource(event CGEventRef, source CGEventSourceRef) error {
 //
 // It panics if CGEventSetSource is unavailable at run time;
 // use [TryCGEventSetSource] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/setSource(_:)
 func CGEventSetSource(event CGEventRef, source CGEventSourceRef) {
@@ -8968,6 +9711,8 @@ func TryCGEventSetTimestamp(event CGEventRef, timestamp CGEventTimestamp) error 
 // It panics if CGEventSetTimestamp is unavailable at run time;
 // use [TryCGEventSetTimestamp] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSetTimestamp
 func CGEventSetTimestamp(event CGEventRef, timestamp CGEventTimestamp) {
 	if callErr := TryCGEventSetTimestamp(event, timestamp); callErr != nil {
@@ -8993,6 +9738,8 @@ func TryCGEventSetType(event CGEventRef, type_ CGEventType) error {
 // It panics if CGEventSetType is unavailable at run time;
 // use [TryCGEventSetType] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSetType
 func CGEventSetType(event CGEventRef, type_ CGEventType) {
 	if callErr := TryCGEventSetType(event, type_); callErr != nil {
@@ -9000,22 +9747,25 @@ func CGEventSetType(event CGEventRef, type_ CGEventType) {
 	}
 }
 
-var _cGEventSourceButtonState func(stateID CGEventSourceStateID, button CGMouseButton) bool
+var _cGEventSourceButtonStateSymbol uintptr
 var _cGEventSourceButtonStateErr error
 
 // TryCGEventSourceButtonState is like [CGEventSourceButtonState] but returns an error
 // instead of panicking if CGEventSourceButtonState is unavailable at run time.
 func TryCGEventSourceButtonState(stateID CGEventSourceStateID, button CGMouseButton) (bool, error) {
-	if _cGEventSourceButtonState == nil {
+	if _cGEventSourceButtonStateSymbol == 0 {
 		return false, symbolCallError("CGEventSourceButtonState", "10.4", _cGEventSourceButtonStateErr)
 	}
-	return _cGEventSourceButtonState(stateID, button), nil
+	_r1 := appleffi.Call2(_cGEventSourceButtonStateSymbol, uintptr(stateID), uintptr(button))
+	return byte(_r1) != 0, nil
 }
 
 // CGEventSourceButtonState returns a Boolean value indicating the current button state of a Quartz event source.
 //
 // It panics if CGEventSourceButtonState is unavailable at run time;
 // use [TryCGEventSourceButtonState] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/buttonState(_:button:)
 func CGEventSourceButtonState(stateID CGEventSourceStateID, button CGMouseButton) bool {
@@ -9026,22 +9776,25 @@ func CGEventSourceButtonState(stateID CGEventSourceStateID, button CGMouseButton
 	return result
 }
 
-var _cGEventSourceCounterForEventType func(stateID CGEventSourceStateID, eventType CGEventType) uint32
+var _cGEventSourceCounterForEventTypeSymbol uintptr
 var _cGEventSourceCounterForEventTypeErr error
 
 // TryCGEventSourceCounterForEventType is like [CGEventSourceCounterForEventType] but returns an error
 // instead of panicking if CGEventSourceCounterForEventType is unavailable at run time.
 func TryCGEventSourceCounterForEventType(stateID CGEventSourceStateID, eventType CGEventType) (uint32, error) {
-	if _cGEventSourceCounterForEventType == nil {
+	if _cGEventSourceCounterForEventTypeSymbol == 0 {
 		return 0, symbolCallError("CGEventSourceCounterForEventType", "10.4", _cGEventSourceCounterForEventTypeErr)
 	}
-	return _cGEventSourceCounterForEventType(stateID, eventType), nil
+	_r1 := appleffi.Call2(_cGEventSourceCounterForEventTypeSymbol, uintptr(stateID), uintptr(eventType))
+	return uint32(_r1), nil
 }
 
 // CGEventSourceCounterForEventType returns a count of events of a given type seen since the window server started.
 //
 // It panics if CGEventSourceCounterForEventType is unavailable at run time;
 // use [TryCGEventSourceCounterForEventType] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/counterForEventType(_:eventType:)
 func CGEventSourceCounterForEventType(stateID CGEventSourceStateID, eventType CGEventType) uint32 {
@@ -9069,6 +9822,8 @@ func TryCGEventSourceCreate(stateID CGEventSourceStateID) (CGEventSourceRef, err
 // It panics if CGEventSourceCreate is unavailable at run time;
 // use [TryCGEventSourceCreate] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/init(stateID:)
 func CGEventSourceCreate(stateID CGEventSourceStateID) CGEventSourceRef {
 	result, callErr := TryCGEventSourceCreate(stateID)
@@ -9078,22 +9833,25 @@ func CGEventSourceCreate(stateID CGEventSourceStateID) CGEventSourceRef {
 	return result
 }
 
-var _cGEventSourceFlagsState func(stateID CGEventSourceStateID) CGEventFlags
+var _cGEventSourceFlagsStateSymbol uintptr
 var _cGEventSourceFlagsStateErr error
 
 // TryCGEventSourceFlagsState is like [CGEventSourceFlagsState] but returns an error
 // instead of panicking if CGEventSourceFlagsState is unavailable at run time.
 func TryCGEventSourceFlagsState(stateID CGEventSourceStateID) (CGEventFlags, error) {
-	if _cGEventSourceFlagsState == nil {
+	if _cGEventSourceFlagsStateSymbol == 0 {
 		return *new(CGEventFlags), symbolCallError("CGEventSourceFlagsState", "10.4", _cGEventSourceFlagsStateErr)
 	}
-	return _cGEventSourceFlagsState(stateID), nil
+	_r1 := appleffi.Call1(_cGEventSourceFlagsStateSymbol, uintptr(stateID))
+	return CGEventFlags(_r1), nil
 }
 
 // CGEventSourceFlagsState returns the current flags of a Quartz event source.
 //
 // It panics if CGEventSourceFlagsState is unavailable at run time;
 // use [TryCGEventSourceFlagsState] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/flagsState(_:)
 func CGEventSourceFlagsState(stateID CGEventSourceStateID) CGEventFlags {
@@ -9121,6 +9879,8 @@ func TryCGEventSourceGetKeyboardType(source CGEventSourceRef) (CGEventSourceKeyb
 // It panics if CGEventSourceGetKeyboardType is unavailable at run time;
 // use [TryCGEventSourceGetKeyboardType] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/keyboardType
 func CGEventSourceGetKeyboardType(source CGEventSourceRef) CGEventSourceKeyboardType {
 	result, callErr := TryCGEventSourceGetKeyboardType(source)
@@ -9146,6 +9906,8 @@ func TryCGEventSourceGetLocalEventsFilterDuringSuppressionState(source CGEventSo
 //
 // It panics if CGEventSourceGetLocalEventsFilterDuringSuppressionState is unavailable at run time;
 // use [TryCGEventSourceGetLocalEventsFilterDuringSuppressionState] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/getLocalEventsFilterDuringSuppressionState(_:)
 func CGEventSourceGetLocalEventsFilterDuringSuppressionState(source CGEventSourceRef, state CGEventSuppressionState) CGEventFilterMask {
@@ -9173,6 +9935,8 @@ func TryCGEventSourceGetLocalEventsSuppressionInterval(source CGEventSourceRef) 
 // It panics if CGEventSourceGetLocalEventsSuppressionInterval is unavailable at run time;
 // use [TryCGEventSourceGetLocalEventsSuppressionInterval] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/localEventsSuppressionInterval
 func CGEventSourceGetLocalEventsSuppressionInterval(source CGEventSourceRef) corefoundation.CFTimeInterval {
 	result, callErr := TryCGEventSourceGetLocalEventsSuppressionInterval(source)
@@ -9198,6 +9962,8 @@ func TryCGEventSourceGetPixelsPerLine(source CGEventSourceRef) (float64, error) 
 //
 // It panics if CGEventSourceGetPixelsPerLine is unavailable at run time;
 // use [TryCGEventSourceGetPixelsPerLine] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/pixelsPerLine
 func CGEventSourceGetPixelsPerLine(source CGEventSourceRef) float64 {
@@ -9225,6 +9991,8 @@ func TryCGEventSourceGetSourceStateID(source CGEventSourceRef) (CGEventSourceSta
 // It panics if CGEventSourceGetSourceStateID is unavailable at run time;
 // use [TryCGEventSourceGetSourceStateID] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/sourceStateID
 func CGEventSourceGetSourceStateID(source CGEventSourceRef) CGEventSourceStateID {
 	result, callErr := TryCGEventSourceGetSourceStateID(source)
@@ -9234,22 +10002,25 @@ func CGEventSourceGetSourceStateID(source CGEventSourceRef) CGEventSourceStateID
 	return result
 }
 
-var _cGEventSourceGetTypeID func() uint
+var _cGEventSourceGetTypeIDSymbol uintptr
 var _cGEventSourceGetTypeIDErr error
 
 // TryCGEventSourceGetTypeID is like [CGEventSourceGetTypeID] but returns an error
 // instead of panicking if CGEventSourceGetTypeID is unavailable at run time.
 func TryCGEventSourceGetTypeID() (uint, error) {
-	if _cGEventSourceGetTypeID == nil {
+	if _cGEventSourceGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGEventSourceGetTypeID", "10.4", _cGEventSourceGetTypeIDErr)
 	}
-	return _cGEventSourceGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGEventSourceGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGEventSourceGetTypeID returns the type identifier for the opaque type [CGEventSourceRef].
 //
 // It panics if CGEventSourceGetTypeID is unavailable at run time;
 // use [TryCGEventSourceGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/typeID
 func CGEventSourceGetTypeID() uint {
@@ -9277,6 +10048,8 @@ func TryCGEventSourceGetUserData(source CGEventSourceRef) (int64, error) {
 // It panics if CGEventSourceGetUserData is unavailable at run time;
 // use [TryCGEventSourceGetUserData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/userData
 func CGEventSourceGetUserData(source CGEventSourceRef) int64 {
 	result, callErr := TryCGEventSourceGetUserData(source)
@@ -9286,22 +10059,25 @@ func CGEventSourceGetUserData(source CGEventSourceRef) int64 {
 	return result
 }
 
-var _cGEventSourceKeyState func(stateID CGEventSourceStateID, key CGKeyCode) bool
+var _cGEventSourceKeyStateSymbol uintptr
 var _cGEventSourceKeyStateErr error
 
 // TryCGEventSourceKeyState is like [CGEventSourceKeyState] but returns an error
 // instead of panicking if CGEventSourceKeyState is unavailable at run time.
 func TryCGEventSourceKeyState(stateID CGEventSourceStateID, key CGKeyCode) (bool, error) {
-	if _cGEventSourceKeyState == nil {
+	if _cGEventSourceKeyStateSymbol == 0 {
 		return false, symbolCallError("CGEventSourceKeyState", "10.4", _cGEventSourceKeyStateErr)
 	}
-	return _cGEventSourceKeyState(stateID, key), nil
+	_r1 := appleffi.Call2(_cGEventSourceKeyStateSymbol, uintptr(stateID), uintptr(key))
+	return byte(_r1) != 0, nil
 }
 
 // CGEventSourceKeyState returns a Boolean value indicating the current keyboard state of a Quartz event source.
 //
 // It panics if CGEventSourceKeyState is unavailable at run time;
 // use [TryCGEventSourceKeyState] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/keyState(_:key:)
 func CGEventSourceKeyState(stateID CGEventSourceStateID, key CGKeyCode) bool {
@@ -9328,6 +10104,8 @@ func TryCGEventSourceSecondsSinceLastEventType(stateID CGEventSourceStateID, eve
 //
 // It panics if CGEventSourceSecondsSinceLastEventType is unavailable at run time;
 // use [TryCGEventSourceSecondsSinceLastEventType] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/secondsSinceLastEventType(_:eventType:)
 func CGEventSourceSecondsSinceLastEventType(stateID CGEventSourceStateID, eventType CGEventType) corefoundation.CFTimeInterval {
@@ -9356,6 +10134,8 @@ func TryCGEventSourceSetKeyboardType(source CGEventSourceRef, keyboardType CGEve
 // It panics if CGEventSourceSetKeyboardType is unavailable at run time;
 // use [TryCGEventSourceSetKeyboardType] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSourceSetKeyboardType
 func CGEventSourceSetKeyboardType(source CGEventSourceRef, keyboardType CGEventSourceKeyboardType) {
 	if callErr := TryCGEventSourceSetKeyboardType(source, keyboardType); callErr != nil {
@@ -9380,6 +10160,8 @@ func TryCGEventSourceSetLocalEventsFilterDuringSuppressionState(source CGEventSo
 //
 // It panics if CGEventSourceSetLocalEventsFilterDuringSuppressionState is unavailable at run time;
 // use [TryCGEventSourceSetLocalEventsFilterDuringSuppressionState] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSource/setLocalEventsFilterDuringSuppressionState(_:state:)
 func CGEventSourceSetLocalEventsFilterDuringSuppressionState(source CGEventSourceRef, filter CGEventFilterMask, state CGEventSuppressionState) {
@@ -9406,6 +10188,8 @@ func TryCGEventSourceSetLocalEventsSuppressionInterval(source CGEventSourceRef, 
 // It panics if CGEventSourceSetLocalEventsSuppressionInterval is unavailable at run time;
 // use [TryCGEventSourceSetLocalEventsSuppressionInterval] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSourceSetLocalEventsSuppressionInterval
 func CGEventSourceSetLocalEventsSuppressionInterval(source CGEventSourceRef, seconds corefoundation.CFTimeInterval) {
 	if callErr := TryCGEventSourceSetLocalEventsSuppressionInterval(source, seconds); callErr != nil {
@@ -9430,6 +10214,8 @@ func TryCGEventSourceSetPixelsPerLine(source CGEventSourceRef, pixelsPerLine flo
 //
 // It panics if CGEventSourceSetPixelsPerLine is unavailable at run time;
 // use [TryCGEventSourceSetPixelsPerLine] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSourceSetPixelsPerLine
 func CGEventSourceSetPixelsPerLine(source CGEventSourceRef, pixelsPerLine float64) {
@@ -9456,6 +10242,8 @@ func TryCGEventSourceSetUserData(source CGEventSourceRef, userData int64) error 
 // It panics if CGEventSourceSetUserData is unavailable at run time;
 // use [TryCGEventSourceSetUserData] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEventSourceSetUserData
 func CGEventSourceSetUserData(source CGEventSourceRef, userData int64) {
 	if callErr := TryCGEventSourceSetUserData(source, userData); callErr != nil {
@@ -9479,6 +10267,8 @@ func TryCGEventTapCreate(tap CGEventTapLocation, place CGEventTapPlacement, opti
 //
 // It panics if CGEventTapCreate is unavailable at run time;
 // use [TryCGEventTapCreate] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/tapCreate(tap:place:options:eventsOfInterest:callback:userInfo:)
 func CGEventTapCreate(tap CGEventTapLocation, place CGEventTapPlacement, options CGEventTapOptions, eventsOfInterest CGEventMask, callback CGEventTapCallBack, userInfo unsafe.Pointer) corefoundation.CFMachPort {
@@ -9506,6 +10296,8 @@ func TryCGEventTapCreateForPSN(processSerialNumber unsafe.Pointer, place CGEvent
 // It panics if CGEventTapCreateForPSN is unavailable at run time;
 // use [TryCGEventTapCreateForPSN] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/tapCreateForPSN(processSerialNumber:place:options:eventsOfInterest:callback:userInfo:)
 func CGEventTapCreateForPSN(processSerialNumber unsafe.Pointer, place CGEventTapPlacement, options CGEventTapOptions, eventsOfInterest CGEventMask, callback CGEventTapCallBack, userInfo unsafe.Pointer) corefoundation.CFMachPort {
 	result, callErr := TryCGEventTapCreateForPSN(processSerialNumber, place, options, eventsOfInterest, callback, userInfo)
@@ -9532,6 +10324,8 @@ func TryCGEventTapCreateForPid(pid int32, place CGEventTapPlacement, options CGE
 // It panics if CGEventTapCreateForPid is unavailable at run time;
 // use [TryCGEventTapCreateForPid] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/tapCreateForPid(pid:place:options:eventsOfInterest:callback:userInfo:)
 func CGEventTapCreateForPid(pid int32, place CGEventTapPlacement, options CGEventTapOptions, eventsOfInterest CGEventMask, callback CGEventTapCallBack, userInfo unsafe.Pointer) corefoundation.CFMachPort {
 	result, callErr := TryCGEventTapCreateForPid(pid, place, options, eventsOfInterest, callback, userInfo)
@@ -9541,16 +10335,16 @@ func CGEventTapCreateForPid(pid int32, place CGEventTapPlacement, options CGEven
 	return result
 }
 
-var _cGEventTapEnable func(tap corefoundation.CFMachPortRef, enable bool)
+var _cGEventTapEnableSymbol uintptr
 var _cGEventTapEnableErr error
 
 // TryCGEventTapEnable is like [CGEventTapEnable] but returns an error
 // instead of panicking if CGEventTapEnable is unavailable at run time.
 func TryCGEventTapEnable(tap corefoundation.CFMachPortRef, enable bool) error {
-	if _cGEventTapEnable == nil {
+	if _cGEventTapEnableSymbol == 0 {
 		return symbolCallError("CGEventTapEnable", "10.4", _cGEventTapEnableErr)
 	}
-	_cGEventTapEnable(tap, enable)
+	appleffi.Call2(_cGEventTapEnableSymbol, uintptr(tap), ffiBoolToUintptr(enable))
 	return nil
 }
 
@@ -9559,6 +10353,8 @@ func TryCGEventTapEnable(tap corefoundation.CFMachPortRef, enable bool) error {
 // It panics if CGEventTapEnable is unavailable at run time;
 // use [TryCGEventTapEnable] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/tapEnable(tap:enable:)
 func CGEventTapEnable(tap corefoundation.CFMachPortRef, enable bool) {
 	if callErr := TryCGEventTapEnable(tap, enable); callErr != nil {
@@ -9566,22 +10362,25 @@ func CGEventTapEnable(tap corefoundation.CFMachPortRef, enable bool) {
 	}
 }
 
-var _cGEventTapIsEnabled func(tap corefoundation.CFMachPortRef) bool
+var _cGEventTapIsEnabledSymbol uintptr
 var _cGEventTapIsEnabledErr error
 
 // TryCGEventTapIsEnabled is like [CGEventTapIsEnabled] but returns an error
 // instead of panicking if CGEventTapIsEnabled is unavailable at run time.
 func TryCGEventTapIsEnabled(tap corefoundation.CFMachPortRef) (bool, error) {
-	if _cGEventTapIsEnabled == nil {
+	if _cGEventTapIsEnabledSymbol == 0 {
 		return false, symbolCallError("CGEventTapIsEnabled", "10.4", _cGEventTapIsEnabledErr)
 	}
-	return _cGEventTapIsEnabled(tap), nil
+	_r1 := appleffi.Call1(_cGEventTapIsEnabledSymbol, uintptr(tap))
+	return byte(_r1) != 0, nil
 }
 
 // CGEventTapIsEnabled returns a Boolean value indicating whether an event tap is enabled.
 //
 // It panics if CGEventTapIsEnabled is unavailable at run time;
 // use [TryCGEventTapIsEnabled] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/tapIsEnabled(tap:)
 func CGEventTapIsEnabled(tap corefoundation.CFMachPortRef) bool {
@@ -9610,6 +10409,8 @@ func TryCGEventTapPostEvent(proxy CGEventTapProxy, event CGEventRef) error {
 // It panics if CGEventTapPostEvent is unavailable at run time;
 // use [TryCGEventTapPostEvent] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGEvent/tapPostEvent(_:)
 func CGEventTapPostEvent(proxy CGEventTapProxy, event CGEventRef) {
 	if callErr := TryCGEventTapPostEvent(proxy, event); callErr != nil {
@@ -9633,6 +10434,8 @@ func TryCGFontCanCreatePostScriptSubset(font CGFontRef, format CGFontPostScriptF
 //
 // It panics if CGFontCanCreatePostScriptSubset is unavailable at run time;
 // use [TryCGFontCanCreatePostScriptSubset] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/canCreatePostScriptSubset(_:)
 func CGFontCanCreatePostScriptSubset(font CGFontRef, format CGFontPostScriptFormat) bool {
@@ -9660,6 +10463,8 @@ func TryCGFontCopyFullName(font CGFontRef) (corefoundation.CFStringRef, error) {
 // It panics if CGFontCopyFullName is unavailable at run time;
 // use [TryCGFontCopyFullName] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/fullName
 func CGFontCopyFullName(font CGFontRef) corefoundation.CFStringRef {
 	result, callErr := TryCGFontCopyFullName(font)
@@ -9685,6 +10490,8 @@ func TryCGFontCopyGlyphNameForGlyph(font CGFontRef, glyph CGGlyph) (corefoundati
 //
 // It panics if CGFontCopyGlyphNameForGlyph is unavailable at run time;
 // use [TryCGFontCopyGlyphNameForGlyph] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/name(for:)
 func CGFontCopyGlyphNameForGlyph(font CGFontRef, glyph CGGlyph) corefoundation.CFStringRef {
@@ -9712,6 +10519,8 @@ func TryCGFontCopyPostScriptName(font CGFontRef) (corefoundation.CFStringRef, er
 // It panics if CGFontCopyPostScriptName is unavailable at run time;
 // use [TryCGFontCopyPostScriptName] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/postScriptName
 func CGFontCopyPostScriptName(font CGFontRef) corefoundation.CFStringRef {
 	result, callErr := TryCGFontCopyPostScriptName(font)
@@ -9737,6 +10546,8 @@ func TryCGFontCopyTableForTag(font CGFontRef, tag uint32) (corefoundation.CFData
 //
 // It panics if CGFontCopyTableForTag is unavailable at run time;
 // use [TryCGFontCopyTableForTag] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/table(for:)
 func CGFontCopyTableForTag(font CGFontRef, tag uint32) corefoundation.CFDataRef {
@@ -9764,6 +10575,8 @@ func TryCGFontCopyTableTags(font CGFontRef) (corefoundation.CFArrayRef, error) {
 // It panics if CGFontCopyTableTags is unavailable at run time;
 // use [TryCGFontCopyTableTags] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/tableTags
 func CGFontCopyTableTags(font CGFontRef) corefoundation.CFArrayRef {
 	result, callErr := TryCGFontCopyTableTags(font)
@@ -9789,6 +10602,8 @@ func TryCGFontCopyVariationAxes(font CGFontRef) (corefoundation.CFArrayRef, erro
 //
 // It panics if CGFontCopyVariationAxes is unavailable at run time;
 // use [TryCGFontCopyVariationAxes] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/variationAxes
 func CGFontCopyVariationAxes(font CGFontRef) corefoundation.CFArrayRef {
@@ -9816,6 +10631,8 @@ func TryCGFontCopyVariations(font CGFontRef) (corefoundation.CFDictionaryRef, er
 // It panics if CGFontCopyVariations is unavailable at run time;
 // use [TryCGFontCopyVariations] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/variations
 func CGFontCopyVariations(font CGFontRef) corefoundation.CFDictionaryRef {
 	result, callErr := TryCGFontCopyVariations(font)
@@ -9842,6 +10659,8 @@ func TryCGFontCreateCopyWithVariations(font CGFontRef, variations corefoundation
 // It panics if CGFontCreateCopyWithVariations is unavailable at run time;
 // use [TryCGFontCreateCopyWithVariations] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/copy(withVariations:)
 func CGFontCreateCopyWithVariations(font CGFontRef, variations corefoundation.CFDictionaryRef) CGFontRef {
 	result, callErr := TryCGFontCreateCopyWithVariations(font, variations)
@@ -9851,12 +10670,12 @@ func CGFontCreateCopyWithVariations(font CGFontRef, variations corefoundation.CF
 	return result
 }
 
-var _cGFontCreatePostScriptEncoding func(font CGFontRef, encoding CGGlyph) corefoundation.CFDataRef
+var _cGFontCreatePostScriptEncoding func(font CGFontRef, encoding *CGGlyph) corefoundation.CFDataRef
 var _cGFontCreatePostScriptEncodingErr error
 
 // TryCGFontCreatePostScriptEncoding is like [CGFontCreatePostScriptEncoding] but returns an error
 // instead of panicking if CGFontCreatePostScriptEncoding is unavailable at run time.
-func TryCGFontCreatePostScriptEncoding(font CGFontRef, encoding CGGlyph) (corefoundation.CFDataRef, error) {
+func TryCGFontCreatePostScriptEncoding(font CGFontRef, encoding *CGGlyph) (corefoundation.CFDataRef, error) {
 	if _cGFontCreatePostScriptEncoding == nil {
 		return *new(corefoundation.CFDataRef), symbolCallError("CGFontCreatePostScriptEncoding", "10.4", _cGFontCreatePostScriptEncodingErr)
 	}
@@ -9868,8 +10687,10 @@ func TryCGFontCreatePostScriptEncoding(font CGFontRef, encoding CGGlyph) (corefo
 // It panics if CGFontCreatePostScriptEncoding is unavailable at run time;
 // use [TryCGFontCreatePostScriptEncoding] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/createPostScriptEncoding(encoding:)
-func CGFontCreatePostScriptEncoding(font CGFontRef, encoding CGGlyph) corefoundation.CFDataRef {
+func CGFontCreatePostScriptEncoding(font CGFontRef, encoding *CGGlyph) corefoundation.CFDataRef {
 	result, callErr := TryCGFontCreatePostScriptEncoding(font, encoding)
 	if callErr != nil {
 		panic(callErr)
@@ -9877,12 +10698,12 @@ func CGFontCreatePostScriptEncoding(font CGFontRef, encoding CGGlyph) corefounda
 	return result
 }
 
-var _cGFontCreatePostScriptSubset func(font CGFontRef, subsetName corefoundation.CFStringRef, format CGFontPostScriptFormat, glyphs *CGGlyph, count uintptr, encoding CGGlyph) corefoundation.CFDataRef
+var _cGFontCreatePostScriptSubset func(font CGFontRef, subsetName corefoundation.CFStringRef, format CGFontPostScriptFormat, glyphs *CGGlyph, count uintptr, encoding *CGGlyph) corefoundation.CFDataRef
 var _cGFontCreatePostScriptSubsetErr error
 
 // TryCGFontCreatePostScriptSubset is like [CGFontCreatePostScriptSubset] but returns an error
 // instead of panicking if CGFontCreatePostScriptSubset is unavailable at run time.
-func TryCGFontCreatePostScriptSubset(font CGFontRef, subsetName corefoundation.CFStringRef, format CGFontPostScriptFormat, glyphs *CGGlyph, count uintptr, encoding CGGlyph) (corefoundation.CFDataRef, error) {
+func TryCGFontCreatePostScriptSubset(font CGFontRef, subsetName corefoundation.CFStringRef, format CGFontPostScriptFormat, glyphs *CGGlyph, count uintptr, encoding *CGGlyph) (corefoundation.CFDataRef, error) {
 	if _cGFontCreatePostScriptSubset == nil {
 		return *new(corefoundation.CFDataRef), symbolCallError("CGFontCreatePostScriptSubset", "10.4", _cGFontCreatePostScriptSubsetErr)
 	}
@@ -9894,8 +10715,10 @@ func TryCGFontCreatePostScriptSubset(font CGFontRef, subsetName corefoundation.C
 // It panics if CGFontCreatePostScriptSubset is unavailable at run time;
 // use [TryCGFontCreatePostScriptSubset] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/createPostScriptSubset(subsetName:format:glyphs:count:encoding:)
-func CGFontCreatePostScriptSubset(font CGFontRef, subsetName corefoundation.CFStringRef, format CGFontPostScriptFormat, glyphs *CGGlyph, count uintptr, encoding CGGlyph) corefoundation.CFDataRef {
+func CGFontCreatePostScriptSubset(font CGFontRef, subsetName corefoundation.CFStringRef, format CGFontPostScriptFormat, glyphs *CGGlyph, count uintptr, encoding *CGGlyph) corefoundation.CFDataRef {
 	result, callErr := TryCGFontCreatePostScriptSubset(font, subsetName, format, glyphs, count, encoding)
 	if callErr != nil {
 		panic(callErr)
@@ -9919,6 +10742,8 @@ func TryCGFontCreateWithDataProvider(provider CGDataProviderRef) (CGFontRef, err
 //
 // It panics if CGFontCreateWithDataProvider is unavailable at run time;
 // use [TryCGFontCreateWithDataProvider] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/init(_:)-9aour
 func CGFontCreateWithDataProvider(provider CGDataProviderRef) CGFontRef {
@@ -9946,6 +10771,8 @@ func TryCGFontCreateWithFontName(name corefoundation.CFStringRef) (CGFontRef, er
 // It panics if CGFontCreateWithFontName is unavailable at run time;
 // use [TryCGFontCreateWithFontName] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/init(_:)-1p4b
 func CGFontCreateWithFontName(name corefoundation.CFStringRef) CGFontRef {
 	result, callErr := TryCGFontCreateWithFontName(name)
@@ -9971,6 +10798,8 @@ func TryCGFontCreateWithPlatformFont(platformFontReference unsafe.Pointer) (CGFo
 //
 // It panics if CGFontCreateWithPlatformFont is unavailable at run time;
 // use [TryCGFontCreateWithPlatformFont] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6. Use Core Text, documented in [Core Text](<https://developer.apple.com/documentation/CoreText>), instead.
 //
@@ -10000,6 +10829,8 @@ func TryCGFontGetAscent(font CGFontRef) (int32, error) {
 // It panics if CGFontGetAscent is unavailable at run time;
 // use [TryCGFontGetAscent] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/ascent
 func CGFontGetAscent(font CGFontRef) int32 {
 	result, callErr := TryCGFontGetAscent(font)
@@ -10025,6 +10856,8 @@ func TryCGFontGetCapHeight(font CGFontRef) (int32, error) {
 //
 // It panics if CGFontGetCapHeight is unavailable at run time;
 // use [TryCGFontGetCapHeight] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/capHeight
 func CGFontGetCapHeight(font CGFontRef) int32 {
@@ -10052,6 +10885,8 @@ func TryCGFontGetDescent(font CGFontRef) (int32, error) {
 // It panics if CGFontGetDescent is unavailable at run time;
 // use [TryCGFontGetDescent] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/descent
 func CGFontGetDescent(font CGFontRef) int32 {
 	result, callErr := TryCGFontGetDescent(font)
@@ -10077,6 +10912,8 @@ func TryCGFontGetFontBBox(font CGFontRef) (corefoundation.CGRect, error) {
 //
 // It panics if CGFontGetFontBBox is unavailable at run time;
 // use [TryCGFontGetFontBBox] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/fontBBox
 func CGFontGetFontBBox(font CGFontRef) corefoundation.CGRect {
@@ -10104,6 +10941,8 @@ func TryCGFontGetGlyphAdvances(font CGFontRef, glyphs *CGGlyph, count uintptr, a
 // It panics if CGFontGetGlyphAdvances is unavailable at run time;
 // use [TryCGFontGetGlyphAdvances] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/getGlyphAdvances(glyphs:count:advances:)
 func CGFontGetGlyphAdvances(font CGFontRef, glyphs *CGGlyph, count uintptr, advances *int32) bool {
 	result, callErr := TryCGFontGetGlyphAdvances(font, glyphs, count, advances)
@@ -10129,6 +10968,8 @@ func TryCGFontGetGlyphBBoxes(font CGFontRef, glyphs *CGGlyph, count uintptr, bbo
 //
 // It panics if CGFontGetGlyphBBoxes is unavailable at run time;
 // use [TryCGFontGetGlyphBBoxes] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/getGlyphBBoxes(glyphs:count:bboxes:)
 func CGFontGetGlyphBBoxes(font CGFontRef, glyphs *CGGlyph, count uintptr, bboxes *corefoundation.CGRect) bool {
@@ -10156,6 +10997,8 @@ func TryCGFontGetGlyphWithGlyphName(font CGFontRef, name corefoundation.CFString
 // It panics if CGFontGetGlyphWithGlyphName is unavailable at run time;
 // use [TryCGFontGetGlyphWithGlyphName] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/getGlyphWithGlyphName(name:)
 func CGFontGetGlyphWithGlyphName(font CGFontRef, name corefoundation.CFStringRef) CGGlyph {
 	result, callErr := TryCGFontGetGlyphWithGlyphName(font, name)
@@ -10181,6 +11024,8 @@ func TryCGFontGetItalicAngle(font CGFontRef) (float64, error) {
 //
 // It panics if CGFontGetItalicAngle is unavailable at run time;
 // use [TryCGFontGetItalicAngle] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/italicAngle
 func CGFontGetItalicAngle(font CGFontRef) float64 {
@@ -10208,6 +11053,8 @@ func TryCGFontGetLeading(font CGFontRef) (int32, error) {
 // It panics if CGFontGetLeading is unavailable at run time;
 // use [TryCGFontGetLeading] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/leading
 func CGFontGetLeading(font CGFontRef) int32 {
 	result, callErr := TryCGFontGetLeading(font)
@@ -10233,6 +11080,8 @@ func TryCGFontGetNumberOfGlyphs(font CGFontRef) (uintptr, error) {
 //
 // It panics if CGFontGetNumberOfGlyphs is unavailable at run time;
 // use [TryCGFontGetNumberOfGlyphs] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/numberOfGlyphs
 func CGFontGetNumberOfGlyphs(font CGFontRef) uintptr {
@@ -10260,6 +11109,8 @@ func TryCGFontGetStemV(font CGFontRef) (float64, error) {
 // It panics if CGFontGetStemV is unavailable at run time;
 // use [TryCGFontGetStemV] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/stemV
 func CGFontGetStemV(font CGFontRef) float64 {
 	result, callErr := TryCGFontGetStemV(font)
@@ -10269,22 +11120,25 @@ func CGFontGetStemV(font CGFontRef) float64 {
 	return result
 }
 
-var _cGFontGetTypeID func() uint
+var _cGFontGetTypeIDSymbol uintptr
 var _cGFontGetTypeIDErr error
 
 // TryCGFontGetTypeID is like [CGFontGetTypeID] but returns an error
 // instead of panicking if CGFontGetTypeID is unavailable at run time.
 func TryCGFontGetTypeID() (uint, error) {
-	if _cGFontGetTypeID == nil {
+	if _cGFontGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGFontGetTypeID", "10.2", _cGFontGetTypeIDErr)
 	}
-	return _cGFontGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGFontGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGFontGetTypeID returns the Core Foundation type identifier for Core Graphics fonts.
 //
 // It panics if CGFontGetTypeID is unavailable at run time;
 // use [TryCGFontGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/typeID
 func CGFontGetTypeID() uint {
@@ -10312,6 +11166,8 @@ func TryCGFontGetUnitsPerEm(font CGFontRef) (int32, error) {
 // It panics if CGFontGetUnitsPerEm is unavailable at run time;
 // use [TryCGFontGetUnitsPerEm] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/unitsPerEm
 func CGFontGetUnitsPerEm(font CGFontRef) int32 {
 	result, callErr := TryCGFontGetUnitsPerEm(font)
@@ -10337,6 +11193,8 @@ func TryCGFontGetXHeight(font CGFontRef) (int32, error) {
 //
 // It panics if CGFontGetXHeight is unavailable at run time;
 // use [TryCGFontGetXHeight] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFont/xHeight
 func CGFontGetXHeight(font CGFontRef) int32 {
@@ -10365,6 +11223,8 @@ func TryCGFontRelease(font CGFontRef) error {
 // It panics if CGFontRelease is unavailable at run time;
 // use [TryCGFontRelease] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFontRelease
 func CGFontRelease(font CGFontRef) {
 	if callErr := TryCGFontRelease(font); callErr != nil {
@@ -10388,6 +11248,8 @@ func TryCGFontRetain(font CGFontRef) (CGFontRef, error) {
 //
 // It panics if CGFontRetain is unavailable at run time;
 // use [TryCGFontRetain] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFontRetain
 func CGFontRetain(font CGFontRef) CGFontRef {
@@ -10415,6 +11277,8 @@ func TryCGFunctionCreate(info unsafe.Pointer, domainDimension uintptr, domain *f
 // It panics if CGFunctionCreate is unavailable at run time;
 // use [TryCGFunctionCreate] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFunction/init(info:domainDimension:domain:rangeDimension:range:callbacks:)
 func CGFunctionCreate(info unsafe.Pointer, domainDimension uintptr, domain *float64, rangeDimension uintptr, range_ *float64, callbacks *CGFunctionCallbacks) CGFunctionRef {
 	result, callErr := TryCGFunctionCreate(info, domainDimension, domain, rangeDimension, range_, callbacks)
@@ -10424,22 +11288,25 @@ func CGFunctionCreate(info unsafe.Pointer, domainDimension uintptr, domain *floa
 	return result
 }
 
-var _cGFunctionGetTypeID func() uint
+var _cGFunctionGetTypeIDSymbol uintptr
 var _cGFunctionGetTypeIDErr error
 
 // TryCGFunctionGetTypeID is like [CGFunctionGetTypeID] but returns an error
 // instead of panicking if CGFunctionGetTypeID is unavailable at run time.
 func TryCGFunctionGetTypeID() (uint, error) {
-	if _cGFunctionGetTypeID == nil {
+	if _cGFunctionGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGFunctionGetTypeID", "10.2", _cGFunctionGetTypeIDErr)
 	}
-	return _cGFunctionGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGFunctionGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGFunctionGetTypeID returns the type identifier for Core Graphics function objects.
 //
 // It panics if CGFunctionGetTypeID is unavailable at run time;
 // use [TryCGFunctionGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFunction/typeID
 func CGFunctionGetTypeID() uint {
@@ -10468,6 +11335,8 @@ func TryCGFunctionRelease(function CGFunctionRef) error {
 // It panics if CGFunctionRelease is unavailable at run time;
 // use [TryCGFunctionRelease] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFunctionRelease
 func CGFunctionRelease(function CGFunctionRef) {
 	if callErr := TryCGFunctionRelease(function); callErr != nil {
@@ -10492,6 +11361,8 @@ func TryCGFunctionRetain(function CGFunctionRef) (CGFunctionRef, error) {
 // It panics if CGFunctionRetain is unavailable at run time;
 // use [TryCGFunctionRetain] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGFunctionRetain
 func CGFunctionRetain(function CGFunctionRef) CGFunctionRef {
 	result, callErr := TryCGFunctionRetain(function)
@@ -10501,22 +11372,25 @@ func CGFunctionRetain(function CGFunctionRef) CGFunctionRef {
 	return result
 }
 
-var _cGGetActiveDisplayList func(maxDisplays uint32, activeDisplays *CGDirectDisplayID, displayCount *uint32) CGError
+var _cGGetActiveDisplayListSymbol uintptr
 var _cGGetActiveDisplayListErr error
 
 // TryCGGetActiveDisplayList is like [CGGetActiveDisplayList] but returns an error
 // instead of panicking if CGGetActiveDisplayList is unavailable at run time.
 func TryCGGetActiveDisplayList(maxDisplays uint32, activeDisplays *CGDirectDisplayID, displayCount *uint32) (CGError, error) {
-	if _cGGetActiveDisplayList == nil {
+	if _cGGetActiveDisplayListSymbol == 0 {
 		return *new(CGError), symbolCallError("CGGetActiveDisplayList", "10.0", _cGGetActiveDisplayListErr)
 	}
-	return _cGGetActiveDisplayList(maxDisplays, activeDisplays, displayCount), nil
+	_r1 := appleffi.Call3(_cGGetActiveDisplayListSymbol, uintptr(maxDisplays), uintptr(unsafe.Pointer(activeDisplays)), uintptr(unsafe.Pointer(displayCount)))
+	return CGError(_r1), nil
 }
 
 // CGGetActiveDisplayList provides a list of displays that are active for drawing.
 //
 // It panics if CGGetActiveDisplayList is unavailable at run time;
 // use [TryCGGetActiveDisplayList] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGetActiveDisplayList(_:_:_:)
 func CGGetActiveDisplayList(maxDisplays uint32, activeDisplays *CGDirectDisplayID, displayCount *uint32) CGError {
@@ -10527,22 +11401,65 @@ func CGGetActiveDisplayList(maxDisplays uint32, activeDisplays *CGDirectDisplayI
 	return result
 }
 
-var _cGGetDisplayTransferByFormula func(display CGDirectDisplayID, redMin *CGGammaValue, redMax *CGGammaValue, redGamma *CGGammaValue, greenMin *CGGammaValue, greenMax *CGGammaValue, greenGamma *CGGammaValue, blueMin *CGGammaValue, blueMax *CGGammaValue, blueGamma *CGGammaValue) CGError
+var _cGGetDisplayTransferByFormulaSymbol uintptr
 var _cGGetDisplayTransferByFormulaErr error
 
 // TryCGGetDisplayTransferByFormula is like [CGGetDisplayTransferByFormula] but returns an error
 // instead of panicking if CGGetDisplayTransferByFormula is unavailable at run time.
 func TryCGGetDisplayTransferByFormula(display CGDirectDisplayID, redMin *CGGammaValue, redMax *CGGammaValue, redGamma *CGGammaValue, greenMin *CGGammaValue, greenMax *CGGammaValue, greenGamma *CGGammaValue, blueMin *CGGammaValue, blueMax *CGGammaValue, blueGamma *CGGammaValue) (CGError, error) {
-	if _cGGetDisplayTransferByFormula == nil {
+	if _cGGetDisplayTransferByFormulaSymbol == 0 {
 		return *new(CGError), symbolCallError("CGGetDisplayTransferByFormula", "10.0", _cGGetDisplayTransferByFormulaErr)
 	}
-	return _cGGetDisplayTransferByFormula(display, redMin, redMax, redGamma, greenMin, greenMax, greenGamma, blueMin, blueMax, blueGamma), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if redMin != nil {
+		_pinner.Pin(redMin)
+	}
+	if redMax != nil {
+		_pinner.Pin(redMax)
+	}
+	if redGamma != nil {
+		_pinner.Pin(redGamma)
+	}
+	if greenMin != nil {
+		_pinner.Pin(greenMin)
+	}
+	if greenMax != nil {
+		_pinner.Pin(greenMax)
+	}
+	if greenGamma != nil {
+		_pinner.Pin(greenGamma)
+	}
+	if blueMin != nil {
+		_pinner.Pin(blueMin)
+	}
+	if blueMax != nil {
+		_pinner.Pin(blueMax)
+	}
+	if blueGamma != nil {
+		_pinner.Pin(blueGamma)
+	}
+	_args[0] = uintptr(display)
+	_args[1] = uintptr(unsafe.Pointer(redMin))
+	_args[2] = uintptr(unsafe.Pointer(redMax))
+	_args[3] = uintptr(unsafe.Pointer(redGamma))
+	_args[4] = uintptr(unsafe.Pointer(greenMin))
+	_args[5] = uintptr(unsafe.Pointer(greenMax))
+	_args[6] = uintptr(unsafe.Pointer(greenGamma))
+	_args[7] = uintptr(unsafe.Pointer(blueMin))
+	_args[8] = uintptr(unsafe.Pointer(blueMax))
+	_args[9] = uintptr(unsafe.Pointer(blueGamma))
+	_r1, _, _ := appleffi.Call(_cGGetDisplayTransferByFormulaSymbol, 10, &_args, 0)
+	return CGError(_r1), nil
 }
 
 // CGGetDisplayTransferByFormula gets the coefficients of the gamma transfer formula for a display.
 //
 // It panics if CGGetDisplayTransferByFormula is unavailable at run time;
 // use [TryCGGetDisplayTransferByFormula] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGetDisplayTransferByFormula(_:_:_:_:_:_:_:_:_:_:)
 func CGGetDisplayTransferByFormula(display CGDirectDisplayID, redMin *CGGammaValue, redMax *CGGammaValue, redGamma *CGGammaValue, greenMin *CGGammaValue, greenMax *CGGammaValue, greenGamma *CGGammaValue, blueMin *CGGammaValue, blueMax *CGGammaValue, blueGamma *CGGammaValue) CGError {
@@ -10553,22 +11470,25 @@ func CGGetDisplayTransferByFormula(display CGDirectDisplayID, redMin *CGGammaVal
 	return result
 }
 
-var _cGGetDisplayTransferByTable func(display CGDirectDisplayID, capacity uint32, redTable *CGGammaValue, greenTable *CGGammaValue, blueTable *CGGammaValue, sampleCount *uint32) CGError
+var _cGGetDisplayTransferByTableSymbol uintptr
 var _cGGetDisplayTransferByTableErr error
 
 // TryCGGetDisplayTransferByTable is like [CGGetDisplayTransferByTable] but returns an error
 // instead of panicking if CGGetDisplayTransferByTable is unavailable at run time.
 func TryCGGetDisplayTransferByTable(display CGDirectDisplayID, capacity uint32, redTable *CGGammaValue, greenTable *CGGammaValue, blueTable *CGGammaValue, sampleCount *uint32) (CGError, error) {
-	if _cGGetDisplayTransferByTable == nil {
+	if _cGGetDisplayTransferByTableSymbol == 0 {
 		return *new(CGError), symbolCallError("CGGetDisplayTransferByTable", "10.0", _cGGetDisplayTransferByTableErr)
 	}
-	return _cGGetDisplayTransferByTable(display, capacity, redTable, greenTable, blueTable, sampleCount), nil
+	_r1 := appleffi.Call6(_cGGetDisplayTransferByTableSymbol, uintptr(display), uintptr(capacity), uintptr(unsafe.Pointer(redTable)), uintptr(unsafe.Pointer(greenTable)), uintptr(unsafe.Pointer(blueTable)), uintptr(unsafe.Pointer(sampleCount)))
+	return CGError(_r1), nil
 }
 
 // CGGetDisplayTransferByTable gets the values in the RGB gamma tables for a display.
 //
 // It panics if CGGetDisplayTransferByTable is unavailable at run time;
 // use [TryCGGetDisplayTransferByTable] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGetDisplayTransferByTable(_:_:_:_:_:_:)
 func CGGetDisplayTransferByTable(display CGDirectDisplayID, capacity uint32, redTable *CGGammaValue, greenTable *CGGammaValue, blueTable *CGGammaValue, sampleCount *uint32) CGError {
@@ -10579,22 +11499,25 @@ func CGGetDisplayTransferByTable(display CGDirectDisplayID, capacity uint32, red
 	return result
 }
 
-var _cGGetDisplaysWithOpenGLDisplayMask func(mask CGOpenGLDisplayMask, maxDisplays uint32, displays *CGDirectDisplayID, matchingDisplayCount *uint32) CGError
+var _cGGetDisplaysWithOpenGLDisplayMaskSymbol uintptr
 var _cGGetDisplaysWithOpenGLDisplayMaskErr error
 
 // TryCGGetDisplaysWithOpenGLDisplayMask is like [CGGetDisplaysWithOpenGLDisplayMask] but returns an error
 // instead of panicking if CGGetDisplaysWithOpenGLDisplayMask is unavailable at run time.
 func TryCGGetDisplaysWithOpenGLDisplayMask(mask CGOpenGLDisplayMask, maxDisplays uint32, displays *CGDirectDisplayID, matchingDisplayCount *uint32) (CGError, error) {
-	if _cGGetDisplaysWithOpenGLDisplayMask == nil {
+	if _cGGetDisplaysWithOpenGLDisplayMaskSymbol == 0 {
 		return *new(CGError), symbolCallError("CGGetDisplaysWithOpenGLDisplayMask", "10.0", _cGGetDisplaysWithOpenGLDisplayMaskErr)
 	}
-	return _cGGetDisplaysWithOpenGLDisplayMask(mask, maxDisplays, displays, matchingDisplayCount), nil
+	_r1 := appleffi.Call4(_cGGetDisplaysWithOpenGLDisplayMaskSymbol, uintptr(mask), uintptr(maxDisplays), uintptr(unsafe.Pointer(displays)), uintptr(unsafe.Pointer(matchingDisplayCount)))
+	return CGError(_r1), nil
 }
 
 // CGGetDisplaysWithOpenGLDisplayMask provides a list of displays that corresponds to the bits set in an OpenGL display mask.
 //
 // It panics if CGGetDisplaysWithOpenGLDisplayMask is unavailable at run time;
 // use [TryCGGetDisplaysWithOpenGLDisplayMask] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGetDisplaysWithOpenGLDisplayMask(_:_:_:_:)
 func CGGetDisplaysWithOpenGLDisplayMask(mask CGOpenGLDisplayMask, maxDisplays uint32, displays *CGDirectDisplayID, matchingDisplayCount *uint32) CGError {
@@ -10622,6 +11545,8 @@ func TryCGGetDisplaysWithPoint(point corefoundation.CGPoint, maxDisplays uint32,
 // It panics if CGGetDisplaysWithPoint is unavailable at run time;
 // use [TryCGGetDisplaysWithPoint] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGetDisplaysWithPoint(_:_:_:_:)
 func CGGetDisplaysWithPoint(point corefoundation.CGPoint, maxDisplays uint32, displays *CGDirectDisplayID, matchingDisplayCount *uint32) CGError {
 	result, callErr := TryCGGetDisplaysWithPoint(point, maxDisplays, displays, matchingDisplayCount)
@@ -10648,6 +11573,8 @@ func TryCGGetDisplaysWithRect(rect corefoundation.CGRect, maxDisplays uint32, di
 // It panics if CGGetDisplaysWithRect is unavailable at run time;
 // use [TryCGGetDisplaysWithRect] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGetDisplaysWithRect(_:_:_:_:)
 func CGGetDisplaysWithRect(rect corefoundation.CGRect, maxDisplays uint32, displays *CGDirectDisplayID, matchingDisplayCount *uint32) CGError {
 	result, callErr := TryCGGetDisplaysWithRect(rect, maxDisplays, displays, matchingDisplayCount)
@@ -10657,22 +11584,25 @@ func CGGetDisplaysWithRect(rect corefoundation.CGRect, maxDisplays uint32, displ
 	return result
 }
 
-var _cGGetEventTapList func(maxNumberOfTaps uint32, tapList *CGEventTapInformation, eventTapCount *uint32) CGError
+var _cGGetEventTapListSymbol uintptr
 var _cGGetEventTapListErr error
 
 // TryCGGetEventTapList is like [CGGetEventTapList] but returns an error
 // instead of panicking if CGGetEventTapList is unavailable at run time.
 func TryCGGetEventTapList(maxNumberOfTaps uint32, tapList *CGEventTapInformation, eventTapCount *uint32) (CGError, error) {
-	if _cGGetEventTapList == nil {
+	if _cGGetEventTapListSymbol == 0 {
 		return *new(CGError), symbolCallError("CGGetEventTapList", "10.4", _cGGetEventTapListErr)
 	}
-	return _cGGetEventTapList(maxNumberOfTaps, tapList, eventTapCount), nil
+	_r1 := appleffi.Call3(_cGGetEventTapListSymbol, uintptr(maxNumberOfTaps), uintptr(unsafe.Pointer(tapList)), uintptr(unsafe.Pointer(eventTapCount)))
+	return CGError(_r1), nil
 }
 
 // CGGetEventTapList gets a list of currently installed event taps.
 //
 // It panics if CGGetEventTapList is unavailable at run time;
 // use [TryCGGetEventTapList] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGetEventTapList(_:_:_:)
 func CGGetEventTapList(maxNumberOfTaps uint32, tapList *CGEventTapInformation, eventTapCount *uint32) CGError {
@@ -10683,16 +11613,16 @@ func CGGetEventTapList(maxNumberOfTaps uint32, tapList *CGEventTapInformation, e
 	return result
 }
 
-var _cGGetLastMouseDelta func(deltaX *int32, deltaY *int32)
+var _cGGetLastMouseDeltaSymbol uintptr
 var _cGGetLastMouseDeltaErr error
 
 // TryCGGetLastMouseDelta is like [CGGetLastMouseDelta] but returns an error
 // instead of panicking if CGGetLastMouseDelta is unavailable at run time.
 func TryCGGetLastMouseDelta(deltaX *int32, deltaY *int32) error {
-	if _cGGetLastMouseDelta == nil {
+	if _cGGetLastMouseDeltaSymbol == 0 {
 		return symbolCallError("CGGetLastMouseDelta", "10.0", _cGGetLastMouseDeltaErr)
 	}
-	_cGGetLastMouseDelta(deltaX, deltaY)
+	appleffi.Call2(_cGGetLastMouseDeltaSymbol, uintptr(unsafe.Pointer(deltaX)), uintptr(unsafe.Pointer(deltaY)))
 	return nil
 }
 
@@ -10701,6 +11631,8 @@ func TryCGGetLastMouseDelta(deltaX *int32, deltaY *int32) error {
 // It panics if CGGetLastMouseDelta is unavailable at run time;
 // use [TryCGGetLastMouseDelta] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGetLastMouseDelta
 func CGGetLastMouseDelta(deltaX *int32, deltaY *int32) {
 	if callErr := TryCGGetLastMouseDelta(deltaX, deltaY); callErr != nil {
@@ -10708,22 +11640,25 @@ func CGGetLastMouseDelta(deltaX *int32, deltaY *int32) {
 	}
 }
 
-var _cGGetOnlineDisplayList func(maxDisplays uint32, onlineDisplays *CGDirectDisplayID, displayCount *uint32) CGError
+var _cGGetOnlineDisplayListSymbol uintptr
 var _cGGetOnlineDisplayListErr error
 
 // TryCGGetOnlineDisplayList is like [CGGetOnlineDisplayList] but returns an error
 // instead of panicking if CGGetOnlineDisplayList is unavailable at run time.
 func TryCGGetOnlineDisplayList(maxDisplays uint32, onlineDisplays *CGDirectDisplayID, displayCount *uint32) (CGError, error) {
-	if _cGGetOnlineDisplayList == nil {
+	if _cGGetOnlineDisplayListSymbol == 0 {
 		return *new(CGError), symbolCallError("CGGetOnlineDisplayList", "10.2", _cGGetOnlineDisplayListErr)
 	}
-	return _cGGetOnlineDisplayList(maxDisplays, onlineDisplays, displayCount), nil
+	_r1 := appleffi.Call3(_cGGetOnlineDisplayListSymbol, uintptr(maxDisplays), uintptr(unsafe.Pointer(onlineDisplays)), uintptr(unsafe.Pointer(displayCount)))
+	return CGError(_r1), nil
 }
 
 // CGGetOnlineDisplayList provides a list of displays that are online (active, mirrored, or sleeping).
 //
 // It panics if CGGetOnlineDisplayList is unavailable at run time;
 // use [TryCGGetOnlineDisplayList] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGetOnlineDisplayList(_:_:_:)
 func CGGetOnlineDisplayList(maxDisplays uint32, onlineDisplays *CGDirectDisplayID, displayCount *uint32) CGError {
@@ -10751,6 +11686,8 @@ func TryCGGradientCreateWithColorComponents(space CGColorSpaceRef, components *f
 // It panics if CGGradientCreateWithColorComponents is unavailable at run time;
 // use [TryCGGradientCreateWithColorComponents] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGradient/init(colorSpace:colorComponents:locations:count:)
 func CGGradientCreateWithColorComponents(space CGColorSpaceRef, components *float64, locations *float64, count uintptr) CGGradientRef {
 	result, callErr := TryCGGradientCreateWithColorComponents(space, components, locations, count)
@@ -10776,6 +11713,8 @@ func TryCGGradientCreateWithColors(space CGColorSpaceRef, colors corefoundation.
 //
 // It panics if CGGradientCreateWithColors is unavailable at run time;
 // use [TryCGGradientCreateWithColors] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGradient/init(colorsSpace:colors:locations:)
 func CGGradientCreateWithColors(space CGColorSpaceRef, colors corefoundation.CFArrayRef, locations *float64) CGGradientRef {
@@ -10803,6 +11742,8 @@ func TryCGGradientCreateWithContentHeadroom(headroom float32, space CGColorSpace
 // It panics if CGGradientCreateWithContentHeadroom is unavailable at run time;
 // use [TryCGGradientCreateWithContentHeadroom] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGradient/init(headroom:colorSpace:colorComponents:locations:count:)
 func CGGradientCreateWithContentHeadroom(headroom float32, space CGColorSpaceRef, components *float64, locations *float64, count uintptr) CGGradientRef {
 	result, callErr := TryCGGradientCreateWithContentHeadroom(headroom, space, components, locations, count)
@@ -10829,6 +11770,8 @@ func TryCGGradientGetContentHeadroom(gradient CGGradientRef) (float32, error) {
 // It panics if CGGradientGetContentHeadroom is unavailable at run time;
 // use [TryCGGradientGetContentHeadroom] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGradient/contentHeadroom
 func CGGradientGetContentHeadroom(gradient CGGradientRef) float32 {
 	result, callErr := TryCGGradientGetContentHeadroom(gradient)
@@ -10838,22 +11781,25 @@ func CGGradientGetContentHeadroom(gradient CGGradientRef) float32 {
 	return result
 }
 
-var _cGGradientGetTypeID func() uint
+var _cGGradientGetTypeIDSymbol uintptr
 var _cGGradientGetTypeIDErr error
 
 // TryCGGradientGetTypeID is like [CGGradientGetTypeID] but returns an error
 // instead of panicking if CGGradientGetTypeID is unavailable at run time.
 func TryCGGradientGetTypeID() (uint, error) {
-	if _cGGradientGetTypeID == nil {
+	if _cGGradientGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGGradientGetTypeID", "10.5", _cGGradientGetTypeIDErr)
 	}
-	return _cGGradientGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGGradientGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGGradientGetTypeID returns the Core Foundation type identifier for CGGradient objects.
 //
 // It panics if CGGradientGetTypeID is unavailable at run time;
 // use [TryCGGradientGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGradient/typeID
 func CGGradientGetTypeID() uint {
@@ -10882,6 +11828,8 @@ func TryCGGradientRelease(gradient CGGradientRef) error {
 // It panics if CGGradientRelease is unavailable at run time;
 // use [TryCGGradientRelease] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGradientRelease
 func CGGradientRelease(gradient CGGradientRef) {
 	if callErr := TryCGGradientRelease(gradient); callErr != nil {
@@ -10905,6 +11853,8 @@ func TryCGGradientRetain(gradient CGGradientRef) (CGGradientRef, error) {
 //
 // It panics if CGGradientRetain is unavailable at run time;
 // use [TryCGGradientRetain] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGGradientRetain
 func CGGradientRetain(gradient CGGradientRef) CGGradientRef {
@@ -10932,6 +11882,8 @@ func TryCGImageCalculateContentAverageLightLevel(image CGImageRef) (float32, err
 // It panics if CGImageCalculateContentAverageLightLevel is unavailable at run time;
 // use [TryCGImageCalculateContentAverageLightLevel] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/calculatedContentAverageLightLevel
 func CGImageCalculateContentAverageLightLevel(image CGImageRef) float32 {
 	result, callErr := TryCGImageCalculateContentAverageLightLevel(image)
@@ -10957,6 +11909,8 @@ func TryCGImageCalculateContentHeadroom(image CGImageRef) (float32, error) {
 //
 // It panics if CGImageCalculateContentHeadroom is unavailable at run time;
 // use [TryCGImageCalculateContentHeadroom] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/calculatedContentHeadroom
 func CGImageCalculateContentHeadroom(image CGImageRef) float32 {
@@ -10984,6 +11938,8 @@ func TryCGImageContainsImageSpecificToneMappingMetadata(image CGImageRef) (bool,
 // It panics if CGImageContainsImageSpecificToneMappingMetadata is unavailable at run time;
 // use [TryCGImageContainsImageSpecificToneMappingMetadata] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/containsImageSpecificToneMappingMetadata
 func CGImageContainsImageSpecificToneMappingMetadata(image CGImageRef) bool {
 	result, callErr := TryCGImageContainsImageSpecificToneMappingMetadata(image)
@@ -11009,6 +11965,8 @@ func TryCGImageCreate(width uintptr, height uintptr, bitsPerComponent uintptr, b
 //
 // It panics if CGImageCreate is unavailable at run time;
 // use [TryCGImageCreate] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/init(width:height:bitsPerComponent:bitsPerPixel:bytesPerRow:space:bitmapInfo:provider:decode:shouldInterpolate:intent:)
 func CGImageCreate(width uintptr, height uintptr, bitsPerComponent uintptr, bitsPerPixel uintptr, bytesPerRow uintptr, space CGColorSpaceRef, bitmapInfo CGBitmapInfo, provider CGDataProviderRef, decode *float64, shouldInterpolate bool, intent CGColorRenderingIntent) CGImageRef {
@@ -11036,6 +11994,8 @@ func TryCGImageCreateCopy(image CGImageRef) (CGImageRef, error) {
 // It panics if CGImageCreateCopy is unavailable at run time;
 // use [TryCGImageCreateCopy] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/copy()
 func CGImageCreateCopy(image CGImageRef) CGImageRef {
 	result, callErr := TryCGImageCreateCopy(image)
@@ -11061,6 +12021,8 @@ func TryCGImageCreateCopyWithCalculatedHDRStats(image CGImageRef) (CGImageRef, e
 //
 // It panics if CGImageCreateCopyWithCalculatedHDRStats is unavailable at run time;
 // use [TryCGImageCreateCopyWithCalculatedHDRStats] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/copyWithCalculatedHDRStats()
 func CGImageCreateCopyWithCalculatedHDRStats(image CGImageRef) CGImageRef {
@@ -11088,6 +12050,8 @@ func TryCGImageCreateCopyWithColorSpace(image CGImageRef, space CGColorSpaceRef)
 // It panics if CGImageCreateCopyWithColorSpace is unavailable at run time;
 // use [TryCGImageCreateCopyWithColorSpace] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/copy(colorSpace:)
 func CGImageCreateCopyWithColorSpace(image CGImageRef, space CGColorSpaceRef) CGImageRef {
 	result, callErr := TryCGImageCreateCopyWithColorSpace(image, space)
@@ -11113,6 +12077,8 @@ func TryCGImageCreateCopyWithContentAverageLightLevel(image CGImageRef, avll flo
 //
 // It panics if CGImageCreateCopyWithContentAverageLightLevel is unavailable at run time;
 // use [TryCGImageCreateCopyWithContentAverageLightLevel] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/copy(contentAverageLightLevel:)
 func CGImageCreateCopyWithContentAverageLightLevel(image CGImageRef, avll float32) CGImageRef {
@@ -11140,6 +12106,8 @@ func TryCGImageCreateCopyWithContentHeadroom(headroom float32, image CGImageRef)
 // It panics if CGImageCreateCopyWithContentHeadroom is unavailable at run time;
 // use [TryCGImageCreateCopyWithContentHeadroom] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImageCreateCopyWithContentHeadroom(_:_:)
 func CGImageCreateCopyWithContentHeadroom(headroom float32, image CGImageRef) CGImageRef {
 	result, callErr := TryCGImageCreateCopyWithContentHeadroom(headroom, image)
@@ -11165,6 +12133,8 @@ func TryCGImageCreateWithContentHeadroom(headroom float32, width uintptr, height
 //
 // It panics if CGImageCreateWithContentHeadroom is unavailable at run time;
 // use [TryCGImageCreateWithContentHeadroom] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/init(headroom:width:height:bitsPerComponent:bitsPerPixel:bytesPerRow:space:bitmapInfo:provider:decode:shouldInterpolate:intent:)
 func CGImageCreateWithContentHeadroom(headroom float32, width uintptr, height uintptr, bitsPerComponent uintptr, bitsPerPixel uintptr, bytesPerRow uintptr, space CGColorSpaceRef, bitmapInfo CGBitmapInfo, provider CGDataProviderRef, decode *float64, shouldInterpolate bool, intent CGColorRenderingIntent) CGImageRef {
@@ -11192,6 +12162,8 @@ func TryCGImageCreateWithImageInRect(image CGImageRef, rect corefoundation.CGRec
 // It panics if CGImageCreateWithImageInRect is unavailable at run time;
 // use [TryCGImageCreateWithImageInRect] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/cropping(to:)
 func CGImageCreateWithImageInRect(image CGImageRef, rect corefoundation.CGRect) CGImageRef {
 	result, callErr := TryCGImageCreateWithImageInRect(image, rect)
@@ -11217,6 +12189,8 @@ func TryCGImageCreateWithJPEGDataProvider(source CGDataProviderRef, decode *floa
 //
 // It panics if CGImageCreateWithJPEGDataProvider is unavailable at run time;
 // use [TryCGImageCreateWithJPEGDataProvider] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/init(jpegDataProviderSource:decode:shouldInterpolate:intent:)
 func CGImageCreateWithJPEGDataProvider(source CGDataProviderRef, decode *float64, shouldInterpolate bool, intent CGColorRenderingIntent) CGImageRef {
@@ -11244,6 +12218,8 @@ func TryCGImageCreateWithMask(image CGImageRef, mask CGImageRef) (CGImageRef, er
 // It panics if CGImageCreateWithMask is unavailable at run time;
 // use [TryCGImageCreateWithMask] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/masking(_:)
 func CGImageCreateWithMask(image CGImageRef, mask CGImageRef) CGImageRef {
 	result, callErr := TryCGImageCreateWithMask(image, mask)
@@ -11269,6 +12245,8 @@ func TryCGImageCreateWithMaskingColors(image CGImageRef, components *float64) (C
 //
 // It panics if CGImageCreateWithMaskingColors is unavailable at run time;
 // use [TryCGImageCreateWithMaskingColors] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImageCreateWithMaskingColors
 func CGImageCreateWithMaskingColors(image CGImageRef, components *float64) CGImageRef {
@@ -11296,6 +12274,8 @@ func TryCGImageCreateWithPNGDataProvider(source CGDataProviderRef, decode *float
 // It panics if CGImageCreateWithPNGDataProvider is unavailable at run time;
 // use [TryCGImageCreateWithPNGDataProvider] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/init(pngDataProviderSource:decode:shouldInterpolate:intent:)
 func CGImageCreateWithPNGDataProvider(source CGDataProviderRef, decode *float64, shouldInterpolate bool, intent CGColorRenderingIntent) CGImageRef {
 	result, callErr := TryCGImageCreateWithPNGDataProvider(source, decode, shouldInterpolate, intent)
@@ -11321,6 +12301,8 @@ func TryCGImageGetAlphaInfo(image CGImageRef) (CGImageAlphaInfo, error) {
 //
 // It panics if CGImageGetAlphaInfo is unavailable at run time;
 // use [TryCGImageGetAlphaInfo] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/alphaInfo
 func CGImageGetAlphaInfo(image CGImageRef) CGImageAlphaInfo {
@@ -11348,6 +12330,8 @@ func TryCGImageGetBitmapInfo(image CGImageRef) (CGBitmapInfo, error) {
 // It panics if CGImageGetBitmapInfo is unavailable at run time;
 // use [TryCGImageGetBitmapInfo] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/bitmapInfo
 func CGImageGetBitmapInfo(image CGImageRef) CGBitmapInfo {
 	result, callErr := TryCGImageGetBitmapInfo(image)
@@ -11373,6 +12357,8 @@ func TryCGImageGetBitsPerComponent(image CGImageRef) (uintptr, error) {
 //
 // It panics if CGImageGetBitsPerComponent is unavailable at run time;
 // use [TryCGImageGetBitsPerComponent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/bitsPerComponent
 func CGImageGetBitsPerComponent(image CGImageRef) uintptr {
@@ -11400,6 +12386,8 @@ func TryCGImageGetBitsPerPixel(image CGImageRef) (uintptr, error) {
 // It panics if CGImageGetBitsPerPixel is unavailable at run time;
 // use [TryCGImageGetBitsPerPixel] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/bitsPerPixel
 func CGImageGetBitsPerPixel(image CGImageRef) uintptr {
 	result, callErr := TryCGImageGetBitsPerPixel(image)
@@ -11425,6 +12413,8 @@ func TryCGImageGetByteOrderInfo(image CGImageRef) (CGImageByteOrderInfo, error) 
 //
 // It panics if CGImageGetByteOrderInfo is unavailable at run time;
 // use [TryCGImageGetByteOrderInfo] to get an error instead.
+//
+// Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/byteOrderInfo
 func CGImageGetByteOrderInfo(image CGImageRef) CGImageByteOrderInfo {
@@ -11452,6 +12442,8 @@ func TryCGImageGetBytesPerRow(image CGImageRef) (uintptr, error) {
 // It panics if CGImageGetBytesPerRow is unavailable at run time;
 // use [TryCGImageGetBytesPerRow] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/bytesPerRow
 func CGImageGetBytesPerRow(image CGImageRef) uintptr {
 	result, callErr := TryCGImageGetBytesPerRow(image)
@@ -11477,6 +12469,8 @@ func TryCGImageGetColorSpace(image CGImageRef) (CGColorSpaceRef, error) {
 //
 // It panics if CGImageGetColorSpace is unavailable at run time;
 // use [TryCGImageGetColorSpace] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/colorSpace
 func CGImageGetColorSpace(image CGImageRef) CGColorSpaceRef {
@@ -11504,6 +12498,8 @@ func TryCGImageGetContentAverageLightLevel(image CGImageRef) (float32, error) {
 // It panics if CGImageGetContentAverageLightLevel is unavailable at run time;
 // use [TryCGImageGetContentAverageLightLevel] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/contentAverageLightLevel
 func CGImageGetContentAverageLightLevel(image CGImageRef) float32 {
 	result, callErr := TryCGImageGetContentAverageLightLevel(image)
@@ -11529,6 +12525,8 @@ func TryCGImageGetContentHeadroom(image CGImageRef) (float32, error) {
 //
 // It panics if CGImageGetContentHeadroom is unavailable at run time;
 // use [TryCGImageGetContentHeadroom] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/contentHeadroom
 func CGImageGetContentHeadroom(image CGImageRef) float32 {
@@ -11556,6 +12554,8 @@ func TryCGImageGetDataProvider(image CGImageRef) (CGDataProviderRef, error) {
 // It panics if CGImageGetDataProvider is unavailable at run time;
 // use [TryCGImageGetDataProvider] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/dataProvider
 func CGImageGetDataProvider(image CGImageRef) CGDataProviderRef {
 	result, callErr := TryCGImageGetDataProvider(image)
@@ -11581,6 +12581,8 @@ func TryCGImageGetDecode(image CGImageRef) (*float64, error) {
 //
 // It panics if CGImageGetDecode is unavailable at run time;
 // use [TryCGImageGetDecode] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/decode
 func CGImageGetDecode(image CGImageRef) *float64 {
@@ -11608,6 +12610,8 @@ func TryCGImageGetHeight(image CGImageRef) (uintptr, error) {
 // It panics if CGImageGetHeight is unavailable at run time;
 // use [TryCGImageGetHeight] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/height
 func CGImageGetHeight(image CGImageRef) uintptr {
 	result, callErr := TryCGImageGetHeight(image)
@@ -11633,6 +12637,8 @@ func TryCGImageGetPixelFormatInfo(image CGImageRef) (CGImagePixelFormatInfo, err
 //
 // It panics if CGImageGetPixelFormatInfo is unavailable at run time;
 // use [TryCGImageGetPixelFormatInfo] to get an error instead.
+//
+// Introduced in macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/pixelFormatInfo
 func CGImageGetPixelFormatInfo(image CGImageRef) CGImagePixelFormatInfo {
@@ -11660,6 +12666,8 @@ func TryCGImageGetRenderingIntent(image CGImageRef) (CGColorRenderingIntent, err
 // It panics if CGImageGetRenderingIntent is unavailable at run time;
 // use [TryCGImageGetRenderingIntent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/renderingIntent
 func CGImageGetRenderingIntent(image CGImageRef) CGColorRenderingIntent {
 	result, callErr := TryCGImageGetRenderingIntent(image)
@@ -11686,6 +12694,8 @@ func TryCGImageGetShouldInterpolate(image CGImageRef) (bool, error) {
 // It panics if CGImageGetShouldInterpolate is unavailable at run time;
 // use [TryCGImageGetShouldInterpolate] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/shouldInterpolate
 func CGImageGetShouldInterpolate(image CGImageRef) bool {
 	result, callErr := TryCGImageGetShouldInterpolate(image)
@@ -11695,22 +12705,25 @@ func CGImageGetShouldInterpolate(image CGImageRef) bool {
 	return result
 }
 
-var _cGImageGetTypeID func() uint
+var _cGImageGetTypeIDSymbol uintptr
 var _cGImageGetTypeIDErr error
 
 // TryCGImageGetTypeID is like [CGImageGetTypeID] but returns an error
 // instead of panicking if CGImageGetTypeID is unavailable at run time.
 func TryCGImageGetTypeID() (uint, error) {
-	if _cGImageGetTypeID == nil {
+	if _cGImageGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGImageGetTypeID", "10.2", _cGImageGetTypeIDErr)
 	}
-	return _cGImageGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGImageGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGImageGetTypeID returns the type identifier for CGImage objects.
 //
 // It panics if CGImageGetTypeID is unavailable at run time;
 // use [TryCGImageGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/typeID
 func CGImageGetTypeID() uint {
@@ -11738,6 +12751,8 @@ func TryCGImageGetUTType(image CGImageRef) (corefoundation.CFStringRef, error) {
 // It panics if CGImageGetUTType is unavailable at run time;
 // use [TryCGImageGetUTType] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/utType
 func CGImageGetUTType(image CGImageRef) corefoundation.CFStringRef {
 	result, callErr := TryCGImageGetUTType(image)
@@ -11763,6 +12778,8 @@ func TryCGImageGetWidth(image CGImageRef) (uintptr, error) {
 //
 // It panics if CGImageGetWidth is unavailable at run time;
 // use [TryCGImageGetWidth] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/width
 func CGImageGetWidth(image CGImageRef) uintptr {
@@ -11790,6 +12807,8 @@ func TryCGImageIsMask(image CGImageRef) (bool, error) {
 // It panics if CGImageIsMask is unavailable at run time;
 // use [TryCGImageIsMask] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/isMask
 func CGImageIsMask(image CGImageRef) bool {
 	result, callErr := TryCGImageIsMask(image)
@@ -11815,6 +12834,8 @@ func TryCGImageMaskCreate(width uintptr, height uintptr, bitsPerComponent uintpt
 //
 // It panics if CGImageMaskCreate is unavailable at run time;
 // use [TryCGImageMaskCreate] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/init(maskWidth:height:bitsPerComponent:bitsPerPixel:bytesPerRow:provider:decode:shouldInterpolate:)
 func CGImageMaskCreate(width uintptr, height uintptr, bitsPerComponent uintptr, bitsPerPixel uintptr, bytesPerRow uintptr, provider CGDataProviderRef, decode *float64, shouldInterpolate bool) CGImageRef {
@@ -11843,6 +12864,8 @@ func TryCGImageRelease(image CGImageRef) error {
 // It panics if CGImageRelease is unavailable at run time;
 // use [TryCGImageRelease] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImageRelease
 func CGImageRelease(image CGImageRef) {
 	if callErr := TryCGImageRelease(image); callErr != nil {
@@ -11866,6 +12889,8 @@ func TryCGImageRetain(image CGImageRef) (CGImageRef, error) {
 //
 // It panics if CGImageRetain is unavailable at run time;
 // use [TryCGImageRetain] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImageRetain
 func CGImageRetain(image CGImageRef) CGImageRef {
@@ -11893,6 +12918,8 @@ func TryCGImageShouldToneMap(image CGImageRef) (bool, error) {
 // It panics if CGImageShouldToneMap is unavailable at run time;
 // use [TryCGImageShouldToneMap] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGImage/shouldToneMap
 func CGImageShouldToneMap(image CGImageRef) bool {
 	result, callErr := TryCGImageShouldToneMap(image)
@@ -11918,6 +12945,8 @@ func TryCGLayerCreateWithContext(context CGContextRef, size corefoundation.CGSiz
 //
 // It panics if CGLayerCreateWithContext is unavailable at run time;
 // use [TryCGLayerCreateWithContext] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGLayer/init(_:size:auxiliaryInfo:)
 func CGLayerCreateWithContext(context CGContextRef, size corefoundation.CGSize, auxiliaryInfo corefoundation.CFDictionaryRef) CGLayerRef {
@@ -11945,6 +12974,8 @@ func TryCGLayerGetContext(layer CGLayerRef) (CGContextRef, error) {
 // It panics if CGLayerGetContext is unavailable at run time;
 // use [TryCGLayerGetContext] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGLayer/context
 func CGLayerGetContext(layer CGLayerRef) CGContextRef {
 	result, callErr := TryCGLayerGetContext(layer)
@@ -11971,6 +13002,8 @@ func TryCGLayerGetSize(layer CGLayerRef) (corefoundation.CGSize, error) {
 // It panics if CGLayerGetSize is unavailable at run time;
 // use [TryCGLayerGetSize] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGLayer/size
 func CGLayerGetSize(layer CGLayerRef) corefoundation.CGSize {
 	result, callErr := TryCGLayerGetSize(layer)
@@ -11980,22 +13013,25 @@ func CGLayerGetSize(layer CGLayerRef) corefoundation.CGSize {
 	return result
 }
 
-var _cGLayerGetTypeID func() uint
+var _cGLayerGetTypeIDSymbol uintptr
 var _cGLayerGetTypeIDErr error
 
 // TryCGLayerGetTypeID is like [CGLayerGetTypeID] but returns an error
 // instead of panicking if CGLayerGetTypeID is unavailable at run time.
 func TryCGLayerGetTypeID() (uint, error) {
-	if _cGLayerGetTypeID == nil {
+	if _cGLayerGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGLayerGetTypeID", "10.4", _cGLayerGetTypeIDErr)
 	}
-	return _cGLayerGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGLayerGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGLayerGetTypeID returns the unique type identifier used for CGLayer objects.
 //
 // It panics if CGLayerGetTypeID is unavailable at run time;
 // use [TryCGLayerGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGLayer/typeID
 func CGLayerGetTypeID() uint {
@@ -12024,6 +13060,8 @@ func TryCGLayerRelease(layer CGLayerRef) error {
 // It panics if CGLayerRelease is unavailable at run time;
 // use [TryCGLayerRelease] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGLayerRelease
 func CGLayerRelease(layer CGLayerRef) {
 	if callErr := TryCGLayerRelease(layer); callErr != nil {
@@ -12048,6 +13086,8 @@ func TryCGLayerRetain(layer CGLayerRef) (CGLayerRef, error) {
 // It panics if CGLayerRetain is unavailable at run time;
 // use [TryCGLayerRetain] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGLayerRetain
 func CGLayerRetain(layer CGLayerRef) CGLayerRef {
 	result, callErr := TryCGLayerRetain(layer)
@@ -12057,22 +13097,25 @@ func CGLayerRetain(layer CGLayerRef) CGLayerRef {
 	return result
 }
 
-var _cGMainDisplayID func() CGDirectDisplayID
+var _cGMainDisplayIDSymbol uintptr
 var _cGMainDisplayIDErr error
 
 // TryCGMainDisplayID is like [CGMainDisplayID] but returns an error
 // instead of panicking if CGMainDisplayID is unavailable at run time.
 func TryCGMainDisplayID() (CGDirectDisplayID, error) {
-	if _cGMainDisplayID == nil {
+	if _cGMainDisplayIDSymbol == 0 {
 		return *new(CGDirectDisplayID), symbolCallError("CGMainDisplayID", "10.2", _cGMainDisplayIDErr)
 	}
-	return _cGMainDisplayID(), nil
+	_r1 := appleffi.Call0(_cGMainDisplayIDSymbol)
+	return CGDirectDisplayID(_r1), nil
 }
 
 // CGMainDisplayID returns the display ID of the main display.
 //
 // It panics if CGMainDisplayID is unavailable at run time;
 // use [TryCGMainDisplayID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGMainDisplayID()
 func CGMainDisplayID() CGDirectDisplayID {
@@ -12083,22 +13126,25 @@ func CGMainDisplayID() CGDirectDisplayID {
 	return result
 }
 
-var _cGOpenGLDisplayMaskToDisplayID func(mask CGOpenGLDisplayMask) CGDirectDisplayID
+var _cGOpenGLDisplayMaskToDisplayIDSymbol uintptr
 var _cGOpenGLDisplayMaskToDisplayIDErr error
 
 // TryCGOpenGLDisplayMaskToDisplayID is like [CGOpenGLDisplayMaskToDisplayID] but returns an error
 // instead of panicking if CGOpenGLDisplayMaskToDisplayID is unavailable at run time.
 func TryCGOpenGLDisplayMaskToDisplayID(mask CGOpenGLDisplayMask) (CGDirectDisplayID, error) {
-	if _cGOpenGLDisplayMaskToDisplayID == nil {
+	if _cGOpenGLDisplayMaskToDisplayIDSymbol == 0 {
 		return *new(CGDirectDisplayID), symbolCallError("CGOpenGLDisplayMaskToDisplayID", "10.2", _cGOpenGLDisplayMaskToDisplayIDErr)
 	}
-	return _cGOpenGLDisplayMaskToDisplayID(mask), nil
+	_r1 := appleffi.Call1(_cGOpenGLDisplayMaskToDisplayIDSymbol, uintptr(mask))
+	return CGDirectDisplayID(_r1), nil
 }
 
 // CGOpenGLDisplayMaskToDisplayID maps an OpenGL display mask to a display ID.
 //
 // It panics if CGOpenGLDisplayMaskToDisplayID is unavailable at run time;
 // use [TryCGOpenGLDisplayMaskToDisplayID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGOpenGLDisplayMaskToDisplayID(_:)
 func CGOpenGLDisplayMaskToDisplayID(mask CGOpenGLDisplayMask) CGDirectDisplayID {
@@ -12132,6 +13178,8 @@ func TryCGPDFArrayApplyBlock(array CGPDFArrayRef, block CGPDFArrayApplierBlock, 
 // It panics if CGPDFArrayApplyBlock is unavailable at run time;
 // use [TryCGPDFArrayApplyBlock] to get an error instead.
 //
+// Introduced in macOS 10.14.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayApplyBlock(_:_:_:)
 func CGPDFArrayApplyBlock(array CGPDFArrayRef, block CGPDFArrayApplierBlock, info unsafe.Pointer) {
 	if callErr := TryCGPDFArrayApplyBlock(array, block, info); callErr != nil {
@@ -12155,6 +13203,8 @@ func TryCGPDFArrayGetArray(array CGPDFArrayRef, index uintptr, value *CGPDFArray
 //
 // It panics if CGPDFArrayGetArray is unavailable at run time;
 // use [TryCGPDFArrayGetArray] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetArray(_:_:_:)
 func CGPDFArrayGetArray(array CGPDFArrayRef, index uintptr, value *CGPDFArrayRef) bool {
@@ -12182,6 +13232,8 @@ func TryCGPDFArrayGetBoolean(array CGPDFArrayRef, index uintptr, value *CGPDFBoo
 // It panics if CGPDFArrayGetBoolean is unavailable at run time;
 // use [TryCGPDFArrayGetBoolean] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetBoolean(_:_:_:)
 func CGPDFArrayGetBoolean(array CGPDFArrayRef, index uintptr, value *CGPDFBoolean) bool {
 	result, callErr := TryCGPDFArrayGetBoolean(array, index, value)
@@ -12207,6 +13259,8 @@ func TryCGPDFArrayGetCount(array CGPDFArrayRef) (uintptr, error) {
 //
 // It panics if CGPDFArrayGetCount is unavailable at run time;
 // use [TryCGPDFArrayGetCount] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetCount(_:)
 func CGPDFArrayGetCount(array CGPDFArrayRef) uintptr {
@@ -12234,6 +13288,8 @@ func TryCGPDFArrayGetDictionary(array CGPDFArrayRef, index uintptr, value *CGPDF
 // It panics if CGPDFArrayGetDictionary is unavailable at run time;
 // use [TryCGPDFArrayGetDictionary] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetDictionary(_:_:_:)
 func CGPDFArrayGetDictionary(array CGPDFArrayRef, index uintptr, value *CGPDFDictionaryRef) bool {
 	result, callErr := TryCGPDFArrayGetDictionary(array, index, value)
@@ -12259,6 +13315,8 @@ func TryCGPDFArrayGetInteger(array CGPDFArrayRef, index uintptr, value *CGPDFInt
 //
 // It panics if CGPDFArrayGetInteger is unavailable at run time;
 // use [TryCGPDFArrayGetInteger] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetInteger(_:_:_:)
 func CGPDFArrayGetInteger(array CGPDFArrayRef, index uintptr, value *CGPDFInteger) bool {
@@ -12286,6 +13344,8 @@ func TryCGPDFArrayGetName(array CGPDFArrayRef, index uintptr, value **byte) (boo
 // It panics if CGPDFArrayGetName is unavailable at run time;
 // use [TryCGPDFArrayGetName] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetName(_:_:_:)
 func CGPDFArrayGetName(array CGPDFArrayRef, index uintptr, value **byte) bool {
 	result, callErr := TryCGPDFArrayGetName(array, index, value)
@@ -12311,6 +13371,8 @@ func TryCGPDFArrayGetNull(array CGPDFArrayRef, index uintptr) (bool, error) {
 //
 // It panics if CGPDFArrayGetNull is unavailable at run time;
 // use [TryCGPDFArrayGetNull] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetNull(_:_:)
 func CGPDFArrayGetNull(array CGPDFArrayRef, index uintptr) bool {
@@ -12338,6 +13400,8 @@ func TryCGPDFArrayGetNumber(array CGPDFArrayRef, index uintptr, value *CGPDFReal
 // It panics if CGPDFArrayGetNumber is unavailable at run time;
 // use [TryCGPDFArrayGetNumber] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetNumber(_:_:_:)
 func CGPDFArrayGetNumber(array CGPDFArrayRef, index uintptr, value *CGPDFReal) bool {
 	result, callErr := TryCGPDFArrayGetNumber(array, index, value)
@@ -12363,6 +13427,8 @@ func TryCGPDFArrayGetObject(array CGPDFArrayRef, index uintptr, value *CGPDFObje
 //
 // It panics if CGPDFArrayGetObject is unavailable at run time;
 // use [TryCGPDFArrayGetObject] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetObject(_:_:_:)
 func CGPDFArrayGetObject(array CGPDFArrayRef, index uintptr, value *CGPDFObjectRef) bool {
@@ -12390,6 +13456,8 @@ func TryCGPDFArrayGetStream(array CGPDFArrayRef, index uintptr, value *CGPDFStre
 // It panics if CGPDFArrayGetStream is unavailable at run time;
 // use [TryCGPDFArrayGetStream] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetStream(_:_:_:)
 func CGPDFArrayGetStream(array CGPDFArrayRef, index uintptr, value *CGPDFStreamRef) bool {
 	result, callErr := TryCGPDFArrayGetStream(array, index, value)
@@ -12415,6 +13483,8 @@ func TryCGPDFArrayGetString(array CGPDFArrayRef, index uintptr, value *CGPDFStri
 //
 // It panics if CGPDFArrayGetString is unavailable at run time;
 // use [TryCGPDFArrayGetString] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetString(_:_:_:)
 func CGPDFArrayGetString(array CGPDFArrayRef, index uintptr, value *CGPDFStringRef) bool {
@@ -12442,6 +13512,8 @@ func TryCGPDFContentStreamCreateWithPage(page CGPDFPageRef) (CGPDFContentStreamR
 // It panics if CGPDFContentStreamCreateWithPage is unavailable at run time;
 // use [TryCGPDFContentStreamCreateWithPage] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFContentStreamCreateWithPage(_:)
 func CGPDFContentStreamCreateWithPage(page CGPDFPageRef) CGPDFContentStreamRef {
 	result, callErr := TryCGPDFContentStreamCreateWithPage(page)
@@ -12467,6 +13539,8 @@ func TryCGPDFContentStreamCreateWithStream(stream CGPDFStreamRef, streamResource
 //
 // It panics if CGPDFContentStreamCreateWithStream is unavailable at run time;
 // use [TryCGPDFContentStreamCreateWithStream] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFContentStreamCreateWithStream(_:_:_:)
 func CGPDFContentStreamCreateWithStream(stream CGPDFStreamRef, streamResources CGPDFDictionaryRef, parent CGPDFContentStreamRef) CGPDFContentStreamRef {
@@ -12494,6 +13568,8 @@ func TryCGPDFContentStreamGetResource(cs CGPDFContentStreamRef, category string,
 // It panics if CGPDFContentStreamGetResource is unavailable at run time;
 // use [TryCGPDFContentStreamGetResource] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFContentStreamGetResource(_:_:_:)
 func CGPDFContentStreamGetResource(cs CGPDFContentStreamRef, category string, name string) CGPDFObjectRef {
 	result, callErr := TryCGPDFContentStreamGetResource(cs, category, name)
@@ -12519,6 +13595,8 @@ func TryCGPDFContentStreamGetStreams(cs CGPDFContentStreamRef) (corefoundation.C
 //
 // It panics if CGPDFContentStreamGetStreams is unavailable at run time;
 // use [TryCGPDFContentStreamGetStreams] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFContentStreamGetStreams(_:)
 func CGPDFContentStreamGetStreams(cs CGPDFContentStreamRef) corefoundation.CFArrayRef {
@@ -12547,6 +13625,8 @@ func TryCGPDFContentStreamRelease(cs CGPDFContentStreamRef) error {
 // It panics if CGPDFContentStreamRelease is unavailable at run time;
 // use [TryCGPDFContentStreamRelease] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFContentStreamRelease(_:)
 func CGPDFContentStreamRelease(cs CGPDFContentStreamRef) {
 	if callErr := TryCGPDFContentStreamRelease(cs); callErr != nil {
@@ -12570,6 +13650,8 @@ func TryCGPDFContentStreamRetain(cs CGPDFContentStreamRef) (CGPDFContentStreamRe
 //
 // It panics if CGPDFContentStreamRetain is unavailable at run time;
 // use [TryCGPDFContentStreamRetain] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFContentStreamRetain(_:)
 func CGPDFContentStreamRetain(cs CGPDFContentStreamRef) CGPDFContentStreamRef {
@@ -12598,6 +13680,8 @@ func TryCGPDFContextAddDestinationAtPoint(context CGContextRef, name corefoundat
 // It panics if CGPDFContextAddDestinationAtPoint is unavailable at run time;
 // use [TryCGPDFContextAddDestinationAtPoint] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/addDestination(_:at:)
 func CGPDFContextAddDestinationAtPoint(context CGContextRef, name corefoundation.CFStringRef, point corefoundation.CGPoint) {
 	if callErr := TryCGPDFContextAddDestinationAtPoint(context, name, point); callErr != nil {
@@ -12622,6 +13706,8 @@ func TryCGPDFContextAddDocumentMetadata(context CGContextRef, metadata corefound
 //
 // It panics if CGPDFContextAddDocumentMetadata is unavailable at run time;
 // use [TryCGPDFContextAddDocumentMetadata] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/addDocumentMetadata(_:)
 func CGPDFContextAddDocumentMetadata(context CGContextRef, metadata corefoundation.CFDataRef) {
@@ -12648,6 +13734,8 @@ func TryCGPDFContextBeginPage(context CGContextRef, pageInfo corefoundation.CFDi
 // It panics if CGPDFContextBeginPage is unavailable at run time;
 // use [TryCGPDFContextBeginPage] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/beginPDFPage(_:)
 func CGPDFContextBeginPage(context CGContextRef, pageInfo corefoundation.CFDictionaryRef) {
 	if callErr := TryCGPDFContextBeginPage(context, pageInfo); callErr != nil {
@@ -12672,6 +13760,8 @@ func TryCGPDFContextBeginTag(context CGContextRef, tagType CGPDFTagType, tagProp
 //
 // It panics if CGPDFContextBeginTag is unavailable at run time;
 // use [TryCGPDFContextBeginTag] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFContextBeginTag(_:_:_:)
 func CGPDFContextBeginTag(context CGContextRef, tagType CGPDFTagType, tagProperties corefoundation.CFDictionaryRef) {
@@ -12698,6 +13788,8 @@ func TryCGPDFContextClose(context CGContextRef) error {
 // It panics if CGPDFContextClose is unavailable at run time;
 // use [TryCGPDFContextClose] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/closePDF()
 func CGPDFContextClose(context CGContextRef) {
 	if callErr := TryCGPDFContextClose(context); callErr != nil {
@@ -12721,6 +13813,8 @@ func TryCGPDFContextCreate(consumer CGDataConsumerRef, mediaBox *corefoundation.
 //
 // It panics if CGPDFContextCreate is unavailable at run time;
 // use [TryCGPDFContextCreate] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/init(consumer:mediaBox:_:)
 func CGPDFContextCreate(consumer CGDataConsumerRef, mediaBox *corefoundation.CGRect, auxiliaryInfo corefoundation.CFDictionaryRef) CGContextRef {
@@ -12747,6 +13841,8 @@ func TryCGPDFContextCreateWithURL(url corefoundation.CFURLRef, mediaBox *corefou
 //
 // It panics if CGPDFContextCreateWithURL is unavailable at run time;
 // use [TryCGPDFContextCreateWithURL] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/init(_:mediaBox:_:)
 func CGPDFContextCreateWithURL(url corefoundation.CFURLRef, mediaBox *corefoundation.CGRect, auxiliaryInfo corefoundation.CFDictionaryRef) CGContextRef {
@@ -12775,6 +13871,8 @@ func TryCGPDFContextEndPage(context CGContextRef) error {
 // It panics if CGPDFContextEndPage is unavailable at run time;
 // use [TryCGPDFContextEndPage] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/endPDFPage()
 func CGPDFContextEndPage(context CGContextRef) {
 	if callErr := TryCGPDFContextEndPage(context); callErr != nil {
@@ -12800,6 +13898,8 @@ func TryCGPDFContextEndTag(context CGContextRef) error {
 // It panics if CGPDFContextEndTag is unavailable at run time;
 // use [TryCGPDFContextEndTag] to get an error instead.
 //
+// Introduced in macOS 10.15.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFContextEndTag(_:)
 func CGPDFContextEndTag(context CGContextRef) {
 	if callErr := TryCGPDFContextEndTag(context); callErr != nil {
@@ -12824,6 +13924,8 @@ func TryCGPDFContextSetDestinationForRect(context CGContextRef, name corefoundat
 //
 // It panics if CGPDFContextSetDestinationForRect is unavailable at run time;
 // use [TryCGPDFContextSetDestinationForRect] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setDestination(_:for:)
 func CGPDFContextSetDestinationForRect(context CGContextRef, name corefoundation.CFStringRef, rect corefoundation.CGRect) {
@@ -12874,6 +13976,8 @@ func TryCGPDFContextSetOutline(context CGContextRef, outline corefoundation.CFDi
 //
 // It panics if CGPDFContextSetOutline is unavailable at run time;
 // use [TryCGPDFContextSetOutline] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFContextSetOutline(_:_:)
 func CGPDFContextSetOutline(context CGContextRef, outline corefoundation.CFDictionaryRef) {
@@ -12950,6 +14054,8 @@ func TryCGPDFContextSetURLForRect(context CGContextRef, url corefoundation.CFURL
 // It panics if CGPDFContextSetURLForRect is unavailable at run time;
 // use [TryCGPDFContextSetURLForRect] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGContext/setURL(_:for:)
 func CGPDFContextSetURLForRect(context CGContextRef, url corefoundation.CFURLRef, rect corefoundation.CGRect) {
 	if callErr := TryCGPDFContextSetURLForRect(context, url, rect); callErr != nil {
@@ -12980,6 +14086,8 @@ func TryCGPDFDictionaryApplyBlock(dict CGPDFDictionaryRef, block CGPDFDictionary
 // It panics if CGPDFDictionaryApplyBlock is unavailable at run time;
 // use [TryCGPDFDictionaryApplyBlock] to get an error instead.
 //
+// Introduced in macOS 10.14.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryApplyBlock(_:_:_:)
 func CGPDFDictionaryApplyBlock(dict CGPDFDictionaryRef, block CGPDFDictionaryApplierBlock, info unsafe.Pointer) {
 	if callErr := TryCGPDFDictionaryApplyBlock(dict, block, info); callErr != nil {
@@ -13005,6 +14113,8 @@ func TryCGPDFDictionaryApplyFunction(dict CGPDFDictionaryRef, function CGPDFDict
 // It panics if CGPDFDictionaryApplyFunction is unavailable at run time;
 // use [TryCGPDFDictionaryApplyFunction] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryApplyFunction(_:_:_:)
 func CGPDFDictionaryApplyFunction(dict CGPDFDictionaryRef, function CGPDFDictionaryApplierFunction, info unsafe.Pointer) {
 	if callErr := TryCGPDFDictionaryApplyFunction(dict, function, info); callErr != nil {
@@ -13028,6 +14138,8 @@ func TryCGPDFDictionaryGetArray(dict CGPDFDictionaryRef, key string, value *CGPD
 //
 // It panics if CGPDFDictionaryGetArray is unavailable at run time;
 // use [TryCGPDFDictionaryGetArray] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetArray(_:_:_:)
 func CGPDFDictionaryGetArray(dict CGPDFDictionaryRef, key string, value *CGPDFArrayRef) bool {
@@ -13055,6 +14167,8 @@ func TryCGPDFDictionaryGetBoolean(dict CGPDFDictionaryRef, key string, value *CG
 // It panics if CGPDFDictionaryGetBoolean is unavailable at run time;
 // use [TryCGPDFDictionaryGetBoolean] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetBoolean(_:_:_:)
 func CGPDFDictionaryGetBoolean(dict CGPDFDictionaryRef, key string, value *CGPDFBoolean) bool {
 	result, callErr := TryCGPDFDictionaryGetBoolean(dict, key, value)
@@ -13080,6 +14194,8 @@ func TryCGPDFDictionaryGetCount(dict CGPDFDictionaryRef) (uintptr, error) {
 //
 // It panics if CGPDFDictionaryGetCount is unavailable at run time;
 // use [TryCGPDFDictionaryGetCount] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetCount(_:)
 func CGPDFDictionaryGetCount(dict CGPDFDictionaryRef) uintptr {
@@ -13107,6 +14223,8 @@ func TryCGPDFDictionaryGetDictionary(dict CGPDFDictionaryRef, key string, value 
 // It panics if CGPDFDictionaryGetDictionary is unavailable at run time;
 // use [TryCGPDFDictionaryGetDictionary] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetDictionary(_:_:_:)
 func CGPDFDictionaryGetDictionary(dict CGPDFDictionaryRef, key string, value *CGPDFDictionaryRef) bool {
 	result, callErr := TryCGPDFDictionaryGetDictionary(dict, key, value)
@@ -13132,6 +14250,8 @@ func TryCGPDFDictionaryGetInteger(dict CGPDFDictionaryRef, key string, value *CG
 //
 // It panics if CGPDFDictionaryGetInteger is unavailable at run time;
 // use [TryCGPDFDictionaryGetInteger] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetInteger(_:_:_:)
 func CGPDFDictionaryGetInteger(dict CGPDFDictionaryRef, key string, value *CGPDFInteger) bool {
@@ -13159,6 +14279,8 @@ func TryCGPDFDictionaryGetName(dict CGPDFDictionaryRef, key string, value **byte
 // It panics if CGPDFDictionaryGetName is unavailable at run time;
 // use [TryCGPDFDictionaryGetName] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetName(_:_:_:)
 func CGPDFDictionaryGetName(dict CGPDFDictionaryRef, key string, value **byte) bool {
 	result, callErr := TryCGPDFDictionaryGetName(dict, key, value)
@@ -13184,6 +14306,8 @@ func TryCGPDFDictionaryGetNumber(dict CGPDFDictionaryRef, key string, value *CGP
 //
 // It panics if CGPDFDictionaryGetNumber is unavailable at run time;
 // use [TryCGPDFDictionaryGetNumber] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetNumber(_:_:_:)
 func CGPDFDictionaryGetNumber(dict CGPDFDictionaryRef, key string, value *CGPDFReal) bool {
@@ -13211,6 +14335,8 @@ func TryCGPDFDictionaryGetObject(dict CGPDFDictionaryRef, key string, value *CGP
 // It panics if CGPDFDictionaryGetObject is unavailable at run time;
 // use [TryCGPDFDictionaryGetObject] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetObject(_:_:_:)
 func CGPDFDictionaryGetObject(dict CGPDFDictionaryRef, key string, value *CGPDFObjectRef) bool {
 	result, callErr := TryCGPDFDictionaryGetObject(dict, key, value)
@@ -13236,6 +14362,8 @@ func TryCGPDFDictionaryGetStream(dict CGPDFDictionaryRef, key string, value *CGP
 //
 // It panics if CGPDFDictionaryGetStream is unavailable at run time;
 // use [TryCGPDFDictionaryGetStream] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetStream(_:_:_:)
 func CGPDFDictionaryGetStream(dict CGPDFDictionaryRef, key string, value *CGPDFStreamRef) bool {
@@ -13263,6 +14391,8 @@ func TryCGPDFDictionaryGetString(dict CGPDFDictionaryRef, key string, value *CGP
 // It panics if CGPDFDictionaryGetString is unavailable at run time;
 // use [TryCGPDFDictionaryGetString] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetString(_:_:_:)
 func CGPDFDictionaryGetString(dict CGPDFDictionaryRef, key string, value *CGPDFStringRef) bool {
 	result, callErr := TryCGPDFDictionaryGetString(dict, key, value)
@@ -13288,6 +14418,8 @@ func TryCGPDFDocumentAllowsCopying(document CGPDFDocumentRef) (bool, error) {
 //
 // It panics if CGPDFDocumentAllowsCopying is unavailable at run time;
 // use [TryCGPDFDocumentAllowsCopying] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/allowsCopying
 func CGPDFDocumentAllowsCopying(document CGPDFDocumentRef) bool {
@@ -13315,6 +14447,8 @@ func TryCGPDFDocumentAllowsPrinting(document CGPDFDocumentRef) (bool, error) {
 // It panics if CGPDFDocumentAllowsPrinting is unavailable at run time;
 // use [TryCGPDFDocumentAllowsPrinting] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/allowsPrinting
 func CGPDFDocumentAllowsPrinting(document CGPDFDocumentRef) bool {
 	result, callErr := TryCGPDFDocumentAllowsPrinting(document)
@@ -13340,6 +14474,8 @@ func TryCGPDFDocumentCreateWithProvider(provider CGDataProviderRef) (CGPDFDocume
 //
 // It panics if CGPDFDocumentCreateWithProvider is unavailable at run time;
 // use [TryCGPDFDocumentCreateWithProvider] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/init(_:)-gbq6
 func CGPDFDocumentCreateWithProvider(provider CGDataProviderRef) CGPDFDocumentRef {
@@ -13367,6 +14503,8 @@ func TryCGPDFDocumentCreateWithURL(url corefoundation.CFURLRef) (CGPDFDocumentRe
 // It panics if CGPDFDocumentCreateWithURL is unavailable at run time;
 // use [TryCGPDFDocumentCreateWithURL] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/init(_:)-2gtsd
 func CGPDFDocumentCreateWithURL(url corefoundation.CFURLRef) CGPDFDocumentRef {
 	result, callErr := TryCGPDFDocumentCreateWithURL(url)
@@ -13393,6 +14531,8 @@ func TryCGPDFDocumentGetAccessPermissions(document CGPDFDocumentRef) (CGPDFAcces
 // It panics if CGPDFDocumentGetAccessPermissions is unavailable at run time;
 // use [TryCGPDFDocumentGetAccessPermissions] to get an error instead.
 //
+// Introduced in macOS 10.13.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/accessPermissions
 func CGPDFDocumentGetAccessPermissions(document CGPDFDocumentRef) CGPDFAccessPermissions {
 	result, callErr := TryCGPDFDocumentGetAccessPermissions(document)
@@ -13418,6 +14558,8 @@ func TryCGPDFDocumentGetArtBox(document CGPDFDocumentRef, page int32) (corefound
 //
 // It panics if CGPDFDocumentGetArtBox is unavailable at run time;
 // use [TryCGPDFDocumentGetArtBox] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -13447,6 +14589,8 @@ func TryCGPDFDocumentGetBleedBox(document CGPDFDocumentRef, page int32) (corefou
 // It panics if CGPDFDocumentGetBleedBox is unavailable at run time;
 // use [TryCGPDFDocumentGetBleedBox] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocumentGetBleedBox
@@ -13475,6 +14619,8 @@ func TryCGPDFDocumentGetCatalog(document CGPDFDocumentRef) (CGPDFDictionaryRef, 
 // It panics if CGPDFDocumentGetCatalog is unavailable at run time;
 // use [TryCGPDFDocumentGetCatalog] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/catalog
 func CGPDFDocumentGetCatalog(document CGPDFDocumentRef) CGPDFDictionaryRef {
 	result, callErr := TryCGPDFDocumentGetCatalog(document)
@@ -13500,6 +14646,8 @@ func TryCGPDFDocumentGetCropBox(document CGPDFDocumentRef, page int32) (corefoun
 //
 // It panics if CGPDFDocumentGetCropBox is unavailable at run time;
 // use [TryCGPDFDocumentGetCropBox] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -13529,6 +14677,8 @@ func TryCGPDFDocumentGetID(document CGPDFDocumentRef) (CGPDFArrayRef, error) {
 // It panics if CGPDFDocumentGetID is unavailable at run time;
 // use [TryCGPDFDocumentGetID] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/fileIdentifier
 func CGPDFDocumentGetID(document CGPDFDocumentRef) CGPDFArrayRef {
 	result, callErr := TryCGPDFDocumentGetID(document)
@@ -13555,6 +14705,8 @@ func TryCGPDFDocumentGetInfo(document CGPDFDocumentRef) (CGPDFDictionaryRef, err
 // It panics if CGPDFDocumentGetInfo is unavailable at run time;
 // use [TryCGPDFDocumentGetInfo] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/info
 func CGPDFDocumentGetInfo(document CGPDFDocumentRef) CGPDFDictionaryRef {
 	result, callErr := TryCGPDFDocumentGetInfo(document)
@@ -13580,6 +14732,8 @@ func TryCGPDFDocumentGetMediaBox(document CGPDFDocumentRef, page int32) (corefou
 //
 // It panics if CGPDFDocumentGetMediaBox is unavailable at run time;
 // use [TryCGPDFDocumentGetMediaBox] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -13609,6 +14763,8 @@ func TryCGPDFDocumentGetNumberOfPages(document CGPDFDocumentRef) (uintptr, error
 // It panics if CGPDFDocumentGetNumberOfPages is unavailable at run time;
 // use [TryCGPDFDocumentGetNumberOfPages] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/numberOfPages
 func CGPDFDocumentGetNumberOfPages(document CGPDFDocumentRef) uintptr {
 	result, callErr := TryCGPDFDocumentGetNumberOfPages(document)
@@ -13634,6 +14790,8 @@ func TryCGPDFDocumentGetOutline(document CGPDFDocumentRef) (corefoundation.CFDic
 //
 // It panics if CGPDFDocumentGetOutline is unavailable at run time;
 // use [TryCGPDFDocumentGetOutline] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/outline
 func CGPDFDocumentGetOutline(document CGPDFDocumentRef) corefoundation.CFDictionaryRef {
@@ -13661,6 +14819,8 @@ func TryCGPDFDocumentGetPage(document CGPDFDocumentRef, pageNumber uintptr) (CGP
 // It panics if CGPDFDocumentGetPage is unavailable at run time;
 // use [TryCGPDFDocumentGetPage] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/page(at:)
 func CGPDFDocumentGetPage(document CGPDFDocumentRef, pageNumber uintptr) CGPDFPageRef {
 	result, callErr := TryCGPDFDocumentGetPage(document, pageNumber)
@@ -13686,6 +14846,8 @@ func TryCGPDFDocumentGetRotationAngle(document CGPDFDocumentRef, page int32) (in
 //
 // It panics if CGPDFDocumentGetRotationAngle is unavailable at run time;
 // use [TryCGPDFDocumentGetRotationAngle] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.5.
 //
@@ -13715,6 +14877,8 @@ func TryCGPDFDocumentGetTrimBox(document CGPDFDocumentRef, page int32) (corefoun
 // It panics if CGPDFDocumentGetTrimBox is unavailable at run time;
 // use [TryCGPDFDocumentGetTrimBox] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocumentGetTrimBox
@@ -13726,22 +14890,25 @@ func CGPDFDocumentGetTrimBox(document CGPDFDocumentRef, page int32) corefoundati
 	return result
 }
 
-var _cGPDFDocumentGetTypeID func() uint
+var _cGPDFDocumentGetTypeIDSymbol uintptr
 var _cGPDFDocumentGetTypeIDErr error
 
 // TryCGPDFDocumentGetTypeID is like [CGPDFDocumentGetTypeID] but returns an error
 // instead of panicking if CGPDFDocumentGetTypeID is unavailable at run time.
 func TryCGPDFDocumentGetTypeID() (uint, error) {
-	if _cGPDFDocumentGetTypeID == nil {
+	if _cGPDFDocumentGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGPDFDocumentGetTypeID", "10.2", _cGPDFDocumentGetTypeIDErr)
 	}
-	return _cGPDFDocumentGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGPDFDocumentGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGPDFDocumentGetTypeID returns the type identifier for Core Graphics PDF documents.
 //
 // It panics if CGPDFDocumentGetTypeID is unavailable at run time;
 // use [TryCGPDFDocumentGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/typeID
 func CGPDFDocumentGetTypeID() uint {
@@ -13770,6 +14937,8 @@ func TryCGPDFDocumentGetVersion(document CGPDFDocumentRef, majorVersion *int32, 
 // It panics if CGPDFDocumentGetVersion is unavailable at run time;
 // use [TryCGPDFDocumentGetVersion] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/getVersion(majorVersion:minorVersion:)
 func CGPDFDocumentGetVersion(document CGPDFDocumentRef, majorVersion *int32, minorVersion *int32) {
 	if callErr := TryCGPDFDocumentGetVersion(document, majorVersion, minorVersion); callErr != nil {
@@ -13793,6 +14962,8 @@ func TryCGPDFDocumentIsEncrypted(document CGPDFDocumentRef) (bool, error) {
 //
 // It panics if CGPDFDocumentIsEncrypted is unavailable at run time;
 // use [TryCGPDFDocumentIsEncrypted] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/isEncrypted
 func CGPDFDocumentIsEncrypted(document CGPDFDocumentRef) bool {
@@ -13819,6 +14990,8 @@ func TryCGPDFDocumentIsUnlocked(document CGPDFDocumentRef) (bool, error) {
 //
 // It panics if CGPDFDocumentIsUnlocked is unavailable at run time;
 // use [TryCGPDFDocumentIsUnlocked] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/isUnlocked
 func CGPDFDocumentIsUnlocked(document CGPDFDocumentRef) bool {
@@ -13847,6 +15020,8 @@ func TryCGPDFDocumentRelease(document CGPDFDocumentRef) error {
 // It panics if CGPDFDocumentRelease is unavailable at run time;
 // use [TryCGPDFDocumentRelease] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocumentRelease
 func CGPDFDocumentRelease(document CGPDFDocumentRef) {
 	if callErr := TryCGPDFDocumentRelease(document); callErr != nil {
@@ -13870,6 +15045,8 @@ func TryCGPDFDocumentRetain(document CGPDFDocumentRef) (CGPDFDocumentRef, error)
 //
 // It panics if CGPDFDocumentRetain is unavailable at run time;
 // use [TryCGPDFDocumentRetain] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocumentRetain
 func CGPDFDocumentRetain(document CGPDFDocumentRef) CGPDFDocumentRef {
@@ -13897,6 +15074,8 @@ func TryCGPDFDocumentUnlockWithPassword(document CGPDFDocumentRef, password stri
 // It panics if CGPDFDocumentUnlockWithPassword is unavailable at run time;
 // use [TryCGPDFDocumentUnlockWithPassword] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDocument/unlockWithPassword(_:)
 func CGPDFDocumentUnlockWithPassword(document CGPDFDocumentRef, password string) bool {
 	result, callErr := TryCGPDFDocumentUnlockWithPassword(document, password)
@@ -13922,6 +15101,8 @@ func TryCGPDFObjectGetType(object CGPDFObjectRef) (CGPDFObjectType, error) {
 //
 // It panics if CGPDFObjectGetType is unavailable at run time;
 // use [TryCGPDFObjectGetType] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFObjectGetType(_:)
 func CGPDFObjectGetType(object CGPDFObjectRef) CGPDFObjectType {
@@ -13949,6 +15130,8 @@ func TryCGPDFObjectGetValue(object CGPDFObjectRef, type_ CGPDFObjectType, value 
 // It panics if CGPDFObjectGetValue is unavailable at run time;
 // use [TryCGPDFObjectGetValue] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFObjectGetValue(_:_:_:)
 func CGPDFObjectGetValue(object CGPDFObjectRef, type_ CGPDFObjectType, value unsafe.Pointer) bool {
 	result, callErr := TryCGPDFObjectGetValue(object, type_, value)
@@ -13974,6 +15157,8 @@ func TryCGPDFOperatorTableCreate() (CGPDFOperatorTableRef, error) {
 //
 // It panics if CGPDFOperatorTableCreate is unavailable at run time;
 // use [TryCGPDFOperatorTableCreate] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFOperatorTableCreate()
 func CGPDFOperatorTableCreate() CGPDFOperatorTableRef {
@@ -14002,6 +15187,8 @@ func TryCGPDFOperatorTableRelease(table CGPDFOperatorTableRef) error {
 // It panics if CGPDFOperatorTableRelease is unavailable at run time;
 // use [TryCGPDFOperatorTableRelease] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFOperatorTableRelease(_:)
 func CGPDFOperatorTableRelease(table CGPDFOperatorTableRef) {
 	if callErr := TryCGPDFOperatorTableRelease(table); callErr != nil {
@@ -14025,6 +15212,8 @@ func TryCGPDFOperatorTableRetain(table CGPDFOperatorTableRef) (CGPDFOperatorTabl
 //
 // It panics if CGPDFOperatorTableRetain is unavailable at run time;
 // use [TryCGPDFOperatorTableRetain] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFOperatorTableRetain(_:)
 func CGPDFOperatorTableRetain(table CGPDFOperatorTableRef) CGPDFOperatorTableRef {
@@ -14053,6 +15242,8 @@ func TryCGPDFOperatorTableSetCallback(table CGPDFOperatorTableRef, name string, 
 // It panics if CGPDFOperatorTableSetCallback is unavailable at run time;
 // use [TryCGPDFOperatorTableSetCallback] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFOperatorTableSetCallback(_:_:_:)
 func CGPDFOperatorTableSetCallback(table CGPDFOperatorTableRef, name string, callback CGPDFOperatorCallback) {
 	if callErr := TryCGPDFOperatorTableSetCallback(table, name, callback); callErr != nil {
@@ -14076,6 +15267,8 @@ func TryCGPDFPageGetBoxRect(page CGPDFPageRef, box CGPDFBox) (corefoundation.CGR
 //
 // It panics if CGPDFPageGetBoxRect is unavailable at run time;
 // use [TryCGPDFPageGetBoxRect] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFPage/getBoxRect(_:)
 func CGPDFPageGetBoxRect(page CGPDFPageRef, box CGPDFBox) corefoundation.CGRect {
@@ -14103,6 +15296,8 @@ func TryCGPDFPageGetDictionary(page CGPDFPageRef) (CGPDFDictionaryRef, error) {
 // It panics if CGPDFPageGetDictionary is unavailable at run time;
 // use [TryCGPDFPageGetDictionary] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFPage/dictionary
 func CGPDFPageGetDictionary(page CGPDFPageRef) CGPDFDictionaryRef {
 	result, callErr := TryCGPDFPageGetDictionary(page)
@@ -14128,6 +15323,8 @@ func TryCGPDFPageGetDocument(page CGPDFPageRef) (CGPDFDocumentRef, error) {
 //
 // It panics if CGPDFPageGetDocument is unavailable at run time;
 // use [TryCGPDFPageGetDocument] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFPage/document
 func CGPDFPageGetDocument(page CGPDFPageRef) CGPDFDocumentRef {
@@ -14155,6 +15352,8 @@ func TryCGPDFPageGetDrawingTransform(page CGPDFPageRef, box CGPDFBox, rect coref
 // It panics if CGPDFPageGetDrawingTransform is unavailable at run time;
 // use [TryCGPDFPageGetDrawingTransform] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFPage/getDrawingTransform(_:rect:rotate:preserveAspectRatio:)
 func CGPDFPageGetDrawingTransform(page CGPDFPageRef, box CGPDFBox, rect corefoundation.CGRect, rotate int32, preserveAspectRatio bool) corefoundation.CGAffineTransform {
 	result, callErr := TryCGPDFPageGetDrawingTransform(page, box, rect, rotate, preserveAspectRatio)
@@ -14180,6 +15379,8 @@ func TryCGPDFPageGetPageNumber(page CGPDFPageRef) (uintptr, error) {
 //
 // It panics if CGPDFPageGetPageNumber is unavailable at run time;
 // use [TryCGPDFPageGetPageNumber] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFPage/pageNumber
 func CGPDFPageGetPageNumber(page CGPDFPageRef) uintptr {
@@ -14207,6 +15408,8 @@ func TryCGPDFPageGetRotationAngle(page CGPDFPageRef) (int32, error) {
 // It panics if CGPDFPageGetRotationAngle is unavailable at run time;
 // use [TryCGPDFPageGetRotationAngle] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFPage/rotationAngle
 func CGPDFPageGetRotationAngle(page CGPDFPageRef) int32 {
 	result, callErr := TryCGPDFPageGetRotationAngle(page)
@@ -14216,22 +15419,25 @@ func CGPDFPageGetRotationAngle(page CGPDFPageRef) int32 {
 	return result
 }
 
-var _cGPDFPageGetTypeID func() uint
+var _cGPDFPageGetTypeIDSymbol uintptr
 var _cGPDFPageGetTypeIDErr error
 
 // TryCGPDFPageGetTypeID is like [CGPDFPageGetTypeID] but returns an error
 // instead of panicking if CGPDFPageGetTypeID is unavailable at run time.
 func TryCGPDFPageGetTypeID() (uint, error) {
-	if _cGPDFPageGetTypeID == nil {
+	if _cGPDFPageGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGPDFPageGetTypeID", "10.3", _cGPDFPageGetTypeIDErr)
 	}
-	return _cGPDFPageGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGPDFPageGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGPDFPageGetTypeID returns the CFType ID for PDF page objects.
 //
 // It panics if CGPDFPageGetTypeID is unavailable at run time;
 // use [TryCGPDFPageGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFPage/typeID
 func CGPDFPageGetTypeID() uint {
@@ -14260,6 +15466,8 @@ func TryCGPDFPageRelease(page CGPDFPageRef) error {
 // It panics if CGPDFPageRelease is unavailable at run time;
 // use [TryCGPDFPageRelease] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFPageRelease
 func CGPDFPageRelease(page CGPDFPageRef) {
 	if callErr := TryCGPDFPageRelease(page); callErr != nil {
@@ -14283,6 +15491,8 @@ func TryCGPDFPageRetain(page CGPDFPageRef) (CGPDFPageRef, error) {
 //
 // It panics if CGPDFPageRetain is unavailable at run time;
 // use [TryCGPDFPageRetain] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFPageRetain
 func CGPDFPageRetain(page CGPDFPageRef) CGPDFPageRef {
@@ -14310,6 +15520,8 @@ func TryCGPDFScannerCreate(cs CGPDFContentStreamRef, table CGPDFOperatorTableRef
 // It panics if CGPDFScannerCreate is unavailable at run time;
 // use [TryCGPDFScannerCreate] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerCreate(_:_:_:)
 func CGPDFScannerCreate(cs CGPDFContentStreamRef, table CGPDFOperatorTableRef, info unsafe.Pointer) CGPDFScannerRef {
 	result, callErr := TryCGPDFScannerCreate(cs, table, info)
@@ -14335,6 +15547,8 @@ func TryCGPDFScannerGetContentStream(scanner CGPDFScannerRef) (CGPDFContentStrea
 //
 // It panics if CGPDFScannerGetContentStream is unavailable at run time;
 // use [TryCGPDFScannerGetContentStream] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerGetContentStream(_:)
 func CGPDFScannerGetContentStream(scanner CGPDFScannerRef) CGPDFContentStreamRef {
@@ -14362,6 +15576,8 @@ func TryCGPDFScannerPopArray(scanner CGPDFScannerRef, value *CGPDFArrayRef) (boo
 // It panics if CGPDFScannerPopArray is unavailable at run time;
 // use [TryCGPDFScannerPopArray] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopArray(_:_:)
 func CGPDFScannerPopArray(scanner CGPDFScannerRef, value *CGPDFArrayRef) bool {
 	result, callErr := TryCGPDFScannerPopArray(scanner, value)
@@ -14387,6 +15603,8 @@ func TryCGPDFScannerPopBoolean(scanner CGPDFScannerRef, value *CGPDFBoolean) (bo
 //
 // It panics if CGPDFScannerPopBoolean is unavailable at run time;
 // use [TryCGPDFScannerPopBoolean] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopBoolean(_:_:)
 func CGPDFScannerPopBoolean(scanner CGPDFScannerRef, value *CGPDFBoolean) bool {
@@ -14414,6 +15632,8 @@ func TryCGPDFScannerPopDictionary(scanner CGPDFScannerRef, value *CGPDFDictionar
 // It panics if CGPDFScannerPopDictionary is unavailable at run time;
 // use [TryCGPDFScannerPopDictionary] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopDictionary(_:_:)
 func CGPDFScannerPopDictionary(scanner CGPDFScannerRef, value *CGPDFDictionaryRef) bool {
 	result, callErr := TryCGPDFScannerPopDictionary(scanner, value)
@@ -14439,6 +15659,8 @@ func TryCGPDFScannerPopInteger(scanner CGPDFScannerRef, value *CGPDFInteger) (bo
 //
 // It panics if CGPDFScannerPopInteger is unavailable at run time;
 // use [TryCGPDFScannerPopInteger] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopInteger(_:_:)
 func CGPDFScannerPopInteger(scanner CGPDFScannerRef, value *CGPDFInteger) bool {
@@ -14466,6 +15688,8 @@ func TryCGPDFScannerPopName(scanner CGPDFScannerRef, value **byte) (bool, error)
 // It panics if CGPDFScannerPopName is unavailable at run time;
 // use [TryCGPDFScannerPopName] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopName(_:_:)
 func CGPDFScannerPopName(scanner CGPDFScannerRef, value **byte) bool {
 	result, callErr := TryCGPDFScannerPopName(scanner, value)
@@ -14491,6 +15715,8 @@ func TryCGPDFScannerPopNumber(scanner CGPDFScannerRef, value *CGPDFReal) (bool, 
 //
 // It panics if CGPDFScannerPopNumber is unavailable at run time;
 // use [TryCGPDFScannerPopNumber] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopNumber(_:_:)
 func CGPDFScannerPopNumber(scanner CGPDFScannerRef, value *CGPDFReal) bool {
@@ -14518,6 +15744,8 @@ func TryCGPDFScannerPopObject(scanner CGPDFScannerRef, value *CGPDFObjectRef) (b
 // It panics if CGPDFScannerPopObject is unavailable at run time;
 // use [TryCGPDFScannerPopObject] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopObject(_:_:)
 func CGPDFScannerPopObject(scanner CGPDFScannerRef, value *CGPDFObjectRef) bool {
 	result, callErr := TryCGPDFScannerPopObject(scanner, value)
@@ -14544,6 +15772,8 @@ func TryCGPDFScannerPopStream(scanner CGPDFScannerRef, value *CGPDFStreamRef) (b
 // It panics if CGPDFScannerPopStream is unavailable at run time;
 // use [TryCGPDFScannerPopStream] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopStream(_:_:)
 func CGPDFScannerPopStream(scanner CGPDFScannerRef, value *CGPDFStreamRef) bool {
 	result, callErr := TryCGPDFScannerPopStream(scanner, value)
@@ -14569,6 +15799,8 @@ func TryCGPDFScannerPopString(scanner CGPDFScannerRef, value *CGPDFStringRef) (b
 //
 // It panics if CGPDFScannerPopString is unavailable at run time;
 // use [TryCGPDFScannerPopString] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopString(_:_:)
 func CGPDFScannerPopString(scanner CGPDFScannerRef, value *CGPDFStringRef) bool {
@@ -14597,6 +15829,8 @@ func TryCGPDFScannerRelease(scanner CGPDFScannerRef) error {
 // It panics if CGPDFScannerRelease is unavailable at run time;
 // use [TryCGPDFScannerRelease] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerRelease(_:)
 func CGPDFScannerRelease(scanner CGPDFScannerRef) {
 	if callErr := TryCGPDFScannerRelease(scanner); callErr != nil {
@@ -14620,6 +15854,8 @@ func TryCGPDFScannerRetain(scanner CGPDFScannerRef) (CGPDFScannerRef, error) {
 //
 // It panics if CGPDFScannerRetain is unavailable at run time;
 // use [TryCGPDFScannerRetain] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerRetain(_:)
 func CGPDFScannerRetain(scanner CGPDFScannerRef) CGPDFScannerRef {
@@ -14646,6 +15882,8 @@ func TryCGPDFScannerScan(scanner CGPDFScannerRef) (bool, error) {
 //
 // It panics if CGPDFScannerScan is unavailable at run time;
 // use [TryCGPDFScannerScan] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerScan(_:)
 func CGPDFScannerScan(scanner CGPDFScannerRef) bool {
@@ -14698,6 +15936,8 @@ func TryCGPDFStreamCopyData(stream CGPDFStreamRef, format *CGPDFDataFormat) (cor
 // It panics if CGPDFStreamCopyData is unavailable at run time;
 // use [TryCGPDFStreamCopyData] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFStreamCopyData(_:_:)
 func CGPDFStreamCopyData(stream CGPDFStreamRef, format *CGPDFDataFormat) corefoundation.CFDataRef {
 	result, callErr := TryCGPDFStreamCopyData(stream, format)
@@ -14723,6 +15963,8 @@ func TryCGPDFStreamGetDictionary(stream CGPDFStreamRef) (CGPDFDictionaryRef, err
 //
 // It panics if CGPDFStreamGetDictionary is unavailable at run time;
 // use [TryCGPDFStreamGetDictionary] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFStreamGetDictionary(_:)
 func CGPDFStreamGetDictionary(stream CGPDFStreamRef) CGPDFDictionaryRef {
@@ -14750,6 +15992,8 @@ func TryCGPDFStringCopyDate(string_ CGPDFStringRef) (corefoundation.CFDateRef, e
 // It panics if CGPDFStringCopyDate is unavailable at run time;
 // use [TryCGPDFStringCopyDate] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFStringCopyDate(_:)
 func CGPDFStringCopyDate(string_ CGPDFStringRef) corefoundation.CFDateRef {
 	result, callErr := TryCGPDFStringCopyDate(string_)
@@ -14775,6 +16019,8 @@ func TryCGPDFStringCopyTextString(string_ CGPDFStringRef) (corefoundation.CFStri
 //
 // It panics if CGPDFStringCopyTextString is unavailable at run time;
 // use [TryCGPDFStringCopyTextString] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFStringCopyTextString(_:)
 func CGPDFStringCopyTextString(string_ CGPDFStringRef) corefoundation.CFStringRef {
@@ -14802,6 +16048,8 @@ func TryCGPDFStringGetBytePtr(string_ CGPDFStringRef) (*byte, error) {
 // It panics if CGPDFStringGetBytePtr is unavailable at run time;
 // use [TryCGPDFStringGetBytePtr] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFStringGetBytePtr(_:)
 func CGPDFStringGetBytePtr(string_ CGPDFStringRef) *byte {
 	result, callErr := TryCGPDFStringGetBytePtr(string_)
@@ -14828,6 +16076,8 @@ func TryCGPDFStringGetLength(string_ CGPDFStringRef) (uintptr, error) {
 // It panics if CGPDFStringGetLength is unavailable at run time;
 // use [TryCGPDFStringGetLength] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFStringGetLength(_:)
 func CGPDFStringGetLength(string_ CGPDFStringRef) uintptr {
 	result, callErr := TryCGPDFStringGetLength(string_)
@@ -14837,22 +16087,25 @@ func CGPDFStringGetLength(string_ CGPDFStringRef) uintptr {
 	return result
 }
 
-var _cGPDFTagTypeGetName func(tagType CGPDFTagType) *byte
+var _cGPDFTagTypeGetNameSymbol uintptr
 var _cGPDFTagTypeGetNameErr error
 
 // TryCGPDFTagTypeGetName is like [CGPDFTagTypeGetName] but returns an error
 // instead of panicking if CGPDFTagTypeGetName is unavailable at run time.
 func TryCGPDFTagTypeGetName(tagType CGPDFTagType) (*byte, error) {
-	if _cGPDFTagTypeGetName == nil {
+	if _cGPDFTagTypeGetNameSymbol == 0 {
 		return nil, symbolCallError("CGPDFTagTypeGetName", "10.15", _cGPDFTagTypeGetNameErr)
 	}
-	return _cGPDFTagTypeGetName(tagType), nil
+	_r1 := appleffi.Call1(_cGPDFTagTypeGetNameSymbol, uintptr(tagType))
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // CGPDFTagTypeGetName.
 //
 // It panics if CGPDFTagTypeGetName is unavailable at run time;
 // use [TryCGPDFTagTypeGetName] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFTagType/name
 func CGPDFTagTypeGetName(tagType CGPDFTagType) *byte {
@@ -14880,6 +16133,8 @@ func TryCGPSConverterAbort(converter CGPSConverterRef) (bool, error) {
 // It panics if CGPSConverterAbort is unavailable at run time;
 // use [TryCGPSConverterAbort] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPSConverter/abort()
 func CGPSConverterAbort(converter CGPSConverterRef) bool {
 	result, callErr := TryCGPSConverterAbort(converter)
@@ -14905,6 +16160,8 @@ func TryCGPSConverterConvert(converter CGPSConverterRef, provider CGDataProvider
 //
 // It panics if CGPSConverterConvert is unavailable at run time;
 // use [TryCGPSConverterConvert] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPSConverter/convert(_:consumer:options:)
 func CGPSConverterConvert(converter CGPSConverterRef, provider CGDataProviderRef, consumer CGDataConsumerRef, options corefoundation.CFDictionaryRef) bool {
@@ -14932,6 +16189,8 @@ func TryCGPSConverterCreate(info unsafe.Pointer, callbacks *CGPSConverterCallbac
 // It panics if CGPSConverterCreate is unavailable at run time;
 // use [TryCGPSConverterCreate] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPSConverter/init(info:callbacks:options:)
 func CGPSConverterCreate(info unsafe.Pointer, callbacks *CGPSConverterCallbacks, options corefoundation.CFDictionaryRef) CGPSConverterRef {
 	result, callErr := TryCGPSConverterCreate(info, callbacks, options)
@@ -14941,22 +16200,25 @@ func CGPSConverterCreate(info unsafe.Pointer, callbacks *CGPSConverterCallbacks,
 	return result
 }
 
-var _cGPSConverterGetTypeID func() uint
+var _cGPSConverterGetTypeIDSymbol uintptr
 var _cGPSConverterGetTypeIDErr error
 
 // TryCGPSConverterGetTypeID is like [CGPSConverterGetTypeID] but returns an error
 // instead of panicking if CGPSConverterGetTypeID is unavailable at run time.
 func TryCGPSConverterGetTypeID() (uint, error) {
-	if _cGPSConverterGetTypeID == nil {
+	if _cGPSConverterGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGPSConverterGetTypeID", "10.3", _cGPSConverterGetTypeIDErr)
 	}
-	return _cGPSConverterGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGPSConverterGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGPSConverterGetTypeID returns the Core Foundation type identifier for PostScript converters.
 //
 // It panics if CGPSConverterGetTypeID is unavailable at run time;
 // use [TryCGPSConverterGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPSConverter/typeID
 func CGPSConverterGetTypeID() uint {
@@ -14983,6 +16245,8 @@ func TryCGPSConverterIsConverting(converter CGPSConverterRef) (bool, error) {
 //
 // It panics if CGPSConverterIsConverting is unavailable at run time;
 // use [TryCGPSConverterIsConverting] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPSConverter/isConverting
 func CGPSConverterIsConverting(converter CGPSConverterRef) bool {
@@ -15011,6 +16275,8 @@ func TryCGPathAddArc(path CGMutablePathRef, m *corefoundation.CGAffineTransform,
 // It panics if CGPathAddArc is unavailable at run time;
 // use [TryCGPathAddArc] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddArc
 func CGPathAddArc(path CGMutablePathRef, m *corefoundation.CGAffineTransform, x float64, y float64, radius float64, startAngle float64, endAngle float64, clockwise bool) {
 	if callErr := TryCGPathAddArc(path, m, x, y, radius, startAngle, endAngle, clockwise); callErr != nil {
@@ -15035,6 +16301,8 @@ func TryCGPathAddArcToPoint(path CGMutablePathRef, m *corefoundation.CGAffineTra
 //
 // It panics if CGPathAddArcToPoint is unavailable at run time;
 // use [TryCGPathAddArcToPoint] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddArcToPoint
 func CGPathAddArcToPoint(path CGMutablePathRef, m *corefoundation.CGAffineTransform, x1 float64, y1 float64, x2 float64, y2 float64, radius float64) {
@@ -15061,6 +16329,8 @@ func TryCGPathAddCurveToPoint(path CGMutablePathRef, m *corefoundation.CGAffineT
 // It panics if CGPathAddCurveToPoint is unavailable at run time;
 // use [TryCGPathAddCurveToPoint] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddCurveToPoint
 func CGPathAddCurveToPoint(path CGMutablePathRef, m *corefoundation.CGAffineTransform, cp1x float64, cp1y float64, cp2x float64, cp2y float64, x float64, y float64) {
 	if callErr := TryCGPathAddCurveToPoint(path, m, cp1x, cp1y, cp2x, cp2y, x, y); callErr != nil {
@@ -15085,6 +16355,8 @@ func TryCGPathAddEllipseInRect(path CGMutablePathRef, m *corefoundation.CGAffine
 //
 // It panics if CGPathAddEllipseInRect is unavailable at run time;
 // use [TryCGPathAddEllipseInRect] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddEllipseInRect
 func CGPathAddEllipseInRect(path CGMutablePathRef, m *corefoundation.CGAffineTransform, rect corefoundation.CGRect) {
@@ -15111,6 +16383,8 @@ func TryCGPathAddLineToPoint(path CGMutablePathRef, m *corefoundation.CGAffineTr
 // It panics if CGPathAddLineToPoint is unavailable at run time;
 // use [TryCGPathAddLineToPoint] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddLineToPoint
 func CGPathAddLineToPoint(path CGMutablePathRef, m *corefoundation.CGAffineTransform, x float64, y float64) {
 	if callErr := TryCGPathAddLineToPoint(path, m, x, y); callErr != nil {
@@ -15135,6 +16409,8 @@ func TryCGPathAddLines(path CGMutablePathRef, m *corefoundation.CGAffineTransfor
 //
 // It panics if CGPathAddLines is unavailable at run time;
 // use [TryCGPathAddLines] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddLines
 func CGPathAddLines(path CGMutablePathRef, m *corefoundation.CGAffineTransform, points *corefoundation.CGPoint, count uintptr) {
@@ -15161,6 +16437,8 @@ func TryCGPathAddPath(path1 CGMutablePathRef, m *corefoundation.CGAffineTransfor
 // It panics if CGPathAddPath is unavailable at run time;
 // use [TryCGPathAddPath] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddPath
 func CGPathAddPath(path1 CGMutablePathRef, m *corefoundation.CGAffineTransform, path2 CGPathRef) {
 	if callErr := TryCGPathAddPath(path1, m, path2); callErr != nil {
@@ -15185,6 +16463,8 @@ func TryCGPathAddQuadCurveToPoint(path CGMutablePathRef, m *corefoundation.CGAff
 //
 // It panics if CGPathAddQuadCurveToPoint is unavailable at run time;
 // use [TryCGPathAddQuadCurveToPoint] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddQuadCurveToPoint
 func CGPathAddQuadCurveToPoint(path CGMutablePathRef, m *corefoundation.CGAffineTransform, cpx float64, cpy float64, x float64, y float64) {
@@ -15211,6 +16491,8 @@ func TryCGPathAddRect(path CGMutablePathRef, m *corefoundation.CGAffineTransform
 // It panics if CGPathAddRect is unavailable at run time;
 // use [TryCGPathAddRect] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddRect
 func CGPathAddRect(path CGMutablePathRef, m *corefoundation.CGAffineTransform, rect corefoundation.CGRect) {
 	if callErr := TryCGPathAddRect(path, m, rect); callErr != nil {
@@ -15235,6 +16517,8 @@ func TryCGPathAddRects(path CGMutablePathRef, m *corefoundation.CGAffineTransfor
 //
 // It panics if CGPathAddRects is unavailable at run time;
 // use [TryCGPathAddRects] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddRects
 func CGPathAddRects(path CGMutablePathRef, m *corefoundation.CGAffineTransform, rects *corefoundation.CGRect, count uintptr) {
@@ -15261,6 +16545,8 @@ func TryCGPathAddRelativeArc(path CGMutablePathRef, matrix *corefoundation.CGAff
 // It panics if CGPathAddRelativeArc is unavailable at run time;
 // use [TryCGPathAddRelativeArc] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddRelativeArc
 func CGPathAddRelativeArc(path CGMutablePathRef, matrix *corefoundation.CGAffineTransform, x float64, y float64, radius float64, startAngle float64, delta float64) {
 	if callErr := TryCGPathAddRelativeArc(path, matrix, x, y, radius, startAngle, delta); callErr != nil {
@@ -15286,6 +16572,8 @@ func TryCGPathAddRoundedRect(path CGMutablePathRef, transform *corefoundation.CG
 // It panics if CGPathAddRoundedRect is unavailable at run time;
 // use [TryCGPathAddRoundedRect] to get an error instead.
 //
+// Introduced in macOS 10.9.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathAddRoundedRect
 func CGPathAddRoundedRect(path CGMutablePathRef, transform *corefoundation.CGAffineTransform, rect corefoundation.CGRect, cornerWidth float64, cornerHeight float64) {
 	if callErr := TryCGPathAddRoundedRect(path, transform, rect, cornerWidth, cornerHeight); callErr != nil {
@@ -15310,6 +16598,8 @@ func TryCGPathApply(path CGPathRef, info unsafe.Pointer, function CGPathApplierF
 //
 // It panics if CGPathApply is unavailable at run time;
 // use [TryCGPathApply] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/apply(info:function:)
 func CGPathApply(path CGPathRef, info unsafe.Pointer, function CGPathApplierFunction) {
@@ -15339,6 +16629,8 @@ func TryCGPathApplyWithBlock(path CGPathRef, block CGPathApplyBlock) error {
 // It panics if CGPathApplyWithBlock is unavailable at run time;
 // use [TryCGPathApplyWithBlock] to get an error instead.
 //
+// Introduced in macOS 10.13.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/applyWithBlock(_:)
 func CGPathApplyWithBlock(path CGPathRef, block CGPathApplyBlock) {
 	if callErr := TryCGPathApplyWithBlock(path, block); callErr != nil {
@@ -15364,6 +16656,8 @@ func TryCGPathCloseSubpath(path CGMutablePathRef) error {
 // It panics if CGPathCloseSubpath is unavailable at run time;
 // use [TryCGPathCloseSubpath] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGMutablePath/closeSubpath()
 func CGPathCloseSubpath(path CGMutablePathRef) {
 	if callErr := TryCGPathCloseSubpath(path); callErr != nil {
@@ -15388,6 +16682,8 @@ func TryCGPathContainsPoint(path CGPathRef, m *corefoundation.CGAffineTransform,
 // It panics if CGPathContainsPoint is unavailable at run time;
 // use [TryCGPathContainsPoint] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathContainsPoint
 func CGPathContainsPoint(path CGPathRef, m *corefoundation.CGAffineTransform, point corefoundation.CGPoint, eoFill bool) bool {
 	result, callErr := TryCGPathContainsPoint(path, m, point, eoFill)
@@ -15397,22 +16693,25 @@ func CGPathContainsPoint(path CGPathRef, m *corefoundation.CGAffineTransform, po
 	return result
 }
 
-var _cGPathCreateCopy func(path CGPathRef) CGPathRef
+var _cGPathCreateCopySymbol uintptr
 var _cGPathCreateCopyErr error
 
 // TryCGPathCreateCopy is like [CGPathCreateCopy] but returns an error
 // instead of panicking if CGPathCreateCopy is unavailable at run time.
 func TryCGPathCreateCopy(path CGPathRef) (CGPathRef, error) {
-	if _cGPathCreateCopy == nil {
+	if _cGPathCreateCopySymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopy", "10.2", _cGPathCreateCopyErr)
 	}
-	return _cGPathCreateCopy(path), nil
+	_r1 := appleffi.Call1(_cGPathCreateCopySymbol, uintptr(path))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopy creates an immutable copy of a graphics path.
 //
 // It panics if CGPathCreateCopy is unavailable at run time;
 // use [TryCGPathCreateCopy] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/copy()
 func CGPathCreateCopy(path CGPathRef) CGPathRef {
@@ -15423,22 +16722,39 @@ func CGPathCreateCopy(path CGPathRef) CGPathRef {
 	return result
 }
 
-var _cGPathCreateCopyByDashingPath func(path CGPathRef, transform *corefoundation.CGAffineTransform, phase float64, lengths *float64, count uintptr) CGPathRef
+var _cGPathCreateCopyByDashingPathSymbol uintptr
 var _cGPathCreateCopyByDashingPathErr error
 
 // TryCGPathCreateCopyByDashingPath is like [CGPathCreateCopyByDashingPath] but returns an error
 // instead of panicking if CGPathCreateCopyByDashingPath is unavailable at run time.
 func TryCGPathCreateCopyByDashingPath(path CGPathRef, transform *corefoundation.CGAffineTransform, phase float64, lengths *float64, count uintptr) (CGPathRef, error) {
-	if _cGPathCreateCopyByDashingPath == nil {
+	if _cGPathCreateCopyByDashingPathSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyByDashingPath", "10.7", _cGPathCreateCopyByDashingPathErr)
 	}
-	return _cGPathCreateCopyByDashingPath(path, transform, phase, lengths, count), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if transform != nil {
+		_pinner.Pin(transform)
+	}
+	if lengths != nil {
+		_pinner.Pin(lengths)
+	}
+	_args[0] = uintptr(path)
+	_args[1] = uintptr(unsafe.Pointer(transform))
+	_args[2] = uintptr(math.Float64bits(phase))
+	_args[3] = uintptr(unsafe.Pointer(lengths))
+	_args[4] = count
+	_r1, _, _ := appleffi.Call(_cGPathCreateCopyByDashingPathSymbol, 5, &_args, 0x4)
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyByDashingPath creates a dashed copy of another path.
 //
 // It panics if CGPathCreateCopyByDashingPath is unavailable at run time;
 // use [TryCGPathCreateCopyByDashingPath] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyByDashingPath
 func CGPathCreateCopyByDashingPath(path CGPathRef, transform *corefoundation.CGAffineTransform, phase float64, lengths *float64, count uintptr) CGPathRef {
@@ -15449,22 +16765,28 @@ func CGPathCreateCopyByDashingPath(path CGPathRef, transform *corefoundation.CGA
 	return result
 }
 
-var _cGPathCreateCopyByFlattening func(path CGPathRef, flatteningThreshold float64) CGPathRef
+var _cGPathCreateCopyByFlatteningSymbol uintptr
 var _cGPathCreateCopyByFlatteningErr error
 
 // TryCGPathCreateCopyByFlattening is like [CGPathCreateCopyByFlattening] but returns an error
 // instead of panicking if CGPathCreateCopyByFlattening is unavailable at run time.
 func TryCGPathCreateCopyByFlattening(path CGPathRef, flatteningThreshold float64) (CGPathRef, error) {
-	if _cGPathCreateCopyByFlattening == nil {
+	if _cGPathCreateCopyByFlatteningSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyByFlattening", "13.0", _cGPathCreateCopyByFlatteningErr)
 	}
-	return _cGPathCreateCopyByFlattening(path, flatteningThreshold), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(path)
+	_args[1] = uintptr(math.Float64bits(flatteningThreshold))
+	_r1, _, _ := appleffi.Call(_cGPathCreateCopyByFlatteningSymbol, 2, &_args, 0x2)
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyByFlattening.
 //
 // It panics if CGPathCreateCopyByFlattening is unavailable at run time;
 // use [TryCGPathCreateCopyByFlattening] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyByFlattening
 func CGPathCreateCopyByFlattening(path CGPathRef, flatteningThreshold float64) CGPathRef {
@@ -15475,22 +16797,25 @@ func CGPathCreateCopyByFlattening(path CGPathRef, flatteningThreshold float64) C
 	return result
 }
 
-var _cGPathCreateCopyByIntersectingPath func(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef
+var _cGPathCreateCopyByIntersectingPathSymbol uintptr
 var _cGPathCreateCopyByIntersectingPathErr error
 
 // TryCGPathCreateCopyByIntersectingPath is like [CGPathCreateCopyByIntersectingPath] but returns an error
 // instead of panicking if CGPathCreateCopyByIntersectingPath is unavailable at run time.
 func TryCGPathCreateCopyByIntersectingPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) (CGPathRef, error) {
-	if _cGPathCreateCopyByIntersectingPath == nil {
+	if _cGPathCreateCopyByIntersectingPathSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyByIntersectingPath", "13.0", _cGPathCreateCopyByIntersectingPathErr)
 	}
-	return _cGPathCreateCopyByIntersectingPath(path, maskPath, evenOddFillRule), nil
+	_r1 := appleffi.Call3(_cGPathCreateCopyByIntersectingPathSymbol, uintptr(path), uintptr(maskPath), ffiBoolToUintptr(evenOddFillRule))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyByIntersectingPath.
 //
 // It panics if CGPathCreateCopyByIntersectingPath is unavailable at run time;
 // use [TryCGPathCreateCopyByIntersectingPath] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyByIntersectingPath
 func CGPathCreateCopyByIntersectingPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef {
@@ -15501,22 +16826,25 @@ func CGPathCreateCopyByIntersectingPath(path CGPathRef, maskPath CGPathRef, even
 	return result
 }
 
-var _cGPathCreateCopyByNormalizing func(path CGPathRef, evenOddFillRule bool) CGPathRef
+var _cGPathCreateCopyByNormalizingSymbol uintptr
 var _cGPathCreateCopyByNormalizingErr error
 
 // TryCGPathCreateCopyByNormalizing is like [CGPathCreateCopyByNormalizing] but returns an error
 // instead of panicking if CGPathCreateCopyByNormalizing is unavailable at run time.
 func TryCGPathCreateCopyByNormalizing(path CGPathRef, evenOddFillRule bool) (CGPathRef, error) {
-	if _cGPathCreateCopyByNormalizing == nil {
+	if _cGPathCreateCopyByNormalizingSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyByNormalizing", "13.0", _cGPathCreateCopyByNormalizingErr)
 	}
-	return _cGPathCreateCopyByNormalizing(path, evenOddFillRule), nil
+	_r1 := appleffi.Call2(_cGPathCreateCopyByNormalizingSymbol, uintptr(path), ffiBoolToUintptr(evenOddFillRule))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyByNormalizing.
 //
 // It panics if CGPathCreateCopyByNormalizing is unavailable at run time;
 // use [TryCGPathCreateCopyByNormalizing] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyByNormalizing
 func CGPathCreateCopyByNormalizing(path CGPathRef, evenOddFillRule bool) CGPathRef {
@@ -15527,22 +16855,37 @@ func CGPathCreateCopyByNormalizing(path CGPathRef, evenOddFillRule bool) CGPathR
 	return result
 }
 
-var _cGPathCreateCopyByStrokingPath func(path CGPathRef, transform *corefoundation.CGAffineTransform, lineWidth float64, lineCap CGLineCap, lineJoin CGLineJoin, miterLimit float64) CGPathRef
+var _cGPathCreateCopyByStrokingPathSymbol uintptr
 var _cGPathCreateCopyByStrokingPathErr error
 
 // TryCGPathCreateCopyByStrokingPath is like [CGPathCreateCopyByStrokingPath] but returns an error
 // instead of panicking if CGPathCreateCopyByStrokingPath is unavailable at run time.
 func TryCGPathCreateCopyByStrokingPath(path CGPathRef, transform *corefoundation.CGAffineTransform, lineWidth float64, lineCap CGLineCap, lineJoin CGLineJoin, miterLimit float64) (CGPathRef, error) {
-	if _cGPathCreateCopyByStrokingPath == nil {
+	if _cGPathCreateCopyByStrokingPathSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyByStrokingPath", "10.7", _cGPathCreateCopyByStrokingPathErr)
 	}
-	return _cGPathCreateCopyByStrokingPath(path, transform, lineWidth, lineCap, lineJoin, miterLimit), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if transform != nil {
+		_pinner.Pin(transform)
+	}
+	_args[0] = uintptr(path)
+	_args[1] = uintptr(unsafe.Pointer(transform))
+	_args[2] = uintptr(math.Float64bits(lineWidth))
+	_args[3] = uintptr(lineCap)
+	_args[4] = uintptr(lineJoin)
+	_args[5] = uintptr(math.Float64bits(miterLimit))
+	_r1, _, _ := appleffi.Call(_cGPathCreateCopyByStrokingPathSymbol, 6, &_args, 0x24)
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyByStrokingPath creates a stroked copy of another path.
 //
 // It panics if CGPathCreateCopyByStrokingPath is unavailable at run time;
 // use [TryCGPathCreateCopyByStrokingPath] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyByStrokingPath
 func CGPathCreateCopyByStrokingPath(path CGPathRef, transform *corefoundation.CGAffineTransform, lineWidth float64, lineCap CGLineCap, lineJoin CGLineJoin, miterLimit float64) CGPathRef {
@@ -15553,22 +16896,25 @@ func CGPathCreateCopyByStrokingPath(path CGPathRef, transform *corefoundation.CG
 	return result
 }
 
-var _cGPathCreateCopyBySubtractingPath func(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef
+var _cGPathCreateCopyBySubtractingPathSymbol uintptr
 var _cGPathCreateCopyBySubtractingPathErr error
 
 // TryCGPathCreateCopyBySubtractingPath is like [CGPathCreateCopyBySubtractingPath] but returns an error
 // instead of panicking if CGPathCreateCopyBySubtractingPath is unavailable at run time.
 func TryCGPathCreateCopyBySubtractingPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) (CGPathRef, error) {
-	if _cGPathCreateCopyBySubtractingPath == nil {
+	if _cGPathCreateCopyBySubtractingPathSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyBySubtractingPath", "13.0", _cGPathCreateCopyBySubtractingPathErr)
 	}
-	return _cGPathCreateCopyBySubtractingPath(path, maskPath, evenOddFillRule), nil
+	_r1 := appleffi.Call3(_cGPathCreateCopyBySubtractingPathSymbol, uintptr(path), uintptr(maskPath), ffiBoolToUintptr(evenOddFillRule))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyBySubtractingPath.
 //
 // It panics if CGPathCreateCopyBySubtractingPath is unavailable at run time;
 // use [TryCGPathCreateCopyBySubtractingPath] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyBySubtractingPath
 func CGPathCreateCopyBySubtractingPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef {
@@ -15579,22 +16925,25 @@ func CGPathCreateCopyBySubtractingPath(path CGPathRef, maskPath CGPathRef, evenO
 	return result
 }
 
-var _cGPathCreateCopyBySymmetricDifferenceOfPath func(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef
+var _cGPathCreateCopyBySymmetricDifferenceOfPathSymbol uintptr
 var _cGPathCreateCopyBySymmetricDifferenceOfPathErr error
 
 // TryCGPathCreateCopyBySymmetricDifferenceOfPath is like [CGPathCreateCopyBySymmetricDifferenceOfPath] but returns an error
 // instead of panicking if CGPathCreateCopyBySymmetricDifferenceOfPath is unavailable at run time.
 func TryCGPathCreateCopyBySymmetricDifferenceOfPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) (CGPathRef, error) {
-	if _cGPathCreateCopyBySymmetricDifferenceOfPath == nil {
+	if _cGPathCreateCopyBySymmetricDifferenceOfPathSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyBySymmetricDifferenceOfPath", "13.0", _cGPathCreateCopyBySymmetricDifferenceOfPathErr)
 	}
-	return _cGPathCreateCopyBySymmetricDifferenceOfPath(path, maskPath, evenOddFillRule), nil
+	_r1 := appleffi.Call3(_cGPathCreateCopyBySymmetricDifferenceOfPathSymbol, uintptr(path), uintptr(maskPath), ffiBoolToUintptr(evenOddFillRule))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyBySymmetricDifferenceOfPath.
 //
 // It panics if CGPathCreateCopyBySymmetricDifferenceOfPath is unavailable at run time;
 // use [TryCGPathCreateCopyBySymmetricDifferenceOfPath] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyBySymmetricDifferenceOfPath
 func CGPathCreateCopyBySymmetricDifferenceOfPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef {
@@ -15605,22 +16954,25 @@ func CGPathCreateCopyBySymmetricDifferenceOfPath(path CGPathRef, maskPath CGPath
 	return result
 }
 
-var _cGPathCreateCopyByTransformingPath func(path CGPathRef, transform *corefoundation.CGAffineTransform) CGPathRef
+var _cGPathCreateCopyByTransformingPathSymbol uintptr
 var _cGPathCreateCopyByTransformingPathErr error
 
 // TryCGPathCreateCopyByTransformingPath is like [CGPathCreateCopyByTransformingPath] but returns an error
 // instead of panicking if CGPathCreateCopyByTransformingPath is unavailable at run time.
 func TryCGPathCreateCopyByTransformingPath(path CGPathRef, transform *corefoundation.CGAffineTransform) (CGPathRef, error) {
-	if _cGPathCreateCopyByTransformingPath == nil {
+	if _cGPathCreateCopyByTransformingPathSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyByTransformingPath", "10.7", _cGPathCreateCopyByTransformingPathErr)
 	}
-	return _cGPathCreateCopyByTransformingPath(path, transform), nil
+	_r1 := appleffi.Call2(_cGPathCreateCopyByTransformingPathSymbol, uintptr(path), uintptr(unsafe.Pointer(transform)))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyByTransformingPath creates an immutable copy of a graphics path transformed by a transformation matrix.
 //
 // It panics if CGPathCreateCopyByTransformingPath is unavailable at run time;
 // use [TryCGPathCreateCopyByTransformingPath] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/copy(using:)
 func CGPathCreateCopyByTransformingPath(path CGPathRef, transform *corefoundation.CGAffineTransform) CGPathRef {
@@ -15631,22 +16983,25 @@ func CGPathCreateCopyByTransformingPath(path CGPathRef, transform *corefoundatio
 	return result
 }
 
-var _cGPathCreateCopyByUnioningPath func(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef
+var _cGPathCreateCopyByUnioningPathSymbol uintptr
 var _cGPathCreateCopyByUnioningPathErr error
 
 // TryCGPathCreateCopyByUnioningPath is like [CGPathCreateCopyByUnioningPath] but returns an error
 // instead of panicking if CGPathCreateCopyByUnioningPath is unavailable at run time.
 func TryCGPathCreateCopyByUnioningPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) (CGPathRef, error) {
-	if _cGPathCreateCopyByUnioningPath == nil {
+	if _cGPathCreateCopyByUnioningPathSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyByUnioningPath", "13.0", _cGPathCreateCopyByUnioningPathErr)
 	}
-	return _cGPathCreateCopyByUnioningPath(path, maskPath, evenOddFillRule), nil
+	_r1 := appleffi.Call3(_cGPathCreateCopyByUnioningPathSymbol, uintptr(path), uintptr(maskPath), ffiBoolToUintptr(evenOddFillRule))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyByUnioningPath.
 //
 // It panics if CGPathCreateCopyByUnioningPath is unavailable at run time;
 // use [TryCGPathCreateCopyByUnioningPath] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyByUnioningPath
 func CGPathCreateCopyByUnioningPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef {
@@ -15657,22 +17012,25 @@ func CGPathCreateCopyByUnioningPath(path CGPathRef, maskPath CGPathRef, evenOddF
 	return result
 }
 
-var _cGPathCreateCopyOfLineByIntersectingPath func(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef
+var _cGPathCreateCopyOfLineByIntersectingPathSymbol uintptr
 var _cGPathCreateCopyOfLineByIntersectingPathErr error
 
 // TryCGPathCreateCopyOfLineByIntersectingPath is like [CGPathCreateCopyOfLineByIntersectingPath] but returns an error
 // instead of panicking if CGPathCreateCopyOfLineByIntersectingPath is unavailable at run time.
 func TryCGPathCreateCopyOfLineByIntersectingPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) (CGPathRef, error) {
-	if _cGPathCreateCopyOfLineByIntersectingPath == nil {
+	if _cGPathCreateCopyOfLineByIntersectingPathSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyOfLineByIntersectingPath", "13.0", _cGPathCreateCopyOfLineByIntersectingPathErr)
 	}
-	return _cGPathCreateCopyOfLineByIntersectingPath(path, maskPath, evenOddFillRule), nil
+	_r1 := appleffi.Call3(_cGPathCreateCopyOfLineByIntersectingPathSymbol, uintptr(path), uintptr(maskPath), ffiBoolToUintptr(evenOddFillRule))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyOfLineByIntersectingPath.
 //
 // It panics if CGPathCreateCopyOfLineByIntersectingPath is unavailable at run time;
 // use [TryCGPathCreateCopyOfLineByIntersectingPath] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyOfLineByIntersectingPath
 func CGPathCreateCopyOfLineByIntersectingPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef {
@@ -15683,22 +17041,25 @@ func CGPathCreateCopyOfLineByIntersectingPath(path CGPathRef, maskPath CGPathRef
 	return result
 }
 
-var _cGPathCreateCopyOfLineBySubtractingPath func(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef
+var _cGPathCreateCopyOfLineBySubtractingPathSymbol uintptr
 var _cGPathCreateCopyOfLineBySubtractingPathErr error
 
 // TryCGPathCreateCopyOfLineBySubtractingPath is like [CGPathCreateCopyOfLineBySubtractingPath] but returns an error
 // instead of panicking if CGPathCreateCopyOfLineBySubtractingPath is unavailable at run time.
 func TryCGPathCreateCopyOfLineBySubtractingPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) (CGPathRef, error) {
-	if _cGPathCreateCopyOfLineBySubtractingPath == nil {
+	if _cGPathCreateCopyOfLineBySubtractingPathSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathCreateCopyOfLineBySubtractingPath", "13.0", _cGPathCreateCopyOfLineBySubtractingPathErr)
 	}
-	return _cGPathCreateCopyOfLineBySubtractingPath(path, maskPath, evenOddFillRule), nil
+	_r1 := appleffi.Call3(_cGPathCreateCopyOfLineBySubtractingPathSymbol, uintptr(path), uintptr(maskPath), ffiBoolToUintptr(evenOddFillRule))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathCreateCopyOfLineBySubtractingPath.
 //
 // It panics if CGPathCreateCopyOfLineBySubtractingPath is unavailable at run time;
 // use [TryCGPathCreateCopyOfLineBySubtractingPath] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateCopyOfLineBySubtractingPath
 func CGPathCreateCopyOfLineBySubtractingPath(path CGPathRef, maskPath CGPathRef, evenOddFillRule bool) CGPathRef {
@@ -15726,6 +17087,8 @@ func TryCGPathCreateMutable() (CGMutablePathRef, error) {
 // It panics if CGPathCreateMutable is unavailable at run time;
 // use [TryCGPathCreateMutable] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGMutablePath/init()
 func CGPathCreateMutable() CGMutablePathRef {
 	result, callErr := TryCGPathCreateMutable()
@@ -15751,6 +17114,8 @@ func TryCGPathCreateMutableCopy(path CGPathRef) (CGMutablePathRef, error) {
 //
 // It panics if CGPathCreateMutableCopy is unavailable at run time;
 // use [TryCGPathCreateMutableCopy] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/mutableCopy()
 func CGPathCreateMutableCopy(path CGPathRef) CGMutablePathRef {
@@ -15778,6 +17143,8 @@ func TryCGPathCreateMutableCopyByTransformingPath(path CGPathRef, transform *cor
 // It panics if CGPathCreateMutableCopyByTransformingPath is unavailable at run time;
 // use [TryCGPathCreateMutableCopyByTransformingPath] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/mutableCopy(using:)
 func CGPathCreateMutableCopyByTransformingPath(path CGPathRef, transform *corefoundation.CGAffineTransform) CGMutablePathRef {
 	result, callErr := TryCGPathCreateMutableCopyByTransformingPath(path, transform)
@@ -15787,22 +17154,25 @@ func CGPathCreateMutableCopyByTransformingPath(path CGPathRef, transform *corefo
 	return result
 }
 
-var _cGPathCreateSeparateComponents func(path CGPathRef, evenOddFillRule bool) corefoundation.CFArrayRef
+var _cGPathCreateSeparateComponentsSymbol uintptr
 var _cGPathCreateSeparateComponentsErr error
 
 // TryCGPathCreateSeparateComponents is like [CGPathCreateSeparateComponents] but returns an error
 // instead of panicking if CGPathCreateSeparateComponents is unavailable at run time.
 func TryCGPathCreateSeparateComponents(path CGPathRef, evenOddFillRule bool) (corefoundation.CFArrayRef, error) {
-	if _cGPathCreateSeparateComponents == nil {
+	if _cGPathCreateSeparateComponentsSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CGPathCreateSeparateComponents", "13.0", _cGPathCreateSeparateComponentsErr)
 	}
-	return _cGPathCreateSeparateComponents(path, evenOddFillRule), nil
+	_r1 := appleffi.Call2(_cGPathCreateSeparateComponentsSymbol, uintptr(path), ffiBoolToUintptr(evenOddFillRule))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // CGPathCreateSeparateComponents.
 //
 // It panics if CGPathCreateSeparateComponents is unavailable at run time;
 // use [TryCGPathCreateSeparateComponents] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathCreateSeparateComponents
 func CGPathCreateSeparateComponents(path CGPathRef, evenOddFillRule bool) corefoundation.CFArrayRef {
@@ -15830,6 +17200,8 @@ func TryCGPathCreateWithEllipseInRect(rect corefoundation.CGRect, transform *cor
 // It panics if CGPathCreateWithEllipseInRect is unavailable at run time;
 // use [TryCGPathCreateWithEllipseInRect] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/init(ellipseIn:transform:)
 func CGPathCreateWithEllipseInRect(rect corefoundation.CGRect, transform *corefoundation.CGAffineTransform) CGPathRef {
 	result, callErr := TryCGPathCreateWithEllipseInRect(rect, transform)
@@ -15855,6 +17227,8 @@ func TryCGPathCreateWithRect(rect corefoundation.CGRect, transform *corefoundati
 //
 // It panics if CGPathCreateWithRect is unavailable at run time;
 // use [TryCGPathCreateWithRect] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/init(rect:transform:)
 func CGPathCreateWithRect(rect corefoundation.CGRect, transform *corefoundation.CGAffineTransform) CGPathRef {
@@ -15882,6 +17256,8 @@ func TryCGPathCreateWithRoundedRect(rect corefoundation.CGRect, cornerWidth floa
 // It panics if CGPathCreateWithRoundedRect is unavailable at run time;
 // use [TryCGPathCreateWithRoundedRect] to get an error instead.
 //
+// Introduced in macOS 10.9.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/init(roundedRect:cornerWidth:cornerHeight:transform:)
 func CGPathCreateWithRoundedRect(rect corefoundation.CGRect, cornerWidth float64, cornerHeight float64, transform *corefoundation.CGAffineTransform) CGPathRef {
 	result, callErr := TryCGPathCreateWithRoundedRect(rect, cornerWidth, cornerHeight, transform)
@@ -15891,22 +17267,25 @@ func CGPathCreateWithRoundedRect(rect corefoundation.CGRect, cornerWidth float64
 	return result
 }
 
-var _cGPathEqualToPath func(path1 CGPathRef, path2 CGPathRef) bool
+var _cGPathEqualToPathSymbol uintptr
 var _cGPathEqualToPathErr error
 
 // TryCGPathEqualToPath is like [CGPathEqualToPath] but returns an error
 // instead of panicking if CGPathEqualToPath is unavailable at run time.
 func TryCGPathEqualToPath(path1 CGPathRef, path2 CGPathRef) (bool, error) {
-	if _cGPathEqualToPath == nil {
+	if _cGPathEqualToPathSymbol == 0 {
 		return false, symbolCallError("CGPathEqualToPath", "10.2", _cGPathEqualToPathErr)
 	}
-	return _cGPathEqualToPath(path1, path2), nil
+	_r1 := appleffi.Call2(_cGPathEqualToPathSymbol, uintptr(path1), uintptr(path2))
+	return byte(_r1) != 0, nil
 }
 
 // CGPathEqualToPath indicates whether two graphics paths are equivalent.
 //
 // It panics if CGPathEqualToPath is unavailable at run time;
 // use [TryCGPathEqualToPath] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathEqualToPath
 func CGPathEqualToPath(path1 CGPathRef, path2 CGPathRef) bool {
@@ -15934,6 +17313,8 @@ func TryCGPathGetBoundingBox(path CGPathRef) (corefoundation.CGRect, error) {
 // It panics if CGPathGetBoundingBox is unavailable at run time;
 // use [TryCGPathGetBoundingBox] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/boundingBox
 func CGPathGetBoundingBox(path CGPathRef) corefoundation.CGRect {
 	result, callErr := TryCGPathGetBoundingBox(path)
@@ -15959,6 +17340,8 @@ func TryCGPathGetCurrentPoint(path CGPathRef) (corefoundation.CGPoint, error) {
 //
 // It panics if CGPathGetCurrentPoint is unavailable at run time;
 // use [TryCGPathGetCurrentPoint] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/currentPoint
 func CGPathGetCurrentPoint(path CGPathRef) corefoundation.CGPoint {
@@ -15986,6 +17369,8 @@ func TryCGPathGetPathBoundingBox(path CGPathRef) (corefoundation.CGRect, error) 
 // It panics if CGPathGetPathBoundingBox is unavailable at run time;
 // use [TryCGPathGetPathBoundingBox] to get an error instead.
 //
+// Introduced in macOS 10.6.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/boundingBoxOfPath
 func CGPathGetPathBoundingBox(path CGPathRef) corefoundation.CGRect {
 	result, callErr := TryCGPathGetPathBoundingBox(path)
@@ -15995,22 +17380,25 @@ func CGPathGetPathBoundingBox(path CGPathRef) corefoundation.CGRect {
 	return result
 }
 
-var _cGPathGetTypeID func() uint
+var _cGPathGetTypeIDSymbol uintptr
 var _cGPathGetTypeIDErr error
 
 // TryCGPathGetTypeID is like [CGPathGetTypeID] but returns an error
 // instead of panicking if CGPathGetTypeID is unavailable at run time.
 func TryCGPathGetTypeID() (uint, error) {
-	if _cGPathGetTypeID == nil {
+	if _cGPathGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGPathGetTypeID", "10.2", _cGPathGetTypeIDErr)
 	}
-	return _cGPathGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGPathGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGPathGetTypeID returns the Core Foundation type identifier for Core Graphics paths.
 //
 // It panics if CGPathGetTypeID is unavailable at run time;
 // use [TryCGPathGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/typeID
 func CGPathGetTypeID() uint {
@@ -16021,22 +17409,25 @@ func CGPathGetTypeID() uint {
 	return result
 }
 
-var _cGPathIntersectsPath func(path1 CGPathRef, path2 CGPathRef, evenOddFillRule bool) bool
+var _cGPathIntersectsPathSymbol uintptr
 var _cGPathIntersectsPathErr error
 
 // TryCGPathIntersectsPath is like [CGPathIntersectsPath] but returns an error
 // instead of panicking if CGPathIntersectsPath is unavailable at run time.
 func TryCGPathIntersectsPath(path1 CGPathRef, path2 CGPathRef, evenOddFillRule bool) (bool, error) {
-	if _cGPathIntersectsPath == nil {
+	if _cGPathIntersectsPathSymbol == 0 {
 		return false, symbolCallError("CGPathIntersectsPath", "13.0", _cGPathIntersectsPathErr)
 	}
-	return _cGPathIntersectsPath(path1, path2, evenOddFillRule), nil
+	_r1 := appleffi.Call3(_cGPathIntersectsPathSymbol, uintptr(path1), uintptr(path2), ffiBoolToUintptr(evenOddFillRule))
+	return byte(_r1) != 0, nil
 }
 
 // CGPathIntersectsPath.
 //
 // It panics if CGPathIntersectsPath is unavailable at run time;
 // use [TryCGPathIntersectsPath] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathIntersectsPath
 func CGPathIntersectsPath(path1 CGPathRef, path2 CGPathRef, evenOddFillRule bool) bool {
@@ -16047,22 +17438,25 @@ func CGPathIntersectsPath(path1 CGPathRef, path2 CGPathRef, evenOddFillRule bool
 	return result
 }
 
-var _cGPathIsEmpty func(path CGPathRef) bool
+var _cGPathIsEmptySymbol uintptr
 var _cGPathIsEmptyErr error
 
 // TryCGPathIsEmpty is like [CGPathIsEmpty] but returns an error
 // instead of panicking if CGPathIsEmpty is unavailable at run time.
 func TryCGPathIsEmpty(path CGPathRef) (bool, error) {
-	if _cGPathIsEmpty == nil {
+	if _cGPathIsEmptySymbol == 0 {
 		return false, symbolCallError("CGPathIsEmpty", "10.2", _cGPathIsEmptyErr)
 	}
-	return _cGPathIsEmpty(path), nil
+	_r1 := appleffi.Call1(_cGPathIsEmptySymbol, uintptr(path))
+	return byte(_r1) != 0, nil
 }
 
 // CGPathIsEmpty indicates whether or not a graphics path is empty.
 //
 // It panics if CGPathIsEmpty is unavailable at run time;
 // use [TryCGPathIsEmpty] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/isEmpty
 func CGPathIsEmpty(path CGPathRef) bool {
@@ -16073,22 +17467,25 @@ func CGPathIsEmpty(path CGPathRef) bool {
 	return result
 }
 
-var _cGPathIsRect func(path CGPathRef, rect *corefoundation.CGRect) bool
+var _cGPathIsRectSymbol uintptr
 var _cGPathIsRectErr error
 
 // TryCGPathIsRect is like [CGPathIsRect] but returns an error
 // instead of panicking if CGPathIsRect is unavailable at run time.
 func TryCGPathIsRect(path CGPathRef, rect *corefoundation.CGRect) (bool, error) {
-	if _cGPathIsRect == nil {
+	if _cGPathIsRectSymbol == 0 {
 		return false, symbolCallError("CGPathIsRect", "10.2", _cGPathIsRectErr)
 	}
-	return _cGPathIsRect(path, rect), nil
+	_r1 := appleffi.Call2(_cGPathIsRectSymbol, uintptr(path), uintptr(unsafe.Pointer(rect)))
+	return byte(_r1) != 0, nil
 }
 
 // CGPathIsRect indicates whether or not a graphics path represents a rectangle.
 //
 // It panics if CGPathIsRect is unavailable at run time;
 // use [TryCGPathIsRect] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPath/isRect(_:)
 func CGPathIsRect(path CGPathRef, rect *corefoundation.CGRect) bool {
@@ -16117,6 +17514,8 @@ func TryCGPathMoveToPoint(path CGMutablePathRef, m *corefoundation.CGAffineTrans
 // It panics if CGPathMoveToPoint is unavailable at run time;
 // use [TryCGPathMoveToPoint] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathMoveToPoint
 func CGPathMoveToPoint(path CGMutablePathRef, m *corefoundation.CGAffineTransform, x float64, y float64) {
 	if callErr := TryCGPathMoveToPoint(path, m, x, y); callErr != nil {
@@ -16124,16 +17523,16 @@ func CGPathMoveToPoint(path CGMutablePathRef, m *corefoundation.CGAffineTransfor
 	}
 }
 
-var _cGPathRelease func(path CGPathRef)
+var _cGPathReleaseSymbol uintptr
 var _cGPathReleaseErr error
 
 // TryCGPathRelease is like [CGPathRelease] but returns an error
 // instead of panicking if CGPathRelease is unavailable at run time.
 func TryCGPathRelease(path CGPathRef) error {
-	if _cGPathRelease == nil {
+	if _cGPathReleaseSymbol == 0 {
 		return symbolCallError("CGPathRelease", "10.2", _cGPathReleaseErr)
 	}
-	_cGPathRelease(path)
+	appleffi.Call1(_cGPathReleaseSymbol, uintptr(path))
 	return nil
 }
 
@@ -16142,6 +17541,8 @@ func TryCGPathRelease(path CGPathRef) error {
 // It panics if CGPathRelease is unavailable at run time;
 // use [TryCGPathRelease] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathRelease
 func CGPathRelease(path CGPathRef) {
 	if callErr := TryCGPathRelease(path); callErr != nil {
@@ -16149,22 +17550,25 @@ func CGPathRelease(path CGPathRef) {
 	}
 }
 
-var _cGPathRetain func(path CGPathRef) CGPathRef
+var _cGPathRetainSymbol uintptr
 var _cGPathRetainErr error
 
 // TryCGPathRetain is like [CGPathRetain] but returns an error
 // instead of panicking if CGPathRetain is unavailable at run time.
 func TryCGPathRetain(path CGPathRef) (CGPathRef, error) {
-	if _cGPathRetain == nil {
+	if _cGPathRetainSymbol == 0 {
 		return *new(CGPathRef), symbolCallError("CGPathRetain", "10.2", _cGPathRetainErr)
 	}
-	return _cGPathRetain(path), nil
+	_r1 := appleffi.Call1(_cGPathRetainSymbol, uintptr(path))
+	return CGPathRef(_r1), nil
 }
 
 // CGPathRetain increments the retain count of a graphics path.
 //
 // It panics if CGPathRetain is unavailable at run time;
 // use [TryCGPathRetain] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPathRetain
 func CGPathRetain(path CGPathRef) CGPathRef {
@@ -16192,6 +17596,8 @@ func TryCGPatternCreate(info unsafe.Pointer, bounds corefoundation.CGRect, matri
 // It panics if CGPatternCreate is unavailable at run time;
 // use [TryCGPatternCreate] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPattern/init(info:bounds:matrix:xStep:yStep:tiling:isColored:callbacks:)
 func CGPatternCreate(info unsafe.Pointer, bounds corefoundation.CGRect, matrix corefoundation.CGAffineTransform, xStep float64, yStep float64, tiling CGPatternTiling, isColored bool, callbacks *CGPatternCallbacks) CGPatternRef {
 	result, callErr := TryCGPatternCreate(info, bounds, matrix, xStep, yStep, tiling, isColored, callbacks)
@@ -16201,22 +17607,25 @@ func CGPatternCreate(info unsafe.Pointer, bounds corefoundation.CGRect, matrix c
 	return result
 }
 
-var _cGPatternGetTypeID func() uint
+var _cGPatternGetTypeIDSymbol uintptr
 var _cGPatternGetTypeIDErr error
 
 // TryCGPatternGetTypeID is like [CGPatternGetTypeID] but returns an error
 // instead of panicking if CGPatternGetTypeID is unavailable at run time.
 func TryCGPatternGetTypeID() (uint, error) {
-	if _cGPatternGetTypeID == nil {
+	if _cGPatternGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGPatternGetTypeID", "10.2", _cGPatternGetTypeIDErr)
 	}
-	return _cGPatternGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGPatternGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGPatternGetTypeID returns the type identifier for Core Graphics patterns.
 //
 // It panics if CGPatternGetTypeID is unavailable at run time;
 // use [TryCGPatternGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPattern/typeID
 func CGPatternGetTypeID() uint {
@@ -16245,6 +17654,8 @@ func TryCGPatternRelease(pattern CGPatternRef) error {
 // It panics if CGPatternRelease is unavailable at run time;
 // use [TryCGPatternRelease] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPatternRelease
 func CGPatternRelease(pattern CGPatternRef) {
 	if callErr := TryCGPatternRelease(pattern); callErr != nil {
@@ -16268,6 +17679,8 @@ func TryCGPatternRetain(pattern CGPatternRef) (CGPatternRef, error) {
 //
 // It panics if CGPatternRetain is unavailable at run time;
 // use [TryCGPatternRetain] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPatternRetain
 func CGPatternRetain(pattern CGPatternRef) CGPatternRef {
@@ -16295,6 +17708,8 @@ func TryCGPointApplyAffineTransform(point corefoundation.CGPoint, t corefoundati
 // It panics if CGPointApplyAffineTransform is unavailable at run time;
 // use [TryCGPointApplyAffineTransform] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPointApplyAffineTransform(_:_:)
 func CGPointApplyAffineTransform(point corefoundation.CGPoint, t corefoundation.CGAffineTransform) corefoundation.CGPoint {
 	result, callErr := TryCGPointApplyAffineTransform(point, t)
@@ -16320,6 +17735,8 @@ func TryCGPointCreateDictionaryRepresentation(point corefoundation.CGPoint) (cor
 //
 // It panics if CGPointCreateDictionaryRepresentation is unavailable at run time;
 // use [TryCGPointCreateDictionaryRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPointCreateDictionaryRepresentation(_:)
 func CGPointCreateDictionaryRepresentation(point corefoundation.CGPoint) corefoundation.CFDictionaryRef {
@@ -16347,6 +17764,10 @@ func TryCGPointEqualToPoint(point1 corefoundation.CGPoint, point2 corefoundation
 // It panics if CGPointEqualToPoint is unavailable at run time;
 // use [TryCGPointEqualToPoint] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
+// Deprecated: The [CGPoint](<https://developer.apple.com/documentation/CoreFoundation/CGPoint>) type adopts the [Equatable] protocol; use the `==` operator instead.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPointEqualToPoint(_:_:)
 func CGPointEqualToPoint(point1 corefoundation.CGPoint, point2 corefoundation.CGPoint) bool {
 	result, callErr := TryCGPointEqualToPoint(point1, point2)
@@ -16356,22 +17777,25 @@ func CGPointEqualToPoint(point1 corefoundation.CGPoint, point2 corefoundation.CG
 	return result
 }
 
-var _cGPointMakeWithDictionaryRepresentation func(dict corefoundation.CFDictionaryRef, point *corefoundation.CGPoint) bool
+var _cGPointMakeWithDictionaryRepresentationSymbol uintptr
 var _cGPointMakeWithDictionaryRepresentationErr error
 
 // TryCGPointMakeWithDictionaryRepresentation is like [CGPointMakeWithDictionaryRepresentation] but returns an error
 // instead of panicking if CGPointMakeWithDictionaryRepresentation is unavailable at run time.
 func TryCGPointMakeWithDictionaryRepresentation(dict corefoundation.CFDictionaryRef, point *corefoundation.CGPoint) (bool, error) {
-	if _cGPointMakeWithDictionaryRepresentation == nil {
+	if _cGPointMakeWithDictionaryRepresentationSymbol == 0 {
 		return false, symbolCallError("CGPointMakeWithDictionaryRepresentation", "10.5", _cGPointMakeWithDictionaryRepresentationErr)
 	}
-	return _cGPointMakeWithDictionaryRepresentation(dict, point), nil
+	_r1 := appleffi.Call2(_cGPointMakeWithDictionaryRepresentationSymbol, uintptr(dict), uintptr(unsafe.Pointer(point)))
+	return byte(_r1) != 0, nil
 }
 
 // CGPointMakeWithDictionaryRepresentation fills in a point using the contents of the specified dictionary.
 //
 // It panics if CGPointMakeWithDictionaryRepresentation is unavailable at run time;
 // use [TryCGPointMakeWithDictionaryRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPointMakeWithDictionaryRepresentation(_:_:)
 func CGPointMakeWithDictionaryRepresentation(dict corefoundation.CFDictionaryRef, point *corefoundation.CGPoint) bool {
@@ -16399,6 +17823,8 @@ func TryCGPostMouseEvent(mouseCursorPosition corefoundation.CGPoint, updateMouse
 // It panics if CGPostMouseEvent is unavailable at run time;
 // use [TryCGPostMouseEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPostMouseEvent
@@ -16410,22 +17836,25 @@ func CGPostMouseEvent(mouseCursorPosition corefoundation.CGPoint, updateMouseCur
 	return result
 }
 
-var _cGPostScrollWheelEvent func(wheelCount CGWheelCount, wheel1 int32) CGError
+var _cGPostScrollWheelEventSymbol uintptr
 var _cGPostScrollWheelEventErr error
 
 // TryCGPostScrollWheelEvent is like [CGPostScrollWheelEvent] but returns an error
 // instead of panicking if CGPostScrollWheelEvent is unavailable at run time.
 func TryCGPostScrollWheelEvent(wheelCount CGWheelCount, wheel1 int32) (CGError, error) {
-	if _cGPostScrollWheelEvent == nil {
+	if _cGPostScrollWheelEventSymbol == 0 {
 		return *new(CGError), symbolCallError("CGPostScrollWheelEvent", "10.0", _cGPostScrollWheelEventErr)
 	}
-	return _cGPostScrollWheelEvent(wheelCount, wheel1), nil
+	_r1 := appleffi.Call2(_cGPostScrollWheelEventSymbol, uintptr(wheelCount), uintptr(wheel1))
+	return CGError(_r1), nil
 }
 
 // CGPostScrollWheelEvent synthesizes a low-level scrolling event on the local machine.
 //
 // It panics if CGPostScrollWheelEvent is unavailable at run time;
 // use [TryCGPostScrollWheelEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -16438,22 +17867,25 @@ func CGPostScrollWheelEvent(wheelCount CGWheelCount, wheel1 int32) CGError {
 	return result
 }
 
-var _cGPreflightListenEventAccess func() bool
+var _cGPreflightListenEventAccessSymbol uintptr
 var _cGPreflightListenEventAccessErr error
 
 // TryCGPreflightListenEventAccess is like [CGPreflightListenEventAccess] but returns an error
 // instead of panicking if CGPreflightListenEventAccess is unavailable at run time.
 func TryCGPreflightListenEventAccess() (bool, error) {
-	if _cGPreflightListenEventAccess == nil {
+	if _cGPreflightListenEventAccessSymbol == 0 {
 		return false, symbolCallError("CGPreflightListenEventAccess", "10.15", _cGPreflightListenEventAccessErr)
 	}
-	return _cGPreflightListenEventAccess(), nil
+	_r1 := appleffi.Call0(_cGPreflightListenEventAccessSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // CGPreflightListenEventAccess.
 //
 // It panics if CGPreflightListenEventAccess is unavailable at run time;
 // use [TryCGPreflightListenEventAccess] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPreflightListenEventAccess()
 func CGPreflightListenEventAccess() bool {
@@ -16464,22 +17896,25 @@ func CGPreflightListenEventAccess() bool {
 	return result
 }
 
-var _cGPreflightPostEventAccess func() bool
+var _cGPreflightPostEventAccessSymbol uintptr
 var _cGPreflightPostEventAccessErr error
 
 // TryCGPreflightPostEventAccess is like [CGPreflightPostEventAccess] but returns an error
 // instead of panicking if CGPreflightPostEventAccess is unavailable at run time.
 func TryCGPreflightPostEventAccess() (bool, error) {
-	if _cGPreflightPostEventAccess == nil {
+	if _cGPreflightPostEventAccessSymbol == 0 {
 		return false, symbolCallError("CGPreflightPostEventAccess", "10.15", _cGPreflightPostEventAccessErr)
 	}
-	return _cGPreflightPostEventAccess(), nil
+	_r1 := appleffi.Call0(_cGPreflightPostEventAccessSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // CGPreflightPostEventAccess.
 //
 // It panics if CGPreflightPostEventAccess is unavailable at run time;
 // use [TryCGPreflightPostEventAccess] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPreflightPostEventAccess()
 func CGPreflightPostEventAccess() bool {
@@ -16490,22 +17925,25 @@ func CGPreflightPostEventAccess() bool {
 	return result
 }
 
-var _cGPreflightScreenCaptureAccess func() bool
+var _cGPreflightScreenCaptureAccessSymbol uintptr
 var _cGPreflightScreenCaptureAccessErr error
 
 // TryCGPreflightScreenCaptureAccess is like [CGPreflightScreenCaptureAccess] but returns an error
 // instead of panicking if CGPreflightScreenCaptureAccess is unavailable at run time.
 func TryCGPreflightScreenCaptureAccess() (bool, error) {
-	if _cGPreflightScreenCaptureAccess == nil {
+	if _cGPreflightScreenCaptureAccessSymbol == 0 {
 		return false, symbolCallError("CGPreflightScreenCaptureAccess", "10.15", _cGPreflightScreenCaptureAccessErr)
 	}
-	return _cGPreflightScreenCaptureAccess(), nil
+	_r1 := appleffi.Call0(_cGPreflightScreenCaptureAccessSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // CGPreflightScreenCaptureAccess.
 //
 // It panics if CGPreflightScreenCaptureAccess is unavailable at run time;
 // use [TryCGPreflightScreenCaptureAccess] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPreflightScreenCaptureAccess()
 func CGPreflightScreenCaptureAccess() bool {
@@ -16533,6 +17971,8 @@ func TryCGRectApplyAffineTransform(rect corefoundation.CGRect, t corefoundation.
 // It panics if CGRectApplyAffineTransform is unavailable at run time;
 // use [TryCGRectApplyAffineTransform] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectApplyAffineTransform(_:_:)
 func CGRectApplyAffineTransform(rect corefoundation.CGRect, t corefoundation.CGAffineTransform) corefoundation.CGRect {
 	result, callErr := TryCGRectApplyAffineTransform(rect, t)
@@ -16558,6 +17998,8 @@ func TryCGRectContainsPoint(rect corefoundation.CGRect, point corefoundation.CGP
 //
 // It panics if CGRectContainsPoint is unavailable at run time;
 // use [TryCGRectContainsPoint] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectContainsPoint(_:_:)
 func CGRectContainsPoint(rect corefoundation.CGRect, point corefoundation.CGPoint) bool {
@@ -16585,6 +18027,8 @@ func TryCGRectContainsRect(rect1 corefoundation.CGRect, rect2 corefoundation.CGR
 // It panics if CGRectContainsRect is unavailable at run time;
 // use [TryCGRectContainsRect] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectContainsRect(_:_:)
 func CGRectContainsRect(rect1 corefoundation.CGRect, rect2 corefoundation.CGRect) bool {
 	result, callErr := TryCGRectContainsRect(rect1, rect2)
@@ -16610,6 +18054,8 @@ func TryCGRectCreateDictionaryRepresentation(arg0 corefoundation.CGRect) (corefo
 //
 // It panics if CGRectCreateDictionaryRepresentation is unavailable at run time;
 // use [TryCGRectCreateDictionaryRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectCreateDictionaryRepresentation(_:)
 func CGRectCreateDictionaryRepresentation(arg0 corefoundation.CGRect) corefoundation.CFDictionaryRef {
@@ -16638,6 +18084,8 @@ func TryCGRectDivide(rect corefoundation.CGRect, slice *corefoundation.CGRect, r
 // It panics if CGRectDivide is unavailable at run time;
 // use [TryCGRectDivide] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectDivide
 func CGRectDivide(rect corefoundation.CGRect, slice *corefoundation.CGRect, remainder *corefoundation.CGRect, amount float64, edge CGRectEdge) {
 	if callErr := TryCGRectDivide(rect, slice, remainder, amount, edge); callErr != nil {
@@ -16661,6 +18109,10 @@ func TryCGRectEqualToRect(rect1 corefoundation.CGRect, rect2 corefoundation.CGRe
 //
 // It panics if CGRectEqualToRect is unavailable at run time;
 // use [TryCGRectEqualToRect] to get an error instead.
+//
+// Introduced in macOS 10.0.
+//
+// Deprecated: The [CGRect](<https://developer.apple.com/documentation/CoreFoundation/CGRect>) type adopts the [Equatable] protocol; use the `==` operator instead.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectEqualToRect(_:_:)
 func CGRectEqualToRect(rect1 corefoundation.CGRect, rect2 corefoundation.CGRect) bool {
@@ -16688,6 +18140,8 @@ func TryCGRectGetHeight(rect corefoundation.CGRect) (float64, error) {
 // It panics if CGRectGetHeight is unavailable at run time;
 // use [TryCGRectGetHeight] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectGetHeight(_:)
 func CGRectGetHeight(rect corefoundation.CGRect) float64 {
 	result, callErr := TryCGRectGetHeight(rect)
@@ -16713,6 +18167,8 @@ func TryCGRectGetMaxX(rect corefoundation.CGRect) (float64, error) {
 //
 // It panics if CGRectGetMaxX is unavailable at run time;
 // use [TryCGRectGetMaxX] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectGetMaxX(_:)
 func CGRectGetMaxX(rect corefoundation.CGRect) float64 {
@@ -16740,6 +18196,8 @@ func TryCGRectGetMaxY(rect corefoundation.CGRect) (float64, error) {
 // It panics if CGRectGetMaxY is unavailable at run time;
 // use [TryCGRectGetMaxY] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectGetMaxY(_:)
 func CGRectGetMaxY(rect corefoundation.CGRect) float64 {
 	result, callErr := TryCGRectGetMaxY(rect)
@@ -16765,6 +18223,8 @@ func TryCGRectGetMidX(rect corefoundation.CGRect) (float64, error) {
 //
 // It panics if CGRectGetMidX is unavailable at run time;
 // use [TryCGRectGetMidX] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectGetMidX(_:)
 func CGRectGetMidX(rect corefoundation.CGRect) float64 {
@@ -16792,6 +18252,8 @@ func TryCGRectGetMidY(rect corefoundation.CGRect) (float64, error) {
 // It panics if CGRectGetMidY is unavailable at run time;
 // use [TryCGRectGetMidY] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectGetMidY(_:)
 func CGRectGetMidY(rect corefoundation.CGRect) float64 {
 	result, callErr := TryCGRectGetMidY(rect)
@@ -16817,6 +18279,8 @@ func TryCGRectGetMinX(rect corefoundation.CGRect) (float64, error) {
 //
 // It panics if CGRectGetMinX is unavailable at run time;
 // use [TryCGRectGetMinX] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectGetMinX(_:)
 func CGRectGetMinX(rect corefoundation.CGRect) float64 {
@@ -16844,6 +18308,8 @@ func TryCGRectGetMinY(rect corefoundation.CGRect) (float64, error) {
 // It panics if CGRectGetMinY is unavailable at run time;
 // use [TryCGRectGetMinY] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectGetMinY(_:)
 func CGRectGetMinY(rect corefoundation.CGRect) float64 {
 	result, callErr := TryCGRectGetMinY(rect)
@@ -16869,6 +18335,8 @@ func TryCGRectGetWidth(rect corefoundation.CGRect) (float64, error) {
 //
 // It panics if CGRectGetWidth is unavailable at run time;
 // use [TryCGRectGetWidth] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectGetWidth(_:)
 func CGRectGetWidth(rect corefoundation.CGRect) float64 {
@@ -16896,6 +18364,8 @@ func TryCGRectInset(rect corefoundation.CGRect, dx float64, dy float64) (corefou
 // It panics if CGRectInset is unavailable at run time;
 // use [TryCGRectInset] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectInset(_:_:_:)
 func CGRectInset(rect corefoundation.CGRect, dx float64, dy float64) corefoundation.CGRect {
 	result, callErr := TryCGRectInset(rect, dx, dy)
@@ -16921,6 +18391,8 @@ func TryCGRectIntegral(rect corefoundation.CGRect) (corefoundation.CGRect, error
 //
 // It panics if CGRectIntegral is unavailable at run time;
 // use [TryCGRectIntegral] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectIntegral(_:)
 func CGRectIntegral(rect corefoundation.CGRect) corefoundation.CGRect {
@@ -16948,6 +18420,8 @@ func TryCGRectIntersection(r1 corefoundation.CGRect, r2 corefoundation.CGRect) (
 // It panics if CGRectIntersection is unavailable at run time;
 // use [TryCGRectIntersection] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectIntersection(_:_:)
 func CGRectIntersection(r1 corefoundation.CGRect, r2 corefoundation.CGRect) corefoundation.CGRect {
 	result, callErr := TryCGRectIntersection(r1, r2)
@@ -16973,6 +18447,8 @@ func TryCGRectIntersectsRect(rect1 corefoundation.CGRect, rect2 corefoundation.C
 //
 // It panics if CGRectIntersectsRect is unavailable at run time;
 // use [TryCGRectIntersectsRect] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectIntersectsRect(_:_:)
 func CGRectIntersectsRect(rect1 corefoundation.CGRect, rect2 corefoundation.CGRect) bool {
@@ -17000,6 +18476,8 @@ func TryCGRectIsEmpty(rect corefoundation.CGRect) (bool, error) {
 // It panics if CGRectIsEmpty is unavailable at run time;
 // use [TryCGRectIsEmpty] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectIsEmpty(_:)
 func CGRectIsEmpty(rect corefoundation.CGRect) bool {
 	result, callErr := TryCGRectIsEmpty(rect)
@@ -17025,6 +18503,8 @@ func TryCGRectIsInfinite(rect corefoundation.CGRect) (bool, error) {
 //
 // It panics if CGRectIsInfinite is unavailable at run time;
 // use [TryCGRectIsInfinite] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectIsInfinite(_:)
 func CGRectIsInfinite(rect corefoundation.CGRect) bool {
@@ -17052,6 +18532,8 @@ func TryCGRectIsNull(rect corefoundation.CGRect) (bool, error) {
 // It panics if CGRectIsNull is unavailable at run time;
 // use [TryCGRectIsNull] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectIsNull(_:)
 func CGRectIsNull(rect corefoundation.CGRect) bool {
 	result, callErr := TryCGRectIsNull(rect)
@@ -17061,22 +18543,25 @@ func CGRectIsNull(rect corefoundation.CGRect) bool {
 	return result
 }
 
-var _cGRectMakeWithDictionaryRepresentation func(dict corefoundation.CFDictionaryRef, rect *corefoundation.CGRect) bool
+var _cGRectMakeWithDictionaryRepresentationSymbol uintptr
 var _cGRectMakeWithDictionaryRepresentationErr error
 
 // TryCGRectMakeWithDictionaryRepresentation is like [CGRectMakeWithDictionaryRepresentation] but returns an error
 // instead of panicking if CGRectMakeWithDictionaryRepresentation is unavailable at run time.
 func TryCGRectMakeWithDictionaryRepresentation(dict corefoundation.CFDictionaryRef, rect *corefoundation.CGRect) (bool, error) {
-	if _cGRectMakeWithDictionaryRepresentation == nil {
+	if _cGRectMakeWithDictionaryRepresentationSymbol == 0 {
 		return false, symbolCallError("CGRectMakeWithDictionaryRepresentation", "10.5", _cGRectMakeWithDictionaryRepresentationErr)
 	}
-	return _cGRectMakeWithDictionaryRepresentation(dict, rect), nil
+	_r1 := appleffi.Call2(_cGRectMakeWithDictionaryRepresentationSymbol, uintptr(dict), uintptr(unsafe.Pointer(rect)))
+	return byte(_r1) != 0, nil
 }
 
 // CGRectMakeWithDictionaryRepresentation fills in a rectangle using the contents of the specified dictionary.
 //
 // It panics if CGRectMakeWithDictionaryRepresentation is unavailable at run time;
 // use [TryCGRectMakeWithDictionaryRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectMakeWithDictionaryRepresentation(_:_:)
 func CGRectMakeWithDictionaryRepresentation(dict corefoundation.CFDictionaryRef, rect *corefoundation.CGRect) bool {
@@ -17104,6 +18589,8 @@ func TryCGRectOffset(rect corefoundation.CGRect, dx float64, dy float64) (corefo
 // It panics if CGRectOffset is unavailable at run time;
 // use [TryCGRectOffset] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectOffset(_:_:_:)
 func CGRectOffset(rect corefoundation.CGRect, dx float64, dy float64) corefoundation.CGRect {
 	result, callErr := TryCGRectOffset(rect, dx, dy)
@@ -17129,6 +18616,8 @@ func TryCGRectStandardize(rect corefoundation.CGRect) (corefoundation.CGRect, er
 //
 // It panics if CGRectStandardize is unavailable at run time;
 // use [TryCGRectStandardize] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectStandardize(_:)
 func CGRectStandardize(rect corefoundation.CGRect) corefoundation.CGRect {
@@ -17156,6 +18645,8 @@ func TryCGRectUnion(r1 corefoundation.CGRect, r2 corefoundation.CGRect) (corefou
 // It panics if CGRectUnion is unavailable at run time;
 // use [TryCGRectUnion] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectUnion(_:_:)
 func CGRectUnion(r1 corefoundation.CGRect, r2 corefoundation.CGRect) corefoundation.CGRect {
 	result, callErr := TryCGRectUnion(r1, r2)
@@ -17165,22 +18656,25 @@ func CGRectUnion(r1 corefoundation.CGRect, r2 corefoundation.CGRect) corefoundat
 	return result
 }
 
-var _cGReleaseAllDisplays func() CGError
+var _cGReleaseAllDisplaysSymbol uintptr
 var _cGReleaseAllDisplaysErr error
 
 // TryCGReleaseAllDisplays is like [CGReleaseAllDisplays] but returns an error
 // instead of panicking if CGReleaseAllDisplays is unavailable at run time.
 func TryCGReleaseAllDisplays() (CGError, error) {
-	if _cGReleaseAllDisplays == nil {
+	if _cGReleaseAllDisplaysSymbol == 0 {
 		return *new(CGError), symbolCallError("CGReleaseAllDisplays", "10.0", _cGReleaseAllDisplaysErr)
 	}
-	return _cGReleaseAllDisplays(), nil
+	_r1 := appleffi.Call0(_cGReleaseAllDisplaysSymbol)
+	return CGError(_r1), nil
 }
 
 // CGReleaseAllDisplays releases all captured displays.
 //
 // It panics if CGReleaseAllDisplays is unavailable at run time;
 // use [TryCGReleaseAllDisplays] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGReleaseAllDisplays()
 func CGReleaseAllDisplays() CGError {
@@ -17191,22 +18685,25 @@ func CGReleaseAllDisplays() CGError {
 	return result
 }
 
-var _cGReleaseDisplayFadeReservation func(token CGDisplayFadeReservationToken) CGError
+var _cGReleaseDisplayFadeReservationSymbol uintptr
 var _cGReleaseDisplayFadeReservationErr error
 
 // TryCGReleaseDisplayFadeReservation is like [CGReleaseDisplayFadeReservation] but returns an error
 // instead of panicking if CGReleaseDisplayFadeReservation is unavailable at run time.
 func TryCGReleaseDisplayFadeReservation(token CGDisplayFadeReservationToken) (CGError, error) {
-	if _cGReleaseDisplayFadeReservation == nil {
+	if _cGReleaseDisplayFadeReservationSymbol == 0 {
 		return *new(CGError), symbolCallError("CGReleaseDisplayFadeReservation", "10.2", _cGReleaseDisplayFadeReservationErr)
 	}
-	return _cGReleaseDisplayFadeReservation(token), nil
+	_r1 := appleffi.Call1(_cGReleaseDisplayFadeReservationSymbol, uintptr(token))
+	return CGError(_r1), nil
 }
 
 // CGReleaseDisplayFadeReservation releases a display fade reservation, and unfades the display if needed.
 //
 // It panics if CGReleaseDisplayFadeReservation is unavailable at run time;
 // use [TryCGReleaseDisplayFadeReservation] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGReleaseDisplayFadeReservation(_:)
 func CGReleaseDisplayFadeReservation(token CGDisplayFadeReservationToken) CGError {
@@ -17234,6 +18731,8 @@ func TryCGRenderingBufferLockBytePtr(provider CGRenderingBufferProviderRef) (uns
 // It panics if CGRenderingBufferLockBytePtr is unavailable at run time;
 // use [TryCGRenderingBufferLockBytePtr] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRenderingBufferLockBytePtr
 func CGRenderingBufferLockBytePtr(provider CGRenderingBufferProviderRef) unsafe.Pointer {
 	result, callErr := TryCGRenderingBufferLockBytePtr(provider)
@@ -17259,6 +18758,8 @@ func TryCGRenderingBufferProviderCreate(info unsafe.Pointer, size uintptr, lockP
 //
 // It panics if CGRenderingBufferProviderCreate is unavailable at run time;
 // use [TryCGRenderingBufferProviderCreate] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRenderingBufferProviderCreate
 func CGRenderingBufferProviderCreate(info unsafe.Pointer, size uintptr, lockPointer unsafe.Pointer) CGRenderingBufferProviderRef {
@@ -17286,6 +18787,8 @@ func TryCGRenderingBufferProviderCreateWithCFData(data corefoundation.CFMutableD
 // It panics if CGRenderingBufferProviderCreateWithCFData is unavailable at run time;
 // use [TryCGRenderingBufferProviderCreateWithCFData] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRenderingBufferProviderCreateWithCFData
 func CGRenderingBufferProviderCreateWithCFData(data corefoundation.CFMutableDataRef) CGRenderingBufferProviderRef {
 	result, callErr := TryCGRenderingBufferProviderCreateWithCFData(data)
@@ -17312,6 +18815,8 @@ func TryCGRenderingBufferProviderGetSize(provider CGRenderingBufferProviderRef) 
 // It panics if CGRenderingBufferProviderGetSize is unavailable at run time;
 // use [TryCGRenderingBufferProviderGetSize] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRenderingBufferProviderGetSize
 func CGRenderingBufferProviderGetSize(provider CGRenderingBufferProviderRef) uintptr {
 	result, callErr := TryCGRenderingBufferProviderGetSize(provider)
@@ -17321,22 +18826,25 @@ func CGRenderingBufferProviderGetSize(provider CGRenderingBufferProviderRef) uin
 	return result
 }
 
-var _cGRenderingBufferProviderGetTypeID func() uint
+var _cGRenderingBufferProviderGetTypeIDSymbol uintptr
 var _cGRenderingBufferProviderGetTypeIDErr error
 
 // TryCGRenderingBufferProviderGetTypeID is like [CGRenderingBufferProviderGetTypeID] but returns an error
 // instead of panicking if CGRenderingBufferProviderGetTypeID is unavailable at run time.
 func TryCGRenderingBufferProviderGetTypeID() (uint, error) {
-	if _cGRenderingBufferProviderGetTypeID == nil {
+	if _cGRenderingBufferProviderGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGRenderingBufferProviderGetTypeID", "26.0", _cGRenderingBufferProviderGetTypeIDErr)
 	}
-	return _cGRenderingBufferProviderGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGRenderingBufferProviderGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGRenderingBufferProviderGetTypeID.
 //
 // It panics if CGRenderingBufferProviderGetTypeID is unavailable at run time;
 // use [TryCGRenderingBufferProviderGetTypeID] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRenderingBufferProviderGetTypeID
 func CGRenderingBufferProviderGetTypeID() uint {
@@ -17365,6 +18873,8 @@ func TryCGRenderingBufferUnlockBytePtr(provider CGRenderingBufferProviderRef) er
 // It panics if CGRenderingBufferUnlockBytePtr is unavailable at run time;
 // use [TryCGRenderingBufferUnlockBytePtr] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRenderingBufferUnlockBytePtr
 func CGRenderingBufferUnlockBytePtr(provider CGRenderingBufferProviderRef) {
 	if callErr := TryCGRenderingBufferUnlockBytePtr(provider); callErr != nil {
@@ -17372,22 +18882,25 @@ func CGRenderingBufferUnlockBytePtr(provider CGRenderingBufferProviderRef) {
 	}
 }
 
-var _cGRequestListenEventAccess func() bool
+var _cGRequestListenEventAccessSymbol uintptr
 var _cGRequestListenEventAccessErr error
 
 // TryCGRequestListenEventAccess is like [CGRequestListenEventAccess] but returns an error
 // instead of panicking if CGRequestListenEventAccess is unavailable at run time.
 func TryCGRequestListenEventAccess() (bool, error) {
-	if _cGRequestListenEventAccess == nil {
+	if _cGRequestListenEventAccessSymbol == 0 {
 		return false, symbolCallError("CGRequestListenEventAccess", "10.15", _cGRequestListenEventAccessErr)
 	}
-	return _cGRequestListenEventAccess(), nil
+	_r1 := appleffi.Call0(_cGRequestListenEventAccessSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // CGRequestListenEventAccess.
 //
 // It panics if CGRequestListenEventAccess is unavailable at run time;
 // use [TryCGRequestListenEventAccess] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRequestListenEventAccess()
 func CGRequestListenEventAccess() bool {
@@ -17398,22 +18911,25 @@ func CGRequestListenEventAccess() bool {
 	return result
 }
 
-var _cGRequestPostEventAccess func() bool
+var _cGRequestPostEventAccessSymbol uintptr
 var _cGRequestPostEventAccessErr error
 
 // TryCGRequestPostEventAccess is like [CGRequestPostEventAccess] but returns an error
 // instead of panicking if CGRequestPostEventAccess is unavailable at run time.
 func TryCGRequestPostEventAccess() (bool, error) {
-	if _cGRequestPostEventAccess == nil {
+	if _cGRequestPostEventAccessSymbol == 0 {
 		return false, symbolCallError("CGRequestPostEventAccess", "10.15", _cGRequestPostEventAccessErr)
 	}
-	return _cGRequestPostEventAccess(), nil
+	_r1 := appleffi.Call0(_cGRequestPostEventAccessSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // CGRequestPostEventAccess.
 //
 // It panics if CGRequestPostEventAccess is unavailable at run time;
 // use [TryCGRequestPostEventAccess] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRequestPostEventAccess()
 func CGRequestPostEventAccess() bool {
@@ -17424,22 +18940,25 @@ func CGRequestPostEventAccess() bool {
 	return result
 }
 
-var _cGRequestScreenCaptureAccess func() bool
+var _cGRequestScreenCaptureAccessSymbol uintptr
 var _cGRequestScreenCaptureAccessErr error
 
 // TryCGRequestScreenCaptureAccess is like [CGRequestScreenCaptureAccess] but returns an error
 // instead of panicking if CGRequestScreenCaptureAccess is unavailable at run time.
 func TryCGRequestScreenCaptureAccess() (bool, error) {
-	if _cGRequestScreenCaptureAccess == nil {
+	if _cGRequestScreenCaptureAccessSymbol == 0 {
 		return false, symbolCallError("CGRequestScreenCaptureAccess", "10.15", _cGRequestScreenCaptureAccessErr)
 	}
-	return _cGRequestScreenCaptureAccess(), nil
+	_r1 := appleffi.Call0(_cGRequestScreenCaptureAccessSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // CGRequestScreenCaptureAccess.
 //
 // It panics if CGRequestScreenCaptureAccess is unavailable at run time;
 // use [TryCGRequestScreenCaptureAccess] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRequestScreenCaptureAccess()
 func CGRequestScreenCaptureAccess() bool {
@@ -17450,16 +18969,16 @@ func CGRequestScreenCaptureAccess() bool {
 	return result
 }
 
-var _cGRestorePermanentDisplayConfiguration func()
+var _cGRestorePermanentDisplayConfigurationSymbol uintptr
 var _cGRestorePermanentDisplayConfigurationErr error
 
 // TryCGRestorePermanentDisplayConfiguration is like [CGRestorePermanentDisplayConfiguration] but returns an error
 // instead of panicking if CGRestorePermanentDisplayConfiguration is unavailable at run time.
 func TryCGRestorePermanentDisplayConfiguration() error {
-	if _cGRestorePermanentDisplayConfiguration == nil {
+	if _cGRestorePermanentDisplayConfigurationSymbol == 0 {
 		return symbolCallError("CGRestorePermanentDisplayConfiguration", "10.2", _cGRestorePermanentDisplayConfigurationErr)
 	}
-	_cGRestorePermanentDisplayConfiguration()
+	appleffi.Call0(_cGRestorePermanentDisplayConfigurationSymbol)
 	return nil
 }
 
@@ -17468,6 +18987,8 @@ func TryCGRestorePermanentDisplayConfiguration() error {
 // It panics if CGRestorePermanentDisplayConfiguration is unavailable at run time;
 // use [TryCGRestorePermanentDisplayConfiguration] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRestorePermanentDisplayConfiguration()
 func CGRestorePermanentDisplayConfiguration() {
 	if callErr := TryCGRestorePermanentDisplayConfiguration(); callErr != nil {
@@ -17475,22 +18996,25 @@ func CGRestorePermanentDisplayConfiguration() {
 	}
 }
 
-var _cGSessionCopyCurrentDictionary func() corefoundation.CFDictionaryRef
+var _cGSessionCopyCurrentDictionarySymbol uintptr
 var _cGSessionCopyCurrentDictionaryErr error
 
 // TryCGSessionCopyCurrentDictionary is like [CGSessionCopyCurrentDictionary] but returns an error
 // instead of panicking if CGSessionCopyCurrentDictionary is unavailable at run time.
 func TryCGSessionCopyCurrentDictionary() (corefoundation.CFDictionaryRef, error) {
-	if _cGSessionCopyCurrentDictionary == nil {
+	if _cGSessionCopyCurrentDictionarySymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CGSessionCopyCurrentDictionary", "10.3", _cGSessionCopyCurrentDictionaryErr)
 	}
-	return _cGSessionCopyCurrentDictionary(), nil
+	_r1 := appleffi.Call0(_cGSessionCopyCurrentDictionarySymbol)
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // CGSessionCopyCurrentDictionary returns information about the caller’s window server session.
 //
 // It panics if CGSessionCopyCurrentDictionary is unavailable at run time;
 // use [TryCGSessionCopyCurrentDictionary] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSessionCopyCurrentDictionary()
 func CGSessionCopyCurrentDictionary() corefoundation.CFDictionaryRef {
@@ -17518,6 +19042,8 @@ func TryCGSetDisplayTransferByByteTable(display CGDirectDisplayID, tableSize uin
 // It panics if CGSetDisplayTransferByByteTable is unavailable at run time;
 // use [TryCGSetDisplayTransferByByteTable] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSetDisplayTransferByByteTable(_:_:_:_:_:)
 func CGSetDisplayTransferByByteTable(display CGDirectDisplayID, tableSize uint32, redTable []byte, greenTable []byte, blueTable []byte) CGError {
 	result, callErr := TryCGSetDisplayTransferByByteTable(display, tableSize, redTable, greenTable, blueTable)
@@ -17544,6 +19070,8 @@ func TryCGSetDisplayTransferByFormula(display CGDirectDisplayID, redMin CGGammaV
 // It panics if CGSetDisplayTransferByFormula is unavailable at run time;
 // use [TryCGSetDisplayTransferByFormula] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSetDisplayTransferByFormula(_:_:_:_:_:_:_:_:_:_:)
 func CGSetDisplayTransferByFormula(display CGDirectDisplayID, redMin CGGammaValue, redMax CGGammaValue, redGamma CGGammaValue, greenMin CGGammaValue, greenMax CGGammaValue, greenGamma CGGammaValue, blueMin CGGammaValue, blueMax CGGammaValue, blueGamma CGGammaValue) CGError {
 	result, callErr := TryCGSetDisplayTransferByFormula(display, redMin, redMax, redGamma, greenMin, greenMax, greenGamma, blueMin, blueMax, blueGamma)
@@ -17553,22 +19081,25 @@ func CGSetDisplayTransferByFormula(display CGDirectDisplayID, redMin CGGammaValu
 	return result
 }
 
-var _cGSetDisplayTransferByTable func(display CGDirectDisplayID, tableSize uint32, redTable *CGGammaValue, greenTable *CGGammaValue, blueTable *CGGammaValue) CGError
+var _cGSetDisplayTransferByTableSymbol uintptr
 var _cGSetDisplayTransferByTableErr error
 
 // TryCGSetDisplayTransferByTable is like [CGSetDisplayTransferByTable] but returns an error
 // instead of panicking if CGSetDisplayTransferByTable is unavailable at run time.
 func TryCGSetDisplayTransferByTable(display CGDirectDisplayID, tableSize uint32, redTable *CGGammaValue, greenTable *CGGammaValue, blueTable *CGGammaValue) (CGError, error) {
-	if _cGSetDisplayTransferByTable == nil {
+	if _cGSetDisplayTransferByTableSymbol == 0 {
 		return *new(CGError), symbolCallError("CGSetDisplayTransferByTable", "10.0", _cGSetDisplayTransferByTableErr)
 	}
-	return _cGSetDisplayTransferByTable(display, tableSize, redTable, greenTable, blueTable), nil
+	_r1 := appleffi.Call5(_cGSetDisplayTransferByTableSymbol, uintptr(display), uintptr(tableSize), uintptr(unsafe.Pointer(redTable)), uintptr(unsafe.Pointer(greenTable)), uintptr(unsafe.Pointer(blueTable)))
+	return CGError(_r1), nil
 }
 
 // CGSetDisplayTransferByTable sets the color gamma function for a display by specifying the values in the RGB gamma tables.
 //
 // It panics if CGSetDisplayTransferByTable is unavailable at run time;
 // use [TryCGSetDisplayTransferByTable] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSetDisplayTransferByTable(_:_:_:_:_:)
 func CGSetDisplayTransferByTable(display CGDirectDisplayID, tableSize uint32, redTable *CGGammaValue, greenTable *CGGammaValue, blueTable *CGGammaValue) CGError {
@@ -17596,6 +19127,8 @@ func TryCGShadingCreateAxial(space CGColorSpaceRef, start corefoundation.CGPoint
 // It panics if CGShadingCreateAxial is unavailable at run time;
 // use [TryCGShadingCreateAxial] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShading/init(axialSpace:start:end:function:extendStart:extendEnd:)
 func CGShadingCreateAxial(space CGColorSpaceRef, start corefoundation.CGPoint, end corefoundation.CGPoint, function CGFunctionRef, extendStart bool, extendEnd bool) CGShadingRef {
 	result, callErr := TryCGShadingCreateAxial(space, start, end, function, extendStart, extendEnd)
@@ -17621,6 +19154,8 @@ func TryCGShadingCreateAxialWithContentHeadroom(headroom float32, space CGColorS
 //
 // It panics if CGShadingCreateAxialWithContentHeadroom is unavailable at run time;
 // use [TryCGShadingCreateAxialWithContentHeadroom] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShading/init(axialHeadroom:space:start:end:function:extendStart:extendEnd:)
 func CGShadingCreateAxialWithContentHeadroom(headroom float32, space CGColorSpaceRef, start corefoundation.CGPoint, end corefoundation.CGPoint, function CGFunctionRef, extendStart bool, extendEnd bool) CGShadingRef {
@@ -17648,6 +19183,8 @@ func TryCGShadingCreateRadial(space CGColorSpaceRef, start corefoundation.CGPoin
 // It panics if CGShadingCreateRadial is unavailable at run time;
 // use [TryCGShadingCreateRadial] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShading/init(radialSpace:start:startRadius:end:endRadius:function:extendStart:extendEnd:)
 func CGShadingCreateRadial(space CGColorSpaceRef, start corefoundation.CGPoint, startRadius float64, end corefoundation.CGPoint, endRadius float64, function CGFunctionRef, extendStart bool, extendEnd bool) CGShadingRef {
 	result, callErr := TryCGShadingCreateRadial(space, start, startRadius, end, endRadius, function, extendStart, extendEnd)
@@ -17673,6 +19210,8 @@ func TryCGShadingCreateRadialWithContentHeadroom(headroom float32, space CGColor
 //
 // It panics if CGShadingCreateRadialWithContentHeadroom is unavailable at run time;
 // use [TryCGShadingCreateRadialWithContentHeadroom] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShading/init(radialHeadroom:space:start:startRadius:end:endRadius:function:extendStart:extendEnd:)
 func CGShadingCreateRadialWithContentHeadroom(headroom float32, space CGColorSpaceRef, start corefoundation.CGPoint, startRadius float64, end corefoundation.CGPoint, endRadius float64, function CGFunctionRef, extendStart bool, extendEnd bool) CGShadingRef {
@@ -17700,6 +19239,8 @@ func TryCGShadingGetContentHeadroom(shading CGShadingRef) (float32, error) {
 // It panics if CGShadingGetContentHeadroom is unavailable at run time;
 // use [TryCGShadingGetContentHeadroom] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShading/contentHeadroom
 func CGShadingGetContentHeadroom(shading CGShadingRef) float32 {
 	result, callErr := TryCGShadingGetContentHeadroom(shading)
@@ -17709,22 +19250,25 @@ func CGShadingGetContentHeadroom(shading CGShadingRef) float32 {
 	return result
 }
 
-var _cGShadingGetTypeID func() uint
+var _cGShadingGetTypeIDSymbol uintptr
 var _cGShadingGetTypeIDErr error
 
 // TryCGShadingGetTypeID is like [CGShadingGetTypeID] but returns an error
 // instead of panicking if CGShadingGetTypeID is unavailable at run time.
 func TryCGShadingGetTypeID() (uint, error) {
-	if _cGShadingGetTypeID == nil {
+	if _cGShadingGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CGShadingGetTypeID", "10.2", _cGShadingGetTypeIDErr)
 	}
-	return _cGShadingGetTypeID(), nil
+	_r1 := appleffi.Call0(_cGShadingGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CGShadingGetTypeID returns the Core Foundation type identifier for Core Graphics shading objects.
 //
 // It panics if CGShadingGetTypeID is unavailable at run time;
 // use [TryCGShadingGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShading/typeID
 func CGShadingGetTypeID() uint {
@@ -17753,6 +19297,8 @@ func TryCGShadingRelease(shading CGShadingRef) error {
 // It panics if CGShadingRelease is unavailable at run time;
 // use [TryCGShadingRelease] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShadingRelease
 func CGShadingRelease(shading CGShadingRef) {
 	if callErr := TryCGShadingRelease(shading); callErr != nil {
@@ -17777,6 +19323,8 @@ func TryCGShadingRetain(shading CGShadingRef) (CGShadingRef, error) {
 // It panics if CGShadingRetain is unavailable at run time;
 // use [TryCGShadingRetain] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShadingRetain
 func CGShadingRetain(shading CGShadingRef) CGShadingRef {
 	result, callErr := TryCGShadingRetain(shading)
@@ -17786,22 +19334,25 @@ func CGShadingRetain(shading CGShadingRef) CGShadingRef {
 	return result
 }
 
-var _cGShieldingWindowID func(display CGDirectDisplayID) CGWindowID
+var _cGShieldingWindowIDSymbol uintptr
 var _cGShieldingWindowIDErr error
 
 // TryCGShieldingWindowID is like [CGShieldingWindowID] but returns an error
 // instead of panicking if CGShieldingWindowID is unavailable at run time.
 func TryCGShieldingWindowID(display CGDirectDisplayID) (CGWindowID, error) {
-	if _cGShieldingWindowID == nil {
+	if _cGShieldingWindowIDSymbol == 0 {
 		return *new(CGWindowID), symbolCallError("CGShieldingWindowID", "10.0", _cGShieldingWindowIDErr)
 	}
-	return _cGShieldingWindowID(display), nil
+	_r1 := appleffi.Call1(_cGShieldingWindowIDSymbol, uintptr(display))
+	return CGWindowID(_r1), nil
 }
 
 // CGShieldingWindowID returns the window ID of the shield window for a captured display.
 //
 // It panics if CGShieldingWindowID is unavailable at run time;
 // use [TryCGShieldingWindowID] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShieldingWindowID(_:)
 func CGShieldingWindowID(display CGDirectDisplayID) CGWindowID {
@@ -17812,22 +19363,25 @@ func CGShieldingWindowID(display CGDirectDisplayID) CGWindowID {
 	return result
 }
 
-var _cGShieldingWindowLevel func() CGWindowLevel
+var _cGShieldingWindowLevelSymbol uintptr
 var _cGShieldingWindowLevelErr error
 
 // TryCGShieldingWindowLevel is like [CGShieldingWindowLevel] but returns an error
 // instead of panicking if CGShieldingWindowLevel is unavailable at run time.
 func TryCGShieldingWindowLevel() (CGWindowLevel, error) {
-	if _cGShieldingWindowLevel == nil {
+	if _cGShieldingWindowLevelSymbol == 0 {
 		return *new(CGWindowLevel), symbolCallError("CGShieldingWindowLevel", "10.0", _cGShieldingWindowLevelErr)
 	}
-	return _cGShieldingWindowLevel(), nil
+	_r1 := appleffi.Call0(_cGShieldingWindowLevelSymbol)
+	return CGWindowLevel(_r1), nil
 }
 
 // CGShieldingWindowLevel returns the window level of the shield window for a captured display.
 //
 // It panics if CGShieldingWindowLevel is unavailable at run time;
 // use [TryCGShieldingWindowLevel] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGShieldingWindowLevel()
 func CGShieldingWindowLevel() CGWindowLevel {
@@ -17855,6 +19409,8 @@ func TryCGSizeApplyAffineTransform(size corefoundation.CGSize, t corefoundation.
 // It panics if CGSizeApplyAffineTransform is unavailable at run time;
 // use [TryCGSizeApplyAffineTransform] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSizeApplyAffineTransform(_:_:)
 func CGSizeApplyAffineTransform(size corefoundation.CGSize, t corefoundation.CGAffineTransform) corefoundation.CGSize {
 	result, callErr := TryCGSizeApplyAffineTransform(size, t)
@@ -17880,6 +19436,8 @@ func TryCGSizeCreateDictionaryRepresentation(size corefoundation.CGSize) (corefo
 //
 // It panics if CGSizeCreateDictionaryRepresentation is unavailable at run time;
 // use [TryCGSizeCreateDictionaryRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSizeCreateDictionaryRepresentation(_:)
 func CGSizeCreateDictionaryRepresentation(size corefoundation.CGSize) corefoundation.CFDictionaryRef {
@@ -17907,6 +19465,10 @@ func TryCGSizeEqualToSize(size1 corefoundation.CGSize, size2 corefoundation.CGSi
 // It panics if CGSizeEqualToSize is unavailable at run time;
 // use [TryCGSizeEqualToSize] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
+// Deprecated: The [CGSize](<https://developer.apple.com/documentation/CoreFoundation/CGSize>) type adopts the [Equatable] protocol; use the `==` operator instead.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSizeEqualToSize(_:_:)
 func CGSizeEqualToSize(size1 corefoundation.CGSize, size2 corefoundation.CGSize) bool {
 	result, callErr := TryCGSizeEqualToSize(size1, size2)
@@ -17916,22 +19478,25 @@ func CGSizeEqualToSize(size1 corefoundation.CGSize, size2 corefoundation.CGSize)
 	return result
 }
 
-var _cGSizeMakeWithDictionaryRepresentation func(dict corefoundation.CFDictionaryRef, size *corefoundation.CGSize) bool
+var _cGSizeMakeWithDictionaryRepresentationSymbol uintptr
 var _cGSizeMakeWithDictionaryRepresentationErr error
 
 // TryCGSizeMakeWithDictionaryRepresentation is like [CGSizeMakeWithDictionaryRepresentation] but returns an error
 // instead of panicking if CGSizeMakeWithDictionaryRepresentation is unavailable at run time.
 func TryCGSizeMakeWithDictionaryRepresentation(dict corefoundation.CFDictionaryRef, size *corefoundation.CGSize) (bool, error) {
-	if _cGSizeMakeWithDictionaryRepresentation == nil {
+	if _cGSizeMakeWithDictionaryRepresentationSymbol == 0 {
 		return false, symbolCallError("CGSizeMakeWithDictionaryRepresentation", "10.5", _cGSizeMakeWithDictionaryRepresentationErr)
 	}
-	return _cGSizeMakeWithDictionaryRepresentation(dict, size), nil
+	_r1 := appleffi.Call2(_cGSizeMakeWithDictionaryRepresentationSymbol, uintptr(dict), uintptr(unsafe.Pointer(size)))
+	return byte(_r1) != 0, nil
 }
 
 // CGSizeMakeWithDictionaryRepresentation fills in a size using the contents of the specified dictionary.
 //
 // It panics if CGSizeMakeWithDictionaryRepresentation is unavailable at run time;
 // use [TryCGSizeMakeWithDictionaryRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSizeMakeWithDictionaryRepresentation(_:_:)
 func CGSizeMakeWithDictionaryRepresentation(dict corefoundation.CFDictionaryRef, size *corefoundation.CGSize) bool {
@@ -17959,6 +19524,8 @@ func TryCGWarpMouseCursorPosition(newCursorPosition corefoundation.CGPoint) (CGE
 // It panics if CGWarpMouseCursorPosition is unavailable at run time;
 // use [TryCGWarpMouseCursorPosition] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGWarpMouseCursorPosition(_:)
 func CGWarpMouseCursorPosition(newCursorPosition corefoundation.CGPoint) CGError {
 	result, callErr := TryCGWarpMouseCursorPosition(newCursorPosition)
@@ -17968,22 +19535,25 @@ func CGWarpMouseCursorPosition(newCursorPosition corefoundation.CGPoint) CGError
 	return result
 }
 
-var _cGWindowLevelForKey func(key CGWindowLevelKey) CGWindowLevel
+var _cGWindowLevelForKeySymbol uintptr
 var _cGWindowLevelForKeyErr error
 
 // TryCGWindowLevelForKey is like [CGWindowLevelForKey] but returns an error
 // instead of panicking if CGWindowLevelForKey is unavailable at run time.
 func TryCGWindowLevelForKey(key CGWindowLevelKey) (CGWindowLevel, error) {
-	if _cGWindowLevelForKey == nil {
+	if _cGWindowLevelForKeySymbol == 0 {
 		return *new(CGWindowLevel), symbolCallError("CGWindowLevelForKey", "10.0", _cGWindowLevelForKeyErr)
 	}
-	return _cGWindowLevelForKey(key), nil
+	_r1 := appleffi.Call1(_cGWindowLevelForKeySymbol, uintptr(key))
+	return CGWindowLevel(_r1), nil
 }
 
 // CGWindowLevelForKey returns the window level that corresponds to one of the standard window types.
 //
 // It panics if CGWindowLevelForKey is unavailable at run time;
 // use [TryCGWindowLevelForKey] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGWindowLevelForKey(_:)
 func CGWindowLevelForKey(key CGWindowLevelKey) CGWindowLevel {
@@ -17994,22 +19564,25 @@ func CGWindowLevelForKey(key CGWindowLevelKey) CGWindowLevel {
 	return result
 }
 
-var _cGWindowListCopyWindowInfo func(option CGWindowListOption, relativeToWindow CGWindowID) corefoundation.CFArrayRef
+var _cGWindowListCopyWindowInfoSymbol uintptr
 var _cGWindowListCopyWindowInfoErr error
 
 // TryCGWindowListCopyWindowInfo is like [CGWindowListCopyWindowInfo] but returns an error
 // instead of panicking if CGWindowListCopyWindowInfo is unavailable at run time.
 func TryCGWindowListCopyWindowInfo(option CGWindowListOption, relativeToWindow CGWindowID) (corefoundation.CFArrayRef, error) {
-	if _cGWindowListCopyWindowInfo == nil {
+	if _cGWindowListCopyWindowInfoSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CGWindowListCopyWindowInfo", "10.5", _cGWindowListCopyWindowInfoErr)
 	}
-	return _cGWindowListCopyWindowInfo(option, relativeToWindow), nil
+	_r1 := appleffi.Call2(_cGWindowListCopyWindowInfoSymbol, uintptr(option), uintptr(relativeToWindow))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // CGWindowListCopyWindowInfo generates and returns information about the selected windows in the current user session.
 //
 // It panics if CGWindowListCopyWindowInfo is unavailable at run time;
 // use [TryCGWindowListCopyWindowInfo] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGWindowListCopyWindowInfo(_:_:)
 func CGWindowListCopyWindowInfo(option CGWindowListOption, relativeToWindow CGWindowID) corefoundation.CFArrayRef {
@@ -18020,22 +19593,25 @@ func CGWindowListCopyWindowInfo(option CGWindowListOption, relativeToWindow CGWi
 	return result
 }
 
-var _cGWindowListCreate func(option CGWindowListOption, relativeToWindow CGWindowID) corefoundation.CFArrayRef
+var _cGWindowListCreateSymbol uintptr
 var _cGWindowListCreateErr error
 
 // TryCGWindowListCreate is like [CGWindowListCreate] but returns an error
 // instead of panicking if CGWindowListCreate is unavailable at run time.
 func TryCGWindowListCreate(option CGWindowListOption, relativeToWindow CGWindowID) (corefoundation.CFArrayRef, error) {
-	if _cGWindowListCreate == nil {
+	if _cGWindowListCreateSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CGWindowListCreate", "10.5", _cGWindowListCreateErr)
 	}
-	return _cGWindowListCreate(option, relativeToWindow), nil
+	_r1 := appleffi.Call2(_cGWindowListCreateSymbol, uintptr(option), uintptr(relativeToWindow))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // CGWindowListCreate returns the list of window IDs associated with the specified windows in the current user session.
 //
 // It panics if CGWindowListCreate is unavailable at run time;
 // use [TryCGWindowListCreate] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGWindowListCreate
 func CGWindowListCreate(option CGWindowListOption, relativeToWindow CGWindowID) corefoundation.CFArrayRef {
@@ -18046,22 +19622,25 @@ func CGWindowListCreate(option CGWindowListOption, relativeToWindow CGWindowID) 
 	return result
 }
 
-var _cGWindowListCreateDescriptionFromArray func(windowArray corefoundation.CFArrayRef) corefoundation.CFArrayRef
+var _cGWindowListCreateDescriptionFromArraySymbol uintptr
 var _cGWindowListCreateDescriptionFromArrayErr error
 
 // TryCGWindowListCreateDescriptionFromArray is like [CGWindowListCreateDescriptionFromArray] but returns an error
 // instead of panicking if CGWindowListCreateDescriptionFromArray is unavailable at run time.
 func TryCGWindowListCreateDescriptionFromArray(windowArray corefoundation.CFArrayRef) (corefoundation.CFArrayRef, error) {
-	if _cGWindowListCreateDescriptionFromArray == nil {
+	if _cGWindowListCreateDescriptionFromArraySymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CGWindowListCreateDescriptionFromArray", "10.5", _cGWindowListCreateDescriptionFromArrayErr)
 	}
-	return _cGWindowListCreateDescriptionFromArray(windowArray), nil
+	_r1 := appleffi.Call1(_cGWindowListCreateDescriptionFromArraySymbol, uintptr(windowArray))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // CGWindowListCreateDescriptionFromArray generates and returns information about windows with the specified window IDs.
 //
 // It panics if CGWindowListCreateDescriptionFromArray is unavailable at run time;
 // use [TryCGWindowListCreateDescriptionFromArray] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGWindowListCreateDescriptionFromArray(_:)
 func CGWindowListCreateDescriptionFromArray(windowArray corefoundation.CFArrayRef) corefoundation.CFArrayRef {
@@ -18128,22 +19707,25 @@ func CGWindowListCreateImageFromArray(screenBounds corefoundation.CGRect, window
 	return result
 }
 
-var _cGWindowServerCreateServerPort func() corefoundation.CFMachPort
+var _cGWindowServerCreateServerPortSymbol uintptr
 var _cGWindowServerCreateServerPortErr error
 
 // TryCGWindowServerCreateServerPort is like [CGWindowServerCreateServerPort] but returns an error
 // instead of panicking if CGWindowServerCreateServerPort is unavailable at run time.
 func TryCGWindowServerCreateServerPort() (corefoundation.CFMachPort, error) {
-	if _cGWindowServerCreateServerPort == nil {
+	if _cGWindowServerCreateServerPortSymbol == 0 {
 		return *new(corefoundation.CFMachPort), symbolCallError("CGWindowServerCreateServerPort", "10.8", _cGWindowServerCreateServerPortErr)
 	}
-	return _cGWindowServerCreateServerPort(), nil
+	_r1 := appleffi.Call0(_cGWindowServerCreateServerPortSymbol)
+	return corefoundation.CFMachPort(_r1), nil
 }
 
 // CGWindowServerCreateServerPort.
 //
 // It panics if CGWindowServerCreateServerPort is unavailable at run time;
 // use [TryCGWindowServerCreateServerPort] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGWindowServerCreateServerPort()
 func CGWindowServerCreateServerPort() corefoundation.CFMachPort {
@@ -18158,7 +19740,7 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_cGAcquireDisplayFadeReservation, &_cGAcquireDisplayFadeReservationErr, frameworkHandle, "CGAcquireDisplayFadeReservation", "10.2")
+	registerSymbol(&_cGAcquireDisplayFadeReservationSymbol, &_cGAcquireDisplayFadeReservationErr, frameworkHandle, "CGAcquireDisplayFadeReservation", "10.2")
 	registerFunc(&_cGAffineTransformConcat, &_cGAffineTransformConcatErr, frameworkHandle, "CGAffineTransformConcat", "10.0")
 	registerFunc(&_cGAffineTransformDecompose, &_cGAffineTransformDecomposeErr, frameworkHandle, "CGAffineTransformDecompose", "13.0")
 	registerFunc(&_cGAffineTransformEqualToTransform, &_cGAffineTransformEqualToTransformErr, frameworkHandle, "CGAffineTransformEqualToTransform", "10.4")
@@ -18172,8 +19754,8 @@ func init() {
 	registerFunc(&_cGAffineTransformRotate, &_cGAffineTransformRotateErr, frameworkHandle, "CGAffineTransformRotate", "10.0")
 	registerFunc(&_cGAffineTransformScale, &_cGAffineTransformScaleErr, frameworkHandle, "CGAffineTransformScale", "10.0")
 	registerFunc(&_cGAffineTransformTranslate, &_cGAffineTransformTranslateErr, frameworkHandle, "CGAffineTransformTranslate", "10.0")
-	registerFunc(&_cGAssociateMouseAndMouseCursorPosition, &_cGAssociateMouseAndMouseCursorPositionErr, frameworkHandle, "CGAssociateMouseAndMouseCursorPosition", "10.0")
-	registerFunc(&_cGBeginDisplayConfiguration, &_cGBeginDisplayConfigurationErr, frameworkHandle, "CGBeginDisplayConfiguration", "10.0")
+	registerSymbol(&_cGAssociateMouseAndMouseCursorPositionSymbol, &_cGAssociateMouseAndMouseCursorPositionErr, frameworkHandle, "CGAssociateMouseAndMouseCursorPosition", "10.0")
+	registerSymbol(&_cGBeginDisplayConfigurationSymbol, &_cGBeginDisplayConfigurationErr, frameworkHandle, "CGBeginDisplayConfiguration", "10.0")
 	registerFunc(&_cGBitmapContextCreate, &_cGBitmapContextCreateErr, frameworkHandle, "CGBitmapContextCreate", "10.0")
 	registerFunc(&_cGBitmapContextCreateAdaptive, &_cGBitmapContextCreateAdaptiveErr, frameworkHandle, "CGBitmapContextCreateAdaptive", "26.0")
 	registerFunc(&_cGBitmapContextCreateImage, &_cGBitmapContextCreateImageErr, frameworkHandle, "CGBitmapContextCreateImage", "10.4")
@@ -18188,15 +19770,15 @@ func init() {
 	registerFunc(&_cGBitmapContextGetHeight, &_cGBitmapContextGetHeightErr, frameworkHandle, "CGBitmapContextGetHeight", "10.2")
 	registerFunc(&_cGBitmapContextGetWidth, &_cGBitmapContextGetWidthErr, frameworkHandle, "CGBitmapContextGetWidth", "10.2")
 	registerFunc(&_cGCancelDisplayConfiguration, &_cGCancelDisplayConfigurationErr, frameworkHandle, "CGCancelDisplayConfiguration", "10.0")
-	registerFunc(&_cGCaptureAllDisplays, &_cGCaptureAllDisplaysErr, frameworkHandle, "CGCaptureAllDisplays", "10.0")
-	registerFunc(&_cGCaptureAllDisplaysWithOptions, &_cGCaptureAllDisplaysWithOptionsErr, frameworkHandle, "CGCaptureAllDisplaysWithOptions", "10.3")
+	registerSymbol(&_cGCaptureAllDisplaysSymbol, &_cGCaptureAllDisplaysErr, frameworkHandle, "CGCaptureAllDisplays", "10.0")
+	registerSymbol(&_cGCaptureAllDisplaysWithOptionsSymbol, &_cGCaptureAllDisplaysWithOptionsErr, frameworkHandle, "CGCaptureAllDisplaysWithOptions", "10.3")
 	registerFunc(&_cGColorConversionInfoConvertData, &_cGColorConversionInfoConvertDataErr, frameworkHandle, "CGColorConversionInfoConvertData", "15.0")
 	registerFunc(&_cGColorConversionInfoCreate, &_cGColorConversionInfoCreateErr, frameworkHandle, "CGColorConversionInfoCreate", "10.12")
 	registerFunc(&_cGColorConversionInfoCreateForToneMapping, &_cGColorConversionInfoCreateForToneMappingErr, frameworkHandle, "CGColorConversionInfoCreateForToneMapping", "15.0")
 	registerFunc(&_cGColorConversionInfoCreateFromList, &_cGColorConversionInfoCreateFromListErr, frameworkHandle, "CGColorConversionInfoCreateFromList", "10.12")
 	registerFunc(&_cGColorConversionInfoCreateFromListWithArguments, &_cGColorConversionInfoCreateFromListWithArgumentsErr, frameworkHandle, "CGColorConversionInfoCreateFromListWithArguments", "10.13")
 	registerFunc(&_cGColorConversionInfoCreateWithOptions, &_cGColorConversionInfoCreateWithOptionsErr, frameworkHandle, "CGColorConversionInfoCreateWithOptions", "10.14.6")
-	registerFunc(&_cGColorConversionInfoGetTypeID, &_cGColorConversionInfoGetTypeIDErr, frameworkHandle, "CGColorConversionInfoGetTypeID", "")
+	registerSymbol(&_cGColorConversionInfoGetTypeIDSymbol, &_cGColorConversionInfoGetTypeIDErr, frameworkHandle, "CGColorConversionInfoGetTypeID", "")
 	registerFunc(&_cGColorCreate, &_cGColorCreateErr, frameworkHandle, "CGColorCreate", "10.3")
 	registerFunc(&_cGColorCreateCopy, &_cGColorCreateCopyErr, frameworkHandle, "CGColorCreateCopy", "10.3")
 	registerFunc(&_cGColorCreateCopyByMatchingToColorSpace, &_cGColorCreateCopyByMatchingToColorSpaceErr, frameworkHandle, "CGColorCreateCopyByMatchingToColorSpace", "10.11")
@@ -18216,7 +19798,7 @@ func init() {
 	registerFunc(&_cGColorGetContentHeadroom, &_cGColorGetContentHeadroomErr, frameworkHandle, "CGColorGetContentHeadroom", "26.0")
 	registerFunc(&_cGColorGetNumberOfComponents, &_cGColorGetNumberOfComponentsErr, frameworkHandle, "CGColorGetNumberOfComponents", "10.3")
 	registerFunc(&_cGColorGetPattern, &_cGColorGetPatternErr, frameworkHandle, "CGColorGetPattern", "10.3")
-	registerFunc(&_cGColorGetTypeID, &_cGColorGetTypeIDErr, frameworkHandle, "CGColorGetTypeID", "10.3")
+	registerSymbol(&_cGColorGetTypeIDSymbol, &_cGColorGetTypeIDErr, frameworkHandle, "CGColorGetTypeID", "10.3")
 	registerFunc(&_cGColorRelease, &_cGColorReleaseErr, frameworkHandle, "CGColorRelease", "10.3")
 	registerFunc(&_cGColorRetain, &_cGColorRetainErr, frameworkHandle, "CGColorRetain", "10.3")
 	registerFunc(&_cGColorSpaceCopyBaseColorSpace, &_cGColorSpaceCopyBaseColorSpaceErr, frameworkHandle, "CGColorSpaceCopyBaseColorSpace", "15.0")
@@ -18249,7 +19831,7 @@ func init() {
 	registerFunc(&_cGColorSpaceGetModel, &_cGColorSpaceGetModelErr, frameworkHandle, "CGColorSpaceGetModel", "10.5")
 	registerFunc(&_cGColorSpaceGetName, &_cGColorSpaceGetNameErr, frameworkHandle, "CGColorSpaceGetName", "10.13")
 	registerFunc(&_cGColorSpaceGetNumberOfComponents, &_cGColorSpaceGetNumberOfComponentsErr, frameworkHandle, "CGColorSpaceGetNumberOfComponents", "10.0")
-	registerFunc(&_cGColorSpaceGetTypeID, &_cGColorSpaceGetTypeIDErr, frameworkHandle, "CGColorSpaceGetTypeID", "10.2")
+	registerSymbol(&_cGColorSpaceGetTypeIDSymbol, &_cGColorSpaceGetTypeIDErr, frameworkHandle, "CGColorSpaceGetTypeID", "10.2")
 	registerFunc(&_cGColorSpaceIsHDR, &_cGColorSpaceIsHDRErr, frameworkHandle, "CGColorSpaceIsHDR", "10.15")
 	registerFunc(&_cGColorSpaceIsHLGBased, &_cGColorSpaceIsHLGBasedErr, frameworkHandle, "CGColorSpaceIsHLGBased", "12.0")
 	registerFunc(&_cGColorSpaceIsPQBased, &_cGColorSpaceIsPQBasedErr, frameworkHandle, "CGColorSpaceIsPQBased", "12.0")
@@ -18323,7 +19905,7 @@ func init() {
 	registerFunc(&_cGContextGetPathCurrentPoint, &_cGContextGetPathCurrentPointErr, frameworkHandle, "CGContextGetPathCurrentPoint", "10.0")
 	registerFunc(&_cGContextGetTextMatrix, &_cGContextGetTextMatrixErr, frameworkHandle, "CGContextGetTextMatrix", "10.0")
 	registerFunc(&_cGContextGetTextPosition, &_cGContextGetTextPositionErr, frameworkHandle, "CGContextGetTextPosition", "10.0")
-	registerFunc(&_cGContextGetTypeID, &_cGContextGetTypeIDErr, frameworkHandle, "CGContextGetTypeID", "10.2")
+	registerSymbol(&_cGContextGetTypeIDSymbol, &_cGContextGetTypeIDErr, frameworkHandle, "CGContextGetTypeID", "10.2")
 	registerFunc(&_cGContextGetUserSpaceToDeviceSpaceTransform, &_cGContextGetUserSpaceToDeviceSpaceTransformErr, frameworkHandle, "CGContextGetUserSpaceToDeviceSpaceTransform", "10.4")
 	registerFunc(&_cGContextIsPathEmpty, &_cGContextIsPathEmptyErr, frameworkHandle, "CGContextIsPathEmpty", "10.0")
 	registerFunc(&_cGContextMoveToPoint, &_cGContextMoveToPointErr, frameworkHandle, "CGContextMoveToPoint", "10.0")
@@ -18392,7 +19974,7 @@ func init() {
 	registerFunc(&_cGDataConsumerCreate, &_cGDataConsumerCreateErr, frameworkHandle, "CGDataConsumerCreate", "10.0")
 	registerFunc(&_cGDataConsumerCreateWithCFData, &_cGDataConsumerCreateWithCFDataErr, frameworkHandle, "CGDataConsumerCreateWithCFData", "10.4")
 	registerFunc(&_cGDataConsumerCreateWithURL, &_cGDataConsumerCreateWithURLErr, frameworkHandle, "CGDataConsumerCreateWithURL", "10.0")
-	registerFunc(&_cGDataConsumerGetTypeID, &_cGDataConsumerGetTypeIDErr, frameworkHandle, "CGDataConsumerGetTypeID", "10.2")
+	registerSymbol(&_cGDataConsumerGetTypeIDSymbol, &_cGDataConsumerGetTypeIDErr, frameworkHandle, "CGDataConsumerGetTypeID", "10.2")
 	registerFunc(&_cGDataConsumerRelease, &_cGDataConsumerReleaseErr, frameworkHandle, "CGDataConsumerRelease", "10.0")
 	registerFunc(&_cGDataConsumerRetain, &_cGDataConsumerRetainErr, frameworkHandle, "CGDataConsumerRetain", "10.0")
 	registerFunc(&_cGDataProviderCopyData, &_cGDataProviderCopyDataErr, frameworkHandle, "CGDataProviderCopyData", "10.3")
@@ -18403,33 +19985,33 @@ func init() {
 	registerFunc(&_cGDataProviderCreateWithFilename, &_cGDataProviderCreateWithFilenameErr, frameworkHandle, "CGDataProviderCreateWithFilename", "10.0")
 	registerFunc(&_cGDataProviderCreateWithURL, &_cGDataProviderCreateWithURLErr, frameworkHandle, "CGDataProviderCreateWithURL", "10.0")
 	registerFunc(&_cGDataProviderGetInfo, &_cGDataProviderGetInfoErr, frameworkHandle, "CGDataProviderGetInfo", "10.13")
-	registerFunc(&_cGDataProviderGetTypeID, &_cGDataProviderGetTypeIDErr, frameworkHandle, "CGDataProviderGetTypeID", "10.2")
+	registerSymbol(&_cGDataProviderGetTypeIDSymbol, &_cGDataProviderGetTypeIDErr, frameworkHandle, "CGDataProviderGetTypeID", "10.2")
 	registerFunc(&_cGDataProviderRelease, &_cGDataProviderReleaseErr, frameworkHandle, "CGDataProviderRelease", "10.0")
 	registerFunc(&_cGDataProviderRetain, &_cGDataProviderRetainErr, frameworkHandle, "CGDataProviderRetain", "10.0")
 	registerFunc(&_cGDirectDisplayCopyCurrentMetalDevice, &_cGDirectDisplayCopyCurrentMetalDeviceErr, frameworkHandle, "CGDirectDisplayCopyCurrentMetalDevice", "10.11")
 	registerFunc(&_cGDisplayBounds, &_cGDisplayBoundsErr, frameworkHandle, "CGDisplayBounds", "10.0")
-	registerFunc(&_cGDisplayCapture, &_cGDisplayCaptureErr, frameworkHandle, "CGDisplayCapture", "10.0")
-	registerFunc(&_cGDisplayCaptureWithOptions, &_cGDisplayCaptureWithOptionsErr, frameworkHandle, "CGDisplayCaptureWithOptions", "10.3")
-	registerFunc(&_cGDisplayCopyAllDisplayModes, &_cGDisplayCopyAllDisplayModesErr, frameworkHandle, "CGDisplayCopyAllDisplayModes", "10.6")
+	registerSymbol(&_cGDisplayCaptureSymbol, &_cGDisplayCaptureErr, frameworkHandle, "CGDisplayCapture", "10.0")
+	registerSymbol(&_cGDisplayCaptureWithOptionsSymbol, &_cGDisplayCaptureWithOptionsErr, frameworkHandle, "CGDisplayCaptureWithOptions", "10.3")
+	registerSymbol(&_cGDisplayCopyAllDisplayModesSymbol, &_cGDisplayCopyAllDisplayModesErr, frameworkHandle, "CGDisplayCopyAllDisplayModes", "10.6")
 	registerFunc(&_cGDisplayCopyColorSpace, &_cGDisplayCopyColorSpaceErr, frameworkHandle, "CGDisplayCopyColorSpace", "10.5")
 	registerFunc(&_cGDisplayCopyDisplayMode, &_cGDisplayCopyDisplayModeErr, frameworkHandle, "CGDisplayCopyDisplayMode", "10.6")
 	registerFunc(&_cGDisplayCreateImage, &_cGDisplayCreateImageErr, frameworkHandle, "CGDisplayCreateImage", "")
 	registerFunc(&_cGDisplayCreateImageForRect, &_cGDisplayCreateImageForRectErr, frameworkHandle, "CGDisplayCreateImageForRect", "")
-	registerFunc(&_cGDisplayFade, &_cGDisplayFadeErr, frameworkHandle, "CGDisplayFade", "10.2")
-	registerFunc(&_cGDisplayGammaTableCapacity, &_cGDisplayGammaTableCapacityErr, frameworkHandle, "CGDisplayGammaTableCapacity", "10.3")
+	registerSymbol(&_cGDisplayFadeSymbol, &_cGDisplayFadeErr, frameworkHandle, "CGDisplayFade", "10.2")
+	registerSymbol(&_cGDisplayGammaTableCapacitySymbol, &_cGDisplayGammaTableCapacityErr, frameworkHandle, "CGDisplayGammaTableCapacity", "10.3")
 	registerFunc(&_cGDisplayGetDrawingContext, &_cGDisplayGetDrawingContextErr, frameworkHandle, "CGDisplayGetDrawingContext", "10.3")
-	registerFunc(&_cGDisplayHideCursor, &_cGDisplayHideCursorErr, frameworkHandle, "CGDisplayHideCursor", "10.0")
-	registerFunc(&_cGDisplayIDToOpenGLDisplayMask, &_cGDisplayIDToOpenGLDisplayMaskErr, frameworkHandle, "CGDisplayIDToOpenGLDisplayMask", "10.0")
-	registerFunc(&_cGDisplayIsActive, &_cGDisplayIsActiveErr, frameworkHandle, "CGDisplayIsActive", "10.2")
-	registerFunc(&_cGDisplayIsAlwaysInMirrorSet, &_cGDisplayIsAlwaysInMirrorSetErr, frameworkHandle, "CGDisplayIsAlwaysInMirrorSet", "10.2")
-	registerFunc(&_cGDisplayIsAsleep, &_cGDisplayIsAsleepErr, frameworkHandle, "CGDisplayIsAsleep", "10.2")
-	registerFunc(&_cGDisplayIsBuiltin, &_cGDisplayIsBuiltinErr, frameworkHandle, "CGDisplayIsBuiltin", "10.2")
-	registerFunc(&_cGDisplayIsInHWMirrorSet, &_cGDisplayIsInHWMirrorSetErr, frameworkHandle, "CGDisplayIsInHWMirrorSet", "10.2")
-	registerFunc(&_cGDisplayIsInMirrorSet, &_cGDisplayIsInMirrorSetErr, frameworkHandle, "CGDisplayIsInMirrorSet", "10.2")
-	registerFunc(&_cGDisplayIsMain, &_cGDisplayIsMainErr, frameworkHandle, "CGDisplayIsMain", "10.2")
-	registerFunc(&_cGDisplayIsOnline, &_cGDisplayIsOnlineErr, frameworkHandle, "CGDisplayIsOnline", "10.2")
-	registerFunc(&_cGDisplayIsStereo, &_cGDisplayIsStereoErr, frameworkHandle, "CGDisplayIsStereo", "10.4")
-	registerFunc(&_cGDisplayMirrorsDisplay, &_cGDisplayMirrorsDisplayErr, frameworkHandle, "CGDisplayMirrorsDisplay", "10.2")
+	registerSymbol(&_cGDisplayHideCursorSymbol, &_cGDisplayHideCursorErr, frameworkHandle, "CGDisplayHideCursor", "10.0")
+	registerSymbol(&_cGDisplayIDToOpenGLDisplayMaskSymbol, &_cGDisplayIDToOpenGLDisplayMaskErr, frameworkHandle, "CGDisplayIDToOpenGLDisplayMask", "10.0")
+	registerSymbol(&_cGDisplayIsActiveSymbol, &_cGDisplayIsActiveErr, frameworkHandle, "CGDisplayIsActive", "10.2")
+	registerSymbol(&_cGDisplayIsAlwaysInMirrorSetSymbol, &_cGDisplayIsAlwaysInMirrorSetErr, frameworkHandle, "CGDisplayIsAlwaysInMirrorSet", "10.2")
+	registerSymbol(&_cGDisplayIsAsleepSymbol, &_cGDisplayIsAsleepErr, frameworkHandle, "CGDisplayIsAsleep", "10.2")
+	registerSymbol(&_cGDisplayIsBuiltinSymbol, &_cGDisplayIsBuiltinErr, frameworkHandle, "CGDisplayIsBuiltin", "10.2")
+	registerSymbol(&_cGDisplayIsInHWMirrorSetSymbol, &_cGDisplayIsInHWMirrorSetErr, frameworkHandle, "CGDisplayIsInHWMirrorSet", "10.2")
+	registerSymbol(&_cGDisplayIsInMirrorSetSymbol, &_cGDisplayIsInMirrorSetErr, frameworkHandle, "CGDisplayIsInMirrorSet", "10.2")
+	registerSymbol(&_cGDisplayIsMainSymbol, &_cGDisplayIsMainErr, frameworkHandle, "CGDisplayIsMain", "10.2")
+	registerSymbol(&_cGDisplayIsOnlineSymbol, &_cGDisplayIsOnlineErr, frameworkHandle, "CGDisplayIsOnline", "10.2")
+	registerSymbol(&_cGDisplayIsStereoSymbol, &_cGDisplayIsStereoErr, frameworkHandle, "CGDisplayIsStereo", "10.4")
+	registerSymbol(&_cGDisplayMirrorsDisplaySymbol, &_cGDisplayMirrorsDisplayErr, frameworkHandle, "CGDisplayMirrorsDisplay", "10.2")
 	registerFunc(&_cGDisplayModeCopyPixelEncoding, &_cGDisplayModeCopyPixelEncodingErr, frameworkHandle, "CGDisplayModeCopyPixelEncoding", "10.6")
 	registerFunc(&_cGDisplayModeGetHeight, &_cGDisplayModeGetHeightErr, frameworkHandle, "CGDisplayModeGetHeight", "10.6")
 	registerFunc(&_cGDisplayModeGetIODisplayModeID, &_cGDisplayModeGetIODisplayModeIDErr, frameworkHandle, "CGDisplayModeGetIODisplayModeID", "10.6")
@@ -18437,41 +20019,41 @@ func init() {
 	registerFunc(&_cGDisplayModeGetPixelHeight, &_cGDisplayModeGetPixelHeightErr, frameworkHandle, "CGDisplayModeGetPixelHeight", "10.8")
 	registerFunc(&_cGDisplayModeGetPixelWidth, &_cGDisplayModeGetPixelWidthErr, frameworkHandle, "CGDisplayModeGetPixelWidth", "10.8")
 	registerFunc(&_cGDisplayModeGetRefreshRate, &_cGDisplayModeGetRefreshRateErr, frameworkHandle, "CGDisplayModeGetRefreshRate", "10.6")
-	registerFunc(&_cGDisplayModeGetTypeID, &_cGDisplayModeGetTypeIDErr, frameworkHandle, "CGDisplayModeGetTypeID", "10.6")
+	registerSymbol(&_cGDisplayModeGetTypeIDSymbol, &_cGDisplayModeGetTypeIDErr, frameworkHandle, "CGDisplayModeGetTypeID", "10.6")
 	registerFunc(&_cGDisplayModeGetWidth, &_cGDisplayModeGetWidthErr, frameworkHandle, "CGDisplayModeGetWidth", "10.6")
 	registerFunc(&_cGDisplayModeIsUsableForDesktopGUI, &_cGDisplayModeIsUsableForDesktopGUIErr, frameworkHandle, "CGDisplayModeIsUsableForDesktopGUI", "10.6")
 	registerFunc(&_cGDisplayModeRelease, &_cGDisplayModeReleaseErr, frameworkHandle, "CGDisplayModeRelease", "10.6")
 	registerFunc(&_cGDisplayModeRetain, &_cGDisplayModeRetainErr, frameworkHandle, "CGDisplayModeRetain", "10.6")
-	registerFunc(&_cGDisplayModelNumber, &_cGDisplayModelNumberErr, frameworkHandle, "CGDisplayModelNumber", "10.2")
+	registerSymbol(&_cGDisplayModelNumberSymbol, &_cGDisplayModelNumberErr, frameworkHandle, "CGDisplayModelNumber", "10.2")
 	registerFunc(&_cGDisplayMoveCursorToPoint, &_cGDisplayMoveCursorToPointErr, frameworkHandle, "CGDisplayMoveCursorToPoint", "10.0")
-	registerFunc(&_cGDisplayPixelsHigh, &_cGDisplayPixelsHighErr, frameworkHandle, "CGDisplayPixelsHigh", "10.0")
-	registerFunc(&_cGDisplayPixelsWide, &_cGDisplayPixelsWideErr, frameworkHandle, "CGDisplayPixelsWide", "10.0")
-	registerFunc(&_cGDisplayPrimaryDisplay, &_cGDisplayPrimaryDisplayErr, frameworkHandle, "CGDisplayPrimaryDisplay", "10.2")
+	registerSymbol(&_cGDisplayPixelsHighSymbol, &_cGDisplayPixelsHighErr, frameworkHandle, "CGDisplayPixelsHigh", "10.0")
+	registerSymbol(&_cGDisplayPixelsWideSymbol, &_cGDisplayPixelsWideErr, frameworkHandle, "CGDisplayPixelsWide", "10.0")
+	registerSymbol(&_cGDisplayPrimaryDisplaySymbol, &_cGDisplayPrimaryDisplayErr, frameworkHandle, "CGDisplayPrimaryDisplay", "10.2")
 	registerFunc(&_cGDisplayRegisterReconfigurationCallback, &_cGDisplayRegisterReconfigurationCallbackErr, frameworkHandle, "CGDisplayRegisterReconfigurationCallback", "10.3")
-	registerFunc(&_cGDisplayRelease, &_cGDisplayReleaseErr, frameworkHandle, "CGDisplayRelease", "10.0")
+	registerSymbol(&_cGDisplayReleaseSymbol, &_cGDisplayReleaseErr, frameworkHandle, "CGDisplayRelease", "10.0")
 	registerFunc(&_cGDisplayRemoveReconfigurationCallback, &_cGDisplayRemoveReconfigurationCallbackErr, frameworkHandle, "CGDisplayRemoveReconfigurationCallback", "10.3")
-	registerFunc(&_cGDisplayRestoreColorSyncSettings, &_cGDisplayRestoreColorSyncSettingsErr, frameworkHandle, "CGDisplayRestoreColorSyncSettings", "10.0")
-	registerFunc(&_cGDisplayRotation, &_cGDisplayRotationErr, frameworkHandle, "CGDisplayRotation", "10.5")
+	registerSymbol(&_cGDisplayRestoreColorSyncSettingsSymbol, &_cGDisplayRestoreColorSyncSettingsErr, frameworkHandle, "CGDisplayRestoreColorSyncSettings", "10.0")
+	registerSymbol(&_cGDisplayRotationSymbol, &_cGDisplayRotationErr, frameworkHandle, "CGDisplayRotation", "10.5")
 	registerFunc(&_cGDisplayScreenSize, &_cGDisplayScreenSizeErr, frameworkHandle, "CGDisplayScreenSize", "10.3")
-	registerFunc(&_cGDisplaySerialNumber, &_cGDisplaySerialNumberErr, frameworkHandle, "CGDisplaySerialNumber", "10.2")
+	registerSymbol(&_cGDisplaySerialNumberSymbol, &_cGDisplaySerialNumberErr, frameworkHandle, "CGDisplaySerialNumber", "10.2")
 	registerFunc(&_cGDisplaySetDisplayMode, &_cGDisplaySetDisplayModeErr, frameworkHandle, "CGDisplaySetDisplayMode", "10.6")
-	registerFunc(&_cGDisplaySetStereoOperation, &_cGDisplaySetStereoOperationErr, frameworkHandle, "CGDisplaySetStereoOperation", "10.4")
-	registerFunc(&_cGDisplayShowCursor, &_cGDisplayShowCursorErr, frameworkHandle, "CGDisplayShowCursor", "10.0")
+	registerSymbol(&_cGDisplaySetStereoOperationSymbol, &_cGDisplaySetStereoOperationErr, frameworkHandle, "CGDisplaySetStereoOperation", "10.4")
+	registerSymbol(&_cGDisplayShowCursorSymbol, &_cGDisplayShowCursorErr, frameworkHandle, "CGDisplayShowCursor", "10.0")
 	registerFunc(&_cGDisplayStreamCreate, &_cGDisplayStreamCreateErr, frameworkHandle, "CGDisplayStreamCreate", "")
 	registerFunc(&_cGDisplayStreamCreateWithDispatchQueue, &_cGDisplayStreamCreateWithDispatchQueueErr, frameworkHandle, "CGDisplayStreamCreateWithDispatchQueue", "")
 	registerFunc(&_cGDisplayStreamGetRunLoopSource, &_cGDisplayStreamGetRunLoopSourceErr, frameworkHandle, "CGDisplayStreamGetRunLoopSource", "")
-	registerFunc(&_cGDisplayStreamGetTypeID, &_cGDisplayStreamGetTypeIDErr, frameworkHandle, "CGDisplayStreamGetTypeID", "")
+	registerSymbol(&_cGDisplayStreamGetTypeIDSymbol, &_cGDisplayStreamGetTypeIDErr, frameworkHandle, "CGDisplayStreamGetTypeID", "")
 	registerFunc(&_cGDisplayStreamStart, &_cGDisplayStreamStartErr, frameworkHandle, "CGDisplayStreamStart", "")
 	registerFunc(&_cGDisplayStreamStop, &_cGDisplayStreamStopErr, frameworkHandle, "CGDisplayStreamStop", "")
-	registerFunc(&_cGDisplayStreamUpdateCreateMergedUpdate, &_cGDisplayStreamUpdateCreateMergedUpdateErr, frameworkHandle, "CGDisplayStreamUpdateCreateMergedUpdate", "")
-	registerFunc(&_cGDisplayStreamUpdateGetDropCount, &_cGDisplayStreamUpdateGetDropCountErr, frameworkHandle, "CGDisplayStreamUpdateGetDropCount", "")
-	registerFunc(&_cGDisplayStreamUpdateGetMovedRectsDelta, &_cGDisplayStreamUpdateGetMovedRectsDeltaErr, frameworkHandle, "CGDisplayStreamUpdateGetMovedRectsDelta", "")
-	registerFunc(&_cGDisplayStreamUpdateGetRects, &_cGDisplayStreamUpdateGetRectsErr, frameworkHandle, "CGDisplayStreamUpdateGetRects", "")
-	registerFunc(&_cGDisplayStreamUpdateGetTypeID, &_cGDisplayStreamUpdateGetTypeIDErr, frameworkHandle, "CGDisplayStreamUpdateGetTypeID", "")
-	registerFunc(&_cGDisplayUnitNumber, &_cGDisplayUnitNumberErr, frameworkHandle, "CGDisplayUnitNumber", "10.2")
-	registerFunc(&_cGDisplayUsesOpenGLAcceleration, &_cGDisplayUsesOpenGLAccelerationErr, frameworkHandle, "CGDisplayUsesOpenGLAcceleration", "10.2")
-	registerFunc(&_cGDisplayVendorNumber, &_cGDisplayVendorNumberErr, frameworkHandle, "CGDisplayVendorNumber", "10.2")
-	registerFunc(&_cGEXRToneMappingGammaGetDefaultOptions, &_cGEXRToneMappingGammaGetDefaultOptionsErr, frameworkHandle, "CGEXRToneMappingGammaGetDefaultOptions", "26.0")
+	registerSymbol(&_cGDisplayStreamUpdateCreateMergedUpdateSymbol, &_cGDisplayStreamUpdateCreateMergedUpdateErr, frameworkHandle, "CGDisplayStreamUpdateCreateMergedUpdate", "")
+	registerSymbol(&_cGDisplayStreamUpdateGetDropCountSymbol, &_cGDisplayStreamUpdateGetDropCountErr, frameworkHandle, "CGDisplayStreamUpdateGetDropCount", "")
+	registerSymbol(&_cGDisplayStreamUpdateGetMovedRectsDeltaSymbol, &_cGDisplayStreamUpdateGetMovedRectsDeltaErr, frameworkHandle, "CGDisplayStreamUpdateGetMovedRectsDelta", "")
+	registerSymbol(&_cGDisplayStreamUpdateGetRectsSymbol, &_cGDisplayStreamUpdateGetRectsErr, frameworkHandle, "CGDisplayStreamUpdateGetRects", "")
+	registerSymbol(&_cGDisplayStreamUpdateGetTypeIDSymbol, &_cGDisplayStreamUpdateGetTypeIDErr, frameworkHandle, "CGDisplayStreamUpdateGetTypeID", "")
+	registerSymbol(&_cGDisplayUnitNumberSymbol, &_cGDisplayUnitNumberErr, frameworkHandle, "CGDisplayUnitNumber", "10.2")
+	registerSymbol(&_cGDisplayUsesOpenGLAccelerationSymbol, &_cGDisplayUsesOpenGLAccelerationErr, frameworkHandle, "CGDisplayUsesOpenGLAcceleration", "10.2")
+	registerSymbol(&_cGDisplayVendorNumberSymbol, &_cGDisplayVendorNumberErr, frameworkHandle, "CGDisplayVendorNumber", "10.2")
+	registerSymbol(&_cGEXRToneMappingGammaGetDefaultOptionsSymbol, &_cGEXRToneMappingGammaGetDefaultOptionsErr, frameworkHandle, "CGEXRToneMappingGammaGetDefaultOptions", "26.0")
 	registerFunc(&_cGErrorSetCallback, &_cGErrorSetCallbackErr, frameworkHandle, "CGErrorSetCallback", "")
 	registerFunc(&_cGEventCreate, &_cGEventCreateErr, frameworkHandle, "CGEventCreate", "10.4")
 	registerFunc(&_cGEventCreateCopy, &_cGEventCreateCopyErr, frameworkHandle, "CGEventCreateCopy", "10.4")
@@ -18488,7 +20070,7 @@ func init() {
 	registerFunc(&_cGEventGetLocation, &_cGEventGetLocationErr, frameworkHandle, "CGEventGetLocation", "10.4")
 	registerFunc(&_cGEventGetTimestamp, &_cGEventGetTimestampErr, frameworkHandle, "CGEventGetTimestamp", "10.4")
 	registerFunc(&_cGEventGetType, &_cGEventGetTypeErr, frameworkHandle, "CGEventGetType", "10.4")
-	registerFunc(&_cGEventGetTypeID, &_cGEventGetTypeIDErr, frameworkHandle, "CGEventGetTypeID", "10.4")
+	registerSymbol(&_cGEventGetTypeIDSymbol, &_cGEventGetTypeIDErr, frameworkHandle, "CGEventGetTypeID", "10.4")
 	registerFunc(&_cGEventGetUnflippedLocation, &_cGEventGetUnflippedLocationErr, frameworkHandle, "CGEventGetUnflippedLocation", "10.5")
 	registerFunc(&_cGEventKeyboardGetUnicodeString, &_cGEventKeyboardGetUnicodeStringErr, frameworkHandle, "CGEventKeyboardGetUnicodeString", "10.4")
 	registerFunc(&_cGEventKeyboardSetUnicodeString, &_cGEventKeyboardSetUnicodeStringErr, frameworkHandle, "CGEventKeyboardSetUnicodeString", "10.4")
@@ -18502,18 +20084,18 @@ func init() {
 	registerFunc(&_cGEventSetSource, &_cGEventSetSourceErr, frameworkHandle, "CGEventSetSource", "10.4")
 	registerFunc(&_cGEventSetTimestamp, &_cGEventSetTimestampErr, frameworkHandle, "CGEventSetTimestamp", "10.4")
 	registerFunc(&_cGEventSetType, &_cGEventSetTypeErr, frameworkHandle, "CGEventSetType", "10.4")
-	registerFunc(&_cGEventSourceButtonState, &_cGEventSourceButtonStateErr, frameworkHandle, "CGEventSourceButtonState", "10.4")
-	registerFunc(&_cGEventSourceCounterForEventType, &_cGEventSourceCounterForEventTypeErr, frameworkHandle, "CGEventSourceCounterForEventType", "10.4")
+	registerSymbol(&_cGEventSourceButtonStateSymbol, &_cGEventSourceButtonStateErr, frameworkHandle, "CGEventSourceButtonState", "10.4")
+	registerSymbol(&_cGEventSourceCounterForEventTypeSymbol, &_cGEventSourceCounterForEventTypeErr, frameworkHandle, "CGEventSourceCounterForEventType", "10.4")
 	registerFunc(&_cGEventSourceCreate, &_cGEventSourceCreateErr, frameworkHandle, "CGEventSourceCreate", "10.4")
-	registerFunc(&_cGEventSourceFlagsState, &_cGEventSourceFlagsStateErr, frameworkHandle, "CGEventSourceFlagsState", "10.4")
+	registerSymbol(&_cGEventSourceFlagsStateSymbol, &_cGEventSourceFlagsStateErr, frameworkHandle, "CGEventSourceFlagsState", "10.4")
 	registerFunc(&_cGEventSourceGetKeyboardType, &_cGEventSourceGetKeyboardTypeErr, frameworkHandle, "CGEventSourceGetKeyboardType", "10.4")
 	registerFunc(&_cGEventSourceGetLocalEventsFilterDuringSuppressionState, &_cGEventSourceGetLocalEventsFilterDuringSuppressionStateErr, frameworkHandle, "CGEventSourceGetLocalEventsFilterDuringSuppressionState", "10.4")
 	registerFunc(&_cGEventSourceGetLocalEventsSuppressionInterval, &_cGEventSourceGetLocalEventsSuppressionIntervalErr, frameworkHandle, "CGEventSourceGetLocalEventsSuppressionInterval", "10.4")
 	registerFunc(&_cGEventSourceGetPixelsPerLine, &_cGEventSourceGetPixelsPerLineErr, frameworkHandle, "CGEventSourceGetPixelsPerLine", "10.5")
 	registerFunc(&_cGEventSourceGetSourceStateID, &_cGEventSourceGetSourceStateIDErr, frameworkHandle, "CGEventSourceGetSourceStateID", "10.4")
-	registerFunc(&_cGEventSourceGetTypeID, &_cGEventSourceGetTypeIDErr, frameworkHandle, "CGEventSourceGetTypeID", "10.4")
+	registerSymbol(&_cGEventSourceGetTypeIDSymbol, &_cGEventSourceGetTypeIDErr, frameworkHandle, "CGEventSourceGetTypeID", "10.4")
 	registerFunc(&_cGEventSourceGetUserData, &_cGEventSourceGetUserDataErr, frameworkHandle, "CGEventSourceGetUserData", "10.4")
-	registerFunc(&_cGEventSourceKeyState, &_cGEventSourceKeyStateErr, frameworkHandle, "CGEventSourceKeyState", "10.4")
+	registerSymbol(&_cGEventSourceKeyStateSymbol, &_cGEventSourceKeyStateErr, frameworkHandle, "CGEventSourceKeyState", "10.4")
 	registerFunc(&_cGEventSourceSecondsSinceLastEventType, &_cGEventSourceSecondsSinceLastEventTypeErr, frameworkHandle, "CGEventSourceSecondsSinceLastEventType", "10.4")
 	registerFunc(&_cGEventSourceSetKeyboardType, &_cGEventSourceSetKeyboardTypeErr, frameworkHandle, "CGEventSourceSetKeyboardType", "10.4")
 	registerFunc(&_cGEventSourceSetLocalEventsFilterDuringSuppressionState, &_cGEventSourceSetLocalEventsFilterDuringSuppressionStateErr, frameworkHandle, "CGEventSourceSetLocalEventsFilterDuringSuppressionState", "10.4")
@@ -18523,8 +20105,8 @@ func init() {
 	registerFunc(&_cGEventTapCreate, &_cGEventTapCreateErr, frameworkHandle, "CGEventTapCreate", "10.4")
 	registerFunc(&_cGEventTapCreateForPSN, &_cGEventTapCreateForPSNErr, frameworkHandle, "CGEventTapCreateForPSN", "10.4")
 	registerFunc(&_cGEventTapCreateForPid, &_cGEventTapCreateForPidErr, frameworkHandle, "CGEventTapCreateForPid", "10.11")
-	registerFunc(&_cGEventTapEnable, &_cGEventTapEnableErr, frameworkHandle, "CGEventTapEnable", "10.4")
-	registerFunc(&_cGEventTapIsEnabled, &_cGEventTapIsEnabledErr, frameworkHandle, "CGEventTapIsEnabled", "10.4")
+	registerSymbol(&_cGEventTapEnableSymbol, &_cGEventTapEnableErr, frameworkHandle, "CGEventTapEnable", "10.4")
+	registerSymbol(&_cGEventTapIsEnabledSymbol, &_cGEventTapIsEnabledErr, frameworkHandle, "CGEventTapIsEnabled", "10.4")
 	registerFunc(&_cGEventTapPostEvent, &_cGEventTapPostEventErr, frameworkHandle, "CGEventTapPostEvent", "10.4")
 	registerFunc(&_cGFontCanCreatePostScriptSubset, &_cGFontCanCreatePostScriptSubsetErr, frameworkHandle, "CGFontCanCreatePostScriptSubset", "10.4")
 	registerFunc(&_cGFontCopyFullName, &_cGFontCopyFullNameErr, frameworkHandle, "CGFontCopyFullName", "10.5")
@@ -18551,29 +20133,29 @@ func init() {
 	registerFunc(&_cGFontGetLeading, &_cGFontGetLeadingErr, frameworkHandle, "CGFontGetLeading", "10.5")
 	registerFunc(&_cGFontGetNumberOfGlyphs, &_cGFontGetNumberOfGlyphsErr, frameworkHandle, "CGFontGetNumberOfGlyphs", "10.0")
 	registerFunc(&_cGFontGetStemV, &_cGFontGetStemVErr, frameworkHandle, "CGFontGetStemV", "10.5")
-	registerFunc(&_cGFontGetTypeID, &_cGFontGetTypeIDErr, frameworkHandle, "CGFontGetTypeID", "10.2")
+	registerSymbol(&_cGFontGetTypeIDSymbol, &_cGFontGetTypeIDErr, frameworkHandle, "CGFontGetTypeID", "10.2")
 	registerFunc(&_cGFontGetUnitsPerEm, &_cGFontGetUnitsPerEmErr, frameworkHandle, "CGFontGetUnitsPerEm", "10.0")
 	registerFunc(&_cGFontGetXHeight, &_cGFontGetXHeightErr, frameworkHandle, "CGFontGetXHeight", "10.5")
 	registerFunc(&_cGFontRelease, &_cGFontReleaseErr, frameworkHandle, "CGFontRelease", "10.0")
 	registerFunc(&_cGFontRetain, &_cGFontRetainErr, frameworkHandle, "CGFontRetain", "10.0")
 	registerFunc(&_cGFunctionCreate, &_cGFunctionCreateErr, frameworkHandle, "CGFunctionCreate", "10.2")
-	registerFunc(&_cGFunctionGetTypeID, &_cGFunctionGetTypeIDErr, frameworkHandle, "CGFunctionGetTypeID", "10.2")
+	registerSymbol(&_cGFunctionGetTypeIDSymbol, &_cGFunctionGetTypeIDErr, frameworkHandle, "CGFunctionGetTypeID", "10.2")
 	registerFunc(&_cGFunctionRelease, &_cGFunctionReleaseErr, frameworkHandle, "CGFunctionRelease", "10.2")
 	registerFunc(&_cGFunctionRetain, &_cGFunctionRetainErr, frameworkHandle, "CGFunctionRetain", "10.2")
-	registerFunc(&_cGGetActiveDisplayList, &_cGGetActiveDisplayListErr, frameworkHandle, "CGGetActiveDisplayList", "10.0")
-	registerFunc(&_cGGetDisplayTransferByFormula, &_cGGetDisplayTransferByFormulaErr, frameworkHandle, "CGGetDisplayTransferByFormula", "10.0")
-	registerFunc(&_cGGetDisplayTransferByTable, &_cGGetDisplayTransferByTableErr, frameworkHandle, "CGGetDisplayTransferByTable", "10.0")
-	registerFunc(&_cGGetDisplaysWithOpenGLDisplayMask, &_cGGetDisplaysWithOpenGLDisplayMaskErr, frameworkHandle, "CGGetDisplaysWithOpenGLDisplayMask", "10.0")
+	registerSymbol(&_cGGetActiveDisplayListSymbol, &_cGGetActiveDisplayListErr, frameworkHandle, "CGGetActiveDisplayList", "10.0")
+	registerSymbol(&_cGGetDisplayTransferByFormulaSymbol, &_cGGetDisplayTransferByFormulaErr, frameworkHandle, "CGGetDisplayTransferByFormula", "10.0")
+	registerSymbol(&_cGGetDisplayTransferByTableSymbol, &_cGGetDisplayTransferByTableErr, frameworkHandle, "CGGetDisplayTransferByTable", "10.0")
+	registerSymbol(&_cGGetDisplaysWithOpenGLDisplayMaskSymbol, &_cGGetDisplaysWithOpenGLDisplayMaskErr, frameworkHandle, "CGGetDisplaysWithOpenGLDisplayMask", "10.0")
 	registerFunc(&_cGGetDisplaysWithPoint, &_cGGetDisplaysWithPointErr, frameworkHandle, "CGGetDisplaysWithPoint", "10.0")
 	registerFunc(&_cGGetDisplaysWithRect, &_cGGetDisplaysWithRectErr, frameworkHandle, "CGGetDisplaysWithRect", "10.0")
-	registerFunc(&_cGGetEventTapList, &_cGGetEventTapListErr, frameworkHandle, "CGGetEventTapList", "10.4")
-	registerFunc(&_cGGetLastMouseDelta, &_cGGetLastMouseDeltaErr, frameworkHandle, "CGGetLastMouseDelta", "10.0")
-	registerFunc(&_cGGetOnlineDisplayList, &_cGGetOnlineDisplayListErr, frameworkHandle, "CGGetOnlineDisplayList", "10.2")
+	registerSymbol(&_cGGetEventTapListSymbol, &_cGGetEventTapListErr, frameworkHandle, "CGGetEventTapList", "10.4")
+	registerSymbol(&_cGGetLastMouseDeltaSymbol, &_cGGetLastMouseDeltaErr, frameworkHandle, "CGGetLastMouseDelta", "10.0")
+	registerSymbol(&_cGGetOnlineDisplayListSymbol, &_cGGetOnlineDisplayListErr, frameworkHandle, "CGGetOnlineDisplayList", "10.2")
 	registerFunc(&_cGGradientCreateWithColorComponents, &_cGGradientCreateWithColorComponentsErr, frameworkHandle, "CGGradientCreateWithColorComponents", "10.5")
 	registerFunc(&_cGGradientCreateWithColors, &_cGGradientCreateWithColorsErr, frameworkHandle, "CGGradientCreateWithColors", "10.5")
 	registerFunc(&_cGGradientCreateWithContentHeadroom, &_cGGradientCreateWithContentHeadroomErr, frameworkHandle, "CGGradientCreateWithContentHeadroom", "26.0")
 	registerFunc(&_cGGradientGetContentHeadroom, &_cGGradientGetContentHeadroomErr, frameworkHandle, "CGGradientGetContentHeadroom", "26.0")
-	registerFunc(&_cGGradientGetTypeID, &_cGGradientGetTypeIDErr, frameworkHandle, "CGGradientGetTypeID", "10.5")
+	registerSymbol(&_cGGradientGetTypeIDSymbol, &_cGGradientGetTypeIDErr, frameworkHandle, "CGGradientGetTypeID", "10.5")
 	registerFunc(&_cGGradientRelease, &_cGGradientReleaseErr, frameworkHandle, "CGGradientRelease", "10.5")
 	registerFunc(&_cGGradientRetain, &_cGGradientRetainErr, frameworkHandle, "CGGradientRetain", "10.5")
 	registerFunc(&_cGImageCalculateContentAverageLightLevel, &_cGImageCalculateContentAverageLightLevelErr, frameworkHandle, "CGImageCalculateContentAverageLightLevel", "26.0")
@@ -18606,7 +20188,7 @@ func init() {
 	registerFunc(&_cGImageGetPixelFormatInfo, &_cGImageGetPixelFormatInfoErr, frameworkHandle, "CGImageGetPixelFormatInfo", "10.14")
 	registerFunc(&_cGImageGetRenderingIntent, &_cGImageGetRenderingIntentErr, frameworkHandle, "CGImageGetRenderingIntent", "10.0")
 	registerFunc(&_cGImageGetShouldInterpolate, &_cGImageGetShouldInterpolateErr, frameworkHandle, "CGImageGetShouldInterpolate", "10.0")
-	registerFunc(&_cGImageGetTypeID, &_cGImageGetTypeIDErr, frameworkHandle, "CGImageGetTypeID", "10.2")
+	registerSymbol(&_cGImageGetTypeIDSymbol, &_cGImageGetTypeIDErr, frameworkHandle, "CGImageGetTypeID", "10.2")
 	registerFunc(&_cGImageGetUTType, &_cGImageGetUTTypeErr, frameworkHandle, "CGImageGetUTType", "10.11")
 	registerFunc(&_cGImageGetWidth, &_cGImageGetWidthErr, frameworkHandle, "CGImageGetWidth", "10.0")
 	registerFunc(&_cGImageIsMask, &_cGImageIsMaskErr, frameworkHandle, "CGImageIsMask", "10.0")
@@ -18617,11 +20199,11 @@ func init() {
 	registerFunc(&_cGLayerCreateWithContext, &_cGLayerCreateWithContextErr, frameworkHandle, "CGLayerCreateWithContext", "10.4")
 	registerFunc(&_cGLayerGetContext, &_cGLayerGetContextErr, frameworkHandle, "CGLayerGetContext", "10.4")
 	registerFunc(&_cGLayerGetSize, &_cGLayerGetSizeErr, frameworkHandle, "CGLayerGetSize", "10.4")
-	registerFunc(&_cGLayerGetTypeID, &_cGLayerGetTypeIDErr, frameworkHandle, "CGLayerGetTypeID", "10.4")
+	registerSymbol(&_cGLayerGetTypeIDSymbol, &_cGLayerGetTypeIDErr, frameworkHandle, "CGLayerGetTypeID", "10.4")
 	registerFunc(&_cGLayerRelease, &_cGLayerReleaseErr, frameworkHandle, "CGLayerRelease", "10.4")
 	registerFunc(&_cGLayerRetain, &_cGLayerRetainErr, frameworkHandle, "CGLayerRetain", "10.4")
-	registerFunc(&_cGMainDisplayID, &_cGMainDisplayIDErr, frameworkHandle, "CGMainDisplayID", "10.2")
-	registerFunc(&_cGOpenGLDisplayMaskToDisplayID, &_cGOpenGLDisplayMaskToDisplayIDErr, frameworkHandle, "CGOpenGLDisplayMaskToDisplayID", "10.2")
+	registerSymbol(&_cGMainDisplayIDSymbol, &_cGMainDisplayIDErr, frameworkHandle, "CGMainDisplayID", "10.2")
+	registerSymbol(&_cGOpenGLDisplayMaskToDisplayIDSymbol, &_cGOpenGLDisplayMaskToDisplayIDErr, frameworkHandle, "CGOpenGLDisplayMaskToDisplayID", "10.2")
 	registerFunc(&_cGPDFArrayApplyBlock, &_cGPDFArrayApplyBlockErr, frameworkHandle, "CGPDFArrayApplyBlock", "10.14")
 	registerFunc(&_cGPDFArrayGetArray, &_cGPDFArrayGetArrayErr, frameworkHandle, "CGPDFArrayGetArray", "10.3")
 	registerFunc(&_cGPDFArrayGetBoolean, &_cGPDFArrayGetBooleanErr, frameworkHandle, "CGPDFArrayGetBoolean", "10.3")
@@ -18684,7 +20266,7 @@ func init() {
 	registerFunc(&_cGPDFDocumentGetPage, &_cGPDFDocumentGetPageErr, frameworkHandle, "CGPDFDocumentGetPage", "10.3")
 	registerFunc(&_cGPDFDocumentGetRotationAngle, &_cGPDFDocumentGetRotationAngleErr, frameworkHandle, "CGPDFDocumentGetRotationAngle", "10.0")
 	registerFunc(&_cGPDFDocumentGetTrimBox, &_cGPDFDocumentGetTrimBoxErr, frameworkHandle, "CGPDFDocumentGetTrimBox", "10.0")
-	registerFunc(&_cGPDFDocumentGetTypeID, &_cGPDFDocumentGetTypeIDErr, frameworkHandle, "CGPDFDocumentGetTypeID", "10.2")
+	registerSymbol(&_cGPDFDocumentGetTypeIDSymbol, &_cGPDFDocumentGetTypeIDErr, frameworkHandle, "CGPDFDocumentGetTypeID", "10.2")
 	registerFunc(&_cGPDFDocumentGetVersion, &_cGPDFDocumentGetVersionErr, frameworkHandle, "CGPDFDocumentGetVersion", "10.3")
 	registerFunc(&_cGPDFDocumentIsEncrypted, &_cGPDFDocumentIsEncryptedErr, frameworkHandle, "CGPDFDocumentIsEncrypted", "10.2")
 	registerFunc(&_cGPDFDocumentIsUnlocked, &_cGPDFDocumentIsUnlockedErr, frameworkHandle, "CGPDFDocumentIsUnlocked", "10.2")
@@ -18703,7 +20285,7 @@ func init() {
 	registerFunc(&_cGPDFPageGetDrawingTransform, &_cGPDFPageGetDrawingTransformErr, frameworkHandle, "CGPDFPageGetDrawingTransform", "10.3")
 	registerFunc(&_cGPDFPageGetPageNumber, &_cGPDFPageGetPageNumberErr, frameworkHandle, "CGPDFPageGetPageNumber", "10.3")
 	registerFunc(&_cGPDFPageGetRotationAngle, &_cGPDFPageGetRotationAngleErr, frameworkHandle, "CGPDFPageGetRotationAngle", "10.3")
-	registerFunc(&_cGPDFPageGetTypeID, &_cGPDFPageGetTypeIDErr, frameworkHandle, "CGPDFPageGetTypeID", "10.3")
+	registerSymbol(&_cGPDFPageGetTypeIDSymbol, &_cGPDFPageGetTypeIDErr, frameworkHandle, "CGPDFPageGetTypeID", "10.3")
 	registerFunc(&_cGPDFPageRelease, &_cGPDFPageReleaseErr, frameworkHandle, "CGPDFPageRelease", "10.3")
 	registerFunc(&_cGPDFPageRetain, &_cGPDFPageRetainErr, frameworkHandle, "CGPDFPageRetain", "10.3")
 	registerFunc(&_cGPDFScannerCreate, &_cGPDFScannerCreateErr, frameworkHandle, "CGPDFScannerCreate", "10.4")
@@ -18727,11 +20309,11 @@ func init() {
 	registerFunc(&_cGPDFStringCopyTextString, &_cGPDFStringCopyTextStringErr, frameworkHandle, "CGPDFStringCopyTextString", "10.3")
 	registerFunc(&_cGPDFStringGetBytePtr, &_cGPDFStringGetBytePtrErr, frameworkHandle, "CGPDFStringGetBytePtr", "10.3")
 	registerFunc(&_cGPDFStringGetLength, &_cGPDFStringGetLengthErr, frameworkHandle, "CGPDFStringGetLength", "10.3")
-	registerFunc(&_cGPDFTagTypeGetName, &_cGPDFTagTypeGetNameErr, frameworkHandle, "CGPDFTagTypeGetName", "10.15")
+	registerSymbol(&_cGPDFTagTypeGetNameSymbol, &_cGPDFTagTypeGetNameErr, frameworkHandle, "CGPDFTagTypeGetName", "10.15")
 	registerFunc(&_cGPSConverterAbort, &_cGPSConverterAbortErr, frameworkHandle, "CGPSConverterAbort", "10.3")
 	registerFunc(&_cGPSConverterConvert, &_cGPSConverterConvertErr, frameworkHandle, "CGPSConverterConvert", "10.3")
 	registerFunc(&_cGPSConverterCreate, &_cGPSConverterCreateErr, frameworkHandle, "CGPSConverterCreate", "10.3")
-	registerFunc(&_cGPSConverterGetTypeID, &_cGPSConverterGetTypeIDErr, frameworkHandle, "CGPSConverterGetTypeID", "10.3")
+	registerSymbol(&_cGPSConverterGetTypeIDSymbol, &_cGPSConverterGetTypeIDErr, frameworkHandle, "CGPSConverterGetTypeID", "10.3")
 	registerFunc(&_cGPSConverterIsConverting, &_cGPSConverterIsConvertingErr, frameworkHandle, "CGPSConverterIsConverting", "10.3")
 	registerFunc(&_cGPathAddArc, &_cGPathAddArcErr, frameworkHandle, "CGPathAddArc", "10.2")
 	registerFunc(&_cGPathAddArcToPoint, &_cGPathAddArcToPointErr, frameworkHandle, "CGPathAddArcToPoint", "10.2")
@@ -18749,49 +20331,49 @@ func init() {
 	registerFunc(&_cGPathApplyWithBlock, &_cGPathApplyWithBlockErr, frameworkHandle, "CGPathApplyWithBlock", "10.13")
 	registerFunc(&_cGPathCloseSubpath, &_cGPathCloseSubpathErr, frameworkHandle, "CGPathCloseSubpath", "10.2")
 	registerFunc(&_cGPathContainsPoint, &_cGPathContainsPointErr, frameworkHandle, "CGPathContainsPoint", "10.4")
-	registerFunc(&_cGPathCreateCopy, &_cGPathCreateCopyErr, frameworkHandle, "CGPathCreateCopy", "10.2")
-	registerFunc(&_cGPathCreateCopyByDashingPath, &_cGPathCreateCopyByDashingPathErr, frameworkHandle, "CGPathCreateCopyByDashingPath", "10.7")
-	registerFunc(&_cGPathCreateCopyByFlattening, &_cGPathCreateCopyByFlatteningErr, frameworkHandle, "CGPathCreateCopyByFlattening", "13.0")
-	registerFunc(&_cGPathCreateCopyByIntersectingPath, &_cGPathCreateCopyByIntersectingPathErr, frameworkHandle, "CGPathCreateCopyByIntersectingPath", "13.0")
-	registerFunc(&_cGPathCreateCopyByNormalizing, &_cGPathCreateCopyByNormalizingErr, frameworkHandle, "CGPathCreateCopyByNormalizing", "13.0")
-	registerFunc(&_cGPathCreateCopyByStrokingPath, &_cGPathCreateCopyByStrokingPathErr, frameworkHandle, "CGPathCreateCopyByStrokingPath", "10.7")
-	registerFunc(&_cGPathCreateCopyBySubtractingPath, &_cGPathCreateCopyBySubtractingPathErr, frameworkHandle, "CGPathCreateCopyBySubtractingPath", "13.0")
-	registerFunc(&_cGPathCreateCopyBySymmetricDifferenceOfPath, &_cGPathCreateCopyBySymmetricDifferenceOfPathErr, frameworkHandle, "CGPathCreateCopyBySymmetricDifferenceOfPath", "13.0")
-	registerFunc(&_cGPathCreateCopyByTransformingPath, &_cGPathCreateCopyByTransformingPathErr, frameworkHandle, "CGPathCreateCopyByTransformingPath", "10.7")
-	registerFunc(&_cGPathCreateCopyByUnioningPath, &_cGPathCreateCopyByUnioningPathErr, frameworkHandle, "CGPathCreateCopyByUnioningPath", "13.0")
-	registerFunc(&_cGPathCreateCopyOfLineByIntersectingPath, &_cGPathCreateCopyOfLineByIntersectingPathErr, frameworkHandle, "CGPathCreateCopyOfLineByIntersectingPath", "13.0")
-	registerFunc(&_cGPathCreateCopyOfLineBySubtractingPath, &_cGPathCreateCopyOfLineBySubtractingPathErr, frameworkHandle, "CGPathCreateCopyOfLineBySubtractingPath", "13.0")
+	registerSymbol(&_cGPathCreateCopySymbol, &_cGPathCreateCopyErr, frameworkHandle, "CGPathCreateCopy", "10.2")
+	registerSymbol(&_cGPathCreateCopyByDashingPathSymbol, &_cGPathCreateCopyByDashingPathErr, frameworkHandle, "CGPathCreateCopyByDashingPath", "10.7")
+	registerSymbol(&_cGPathCreateCopyByFlatteningSymbol, &_cGPathCreateCopyByFlatteningErr, frameworkHandle, "CGPathCreateCopyByFlattening", "13.0")
+	registerSymbol(&_cGPathCreateCopyByIntersectingPathSymbol, &_cGPathCreateCopyByIntersectingPathErr, frameworkHandle, "CGPathCreateCopyByIntersectingPath", "13.0")
+	registerSymbol(&_cGPathCreateCopyByNormalizingSymbol, &_cGPathCreateCopyByNormalizingErr, frameworkHandle, "CGPathCreateCopyByNormalizing", "13.0")
+	registerSymbol(&_cGPathCreateCopyByStrokingPathSymbol, &_cGPathCreateCopyByStrokingPathErr, frameworkHandle, "CGPathCreateCopyByStrokingPath", "10.7")
+	registerSymbol(&_cGPathCreateCopyBySubtractingPathSymbol, &_cGPathCreateCopyBySubtractingPathErr, frameworkHandle, "CGPathCreateCopyBySubtractingPath", "13.0")
+	registerSymbol(&_cGPathCreateCopyBySymmetricDifferenceOfPathSymbol, &_cGPathCreateCopyBySymmetricDifferenceOfPathErr, frameworkHandle, "CGPathCreateCopyBySymmetricDifferenceOfPath", "13.0")
+	registerSymbol(&_cGPathCreateCopyByTransformingPathSymbol, &_cGPathCreateCopyByTransformingPathErr, frameworkHandle, "CGPathCreateCopyByTransformingPath", "10.7")
+	registerSymbol(&_cGPathCreateCopyByUnioningPathSymbol, &_cGPathCreateCopyByUnioningPathErr, frameworkHandle, "CGPathCreateCopyByUnioningPath", "13.0")
+	registerSymbol(&_cGPathCreateCopyOfLineByIntersectingPathSymbol, &_cGPathCreateCopyOfLineByIntersectingPathErr, frameworkHandle, "CGPathCreateCopyOfLineByIntersectingPath", "13.0")
+	registerSymbol(&_cGPathCreateCopyOfLineBySubtractingPathSymbol, &_cGPathCreateCopyOfLineBySubtractingPathErr, frameworkHandle, "CGPathCreateCopyOfLineBySubtractingPath", "13.0")
 	registerFunc(&_cGPathCreateMutable, &_cGPathCreateMutableErr, frameworkHandle, "CGPathCreateMutable", "10.2")
 	registerFunc(&_cGPathCreateMutableCopy, &_cGPathCreateMutableCopyErr, frameworkHandle, "CGPathCreateMutableCopy", "10.2")
 	registerFunc(&_cGPathCreateMutableCopyByTransformingPath, &_cGPathCreateMutableCopyByTransformingPathErr, frameworkHandle, "CGPathCreateMutableCopyByTransformingPath", "10.7")
-	registerFunc(&_cGPathCreateSeparateComponents, &_cGPathCreateSeparateComponentsErr, frameworkHandle, "CGPathCreateSeparateComponents", "13.0")
+	registerSymbol(&_cGPathCreateSeparateComponentsSymbol, &_cGPathCreateSeparateComponentsErr, frameworkHandle, "CGPathCreateSeparateComponents", "13.0")
 	registerFunc(&_cGPathCreateWithEllipseInRect, &_cGPathCreateWithEllipseInRectErr, frameworkHandle, "CGPathCreateWithEllipseInRect", "10.7")
 	registerFunc(&_cGPathCreateWithRect, &_cGPathCreateWithRectErr, frameworkHandle, "CGPathCreateWithRect", "10.5")
 	registerFunc(&_cGPathCreateWithRoundedRect, &_cGPathCreateWithRoundedRectErr, frameworkHandle, "CGPathCreateWithRoundedRect", "10.9")
-	registerFunc(&_cGPathEqualToPath, &_cGPathEqualToPathErr, frameworkHandle, "CGPathEqualToPath", "10.2")
+	registerSymbol(&_cGPathEqualToPathSymbol, &_cGPathEqualToPathErr, frameworkHandle, "CGPathEqualToPath", "10.2")
 	registerFunc(&_cGPathGetBoundingBox, &_cGPathGetBoundingBoxErr, frameworkHandle, "CGPathGetBoundingBox", "10.2")
 	registerFunc(&_cGPathGetCurrentPoint, &_cGPathGetCurrentPointErr, frameworkHandle, "CGPathGetCurrentPoint", "10.2")
 	registerFunc(&_cGPathGetPathBoundingBox, &_cGPathGetPathBoundingBoxErr, frameworkHandle, "CGPathGetPathBoundingBox", "10.6")
-	registerFunc(&_cGPathGetTypeID, &_cGPathGetTypeIDErr, frameworkHandle, "CGPathGetTypeID", "10.2")
-	registerFunc(&_cGPathIntersectsPath, &_cGPathIntersectsPathErr, frameworkHandle, "CGPathIntersectsPath", "13.0")
-	registerFunc(&_cGPathIsEmpty, &_cGPathIsEmptyErr, frameworkHandle, "CGPathIsEmpty", "10.2")
-	registerFunc(&_cGPathIsRect, &_cGPathIsRectErr, frameworkHandle, "CGPathIsRect", "10.2")
+	registerSymbol(&_cGPathGetTypeIDSymbol, &_cGPathGetTypeIDErr, frameworkHandle, "CGPathGetTypeID", "10.2")
+	registerSymbol(&_cGPathIntersectsPathSymbol, &_cGPathIntersectsPathErr, frameworkHandle, "CGPathIntersectsPath", "13.0")
+	registerSymbol(&_cGPathIsEmptySymbol, &_cGPathIsEmptyErr, frameworkHandle, "CGPathIsEmpty", "10.2")
+	registerSymbol(&_cGPathIsRectSymbol, &_cGPathIsRectErr, frameworkHandle, "CGPathIsRect", "10.2")
 	registerFunc(&_cGPathMoveToPoint, &_cGPathMoveToPointErr, frameworkHandle, "CGPathMoveToPoint", "10.2")
-	registerFunc(&_cGPathRelease, &_cGPathReleaseErr, frameworkHandle, "CGPathRelease", "10.2")
-	registerFunc(&_cGPathRetain, &_cGPathRetainErr, frameworkHandle, "CGPathRetain", "10.2")
+	registerSymbol(&_cGPathReleaseSymbol, &_cGPathReleaseErr, frameworkHandle, "CGPathRelease", "10.2")
+	registerSymbol(&_cGPathRetainSymbol, &_cGPathRetainErr, frameworkHandle, "CGPathRetain", "10.2")
 	registerFunc(&_cGPatternCreate, &_cGPatternCreateErr, frameworkHandle, "CGPatternCreate", "10.0")
-	registerFunc(&_cGPatternGetTypeID, &_cGPatternGetTypeIDErr, frameworkHandle, "CGPatternGetTypeID", "10.2")
+	registerSymbol(&_cGPatternGetTypeIDSymbol, &_cGPatternGetTypeIDErr, frameworkHandle, "CGPatternGetTypeID", "10.2")
 	registerFunc(&_cGPatternRelease, &_cGPatternReleaseErr, frameworkHandle, "CGPatternRelease", "10.0")
 	registerFunc(&_cGPatternRetain, &_cGPatternRetainErr, frameworkHandle, "CGPatternRetain", "10.0")
 	registerFunc(&_cGPointApplyAffineTransform, &_cGPointApplyAffineTransformErr, frameworkHandle, "CGPointApplyAffineTransform", "10.0")
 	registerFunc(&_cGPointCreateDictionaryRepresentation, &_cGPointCreateDictionaryRepresentationErr, frameworkHandle, "CGPointCreateDictionaryRepresentation", "10.5")
 	registerFunc(&_cGPointEqualToPoint, &_cGPointEqualToPointErr, frameworkHandle, "CGPointEqualToPoint", "10.0")
-	registerFunc(&_cGPointMakeWithDictionaryRepresentation, &_cGPointMakeWithDictionaryRepresentationErr, frameworkHandle, "CGPointMakeWithDictionaryRepresentation", "10.5")
+	registerSymbol(&_cGPointMakeWithDictionaryRepresentationSymbol, &_cGPointMakeWithDictionaryRepresentationErr, frameworkHandle, "CGPointMakeWithDictionaryRepresentation", "10.5")
 	registerFunc(&_cGPostMouseEvent, &_cGPostMouseEventErr, frameworkHandle, "CGPostMouseEvent", "10.0")
-	registerFunc(&_cGPostScrollWheelEvent, &_cGPostScrollWheelEventErr, frameworkHandle, "CGPostScrollWheelEvent", "10.0")
-	registerFunc(&_cGPreflightListenEventAccess, &_cGPreflightListenEventAccessErr, frameworkHandle, "CGPreflightListenEventAccess", "10.15")
-	registerFunc(&_cGPreflightPostEventAccess, &_cGPreflightPostEventAccessErr, frameworkHandle, "CGPreflightPostEventAccess", "10.15")
-	registerFunc(&_cGPreflightScreenCaptureAccess, &_cGPreflightScreenCaptureAccessErr, frameworkHandle, "CGPreflightScreenCaptureAccess", "10.15")
+	registerSymbol(&_cGPostScrollWheelEventSymbol, &_cGPostScrollWheelEventErr, frameworkHandle, "CGPostScrollWheelEvent", "10.0")
+	registerSymbol(&_cGPreflightListenEventAccessSymbol, &_cGPreflightListenEventAccessErr, frameworkHandle, "CGPreflightListenEventAccess", "10.15")
+	registerSymbol(&_cGPreflightPostEventAccessSymbol, &_cGPreflightPostEventAccessErr, frameworkHandle, "CGPreflightPostEventAccess", "10.15")
+	registerSymbol(&_cGPreflightScreenCaptureAccessSymbol, &_cGPreflightScreenCaptureAccessErr, frameworkHandle, "CGPreflightScreenCaptureAccess", "10.15")
 	registerFunc(&_cGRectApplyAffineTransform, &_cGRectApplyAffineTransformErr, frameworkHandle, "CGRectApplyAffineTransform", "10.4")
 	registerFunc(&_cGRectContainsPoint, &_cGRectContainsPointErr, frameworkHandle, "CGRectContainsPoint", "10.0")
 	registerFunc(&_cGRectContainsRect, &_cGRectContainsRectErr, frameworkHandle, "CGRectContainsRect", "10.0")
@@ -18813,46 +20395,46 @@ func init() {
 	registerFunc(&_cGRectIsEmpty, &_cGRectIsEmptyErr, frameworkHandle, "CGRectIsEmpty", "10.0")
 	registerFunc(&_cGRectIsInfinite, &_cGRectIsInfiniteErr, frameworkHandle, "CGRectIsInfinite", "10.4")
 	registerFunc(&_cGRectIsNull, &_cGRectIsNullErr, frameworkHandle, "CGRectIsNull", "10.0")
-	registerFunc(&_cGRectMakeWithDictionaryRepresentation, &_cGRectMakeWithDictionaryRepresentationErr, frameworkHandle, "CGRectMakeWithDictionaryRepresentation", "10.5")
+	registerSymbol(&_cGRectMakeWithDictionaryRepresentationSymbol, &_cGRectMakeWithDictionaryRepresentationErr, frameworkHandle, "CGRectMakeWithDictionaryRepresentation", "10.5")
 	registerFunc(&_cGRectOffset, &_cGRectOffsetErr, frameworkHandle, "CGRectOffset", "10.0")
 	registerFunc(&_cGRectStandardize, &_cGRectStandardizeErr, frameworkHandle, "CGRectStandardize", "10.0")
 	registerFunc(&_cGRectUnion, &_cGRectUnionErr, frameworkHandle, "CGRectUnion", "10.0")
-	registerFunc(&_cGReleaseAllDisplays, &_cGReleaseAllDisplaysErr, frameworkHandle, "CGReleaseAllDisplays", "10.0")
-	registerFunc(&_cGReleaseDisplayFadeReservation, &_cGReleaseDisplayFadeReservationErr, frameworkHandle, "CGReleaseDisplayFadeReservation", "10.2")
+	registerSymbol(&_cGReleaseAllDisplaysSymbol, &_cGReleaseAllDisplaysErr, frameworkHandle, "CGReleaseAllDisplays", "10.0")
+	registerSymbol(&_cGReleaseDisplayFadeReservationSymbol, &_cGReleaseDisplayFadeReservationErr, frameworkHandle, "CGReleaseDisplayFadeReservation", "10.2")
 	registerFunc(&_cGRenderingBufferLockBytePtr, &_cGRenderingBufferLockBytePtrErr, frameworkHandle, "CGRenderingBufferLockBytePtr", "26.0")
 	registerFunc(&_cGRenderingBufferProviderCreate, &_cGRenderingBufferProviderCreateErr, frameworkHandle, "CGRenderingBufferProviderCreate", "26.0")
 	registerFunc(&_cGRenderingBufferProviderCreateWithCFData, &_cGRenderingBufferProviderCreateWithCFDataErr, frameworkHandle, "CGRenderingBufferProviderCreateWithCFData", "26.0")
 	registerFunc(&_cGRenderingBufferProviderGetSize, &_cGRenderingBufferProviderGetSizeErr, frameworkHandle, "CGRenderingBufferProviderGetSize", "26.0")
-	registerFunc(&_cGRenderingBufferProviderGetTypeID, &_cGRenderingBufferProviderGetTypeIDErr, frameworkHandle, "CGRenderingBufferProviderGetTypeID", "26.0")
+	registerSymbol(&_cGRenderingBufferProviderGetTypeIDSymbol, &_cGRenderingBufferProviderGetTypeIDErr, frameworkHandle, "CGRenderingBufferProviderGetTypeID", "26.0")
 	registerFunc(&_cGRenderingBufferUnlockBytePtr, &_cGRenderingBufferUnlockBytePtrErr, frameworkHandle, "CGRenderingBufferUnlockBytePtr", "26.0")
-	registerFunc(&_cGRequestListenEventAccess, &_cGRequestListenEventAccessErr, frameworkHandle, "CGRequestListenEventAccess", "10.15")
-	registerFunc(&_cGRequestPostEventAccess, &_cGRequestPostEventAccessErr, frameworkHandle, "CGRequestPostEventAccess", "10.15")
-	registerFunc(&_cGRequestScreenCaptureAccess, &_cGRequestScreenCaptureAccessErr, frameworkHandle, "CGRequestScreenCaptureAccess", "10.15")
-	registerFunc(&_cGRestorePermanentDisplayConfiguration, &_cGRestorePermanentDisplayConfigurationErr, frameworkHandle, "CGRestorePermanentDisplayConfiguration", "10.2")
-	registerFunc(&_cGSessionCopyCurrentDictionary, &_cGSessionCopyCurrentDictionaryErr, frameworkHandle, "CGSessionCopyCurrentDictionary", "10.3")
+	registerSymbol(&_cGRequestListenEventAccessSymbol, &_cGRequestListenEventAccessErr, frameworkHandle, "CGRequestListenEventAccess", "10.15")
+	registerSymbol(&_cGRequestPostEventAccessSymbol, &_cGRequestPostEventAccessErr, frameworkHandle, "CGRequestPostEventAccess", "10.15")
+	registerSymbol(&_cGRequestScreenCaptureAccessSymbol, &_cGRequestScreenCaptureAccessErr, frameworkHandle, "CGRequestScreenCaptureAccess", "10.15")
+	registerSymbol(&_cGRestorePermanentDisplayConfigurationSymbol, &_cGRestorePermanentDisplayConfigurationErr, frameworkHandle, "CGRestorePermanentDisplayConfiguration", "10.2")
+	registerSymbol(&_cGSessionCopyCurrentDictionarySymbol, &_cGSessionCopyCurrentDictionaryErr, frameworkHandle, "CGSessionCopyCurrentDictionary", "10.3")
 	registerFunc(&_cGSetDisplayTransferByByteTable, &_cGSetDisplayTransferByByteTableErr, frameworkHandle, "CGSetDisplayTransferByByteTable", "10.0")
 	registerFunc(&_cGSetDisplayTransferByFormula, &_cGSetDisplayTransferByFormulaErr, frameworkHandle, "CGSetDisplayTransferByFormula", "10.0")
-	registerFunc(&_cGSetDisplayTransferByTable, &_cGSetDisplayTransferByTableErr, frameworkHandle, "CGSetDisplayTransferByTable", "10.0")
+	registerSymbol(&_cGSetDisplayTransferByTableSymbol, &_cGSetDisplayTransferByTableErr, frameworkHandle, "CGSetDisplayTransferByTable", "10.0")
 	registerFunc(&_cGShadingCreateAxial, &_cGShadingCreateAxialErr, frameworkHandle, "CGShadingCreateAxial", "10.2")
 	registerFunc(&_cGShadingCreateAxialWithContentHeadroom, &_cGShadingCreateAxialWithContentHeadroomErr, frameworkHandle, "CGShadingCreateAxialWithContentHeadroom", "26.0")
 	registerFunc(&_cGShadingCreateRadial, &_cGShadingCreateRadialErr, frameworkHandle, "CGShadingCreateRadial", "10.2")
 	registerFunc(&_cGShadingCreateRadialWithContentHeadroom, &_cGShadingCreateRadialWithContentHeadroomErr, frameworkHandle, "CGShadingCreateRadialWithContentHeadroom", "26.0")
 	registerFunc(&_cGShadingGetContentHeadroom, &_cGShadingGetContentHeadroomErr, frameworkHandle, "CGShadingGetContentHeadroom", "26.0")
-	registerFunc(&_cGShadingGetTypeID, &_cGShadingGetTypeIDErr, frameworkHandle, "CGShadingGetTypeID", "10.2")
+	registerSymbol(&_cGShadingGetTypeIDSymbol, &_cGShadingGetTypeIDErr, frameworkHandle, "CGShadingGetTypeID", "10.2")
 	registerFunc(&_cGShadingRelease, &_cGShadingReleaseErr, frameworkHandle, "CGShadingRelease", "10.2")
 	registerFunc(&_cGShadingRetain, &_cGShadingRetainErr, frameworkHandle, "CGShadingRetain", "10.2")
-	registerFunc(&_cGShieldingWindowID, &_cGShieldingWindowIDErr, frameworkHandle, "CGShieldingWindowID", "10.0")
-	registerFunc(&_cGShieldingWindowLevel, &_cGShieldingWindowLevelErr, frameworkHandle, "CGShieldingWindowLevel", "10.0")
+	registerSymbol(&_cGShieldingWindowIDSymbol, &_cGShieldingWindowIDErr, frameworkHandle, "CGShieldingWindowID", "10.0")
+	registerSymbol(&_cGShieldingWindowLevelSymbol, &_cGShieldingWindowLevelErr, frameworkHandle, "CGShieldingWindowLevel", "10.0")
 	registerFunc(&_cGSizeApplyAffineTransform, &_cGSizeApplyAffineTransformErr, frameworkHandle, "CGSizeApplyAffineTransform", "10.0")
 	registerFunc(&_cGSizeCreateDictionaryRepresentation, &_cGSizeCreateDictionaryRepresentationErr, frameworkHandle, "CGSizeCreateDictionaryRepresentation", "10.5")
 	registerFunc(&_cGSizeEqualToSize, &_cGSizeEqualToSizeErr, frameworkHandle, "CGSizeEqualToSize", "10.0")
-	registerFunc(&_cGSizeMakeWithDictionaryRepresentation, &_cGSizeMakeWithDictionaryRepresentationErr, frameworkHandle, "CGSizeMakeWithDictionaryRepresentation", "10.5")
+	registerSymbol(&_cGSizeMakeWithDictionaryRepresentationSymbol, &_cGSizeMakeWithDictionaryRepresentationErr, frameworkHandle, "CGSizeMakeWithDictionaryRepresentation", "10.5")
 	registerFunc(&_cGWarpMouseCursorPosition, &_cGWarpMouseCursorPositionErr, frameworkHandle, "CGWarpMouseCursorPosition", "10.0")
-	registerFunc(&_cGWindowLevelForKey, &_cGWindowLevelForKeyErr, frameworkHandle, "CGWindowLevelForKey", "10.0")
-	registerFunc(&_cGWindowListCopyWindowInfo, &_cGWindowListCopyWindowInfoErr, frameworkHandle, "CGWindowListCopyWindowInfo", "10.5")
-	registerFunc(&_cGWindowListCreate, &_cGWindowListCreateErr, frameworkHandle, "CGWindowListCreate", "10.5")
-	registerFunc(&_cGWindowListCreateDescriptionFromArray, &_cGWindowListCreateDescriptionFromArrayErr, frameworkHandle, "CGWindowListCreateDescriptionFromArray", "10.5")
+	registerSymbol(&_cGWindowLevelForKeySymbol, &_cGWindowLevelForKeyErr, frameworkHandle, "CGWindowLevelForKey", "10.0")
+	registerSymbol(&_cGWindowListCopyWindowInfoSymbol, &_cGWindowListCopyWindowInfoErr, frameworkHandle, "CGWindowListCopyWindowInfo", "10.5")
+	registerSymbol(&_cGWindowListCreateSymbol, &_cGWindowListCreateErr, frameworkHandle, "CGWindowListCreate", "10.5")
+	registerSymbol(&_cGWindowListCreateDescriptionFromArraySymbol, &_cGWindowListCreateDescriptionFromArrayErr, frameworkHandle, "CGWindowListCreateDescriptionFromArray", "10.5")
 	registerFunc(&_cGWindowListCreateImage, &_cGWindowListCreateImageErr, frameworkHandle, "CGWindowListCreateImage", "")
 	registerFunc(&_cGWindowListCreateImageFromArray, &_cGWindowListCreateImageFromArrayErr, frameworkHandle, "CGWindowListCreateImageFromArray", "")
-	registerFunc(&_cGWindowServerCreateServerPort, &_cGWindowServerCreateServerPortErr, frameworkHandle, "CGWindowServerCreateServerPort", "10.8")
+	registerSymbol(&_cGWindowServerCreateServerPortSymbol, &_cGWindowServerCreateServerPortErr, frameworkHandle, "CGWindowServerCreateServerPort", "10.8")
 }

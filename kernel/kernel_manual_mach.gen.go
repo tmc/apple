@@ -101,8 +101,8 @@ const (
 
 // Mach exception types, masks, and behaviors (from <mach/exception_types.h>, SDK build 26B118).
 const (
-	EXC_BAD_ACCESS           = 1
-	EXC_MASK_BAD_ACCESS      Exception_mask_t = 1 << EXC_BAD_ACCESS
+	EXC_BAD_ACCESS                                = 1
+	EXC_MASK_BAD_ACCESS      Exception_mask_t     = 1 << EXC_BAD_ACCESS
 	EXCEPTION_DEFAULT        Exception_behavior_t = 1
 	EXCEPTION_STATE          Exception_behavior_t = 2
 	EXCEPTION_STATE_IDENTITY Exception_behavior_t = 3
@@ -112,7 +112,7 @@ const (
 
 // ARM64 thread state flavor and word count (from <mach/arm/thread_status.h>, SDK build 26B118).
 const (
-	ARM_THREAD_STATE64       Thread_state_flavor_t = 6
+	ARM_THREAD_STATE64       Thread_state_flavor_t  = 6
 	ARM_THREAD_STATE64_COUNT Mach_msg_type_number_t = 68
 )
 

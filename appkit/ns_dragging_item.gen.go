@@ -159,12 +159,8 @@ func NewNSDraggingItem() NSDraggingItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSDraggingItem] instead.
-//
-//go:fix inline
-func NewDraggingItem() NSDraggingItem {
-	return NewNSDraggingItem()
-}
+// Deprecated: use NewNSDraggingItem instead.
+var NewDraggingItem = NewNSDraggingItem
 
 // Creates and returns a dragging item using the specified content.
 //
@@ -192,12 +188,8 @@ func NewNSDraggingItemWithPasteboardWriter(pasteboardWriter NSPasteboardWriting)
 	return NSDraggingItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSDraggingItemWithPasteboardWriter] instead.
-//
-//go:fix inline
-func NewDraggingItemWithPasteboardWriter(pasteboardWriter NSPasteboardWriting) NSDraggingItem {
-	return NewNSDraggingItemWithPasteboardWriter(pasteboardWriter)
-}
+// Deprecated: use NewNSDraggingItemWithPasteboardWriter instead.
+var NewDraggingItemWithPasteboardWriter = NewNSDraggingItemWithPasteboardWriter
 
 // Creates and returns a dragging item using the specified content.
 //

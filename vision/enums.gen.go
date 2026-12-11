@@ -124,7 +124,9 @@ const (
 	// VNErrorOutOfMemory: The system doesn’t have enough memory to complete the request.
 	VNErrorOutOfMemory VNErrorCode = 10
 	// VNErrorRequestCancelled: An app canceled the request.
-	VNErrorRequestCancelled VNErrorCode = 1
+	VNErrorRequestCancelled    VNErrorCode = 1
+	VNErrorResourceCorrupted   VNErrorCode = 24
+	VNErrorResourceUnavailable VNErrorCode = 23
 	// VNErrorTimeStampNotFound: The system can’t find a timestamp.
 	VNErrorTimeStampNotFound VNErrorCode = 18
 	// VNErrorTimeout: The requested operation timed out.
@@ -177,6 +179,10 @@ func (e VNErrorCode) String() string {
 		return "VNErrorOutOfMemory"
 	case VNErrorRequestCancelled:
 		return "VNErrorRequestCancelled"
+	case VNErrorResourceCorrupted:
+		return "VNErrorResourceCorrupted"
+	case VNErrorResourceUnavailable:
+		return "VNErrorResourceUnavailable"
 	case VNErrorTimeStampNotFound:
 		return "VNErrorTimeStampNotFound"
 	case VNErrorTimeout:

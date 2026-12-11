@@ -182,12 +182,8 @@ func NewNSGridRow() NSGridRow {
 	return rv
 }
 
-// Deprecated: Use [NewNSGridRow] instead.
-//
-//go:fix inline
-func NewGridRow() NSGridRow {
-	return NewNSGridRow()
-}
+// Deprecated: use NewNSGridRow instead.
+var NewGridRow = NewNSGridRow
 
 // See: https://developer.apple.com/documentation/AppKit/NSGridRow/init(coder:)
 func NewNSGridRowWithCoder(coder foundation.INSCoder) NSGridRow {
@@ -196,12 +192,8 @@ func NewNSGridRowWithCoder(coder foundation.INSCoder) NSGridRow {
 	return NSGridRowFromID(rv)
 }
 
-// Deprecated: Use [NewNSGridRowWithCoder] instead.
-//
-//go:fix inline
-func NewGridRowWithCoder(coder foundation.INSCoder) NSGridRow {
-	return NewNSGridRowWithCoder(coder)
-}
+// Deprecated: use NewNSGridRowWithCoder instead.
+var NewGridRowWithCoder = NewNSGridRowWithCoder
 
 // See: https://developer.apple.com/documentation/AppKit/NSGridRow/cell(at:)
 func (g NSGridRow) CellAtIndex(index int) INSGridCell {

@@ -62,8 +62,7 @@ func (nc NSAnimationContextClass) Alloc() NSAnimationContext {
 //
 // # Animation Completion Handlers
 //
-//   - [NSAnimationContext.CompletionHandler]: A completion Block that is called when the animations in the grouping are completed.
-//   - [NSAnimationContext.SetCompletionHandler]
+//   - [NSAnimationContext.SetCompletionHandler]: A completion Block that is called when the animations in the grouping are completed.
 //
 // # Modifying the Animation Duration
 //
@@ -99,8 +98,7 @@ func NSAnimationContextFromID(id objc.ID) NSAnimationContext {
 //
 // # Animation Completion Handlers
 //
-//   - [INSAnimationContext.CompletionHandler]: A completion Block that is called when the animations in the grouping are completed.
-//   - [INSAnimationContext.SetCompletionHandler]
+//   - [INSAnimationContext.SetCompletionHandler]: A completion Block that is called when the animations in the grouping are completed.
 //
 // # Modifying the Animation Duration
 //
@@ -121,14 +119,13 @@ type INSAnimationContext interface {
 	// Topic: Animation Completion Handlers
 
 	// A completion Block that is called when the animations in the grouping are completed.
-	CompletionHandler() VoidHandler
 	SetCompletionHandler(value VoidHandler)
 
 	// Topic: Modifying the Animation Duration
 
 	// The duration used by animations created as a result of setting new values for an animatable property.
-	Duration() foundation.TimeInterval
-	SetDuration(value foundation.TimeInterval)
+	Duration() foundation.NSTimeInterval
+	SetDuration(value foundation.NSTimeInterval)
 	// The timing function used for all animations within this animation proxy group.
 	TimingFunction() quartzcore.CAMediaTimingFunction
 	SetTimingFunction(value quartzcore.CAMediaTimingFunction)
@@ -159,12 +156,8 @@ func NewNSAnimationContext() NSAnimationContext {
 	return rv
 }
 
-// Deprecated: Use [NewNSAnimationContext] instead.
-//
-//go:fix inline
-func NewAnimationContext() NSAnimationContext {
-	return NewNSAnimationContext()
-}
+// Deprecated: use NewNSAnimationContext instead.
+var NewAnimationContext = NewNSAnimationContext
 
 // Creates a new animation grouping.
 //
@@ -211,7 +204,8 @@ func (_NSAnimationContextClass NSAnimationContextClass) EndGrouping() {
 func (_NSAnimationContextClass NSAnimationContextClass) RunAnimationGroupCompletionHandler(changes AnimationContextHandler, completionHandler VoidHandler) {
 	_block0, _cleanup0 := NewAnimationContextBlock(changes)
 	defer _cleanup0()
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_NSAnimationContextClass.class), objc.Sel("runAnimationGroup:completionHandler:"), _block0, _block1)
 }
 
@@ -248,11 +242,6 @@ func (_NSAnimationContextClass NSAnimationContextClass) RunAnimationGroup(change
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationContext/completionHandler
 //
 // [completionBlock()]: https://developer.apple.com/documentation/QuartzCore/CATransaction/completionBlock()
-func (a NSAnimationContext) CompletionHandler() VoidHandler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("completionHandler"))
-	_ = rv
-	return nil
-}
 func (a NSAnimationContext) SetCompletionHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()
@@ -268,11 +257,11 @@ func (a NSAnimationContext) SetCompletionHandler(value VoidHandler) {
 // properties in the current context will run for this duration.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationContext/duration
-func (a NSAnimationContext) Duration() foundation.TimeInterval {
+func (a NSAnimationContext) Duration() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (a NSAnimationContext) SetDuration(value foundation.TimeInterval) {
+func (a NSAnimationContext) SetDuration(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDuration:"), value)
 }
 
@@ -306,8 +295,8 @@ func (a NSAnimationContext) SetDuration(value foundation.TimeInterval) {
 // [animationTimingFunction()]: https://developer.apple.com/documentation/QuartzCore/CATransaction/animationTimingFunction()
 // [setAnimationTimingFunction(_:)]: https://developer.apple.com/documentation/QuartzCore/CATransaction/setAnimationTimingFunction(_:)
 func (a NSAnimationContext) TimingFunction() quartzcore.CAMediaTimingFunction {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("timingFunction"))
-	return quartzcore.CAMediaTimingFunctionFromID(objc.ID(rv))
+	rv := objc.Send[quartzcore.CAMediaTimingFunction](a.ID, objc.Sel("timingFunction"))
+	return quartzcore.CAMediaTimingFunction(rv)
 }
 func (a NSAnimationContext) SetTimingFunction(value quartzcore.CAMediaTimingFunction) {
 	objc.Send[struct{}](a.ID, objc.Sel("setTimingFunction:"), value)

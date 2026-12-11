@@ -119,12 +119,8 @@ func NewVNDetectBarcodesRequest() VNDetectBarcodesRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNDetectBarcodesRequest] instead.
-//
-//go:fix inline
-func NewDetectBarcodesRequest() VNDetectBarcodesRequest {
-	return NewVNDetectBarcodesRequest()
-}
+// Deprecated: use NewVNDetectBarcodesRequest instead.
+var NewDetectBarcodesRequest = NewVNDetectBarcodesRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -138,18 +134,15 @@ func NewDetectBarcodesRequest() VNDetectBarcodesRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNDetectBarcodesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectBarcodesRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNDetectBarcodesRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectBarcodesRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectBarcodesRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewDetectBarcodesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectBarcodesRequest {
-	return NewVNDetectBarcodesRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNDetectBarcodesRequestWithCompletionHandler instead.
+var NewDetectBarcodesRequestWithCompletionHandler = NewVNDetectBarcodesRequestWithCompletionHandler
 
 // Returns the barcode symbologies that the request supports.
 //

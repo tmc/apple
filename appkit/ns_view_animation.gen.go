@@ -133,12 +133,8 @@ func NewNSViewAnimation() NSViewAnimation {
 	return rv
 }
 
-// Deprecated: Use [NewNSViewAnimation] instead.
-//
-//go:fix inline
-func NewViewAnimation() NSViewAnimation {
-	return NewNSViewAnimation()
-}
+// Deprecated: use NewNSViewAnimation instead.
+var NewViewAnimation = NewNSViewAnimation
 
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/init(coder:)
 func NewNSViewAnimationWithCoder(coder foundation.INSCoder) NSViewAnimation {
@@ -147,12 +143,8 @@ func NewNSViewAnimationWithCoder(coder foundation.INSCoder) NSViewAnimation {
 	return NSViewAnimationFromID(rv)
 }
 
-// Deprecated: Use [NewNSViewAnimationWithCoder] instead.
-//
-//go:fix inline
-func NewViewAnimationWithCoder(coder foundation.INSCoder) NSViewAnimation {
-	return NewNSViewAnimationWithCoder(coder)
-}
+// Deprecated: use NewNSViewAnimationWithCoder instead.
+var NewViewAnimationWithCoder = NewNSViewAnimationWithCoder
 
 // Returns an [NSAnimation] object initialized with the specified duration and
 // animation-curve values.
@@ -183,12 +175,8 @@ func NewNSViewAnimationWithDurationAnimationCurve(duration foundation.NSTimeInte
 	return NSViewAnimationFromID(rv)
 }
 
-// Deprecated: Use [NewNSViewAnimationWithDurationAnimationCurve] instead.
-//
-//go:fix inline
-func NewViewAnimationWithDurationAnimationCurve(duration foundation.NSTimeInterval, animationCurve NSAnimationCurve) NSViewAnimation {
-	return NewNSViewAnimationWithDurationAnimationCurve(duration, animationCurve)
-}
+// Deprecated: use NewNSViewAnimationWithDurationAnimationCurve instead.
+var NewViewAnimationWithDurationAnimationCurve = NewNSViewAnimationWithDurationAnimationCurve
 
 // Returns an [NSViewAnimation] object initialized with the supplied
 // information.
@@ -214,12 +202,8 @@ func NewNSViewAnimationWithViewAnimations(viewAnimations foundation.INSDictionar
 	return NSViewAnimationFromID(rv)
 }
 
-// Deprecated: Use [NewNSViewAnimationWithViewAnimations] instead.
-//
-//go:fix inline
-func NewViewAnimationWithViewAnimations(viewAnimations foundation.INSDictionary) NSViewAnimation {
-	return NewNSViewAnimationWithViewAnimations(viewAnimations)
-}
+// Deprecated: use NewNSViewAnimationWithViewAnimations instead.
+var NewViewAnimationWithViewAnimations = NewNSViewAnimationWithViewAnimations
 
 // Returns an [NSViewAnimation] object initialized with the supplied
 // information.

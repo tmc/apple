@@ -110,12 +110,8 @@ func NewVNTrackObjectRequest() VNTrackObjectRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNTrackObjectRequest] instead.
-//
-//go:fix inline
-func NewTrackObjectRequest() VNTrackObjectRequest {
-	return NewVNTrackObjectRequest()
-}
+// Deprecated: use NewVNTrackObjectRequest instead.
+var NewTrackObjectRequest = NewVNTrackObjectRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -129,18 +125,15 @@ func NewTrackObjectRequest() VNTrackObjectRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNTrackObjectRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackObjectRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNTrackObjectRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNTrackObjectRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTrackObjectRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewTrackObjectRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackObjectRequest {
-	return NewVNTrackObjectRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNTrackObjectRequestWithCompletionHandler instead.
+var NewTrackObjectRequestWithCompletionHandler = NewVNTrackObjectRequestWithCompletionHandler
 
 // Creates a new object tracking request with a detected object observation.
 //
@@ -153,12 +146,8 @@ func NewVNTrackObjectRequestWithDetectedObjectObservation(observation IVNDetecte
 	return VNTrackObjectRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTrackObjectRequestWithDetectedObjectObservation] instead.
-//
-//go:fix inline
-func NewTrackObjectRequestWithDetectedObjectObservation(observation IVNDetectedObjectObservation) VNTrackObjectRequest {
-	return NewVNTrackObjectRequestWithDetectedObjectObservation(observation)
-}
+// Deprecated: use NewVNTrackObjectRequestWithDetectedObjectObservation instead.
+var NewTrackObjectRequestWithDetectedObjectObservation = NewVNTrackObjectRequestWithDetectedObjectObservation
 
 // Creates a new object tracking request with a detected object observation.
 //
@@ -168,18 +157,15 @@ func NewTrackObjectRequestWithDetectedObjectObservation(observation IVNDetectedO
 //
 // See: https://developer.apple.com/documentation/Vision/VNTrackObjectRequest/init(detectedObjectObservation:completionHandler:)
 func NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler(observation IVNDetectedObjectObservation, completionHandler VNRequestErrorHandler) VNTrackObjectRequest {
-	_block1, _ := NewVNRequestErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup1()
 	instance := getVNTrackObjectRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDetectedObjectObservation:completionHandler:"), observation, _block1)
 	return VNTrackObjectRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler] instead.
-//
-//go:fix inline
-func NewTrackObjectRequestWithDetectedObjectObservationCompletionHandler(observation IVNDetectedObjectObservation, completionHandler VNRequestErrorHandler) VNTrackObjectRequest {
-	return NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler(observation, completionHandler)
-}
+// Deprecated: use NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler instead.
+var NewTrackObjectRequestWithDetectedObjectObservationCompletionHandler = NewVNTrackObjectRequestWithDetectedObjectObservationCompletionHandler
 
 // Creates a new object tracking request with a detected object observation.
 //
@@ -199,7 +185,8 @@ func (t VNTrackObjectRequest) InitWithDetectedObjectObservation(observation IVND
 //
 // See: https://developer.apple.com/documentation/Vision/VNTrackObjectRequest/init(detectedObjectObservation:completionHandler:)
 func (t VNTrackObjectRequest) InitWithDetectedObjectObservationCompletionHandler(observation IVNDetectedObjectObservation, completionHandler VNRequestErrorHandler) VNTrackObjectRequest {
-	_block1, _ := NewVNRequestErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[VNTrackObjectRequest](t.ID, objc.Sel("initWithDetectedObjectObservation:completionHandler:"), observation, _block1)
 	return rv
 }

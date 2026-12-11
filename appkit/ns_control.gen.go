@@ -169,10 +169,6 @@ func (nc NSControlClass) Alloc() NSControl {
 //   - [NSControl.SendActionTo]: Causes the specified action to be sent to the target.
 //   - [NSControl.SendActionOn]: Sets the conditions on which the receiver sends action messages to its target.
 //
-// # Accessing Tags
-//
-//   - [NSControl.SetTag]: The tag identifying the receiver (not the tag of the receiver’s cell).
-//
 // # Activating from the Keyboard
 //
 //   - [NSControl.PerformClick]: Simulates a single mouse click on the receiver.
@@ -294,10 +290,6 @@ func NSControlFromID(id objc.ID) NSControl {
 //   - [INSControl.SetContinuous]
 //   - [INSControl.SendActionTo]: Causes the specified action to be sent to the target.
 //   - [INSControl.SendActionOn]: Sets the conditions on which the receiver sends action messages to its target.
-//
-// # Accessing Tags
-//
-//   - [INSControl.SetTag]: The tag identifying the receiver (not the tag of the receiver’s cell).
 //
 // # Activating from the Keyboard
 //
@@ -441,11 +433,6 @@ type INSControl interface {
 	// Sets the conditions on which the receiver sends action messages to its target.
 	SendActionOn(mask NSEventMask) int
 
-	// Topic: Accessing Tags
-
-	// The tag identifying the receiver (not the tag of the receiver’s cell).
-	SetTag(value int)
-
 	// Topic: Activating from the Keyboard
 
 	// Simulates a single mouse click on the receiver.
@@ -503,12 +490,8 @@ func NewNSControl() NSControl {
 	return rv
 }
 
-// Deprecated: Use [NewNSControl] instead.
-//
-//go:fix inline
-func NewControl() NSControl {
-	return NewNSControl()
-}
+// Deprecated: use NewNSControl instead.
+var NewControl = NewNSControl
 
 // Initializes a control with data in an unarchiver.
 //
@@ -519,12 +502,8 @@ func NewNSControlWithCoder(coder foundation.INSCoder) NSControl {
 	return NSControlFromID(rv)
 }
 
-// Deprecated: Use [NewNSControlWithCoder] instead.
-//
-//go:fix inline
-func NewControlWithCoder(coder foundation.INSCoder) NSControl {
-	return NewNSControlWithCoder(coder)
-}
+// Deprecated: use NewNSControlWithCoder instead.
+var NewControlWithCoder = NewNSControlWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -552,12 +531,8 @@ func NewNSControlWithFrame(frameRect corefoundation.CGRect) NSControl {
 	return NSControlFromID(rv)
 }
 
-// Deprecated: Use [NewNSControlWithFrame] instead.
-//
-//go:fix inline
-func NewControlWithFrame(frameRect corefoundation.CGRect) NSControl {
-	return NewNSControlWithFrame(frameRect)
-}
+// Deprecated: use NewNSControlWithFrame instead.
+var NewControlWithFrame = NewNSControlWithFrame
 
 // Sets the value of the receiver’s cell to a double-precision
 // floating-point value obtained from the specified object.
@@ -883,11 +858,10 @@ func (c NSControl) SizeThatFits(size corefoundation.CGSize) corefoundation.CGSiz
 // If you want a multiple-cell custom subclass of [NSControl] to size itself
 // to fit its cells, you must override this method. This method neither
 // redisplays the receiver nor marks it as needing display. You must do this
-// yourself with either the[NSView.Display] or [setNeedsDisplay()] method.
+// yourself with either the[NSView.Display] or [NSControl.SetNeedsDisplay]
+// method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/sizeToFit()
-//
-// [setNeedsDisplay()]: https://developer.apple.com/documentation/AppKit/NSControl/setNeedsDisplay()
 func (c NSControl) SizeToFit() {
 	objc.Send[struct{}](c.ID, objc.Sel("sizeToFit"))
 }
@@ -1267,8 +1241,8 @@ func (c NSControl) SetStringValue(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/attributedStringValue
 func (c NSControl) AttributedStringValue() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("attributedStringValue"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](c.ID, objc.Sel("attributedStringValue"))
+	return foundation.NSAttributedString(rv)
 }
 func (c NSControl) SetAttributedStringValue(value foundation.NSAttributedString) {
 	objc.Send[struct{}](c.ID, objc.Sel("setAttributedStringValue:"), value)
@@ -1347,8 +1321,8 @@ func (c NSControl) SetUsesSingleLineMode(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/formatter
 func (c NSControl) Formatter() foundation.Formatter {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("formatter"))
-	return foundation.FormatterFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSFormatter](c.ID, objc.Sel("formatter"))
+	return foundation.Formatter(rv)
 }
 func (c NSControl) SetFormatter(value foundation.Formatter) {
 	objc.Send[struct{}](c.ID, objc.Sel("setFormatter:"), value)
@@ -1481,13 +1455,6 @@ func (c NSControl) IsContinuous() bool {
 }
 func (c NSControl) SetContinuous(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setContinuous:"), value)
-}
-
-// SetTag sets the tag property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSControl/tag
-func (c NSControl) SetTag(value int) {
-	objc.Send[struct{}](c.ID, objc.Sel("setTag:"), value)
 }
 
 // A Boolean value indicating whether the receiver refuses the first responder

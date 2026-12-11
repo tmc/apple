@@ -70,7 +70,7 @@
 //   - [NSMatrix] - A legacy interface for grouping radio buttons or other types of cells together.
 //   - [NSOutlineView] - A view that uses a row-and-column format to display hierarchical data like directories and files that can be expanded and collapsed.
 //   - [NSCollectionView] - An ordered collection of data items displayed in a customizable layout.
-//   - [NSScrollView] - A view that displays a portion of a document view and provides scroll bars that allow the user to move the document view within the scroll view.
+//   - [NSControl] - A specialized view, such as a button or text field, that notifies your app of relevant events using the target-action design pattern.
 //
 // [Accessibility for AppKit]: https://developer.apple.com/documentation/appkit/accessibility-for-appkit
 // [Adopting Liquid Glass]: https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass

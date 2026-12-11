@@ -1618,250 +1618,52 @@ type VImage_YpCbCrToARGBMatrix struct {
 // VS1024 is a C union type.
 type VS1024 [128]byte
 
-// V returns the union interpreted as *[8]VUInt32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) V() *[8]VUInt32 {
-	return (*[8]VUInt32)(unsafe.Pointer(u))
-}
-
 // V8 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS1024) V8() *VUInt32 {
 	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V7 returns the member at byte offset 16 of the union as *VUInt32.
+// V7 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS1024) V7() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 16))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V6 returns the member at byte offset 32 of the union as *VUInt32.
+// V6 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS1024) V6() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 32))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V5 returns the member at byte offset 48 of the union as *VUInt32.
+// V5 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS1024) V5() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 48))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V4 returns the member at byte offset 64 of the union as *VUInt32.
+// V4 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS1024) V4() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 64))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V3 returns the member at byte offset 80 of the union as *VUInt32.
+// V3 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS1024) V3() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 80))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V2 returns the member at byte offset 96 of the union as *VUInt32.
+// V2 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS1024) V2() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 96))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V1 returns the member at byte offset 112 of the union as *VUInt32.
+// V1 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS1024) V1() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 112))
-}
-
-// LSW returns the union interpreted as *int32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) LSW() *int32 {
-	return (*int32)(unsafe.Pointer(u))
-}
-
-// D31 returns the member at byte offset 4 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D31() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 4))
-}
-
-// D30 returns the member at byte offset 8 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D30() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 8))
-}
-
-// D29 returns the member at byte offset 12 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D29() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 12))
-}
-
-// D28 returns the member at byte offset 16 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D28() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 16))
-}
-
-// D27 returns the member at byte offset 20 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D27() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 20))
-}
-
-// D26 returns the member at byte offset 24 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D26() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 24))
-}
-
-// D25 returns the member at byte offset 28 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D25() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 28))
-}
-
-// D24 returns the member at byte offset 32 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D24() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 32))
-}
-
-// D23 returns the member at byte offset 36 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D23() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 36))
-}
-
-// D22 returns the member at byte offset 40 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D22() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 40))
-}
-
-// D21 returns the member at byte offset 44 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D21() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 44))
-}
-
-// D20 returns the member at byte offset 48 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D20() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 48))
-}
-
-// D19 returns the member at byte offset 52 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D19() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 52))
-}
-
-// D18 returns the member at byte offset 56 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D18() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 56))
-}
-
-// D17 returns the member at byte offset 60 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D17() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 60))
-}
-
-// D16 returns the member at byte offset 64 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D16() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 64))
-}
-
-// D15 returns the member at byte offset 68 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D15() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 68))
-}
-
-// D14 returns the member at byte offset 72 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D14() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 72))
-}
-
-// D13 returns the member at byte offset 76 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D13() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 76))
-}
-
-// D12 returns the member at byte offset 80 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D12() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 80))
-}
-
-// D11 returns the member at byte offset 84 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D11() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 84))
-}
-
-// D10 returns the member at byte offset 88 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D10() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 88))
-}
-
-// D9 returns the member at byte offset 92 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D9() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 92))
-}
-
-// D8 returns the member at byte offset 96 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D8() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 96))
-}
-
-// D7 returns the member at byte offset 100 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D7() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 100))
-}
-
-// D6 returns the member at byte offset 104 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D6() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 104))
-}
-
-// D5 returns the member at byte offset 108 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D5() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 108))
-}
-
-// D4 returns the member at byte offset 112 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D4() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 112))
-}
-
-// D3 returns the member at byte offset 116 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D3() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 116))
-}
-
-// D2 returns the member at byte offset 120 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) D2() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 120))
-}
-
-// MSW returns the member at byte offset 124 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS1024) MSW() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 124))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
 // VS128 is a C union type.
@@ -1879,38 +1681,8 @@ func (u *VS128) V1() *VUInt32 {
 	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// LSW returns the union interpreted as *int32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS128) LSW() *int32 {
-	return (*int32)(unsafe.Pointer(u))
-}
-
-// D3 returns the member at byte offset 4 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS128) D3() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 4))
-}
-
-// D2 returns the member at byte offset 8 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS128) D2() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 8))
-}
-
-// MSW returns the member at byte offset 12 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS128) MSW() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 12))
-}
-
 // VS256 is a C union type.
 type VS256 [32]byte
-
-// V returns the union interpreted as *[2]VUInt32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS256) V() *[2]VUInt32 {
-	return (*[2]VUInt32)(unsafe.Pointer(u))
-}
 
 // V2 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
@@ -1918,68 +1690,14 @@ func (u *VS256) V2() *VUInt32 {
 	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V1 returns the member at byte offset 16 of the union as *VUInt32.
+// V1 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS256) V1() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 16))
-}
-
-// LSW returns the union interpreted as *int32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS256) LSW() *int32 {
-	return (*int32)(unsafe.Pointer(u))
-}
-
-// D7 returns the member at byte offset 4 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS256) D7() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 4))
-}
-
-// D6 returns the member at byte offset 8 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS256) D6() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 8))
-}
-
-// D5 returns the member at byte offset 12 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS256) D5() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 12))
-}
-
-// D4 returns the member at byte offset 16 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS256) D4() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 16))
-}
-
-// D3 returns the member at byte offset 20 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS256) D3() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 20))
-}
-
-// D2 returns the member at byte offset 24 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS256) D2() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 24))
-}
-
-// MSW returns the member at byte offset 28 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS256) MSW() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 28))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
 // VS512 is a C union type.
 type VS512 [64]byte
-
-// V returns the union interpreted as *[4]VUInt32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) V() *[4]VUInt32 {
-	return (*[4]VUInt32)(unsafe.Pointer(u))
-}
 
 // V4 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
@@ -1987,128 +1705,26 @@ func (u *VS512) V4() *VUInt32 {
 	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V3 returns the member at byte offset 16 of the union as *VUInt32.
+// V3 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS512) V3() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 16))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V2 returns the member at byte offset 32 of the union as *VUInt32.
+// V2 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS512) V2() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 32))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V1 returns the member at byte offset 48 of the union as *VUInt32.
+// V1 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VS512) V1() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 48))
-}
-
-// LSW returns the union interpreted as *int32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) LSW() *int32 {
-	return (*int32)(unsafe.Pointer(u))
-}
-
-// D15 returns the member at byte offset 4 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D15() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 4))
-}
-
-// D14 returns the member at byte offset 8 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D14() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 8))
-}
-
-// D13 returns the member at byte offset 12 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D13() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 12))
-}
-
-// D12 returns the member at byte offset 16 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D12() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 16))
-}
-
-// D11 returns the member at byte offset 20 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D11() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 20))
-}
-
-// D10 returns the member at byte offset 24 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D10() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 24))
-}
-
-// D9 returns the member at byte offset 28 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D9() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 28))
-}
-
-// D8 returns the member at byte offset 32 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D8() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 32))
-}
-
-// D7 returns the member at byte offset 36 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D7() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 36))
-}
-
-// D6 returns the member at byte offset 40 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D6() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 40))
-}
-
-// D5 returns the member at byte offset 44 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D5() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 44))
-}
-
-// D4 returns the member at byte offset 48 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D4() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 48))
-}
-
-// D3 returns the member at byte offset 52 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D3() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 52))
-}
-
-// D2 returns the member at byte offset 56 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) D2() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 56))
-}
-
-// MSW returns the member at byte offset 60 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VS512) MSW() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 60))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
 // VU1024 is a C union type.
 type VU1024 [128]byte
-
-// V returns the union interpreted as *[8]VUInt32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) V() *[8]VUInt32 {
-	return (*[8]VUInt32)(unsafe.Pointer(u))
-}
 
 // V8 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
@@ -2116,238 +1732,46 @@ func (u *VU1024) V8() *VUInt32 {
 	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V7 returns the member at byte offset 16 of the union as *VUInt32.
+// V7 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU1024) V7() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 16))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V6 returns the member at byte offset 32 of the union as *VUInt32.
+// V6 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU1024) V6() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 32))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V5 returns the member at byte offset 48 of the union as *VUInt32.
+// V5 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU1024) V5() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 48))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V4 returns the member at byte offset 64 of the union as *VUInt32.
+// V4 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU1024) V4() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 64))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V3 returns the member at byte offset 80 of the union as *VUInt32.
+// V3 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU1024) V3() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 80))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V2 returns the member at byte offset 96 of the union as *VUInt32.
+// V2 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU1024) V2() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 96))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V1 returns the member at byte offset 112 of the union as *VUInt32.
+// V1 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU1024) V1() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 112))
-}
-
-// LSW returns the union interpreted as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) LSW() *uint32 {
-	return (*uint32)(unsafe.Pointer(u))
-}
-
-// D31 returns the member at byte offset 4 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D31() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 4))
-}
-
-// D30 returns the member at byte offset 8 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D30() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 8))
-}
-
-// D29 returns the member at byte offset 12 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D29() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 12))
-}
-
-// D28 returns the member at byte offset 16 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D28() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 16))
-}
-
-// D27 returns the member at byte offset 20 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D27() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 20))
-}
-
-// D26 returns the member at byte offset 24 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D26() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 24))
-}
-
-// D25 returns the member at byte offset 28 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D25() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 28))
-}
-
-// D24 returns the member at byte offset 32 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D24() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 32))
-}
-
-// D23 returns the member at byte offset 36 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D23() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 36))
-}
-
-// D22 returns the member at byte offset 40 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D22() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 40))
-}
-
-// D21 returns the member at byte offset 44 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D21() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 44))
-}
-
-// D20 returns the member at byte offset 48 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D20() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 48))
-}
-
-// D19 returns the member at byte offset 52 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D19() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 52))
-}
-
-// D18 returns the member at byte offset 56 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D18() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 56))
-}
-
-// D17 returns the member at byte offset 60 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D17() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 60))
-}
-
-// D16 returns the member at byte offset 64 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D16() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 64))
-}
-
-// D15 returns the member at byte offset 68 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D15() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 68))
-}
-
-// D14 returns the member at byte offset 72 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D14() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 72))
-}
-
-// D13 returns the member at byte offset 76 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D13() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 76))
-}
-
-// D12 returns the member at byte offset 80 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D12() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 80))
-}
-
-// D11 returns the member at byte offset 84 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D11() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 84))
-}
-
-// D10 returns the member at byte offset 88 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D10() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 88))
-}
-
-// D9 returns the member at byte offset 92 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D9() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 92))
-}
-
-// D8 returns the member at byte offset 96 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D8() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 96))
-}
-
-// D7 returns the member at byte offset 100 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D7() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 100))
-}
-
-// D6 returns the member at byte offset 104 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D6() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 104))
-}
-
-// D5 returns the member at byte offset 108 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D5() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 108))
-}
-
-// D4 returns the member at byte offset 112 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D4() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 112))
-}
-
-// D3 returns the member at byte offset 116 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D3() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 116))
-}
-
-// D2 returns the member at byte offset 120 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) D2() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 120))
-}
-
-// MSW returns the member at byte offset 124 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU1024) MSW() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 124))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
 // VU128 is a C union type.
@@ -2365,38 +1789,8 @@ func (u *VU128) V1() *VUInt32 {
 	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// LSW returns the union interpreted as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU128) LSW() *uint32 {
-	return (*uint32)(unsafe.Pointer(u))
-}
-
-// D3 returns the member at byte offset 4 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU128) D3() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 4))
-}
-
-// D2 returns the member at byte offset 8 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU128) D2() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 8))
-}
-
-// MSW returns the member at byte offset 12 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU128) MSW() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 12))
-}
-
 // VU256 is a C union type.
 type VU256 [32]byte
-
-// V returns the union interpreted as *[2]VUInt32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU256) V() *[2]VUInt32 {
-	return (*[2]VUInt32)(unsafe.Pointer(u))
-}
 
 // V2 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
@@ -2404,68 +1798,14 @@ func (u *VU256) V2() *VUInt32 {
 	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V1 returns the member at byte offset 16 of the union as *VUInt32.
+// V1 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU256) V1() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 16))
-}
-
-// LSW returns the union interpreted as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU256) LSW() *uint32 {
-	return (*uint32)(unsafe.Pointer(u))
-}
-
-// D7 returns the member at byte offset 4 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU256) D7() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 4))
-}
-
-// D6 returns the member at byte offset 8 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU256) D6() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 8))
-}
-
-// D5 returns the member at byte offset 12 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU256) D5() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 12))
-}
-
-// D4 returns the member at byte offset 16 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU256) D4() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 16))
-}
-
-// D3 returns the member at byte offset 20 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU256) D3() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 20))
-}
-
-// D2 returns the member at byte offset 24 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU256) D2() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 24))
-}
-
-// MSW returns the member at byte offset 28 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU256) MSW() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 28))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
 // VU512 is a C union type.
 type VU512 [64]byte
-
-// V returns the union interpreted as *[4]VUInt32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) V() *[4]VUInt32 {
-	return (*[4]VUInt32)(unsafe.Pointer(u))
-}
 
 // V4 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
@@ -2473,116 +1813,20 @@ func (u *VU512) V4() *VUInt32 {
 	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V3 returns the member at byte offset 16 of the union as *VUInt32.
+// V3 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU512) V3() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 16))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V2 returns the member at byte offset 32 of the union as *VUInt32.
+// V2 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU512) V2() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 32))
+	return (*VUInt32)(unsafe.Pointer(u))
 }
 
-// V1 returns the member at byte offset 48 of the union as *VUInt32.
+// V1 returns the union interpreted as *VUInt32.
 // The returned pointer aliases the receiver's memory.
 func (u *VU512) V1() *VUInt32 {
-	return (*VUInt32)(unsafe.Add(unsafe.Pointer(u), 48))
-}
-
-// LSW returns the union interpreted as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) LSW() *uint32 {
-	return (*uint32)(unsafe.Pointer(u))
-}
-
-// D15 returns the member at byte offset 4 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D15() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 4))
-}
-
-// D14 returns the member at byte offset 8 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D14() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 8))
-}
-
-// D13 returns the member at byte offset 12 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D13() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 12))
-}
-
-// D12 returns the member at byte offset 16 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D12() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 16))
-}
-
-// D11 returns the member at byte offset 20 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D11() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 20))
-}
-
-// D10 returns the member at byte offset 24 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D10() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 24))
-}
-
-// D9 returns the member at byte offset 28 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D9() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 28))
-}
-
-// D8 returns the member at byte offset 32 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D8() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 32))
-}
-
-// D7 returns the member at byte offset 36 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D7() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 36))
-}
-
-// D6 returns the member at byte offset 40 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D6() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 40))
-}
-
-// D5 returns the member at byte offset 44 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D5() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 44))
-}
-
-// D4 returns the member at byte offset 48 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D4() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 48))
-}
-
-// D3 returns the member at byte offset 52 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D3() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 52))
-}
-
-// D2 returns the member at byte offset 56 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) D2() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 56))
-}
-
-// MSW returns the member at byte offset 60 of the union as *uint32.
-// The returned pointer aliases the receiver's memory.
-func (u *VU512) MSW() *uint32 {
-	return (*uint32)(unsafe.Add(unsafe.Pointer(u), 60))
+	return (*VUInt32)(unsafe.Pointer(u))
 }

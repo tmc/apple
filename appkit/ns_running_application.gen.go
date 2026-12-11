@@ -231,12 +231,8 @@ func NewNSRunningApplication() NSRunningApplication {
 	return rv
 }
 
-// Deprecated: Use [NewNSRunningApplication] instead.
-//
-//go:fix inline
-func NewRunningApplication() NSRunningApplication {
-	return NewNSRunningApplication()
-}
+// Deprecated: use NewNSRunningApplication instead.
+var NewRunningApplication = NewNSRunningApplication
 
 // Returns the running application with the given process identifier, or nil
 // if no application has that pid.
@@ -258,12 +254,8 @@ func NewNSRunningApplicationWithProcessIdentifier(pid int32) NSRunningApplicatio
 	return NSRunningApplicationFromID(rv)
 }
 
-// Deprecated: Use [NewNSRunningApplicationWithProcessIdentifier] instead.
-//
-//go:fix inline
-func NewRunningApplicationWithProcessIdentifier(pid int32) NSRunningApplication {
-	return NewNSRunningApplicationWithProcessIdentifier(pid)
-}
+// Deprecated: use NewNSRunningApplicationWithProcessIdentifier instead.
+var NewRunningApplicationWithProcessIdentifier = NewNSRunningApplicationWithProcessIdentifier
 
 // Attempts to activate the application using the specified options.
 //
@@ -506,8 +498,8 @@ func (r NSRunningApplication) BundleIdentifier() string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRunningApplication/bundleURL
 func (r NSRunningApplication) BundleURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](r.ID, objc.Sel("bundleURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](r.ID, objc.Sel("bundleURL"))
+	return foundation.NSURL(rv)
 }
 
 // Indicates the executing processor architecture for the application.
@@ -529,8 +521,8 @@ func (r NSRunningApplication) ExecutableArchitecture() int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRunningApplication/executableURL
 func (r NSRunningApplication) ExecutableURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](r.ID, objc.Sel("executableURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](r.ID, objc.Sel("executableURL"))
+	return foundation.NSURL(rv)
 }
 
 // Indicates the date when the application was launched.
@@ -542,8 +534,8 @@ func (r NSRunningApplication) ExecutableURL() foundation.NSURL {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRunningApplication/launchDate
 func (r NSRunningApplication) LaunchDate() foundation.NSDate {
-	rv := objc.Send[objc.ID](r.ID, objc.Sel("launchDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSDate](r.ID, objc.Sel("launchDate"))
+	return foundation.NSDate(rv)
 }
 
 // A Boolean value that determines whether the receiver’s process has

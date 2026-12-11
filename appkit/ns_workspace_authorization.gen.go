@@ -94,9 +94,5 @@ func NewNSWorkspaceAuthorization() NSWorkspaceAuthorization {
 	return rv
 }
 
-// Deprecated: Use [NewNSWorkspaceAuthorization] instead.
-//
-//go:fix inline
-func NewWorkspaceAuthorization() NSWorkspaceAuthorization {
-	return NewNSWorkspaceAuthorization()
-}
+// Deprecated: use NewNSWorkspaceAuthorization instead.
+var NewWorkspaceAuthorization = NewNSWorkspaceAuthorization

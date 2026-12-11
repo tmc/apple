@@ -259,12 +259,8 @@ func NewNSLayoutConstraint() NSLayoutConstraint {
 	return rv
 }
 
-// Deprecated: Use [NewNSLayoutConstraint] instead.
-//
-//go:fix inline
-func NewLayoutConstraint() NSLayoutConstraint {
-	return NewNSLayoutConstraint()
-}
+// Deprecated: use NewNSLayoutConstraint instead.
+var NewLayoutConstraint = NewNSLayoutConstraint
 
 // Creates a constraint that defines the relationship between the specified
 // attributes of the given views.
@@ -304,12 +300,8 @@ func NewNSLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierCon
 	return NSLayoutConstraintFromID(rv)
 }
 
-// Deprecated: Use [NewNSLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant] instead.
-//
-//go:fix inline
-func NewLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant(view1 objectivec.IObject, attr1 NSLayoutAttribute, relation NSLayoutRelation, view2 objectivec.IObject, attr2 NSLayoutAttribute, multiplier float64, c float64) NSLayoutConstraint {
-	return NewNSLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant(view1, attr1, relation, view2, attr2, multiplier, c)
-}
+// Deprecated: use NewNSLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant instead.
+var NewLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant = NewNSLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant
 
 // Returns the animation that should be performed for the specified key.
 //

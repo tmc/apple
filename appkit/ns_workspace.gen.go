@@ -133,7 +133,7 @@ func (nc NSWorkspaceClass) Alloc() NSWorkspace {
 //
 // # Tracking Changes to the File System
 //
-//   - [NSWorkspace.NoteFileSystemChanged]: Informs the workspace object that the file system changed at the specified path.
+//   - [NSWorkspace.NoteFileSystemChangedWithPath]: Informs the workspace object that the file system changed at the specified path.
 //
 // # Requesting Additional Time Before Logout
 //
@@ -241,7 +241,7 @@ func NSWorkspaceFromID(id objc.ID) NSWorkspace {
 //
 // # Tracking Changes to the File System
 //
-//   - [INSWorkspace.NoteFileSystemChanged]: Informs the workspace object that the file system changed at the specified path.
+//   - [INSWorkspace.NoteFileSystemChangedWithPath]: Informs the workspace object that the file system changed at the specified path.
 //
 // # Requesting Additional Time Before Logout
 //
@@ -371,7 +371,7 @@ type INSWorkspace interface {
 	// Topic: Tracking Changes to the File System
 
 	// Informs the workspace object that the file system changed at the specified path.
-	NoteFileSystemChanged(path string)
+	NoteFileSystemChangedWithPath(path string)
 
 	// Topic: Requesting Additional Time Before Logout
 
@@ -420,12 +420,8 @@ func NewNSWorkspace() NSWorkspace {
 	return rv
 }
 
-// Deprecated: Use [NewNSWorkspace] instead.
-//
-//go:fix inline
-func NewWorkspace() NSWorkspace {
-	return NewNSWorkspace()
-}
+// Deprecated: use NewNSWorkspace instead.
+var NewWorkspace = NewNSWorkspace
 
 // Opens a URL asynchronously using the provided options.
 //
@@ -451,7 +447,8 @@ func NewWorkspace() NSWorkspace {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (w NSWorkspace) OpenURLConfigurationCompletionHandler(url foundation.NSURL, configuration INSWorkspaceOpenConfiguration, completionHandler RunningApplicationErrorHandler) {
-	_block2, _ := NewRunningApplicationErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewRunningApplicationErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("openURL:configuration:completionHandler:"), url, configuration, _block2)
 }
 
@@ -482,7 +479,8 @@ func (w NSWorkspace) OpenURLConfigurationCompletionHandler(url foundation.NSURL,
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (w NSWorkspace) OpenURLsWithApplicationAtURLConfigurationCompletionHandler(urls []foundation.NSURL, applicationURL foundation.NSURL, configuration INSWorkspaceOpenConfiguration, completionHandler RunningApplicationErrorHandler) {
-	_block3, _ := NewRunningApplicationErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewRunningApplicationErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](w.ID, objc.Sel("openURLs:withApplicationAtURL:configuration:completionHandler:"), urls, applicationURL, configuration, _block3)
 }
 
@@ -526,7 +524,8 @@ func (w NSWorkspace) OpenURL(url foundation.NSURL) bool {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (w NSWorkspace) OpenApplicationAtURLConfigurationCompletionHandler(applicationURL foundation.NSURL, configuration INSWorkspaceOpenConfiguration, completionHandler RunningApplicationErrorHandler) {
-	_block2, _ := NewRunningApplicationErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewRunningApplicationErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("openApplicationAtURL:configuration:completionHandler:"), applicationURL, configuration, _block2)
 }
 
@@ -606,8 +605,8 @@ func (w NSWorkspace) SelectFileInFileViewerRootedAtPath(fullPath string, rootFul
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/urlForApplication(toOpen:)-7qkzf
 func (w NSWorkspace) URLForApplicationToOpenURL(url foundation.NSURL) foundation.NSURL {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("URLForApplicationToOpenURL:"), url)
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("URLForApplicationToOpenURL:"), url)
+	return foundation.NSURL(rv)
 }
 
 // Returns the URL to the default app to open the specified content type.
@@ -621,8 +620,8 @@ func (w NSWorkspace) URLForApplicationToOpenURL(url foundation.NSURL) foundation
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/urlForApplication(toOpen:)-95cvp
 func (w NSWorkspace) URLForApplicationToOpenContentType(contentType uniformtypeidentifiers.UTType) foundation.NSURL {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("URLForApplicationToOpenContentType:"), contentType)
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("URLForApplicationToOpenContentType:"), contentType)
+	return foundation.NSURL(rv)
 }
 
 // Returns the URL to the default app with the specified bundle identifier.
@@ -642,8 +641,8 @@ func (w NSWorkspace) URLForApplicationToOpenContentType(contentType uniformtypei
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/urlForApplication(withBundleIdentifier:)
 func (w NSWorkspace) URLForApplicationWithBundleIdentifier(bundleIdentifier string) foundation.NSURL {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("URLForApplicationWithBundleIdentifier:"), objc.String(bundleIdentifier))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("URLForApplicationWithBundleIdentifier:"), objc.String(bundleIdentifier))
+	return foundation.NSURL(rv)
 }
 
 // Returns an array of URLs to all available applications that can open the
@@ -797,7 +796,8 @@ func (w NSWorkspace) IsFilePackageAtPath(fullPath string) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/setDefaultApplication(at:toOpenFileAt:completion:)
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenFileAtURLCompletionHandler(applicationURL foundation.NSURL, url foundation.NSURL, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenFileAtURL:completionHandler:"), applicationURL, url, _block2)
 }
 
@@ -817,7 +817,8 @@ func (w NSWorkspace) SetDefaultApplicationAtURLToOpenFileAtURLCompletionHandler(
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/setDefaultApplication(at:toOpen:completion:)
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentTypeCompletionHandler(applicationURL foundation.NSURL, contentType uniformtypeidentifiers.UTType, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenContentType:completionHandler:"), applicationURL, contentType, _block2)
 }
 
@@ -838,7 +839,8 @@ func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentTypeCompletionHandle
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/setDefaultApplication(at:toOpenContentTypeOfFileAt:completion:)
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentTypeOfFileAtURLCompletionHandler(applicationURL foundation.NSURL, url foundation.NSURL, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenContentTypeOfFileAtURL:completionHandler:"), applicationURL, url, _block2)
 }
 
@@ -858,7 +860,8 @@ func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentTypeOfFileAtURLCompl
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/setDefaultApplication(at:toOpenURLsWithScheme:completion:)
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenURLsWithSchemeCompletionHandler(applicationURL foundation.NSURL, urlScheme string, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenURLsWithScheme:completionHandler:"), applicationURL, objc.String(urlScheme), _block2)
 }
 
@@ -1025,8 +1028,8 @@ func (w NSWorkspace) UnmountAndEjectDeviceAtURLError(url foundation.NSURL) (bool
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/desktopImageURL(for:)
 func (w NSWorkspace) DesktopImageURLForScreen(screen INSScreen) foundation.NSURL {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("desktopImageURLForScreen:"), screen)
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("desktopImageURLForScreen:"), screen)
+	return foundation.NSURL(rv)
 }
 
 // Sets the desktop image for the given screen to the image at the specified
@@ -1118,7 +1121,7 @@ func (w NSWorkspace) ShowSearchResultsForQueryString(queryString string) bool {
 // and directories in which it is interested.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/noteFileSystemChanged(_:)
-func (w NSWorkspace) NoteFileSystemChanged(path string) {
+func (w NSWorkspace) NoteFileSystemChangedWithPath(path string) {
 	objc.Send[struct{}](w.ID, objc.Sel("noteFileSystemChanged:"), objc.String(path))
 }
 
@@ -1162,7 +1165,8 @@ func (w NSWorkspace) ExtendPowerOffBy(requested int) int {
 // [FileManager]: https://developer.apple.com/documentation/Foundation/FileManager
 // [init(authorization:)]: https://developer.apple.com/documentation/Foundation/FileManager/init(authorization:)
 func (w NSWorkspace) RequestAuthorizationOfTypeCompletionHandler(type_ NSWorkspaceAuthorizationType, completionHandler WorkspaceAuthorizationErrorHandler) {
-	_block1, _ := NewWorkspaceAuthorizationErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewWorkspaceAuthorizationErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("requestAuthorizationOfType:completionHandler:"), type_, _block1)
 }
 
@@ -1182,8 +1186,8 @@ func (w NSWorkspace) RequestAuthorizationOfTypeCompletionHandler(type_ NSWorkspa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/notificationCenter
 func (w NSWorkspace) NotificationCenter() foundation.NotificationCenter {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("notificationCenter"))
-	return foundation.NotificationCenterFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSNotificationCenter](w.ID, objc.Sel("notificationCenter"))
+	return foundation.NotificationCenter(rv)
 }
 
 // Returns the frontmost app, which is the app that receives key events.

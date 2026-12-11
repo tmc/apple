@@ -193,12 +193,8 @@ func NewNSPrintPanel() NSPrintPanel {
 	return rv
 }
 
-// Deprecated: Use [NewNSPrintPanel] instead.
-//
-//go:fix inline
-func NewPrintPanel() NSPrintPanel {
-	return NewNSPrintPanel()
-}
+// Deprecated: use NewNSPrintPanel instead.
+var NewPrintPanel = NewNSPrintPanel
 
 // Returns the title of the Print panel’s default button.
 //
@@ -263,7 +259,8 @@ func (p NSPrintPanel) RemoveAccessoryController(accessoryController INSViewContr
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintPanel/beginSheet(using:on:completionHandler:)
 func (p NSPrintPanel) BeginSheetUsingPrintInfoOnWindowCompletionHandler(printInfo INSPrintInfo, parentWindow INSWindow, handler PrintPanelResultHandler) {
-	_block2, _ := NewPrintPanelResultBlock(handler)
+	_block2, _cleanup2 := NewPrintPanelResultBlock(handler)
+	defer _cleanup2()
 	objc.Send[struct{}](p.ID, objc.Sel("beginSheetUsingPrintInfo:onWindow:completionHandler:"), printInfo, parentWindow, _block2)
 }
 

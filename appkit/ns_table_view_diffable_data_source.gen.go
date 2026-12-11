@@ -78,10 +78,8 @@ func (nc NSTableViewDiffableDataSourceClass) Alloc() NSTableViewDiffableDataSour
 //
 // # Creating Row and Section Views
 //
-//   - [NSTableViewDiffableDataSource.RowViewProvider]: The closure that configures and returns the table view’s row views from the diffable data source.
-//   - [NSTableViewDiffableDataSource.SetRowViewProvider]
-//   - [NSTableViewDiffableDataSource.SectionHeaderViewProvider]: The closure that configures and returns the table view’s section header views from the diffable data source.
-//   - [NSTableViewDiffableDataSource.SetSectionHeaderViewProvider]
+//   - [NSTableViewDiffableDataSource.SetRowViewProvider]: The closure that configures and returns the table view’s row views from the diffable data source.
+//   - [NSTableViewDiffableDataSource.SetSectionHeaderViewProvider]: The closure that configures and returns the table view’s section header views from the diffable data source.
 //
 // # Identifying Items and Sections
 //
@@ -121,10 +119,8 @@ func NSTableViewDiffableDataSourceFromID(id objc.ID) NSTableViewDiffableDataSour
 //
 // # Creating Row and Section Views
 //
-//   - [INSTableViewDiffableDataSource.RowViewProvider]: The closure that configures and returns the table view’s row views from the diffable data source.
-//   - [INSTableViewDiffableDataSource.SetRowViewProvider]
-//   - [INSTableViewDiffableDataSource.SectionHeaderViewProvider]: The closure that configures and returns the table view’s section header views from the diffable data source.
-//   - [INSTableViewDiffableDataSource.SetSectionHeaderViewProvider]
+//   - [INSTableViewDiffableDataSource.SetRowViewProvider]: The closure that configures and returns the table view’s row views from the diffable data source.
+//   - [INSTableViewDiffableDataSource.SetSectionHeaderViewProvider]: The closure that configures and returns the table view’s section header views from the diffable data source.
 //
 // # Identifying Items and Sections
 //
@@ -154,10 +150,8 @@ type INSTableViewDiffableDataSource interface {
 	// Topic: Creating Row and Section Views
 
 	// The closure that configures and returns the table view’s row views from the diffable data source.
-	RowViewProvider() NSTableRowViewTableViewInt64IObjectHandler
 	SetRowViewProvider(value NSTableRowViewTableViewInt64IObjectHandler)
 	// The closure that configures and returns the table view’s section header views from the diffable data source.
-	SectionHeaderViewProvider() NSViewTableViewInt64IObjectHandler
 	SetSectionHeaderViewProvider(value NSViewTableViewInt64IObjectHandler)
 
 	// Topic: Identifying Items and Sections
@@ -203,12 +197,8 @@ func NewNSTableViewDiffableDataSource() NSTableViewDiffableDataSource {
 	return rv
 }
 
-// Deprecated: Use [NewNSTableViewDiffableDataSource] instead.
-//
-//go:fix inline
-func NewTableViewDiffableDataSource() NSTableViewDiffableDataSource {
-	return NewNSTableViewDiffableDataSource()
-}
+// Deprecated: use NewNSTableViewDiffableDataSource instead.
+var NewTableViewDiffableDataSource = NewNSTableViewDiffableDataSource
 
 // Creates a diffable data source with the specified cell provider, and
 // connects it to the specified table view.
@@ -221,18 +211,15 @@ func NewTableViewDiffableDataSource() NSTableViewDiffableDataSource {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDiffableDataSourceReference/init(tableView:cellProvider:)
 func NewNSTableViewDiffableDataSourceWithTableViewCellProvider(tableView INSTableView, cellProvider NSViewTableViewTableColumnInt64IObjectHandler) NSTableViewDiffableDataSource {
-	_block1, _ := NewNSViewTableViewTableColumnInt64IObjectBlock(cellProvider)
+	_block1, _cleanup1 := NewNSViewTableViewTableColumnInt64IObjectBlock(cellProvider)
+	defer _cleanup1()
 	instance := getNSTableViewDiffableDataSourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTableView:cellProvider:"), tableView, _block1)
 	return NSTableViewDiffableDataSourceFromID(rv)
 }
 
-// Deprecated: Use [NewNSTableViewDiffableDataSourceWithTableViewCellProvider] instead.
-//
-//go:fix inline
-func NewTableViewDiffableDataSourceWithTableViewCellProvider(tableView INSTableView, cellProvider NSViewTableViewTableColumnInt64IObjectHandler) NSTableViewDiffableDataSource {
-	return NewNSTableViewDiffableDataSourceWithTableViewCellProvider(tableView, cellProvider)
-}
+// Deprecated: use NewNSTableViewDiffableDataSourceWithTableViewCellProvider instead.
+var NewTableViewDiffableDataSourceWithTableViewCellProvider = NewNSTableViewDiffableDataSourceWithTableViewCellProvider
 
 var _nstableviewdiffabledatasource_initwithtableview_cellprovider_p1_key byte
 
@@ -247,7 +234,8 @@ var _nstableviewdiffabledatasource_initwithtableview_cellprovider_p1_key byte
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDiffableDataSourceReference/init(tableView:cellProvider:)
 func (t NSTableViewDiffableDataSource) InitWithTableViewCellProvider(tableView INSTableView, cellProvider NSViewTableViewTableColumnInt64IObjectHandler) NSTableViewDiffableDataSource {
-	_block1, _ := NewNSViewTableViewTableColumnInt64IObjectBlock(cellProvider)
+	_block1, _cleanup1 := NewNSViewTableViewTableColumnInt64IObjectBlock(cellProvider)
+	defer _cleanup1()
 	rv := objc.Send[NSTableViewDiffableDataSource](t.ID, objc.Sel("initWithTableView:cellProvider:"), tableView, _block1)
 	return rv
 }
@@ -369,7 +357,8 @@ func (t NSTableViewDiffableDataSource) ApplySnapshotAnimatingDifferences(snapsho
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDiffableDataSourceReference/applySnapshot(_:animatingDifferences:completion:)
 func (t NSTableViewDiffableDataSource) ApplySnapshotAnimatingDifferencesCompletion(snapshot INSDiffableDataSourceSnapshot, animatingDifferences bool, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](t.ID, objc.Sel("applySnapshot:animatingDifferences:completion:"), snapshot, animatingDifferences, _block2)
 }
 
@@ -633,11 +622,6 @@ func (t NSTableViewDiffableDataSource) TableViewValidateDropProposedRowProposedD
 // This property replaces the [TableViewRowViewForRow] delegate method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDiffableDataSourceReference/rowViewProvider
-func (t NSTableViewDiffableDataSource) RowViewProvider() NSTableRowViewTableViewInt64IObjectHandler {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("rowViewProvider"))
-	_ = rv
-	return nil
-}
 func (t NSTableViewDiffableDataSource) SetRowViewProvider(value NSTableRowViewTableViewInt64IObjectHandler) {
 	block, cleanup := NewNSTableRowViewTableViewInt64IObjectBlock(value)
 	defer cleanup()
@@ -656,11 +640,6 @@ func (t NSTableViewDiffableDataSource) SetRowViewProvider(value NSTableRowViewTa
 // method. Instead, it uses the current snapshot’s sections.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDiffableDataSourceReference/sectionHeaderViewProvider
-func (t NSTableViewDiffableDataSource) SectionHeaderViewProvider() NSViewTableViewInt64IObjectHandler {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("sectionHeaderViewProvider"))
-	_ = rv
-	return nil
-}
 func (t NSTableViewDiffableDataSource) SetSectionHeaderViewProvider(value NSViewTableViewInt64IObjectHandler) {
 	block, cleanup := NewNSViewTableViewInt64IObjectBlock(value)
 	defer cleanup()

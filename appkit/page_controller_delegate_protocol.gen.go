@@ -214,12 +214,9 @@ type NSPageControllerDelegateConfig struct {
 
 // NewNSPageControllerDelegate creates an Objective-C object implementing the [NSPageControllerDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSPageControllerDelegateObject] satisfies the [NSPageControllerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -228,93 +225,95 @@ type NSPageControllerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nspagecontrollerdelegate
 func NewNSPageControllerDelegate(config NSPageControllerDelegateConfig) NSPageControllerDelegateObject {
-	instance, err := delegateClassNSPageControllerDelegate.New(&config, []bool{
-		config.PageControllerWillStartLiveTransition != nil,
-		config.PageControllerDidEndLiveTransition != nil,
-		config.PageControllerViewControllerForIdentifier != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSPageControllerDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSPageControllerDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.PageControllerWillStartLiveTransition != nil {
+		fn := config.PageControllerWillStartLiveTransition
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("pageControllerWillStartLiveTransition:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, pageControllerID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSPageControllerDelegate", "pageControllerWillStartLiveTransition:")
+					}
+				}()
+				pageController := NSPageControllerFromID(pageControllerID)
+				fn(pageController)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.PageControllerDidEndLiveTransition != nil {
+		fn := config.PageControllerDidEndLiveTransition
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("pageControllerDidEndLiveTransition:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, pageControllerID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSPageControllerDelegate", "pageControllerDidEndLiveTransition:")
+					}
+				}()
+				pageController := NSPageControllerFromID(pageControllerID)
+				fn(pageController)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.PageControllerViewControllerForIdentifier != nil {
+		fn := config.PageControllerViewControllerForIdentifier
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("pageController:viewControllerForIdentifier:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, pageControllerID objc.ID, identifierID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSPageControllerDelegate", "pageController:viewControllerForIdentifier:")
+					}
+				}()
+				pageController := NSPageControllerFromID(pageControllerID)
+				identifier := NSPageControllerObjectIdentifier(objc.GoString(objc.Send[*byte](identifierID, objc.Sel("UTF8String"))))
+				_delegateResult := fn(pageController, identifier).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSPageControllerDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSPageControllerDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSPageControllerDelegateObjectFromID(instance)
 }
-
-// delegateClassNSPageControllerDelegate holds the Objective-C classes behind
-// [NewNSPageControllerDelegate]. Its methods are shared by every object and find the
-// object's [NSPageControllerDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSPageControllerDelegate = objc.NewDelegateClass("NSPageControllerDelegate",
-	objc.DelegateMethod{
-		Selector: "pageControllerWillStartLiveTransition:",
-		Fn: func(self objc.ID, _cmd objc.SEL, pageControllerID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPageControllerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.PageControllerWillStartLiveTransition == nil {
-				return
-			}
-			fn := _delegateConfig.PageControllerWillStartLiveTransition
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSPageControllerDelegate", "pageControllerWillStartLiveTransition:")
-				}
-			}()
-			pageController := NSPageControllerFromID(pageControllerID)
-			fn(pageController)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "pageControllerDidEndLiveTransition:",
-		Fn: func(self objc.ID, _cmd objc.SEL, pageControllerID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPageControllerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.PageControllerDidEndLiveTransition == nil {
-				return
-			}
-			fn := _delegateConfig.PageControllerDidEndLiveTransition
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSPageControllerDelegate", "pageControllerDidEndLiveTransition:")
-				}
-			}()
-			pageController := NSPageControllerFromID(pageControllerID)
-			fn(pageController)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "pageController:viewControllerForIdentifier:",
-		Fn: func(self objc.ID, _cmd objc.SEL, pageControllerID objc.ID, identifierID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPageControllerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.PageControllerViewControllerForIdentifier == nil {
-				return
-			}
-			fn := _delegateConfig.PageControllerViewControllerForIdentifier
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSPageControllerDelegate", "pageController:viewControllerForIdentifier:")
-				}
-			}()
-			pageController := NSPageControllerFromID(pageControllerID)
-			identifier := NSPageControllerObjectIdentifier(objc.GoString(objc.Send[*byte](identifierID, objc.Sel("UTF8String"))))
-			_delegateResult = fn(pageController, identifier).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

@@ -81,12 +81,8 @@ func NewNSBindingSelectionMarker() NSBindingSelectionMarker {
 	return rv
 }
 
-// Deprecated: Use [NewNSBindingSelectionMarker] instead.
-//
-//go:fix inline
-func NewBindingSelectionMarker() NSBindingSelectionMarker {
-	return NewNSBindingSelectionMarker()
-}
+// Deprecated: use NewNSBindingSelectionMarker instead.
+var NewBindingSelectionMarker = NewNSBindingSelectionMarker
 
 // See: https://developer.apple.com/documentation/AppKit/NSBindingSelectionMarker/defaultPlaceholder(for:on:withBinding:)
 func (_NSBindingSelectionMarkerClass NSBindingSelectionMarkerClass) DefaultPlaceholderForMarkerOnClassWithBinding(marker INSBindingSelectionMarker, objectClass objc.Class, binding NSBindingName) objectivec.IObject {

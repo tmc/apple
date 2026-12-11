@@ -91,12 +91,8 @@ func NewVNGenerateObjectnessBasedSaliencyImageRequest() VNGenerateObjectnessBase
 	return rv
 }
 
-// Deprecated: Use [NewVNGenerateObjectnessBasedSaliencyImageRequest] instead.
-//
-//go:fix inline
-func NewGenerateObjectnessBasedSaliencyImageRequest() VNGenerateObjectnessBasedSaliencyImageRequest {
-	return NewVNGenerateObjectnessBasedSaliencyImageRequest()
-}
+// Deprecated: use NewVNGenerateObjectnessBasedSaliencyImageRequest instead.
+var NewGenerateObjectnessBasedSaliencyImageRequest = NewVNGenerateObjectnessBasedSaliencyImageRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -110,15 +106,12 @@ func NewGenerateObjectnessBasedSaliencyImageRequest() VNGenerateObjectnessBasedS
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateObjectnessBasedSaliencyImageRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNGenerateObjectnessBasedSaliencyImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNGenerateObjectnessBasedSaliencyImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateObjectnessBasedSaliencyImageRequest {
-	return NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler instead.
+var NewGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler = NewVNGenerateObjectnessBasedSaliencyImageRequestWithCompletionHandler

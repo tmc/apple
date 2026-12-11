@@ -2843,9 +2843,13 @@ var (
 	KSecAttrKeyTypeDSA string
 	// KSecAttrKeyTypeEC is elliptic curve algorithm.
 	//
+	// Deprecated: Use [kSecAttrKeyTypeECSECPrimeRandom](<https://developer.apple.com/documentation/Security/kSecAttrKeyTypeECSECPrimeRandom>) instead.
+	//
 	// See: https://developer.apple.com/documentation/Security/kSecAttrKeyTypeEC
 	KSecAttrKeyTypeEC string
 	// KSecAttrKeyTypeECDSA is elliptic curve DSA algorithm.
+	//
+	// Deprecated: Use [kSecAttrKeyTypeECSECPrimeRandom](<https://developer.apple.com/documentation/Security/kSecAttrKeyTypeECSECPrimeRandom>) instead.
 	//
 	// See: https://developer.apple.com/documentation/Security/kSecAttrKeyTypeECDSA
 	KSecAttrKeyTypeECDSA string
@@ -4284,6 +4288,8 @@ var (
 	// See: https://developer.apple.com/documentation/Security/kSecUseDataProtectionKeychain
 	KSecUseDataProtectionKeychain string
 	// KSecUseItemList is a key whose value is an array of items to search.
+	//
+	// Deprecated: Not implemented on this platform
 	//
 	// See: https://developer.apple.com/documentation/Security/kSecUseItemList
 	KSecUseItemList string

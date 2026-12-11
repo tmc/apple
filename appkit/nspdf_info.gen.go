@@ -147,12 +147,8 @@ func NewNSPDFInfo() NSPDFInfo {
 	return rv
 }
 
-// Deprecated: Use [NewNSPDFInfo] instead.
-//
-//go:fix inline
-func NewPDFInfo() NSPDFInfo {
-	return NewNSPDFInfo()
-}
+// Deprecated: use NewNSPDFInfo instead.
+var NewPDFInfo = NewNSPDFInfo
 
 // See: https://developer.apple.com/documentation/AppKit/NSPDFInfo/init(coder:)
 func NewNSPDFInfoWithCoder(coder foundation.INSCoder) NSPDFInfo {
@@ -161,12 +157,8 @@ func NewNSPDFInfoWithCoder(coder foundation.INSCoder) NSPDFInfo {
 	return NSPDFInfoFromID(rv)
 }
 
-// Deprecated: Use [NewNSPDFInfoWithCoder] instead.
-//
-//go:fix inline
-func NewPDFInfoWithCoder(coder foundation.INSCoder) NSPDFInfo {
-	return NewNSPDFInfoWithCoder(coder)
-}
+// Deprecated: use NewNSPDFInfoWithCoder instead.
+var NewPDFInfoWithCoder = NewNSPDFInfoWithCoder
 
 // See: https://developer.apple.com/documentation/AppKit/NSPDFInfo/init(coder:)
 func (p NSPDFInfo) InitWithCoder(coder foundation.INSCoder) NSPDFInfo {
@@ -181,8 +173,8 @@ func (p NSPDFInfo) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPDFInfo/url
 func (p NSPDFInfo) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](p.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }
 func (p NSPDFInfo) SetURL(value foundation.NSURL) {
 	objc.Send[struct{}](p.ID, objc.Sel("setURL:"), value)

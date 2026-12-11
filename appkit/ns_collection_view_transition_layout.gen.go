@@ -147,12 +147,8 @@ func NewNSCollectionViewTransitionLayout() NSCollectionViewTransitionLayout {
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionViewTransitionLayout] instead.
-//
-//go:fix inline
-func NewCollectionViewTransitionLayout() NSCollectionViewTransitionLayout {
-	return NewNSCollectionViewTransitionLayout()
-}
+// Deprecated: use NewNSCollectionViewTransitionLayout instead.
+var NewCollectionViewTransitionLayout = NewNSCollectionViewTransitionLayout
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
 func NewNSCollectionViewTransitionLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewTransitionLayout {
@@ -161,12 +157,8 @@ func NewNSCollectionViewTransitionLayoutWithCoder(coder foundation.INSCoder) NSC
 	return NSCollectionViewTransitionLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewTransitionLayoutWithCoder] instead.
-//
-//go:fix inline
-func NewCollectionViewTransitionLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewTransitionLayout {
-	return NewNSCollectionViewTransitionLayoutWithCoder(coder)
-}
+// Deprecated: use NewNSCollectionViewTransitionLayoutWithCoder instead.
+var NewCollectionViewTransitionLayoutWithCoder = NewNSCollectionViewTransitionLayoutWithCoder
 
 // Initializes and returns the transition layout object.
 //
@@ -194,12 +186,8 @@ func NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout(currentLayou
 	return NSCollectionViewTransitionLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout] instead.
-//
-//go:fix inline
-func NewCollectionViewTransitionLayoutWithCurrentLayoutNextLayout(currentLayout INSCollectionViewLayout, newLayout INSCollectionViewLayout) NSCollectionViewTransitionLayout {
-	return NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout(currentLayout, newLayout)
-}
+// Deprecated: use NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout instead.
+var NewCollectionViewTransitionLayoutWithCurrentLayoutNextLayout = NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout
 
 // Initializes and returns the transition layout object.
 //

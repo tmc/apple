@@ -141,12 +141,8 @@ func NewNSCollectionLayoutBoundarySupplementaryItem() NSCollectionLayoutBoundary
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItem] instead.
-//
-//go:fix inline
-func NewCollectionLayoutBoundarySupplementaryItem() NSCollectionLayoutBoundarySupplementaryItem {
-	return NewNSCollectionLayoutBoundarySupplementaryItem()
-}
+// Deprecated: use NewNSCollectionLayoutBoundarySupplementaryItem instead.
+var NewCollectionLayoutBoundarySupplementaryItem = NewNSCollectionLayoutBoundarySupplementaryItem
 
 // Creates an item of the specified size.
 //
@@ -156,12 +152,8 @@ func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSize(layoutSize INS
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSize] instead.
-//
-//go:fix inline
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutBoundarySupplementaryItem {
-	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSize(layoutSize)
-}
+// Deprecated: use NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSize instead.
+var NewCollectionLayoutBoundarySupplementaryItemWithLayoutSize = NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSize
 
 // Creates a boundary supplementary item of the specified size and element
 // kind, with an alignment relative to a section or layout.
@@ -172,12 +164,8 @@ func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlig
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment] instead.
-//
-//go:fix inline
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment(layoutSize INSCollectionLayoutSize, elementKind string, alignment NSRectAlignment) NSCollectionLayoutBoundarySupplementaryItem {
-	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment(layoutSize, elementKind, alignment)
-}
+// Deprecated: use NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment instead.
+var NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment = NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment
 
 // Creates a boundary supplementary item of the specified size and element
 // kind, with an alignment relative to a section or layout at an absolute
@@ -189,12 +177,8 @@ func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlig
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset] instead.
-//
-//go:fix inline
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset(layoutSize INSCollectionLayoutSize, elementKind string, alignment NSRectAlignment, absoluteOffset corefoundation.CGPoint) NSCollectionLayoutBoundarySupplementaryItem {
-	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset(layoutSize, elementKind, alignment, absoluteOffset)
-}
+// Deprecated: use NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset instead.
+var NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset = NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset
 
 // Creates a supplementary item of the specified size and element kind, with
 // an anchor relative to a container.
@@ -205,12 +189,8 @@ func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindCont
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor] instead.
-//
-//go:fix inline
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor) NSCollectionLayoutBoundarySupplementaryItem {
-	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize, elementKind, containerAnchor)
-}
+// Deprecated: use NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor instead.
+var NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor = NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor
 
 // Creates a supplementary item of the specified size and element kind, an
 // anchor relative to a container, and an anchor relative to an item.
@@ -221,12 +201,8 @@ func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindCont
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor] instead.
-//
-//go:fix inline
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor, itemAnchor INSCollectionLayoutAnchor) NSCollectionLayoutBoundarySupplementaryItem {
-	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize, elementKind, containerAnchor, itemAnchor)
-}
+// Deprecated: use NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor instead.
+var NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor = NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
@@ -237,12 +213,8 @@ func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryIt
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems] instead.
-//
-//go:fix inline
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutBoundarySupplementaryItem {
-	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
-}
+// Deprecated: use NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems instead.
+var NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems = NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems
 
 // A Boolean value that indicates whether a header or footer is pinned to the
 // top or bottom visible boundary of the section or layout it’s attached to.

@@ -116,12 +116,9 @@ type NSCandidateListTouchBarItemDelegateConfig struct {
 
 // NewNSCandidateListTouchBarItemDelegate creates an Objective-C object implementing the [NSCandidateListTouchBarItemDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSCandidateListTouchBarItemDelegateObject] satisfies the [NSCandidateListTouchBarItemDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -130,116 +127,116 @@ type NSCandidateListTouchBarItemDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nscandidatelisttouchbaritemdelegate
 func NewNSCandidateListTouchBarItemDelegate(config NSCandidateListTouchBarItemDelegateConfig) NSCandidateListTouchBarItemDelegateObject {
-	instance, err := delegateClassNSCandidateListTouchBarItemDelegate.New(&config, []bool{
-		config.CandidateListTouchBarItemBeginSelectingCandidateAtIndex != nil,
-		config.CandidateListTouchBarItemChangeSelectionFromCandidateAtIndexToIndex != nil,
-		config.CandidateListTouchBarItemEndSelectingCandidateAtIndex != nil,
-		config.CandidateListTouchBarItemChangedCandidateListVisibility != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSCandidateListTouchBarItemDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSCandidateListTouchBarItemDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.CandidateListTouchBarItemBeginSelectingCandidateAtIndex != nil {
+		fn := config.CandidateListTouchBarItemBeginSelectingCandidateAtIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("candidateListTouchBarItem:beginSelectingCandidateAtIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, anItemID objc.ID, index int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSCandidateListTouchBarItemDelegate", "candidateListTouchBarItem:beginSelectingCandidateAtIndex:")
+					}
+				}()
+				anItem := NSCandidateListTouchBarItemFromID(anItemID)
+				fn(anItem, index)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.CandidateListTouchBarItemChangeSelectionFromCandidateAtIndexToIndex != nil {
+		fn := config.CandidateListTouchBarItemChangeSelectionFromCandidateAtIndexToIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("candidateListTouchBarItem:changeSelectionFromCandidateAtIndex:toIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, anItemID objc.ID, previousIndex int, index int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSCandidateListTouchBarItemDelegate", "candidateListTouchBarItem:changeSelectionFromCandidateAtIndex:toIndex:")
+					}
+				}()
+				anItem := NSCandidateListTouchBarItemFromID(anItemID)
+				fn(anItem, previousIndex, index)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.CandidateListTouchBarItemEndSelectingCandidateAtIndex != nil {
+		fn := config.CandidateListTouchBarItemEndSelectingCandidateAtIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("candidateListTouchBarItem:endSelectingCandidateAtIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, anItemID objc.ID, index int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSCandidateListTouchBarItemDelegate", "candidateListTouchBarItem:endSelectingCandidateAtIndex:")
+					}
+				}()
+				anItem := NSCandidateListTouchBarItemFromID(anItemID)
+				fn(anItem, index)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.CandidateListTouchBarItemChangedCandidateListVisibility != nil {
+		fn := config.CandidateListTouchBarItemChangedCandidateListVisibility
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("candidateListTouchBarItem:changedCandidateListVisibility:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, anItemID objc.ID, isVisible bool) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSCandidateListTouchBarItemDelegate", "candidateListTouchBarItem:changedCandidateListVisibility:")
+					}
+				}()
+				anItem := NSCandidateListTouchBarItemFromID(anItemID)
+				fn(anItem, isVisible)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSCandidateListTouchBarItemDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSCandidateListTouchBarItemDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSCandidateListTouchBarItemDelegateObjectFromID(instance)
 }
-
-// delegateClassNSCandidateListTouchBarItemDelegate holds the Objective-C classes behind
-// [NewNSCandidateListTouchBarItemDelegate]. Its methods are shared by every object and find the
-// object's [NSCandidateListTouchBarItemDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSCandidateListTouchBarItemDelegate = objc.NewDelegateClass("NSCandidateListTouchBarItemDelegate",
-	objc.DelegateMethod{
-		Selector: "candidateListTouchBarItem:beginSelectingCandidateAtIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, anItemID objc.ID, index int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCandidateListTouchBarItemDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CandidateListTouchBarItemBeginSelectingCandidateAtIndex == nil {
-				return
-			}
-			fn := _delegateConfig.CandidateListTouchBarItemBeginSelectingCandidateAtIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSCandidateListTouchBarItemDelegate", "candidateListTouchBarItem:beginSelectingCandidateAtIndex:")
-				}
-			}()
-			anItem := NSCandidateListTouchBarItemFromID(anItemID)
-			fn(anItem, index)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "candidateListTouchBarItem:changeSelectionFromCandidateAtIndex:toIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, anItemID objc.ID, previousIndex int, index int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCandidateListTouchBarItemDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CandidateListTouchBarItemChangeSelectionFromCandidateAtIndexToIndex == nil {
-				return
-			}
-			fn := _delegateConfig.CandidateListTouchBarItemChangeSelectionFromCandidateAtIndexToIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSCandidateListTouchBarItemDelegate", "candidateListTouchBarItem:changeSelectionFromCandidateAtIndex:toIndex:")
-				}
-			}()
-			anItem := NSCandidateListTouchBarItemFromID(anItemID)
-			fn(anItem, previousIndex, index)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "candidateListTouchBarItem:endSelectingCandidateAtIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, anItemID objc.ID, index int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCandidateListTouchBarItemDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CandidateListTouchBarItemEndSelectingCandidateAtIndex == nil {
-				return
-			}
-			fn := _delegateConfig.CandidateListTouchBarItemEndSelectingCandidateAtIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSCandidateListTouchBarItemDelegate", "candidateListTouchBarItem:endSelectingCandidateAtIndex:")
-				}
-			}()
-			anItem := NSCandidateListTouchBarItemFromID(anItemID)
-			fn(anItem, index)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "candidateListTouchBarItem:changedCandidateListVisibility:",
-		Fn: func(self objc.ID, _cmd objc.SEL, anItemID objc.ID, isVisible bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCandidateListTouchBarItemDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CandidateListTouchBarItemChangedCandidateListVisibility == nil {
-				return
-			}
-			fn := _delegateConfig.CandidateListTouchBarItemChangedCandidateListVisibility
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSCandidateListTouchBarItemDelegate", "candidateListTouchBarItem:changedCandidateListVisibility:")
-				}
-			}()
-			anItem := NSCandidateListTouchBarItemFromID(anItemID)
-			fn(anItem, isVisible)
-			_delegateDone = true
-		},
-	},
-)

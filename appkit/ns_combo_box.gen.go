@@ -296,12 +296,8 @@ func NewNSComboBox() NSComboBox {
 	return rv
 }
 
-// Deprecated: Use [NewNSComboBox] instead.
-//
-//go:fix inline
-func NewComboBox() NSComboBox {
-	return NewNSComboBox()
-}
+// Deprecated: use NewNSComboBox instead.
+var NewComboBox = NewNSComboBox
 
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
@@ -324,12 +320,8 @@ func NewNSComboBoxLabelWithAttributedString(attributedStringValue foundation.NSA
 	return NSComboBoxFromID(rv)
 }
 
-// Deprecated: Use [NewNSComboBoxLabelWithAttributedString] instead.
-//
-//go:fix inline
-func NewComboBoxLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSComboBox {
-	return NewNSComboBoxLabelWithAttributedString(attributedStringValue)
-}
+// Deprecated: use NewNSComboBoxLabelWithAttributedString instead.
+var NewComboBoxLabelWithAttributedString = NewNSComboBoxLabelWithAttributedString
 
 // Initializes a text field for use as a static label that uses the system
 // default font, doesn’t wrap, and doesn’t have selectable text.
@@ -346,12 +338,8 @@ func NewNSComboBoxLabelWithString(stringValue string) NSComboBox {
 	return NSComboBoxFromID(rv)
 }
 
-// Deprecated: Use [NewNSComboBoxLabelWithString] instead.
-//
-//go:fix inline
-func NewComboBoxLabelWithString(stringValue string) NSComboBox {
-	return NewNSComboBoxLabelWithString(stringValue)
-}
+// Deprecated: use NewNSComboBoxLabelWithString instead.
+var NewComboBoxLabelWithString = NewNSComboBoxLabelWithString
 
 // Initializes a single-line editable text field for user input using the
 // system default font and standard visual appearance.
@@ -368,12 +356,8 @@ func NewNSComboBoxTextFieldWithString(stringValue string) NSComboBox {
 	return NSComboBoxFromID(rv)
 }
 
-// Deprecated: Use [NewNSComboBoxTextFieldWithString] instead.
-//
-//go:fix inline
-func NewComboBoxTextFieldWithString(stringValue string) NSComboBox {
-	return NewNSComboBoxTextFieldWithString(stringValue)
-}
+// Deprecated: use NewNSComboBoxTextFieldWithString instead.
+var NewComboBoxTextFieldWithString = NewNSComboBoxTextFieldWithString
 
 // Initializes a control with data in an unarchiver.
 //
@@ -384,12 +368,8 @@ func NewNSComboBoxWithCoder(coder foundation.INSCoder) NSComboBox {
 	return NSComboBoxFromID(rv)
 }
 
-// Deprecated: Use [NewNSComboBoxWithCoder] instead.
-//
-//go:fix inline
-func NewComboBoxWithCoder(coder foundation.INSCoder) NSComboBox {
-	return NewNSComboBoxWithCoder(coder)
-}
+// Deprecated: use NewNSComboBoxWithCoder instead.
+var NewComboBoxWithCoder = NewNSComboBoxWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -417,12 +397,8 @@ func NewNSComboBoxWithFrame(frameRect corefoundation.CGRect) NSComboBox {
 	return NSComboBoxFromID(rv)
 }
 
-// Deprecated: Use [NewNSComboBoxWithFrame] instead.
-//
-//go:fix inline
-func NewComboBoxWithFrame(frameRect corefoundation.CGRect) NSComboBox {
-	return NewNSComboBoxWithFrame(frameRect)
-}
+// Deprecated: use NewNSComboBoxWithFrame instead.
+var NewComboBoxWithFrame = NewNSComboBoxWithFrame
 
 // Initializes a text field for use as a multiline static label with
 // selectable text that uses the system default font.
@@ -439,12 +415,8 @@ func NewNSComboBoxWrappingLabelWithString(stringValue string) NSComboBox {
 	return NSComboBoxFromID(rv)
 }
 
-// Deprecated: Use [NewNSComboBoxWrappingLabelWithString] instead.
-//
-//go:fix inline
-func NewComboBoxWrappingLabelWithString(stringValue string) NSComboBox {
-	return NewNSComboBoxWrappingLabelWithString(stringValue)
-}
+// Deprecated: use NewNSComboBoxWrappingLabelWithString instead.
+var NewComboBoxWrappingLabelWithString = NewNSComboBoxWrappingLabelWithString
 
 // Adds multiple objects to the end of the receiver’s internal item list.
 //

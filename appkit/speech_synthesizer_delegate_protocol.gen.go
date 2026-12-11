@@ -74,11 +74,9 @@ func (o NSSpeechSynthesizerDelegateObject) SpeechSynthesizerWillSpeakWordOfStrin
 //
 // In OS X v10.4 and earlier, the delegate is not sent this message when the
 // [NSSpeechSynthesizer] object is synthesizing speech to a file
-// ([startSpeaking(_:to:)]).
+// ([NSSpeechSynthesizer.StartSpeakingStringToURL]).
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizerDelegate/speechSynthesizer(_:willSpeakPhoneme:)
-//
-// [startSpeaking(_:to:)]: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer/startSpeaking(_:to:)
 func (o NSSpeechSynthesizerDelegateObject) SpeechSynthesizerWillSpeakPhoneme(sender INSSpeechSynthesizer, phonemeOpcode int16) {
 	objc.Send[struct{}](o.ID, objc.Sel("speechSynthesizer:willSpeakPhoneme:"), sender, phonemeOpcode)
 }
@@ -106,13 +104,13 @@ func (o NSSpeechSynthesizerDelegateObject) SpeechSynthesizerWillSpeakPhoneme(sen
 //
 // If your application needs information about errors that occurred prior to
 // calling your error delegate method, the application (including the error
-// delegate method) can call the sender’s [object(forProperty:)] method with
-// the [errors] constant.
+// delegate method) can call the sender’s
+// [NSSpeechSynthesizer.ObjectForPropertyError] method with the [errors]
+// constant.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizerDelegate/speechSynthesizer(_:didEncounterErrorAt:of:message:)
 //
 // [errors]: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer/SpeechPropertyKey/errors
-// [object(forProperty:)]: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer/object(forProperty:)
 func (o NSSpeechSynthesizerDelegateObject) SpeechSynthesizerDidEncounterErrorAtIndexOfStringMessage(sender INSSpeechSynthesizer, characterIndex uint, string_ string, message string) {
 	objc.Send[struct{}](o.ID, objc.Sel("speechSynthesizer:didEncounterErrorAtIndex:ofString:message:"), sender, characterIndex, objc.String(string_), objc.String(message))
 }
@@ -178,12 +176,9 @@ type NSSpeechSynthesizerDelegateConfig struct {
 
 // NewNSSpeechSynthesizerDelegate creates an Objective-C object implementing the [NSSpeechSynthesizerDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSSpeechSynthesizerDelegateObject] satisfies the [NSSpeechSynthesizerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -192,66 +187,70 @@ type NSSpeechSynthesizerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsspeechsynthesizerdelegate
 func NewNSSpeechSynthesizerDelegate(config NSSpeechSynthesizerDelegateConfig) NSSpeechSynthesizerDelegateObject {
-	instance, err := delegateClassNSSpeechSynthesizerDelegate.New(&config, []bool{
-		config.WillSpeakPhoneme != nil,
-		config.DidFinishSpeaking != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSSpeechSynthesizerDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSSpeechSynthesizerDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.WillSpeakPhoneme != nil {
+		fn := config.WillSpeakPhoneme
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("speechSynthesizer:willSpeakPhoneme:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, phonemeOpcode int16) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSSpeechSynthesizerDelegate", "speechSynthesizer:willSpeakPhoneme:")
+					}
+				}()
+				sender := NSSpeechSynthesizerFromID(senderID)
+				fn(sender, phonemeOpcode)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.DidFinishSpeaking != nil {
+		fn := config.DidFinishSpeaking
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("speechSynthesizer:didFinishSpeaking:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, finishedSpeaking bool) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSSpeechSynthesizerDelegate", "speechSynthesizer:didFinishSpeaking:")
+					}
+				}()
+				sender := NSSpeechSynthesizerFromID(senderID)
+				fn(sender, finishedSpeaking)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSSpeechSynthesizerDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSSpeechSynthesizerDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSSpeechSynthesizerDelegateObjectFromID(instance)
 }
-
-// delegateClassNSSpeechSynthesizerDelegate holds the Objective-C classes behind
-// [NewNSSpeechSynthesizerDelegate]. Its methods are shared by every object and find the
-// object's [NSSpeechSynthesizerDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSSpeechSynthesizerDelegate = objc.NewDelegateClass("NSSpeechSynthesizerDelegate",
-	objc.DelegateMethod{
-		Selector: "speechSynthesizer:willSpeakPhoneme:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, phonemeOpcode int16) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSpeechSynthesizerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillSpeakPhoneme == nil {
-				return
-			}
-			fn := _delegateConfig.WillSpeakPhoneme
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSSpeechSynthesizerDelegate", "speechSynthesizer:willSpeakPhoneme:")
-				}
-			}()
-			sender := NSSpeechSynthesizerFromID(senderID)
-			fn(sender, phonemeOpcode)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "speechSynthesizer:didFinishSpeaking:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, finishedSpeaking bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSpeechSynthesizerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidFinishSpeaking == nil {
-				return
-			}
-			fn := _delegateConfig.DidFinishSpeaking
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSSpeechSynthesizerDelegate", "speechSynthesizer:didFinishSpeaking:")
-				}
-			}()
-			sender := NSSpeechSynthesizerFromID(senderID)
-			fn(sender, finishedSpeaking)
-			_delegateDone = true
-		},
-	},
-)

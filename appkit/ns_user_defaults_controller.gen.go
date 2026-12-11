@@ -156,12 +156,8 @@ func NewNSUserDefaultsController() NSUserDefaultsController {
 	return rv
 }
 
-// Deprecated: Use [NewNSUserDefaultsController] instead.
-//
-//go:fix inline
-func NewUserDefaultsController() NSUserDefaultsController {
-	return NewNSUserDefaultsController()
-}
+// Deprecated: use NewNSUserDefaultsController instead.
+var NewUserDefaultsController = NewNSUserDefaultsController
 
 // See: https://developer.apple.com/documentation/AppKit/NSUserDefaultsController/init(coder:)
 func NewNSUserDefaultsControllerWithCoder(coder foundation.INSCoder) NSUserDefaultsController {
@@ -170,12 +166,8 @@ func NewNSUserDefaultsControllerWithCoder(coder foundation.INSCoder) NSUserDefau
 	return NSUserDefaultsControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSUserDefaultsControllerWithCoder] instead.
-//
-//go:fix inline
-func NewUserDefaultsControllerWithCoder(coder foundation.INSCoder) NSUserDefaultsController {
-	return NewNSUserDefaultsControllerWithCoder(coder)
-}
+// Deprecated: use NewNSUserDefaultsControllerWithCoder instead.
+var NewUserDefaultsControllerWithCoder = NewNSUserDefaultsControllerWithCoder
 
 // Returns an initialized NSUserDefaultsController object using the
 // NSUserDefaults instance specified in `defaults` and the initial default
@@ -195,12 +187,8 @@ func NewNSUserDefaultsControllerWithDefaultsInitialValues(defaults foundation.NS
 	return NSUserDefaultsControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSUserDefaultsControllerWithDefaultsInitialValues] instead.
-//
-//go:fix inline
-func NewUserDefaultsControllerWithDefaultsInitialValues(defaults foundation.NSUserDefaults, initialValues foundation.INSDictionary) NSUserDefaultsController {
-	return NewNSUserDefaultsControllerWithDefaultsInitialValues(defaults, initialValues)
-}
+// Deprecated: use NewNSUserDefaultsControllerWithDefaultsInitialValues instead.
+var NewUserDefaultsControllerWithDefaultsInitialValues = NewNSUserDefaultsControllerWithDefaultsInitialValues
 
 // Returns an initialized NSUserDefaultsController object using the
 // NSUserDefaults instance specified in `defaults` and the initial default
@@ -273,8 +261,8 @@ func (u NSUserDefaultsController) Save(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSUserDefaultsController/defaults
 func (u NSUserDefaultsController) Defaults() foundation.UserDefaults {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("defaults"))
-	return foundation.UserDefaultsFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSUserDefaults](u.ID, objc.Sel("defaults"))
+	return foundation.UserDefaults(rv)
 }
 
 // Returns a dictionary containing the receiver’s initial default values.

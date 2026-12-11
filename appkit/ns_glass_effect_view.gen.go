@@ -123,12 +123,8 @@ func NewNSGlassEffectView() NSGlassEffectView {
 	return rv
 }
 
-// Deprecated: Use [NewNSGlassEffectView] instead.
-//
-//go:fix inline
-func NewGlassEffectView() NSGlassEffectView {
-	return NewNSGlassEffectView()
-}
+// Deprecated: use NewNSGlassEffectView instead.
+var NewGlassEffectView = NewNSGlassEffectView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -145,12 +141,8 @@ func NewNSGlassEffectViewWithCoder(coder foundation.INSCoder) NSGlassEffectView 
 	return NSGlassEffectViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSGlassEffectViewWithCoder] instead.
-//
-//go:fix inline
-func NewGlassEffectViewWithCoder(coder foundation.INSCoder) NSGlassEffectView {
-	return NewNSGlassEffectViewWithCoder(coder)
-}
+// Deprecated: use NewNSGlassEffectViewWithCoder instead.
+var NewGlassEffectViewWithCoder = NewNSGlassEffectViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -174,12 +166,8 @@ func NewNSGlassEffectViewWithFrame(frameRect corefoundation.CGRect) NSGlassEffec
 	return NSGlassEffectViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSGlassEffectViewWithFrame] instead.
-//
-//go:fix inline
-func NewGlassEffectViewWithFrame(frameRect corefoundation.CGRect) NSGlassEffectView {
-	return NewNSGlassEffectViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSGlassEffectViewWithFrame instead.
+var NewGlassEffectViewWithFrame = NewNSGlassEffectViewWithFrame
 
 // The view to embed in glass.
 //

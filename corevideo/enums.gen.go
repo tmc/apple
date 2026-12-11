@@ -61,48 +61,6 @@ func (e CVPixelBufferPoolFlushFlags) String() string {
 	}
 }
 
-const (
-	// KCVReturnAllocationFailed: Memory allocation for a buffer or buffer pool failed.
-	KCVReturnAllocationFailed CVReturn = -6662
-	// KCVReturnDisplayLinkAlreadyRunning: The specified display link is already running.
-	KCVReturnDisplayLinkAlreadyRunning CVReturn = -6671
-	// KCVReturnDisplayLinkCallbacksNotSet: No callback registered for the specified display link.
-	KCVReturnDisplayLinkCallbacksNotSet CVReturn = -6673
-	// KCVReturnDisplayLinkNotRunning: The specified display link is not running.
-	KCVReturnDisplayLinkNotRunning CVReturn = -6672
-	// KCVReturnError: An otherwise undefined error occurred.
-	KCVReturnError CVReturn = -6660
-	// KCVReturnFirst: Placeholder to mark the beginning of Core Video result codes (not returned by any functions).
-	KCVReturnFirst CVReturn = -6660
-	// KCVReturnInvalidArgument: Invalid function parameter.
-	KCVReturnInvalidArgument CVReturn = -6661
-	// KCVReturnInvalidDisplay: The display specified when creating a display link is invalid.
-	KCVReturnInvalidDisplay CVReturn = -6670
-	// KCVReturnInvalidPixelBufferAttributes: A buffer cannot be created with the specified attributes.
-	KCVReturnInvalidPixelBufferAttributes CVReturn = -6682
-	// KCVReturnInvalidPixelFormat: The buffer does not support the specified pixel format.
-	KCVReturnInvalidPixelFormat CVReturn = -6680
-	// KCVReturnInvalidPoolAttributes: A buffer pool cannot be created with the specified attributes.
-	KCVReturnInvalidPoolAttributes CVReturn = -6691
-	// KCVReturnInvalidSize: The buffer cannot support the requested buffer size (usually too big).
-	KCVReturnInvalidSize CVReturn = -6681
-	// KCVReturnLast: Placeholder to mark the end of Core Video result codes (not returned by any functions).
-	KCVReturnLast CVReturn = -6699
-	// KCVReturnPixelBufferNotMetalCompatible: The pixel buffer is not compatible with Metal due to an unsupported buffer size, pixel format, or attribute.
-	KCVReturnPixelBufferNotMetalCompatible CVReturn = -6684
-	// KCVReturnPixelBufferNotOpenGLCompatible: The pixel buffer is not compatible with OpenGL due to an unsupported buffer size, pixel format, or attribute.
-	KCVReturnPixelBufferNotOpenGLCompatible CVReturn = -6683
-	// KCVReturnPoolAllocationFailed: Allocation for a buffer pool failed, most likely due to a lack of resources.
-	KCVReturnPoolAllocationFailed CVReturn = -6690
-	// KCVReturnRetry: A scan hasn’t completely traversed the [CVBufferPool] due to a concurrent operation.
-	KCVReturnRetry CVReturn = -6692
-	// KCVReturnSuccess: Indicates the operation completed successfully.
-	KCVReturnSuccess     CVReturn = 0
-	KCVReturnUnsupported CVReturn = -6663
-	// KCVReturnWouldExceedAllocationThreshold: Allocation for a pixel buffer failed because the threshold value set for the kCVPixelBufferPoolAllocationThresholdKey key in the CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(_:_:_:_:) function would be surpassed.
-	KCVReturnWouldExceedAllocationThreshold CVReturn = -6689
-)
-
 // See: https://developer.apple.com/documentation/CoreVideo/CVSMPTETimeFlags
 type CVSMPTETimeFlags uint32
 
@@ -547,6 +505,95 @@ func (e KCVPixelFormatType) String() string {
 		return "KCVPixelFormatType_TwoComponent8"
 	default:
 		return fmt.Sprintf("KCVPixelFormatType(%d)", e)
+	}
+}
+
+type KCVReturn int32
+
+const (
+	// KCVReturnAllocationFailed: Memory allocation for a buffer or buffer pool failed.
+	KCVReturnAllocationFailed KCVReturn = -6662
+	// KCVReturnDisplayLinkAlreadyRunning: The specified display link is already running.
+	KCVReturnDisplayLinkAlreadyRunning KCVReturn = -6671
+	// KCVReturnDisplayLinkCallbacksNotSet: No callback registered for the specified display link.
+	KCVReturnDisplayLinkCallbacksNotSet KCVReturn = -6673
+	// KCVReturnDisplayLinkNotRunning: The specified display link is not running.
+	KCVReturnDisplayLinkNotRunning KCVReturn = -6672
+	// KCVReturnError: An otherwise undefined error occurred.
+	KCVReturnError KCVReturn = -6660
+	// KCVReturnFirst: Placeholder to mark the beginning of Core Video result codes (not returned by any functions).
+	KCVReturnFirst KCVReturn = -6660
+	// KCVReturnInvalidArgument: Invalid function parameter.
+	KCVReturnInvalidArgument KCVReturn = -6661
+	// KCVReturnInvalidDisplay: The display specified when creating a display link is invalid.
+	KCVReturnInvalidDisplay KCVReturn = -6670
+	// KCVReturnInvalidPixelBufferAttributes: A buffer cannot be created with the specified attributes.
+	KCVReturnInvalidPixelBufferAttributes KCVReturn = -6682
+	// KCVReturnInvalidPixelFormat: The buffer does not support the specified pixel format.
+	KCVReturnInvalidPixelFormat KCVReturn = -6680
+	// KCVReturnInvalidPoolAttributes: A buffer pool cannot be created with the specified attributes.
+	KCVReturnInvalidPoolAttributes KCVReturn = -6691
+	// KCVReturnInvalidSize: The buffer cannot support the requested buffer size (usually too big).
+	KCVReturnInvalidSize KCVReturn = -6681
+	// KCVReturnLast: Placeholder to mark the end of Core Video result codes (not returned by any functions).
+	KCVReturnLast KCVReturn = -6699
+	// KCVReturnPixelBufferNotMetalCompatible: The pixel buffer is not compatible with Metal due to an unsupported buffer size, pixel format, or attribute.
+	KCVReturnPixelBufferNotMetalCompatible KCVReturn = -6684
+	// KCVReturnPixelBufferNotOpenGLCompatible: The pixel buffer is not compatible with OpenGL due to an unsupported buffer size, pixel format, or attribute.
+	KCVReturnPixelBufferNotOpenGLCompatible KCVReturn = -6683
+	// KCVReturnPoolAllocationFailed: Allocation for a buffer pool failed, most likely due to a lack of resources.
+	KCVReturnPoolAllocationFailed KCVReturn = -6690
+	// KCVReturnRetry: A scan hasn’t completely traversed the [CVBufferPool] due to a concurrent operation.
+	KCVReturnRetry KCVReturn = -6692
+	// KCVReturnSuccess: Indicates the operation completed successfully.
+	KCVReturnSuccess     KCVReturn = 0
+	KCVReturnUnsupported KCVReturn = -6663
+	// KCVReturnWouldExceedAllocationThreshold: Allocation for a pixel buffer failed because the threshold value set for the kCVPixelBufferPoolAllocationThresholdKey key in the CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(_:_:_:_:) function would be surpassed.
+	KCVReturnWouldExceedAllocationThreshold KCVReturn = -6689
+)
+
+func (e KCVReturn) String() string {
+	switch e {
+	case KCVReturnAllocationFailed:
+		return "KCVReturnAllocationFailed"
+	case KCVReturnDisplayLinkAlreadyRunning:
+		return "KCVReturnDisplayLinkAlreadyRunning"
+	case KCVReturnDisplayLinkCallbacksNotSet:
+		return "KCVReturnDisplayLinkCallbacksNotSet"
+	case KCVReturnDisplayLinkNotRunning:
+		return "KCVReturnDisplayLinkNotRunning"
+	case KCVReturnError:
+		return "KCVReturnError"
+	case KCVReturnInvalidArgument:
+		return "KCVReturnInvalidArgument"
+	case KCVReturnInvalidDisplay:
+		return "KCVReturnInvalidDisplay"
+	case KCVReturnInvalidPixelBufferAttributes:
+		return "KCVReturnInvalidPixelBufferAttributes"
+	case KCVReturnInvalidPixelFormat:
+		return "KCVReturnInvalidPixelFormat"
+	case KCVReturnInvalidPoolAttributes:
+		return "KCVReturnInvalidPoolAttributes"
+	case KCVReturnInvalidSize:
+		return "KCVReturnInvalidSize"
+	case KCVReturnLast:
+		return "KCVReturnLast"
+	case KCVReturnPixelBufferNotMetalCompatible:
+		return "KCVReturnPixelBufferNotMetalCompatible"
+	case KCVReturnPixelBufferNotOpenGLCompatible:
+		return "KCVReturnPixelBufferNotOpenGLCompatible"
+	case KCVReturnPoolAllocationFailed:
+		return "KCVReturnPoolAllocationFailed"
+	case KCVReturnRetry:
+		return "KCVReturnRetry"
+	case KCVReturnSuccess:
+		return "KCVReturnSuccess"
+	case KCVReturnUnsupported:
+		return "KCVReturnUnsupported"
+	case KCVReturnWouldExceedAllocationThreshold:
+		return "KCVReturnWouldExceedAllocationThreshold"
+	default:
+		return fmt.Sprintf("KCVReturn(%d)", e)
 	}
 }
 

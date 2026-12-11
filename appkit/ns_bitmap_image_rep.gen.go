@@ -225,9 +225,9 @@ type INSBitmapImageRep interface {
 	// Colorizes a grayscale image.
 	ColorizeByMappingGrayToColorBlackMappingWhiteMapping(midPoint float64, midPointColor INSColor, shadowColor INSColor, lightColor INSColor)
 	// Initializes a newly allocated bitmap image representation so it can render the specified image.
-	InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(planes **uint8, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, bitmapFormat NSBitmapFormat, rBytes int, pBits int) NSBitmapImageRep
+	InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(planes *byte, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, bitmapFormat NSBitmapFormat, rBytes int, pBits int) NSBitmapImageRep
 	// Initializes a newly allocated bitmap image representation so it can render the specified image.
-	InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(planes **uint8, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, rBytes int, pBits int) NSBitmapImageRep
+	InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(planes *byte, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, rBytes int, pBits int) NSBitmapImageRep
 	// Returns a bitmap image representation from a Core Graphics image object.
 	InitWithCGImage(cgImage coregraphics.CGImageRef) NSBitmapImageRep
 	// Returns a bitmap image representation from a Core Image object.
@@ -259,7 +259,7 @@ type INSBitmapImageRep interface {
 	// A pointer to the bitmap data.
 	BitmapData() string
 	// Returns by indirection bitmap data of the bitmap image representation separated into planes.
-	GetBitmapDataPlanes(data **uint8)
+	GetBitmapDataPlanes(data *byte)
 
 	// Topic: Producing Other Representations of Images
 
@@ -333,12 +333,8 @@ func NewNSBitmapImageRep() NSBitmapImageRep {
 	return rv
 }
 
-// Deprecated: Use [NewNSBitmapImageRep] instead.
-//
-//go:fix inline
-func NewBitmapImageRep() NSBitmapImageRep {
-	return NewNSBitmapImageRep()
-}
+// Deprecated: use NewNSBitmapImageRep instead.
+var NewBitmapImageRep = NewNSBitmapImageRep
 
 // Initializes a newly allocated bitmap image representation for incremental
 // loading.
@@ -356,12 +352,8 @@ func NewNSBitmapImageRepForIncrementalLoad() NSBitmapImageRep {
 	return NSBitmapImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSBitmapImageRepForIncrementalLoad] instead.
-//
-//go:fix inline
-func NewBitmapImageRepForIncrementalLoad() NSBitmapImageRep {
-	return NewNSBitmapImageRepForIncrementalLoad()
-}
+// Deprecated: use NewNSBitmapImageRepForIncrementalLoad instead.
+var NewBitmapImageRepForIncrementalLoad = NewNSBitmapImageRepForIncrementalLoad
 
 // Initializes a newly allocated bitmap image representation so it can render
 // the specified image.
@@ -471,18 +463,14 @@ func NewBitmapImageRepForIncrementalLoad() NSBitmapImageRep {
 // See: https://developer.apple.com/documentation/AppKit/NSBitmapImageRep/init(bitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bitmapFormat:bytesPerRow:bitsPerPixel:)
 //
 // [NSBitmapImageRep.Format]: https://developer.apple.com/documentation/AppKit/NSBitmapImageRep/Format
-func NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(planes **uint8, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, bitmapFormat NSBitmapFormat, rBytes int, pBits int) NSBitmapImageRep {
+func NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(planes *byte, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, bitmapFormat NSBitmapFormat, rBytes int, pBits int) NSBitmapImageRep {
 	instance := getNSBitmapImageRepClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bitmapFormat:bytesPerRow:bitsPerPixel:"), unsafe.Pointer(planes), width, height, bps, spp, alpha, isPlanar, objc.String(string(colorSpaceName)), bitmapFormat, rBytes, pBits)
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bitmapFormat:bytesPerRow:bitsPerPixel:"), planes, width, height, bps, spp, alpha, isPlanar, objc.String(string(colorSpaceName)), bitmapFormat, rBytes, pBits)
 	return NSBitmapImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel] instead.
-//
-//go:fix inline
-func NewBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(planes **uint8, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, bitmapFormat NSBitmapFormat, rBytes int, pBits int) NSBitmapImageRep {
-	return NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(planes, width, height, bps, spp, alpha, isPlanar, colorSpaceName, bitmapFormat, rBytes, pBits)
-}
+// Deprecated: use NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel instead.
+var NewBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel = NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel
 
 // Initializes a newly allocated bitmap image representation so it can render
 // the specified image.
@@ -585,18 +573,14 @@ func NewBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSampl
 // initialized.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBitmapImageRep/init(bitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bytesPerRow:bitsPerPixel:)
-func NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(planes **uint8, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, rBytes int, pBits int) NSBitmapImageRep {
+func NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(planes *byte, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, rBytes int, pBits int) NSBitmapImageRep {
 	instance := getNSBitmapImageRepClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bytesPerRow:bitsPerPixel:"), unsafe.Pointer(planes), width, height, bps, spp, alpha, isPlanar, objc.String(string(colorSpaceName)), rBytes, pBits)
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bytesPerRow:bitsPerPixel:"), planes, width, height, bps, spp, alpha, isPlanar, objc.String(string(colorSpaceName)), rBytes, pBits)
 	return NSBitmapImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel] instead.
-//
-//go:fix inline
-func NewBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(planes **uint8, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, rBytes int, pBits int) NSBitmapImageRep {
-	return NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(planes, width, height, bps, spp, alpha, isPlanar, colorSpaceName, rBytes, pBits)
-}
+// Deprecated: use NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel instead.
+var NewBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel = NewNSBitmapImageRepWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel
 
 // Returns a bitmap image representation from a Core Graphics image object.
 //
@@ -623,12 +607,8 @@ func NewNSBitmapImageRepWithCGImage(cgImage coregraphics.CGImageRef) NSBitmapIma
 	return NSBitmapImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSBitmapImageRepWithCGImage] instead.
-//
-//go:fix inline
-func NewBitmapImageRepWithCGImage(cgImage coregraphics.CGImageRef) NSBitmapImageRep {
-	return NewNSBitmapImageRepWithCGImage(cgImage)
-}
+// Deprecated: use NewNSBitmapImageRepWithCGImage instead.
+var NewBitmapImageRepWithCGImage = NewNSBitmapImageRepWithCGImage
 
 // Returns a bitmap image representation from a Core Image object.
 //
@@ -671,12 +651,8 @@ func NewNSBitmapImageRepWithCIImage(ciImage *coreimage.CIImage) NSBitmapImageRep
 	return NSBitmapImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSBitmapImageRepWithCIImage] instead.
-//
-//go:fix inline
-func NewBitmapImageRepWithCIImage(ciImage *coreimage.CIImage) NSBitmapImageRep {
-	return NewNSBitmapImageRepWithCIImage(ciImage)
-}
+// Deprecated: use NewNSBitmapImageRepWithCIImage instead.
+var NewBitmapImageRepWithCIImage = NewNSBitmapImageRepWithCIImage
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -688,12 +664,8 @@ func NewNSBitmapImageRepWithCoder(coder foundation.INSCoder) NSBitmapImageRep {
 	return NSBitmapImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSBitmapImageRepWithCoder] instead.
-//
-//go:fix inline
-func NewBitmapImageRepWithCoder(coder foundation.INSCoder) NSBitmapImageRep {
-	return NewNSBitmapImageRepWithCoder(coder)
-}
+// Deprecated: use NewNSBitmapImageRepWithCoder instead.
+var NewBitmapImageRepWithCoder = NewNSBitmapImageRepWithCoder
 
 // Initializes a newly allocated bitmap image representation from the
 // specified data.
@@ -715,12 +687,8 @@ func NewNSBitmapImageRepWithData(data foundation.NSData) NSBitmapImageRep {
 	return NSBitmapImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSBitmapImageRepWithData] instead.
-//
-//go:fix inline
-func NewBitmapImageRepWithData(data foundation.NSData) NSBitmapImageRep {
-	return NewNSBitmapImageRepWithData(data)
-}
+// Deprecated: use NewNSBitmapImageRepWithData instead.
+var NewBitmapImageRepWithData = NewNSBitmapImageRepWithData
 
 // Initializes a newly allocated bitmap image representation with bitmap data
 // from a rendered image.
@@ -746,12 +714,8 @@ func NewNSBitmapImageRepWithFocusedViewRect(rect corefoundation.CGRect) NSBitmap
 	return NSBitmapImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSBitmapImageRepWithFocusedViewRect] instead.
-//
-//go:fix inline
-func NewBitmapImageRepWithFocusedViewRect(rect corefoundation.CGRect) NSBitmapImageRep {
-	return NewNSBitmapImageRepWithFocusedViewRect(rect)
-}
+// Deprecated: use NewNSBitmapImageRepWithFocusedViewRect instead.
+var NewBitmapImageRepWithFocusedViewRect = NewNSBitmapImageRepWithFocusedViewRect
 
 // Colorizes a grayscale image.
 //
@@ -886,8 +850,8 @@ func (b NSBitmapImageRep) ColorizeByMappingGrayToColorBlackMappingWhiteMapping(m
 // See: https://developer.apple.com/documentation/AppKit/NSBitmapImageRep/init(bitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bitmapFormat:bytesPerRow:bitsPerPixel:)
 //
 // [NSBitmapImageRep.Format]: https://developer.apple.com/documentation/AppKit/NSBitmapImageRep/Format
-func (b NSBitmapImageRep) InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(planes **uint8, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, bitmapFormat NSBitmapFormat, rBytes int, pBits int) NSBitmapImageRep {
-	rv := objc.Send[NSBitmapImageRep](b.ID, objc.Sel("initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bitmapFormat:bytesPerRow:bitsPerPixel:"), unsafe.Pointer(planes), width, height, bps, spp, alpha, isPlanar, objc.String(string(colorSpaceName)), bitmapFormat, rBytes, pBits)
+func (b NSBitmapImageRep) InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(planes *byte, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, bitmapFormat NSBitmapFormat, rBytes int, pBits int) NSBitmapImageRep {
+	rv := objc.Send[NSBitmapImageRep](b.ID, objc.Sel("initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bitmapFormat:bytesPerRow:bitsPerPixel:"), planes, width, height, bps, spp, alpha, isPlanar, objc.String(string(colorSpaceName)), bitmapFormat, rBytes, pBits)
 	return rv
 }
 
@@ -992,8 +956,8 @@ func (b NSBitmapImageRep) InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSam
 // initialized.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBitmapImageRep/init(bitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bytesPerRow:bitsPerPixel:)
-func (b NSBitmapImageRep) InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(planes **uint8, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, rBytes int, pBits int) NSBitmapImageRep {
-	rv := objc.Send[NSBitmapImageRep](b.ID, objc.Sel("initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bytesPerRow:bitsPerPixel:"), unsafe.Pointer(planes), width, height, bps, spp, alpha, isPlanar, objc.String(string(colorSpaceName)), rBytes, pBits)
+func (b NSBitmapImageRep) InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(planes *byte, width int, height int, bps int, spp int, alpha bool, isPlanar bool, colorSpaceName NSColorSpaceName, rBytes int, pBits int) NSBitmapImageRep {
+	rv := objc.Send[NSBitmapImageRep](b.ID, objc.Sel("initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bytesPerRow:bitsPerPixel:"), planes, width, height, bps, spp, alpha, isPlanar, objc.String(string(colorSpaceName)), rBytes, pBits)
 	return rv
 }
 
@@ -1116,8 +1080,8 @@ func (b NSBitmapImageRep) InitForIncrementalLoad() NSBitmapImageRep {
 // the data.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBitmapImageRep/getBitmapDataPlanes(_:)
-func (b NSBitmapImageRep) GetBitmapDataPlanes(data **uint8) {
-	objc.Send[struct{}](b.ID, objc.Sel("getBitmapDataPlanes:"), unsafe.Pointer(data))
+func (b NSBitmapImageRep) GetBitmapDataPlanes(data *byte) {
+	objc.Send[struct{}](b.ID, objc.Sel("getBitmapDataPlanes:"), data)
 }
 
 // Returns a TIFF representation of the image using the specified compression.
@@ -1148,8 +1112,8 @@ func (b NSBitmapImageRep) GetBitmapDataPlanes(data **uint8) {
 // [NSBadBitmapParametersException]: https://developer.apple.com/documentation/AppKit/NSBadBitmapParametersException
 // [NSTIFFException]: https://developer.apple.com/documentation/AppKit/NSTIFFException
 func (b NSBitmapImageRep) TIFFRepresentationUsingCompressionFactor(comp NSTIFFCompression, factor float32) foundation.NSData {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("TIFFRepresentationUsingCompression:factor:"), comp, factor)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](b.ID, objc.Sel("TIFFRepresentationUsingCompression:factor:"), comp, factor)
+	return foundation.NSData(rv)
 }
 
 // Formats the bitmap representation’s image data using the specified
@@ -1177,8 +1141,8 @@ func (b NSBitmapImageRep) TIFFRepresentationUsingCompressionFactor(comp NSTIFFCo
 // [NSPNGFileType]: https://developer.apple.com/documentation/AppKit/NSPNGFileType
 // [NSTIFFFileType]: https://developer.apple.com/documentation/AppKit/NSTIFFFileType
 func (b NSBitmapImageRep) RepresentationUsingTypeProperties(storageType NSBitmapImageFileType, properties foundation.INSDictionary) foundation.NSData {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("representationUsingType:properties:"), storageType, properties)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](b.ID, objc.Sel("representationUsingType:properties:"), storageType, properties)
+	return foundation.NSData(rv)
 }
 
 // Tests whether the bitmap image representation can be compressed by the
@@ -1535,8 +1499,8 @@ func (_NSBitmapImageRepClass NSBitmapImageRepClass) ImageRepsWithData(data found
 // [NSBadBitmapParametersException]: https://developer.apple.com/documentation/AppKit/NSBadBitmapParametersException
 // [NSTIFFException]: https://developer.apple.com/documentation/AppKit/NSTIFFException
 func (_NSBitmapImageRepClass NSBitmapImageRepClass) TIFFRepresentationOfImageRepsInArray(array []NSImageRep) foundation.NSData {
-	rv := objc.Send[objc.ID](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("TIFFRepresentationOfImageRepsInArray:"), objectivec.IObjectSliceToNSArray(array))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("TIFFRepresentationOfImageRepsInArray:"), objectivec.IObjectSliceToNSArray(array))
+	return foundation.NSData(rv)
 }
 
 // Returns a TIFF representation of the specified images using the specified
@@ -1570,8 +1534,8 @@ func (_NSBitmapImageRepClass NSBitmapImageRepClass) TIFFRepresentationOfImageRep
 // [NSBadBitmapParametersException]: https://developer.apple.com/documentation/AppKit/NSBadBitmapParametersException
 // [NSTIFFException]: https://developer.apple.com/documentation/AppKit/NSTIFFException
 func (_NSBitmapImageRepClass NSBitmapImageRepClass) TIFFRepresentationOfImageRepsInArrayUsingCompressionFactor(array []NSImageRep, comp NSTIFFCompression, factor float32) foundation.NSData {
-	rv := objc.Send[objc.ID](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("TIFFRepresentationOfImageRepsInArray:usingCompression:factor:"), objectivec.IObjectSliceToNSArray(array), comp, factor)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("TIFFRepresentationOfImageRepsInArray:usingCompression:factor:"), objectivec.IObjectSliceToNSArray(array), comp, factor)
+	return foundation.NSData(rv)
 }
 
 // Formats the specified bitmap images using the specified storage type and
@@ -1596,8 +1560,8 @@ func (_NSBitmapImageRepClass NSBitmapImageRepClass) TIFFRepresentationOfImageRep
 //
 // [NSBitmapImageRep.FileType]: https://developer.apple.com/documentation/AppKit/NSBitmapImageRep/FileType
 func (_NSBitmapImageRepClass NSBitmapImageRepClass) RepresentationOfImageRepsInArrayUsingTypeProperties(imageReps []NSImageRep, storageType NSBitmapImageFileType, properties foundation.INSDictionary) foundation.NSData {
-	rv := objc.Send[objc.ID](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("representationOfImageRepsInArray:usingType:properties:"), objectivec.IObjectSliceToNSArray(imageReps), storageType, properties)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](objc.ID(_NSBitmapImageRepClass.class), objc.Sel("representationOfImageRepsInArray:usingType:properties:"), objectivec.IObjectSliceToNSArray(imageReps), storageType, properties)
+	return foundation.NSData(rv)
 }
 
 // Returns by indirection an array of all available compression types that can
@@ -1812,8 +1776,8 @@ func (b NSBitmapImageRep) BitmapData() string {
 // [NSBadBitmapParametersException]: https://developer.apple.com/documentation/AppKit/NSBadBitmapParametersException
 // [NSTIFFException]: https://developer.apple.com/documentation/AppKit/NSTIFFException
 func (b NSBitmapImageRep) TIFFRepresentation() foundation.NSData {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("TIFFRepresentation"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](b.ID, objc.Sel("TIFFRepresentation"))
+	return foundation.NSData(rv)
 }
 
 // A Core Graphics image object based on the bitmap image representation’s

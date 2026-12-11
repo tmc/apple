@@ -260,8 +260,8 @@ func (o NSBrowserDelegateObject) BrowserSelectRowInColumn(sender INSBrowser, row
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserDelegate/browser(_:selectionIndexesForProposedSelection:inColumn:)
 func (o NSBrowserDelegateObject) BrowserSelectionIndexesForProposedSelectionInColumn(browser INSBrowser, proposedSelectionIndexes foundation.NSIndexSet, column int) foundation.NSIndexSet {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("browser:selectionIndexesForProposedSelection:inColumn:"), browser, proposedSelectionIndexes, column)
-	return foundation.NSIndexSetFromID(rv)
+	rv := objc.Send[foundation.NSIndexSet](o.ID, objc.Sel("browser:selectionIndexesForProposedSelection:inColumn:"), browser, proposedSelectionIndexes, column)
+	return rv
 }
 
 // Asks the delegate to return the child of the specified item at the
@@ -830,8 +830,14 @@ type NSBrowserDelegateConfig struct {
 	DidScroll func(sender NSBrowser)
 
 	// Sizing
+	// ShouldSizeColumnForUserResizeToWidth — Used to determine a column’s initial size.
+	ShouldSizeColumnForUserResizeToWidth func(browser NSBrowser, columnIndex int, forUserResize bool, suggestedWidth float64) float64
+	// SizeToFitWidthOfColumn — Returns the ideal width for a column.
+	SizeToFitWidthOfColumn func(browser NSBrowser, columnIndex int) float64
 	// ColumnConfigurationDidChange — Used by clients to implement their own column width persistence.
 	ColumnConfigurationDidChange func(notification foundation.NSNotification)
+	// HeightOfRowInColumn — Specifies the height of the specified row in the specified column.
+	HeightOfRowInColumn func(browser NSBrowser, row int, columnIndex int) float64
 
 	// Displaying Cell Content
 	// ShouldShowCellExpansionForRowColumn — Invoked to allow the delegate to control cell expansion for a specific row and column.
@@ -850,12 +856,9 @@ type NSBrowserDelegateConfig struct {
 
 // NewNSBrowserDelegate creates an Objective-C object implementing the [NSBrowserDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSBrowserDelegateObject] satisfies the [NSBrowserDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -864,357 +867,411 @@ type NSBrowserDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsbrowserdelegate
 func NewNSBrowserDelegate(config NSBrowserDelegateConfig) NSBrowserDelegateObject {
-	instance, err := delegateClassNSBrowserDelegate.New(&config, []bool{
-		config.IsColumnValid != nil,
-		config.NumberOfRowsInColumn != nil,
-		config.SelectRowInColumn != nil,
-		config.SelectionIndexesForProposedSelectionInColumn != nil,
-		config.CreateRowsForColumnInMatrix != nil,
-		config.DidChangeLastColumnToColumn != nil,
-		config.WillScroll != nil,
-		config.DidScroll != nil,
-		config.CanDragRowsWithIndexesInColumnWithEvent != nil,
-		config.DraggingImageForRowsWithIndexesInColumnWithEventOffset != nil,
-		config.WriteRowsWithIndexesInColumnToPasteboard != nil,
-		config.ColumnConfigurationDidChange != nil,
-		config.ShouldShowCellExpansionForRowColumn != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSBrowserDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSBrowserDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.IsColumnValid != nil {
+		fn := config.IsColumnValid
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:isColumnValid:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, column int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:isColumnValid:")
+					}
+				}()
+				sender := NSBrowserFromID(senderID)
+				_delegateResult := fn(sender, column)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.NumberOfRowsInColumn != nil {
+		fn := config.NumberOfRowsInColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:numberOfRowsInColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, column int) int {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:numberOfRowsInColumn:")
+					}
+				}()
+				sender := NSBrowserFromID(senderID)
+				_delegateResult := fn(sender, column)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SelectRowInColumn != nil {
+		fn := config.SelectRowInColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:selectRow:inColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, row int, column int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:selectRow:inColumn:")
+					}
+				}()
+				sender := NSBrowserFromID(senderID)
+				_delegateResult := fn(sender, row, column)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SelectionIndexesForProposedSelectionInColumn != nil {
+		fn := config.SelectionIndexesForProposedSelectionInColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:selectionIndexesForProposedSelection:inColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, proposedSelectionIndexesID objc.ID, column int) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:selectionIndexesForProposedSelection:inColumn:")
+					}
+				}()
+				browser := NSBrowserFromID(browserID)
+				proposedSelectionIndexes := foundation.NSIndexSetFromID(proposedSelectionIndexesID)
+				_delegateResult := fn(browser, proposedSelectionIndexes, column).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.CreateRowsForColumnInMatrix != nil {
+		fn := config.CreateRowsForColumnInMatrix
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:createRowsForColumn:inMatrix:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, column int, matrixID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:createRowsForColumn:inMatrix:")
+					}
+				}()
+				sender := NSBrowserFromID(senderID)
+				matrix := NSMatrixFromID(matrixID)
+				fn(sender, column, matrix)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidChangeLastColumnToColumn != nil {
+		fn := config.DidChangeLastColumnToColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:didChangeLastColumn:toColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, oldLastColumn int, column int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:didChangeLastColumn:toColumn:")
+					}
+				}()
+				browser := NSBrowserFromID(browserID)
+				fn(browser, oldLastColumn, column)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.WillScroll != nil {
+		fn := config.WillScroll
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browserWillScroll:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browserWillScroll:")
+					}
+				}()
+				sender := NSBrowserFromID(senderID)
+				fn(sender)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidScroll != nil {
+		fn := config.DidScroll
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browserDidScroll:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browserDidScroll:")
+					}
+				}()
+				sender := NSBrowserFromID(senderID)
+				fn(sender)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.CanDragRowsWithIndexesInColumnWithEvent != nil {
+		fn := config.CanDragRowsWithIndexesInColumnWithEvent
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:canDragRowsWithIndexes:inColumn:withEvent:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, rowIndexesID objc.ID, column int, eventID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:canDragRowsWithIndexes:inColumn:withEvent:")
+					}
+				}()
+				browser := NSBrowserFromID(browserID)
+				rowIndexes := foundation.NSIndexSetFromID(rowIndexesID)
+				event := NSEventFromID(eventID)
+				_delegateResult := fn(browser, rowIndexes, column, event)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DraggingImageForRowsWithIndexesInColumnWithEventOffset != nil {
+		fn := config.DraggingImageForRowsWithIndexesInColumnWithEventOffset
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:draggingImageForRowsWithIndexes:inColumn:withEvent:offset:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, rowIndexesID objc.ID, column int, eventID objc.ID, dragImageOffset foundation.NSPointPointer) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:draggingImageForRowsWithIndexes:inColumn:withEvent:offset:")
+					}
+				}()
+				browser := NSBrowserFromID(browserID)
+				rowIndexes := foundation.NSIndexSetFromID(rowIndexesID)
+				event := NSEventFromID(eventID)
+				_delegateResult := fn(browser, rowIndexes, column, event, dragImageOffset).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.WriteRowsWithIndexesInColumnToPasteboard != nil {
+		fn := config.WriteRowsWithIndexesInColumnToPasteboard
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:writeRowsWithIndexes:inColumn:toPasteboard:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, rowIndexesID objc.ID, column int, pasteboardID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:writeRowsWithIndexes:inColumn:toPasteboard:")
+					}
+				}()
+				browser := NSBrowserFromID(browserID)
+				rowIndexes := foundation.NSIndexSetFromID(rowIndexesID)
+				pasteboard := NSPasteboardFromID(pasteboardID)
+				_delegateResult := fn(browser, rowIndexes, column, pasteboard)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldSizeColumnForUserResizeToWidth != nil {
+		fn := config.ShouldSizeColumnForUserResizeToWidth
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:shouldSizeColumn:forUserResize:toWidth:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, columnIndex int, forUserResize bool, suggestedWidth float64) float64 {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:shouldSizeColumn:forUserResize:toWidth:")
+					}
+				}()
+				browser := NSBrowserFromID(browserID)
+				_delegateResult := fn(browser, columnIndex, forUserResize, suggestedWidth)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SizeToFitWidthOfColumn != nil {
+		fn := config.SizeToFitWidthOfColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:sizeToFitWidthOfColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, columnIndex int) float64 {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:sizeToFitWidthOfColumn:")
+					}
+				}()
+				browser := NSBrowserFromID(browserID)
+				_delegateResult := fn(browser, columnIndex)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ColumnConfigurationDidChange != nil {
+		fn := config.ColumnConfigurationDidChange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browserColumnConfigurationDidChange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browserColumnConfigurationDidChange:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.HeightOfRowInColumn != nil {
+		fn := config.HeightOfRowInColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:heightOfRow:inColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, row int, columnIndex int) float64 {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:heightOfRow:inColumn:")
+					}
+				}()
+				browser := NSBrowserFromID(browserID)
+				_delegateResult := fn(browser, row, columnIndex)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldShowCellExpansionForRowColumn != nil {
+		fn := config.ShouldShowCellExpansionForRowColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("browser:shouldShowCellExpansionForRow:column:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, row int, column int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSBrowserDelegate", "browser:shouldShowCellExpansionForRow:column:")
+					}
+				}()
+				browser := NSBrowserFromID(browserID)
+				_delegateResult := fn(browser, row, column)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSBrowserDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSBrowserDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSBrowserDelegateObjectFromID(instance)
 }
-
-// delegateClassNSBrowserDelegate holds the Objective-C classes behind
-// [NewNSBrowserDelegate]. Its methods are shared by every object and find the
-// object's [NSBrowserDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSBrowserDelegate = objc.NewDelegateClass("NSBrowserDelegate",
-	objc.DelegateMethod{
-		Selector: "browser:isColumnValid:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, column int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.IsColumnValid == nil {
-				return
-			}
-			fn := _delegateConfig.IsColumnValid
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:isColumnValid:")
-				}
-			}()
-			sender := NSBrowserFromID(senderID)
-			_delegateResult = fn(sender, column)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browser:numberOfRowsInColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, column int) (_delegateResult int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.NumberOfRowsInColumn == nil {
-				return
-			}
-			fn := _delegateConfig.NumberOfRowsInColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:numberOfRowsInColumn:")
-				}
-			}()
-			sender := NSBrowserFromID(senderID)
-			_delegateResult = fn(sender, column)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browser:selectRow:inColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, row int, column int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectRowInColumn == nil {
-				return
-			}
-			fn := _delegateConfig.SelectRowInColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:selectRow:inColumn:")
-				}
-			}()
-			sender := NSBrowserFromID(senderID)
-			_delegateResult = fn(sender, row, column)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browser:selectionIndexesForProposedSelection:inColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, proposedSelectionIndexesID objc.ID, column int) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionIndexesForProposedSelectionInColumn == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionIndexesForProposedSelectionInColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:selectionIndexesForProposedSelection:inColumn:")
-				}
-			}()
-			browser := NSBrowserFromID(browserID)
-			proposedSelectionIndexes := foundation.NSIndexSetFromID(proposedSelectionIndexesID)
-			_delegateResult = fn(browser, proposedSelectionIndexes, column).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browser:createRowsForColumn:inMatrix:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, column int, matrixID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CreateRowsForColumnInMatrix == nil {
-				return
-			}
-			fn := _delegateConfig.CreateRowsForColumnInMatrix
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:createRowsForColumn:inMatrix:")
-				}
-			}()
-			sender := NSBrowserFromID(senderID)
-			matrix := NSMatrixFromID(matrixID)
-			fn(sender, column, matrix)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browser:didChangeLastColumn:toColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, oldLastColumn int, column int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidChangeLastColumnToColumn == nil {
-				return
-			}
-			fn := _delegateConfig.DidChangeLastColumnToColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:didChangeLastColumn:toColumn:")
-				}
-			}()
-			browser := NSBrowserFromID(browserID)
-			fn(browser, oldLastColumn, column)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browserWillScroll:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillScroll == nil {
-				return
-			}
-			fn := _delegateConfig.WillScroll
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browserWillScroll:")
-				}
-			}()
-			sender := NSBrowserFromID(senderID)
-			fn(sender)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browserDidScroll:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidScroll == nil {
-				return
-			}
-			fn := _delegateConfig.DidScroll
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browserDidScroll:")
-				}
-			}()
-			sender := NSBrowserFromID(senderID)
-			fn(sender)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browser:canDragRowsWithIndexes:inColumn:withEvent:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, rowIndexesID objc.ID, column int, eventID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CanDragRowsWithIndexesInColumnWithEvent == nil {
-				return
-			}
-			fn := _delegateConfig.CanDragRowsWithIndexesInColumnWithEvent
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:canDragRowsWithIndexes:inColumn:withEvent:")
-				}
-			}()
-			browser := NSBrowserFromID(browserID)
-			rowIndexes := foundation.NSIndexSetFromID(rowIndexesID)
-			event := NSEventFromID(eventID)
-			_delegateResult = fn(browser, rowIndexes, column, event)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browser:draggingImageForRowsWithIndexes:inColumn:withEvent:offset:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, rowIndexesID objc.ID, column int, eventID objc.ID, dragImageOffset foundation.NSPointPointer) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DraggingImageForRowsWithIndexesInColumnWithEventOffset == nil {
-				return
-			}
-			fn := _delegateConfig.DraggingImageForRowsWithIndexesInColumnWithEventOffset
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:draggingImageForRowsWithIndexes:inColumn:withEvent:offset:")
-				}
-			}()
-			browser := NSBrowserFromID(browserID)
-			rowIndexes := foundation.NSIndexSetFromID(rowIndexesID)
-			event := NSEventFromID(eventID)
-			_delegateResult = fn(browser, rowIndexes, column, event, dragImageOffset).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browser:writeRowsWithIndexes:inColumn:toPasteboard:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, rowIndexesID objc.ID, column int, pasteboardID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WriteRowsWithIndexesInColumnToPasteboard == nil {
-				return
-			}
-			fn := _delegateConfig.WriteRowsWithIndexesInColumnToPasteboard
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:writeRowsWithIndexes:inColumn:toPasteboard:")
-				}
-			}()
-			browser := NSBrowserFromID(browserID)
-			rowIndexes := foundation.NSIndexSetFromID(rowIndexesID)
-			pasteboard := NSPasteboardFromID(pasteboardID)
-			_delegateResult = fn(browser, rowIndexes, column, pasteboard)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browserColumnConfigurationDidChange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ColumnConfigurationDidChange == nil {
-				return
-			}
-			fn := _delegateConfig.ColumnConfigurationDidChange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browserColumnConfigurationDidChange:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "browser:shouldShowCellExpansionForRow:column:",
-		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, row int, column int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSBrowserDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldShowCellExpansionForRowColumn == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldShowCellExpansionForRowColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSBrowserDelegate", "browser:shouldShowCellExpansionForRow:column:")
-				}
-			}()
-			browser := NSBrowserFromID(browserID)
-			_delegateResult = fn(browser, row, column)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

@@ -143,12 +143,8 @@ func NewNSLayoutDimension() NSLayoutDimension {
 	return rv
 }
 
-// Deprecated: Use [NewNSLayoutDimension] instead.
-//
-//go:fix inline
-func NewLayoutDimension() NSLayoutDimension {
-	return NewNSLayoutDimension()
-}
+// Deprecated: use NewNSLayoutDimension instead.
+var NewLayoutDimension = NewNSLayoutDimension
 
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutAnchor/init(coder:)
 func NewNSLayoutDimensionWithCoder(coder foundation.INSCoder) NSLayoutDimension {
@@ -157,12 +153,8 @@ func NewNSLayoutDimensionWithCoder(coder foundation.INSCoder) NSLayoutDimension 
 	return NSLayoutDimensionFromID(rv)
 }
 
-// Deprecated: Use [NewNSLayoutDimensionWithCoder] instead.
-//
-//go:fix inline
-func NewLayoutDimensionWithCoder(coder foundation.INSCoder) NSLayoutDimension {
-	return NewNSLayoutDimensionWithCoder(coder)
-}
+// Deprecated: use NewNSLayoutDimensionWithCoder instead.
+var NewLayoutDimensionWithCoder = NewNSLayoutDimensionWithCoder
 
 // Returns a constraint that defines the anchor’s size attribute as equal to
 // the specified anchor multiplied by the constant.

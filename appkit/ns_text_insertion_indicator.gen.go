@@ -79,8 +79,7 @@ func (nc NSTextInsertionIndicatorClass) Alloc() NSTextInsertionIndicator {
 //
 //   - [NSTextInsertionIndicator.Color]: The color of this indicator.
 //   - [NSTextInsertionIndicator.SetColor]
-//   - [NSTextInsertionIndicator.EffectsViewInserter]: An optional closure the system calls during dictation.
-//   - [NSTextInsertionIndicator.SetEffectsViewInserter]
+//   - [NSTextInsertionIndicator.SetEffectsViewInserter]: An optional closure the system calls during dictation.
 //
 // # Setting the display mode
 //
@@ -112,8 +111,7 @@ func NSTextInsertionIndicatorFromID(id objc.ID) NSTextInsertionIndicator {
 //
 //   - [INSTextInsertionIndicator.Color]: The color of this indicator.
 //   - [INSTextInsertionIndicator.SetColor]
-//   - [INSTextInsertionIndicator.EffectsViewInserter]: An optional closure the system calls during dictation.
-//   - [INSTextInsertionIndicator.SetEffectsViewInserter]
+//   - [INSTextInsertionIndicator.SetEffectsViewInserter]: An optional closure the system calls during dictation.
 //
 // # Setting the display mode
 //
@@ -132,7 +130,6 @@ type INSTextInsertionIndicator interface {
 	Color() INSColor
 	SetColor(value INSColor)
 	// An optional closure the system calls during dictation.
-	EffectsViewInserter() ViewHandler
 	SetEffectsViewInserter(value ViewHandler)
 
 	// Topic: Setting the display mode
@@ -164,12 +161,8 @@ func NewNSTextInsertionIndicator() NSTextInsertionIndicator {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextInsertionIndicator] instead.
-//
-//go:fix inline
-func NewTextInsertionIndicator() NSTextInsertionIndicator {
-	return NewNSTextInsertionIndicator()
-}
+// Deprecated: use NewNSTextInsertionIndicator instead.
+var NewTextInsertionIndicator = NewNSTextInsertionIndicator
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -186,12 +179,8 @@ func NewNSTextInsertionIndicatorWithCoder(coder foundation.INSCoder) NSTextInser
 	return NSTextInsertionIndicatorFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextInsertionIndicatorWithCoder] instead.
-//
-//go:fix inline
-func NewTextInsertionIndicatorWithCoder(coder foundation.INSCoder) NSTextInsertionIndicator {
-	return NewNSTextInsertionIndicatorWithCoder(coder)
-}
+// Deprecated: use NewNSTextInsertionIndicatorWithCoder instead.
+var NewTextInsertionIndicatorWithCoder = NewNSTextInsertionIndicatorWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -215,12 +204,8 @@ func NewNSTextInsertionIndicatorWithFrame(frameRect corefoundation.CGRect) NSTex
 	return NSTextInsertionIndicatorFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextInsertionIndicatorWithFrame] instead.
-//
-//go:fix inline
-func NewTextInsertionIndicatorWithFrame(frameRect corefoundation.CGRect) NSTextInsertionIndicator {
-	return NewNSTextInsertionIndicatorWithFrame(frameRect)
-}
+// Deprecated: use NewNSTextInsertionIndicatorWithFrame instead.
+var NewTextInsertionIndicatorWithFrame = NewNSTextInsertionIndicatorWithFrame
 
 // The color of this indicator.
 //
@@ -251,11 +236,6 @@ func (t NSTextInsertionIndicator) SetColor(value INSColor) {
 // add the glow effect view to the view hierarchy.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInsertionIndicator/effectsViewInserter
-func (t NSTextInsertionIndicator) EffectsViewInserter() ViewHandler {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("effectsViewInserter"))
-	_ = rv
-	return nil
-}
 func (t NSTextInsertionIndicator) SetEffectsViewInserter(value ViewHandler) {
 	block, cleanup := NewViewBlock(value)
 	defer cleanup()

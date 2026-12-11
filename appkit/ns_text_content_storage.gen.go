@@ -168,12 +168,8 @@ func NewNSTextContentStorage() NSTextContentStorage {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextContentStorage] instead.
-//
-//go:fix inline
-func NewTextContentStorage() NSTextContentStorage {
-	return NewNSTextContentStorage()
-}
+// Deprecated: use NewNSTextContentStorage instead.
+var NewTextContentStorage = NewNSTextContentStorage
 
 // Creates a new content manager object from data in an unarchiver.
 //
@@ -188,12 +184,8 @@ func NewNSTextContentStorageWithCoder(coder foundation.INSCoder) NSTextContentSt
 	return NSTextContentStorageFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextContentStorageWithCoder] instead.
-//
-//go:fix inline
-func NewTextContentStorageWithCoder(coder foundation.INSCoder) NSTextContentStorage {
-	return NewNSTextContentStorageWithCoder(coder)
-}
+// Deprecated: use NewNSTextContentStorageWithCoder instead.
+var NewTextContentStorageWithCoder = NewNSTextContentStorageWithCoder
 
 // Returns the text element corresponding to object’s attributed string.
 //
@@ -233,8 +225,8 @@ func (t NSTextContentStorage) TextElementForAttributedString(attributedString fo
 //
 // [NSAttributedString]: https://developer.apple.com/documentation/Foundation/NSAttributedString
 func (t NSTextContentStorage) AttributedStringForTextElement(textElement INSTextElement) foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedStringForTextElement:"), textElement)
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedStringForTextElement:"), textElement)
+	return foundation.NSAttributedString(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextStorageObserving/performEditingTransaction(for:using:)
@@ -274,8 +266,8 @@ func (t NSTextContentStorage) TextStorage() NSTextStorage {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContentStorage/attributedString
 func (t NSTextContentStorage) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedString"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedString"))
+	return foundation.NSAttributedString(rv)
 }
 func (t NSTextContentStorage) SetAttributedString(value foundation.NSAttributedString) {
 	objc.Send[struct{}](t.ID, objc.Sel("setAttributedString:"), value)

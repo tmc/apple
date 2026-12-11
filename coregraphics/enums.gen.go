@@ -1696,6 +1696,7 @@ type CGPDFTagType int32
 const (
 	CGPDFTagTypeAnnotation         CGPDFTagType = 507
 	CGPDFTagTypeArt                CGPDFTagType = 102
+	CGPDFTagTypeArtifact           CGPDFTagType = 900
 	CGPDFTagTypeBibliography       CGPDFTagType = 504
 	CGPDFTagTypeBlockQuote         CGPDFTagType = 105
 	CGPDFTagTypeCaption            CGPDFTagType = 106
@@ -1712,6 +1713,7 @@ const (
 	CGPDFTagTypeHeader4            CGPDFTagType = 205
 	CGPDFTagTypeHeader5            CGPDFTagType = 206
 	CGPDFTagTypeHeader6            CGPDFTagType = 207
+	CGPDFTagTypeIndex              CGPDFTagType = 109
 	CGPDFTagTypeLabel              CGPDFTagType = 302
 	CGPDFTagTypeLink               CGPDFTagType = 506
 	CGPDFTagTypeList               CGPDFTagType = 300
@@ -1751,6 +1753,8 @@ func (e CGPDFTagType) String() string {
 		return "CGPDFTagTypeAnnotation"
 	case CGPDFTagTypeArt:
 		return "CGPDFTagTypeArt"
+	case CGPDFTagTypeArtifact:
+		return "CGPDFTagTypeArtifact"
 	case CGPDFTagTypeBibliography:
 		return "CGPDFTagTypeBibliography"
 	case CGPDFTagTypeBlockQuote:
@@ -1783,6 +1787,8 @@ func (e CGPDFTagType) String() string {
 		return "CGPDFTagTypeHeader5"
 	case CGPDFTagTypeHeader6:
 		return "CGPDFTagTypeHeader6"
+	case CGPDFTagTypeIndex:
+		return "CGPDFTagTypeIndex"
 	case CGPDFTagTypeLabel:
 		return "CGPDFTagTypeLabel"
 	case CGPDFTagTypeLink:
@@ -2085,38 +2091,17 @@ func (e CGTextDrawingMode) String() string {
 	}
 }
 
-// Deprecated: Deprecated.
-// See: https://developer.apple.com/documentation/CoreGraphics/CGTextEncoding
-type CGTextEncoding int32
-
-const (
-	// Deprecated.
-	KCGEncodingFontSpecific CGTextEncoding = 0
-	// Deprecated.
-	KCGEncodingMacRoman CGTextEncoding = 1
-)
-
-func (e CGTextEncoding) String() string {
-	switch e {
-	case KCGEncodingFontSpecific:
-		return "KCGEncodingFontSpecific"
-	case KCGEncodingMacRoman:
-		return "KCGEncodingMacRoman"
-	default:
-		return fmt.Sprintf("CGTextEncoding(%d)", e)
-	}
-}
-
 // See: https://developer.apple.com/documentation/CoreGraphics/CGToneMapping
 type CGToneMapping uint32
 
 const (
-	KCGToneMappingDefault                  CGToneMapping = 0
-	KCGToneMappingEXRGamma                 CGToneMapping = 4
-	KCGToneMappingITURecommended           CGToneMapping = 3
-	KCGToneMappingImageSpecificLumaScaling CGToneMapping = 1
-	KCGToneMappingNone                     CGToneMapping = 5
-	KCGToneMappingReferenceWhiteBased      CGToneMapping = 2
+	KCGToneMappingDefault                   CGToneMapping = 0
+	KCGToneMappingEXRGamma                  CGToneMapping = 4
+	KCGToneMappingHeadroomAdaptiveGainCurve CGToneMapping = 6
+	KCGToneMappingITURecommended            CGToneMapping = 3
+	KCGToneMappingImageSpecificLumaScaling  CGToneMapping = 1
+	KCGToneMappingNone                      CGToneMapping = 5
+	KCGToneMappingReferenceWhiteBased       CGToneMapping = 2
 )
 
 func (e CGToneMapping) String() string {
@@ -2125,6 +2110,8 @@ func (e CGToneMapping) String() string {
 		return "KCGToneMappingDefault"
 	case KCGToneMappingEXRGamma:
 		return "KCGToneMappingEXRGamma"
+	case KCGToneMappingHeadroomAdaptiveGainCurve:
+		return "KCGToneMappingHeadroomAdaptiveGainCurve"
 	case KCGToneMappingITURecommended:
 		return "KCGToneMappingITURecommended"
 	case KCGToneMappingImageSpecificLumaScaling:

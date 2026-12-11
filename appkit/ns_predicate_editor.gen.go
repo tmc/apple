@@ -125,12 +125,8 @@ func NewNSPredicateEditor() NSPredicateEditor {
 	return rv
 }
 
-// Deprecated: Use [NewNSPredicateEditor] instead.
-//
-//go:fix inline
-func NewPredicateEditor() NSPredicateEditor {
-	return NewNSPredicateEditor()
-}
+// Deprecated: use NewNSPredicateEditor instead.
+var NewPredicateEditor = NewNSPredicateEditor
 
 // Initializes a control with data in an unarchiver.
 //
@@ -141,12 +137,8 @@ func NewNSPredicateEditorWithCoder(coder foundation.INSCoder) NSPredicateEditor 
 	return NSPredicateEditorFromID(rv)
 }
 
-// Deprecated: Use [NewNSPredicateEditorWithCoder] instead.
-//
-//go:fix inline
-func NewPredicateEditorWithCoder(coder foundation.INSCoder) NSPredicateEditor {
-	return NewNSPredicateEditorWithCoder(coder)
-}
+// Deprecated: use NewNSPredicateEditorWithCoder instead.
+var NewPredicateEditorWithCoder = NewNSPredicateEditorWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -174,12 +166,8 @@ func NewNSPredicateEditorWithFrame(frameRect corefoundation.CGRect) NSPredicateE
 	return NSPredicateEditorFromID(rv)
 }
 
-// Deprecated: Use [NewNSPredicateEditorWithFrame] instead.
-//
-//go:fix inline
-func NewPredicateEditorWithFrame(frameRect corefoundation.CGRect) NSPredicateEditor {
-	return NewNSPredicateEditorWithFrame(frameRect)
-}
+// Deprecated: use NewNSPredicateEditorWithFrame instead.
+var NewPredicateEditorWithFrame = NewNSPredicateEditorWithFrame
 
 // The row templates for the receiver.
 //

@@ -178,12 +178,8 @@ func NewNSTitlebarAccessoryViewController() NSTitlebarAccessoryViewController {
 	return rv
 }
 
-// Deprecated: Use [NewNSTitlebarAccessoryViewController] instead.
-//
-//go:fix inline
-func NewTitlebarAccessoryViewController() NSTitlebarAccessoryViewController {
-	return NewNSTitlebarAccessoryViewController()
-}
+// Deprecated: use NewNSTitlebarAccessoryViewController instead.
+var NewTitlebarAccessoryViewController = NewNSTitlebarAccessoryViewController
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
 func NewNSTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSTitlebarAccessoryViewController {
@@ -192,12 +188,8 @@ func NewNSTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NS
 	return NSTitlebarAccessoryViewControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTitlebarAccessoryViewControllerWithCoder] instead.
-//
-//go:fix inline
-func NewTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSTitlebarAccessoryViewController {
-	return NewNSTitlebarAccessoryViewControllerWithCoder(coder)
-}
+// Deprecated: use NewNSTitlebarAccessoryViewControllerWithCoder instead.
+var NewTitlebarAccessoryViewControllerWithCoder = NewNSTitlebarAccessoryViewControllerWithCoder
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -233,12 +225,8 @@ func NewNSTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibNam
 	return NSTitlebarAccessoryViewControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTitlebarAccessoryViewControllerWithNibNameBundle] instead.
-//
-//go:fix inline
-func NewTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSTitlebarAccessoryViewController {
-	return NewNSTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
-}
+// Deprecated: use NewNSTitlebarAccessoryViewControllerWithNibNameBundle instead.
+var NewTitlebarAccessoryViewControllerWithNibNameBundle = NewNSTitlebarAccessoryViewControllerWithNibNameBundle
 
 // Sent to the delegate when the specified animation completes its run.
 //
@@ -523,27 +511,8 @@ func (t NSTitlebarAccessoryViewController) PreferredScrollEdgeEffectStyle() INSS
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("preferredScrollEdgeEffectStyle"))
 	return NSScrollEdgeEffectStyleFromID(objc.ID(rv))
 }
-
-// PreferredScrollEdgeEffectStyleChecked calls PreferredScrollEdgeEffectStyle if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (t NSTitlebarAccessoryViewController) PreferredScrollEdgeEffectStyleChecked() (INSScrollEdgeEffectStyle, error) {
-	if !objc.RespondsToSelector(t.ID, objc.Sel("preferredScrollEdgeEffectStyle")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "preferredScrollEdgeEffectStyle"}
-	}
-	return t.PreferredScrollEdgeEffectStyle(), nil
-}
 func (t NSTitlebarAccessoryViewController) SetPreferredScrollEdgeEffectStyle(value INSScrollEdgeEffectStyle) {
 	objc.Send[struct{}](t.ID, objc.Sel("setPreferredScrollEdgeEffectStyle:"), value)
-}
-
-// SetPreferredScrollEdgeEffectStyleChecked calls SetPreferredScrollEdgeEffectStyle if the receiver responds to the setter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (t NSTitlebarAccessoryViewController) SetPreferredScrollEdgeEffectStyleChecked(value INSScrollEdgeEffectStyle) error {
-	if !objc.RespondsToSelector(t.ID, objc.Sel("setPreferredScrollEdgeEffectStyle:")) {
-		return &objc.UnrecognizedSelectorError{Selector: "setPreferredScrollEdgeEffectStyle:"}
-	}
-	t.SetPreferredScrollEdgeEffectStyle(value)
-	return nil
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTitlebarAccessoryViewController/automaticallyAdjustsSize

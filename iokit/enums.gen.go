@@ -49,11 +49,14 @@ func (e IOURLError) String() string {
 type KDisplayVendorID uint32
 
 const (
-	KDisplayVendorIDUnknown KDisplayVendorID = 'u'<<24 | 'n'<<16 | 'k'<<8 | 'n' // 'unkn'
+	KDisplayProductIDGeneric KDisplayVendorID = 1815
+	KDisplayVendorIDUnknown  KDisplayVendorID = 'u'<<24 | 'n'<<16 | 'k'<<8 | 'n' // 'unkn'
 )
 
 func (e KDisplayVendorID) String() string {
 	switch e {
+	case KDisplayProductIDGeneric:
+		return "KDisplayProductIDGeneric"
 	case KDisplayVendorIDUnknown:
 		return "KDisplayVendorIDUnknown"
 	default:
@@ -61,25 +64,25 @@ func (e KDisplayVendorID) String() string {
 	}
 }
 
-type KFirstIOKitNotificationTypeConstants uint32
+type KFirstIOKitNotificationType uint32
 
 const (
-	KFirstIOKitNotificationType          KFirstIOKitNotificationTypeConstants = 100
-	KIOAsyncCompletionNotificationType   KFirstIOKitNotificationTypeConstants = 150
-	KIOKitNoticationMsgSizeMask          KFirstIOKitNotificationTypeConstants = 3
-	KIOKitNoticationTypeMask             KFirstIOKitNotificationTypeConstants = 0xfff
-	KIOKitNoticationTypeSizeAdjShift     KFirstIOKitNotificationTypeConstants = 30
-	KIOServiceMatchedNotificationType    KFirstIOKitNotificationTypeConstants = 101
-	KIOServiceMessageNotificationType    KFirstIOKitNotificationTypeConstants = 160
-	KIOServicePublishNotificationType    KFirstIOKitNotificationTypeConstants = 100
-	KIOServiceTerminatedNotificationType KFirstIOKitNotificationTypeConstants = 102
-	KLastIOKitNotificationType           KFirstIOKitNotificationTypeConstants = 199
+	KFirstIOKitNotificationTypeValue     KFirstIOKitNotificationType = 100
+	KIOAsyncCompletionNotificationType   KFirstIOKitNotificationType = 150
+	KIOKitNoticationMsgSizeMask          KFirstIOKitNotificationType = 3
+	KIOKitNoticationTypeMask             KFirstIOKitNotificationType = 0xfff
+	KIOKitNoticationTypeSizeAdjShift     KFirstIOKitNotificationType = 30
+	KIOServiceMatchedNotificationType    KFirstIOKitNotificationType = 101
+	KIOServiceMessageNotificationType    KFirstIOKitNotificationType = 160
+	KIOServicePublishNotificationType    KFirstIOKitNotificationType = 100
+	KIOServiceTerminatedNotificationType KFirstIOKitNotificationType = 102
+	KLastIOKitNotificationType           KFirstIOKitNotificationType = 199
 )
 
-func (e KFirstIOKitNotificationTypeConstants) String() string {
+func (e KFirstIOKitNotificationType) String() string {
 	switch e {
-	case KFirstIOKitNotificationType:
-		return "KFirstIOKitNotificationType"
+	case KFirstIOKitNotificationTypeValue:
+		return "KFirstIOKitNotificationTypeValue"
 	case KIOAsyncCompletionNotificationType:
 		return "KIOAsyncCompletionNotificationType"
 	case KIOKitNoticationMsgSizeMask:
@@ -97,28 +100,28 @@ func (e KFirstIOKitNotificationTypeConstants) String() string {
 	case KLastIOKitNotificationType:
 		return "KLastIOKitNotificationType"
 	default:
-		return fmt.Sprintf("KFirstIOKitNotificationTypeConstants(%d)", e)
+		return fmt.Sprintf("KFirstIOKitNotificationType(%d)", e)
 	}
 }
 
-type KIOAsyncReservedIndexConstants uint32
+type KIOAsyncReservedIndex uint32
 
 const (
-	KIOAsyncCalloutCount           KIOAsyncReservedIndexConstants = 3
-	KIOAsyncCalloutFuncIndex       KIOAsyncReservedIndexConstants = 1
-	KIOAsyncCalloutRefconIndex     KIOAsyncReservedIndexConstants = 2
-	KIOAsyncReservedCount          KIOAsyncReservedIndexConstants = 1
-	KIOAsyncReservedIndex          KIOAsyncReservedIndexConstants = 0
-	KIOInterestCalloutCount        KIOAsyncReservedIndexConstants = 4
-	KIOInterestCalloutFuncIndex    KIOAsyncReservedIndexConstants = 1
-	KIOInterestCalloutRefconIndex  KIOAsyncReservedIndexConstants = 2
-	KIOInterestCalloutServiceIndex KIOAsyncReservedIndexConstants = 3
-	KIOMatchingCalloutCount        KIOAsyncReservedIndexConstants = 3
-	KIOMatchingCalloutFuncIndex    KIOAsyncReservedIndexConstants = 1
-	KIOMatchingCalloutRefconIndex  KIOAsyncReservedIndexConstants = 2
+	KIOAsyncCalloutCount           KIOAsyncReservedIndex = 3
+	KIOAsyncCalloutFuncIndex       KIOAsyncReservedIndex = 1
+	KIOAsyncCalloutRefconIndex     KIOAsyncReservedIndex = 2
+	KIOAsyncReservedCount          KIOAsyncReservedIndex = 1
+	KIOAsyncReservedIndexValue     KIOAsyncReservedIndex = 0
+	KIOInterestCalloutCount        KIOAsyncReservedIndex = 4
+	KIOInterestCalloutFuncIndex    KIOAsyncReservedIndex = 1
+	KIOInterestCalloutRefconIndex  KIOAsyncReservedIndex = 2
+	KIOInterestCalloutServiceIndex KIOAsyncReservedIndex = 3
+	KIOMatchingCalloutCount        KIOAsyncReservedIndex = 3
+	KIOMatchingCalloutFuncIndex    KIOAsyncReservedIndex = 1
+	KIOMatchingCalloutRefconIndex  KIOAsyncReservedIndex = 2
 )
 
-func (e KIOAsyncReservedIndexConstants) String() string {
+func (e KIOAsyncReservedIndex) String() string {
 	switch e {
 	case KIOAsyncCalloutCount:
 		return "KIOAsyncCalloutCount"
@@ -126,12 +129,12 @@ func (e KIOAsyncReservedIndexConstants) String() string {
 		return "KIOAsyncCalloutFuncIndex"
 	case KIOAsyncCalloutRefconIndex:
 		return "KIOAsyncCalloutRefconIndex"
-	case KIOAsyncReservedIndex:
-		return "KIOAsyncReservedIndex"
+	case KIOAsyncReservedIndexValue:
+		return "KIOAsyncReservedIndexValue"
 	case KIOInterestCalloutCount:
 		return "KIOInterestCalloutCount"
 	default:
-		return fmt.Sprintf("KIOAsyncReservedIndexConstants(%d)", e)
+		return fmt.Sprintf("KIOAsyncReservedIndex(%d)", e)
 	}
 }
 
@@ -165,33 +168,45 @@ func (e KIOConnectMethodVarOutput) String() string {
 	}
 }
 
-type KIODefaultCacheConstants uint32
+type KIODefaultCache uint32
 
 const (
-	KIOCopybackCache      KIODefaultCacheConstants = 3
-	KIOCopybackInnerCache KIODefaultCacheConstants = 5
-	KIODefaultCache       KIODefaultCacheConstants = 0
-	KIOInhibitCache       KIODefaultCacheConstants = 1
-	KIOWriteCombineCache  KIODefaultCacheConstants = 4
-	KIOWriteThruCache     KIODefaultCacheConstants = 2
+	KIOCopybackCache           KIODefaultCache = 3
+	KIOCopybackInnerCache      KIODefaultCache = 5
+	KIODefaultCacheValue       KIODefaultCache = 0
+	KIOInhibitCache            KIODefaultCache = 1
+	KIOPostedCombinedReordered KIODefaultCache = 9
+	KIOPostedReordered         KIODefaultCache = 8
+	KIOPostedWrite             KIODefaultCache = 6
+	KIORealTimeCache           KIODefaultCache = 7
+	KIOWriteCombineCache       KIODefaultCache = 4
+	KIOWriteThruCache          KIODefaultCache = 2
 )
 
-func (e KIODefaultCacheConstants) String() string {
+func (e KIODefaultCache) String() string {
 	switch e {
 	case KIOCopybackCache:
 		return "KIOCopybackCache"
 	case KIOCopybackInnerCache:
 		return "KIOCopybackInnerCache"
-	case KIODefaultCache:
-		return "KIODefaultCache"
+	case KIODefaultCacheValue:
+		return "KIODefaultCacheValue"
 	case KIOInhibitCache:
 		return "KIOInhibitCache"
+	case KIOPostedCombinedReordered:
+		return "KIOPostedCombinedReordered"
+	case KIOPostedReordered:
+		return "KIOPostedReordered"
+	case KIOPostedWrite:
+		return "KIOPostedWrite"
+	case KIORealTimeCache:
+		return "KIORealTimeCache"
 	case KIOWriteCombineCache:
 		return "KIOWriteCombineCache"
 	case KIOWriteThruCache:
 		return "KIOWriteThruCache"
 	default:
-		return fmt.Sprintf("KIODefaultCacheConstants(%d)", e)
+		return fmt.Sprintf("KIODefaultCache(%d)", e)
 	}
 }
 
@@ -213,22 +228,29 @@ func (e KIODefaultMemory) String() string {
 type KIOMap uint32
 
 const (
-	KIOMapAnywhere           KIOMap = 0x1
-	KIOMapCacheMask          KIOMap = 0xf00
-	KIOMapCacheShift         KIOMap = 8
-	KIOMapCopybackCache      KIOMap = 768
-	KIOMapCopybackInnerCache KIOMap = 1280
-	KIOMapDefaultCache       KIOMap = 0
-	KIOMapInhibitCache       KIOMap = 256
-	KIOMapOverwrite          KIOMap = 0x20000000
-	KIOMapPrefault           KIOMap = 0x10000000
-	KIOMapReadOnly           KIOMap = 0x1000
-	KIOMapReference          KIOMap = 0x2000000
-	KIOMapStatic             KIOMap = 0x1000000
-	KIOMapUnique             KIOMap = 0x4000000
-	KIOMapUserOptionsMask    KIOMap = 0xfff
-	KIOMapWriteCombineCache  KIOMap = 1024
-	KIOMapWriteThruCache     KIOMap = 512
+	KIOMapAnywhere                KIOMap = 0x1
+	KIOMapCacheMask               KIOMap = 0xf00
+	KIOMapCacheShift              KIOMap = 8
+	KIOMapCopybackCache           KIOMap = 768
+	KIOMapCopybackInnerCache      KIOMap = 1280
+	KIOMapDefaultCache            KIOMap = 0
+	KIOMapGuardedLarge            KIOMap = 2147483648
+	KIOMapGuardedMask             KIOMap = 3221225472
+	KIOMapGuardedSmall            KIOMap = 1073741824
+	KIOMapInhibitCache            KIOMap = 256
+	KIOMapOverwrite               KIOMap = 0x20000000
+	KIOMapPostedCombinedReordered KIOMap = 2304
+	KIOMapPostedReordered         KIOMap = 2048
+	KIOMapPostedWrite             KIOMap = 1536
+	KIOMapPrefault                KIOMap = 0x10000000
+	KIOMapReadOnly                KIOMap = 0x1000
+	KIOMapRealTimeCache           KIOMap = 1792
+	KIOMapReference               KIOMap = 0x2000000
+	KIOMapStatic                  KIOMap = 0x1000000
+	KIOMapUnique                  KIOMap = 0x4000000
+	KIOMapUserOptionsMask         KIOMap = 0xfff
+	KIOMapWriteCombineCache       KIOMap = 1024
+	KIOMapWriteThruCache          KIOMap = 512
 )
 
 func (e KIOMap) String() string {
@@ -245,14 +267,28 @@ func (e KIOMap) String() string {
 		return "KIOMapCopybackInnerCache"
 	case KIOMapDefaultCache:
 		return "KIOMapDefaultCache"
+	case KIOMapGuardedLarge:
+		return "KIOMapGuardedLarge"
+	case KIOMapGuardedMask:
+		return "KIOMapGuardedMask"
+	case KIOMapGuardedSmall:
+		return "KIOMapGuardedSmall"
 	case KIOMapInhibitCache:
 		return "KIOMapInhibitCache"
 	case KIOMapOverwrite:
 		return "KIOMapOverwrite"
+	case KIOMapPostedCombinedReordered:
+		return "KIOMapPostedCombinedReordered"
+	case KIOMapPostedReordered:
+		return "KIOMapPostedReordered"
+	case KIOMapPostedWrite:
+		return "KIOMapPostedWrite"
 	case KIOMapPrefault:
 		return "KIOMapPrefault"
 	case KIOMapReadOnly:
 		return "KIOMapReadOnly"
+	case KIOMapRealTimeCache:
+		return "KIOMapRealTimeCache"
 	case KIOMapReference:
 		return "KIOMapReference"
 	case KIOMapStatic:
@@ -303,35 +339,35 @@ func (e KIOServiceInteraction) String() string {
 	}
 }
 
-type KNanosecondScaleConstants uint32
+type KNanosecondScale uint32
 
 const (
 	// KMicrosecondScale: # Discussion
-	KMicrosecondScale KNanosecondScaleConstants = 1000
+	KMicrosecondScale KNanosecondScale = 1000
 	// KMillisecondScale: # Discussion
-	KMillisecondScale KNanosecondScaleConstants = 1000000
-	// KNanosecondScale: # Discussion
-	KNanosecondScale KNanosecondScaleConstants = 1
+	KMillisecondScale KNanosecondScale = 1000000
+	// KNanosecondScaleValue: # Discussion
+	KNanosecondScaleValue KNanosecondScale = 1
 	// KSecondScale: # Discussion
-	KSecondScale KNanosecondScaleConstants = 1000000000
+	KSecondScale KNanosecondScale = 1000000000
 	// KTickScale: # Discussion
-	KTickScale KNanosecondScaleConstants = 10000000
+	KTickScale KNanosecondScale = 10000000
 )
 
-func (e KNanosecondScaleConstants) String() string {
+func (e KNanosecondScale) String() string {
 	switch e {
 	case KMicrosecondScale:
 		return "KMicrosecondScale"
 	case KMillisecondScale:
 		return "KMillisecondScale"
-	case KNanosecondScale:
-		return "KNanosecondScale"
+	case KNanosecondScaleValue:
+		return "KNanosecondScaleValue"
 	case KSecondScale:
 		return "KSecondScale"
 	case KTickScale:
 		return "KTickScale"
 	default:
-		return fmt.Sprintf("KNanosecondScaleConstants(%d)", e)
+		return fmt.Sprintf("KNanosecondScale(%d)", e)
 	}
 }
 
@@ -371,23 +407,23 @@ func (e KOSAsyncRef64) String() string {
 	}
 }
 
-type KOSNotificationMessageIDConstants uint32
+type KOSNotificationMessageID uint32
 
 const (
-	KMaxAsyncArgs             KOSNotificationMessageIDConstants = 16
-	KOSAsyncCompleteMessageID KOSNotificationMessageIDConstants = 57
-	KOSNotificationMessageID  KOSNotificationMessageIDConstants = 53
+	KMaxAsyncArgs                 KOSNotificationMessageID = 16
+	KOSAsyncCompleteMessageID     KOSNotificationMessageID = 57
+	KOSNotificationMessageIDValue KOSNotificationMessageID = 53
 )
 
-func (e KOSNotificationMessageIDConstants) String() string {
+func (e KOSNotificationMessageID) String() string {
 	switch e {
 	case KMaxAsyncArgs:
 		return "KMaxAsyncArgs"
 	case KOSAsyncCompleteMessageID:
 		return "KOSAsyncCompleteMessageID"
-	case KOSNotificationMessageID:
-		return "KOSNotificationMessageID"
+	case KOSNotificationMessageIDValue:
+		return "KOSNotificationMessageIDValue"
 	default:
-		return fmt.Sprintf("KOSNotificationMessageIDConstants(%d)", e)
+		return fmt.Sprintf("KOSNotificationMessageID(%d)", e)
 	}
 }

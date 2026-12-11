@@ -166,12 +166,8 @@ func NewNSToolbarItemGroup() NSToolbarItemGroup {
 	return rv
 }
 
-// Deprecated: Use [NewNSToolbarItemGroup] instead.
-//
-//go:fix inline
-func NewToolbarItemGroup() NSToolbarItemGroup {
-	return NewNSToolbarItemGroup()
-}
+// Deprecated: use NewNSToolbarItemGroup instead.
+var NewToolbarItemGroup = NewNSToolbarItemGroup
 
 // Creates a toolbar item with the specified identifier.
 //
@@ -190,12 +186,8 @@ func NewNSToolbarItemGroupWithItemIdentifier(itemIdentifier NSToolbarItemIdentif
 	return NSToolbarItemGroupFromID(rv)
 }
 
-// Deprecated: Use [NewNSToolbarItemGroupWithItemIdentifier] instead.
-//
-//go:fix inline
-func NewToolbarItemGroupWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSToolbarItemGroup {
-	return NewNSToolbarItemGroupWithItemIdentifier(itemIdentifier)
-}
+// Deprecated: use NewNSToolbarItemGroupWithItemIdentifier instead.
+var NewToolbarItemGroupWithItemIdentifier = NewNSToolbarItemGroupWithItemIdentifier
 
 // Creates a grouped toolbar item with images.
 //
@@ -221,12 +213,8 @@ func NewNSToolbarItemGroupWithItemIdentifierImagesSelectionModeLabelsTargetActio
 	return NSToolbarItemGroupFromID(rv)
 }
 
-// Deprecated: Use [NewNSToolbarItemGroupWithItemIdentifierImagesSelectionModeLabelsTargetAction] instead.
-//
-//go:fix inline
-func NewToolbarItemGroupWithItemIdentifierImagesSelectionModeLabelsTargetAction(itemIdentifier NSToolbarItemIdentifier, images []NSImage, selectionMode NSToolbarItemGroupSelectionMode, labels []string, target objectivec.IObject, action objc.SEL) NSToolbarItemGroup {
-	return NewNSToolbarItemGroupWithItemIdentifierImagesSelectionModeLabelsTargetAction(itemIdentifier, images, selectionMode, labels, target, action)
-}
+// Deprecated: use NewNSToolbarItemGroupWithItemIdentifierImagesSelectionModeLabelsTargetAction instead.
+var NewToolbarItemGroupWithItemIdentifierImagesSelectionModeLabelsTargetAction = NewNSToolbarItemGroupWithItemIdentifierImagesSelectionModeLabelsTargetAction
 
 // Creates a grouped toolbar item with labels.
 //
@@ -253,12 +241,8 @@ func NewNSToolbarItemGroupWithItemIdentifierTitlesSelectionModeLabelsTargetActio
 	return NSToolbarItemGroupFromID(rv)
 }
 
-// Deprecated: Use [NewNSToolbarItemGroupWithItemIdentifierTitlesSelectionModeLabelsTargetAction] instead.
-//
-//go:fix inline
-func NewToolbarItemGroupWithItemIdentifierTitlesSelectionModeLabelsTargetAction(itemIdentifier NSToolbarItemIdentifier, titles []string, selectionMode NSToolbarItemGroupSelectionMode, labels []string, target objectivec.IObject, action objc.SEL) NSToolbarItemGroup {
-	return NewNSToolbarItemGroupWithItemIdentifierTitlesSelectionModeLabelsTargetAction(itemIdentifier, titles, selectionMode, labels, target, action)
-}
+// Deprecated: use NewNSToolbarItemGroupWithItemIdentifierTitlesSelectionModeLabelsTargetAction instead.
+var NewToolbarItemGroupWithItemIdentifierTitlesSelectionModeLabelsTargetAction = NewNSToolbarItemGroupWithItemIdentifierTitlesSelectionModeLabelsTargetAction
 
 // Indicates whether a specified index is currently selected.
 //

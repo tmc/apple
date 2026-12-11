@@ -139,12 +139,8 @@ func NewNSPDFPanel() NSPDFPanel {
 	return rv
 }
 
-// Deprecated: Use [NewNSPDFPanel] instead.
-//
-//go:fix inline
-func NewPDFPanel() NSPDFPanel {
-	return NewNSPDFPanel()
-}
+// Deprecated: use NewNSPDFPanel instead.
+var NewPDFPanel = NewNSPDFPanel
 
 // Presents a document-modal PDF panel.
 //
@@ -164,7 +160,8 @@ func NewPDFPanel() NSPDFPanel {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPDFPanel/beginSheet(with:modalFor:completionHandler:)
 func (p NSPDFPanel) BeginSheetWithPDFInfoModalForWindowCompletionHandler(pdfInfo INSPDFInfo, docWindow INSWindow, completionHandler IntHandler) {
-	_block2, _ := NewIntBlock(completionHandler)
+	_block2, _cleanup2 := NewIntBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](p.ID, objc.Sel("beginSheetWithPDFInfo:modalForWindow:completionHandler:"), pdfInfo, docWindow, _block2)
 }
 

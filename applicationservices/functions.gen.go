@@ -10,6 +10,7 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/coreservices"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 )
@@ -104,6 +105,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the ApplicationServices C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the ApplicationServices C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the ApplicationServices symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -130,22 +145,32 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _aXAPIEnabled func() bool
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+var _aXAPIEnabledSymbol uintptr
 var _aXAPIEnabledErr error
 
 // TryAXAPIEnabled is like [AXAPIEnabled] but returns an error
 // instead of panicking if AXAPIEnabled is unavailable at run time.
 func TryAXAPIEnabled() (bool, error) {
-	if _aXAPIEnabled == nil {
+	if _aXAPIEnabledSymbol == 0 {
 		return false, symbolCallError("AXAPIEnabled", "10.0", _aXAPIEnabledErr)
 	}
-	return _aXAPIEnabled(), nil
+	_r1 := appleffi.Call0(_aXAPIEnabledSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // AXAPIEnabled returns whether the accessibility API is enabled.
 //
 // It panics if AXAPIEnabled is unavailable at run time;
 // use [TryAXAPIEnabled] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -158,22 +183,25 @@ func AXAPIEnabled() bool {
 	return result
 }
 
-var _aXIsProcessTrusted func() bool
+var _aXIsProcessTrustedSymbol uintptr
 var _aXIsProcessTrustedErr error
 
 // TryAXIsProcessTrusted is like [AXIsProcessTrusted] but returns an error
 // instead of panicking if AXIsProcessTrusted is unavailable at run time.
 func TryAXIsProcessTrusted() (bool, error) {
-	if _aXIsProcessTrusted == nil {
+	if _aXIsProcessTrustedSymbol == 0 {
 		return false, symbolCallError("AXIsProcessTrusted", "10.4", _aXIsProcessTrustedErr)
 	}
-	return _aXIsProcessTrusted(), nil
+	_r1 := appleffi.Call0(_aXIsProcessTrustedSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // AXIsProcessTrusted returns whether the current process is a trusted accessibility client.
 //
 // It panics if AXIsProcessTrusted is unavailable at run time;
 // use [TryAXIsProcessTrusted] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460720-axisprocesstrusted
 func AXIsProcessTrusted() bool {
@@ -184,22 +212,25 @@ func AXIsProcessTrusted() bool {
 	return result
 }
 
-var _aXIsProcessTrustedWithOptions func(options corefoundation.CFDictionaryRef) bool
+var _aXIsProcessTrustedWithOptionsSymbol uintptr
 var _aXIsProcessTrustedWithOptionsErr error
 
 // TryAXIsProcessTrustedWithOptions is like [AXIsProcessTrustedWithOptions] but returns an error
 // instead of panicking if AXIsProcessTrustedWithOptions is unavailable at run time.
 func TryAXIsProcessTrustedWithOptions(options corefoundation.CFDictionaryRef) (bool, error) {
-	if _aXIsProcessTrustedWithOptions == nil {
+	if _aXIsProcessTrustedWithOptionsSymbol == 0 {
 		return false, symbolCallError("AXIsProcessTrustedWithOptions", "10.9", _aXIsProcessTrustedWithOptionsErr)
 	}
-	return _aXIsProcessTrustedWithOptions(options), nil
+	_r1 := appleffi.Call1(_aXIsProcessTrustedWithOptionsSymbol, uintptr(options))
+	return byte(_r1) != 0, nil
 }
 
 // AXIsProcessTrustedWithOptions returns whether the current process is a trusted accessibility client.
 //
 // It panics if AXIsProcessTrustedWithOptions is unavailable at run time;
 // use [TryAXIsProcessTrustedWithOptions] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459186-axisprocesstrustedwithoptions
 func AXIsProcessTrustedWithOptions(options corefoundation.CFDictionaryRef) bool {
@@ -210,22 +241,25 @@ func AXIsProcessTrustedWithOptions(options corefoundation.CFDictionaryRef) bool 
 	return result
 }
 
-var _aXMakeProcessTrusted func(executablePath corefoundation.CFStringRef) AXError
+var _aXMakeProcessTrustedSymbol uintptr
 var _aXMakeProcessTrustedErr error
 
 // TryAXMakeProcessTrusted is like [AXMakeProcessTrusted] but returns an error
 // instead of panicking if AXMakeProcessTrusted is unavailable at run time.
 func TryAXMakeProcessTrusted(executablePath corefoundation.CFStringRef) (AXError, error) {
-	if _aXMakeProcessTrusted == nil {
+	if _aXMakeProcessTrustedSymbol == 0 {
 		return *new(AXError), symbolCallError("AXMakeProcessTrusted", "10.4", _aXMakeProcessTrustedErr)
 	}
-	return _aXMakeProcessTrusted(executablePath), nil
+	_r1 := appleffi.Call1(_aXMakeProcessTrustedSymbol, uintptr(executablePath))
+	return AXError(_r1), nil
 }
 
 // AXMakeProcessTrusted attempts to make the process represented by the specified path a trusted accessibility client.
 //
 // It panics if AXMakeProcessTrusted is unavailable at run time;
 // use [TryAXMakeProcessTrusted] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -254,6 +288,8 @@ func TryAXObserverAddNotification(observer AXObserverRef, element AXUIElementRef
 //
 // It panics if AXObserverAddNotification is unavailable at run time;
 // use [TryAXObserverAddNotification] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462089-axobserveraddnotification
 func AXObserverAddNotification(observer AXObserverRef, element AXUIElementRef, notification corefoundation.CFStringRef, refcon uintptr) AXError {
@@ -286,6 +322,8 @@ func TryAXObserverCreate(application int32, callback AXObserverCallback, outObse
 // It panics if AXObserverCreate is unavailable at run time;
 // use [TryAXObserverCreate] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460133-axobservercreate
 func AXObserverCreate(application int32, callback AXObserverCallback, outObserver *AXObserverRef) AXError {
 	result, callErr := TryAXObserverCreate(application, callback, outObserver)
@@ -317,6 +355,8 @@ func TryAXObserverCreateWithInfoCallback(application int32, callback AXObserverC
 // It panics if AXObserverCreateWithInfoCallback is unavailable at run time;
 // use [TryAXObserverCreateWithInfoCallback] to get an error instead.
 //
+// Introduced in macOS 10.9.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460610-axobservercreatewithinfocallback
 func AXObserverCreateWithInfoCallback(application int32, callback AXObserverCallbackWithInfo, outObserver *AXObserverRef) AXError {
 	result, callErr := TryAXObserverCreateWithInfoCallback(application, callback, outObserver)
@@ -343,6 +383,8 @@ func TryAXObserverGetRunLoopSource(observer AXObserverRef) (corefoundation.CFRun
 // It panics if AXObserverGetRunLoopSource is unavailable at run time;
 // use [TryAXObserverGetRunLoopSource] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459139-axobservergetrunloopsource
 func AXObserverGetRunLoopSource(observer AXObserverRef) corefoundation.CFRunLoopSourceRef {
 	result, callErr := TryAXObserverGetRunLoopSource(observer)
@@ -352,22 +394,25 @@ func AXObserverGetRunLoopSource(observer AXObserverRef) corefoundation.CFRunLoop
 	return result
 }
 
-var _aXObserverGetTypeID func() uint
+var _aXObserverGetTypeIDSymbol uintptr
 var _aXObserverGetTypeIDErr error
 
 // TryAXObserverGetTypeID is like [AXObserverGetTypeID] but returns an error
 // instead of panicking if AXObserverGetTypeID is unavailable at run time.
 func TryAXObserverGetTypeID() (uint, error) {
-	if _aXObserverGetTypeID == nil {
+	if _aXObserverGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("AXObserverGetTypeID", "10.2", _aXObserverGetTypeIDErr)
 	}
-	return _aXObserverGetTypeID(), nil
+	_r1 := appleffi.Call0(_aXObserverGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // AXObserverGetTypeID returns the unique type identifier for the AXObserverRef type.
 //
 // It panics if AXObserverGetTypeID is unavailable at run time;
 // use [TryAXObserverGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461244-axobservergettypeid
 func AXObserverGetTypeID() uint {
@@ -395,6 +440,8 @@ func TryAXObserverRemoveNotification(observer AXObserverRef, element AXUIElement
 // It panics if AXObserverRemoveNotification is unavailable at run time;
 // use [TryAXObserverRemoveNotification] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462066-axobserverremovenotification
 func AXObserverRemoveNotification(observer AXObserverRef, element AXUIElementRef, notification corefoundation.CFStringRef) AXError {
 	result, callErr := TryAXObserverRemoveNotification(observer, element, notification)
@@ -420,6 +467,8 @@ func TryAXTextMarkerCreate(allocator corefoundation.CFAllocatorRef, bytes []byte
 //
 // It panics if AXTextMarkerCreate is unavailable at run time;
 // use [TryAXTextMarkerCreate] to get an error instead.
+//
+// Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/3882823-axtextmarkercreate
 func AXTextMarkerCreate(allocator corefoundation.CFAllocatorRef, bytes []byte, length int) AXTextMarkerRef {
@@ -447,6 +496,8 @@ func TryAXTextMarkerGetBytePtr(theTextMarker AXTextMarkerRef) (uint8, error) {
 // It panics if AXTextMarkerGetBytePtr is unavailable at run time;
 // use [TryAXTextMarkerGetBytePtr] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/3882824-axtextmarkergetbyteptr
 func AXTextMarkerGetBytePtr(theTextMarker AXTextMarkerRef) uint8 {
 	result, callErr := TryAXTextMarkerGetBytePtr(theTextMarker)
@@ -473,6 +524,8 @@ func TryAXTextMarkerGetLength(marker AXTextMarkerRef) (int, error) {
 // It panics if AXTextMarkerGetLength is unavailable at run time;
 // use [TryAXTextMarkerGetLength] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/3882825-axtextmarkergetlength
 func AXTextMarkerGetLength(marker AXTextMarkerRef) int {
 	result, callErr := TryAXTextMarkerGetLength(marker)
@@ -482,22 +535,25 @@ func AXTextMarkerGetLength(marker AXTextMarkerRef) int {
 	return result
 }
 
-var _aXTextMarkerGetTypeID func() uint
+var _aXTextMarkerGetTypeIDSymbol uintptr
 var _aXTextMarkerGetTypeIDErr error
 
 // TryAXTextMarkerGetTypeID is like [AXTextMarkerGetTypeID] but returns an error
 // instead of panicking if AXTextMarkerGetTypeID is unavailable at run time.
 func TryAXTextMarkerGetTypeID() (uint, error) {
-	if _aXTextMarkerGetTypeID == nil {
+	if _aXTextMarkerGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("AXTextMarkerGetTypeID", "12.0", _aXTextMarkerGetTypeIDErr)
 	}
-	return _aXTextMarkerGetTypeID(), nil
+	_r1 := appleffi.Call0(_aXTextMarkerGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // AXTextMarkerGetTypeID.
 //
 // It panics if AXTextMarkerGetTypeID is unavailable at run time;
 // use [TryAXTextMarkerGetTypeID] to get an error instead.
+//
+// Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/3882826-axtextmarkergettypeid
 func AXTextMarkerGetTypeID() uint {
@@ -525,6 +581,8 @@ func TryAXTextMarkerRangeCopyEndMarker(textMarkerRange AXTextMarkerRangeRef) (AX
 // It panics if AXTextMarkerRangeCopyEndMarker is unavailable at run time;
 // use [TryAXTextMarkerRangeCopyEndMarker] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/3882827-axtextmarkerrangecopyendmarker
 func AXTextMarkerRangeCopyEndMarker(textMarkerRange AXTextMarkerRangeRef) AXTextMarkerRef {
 	result, callErr := TryAXTextMarkerRangeCopyEndMarker(textMarkerRange)
@@ -550,6 +608,8 @@ func TryAXTextMarkerRangeCopyStartMarker(textMarkerRange AXTextMarkerRangeRef) (
 //
 // It panics if AXTextMarkerRangeCopyStartMarker is unavailable at run time;
 // use [TryAXTextMarkerRangeCopyStartMarker] to get an error instead.
+//
+// Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/3882828-axtextmarkerrangecopystartmarker
 func AXTextMarkerRangeCopyStartMarker(textMarkerRange AXTextMarkerRangeRef) AXTextMarkerRef {
@@ -577,6 +637,8 @@ func TryAXTextMarkerRangeCreate(allocator corefoundation.CFAllocatorRef, startMa
 // It panics if AXTextMarkerRangeCreate is unavailable at run time;
 // use [TryAXTextMarkerRangeCreate] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/3882829-axtextmarkerrangecreate
 func AXTextMarkerRangeCreate(allocator corefoundation.CFAllocatorRef, startMarker AXTextMarkerRef, endMarker AXTextMarkerRef) AXTextMarkerRangeRef {
 	result, callErr := TryAXTextMarkerRangeCreate(allocator, startMarker, endMarker)
@@ -603,6 +665,8 @@ func TryAXTextMarkerRangeCreateWithBytes(allocator corefoundation.CFAllocatorRef
 // It panics if AXTextMarkerRangeCreateWithBytes is unavailable at run time;
 // use [TryAXTextMarkerRangeCreateWithBytes] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/3882830-axtextmarkerrangecreatewithbytes
 func AXTextMarkerRangeCreateWithBytes(allocator corefoundation.CFAllocatorRef, startMarkerBytes []byte, startMarkerLength int, endMarkerBytes []byte, endMarkerLength int) AXTextMarkerRangeRef {
 	result, callErr := TryAXTextMarkerRangeCreateWithBytes(allocator, startMarkerBytes, startMarkerLength, endMarkerBytes, endMarkerLength)
@@ -612,22 +676,25 @@ func AXTextMarkerRangeCreateWithBytes(allocator corefoundation.CFAllocatorRef, s
 	return result
 }
 
-var _aXTextMarkerRangeGetTypeID func() uint
+var _aXTextMarkerRangeGetTypeIDSymbol uintptr
 var _aXTextMarkerRangeGetTypeIDErr error
 
 // TryAXTextMarkerRangeGetTypeID is like [AXTextMarkerRangeGetTypeID] but returns an error
 // instead of panicking if AXTextMarkerRangeGetTypeID is unavailable at run time.
 func TryAXTextMarkerRangeGetTypeID() (uint, error) {
-	if _aXTextMarkerRangeGetTypeID == nil {
+	if _aXTextMarkerRangeGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("AXTextMarkerRangeGetTypeID", "12.0", _aXTextMarkerRangeGetTypeIDErr)
 	}
-	return _aXTextMarkerRangeGetTypeID(), nil
+	_r1 := appleffi.Call0(_aXTextMarkerRangeGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // AXTextMarkerRangeGetTypeID.
 //
 // It panics if AXTextMarkerRangeGetTypeID is unavailable at run time;
 // use [TryAXTextMarkerRangeGetTypeID] to get an error instead.
+//
+// Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/3882831-axtextmarkerrangegettypeid
 func AXTextMarkerRangeGetTypeID() uint {
@@ -655,6 +722,8 @@ func TryAXUIElementCopyActionDescription(element AXUIElementRef, action corefoun
 // It panics if AXUIElementCopyActionDescription is unavailable at run time;
 // use [TryAXUIElementCopyActionDescription] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462075-axuielementcopyactiondescription
 func AXUIElementCopyActionDescription(element AXUIElementRef, action corefoundation.CFStringRef, description *corefoundation.CFStringRef) AXError {
 	result, callErr := TryAXUIElementCopyActionDescription(element, action, description)
@@ -680,6 +749,8 @@ func TryAXUIElementCopyActionNames(element AXUIElementRef, names *corefoundation
 //
 // It panics if AXUIElementCopyActionNames is unavailable at run time;
 // use [TryAXUIElementCopyActionNames] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462053-axuielementcopyactionnames
 func AXUIElementCopyActionNames(element AXUIElementRef, names *corefoundation.CFArrayRef) AXError {
@@ -707,6 +778,8 @@ func TryAXUIElementCopyAttributeNames(element AXUIElementRef, names *corefoundat
 // It panics if AXUIElementCopyAttributeNames is unavailable at run time;
 // use [TryAXUIElementCopyAttributeNames] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459475-axuielementcopyattributenames
 func AXUIElementCopyAttributeNames(element AXUIElementRef, names *corefoundation.CFArrayRef) AXError {
 	result, callErr := TryAXUIElementCopyAttributeNames(element, names)
@@ -732,6 +805,8 @@ func TryAXUIElementCopyAttributeValue(element AXUIElementRef, attribute corefoun
 //
 // It panics if AXUIElementCopyAttributeValue is unavailable at run time;
 // use [TryAXUIElementCopyAttributeValue] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462085-axuielementcopyattributevalue
 func AXUIElementCopyAttributeValue(element AXUIElementRef, attribute corefoundation.CFStringRef, value *corefoundation.CFTypeRef) AXError {
@@ -759,6 +834,8 @@ func TryAXUIElementCopyAttributeValues(element AXUIElementRef, attribute corefou
 // It panics if AXUIElementCopyAttributeValues is unavailable at run time;
 // use [TryAXUIElementCopyAttributeValues] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462060-axuielementcopyattributevalues
 func AXUIElementCopyAttributeValues(element AXUIElementRef, attribute corefoundation.CFStringRef, index int, maxValues int, values *corefoundation.CFArrayRef) AXError {
 	result, callErr := TryAXUIElementCopyAttributeValues(element, attribute, index, maxValues, values)
@@ -784,6 +861,8 @@ func TryAXUIElementCopyElementAtPosition(application AXUIElementRef, x unsafe.Po
 //
 // It panics if AXUIElementCopyElementAtPosition is unavailable at run time;
 // use [TryAXUIElementCopyElementAtPosition] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462077-axuielementcopyelementatposition
 func AXUIElementCopyElementAtPosition(application AXUIElementRef, x unsafe.Pointer, y unsafe.Pointer, element *AXUIElementRef) AXError {
@@ -811,6 +890,8 @@ func TryAXUIElementCopyMultipleAttributeValues(element AXUIElementRef, attribute
 // It panics if AXUIElementCopyMultipleAttributeValues is unavailable at run time;
 // use [TryAXUIElementCopyMultipleAttributeValues] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462051-axuielementcopymultipleattribute
 func AXUIElementCopyMultipleAttributeValues(element AXUIElementRef, attributes corefoundation.CFArrayRef, options AXCopyMultipleAttributeOptions, values *corefoundation.CFArrayRef) AXError {
 	result, callErr := TryAXUIElementCopyMultipleAttributeValues(element, attributes, options, values)
@@ -836,6 +917,8 @@ func TryAXUIElementCopyParameterizedAttributeNames(element AXUIElementRef, names
 //
 // It panics if AXUIElementCopyParameterizedAttributeNames is unavailable at run time;
 // use [TryAXUIElementCopyParameterizedAttributeNames] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1458783-axuielementcopyparameterizedattr
 func AXUIElementCopyParameterizedAttributeNames(element AXUIElementRef, names *corefoundation.CFArrayRef) AXError {
@@ -863,6 +946,8 @@ func TryAXUIElementCopyParameterizedAttributeValue(element AXUIElementRef, param
 // It panics if AXUIElementCopyParameterizedAttributeValue is unavailable at run time;
 // use [TryAXUIElementCopyParameterizedAttributeValue] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461203-axuielementcopyparameterizedattr
 func AXUIElementCopyParameterizedAttributeValue(element AXUIElementRef, parameterizedAttribute corefoundation.CFStringRef, parameter corefoundation.CFTypeRef, result *corefoundation.CFTypeRef) AXError {
 	result0, callErr := TryAXUIElementCopyParameterizedAttributeValue(element, parameterizedAttribute, parameter, result)
@@ -888,6 +973,8 @@ func TryAXUIElementCreateApplication(pid int32) (AXUIElementRef, error) {
 //
 // It panics if AXUIElementCreateApplication is unavailable at run time;
 // use [TryAXUIElementCreateApplication] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459374-axuielementcreateapplication
 func AXUIElementCreateApplication(pid int32) AXUIElementRef {
@@ -915,6 +1002,8 @@ func TryAXUIElementCreateSystemWide() (AXUIElementRef, error) {
 // It panics if AXUIElementCreateSystemWide is unavailable at run time;
 // use [TryAXUIElementCreateSystemWide] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462095-axuielementcreatesystemwide
 func AXUIElementCreateSystemWide() AXUIElementRef {
 	result, callErr := TryAXUIElementCreateSystemWide()
@@ -940,6 +1029,8 @@ func TryAXUIElementGetAttributeValueCount(element AXUIElementRef, attribute core
 //
 // It panics if AXUIElementGetAttributeValueCount is unavailable at run time;
 // use [TryAXUIElementGetAttributeValueCount] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459066-axuielementgetattributevaluecoun
 func AXUIElementGetAttributeValueCount(element AXUIElementRef, attribute corefoundation.CFStringRef, count *int) AXError {
@@ -967,6 +1058,8 @@ func TryAXUIElementGetPid(element AXUIElementRef, pid *int32) (AXError, error) {
 // It panics if AXUIElementGetPid is unavailable at run time;
 // use [TryAXUIElementGetPid] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460337-axuielementgetpid
 func AXUIElementGetPid(element AXUIElementRef, pid *int32) AXError {
 	result, callErr := TryAXUIElementGetPid(element, pid)
@@ -976,22 +1069,25 @@ func AXUIElementGetPid(element AXUIElementRef, pid *int32) AXError {
 	return result
 }
 
-var _aXUIElementGetTypeID func() uint
+var _aXUIElementGetTypeIDSymbol uintptr
 var _aXUIElementGetTypeIDErr error
 
 // TryAXUIElementGetTypeID is like [AXUIElementGetTypeID] but returns an error
 // instead of panicking if AXUIElementGetTypeID is unavailable at run time.
 func TryAXUIElementGetTypeID() (uint, error) {
-	if _aXUIElementGetTypeID == nil {
+	if _aXUIElementGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("AXUIElementGetTypeID", "10.2", _aXUIElementGetTypeIDErr)
 	}
-	return _aXUIElementGetTypeID(), nil
+	_r1 := appleffi.Call0(_aXUIElementGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // AXUIElementGetTypeID returns the unique type identifier for the AXUIElementRef type.
 //
 // It panics if AXUIElementGetTypeID is unavailable at run time;
 // use [TryAXUIElementGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460085-axuielementgettypeid
 func AXUIElementGetTypeID() uint {
@@ -1019,6 +1115,8 @@ func TryAXUIElementIsAttributeSettable(element AXUIElementRef, attribute corefou
 // It panics if AXUIElementIsAttributeSettable is unavailable at run time;
 // use [TryAXUIElementIsAttributeSettable] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459972-axuielementisattributesettable
 func AXUIElementIsAttributeSettable(element AXUIElementRef, attribute corefoundation.CFStringRef, settable unsafe.Pointer) AXError {
 	result, callErr := TryAXUIElementIsAttributeSettable(element, attribute, settable)
@@ -1045,6 +1143,8 @@ func TryAXUIElementPerformAction(element AXUIElementRef, action corefoundation.C
 // It panics if AXUIElementPerformAction is unavailable at run time;
 // use [TryAXUIElementPerformAction] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462091-axuielementperformaction
 func AXUIElementPerformAction(element AXUIElementRef, action corefoundation.CFStringRef) AXError {
 	result, callErr := TryAXUIElementPerformAction(element, action)
@@ -1070,6 +1170,8 @@ func TryAXUIElementPostKeyboardEvent(application AXUIElementRef, keyChar uint16,
 //
 // It panics if AXUIElementPostKeyboardEvent is unavailable at run time;
 // use [TryAXUIElementPostKeyboardEvent] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1099,6 +1201,8 @@ func TryAXUIElementSetAttributeValue(element AXUIElementRef, attribute corefound
 // It panics if AXUIElementSetAttributeValue is unavailable at run time;
 // use [TryAXUIElementSetAttributeValue] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460434-axuielementsetattributevalue
 func AXUIElementSetAttributeValue(element AXUIElementRef, attribute corefoundation.CFStringRef, value corefoundation.CFTypeRef) AXError {
 	result, callErr := TryAXUIElementSetAttributeValue(element, attribute, value)
@@ -1124,6 +1228,8 @@ func TryAXUIElementSetMessagingTimeout(element AXUIElementRef, timeoutInSeconds 
 //
 // It panics if AXUIElementSetMessagingTimeout is unavailable at run time;
 // use [TryAXUIElementSetMessagingTimeout] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459345-axuielementsetmessagingtimeout
 func AXUIElementSetMessagingTimeout(element AXUIElementRef, timeoutInSeconds unsafe.Pointer) AXError {
@@ -1151,6 +1257,8 @@ func TryAXValueCreate(theType AXValueType, valuePtr unsafe.Pointer) (AXValueRef,
 // It panics if AXValueCreate is unavailable at run time;
 // use [TryAXValueCreate] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459351-axvaluecreate
 func AXValueCreate(theType AXValueType, valuePtr unsafe.Pointer) AXValueRef {
 	result, callErr := TryAXValueCreate(theType, valuePtr)
@@ -1177,6 +1285,8 @@ func TryAXValueGetType(value AXValueRef) (AXValueType, error) {
 // It panics if AXValueGetType is unavailable at run time;
 // use [TryAXValueGetType] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460911-axvaluegettype
 func AXValueGetType(value AXValueRef) AXValueType {
 	result, callErr := TryAXValueGetType(value)
@@ -1186,22 +1296,25 @@ func AXValueGetType(value AXValueRef) AXValueType {
 	return result
 }
 
-var _aXValueGetTypeID func() uint
+var _aXValueGetTypeIDSymbol uintptr
 var _aXValueGetTypeIDErr error
 
 // TryAXValueGetTypeID is like [AXValueGetTypeID] but returns an error
 // instead of panicking if AXValueGetTypeID is unavailable at run time.
 func TryAXValueGetTypeID() (uint, error) {
-	if _aXValueGetTypeID == nil {
+	if _aXValueGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("AXValueGetTypeID", "10.3", _aXValueGetTypeIDErr)
 	}
-	return _aXValueGetTypeID(), nil
+	_r1 := appleffi.Call0(_aXValueGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // AXValueGetTypeID.
 //
 // It panics if AXValueGetTypeID is unavailable at run time;
 // use [TryAXValueGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460780-axvaluegettypeid
 func AXValueGetTypeID() uint {
@@ -1229,6 +1342,8 @@ func TryAXValueGetValue(value AXValueRef, theType AXValueType, valuePtr unsafe.P
 // It panics if AXValueGetValue is unavailable at run time;
 // use [TryAXValueGetValue] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462933-axvaluegetvalue
 func AXValueGetValue(value AXValueRef, theType AXValueType, valuePtr unsafe.Pointer) bool {
 	result, callErr := TryAXValueGetValue(value, theType, valuePtr)
@@ -1238,22 +1353,25 @@ func AXValueGetValue(value AXValueRef, theType AXValueType, valuePtr unsafe.Poin
 	return result
 }
 
-var _continueSpeech func(chan_ *SpeechChannelRecord) int16
+var _continueSpeechSymbol uintptr
 var _continueSpeechErr error
 
 // TryContinueSpeech is like [ContinueSpeech] but returns an error
 // instead of panicking if ContinueSpeech is unavailable at run time.
 func TryContinueSpeech(chan_ *SpeechChannelRecord) (int16, error) {
-	if _continueSpeech == nil {
+	if _continueSpeechSymbol == 0 {
 		return 0, symbolCallError("ContinueSpeech", "10.0", _continueSpeechErr)
 	}
-	return _continueSpeech(chan_), nil
+	_r1 := appleffi.Call1(_continueSpeechSymbol, uintptr(unsafe.Pointer(chan_)))
+	return int16(_r1), nil
 }
 
 // ContinueSpeech resumes speech paused by the [PauseSpeechAt] function.
 //
 // It panics if ContinueSpeech is unavailable at run time;
 // use [TryContinueSpeech] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -1266,22 +1384,25 @@ func ContinueSpeech(chan_ *SpeechChannelRecord) int16 {
 	return result
 }
 
-var _copyPhonemesFromText func(chan_ *SpeechChannelRecord, text corefoundation.CFStringRef, phonemes *corefoundation.CFStringRef) int16
+var _copyPhonemesFromTextSymbol uintptr
 var _copyPhonemesFromTextErr error
 
 // TryCopyPhonemesFromText is like [CopyPhonemesFromText] but returns an error
 // instead of panicking if CopyPhonemesFromText is unavailable at run time.
 func TryCopyPhonemesFromText(chan_ *SpeechChannelRecord, text corefoundation.CFStringRef, phonemes *corefoundation.CFStringRef) (int16, error) {
-	if _copyPhonemesFromText == nil {
+	if _copyPhonemesFromTextSymbol == 0 {
 		return 0, symbolCallError("CopyPhonemesFromText", "10.5", _copyPhonemesFromTextErr)
 	}
-	return _copyPhonemesFromText(chan_, text, phonemes), nil
+	_r1 := appleffi.Call3(_copyPhonemesFromTextSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(text), uintptr(unsafe.Pointer(phonemes)))
+	return int16(_r1), nil
 }
 
 // CopyPhonemesFromText converts the specified text string into its equivalent phonemic representation.
 //
 // It panics if CopyPhonemesFromText is unavailable at run time;
 // use [TryCopyPhonemesFromText] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -1294,22 +1415,25 @@ func CopyPhonemesFromText(chan_ *SpeechChannelRecord, text corefoundation.CFStri
 	return result
 }
 
-var _copyProcessName func(psn *ProcessSerialNumber, name *corefoundation.CFStringRef) int32
+var _copyProcessNameSymbol uintptr
 var _copyProcessNameErr error
 
 // TryCopyProcessName is like [CopyProcessName] but returns an error
 // instead of panicking if CopyProcessName is unavailable at run time.
 func TryCopyProcessName(psn *ProcessSerialNumber, name *corefoundation.CFStringRef) (int32, error) {
-	if _copyProcessName == nil {
+	if _copyProcessNameSymbol == 0 {
 		return 0, symbolCallError("CopyProcessName", "10.0", _copyProcessNameErr)
 	}
-	return _copyProcessName(psn, name), nil
+	_r1 := appleffi.Call2(_copyProcessNameSymbol, uintptr(unsafe.Pointer(psn)), uintptr(unsafe.Pointer(name)))
+	return int32(_r1), nil
 }
 
 // CopyProcessName.
 //
 // It panics if CopyProcessName is unavailable at run time;
 // use [TryCopyProcessName] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1322,22 +1446,25 @@ func CopyProcessName(psn *ProcessSerialNumber, name *corefoundation.CFStringRef)
 	return result
 }
 
-var _copySpeechProperty func(chan_ *SpeechChannelRecord, property corefoundation.CFStringRef, object *corefoundation.CFTypeRef) int16
+var _copySpeechPropertySymbol uintptr
 var _copySpeechPropertyErr error
 
 // TryCopySpeechProperty is like [CopySpeechProperty] but returns an error
 // instead of panicking if CopySpeechProperty is unavailable at run time.
 func TryCopySpeechProperty(chan_ *SpeechChannelRecord, property corefoundation.CFStringRef, object *corefoundation.CFTypeRef) (int16, error) {
-	if _copySpeechProperty == nil {
+	if _copySpeechPropertySymbol == 0 {
 		return 0, symbolCallError("CopySpeechProperty", "10.5", _copySpeechPropertyErr)
 	}
-	return _copySpeechProperty(chan_, property, object), nil
+	_r1 := appleffi.Call3(_copySpeechPropertySymbol, uintptr(unsafe.Pointer(chan_)), uintptr(property), uintptr(unsafe.Pointer(object)))
+	return int16(_r1), nil
 }
 
 // CopySpeechProperty gets the value associated with the specified property of a speech channel.
 //
 // It panics if CopySpeechProperty is unavailable at run time;
 // use [TryCopySpeechProperty] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -1350,22 +1477,25 @@ func CopySpeechProperty(chan_ *SpeechChannelRecord, property corefoundation.CFSt
 	return result
 }
 
-var _countVoices func(numVoices int16) int16
+var _countVoicesSymbol uintptr
 var _countVoicesErr error
 
 // TryCountVoices is like [CountVoices] but returns an error
 // instead of panicking if CountVoices is unavailable at run time.
 func TryCountVoices(numVoices int16) (int16, error) {
-	if _countVoices == nil {
+	if _countVoicesSymbol == 0 {
 		return 0, symbolCallError("CountVoices", "10.0", _countVoicesErr)
 	}
-	return _countVoices(numVoices), nil
+	_r1 := appleffi.Call1(_countVoicesSymbol, uintptr(numVoices))
+	return int16(_r1), nil
 }
 
 // CountVoices determines how many voices are available.
 //
 // It panics if CountVoices is unavailable at run time;
 // use [TryCountVoices] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -1396,6 +1526,8 @@ func TryDisposeIconActionUPP(userUPP IconActionUPP) error {
 // It panics if DisposeIconActionUPP is unavailable at run time;
 // use [TryDisposeIconActionUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461028-disposeiconactionupp
 func DisposeIconActionUPP(userUPP IconActionUPP) {
 	if callErr := TryDisposeIconActionUPP(userUPP); callErr != nil {
@@ -1421,6 +1553,8 @@ func TryDisposeIconGetterUPP(userUPP IconGetterUPP) error {
 // It panics if DisposeIconGetterUPP is unavailable at run time;
 // use [TryDisposeIconGetterUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461061-disposeicongetterupp
 func DisposeIconGetterUPP(userUPP IconGetterUPP) {
 	if callErr := TryDisposeIconGetterUPP(userUPP); callErr != nil {
@@ -1428,22 +1562,25 @@ func DisposeIconGetterUPP(userUPP IconGetterUPP) {
 	}
 }
 
-var _disposeSpeechChannel func(chan_ *SpeechChannelRecord) int16
+var _disposeSpeechChannelSymbol uintptr
 var _disposeSpeechChannelErr error
 
 // TryDisposeSpeechChannel is like [DisposeSpeechChannel] but returns an error
 // instead of panicking if DisposeSpeechChannel is unavailable at run time.
 func TryDisposeSpeechChannel(chan_ *SpeechChannelRecord) (int16, error) {
-	if _disposeSpeechChannel == nil {
+	if _disposeSpeechChannelSymbol == 0 {
 		return 0, symbolCallError("DisposeSpeechChannel", "10.0", _disposeSpeechChannelErr)
 	}
-	return _disposeSpeechChannel(chan_), nil
+	_r1 := appleffi.Call1(_disposeSpeechChannelSymbol, uintptr(unsafe.Pointer(chan_)))
+	return int16(_r1), nil
 }
 
 // DisposeSpeechChannel disposes of an existing speech channel.
 //
 // It panics if DisposeSpeechChannel is unavailable at run time;
 // use [TryDisposeSpeechChannel] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -1474,6 +1611,8 @@ func TryDisposeSpeechDoneUPP(userUPP SpeechDoneUPP) error {
 // It panics if DisposeSpeechDoneUPP is unavailable at run time;
 // use [TryDisposeSpeechDoneUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552237-disposespeechdoneupp
@@ -1500,6 +1639,8 @@ func TryDisposeSpeechErrorUPP(userUPP SpeechErrorUPP) error {
 //
 // It panics if DisposeSpeechErrorUPP is unavailable at run time;
 // use [TryDisposeSpeechErrorUPP] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -1528,6 +1669,8 @@ func TryDisposeSpeechPhonemeUPP(userUPP SpeechPhonemeUPP) error {
 // It panics if DisposeSpeechPhonemeUPP is unavailable at run time;
 // use [TryDisposeSpeechPhonemeUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552226-disposespeechphonemeupp
@@ -1554,6 +1697,8 @@ func TryDisposeSpeechSyncUPP(userUPP SpeechSyncUPP) error {
 //
 // It panics if DisposeSpeechSyncUPP is unavailable at run time;
 // use [TryDisposeSpeechSyncUPP] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -1582,6 +1727,8 @@ func TryDisposeSpeechTextDoneUPP(userUPP SpeechTextDoneUPP) error {
 // It panics if DisposeSpeechTextDoneUPP is unavailable at run time;
 // use [TryDisposeSpeechTextDoneUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552229-disposespeechtextdoneupp
@@ -1609,6 +1756,8 @@ func TryDisposeSpeechWordUPP(userUPP SpeechWordUPP) error {
 // It panics if DisposeSpeechWordUPP is unavailable at run time;
 // use [TryDisposeSpeechWordUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552222-disposespeechwordupp
@@ -1618,16 +1767,16 @@ func DisposeSpeechWordUPP(userUPP SpeechWordUPP) {
 	}
 }
 
-var _exitToShell func()
+var _exitToShellSymbol uintptr
 var _exitToShellErr error
 
 // TryExitToShell is like [ExitToShell] but returns an error
 // instead of panicking if ExitToShell is unavailable at run time.
 func TryExitToShell() error {
-	if _exitToShell == nil {
+	if _exitToShellSymbol == 0 {
 		return symbolCallError("ExitToShell", "10.0", _exitToShellErr)
 	}
-	_exitToShell()
+	appleffi.Call0(_exitToShellSymbol)
 	return nil
 }
 
@@ -1635,6 +1784,8 @@ func TryExitToShell() error {
 //
 // It panics if ExitToShell is unavailable at run time;
 // use [TryExitToShell] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1645,22 +1796,25 @@ func ExitToShell() {
 	}
 }
 
-var _getCurrentProcess func(pPSN *ProcessSerialNumber) int16
+var _getCurrentProcessSymbol uintptr
 var _getCurrentProcessErr error
 
 // TryGetCurrentProcess is like [GetCurrentProcess] but returns an error
 // instead of panicking if GetCurrentProcess is unavailable at run time.
 func TryGetCurrentProcess(pPSN *ProcessSerialNumber) (int16, error) {
-	if _getCurrentProcess == nil {
+	if _getCurrentProcessSymbol == 0 {
 		return 0, symbolCallError("GetCurrentProcess", "10.0", _getCurrentProcessErr)
 	}
-	return _getCurrentProcess(pPSN), nil
+	_r1 := appleffi.Call1(_getCurrentProcessSymbol, uintptr(unsafe.Pointer(pPSN)))
+	return int16(_r1), nil
 }
 
 // GetCurrentProcess.
 //
 // It panics if GetCurrentProcess is unavailable at run time;
 // use [TryGetCurrentProcess] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1673,22 +1827,25 @@ func GetCurrentProcess(pPSN *ProcessSerialNumber) int16 {
 	return result
 }
 
-var _getFrontProcess func(pPSN *ProcessSerialNumber) int16
+var _getFrontProcessSymbol uintptr
 var _getFrontProcessErr error
 
 // TryGetFrontProcess is like [GetFrontProcess] but returns an error
 // instead of panicking if GetFrontProcess is unavailable at run time.
 func TryGetFrontProcess(pPSN *ProcessSerialNumber) (int16, error) {
-	if _getFrontProcess == nil {
+	if _getFrontProcessSymbol == 0 {
 		return 0, symbolCallError("GetFrontProcess", "10.0", _getFrontProcessErr)
 	}
-	return _getFrontProcess(pPSN), nil
+	_r1 := appleffi.Call1(_getFrontProcessSymbol, uintptr(unsafe.Pointer(pPSN)))
+	return int16(_r1), nil
 }
 
 // GetFrontProcess.
 //
 // It panics if GetFrontProcess is unavailable at run time;
 // use [TryGetFrontProcess] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1718,6 +1875,8 @@ func TryGetIconFamilyData(iconFamily unsafe.Pointer, iconType uint32, h kernel.H
 // It panics if GetIconFamilyData is unavailable at run time;
 // use [TryGetIconFamilyData] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462743-geticonfamilydata
 func GetIconFamilyData(iconFamily unsafe.Pointer, iconType uint32, h kernel.Handle) int16 {
 	result, callErr := TryGetIconFamilyData(iconFamily, iconType, h)
@@ -1727,22 +1886,25 @@ func GetIconFamilyData(iconFamily unsafe.Pointer, iconType uint32, h kernel.Hand
 	return result
 }
 
-var _getIconRefVariant func(inIconRef unsafe.Pointer, inVariant uint32, outTransform *IconTransformType) unsafe.Pointer
+var _getIconRefVariantSymbol uintptr
 var _getIconRefVariantErr error
 
 // TryGetIconRefVariant is like [GetIconRefVariant] but returns an error
 // instead of panicking if GetIconRefVariant is unavailable at run time.
 func TryGetIconRefVariant(inIconRef unsafe.Pointer, inVariant uint32, outTransform *IconTransformType) (unsafe.Pointer, error) {
-	if _getIconRefVariant == nil {
+	if _getIconRefVariantSymbol == 0 {
 		return nil, symbolCallError("GetIconRefVariant", "10.0", _getIconRefVariantErr)
 	}
-	return _getIconRefVariant(inIconRef, inVariant, outTransform), nil
+	_r1 := appleffi.Call3(_getIconRefVariantSymbol, uintptr(inIconRef), uintptr(inVariant), uintptr(unsafe.Pointer(outTransform)))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // GetIconRefVariant.
 //
 // It panics if GetIconRefVariant is unavailable at run time;
 // use [TryGetIconRefVariant] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463088-geticonrefvariant
 func GetIconRefVariant(inIconRef unsafe.Pointer, inVariant uint32, outTransform *IconTransformType) unsafe.Pointer {
@@ -1753,22 +1915,25 @@ func GetIconRefVariant(inIconRef unsafe.Pointer, inVariant uint32, outTransform 
 	return result
 }
 
-var _getIndVoice func(index int16, voice unsafe.Pointer) int16
+var _getIndVoiceSymbol uintptr
 var _getIndVoiceErr error
 
 // TryGetIndVoice is like [GetIndVoice] but returns an error
 // instead of panicking if GetIndVoice is unavailable at run time.
 func TryGetIndVoice(index int16, voice unsafe.Pointer) (int16, error) {
-	if _getIndVoice == nil {
+	if _getIndVoiceSymbol == 0 {
 		return 0, symbolCallError("GetIndVoice", "10.0", _getIndVoiceErr)
 	}
-	return _getIndVoice(index, voice), nil
+	_r1 := appleffi.Call2(_getIndVoiceSymbol, uintptr(index), uintptr(voice))
+	return int16(_r1), nil
 }
 
 // GetIndVoice gets a voice specification structure for a voice bypassing an index to the [GetIndVoice] function.
 //
 // It panics if GetIndVoice is unavailable at run time;
 // use [TryGetIndVoice] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -1781,22 +1946,25 @@ func GetIndVoice(index int16, voice unsafe.Pointer) int16 {
 	return result
 }
 
-var _getNextProcess func(pPSN *ProcessSerialNumber) int16
+var _getNextProcessSymbol uintptr
 var _getNextProcessErr error
 
 // TryGetNextProcess is like [GetNextProcess] but returns an error
 // instead of panicking if GetNextProcess is unavailable at run time.
 func TryGetNextProcess(pPSN *ProcessSerialNumber) (int16, error) {
-	if _getNextProcess == nil {
+	if _getNextProcessSymbol == 0 {
 		return 0, symbolCallError("GetNextProcess", "10.0", _getNextProcessErr)
 	}
-	return _getNextProcess(pPSN), nil
+	_r1 := appleffi.Call1(_getNextProcessSymbol, uintptr(unsafe.Pointer(pPSN)))
+	return int16(_r1), nil
 }
 
 // GetNextProcess.
 //
 // It panics if GetNextProcess is unavailable at run time;
 // use [TryGetNextProcess] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1809,22 +1977,25 @@ func GetNextProcess(pPSN *ProcessSerialNumber) int16 {
 	return result
 }
 
-var _getProcessBundleLocation func(psn *ProcessSerialNumber, location *coreservices.FSRef) int32
+var _getProcessBundleLocationSymbol uintptr
 var _getProcessBundleLocationErr error
 
 // TryGetProcessBundleLocation is like [GetProcessBundleLocation] but returns an error
 // instead of panicking if GetProcessBundleLocation is unavailable at run time.
 func TryGetProcessBundleLocation(psn *ProcessSerialNumber, location *coreservices.FSRef) (int32, error) {
-	if _getProcessBundleLocation == nil {
+	if _getProcessBundleLocationSymbol == 0 {
 		return 0, symbolCallError("GetProcessBundleLocation", "10.0", _getProcessBundleLocationErr)
 	}
-	return _getProcessBundleLocation(psn, location), nil
+	_r1 := appleffi.Call2(_getProcessBundleLocationSymbol, uintptr(unsafe.Pointer(psn)), uintptr(unsafe.Pointer(location)))
+	return int32(_r1), nil
 }
 
 // GetProcessBundleLocation.
 //
 // It panics if GetProcessBundleLocation is unavailable at run time;
 // use [TryGetProcessBundleLocation] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1837,22 +2008,25 @@ func GetProcessBundleLocation(psn *ProcessSerialNumber, location *coreservices.F
 	return result
 }
 
-var _getProcessForPID func(pid int32, psn *ProcessSerialNumber) int32
+var _getProcessForPIDSymbol uintptr
 var _getProcessForPIDErr error
 
 // TryGetProcessForPID is like [GetProcessForPID] but returns an error
 // instead of panicking if GetProcessForPID is unavailable at run time.
 func TryGetProcessForPID(pid int32, psn *ProcessSerialNumber) (int32, error) {
-	if _getProcessForPID == nil {
+	if _getProcessForPIDSymbol == 0 {
 		return 0, symbolCallError("GetProcessForPID", "10.0", _getProcessForPIDErr)
 	}
-	return _getProcessForPID(pid, psn), nil
+	_r1 := appleffi.Call2(_getProcessForPIDSymbol, uintptr(pid), uintptr(unsafe.Pointer(psn)))
+	return int32(_r1), nil
 }
 
 // GetProcessForPID.
 //
 // It panics if GetProcessForPID is unavailable at run time;
 // use [TryGetProcessForPID] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1865,22 +2039,25 @@ func GetProcessForPID(pid int32, psn *ProcessSerialNumber) int32 {
 	return result
 }
 
-var _getProcessInformation func(PSN *ProcessSerialNumber, info *ProcessInfoRec) int16
+var _getProcessInformationSymbol uintptr
 var _getProcessInformationErr error
 
 // TryGetProcessInformation is like [GetProcessInformation] but returns an error
 // instead of panicking if GetProcessInformation is unavailable at run time.
 func TryGetProcessInformation(PSN *ProcessSerialNumber, info *ProcessInfoRec) (int16, error) {
-	if _getProcessInformation == nil {
+	if _getProcessInformationSymbol == 0 {
 		return 0, symbolCallError("GetProcessInformation", "10.0", _getProcessInformationErr)
 	}
-	return _getProcessInformation(PSN, info), nil
+	_r1 := appleffi.Call2(_getProcessInformationSymbol, uintptr(unsafe.Pointer(PSN)), uintptr(unsafe.Pointer(info)))
+	return int16(_r1), nil
 }
 
 // GetProcessInformation.
 //
 // It panics if GetProcessInformation is unavailable at run time;
 // use [TryGetProcessInformation] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1893,22 +2070,25 @@ func GetProcessInformation(PSN *ProcessSerialNumber, info *ProcessInfoRec) int16
 	return result
 }
 
-var _getProcessPID func(psn *ProcessSerialNumber, pid *int32) int32
+var _getProcessPIDSymbol uintptr
 var _getProcessPIDErr error
 
 // TryGetProcessPID is like [GetProcessPID] but returns an error
 // instead of panicking if GetProcessPID is unavailable at run time.
 func TryGetProcessPID(psn *ProcessSerialNumber, pid *int32) (int32, error) {
-	if _getProcessPID == nil {
+	if _getProcessPIDSymbol == 0 {
 		return 0, symbolCallError("GetProcessPID", "10.0", _getProcessPIDErr)
 	}
-	return _getProcessPID(psn, pid), nil
+	_r1 := appleffi.Call2(_getProcessPIDSymbol, uintptr(unsafe.Pointer(psn)), uintptr(unsafe.Pointer(pid)))
+	return int32(_r1), nil
 }
 
 // GetProcessPID.
 //
 // It panics if GetProcessPID is unavailable at run time;
 // use [TryGetProcessPID] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -1921,22 +2101,25 @@ func GetProcessPID(psn *ProcessSerialNumber, pid *int32) int32 {
 	return result
 }
 
-var _getSpeechInfo func(chan_ *SpeechChannelRecord, selector uint32, speechInfo unsafe.Pointer) int16
+var _getSpeechInfoSymbol uintptr
 var _getSpeechInfoErr error
 
 // TryGetSpeechInfo is like [GetSpeechInfo] but returns an error
 // instead of panicking if GetSpeechInfo is unavailable at run time.
 func TryGetSpeechInfo(chan_ *SpeechChannelRecord, selector uint32, speechInfo unsafe.Pointer) (int16, error) {
-	if _getSpeechInfo == nil {
+	if _getSpeechInfoSymbol == 0 {
 		return 0, symbolCallError("GetSpeechInfo", "10.0", _getSpeechInfoErr)
 	}
-	return _getSpeechInfo(chan_, selector, speechInfo), nil
+	_r1 := appleffi.Call3(_getSpeechInfoSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(selector), uintptr(speechInfo))
+	return int16(_r1), nil
 }
 
 // GetSpeechInfo gets information about a designated speech channel.
 //
 // It panics if GetSpeechInfo is unavailable at run time;
 // use [TryGetSpeechInfo] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -1949,22 +2132,25 @@ func GetSpeechInfo(chan_ *SpeechChannelRecord, selector uint32, speechInfo unsaf
 	return result
 }
 
-var _getSpeechPitch func(chan_ *SpeechChannelRecord, pitch *int32) int16
+var _getSpeechPitchSymbol uintptr
 var _getSpeechPitchErr error
 
 // TryGetSpeechPitch is like [GetSpeechPitch] but returns an error
 // instead of panicking if GetSpeechPitch is unavailable at run time.
 func TryGetSpeechPitch(chan_ *SpeechChannelRecord, pitch *int32) (int16, error) {
-	if _getSpeechPitch == nil {
+	if _getSpeechPitchSymbol == 0 {
 		return 0, symbolCallError("GetSpeechPitch", "10.0", _getSpeechPitchErr)
 	}
-	return _getSpeechPitch(chan_, pitch), nil
+	_r1 := appleffi.Call2(_getSpeechPitchSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(unsafe.Pointer(pitch)))
+	return int16(_r1), nil
 }
 
 // GetSpeechPitch gets a speech channel’s current speech pitch.
 //
 // It panics if GetSpeechPitch is unavailable at run time;
 // use [TryGetSpeechPitch] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -1977,22 +2163,25 @@ func GetSpeechPitch(chan_ *SpeechChannelRecord, pitch *int32) int16 {
 	return result
 }
 
-var _getSpeechRate func(chan_ *SpeechChannelRecord, rate *int32) int16
+var _getSpeechRateSymbol uintptr
 var _getSpeechRateErr error
 
 // TryGetSpeechRate is like [GetSpeechRate] but returns an error
 // instead of panicking if GetSpeechRate is unavailable at run time.
 func TryGetSpeechRate(chan_ *SpeechChannelRecord, rate *int32) (int16, error) {
-	if _getSpeechRate == nil {
+	if _getSpeechRateSymbol == 0 {
 		return 0, symbolCallError("GetSpeechRate", "10.0", _getSpeechRateErr)
 	}
-	return _getSpeechRate(chan_, rate), nil
+	_r1 := appleffi.Call2(_getSpeechRateSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(unsafe.Pointer(rate)))
+	return int16(_r1), nil
 }
 
 // GetSpeechRate gets a speech channel’s current speech rate.
 //
 // It panics if GetSpeechRate is unavailable at run time;
 // use [TryGetSpeechRate] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -2005,22 +2194,25 @@ func GetSpeechRate(chan_ *SpeechChannelRecord, rate *int32) int16 {
 	return result
 }
 
-var _getVoiceDescription func(voice unsafe.Pointer, info unsafe.Pointer, infoLength unsafe.Pointer) int16
+var _getVoiceDescriptionSymbol uintptr
 var _getVoiceDescriptionErr error
 
 // TryGetVoiceDescription is like [GetVoiceDescription] but returns an error
 // instead of panicking if GetVoiceDescription is unavailable at run time.
 func TryGetVoiceDescription(voice unsafe.Pointer, info unsafe.Pointer, infoLength unsafe.Pointer) (int16, error) {
-	if _getVoiceDescription == nil {
+	if _getVoiceDescriptionSymbol == 0 {
 		return 0, symbolCallError("GetVoiceDescription", "10.0", _getVoiceDescriptionErr)
 	}
-	return _getVoiceDescription(voice, info, infoLength), nil
+	_r1 := appleffi.Call3(_getVoiceDescriptionSymbol, uintptr(voice), uintptr(info), uintptr(infoLength))
+	return int16(_r1), nil
 }
 
 // GetVoiceDescription gets a description of a voice by using the [GetVoiceDescription] function.
 //
 // It panics if GetVoiceDescription is unavailable at run time;
 // use [TryGetVoiceDescription] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -2033,22 +2225,25 @@ func GetVoiceDescription(voice unsafe.Pointer, info unsafe.Pointer, infoLength u
 	return result
 }
 
-var _getVoiceInfo func(voice unsafe.Pointer, selector uint32, voiceInfo unsafe.Pointer) int16
+var _getVoiceInfoSymbol uintptr
 var _getVoiceInfoErr error
 
 // TryGetVoiceInfo is like [GetVoiceInfo] but returns an error
 // instead of panicking if GetVoiceInfo is unavailable at run time.
 func TryGetVoiceInfo(voice unsafe.Pointer, selector uint32, voiceInfo unsafe.Pointer) (int16, error) {
-	if _getVoiceInfo == nil {
+	if _getVoiceInfoSymbol == 0 {
 		return 0, symbolCallError("GetVoiceInfo", "10.0", _getVoiceInfoErr)
 	}
-	return _getVoiceInfo(voice, selector, voiceInfo), nil
+	_r1 := appleffi.Call3(_getVoiceInfoSymbol, uintptr(voice), uintptr(selector), uintptr(voiceInfo))
+	return int16(_r1), nil
 }
 
 // GetVoiceInfo gets the same information about a voice that the [GetVoiceDescription] function provides,or to determine in which file and resource a voice is stored.
 //
 // It panics if GetVoiceInfo is unavailable at run time;
 // use [TryGetVoiceInfo] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -2061,22 +2256,25 @@ func GetVoiceInfo(voice unsafe.Pointer, selector uint32, voiceInfo unsafe.Pointe
 	return result
 }
 
-var _hIShapeContainsPoint func(inShape HIShapeRef, inPoint unsafe.Pointer) bool
+var _hIShapeContainsPointSymbol uintptr
 var _hIShapeContainsPointErr error
 
 // TryHIShapeContainsPoint is like [HIShapeContainsPoint] but returns an error
 // instead of panicking if HIShapeContainsPoint is unavailable at run time.
 func TryHIShapeContainsPoint(inShape HIShapeRef, inPoint unsafe.Pointer) (bool, error) {
-	if _hIShapeContainsPoint == nil {
+	if _hIShapeContainsPointSymbol == 0 {
 		return false, symbolCallError("HIShapeContainsPoint", "10.2", _hIShapeContainsPointErr)
 	}
-	return _hIShapeContainsPoint(inShape, inPoint), nil
+	_r1 := appleffi.Call2(_hIShapeContainsPointSymbol, uintptr(inShape), uintptr(inPoint))
+	return byte(_r1) != 0, nil
 }
 
 // HIShapeContainsPoint.
 //
 // It panics if HIShapeContainsPoint is unavailable at run time;
 // use [TryHIShapeContainsPoint] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464704-hishapecontainspoint
 func HIShapeContainsPoint(inShape HIShapeRef, inPoint unsafe.Pointer) bool {
@@ -2087,22 +2285,25 @@ func HIShapeContainsPoint(inShape HIShapeRef, inPoint unsafe.Pointer) bool {
 	return result
 }
 
-var _hIShapeCreateCopy func(inShape HIShapeRef) HIShapeRef
+var _hIShapeCreateCopySymbol uintptr
 var _hIShapeCreateCopyErr error
 
 // TryHIShapeCreateCopy is like [HIShapeCreateCopy] but returns an error
 // instead of panicking if HIShapeCreateCopy is unavailable at run time.
 func TryHIShapeCreateCopy(inShape HIShapeRef) (HIShapeRef, error) {
-	if _hIShapeCreateCopy == nil {
+	if _hIShapeCreateCopySymbol == 0 {
 		return *new(HIShapeRef), symbolCallError("HIShapeCreateCopy", "10.2", _hIShapeCreateCopyErr)
 	}
-	return _hIShapeCreateCopy(inShape), nil
+	_r1 := appleffi.Call1(_hIShapeCreateCopySymbol, uintptr(inShape))
+	return HIShapeRef(_r1), nil
 }
 
 // HIShapeCreateCopy.
 //
 // It panics if HIShapeCreateCopy is unavailable at run time;
 // use [TryHIShapeCreateCopy] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463131-hishapecreatecopy
 func HIShapeCreateCopy(inShape HIShapeRef) HIShapeRef {
@@ -2113,22 +2314,25 @@ func HIShapeCreateCopy(inShape HIShapeRef) HIShapeRef {
 	return result
 }
 
-var _hIShapeCreateDifference func(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef
+var _hIShapeCreateDifferenceSymbol uintptr
 var _hIShapeCreateDifferenceErr error
 
 // TryHIShapeCreateDifference is like [HIShapeCreateDifference] but returns an error
 // instead of panicking if HIShapeCreateDifference is unavailable at run time.
 func TryHIShapeCreateDifference(inShape1 HIShapeRef, inShape2 HIShapeRef) (HIShapeRef, error) {
-	if _hIShapeCreateDifference == nil {
+	if _hIShapeCreateDifferenceSymbol == 0 {
 		return *new(HIShapeRef), symbolCallError("HIShapeCreateDifference", "10.2", _hIShapeCreateDifferenceErr)
 	}
-	return _hIShapeCreateDifference(inShape1, inShape2), nil
+	_r1 := appleffi.Call2(_hIShapeCreateDifferenceSymbol, uintptr(inShape1), uintptr(inShape2))
+	return HIShapeRef(_r1), nil
 }
 
 // HIShapeCreateDifference.
 //
 // It panics if HIShapeCreateDifference is unavailable at run time;
 // use [TryHIShapeCreateDifference] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460901-hishapecreatedifference
 func HIShapeCreateDifference(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef {
@@ -2139,22 +2343,25 @@ func HIShapeCreateDifference(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRe
 	return result
 }
 
-var _hIShapeCreateEmpty func() HIShapeRef
+var _hIShapeCreateEmptySymbol uintptr
 var _hIShapeCreateEmptyErr error
 
 // TryHIShapeCreateEmpty is like [HIShapeCreateEmpty] but returns an error
 // instead of panicking if HIShapeCreateEmpty is unavailable at run time.
 func TryHIShapeCreateEmpty() (HIShapeRef, error) {
-	if _hIShapeCreateEmpty == nil {
+	if _hIShapeCreateEmptySymbol == 0 {
 		return *new(HIShapeRef), symbolCallError("HIShapeCreateEmpty", "10.4", _hIShapeCreateEmptyErr)
 	}
-	return _hIShapeCreateEmpty(), nil
+	_r1 := appleffi.Call0(_hIShapeCreateEmptySymbol)
+	return HIShapeRef(_r1), nil
 }
 
 // HIShapeCreateEmpty.
 //
 // It panics if HIShapeCreateEmpty is unavailable at run time;
 // use [TryHIShapeCreateEmpty] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462651-hishapecreateempty
 func HIShapeCreateEmpty() HIShapeRef {
@@ -2165,22 +2372,25 @@ func HIShapeCreateEmpty() HIShapeRef {
 	return result
 }
 
-var _hIShapeCreateIntersection func(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef
+var _hIShapeCreateIntersectionSymbol uintptr
 var _hIShapeCreateIntersectionErr error
 
 // TryHIShapeCreateIntersection is like [HIShapeCreateIntersection] but returns an error
 // instead of panicking if HIShapeCreateIntersection is unavailable at run time.
 func TryHIShapeCreateIntersection(inShape1 HIShapeRef, inShape2 HIShapeRef) (HIShapeRef, error) {
-	if _hIShapeCreateIntersection == nil {
+	if _hIShapeCreateIntersectionSymbol == 0 {
 		return *new(HIShapeRef), symbolCallError("HIShapeCreateIntersection", "10.2", _hIShapeCreateIntersectionErr)
 	}
-	return _hIShapeCreateIntersection(inShape1, inShape2), nil
+	_r1 := appleffi.Call2(_hIShapeCreateIntersectionSymbol, uintptr(inShape1), uintptr(inShape2))
+	return HIShapeRef(_r1), nil
 }
 
 // HIShapeCreateIntersection.
 //
 // It panics if HIShapeCreateIntersection is unavailable at run time;
 // use [TryHIShapeCreateIntersection] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464400-hishapecreateintersection
 func HIShapeCreateIntersection(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef {
@@ -2208,6 +2418,8 @@ func TryHIShapeCreateMutable() (HIMutableShapeRef, error) {
 // It panics if HIShapeCreateMutable is unavailable at run time;
 // use [TryHIShapeCreateMutable] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459565-hishapecreatemutable
 func HIShapeCreateMutable() HIMutableShapeRef {
 	result, callErr := TryHIShapeCreateMutable()
@@ -2233,6 +2445,8 @@ func TryHIShapeCreateMutableCopy(inOrig HIShapeRef) (HIMutableShapeRef, error) {
 //
 // It panics if HIShapeCreateMutableCopy is unavailable at run time;
 // use [TryHIShapeCreateMutableCopy] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463298-hishapecreatemutablecopy
 func HIShapeCreateMutableCopy(inOrig HIShapeRef) HIMutableShapeRef {
@@ -2260,6 +2474,8 @@ func TryHIShapeCreateMutableWithRect(inRect unsafe.Pointer) (HIMutableShapeRef, 
 // It panics if HIShapeCreateMutableWithRect is unavailable at run time;
 // use [TryHIShapeCreateMutableWithRect] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459532-hishapecreatemutablewithrect
 func HIShapeCreateMutableWithRect(inRect unsafe.Pointer) HIMutableShapeRef {
 	result, callErr := TryHIShapeCreateMutableWithRect(inRect)
@@ -2269,22 +2485,25 @@ func HIShapeCreateMutableWithRect(inRect unsafe.Pointer) HIMutableShapeRef {
 	return result
 }
 
-var _hIShapeCreateUnion func(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef
+var _hIShapeCreateUnionSymbol uintptr
 var _hIShapeCreateUnionErr error
 
 // TryHIShapeCreateUnion is like [HIShapeCreateUnion] but returns an error
 // instead of panicking if HIShapeCreateUnion is unavailable at run time.
 func TryHIShapeCreateUnion(inShape1 HIShapeRef, inShape2 HIShapeRef) (HIShapeRef, error) {
-	if _hIShapeCreateUnion == nil {
+	if _hIShapeCreateUnionSymbol == 0 {
 		return *new(HIShapeRef), symbolCallError("HIShapeCreateUnion", "10.2", _hIShapeCreateUnionErr)
 	}
-	return _hIShapeCreateUnion(inShape1, inShape2), nil
+	_r1 := appleffi.Call2(_hIShapeCreateUnionSymbol, uintptr(inShape1), uintptr(inShape2))
+	return HIShapeRef(_r1), nil
 }
 
 // HIShapeCreateUnion.
 //
 // It panics if HIShapeCreateUnion is unavailable at run time;
 // use [TryHIShapeCreateUnion] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460112-hishapecreateunion
 func HIShapeCreateUnion(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef {
@@ -2295,22 +2514,25 @@ func HIShapeCreateUnion(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef {
 	return result
 }
 
-var _hIShapeCreateWithQDRgn func(inRgn unsafe.Pointer) HIShapeRef
+var _hIShapeCreateWithQDRgnSymbol uintptr
 var _hIShapeCreateWithQDRgnErr error
 
 // TryHIShapeCreateWithQDRgn is like [HIShapeCreateWithQDRgn] but returns an error
 // instead of panicking if HIShapeCreateWithQDRgn is unavailable at run time.
 func TryHIShapeCreateWithQDRgn(inRgn unsafe.Pointer) (HIShapeRef, error) {
-	if _hIShapeCreateWithQDRgn == nil {
+	if _hIShapeCreateWithQDRgnSymbol == 0 {
 		return *new(HIShapeRef), symbolCallError("HIShapeCreateWithQDRgn", "10.2", _hIShapeCreateWithQDRgnErr)
 	}
-	return _hIShapeCreateWithQDRgn(inRgn), nil
+	_r1 := appleffi.Call1(_hIShapeCreateWithQDRgnSymbol, uintptr(inRgn))
+	return HIShapeRef(_r1), nil
 }
 
 // HIShapeCreateWithQDRgn.
 //
 // It panics if HIShapeCreateWithQDRgn is unavailable at run time;
 // use [TryHIShapeCreateWithQDRgn] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464296-hishapecreatewithqdrgn
 func HIShapeCreateWithQDRgn(inRgn unsafe.Pointer) HIShapeRef {
@@ -2321,22 +2543,25 @@ func HIShapeCreateWithQDRgn(inRgn unsafe.Pointer) HIShapeRef {
 	return result
 }
 
-var _hIShapeCreateWithRect func(inRect unsafe.Pointer) HIShapeRef
+var _hIShapeCreateWithRectSymbol uintptr
 var _hIShapeCreateWithRectErr error
 
 // TryHIShapeCreateWithRect is like [HIShapeCreateWithRect] but returns an error
 // instead of panicking if HIShapeCreateWithRect is unavailable at run time.
 func TryHIShapeCreateWithRect(inRect unsafe.Pointer) (HIShapeRef, error) {
-	if _hIShapeCreateWithRect == nil {
+	if _hIShapeCreateWithRectSymbol == 0 {
 		return *new(HIShapeRef), symbolCallError("HIShapeCreateWithRect", "10.2", _hIShapeCreateWithRectErr)
 	}
-	return _hIShapeCreateWithRect(inRect), nil
+	_r1 := appleffi.Call1(_hIShapeCreateWithRectSymbol, uintptr(inRect))
+	return HIShapeRef(_r1), nil
 }
 
 // HIShapeCreateWithRect.
 //
 // It panics if HIShapeCreateWithRect is unavailable at run time;
 // use [TryHIShapeCreateWithRect] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460650-hishapecreatewithrect
 func HIShapeCreateWithRect(inRect unsafe.Pointer) HIShapeRef {
@@ -2347,22 +2572,25 @@ func HIShapeCreateWithRect(inRect unsafe.Pointer) HIShapeRef {
 	return result
 }
 
-var _hIShapeCreateXor func(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef
+var _hIShapeCreateXorSymbol uintptr
 var _hIShapeCreateXorErr error
 
 // TryHIShapeCreateXor is like [HIShapeCreateXor] but returns an error
 // instead of panicking if HIShapeCreateXor is unavailable at run time.
 func TryHIShapeCreateXor(inShape1 HIShapeRef, inShape2 HIShapeRef) (HIShapeRef, error) {
-	if _hIShapeCreateXor == nil {
+	if _hIShapeCreateXorSymbol == 0 {
 		return *new(HIShapeRef), symbolCallError("HIShapeCreateXor", "10.5", _hIShapeCreateXorErr)
 	}
-	return _hIShapeCreateXor(inShape1, inShape2), nil
+	_r1 := appleffi.Call2(_hIShapeCreateXorSymbol, uintptr(inShape1), uintptr(inShape2))
+	return HIShapeRef(_r1), nil
 }
 
 // HIShapeCreateXor.
 //
 // It panics if HIShapeCreateXor is unavailable at run time;
 // use [TryHIShapeCreateXor] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459148-hishapecreatexor
 func HIShapeCreateXor(inShape1 HIShapeRef, inShape2 HIShapeRef) HIShapeRef {
@@ -2389,6 +2617,8 @@ func TryHIShapeDifference(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HI
 //
 // It panics if HIShapeDifference is unavailable at run time;
 // use [TryHIShapeDifference] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1458876-hishapedifference
 func HIShapeDifference(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) int32 {
@@ -2421,6 +2651,8 @@ func TryHIShapeEnumerate(inShape HIShapeRef, inOptions uint32, inProc HIShapeEnu
 // It panics if HIShapeEnumerate is unavailable at run time;
 // use [TryHIShapeEnumerate] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459161-hishapeenumerate
 func HIShapeEnumerate(inShape HIShapeRef, inOptions uint32, inProc HIShapeEnumerateProcPtr, inRefcon unsafe.Pointer) int32 {
 	result, callErr := TryHIShapeEnumerate(inShape, inOptions, inProc, inRefcon)
@@ -2430,22 +2662,25 @@ func HIShapeEnumerate(inShape HIShapeRef, inOptions uint32, inProc HIShapeEnumer
 	return result
 }
 
-var _hIShapeGetAsQDRgn func(inShape HIShapeRef, outRgn unsafe.Pointer) int32
+var _hIShapeGetAsQDRgnSymbol uintptr
 var _hIShapeGetAsQDRgnErr error
 
 // TryHIShapeGetAsQDRgn is like [HIShapeGetAsQDRgn] but returns an error
 // instead of panicking if HIShapeGetAsQDRgn is unavailable at run time.
 func TryHIShapeGetAsQDRgn(inShape HIShapeRef, outRgn unsafe.Pointer) (int32, error) {
-	if _hIShapeGetAsQDRgn == nil {
+	if _hIShapeGetAsQDRgnSymbol == 0 {
 		return 0, symbolCallError("HIShapeGetAsQDRgn", "10.2", _hIShapeGetAsQDRgnErr)
 	}
-	return _hIShapeGetAsQDRgn(inShape, outRgn), nil
+	_r1 := appleffi.Call2(_hIShapeGetAsQDRgnSymbol, uintptr(inShape), uintptr(outRgn))
+	return int32(_r1), nil
 }
 
 // HIShapeGetAsQDRgn.
 //
 // It panics if HIShapeGetAsQDRgn is unavailable at run time;
 // use [TryHIShapeGetAsQDRgn] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464369-hishapegetasqdrgn
 func HIShapeGetAsQDRgn(inShape HIShapeRef, outRgn unsafe.Pointer) int32 {
@@ -2456,22 +2691,25 @@ func HIShapeGetAsQDRgn(inShape HIShapeRef, outRgn unsafe.Pointer) int32 {
 	return result
 }
 
-var _hIShapeGetBounds func(inShape HIShapeRef, outRect unsafe.Pointer) *corefoundation.CGRect
+var _hIShapeGetBoundsSymbol uintptr
 var _hIShapeGetBoundsErr error
 
 // TryHIShapeGetBounds is like [HIShapeGetBounds] but returns an error
 // instead of panicking if HIShapeGetBounds is unavailable at run time.
 func TryHIShapeGetBounds(inShape HIShapeRef, outRect unsafe.Pointer) (*corefoundation.CGRect, error) {
-	if _hIShapeGetBounds == nil {
+	if _hIShapeGetBoundsSymbol == 0 {
 		return nil, symbolCallError("HIShapeGetBounds", "10.2", _hIShapeGetBoundsErr)
 	}
-	return _hIShapeGetBounds(inShape, outRect), nil
+	_r1 := appleffi.Call2(_hIShapeGetBoundsSymbol, uintptr(inShape), uintptr(outRect))
+	return *(*(*corefoundation.CGRect))(unsafe.Pointer(&_r1)), nil
 }
 
 // HIShapeGetBounds.
 //
 // It panics if HIShapeGetBounds is unavailable at run time;
 // use [TryHIShapeGetBounds] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460255-hishapegetbounds
 func HIShapeGetBounds(inShape HIShapeRef, outRect unsafe.Pointer) *corefoundation.CGRect {
@@ -2482,22 +2720,25 @@ func HIShapeGetBounds(inShape HIShapeRef, outRect unsafe.Pointer) *corefoundatio
 	return result
 }
 
-var _hIShapeGetTypeID func() uint
+var _hIShapeGetTypeIDSymbol uintptr
 var _hIShapeGetTypeIDErr error
 
 // TryHIShapeGetTypeID is like [HIShapeGetTypeID] but returns an error
 // instead of panicking if HIShapeGetTypeID is unavailable at run time.
 func TryHIShapeGetTypeID() (uint, error) {
-	if _hIShapeGetTypeID == nil {
+	if _hIShapeGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("HIShapeGetTypeID", "10.2", _hIShapeGetTypeIDErr)
 	}
-	return _hIShapeGetTypeID(), nil
+	_r1 := appleffi.Call0(_hIShapeGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // HIShapeGetTypeID.
 //
 // It panics if HIShapeGetTypeID is unavailable at run time;
 // use [TryHIShapeGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463371-hishapegettypeid
 func HIShapeGetTypeID() uint {
@@ -2525,6 +2766,8 @@ func TryHIShapeInset(inShape HIMutableShapeRef, inDX float64, inDY float64) (int
 // It panics if HIShapeInset is unavailable at run time;
 // use [TryHIShapeInset] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1463337-hishapeinset
 func HIShapeInset(inShape HIMutableShapeRef, inDX float64, inDY float64) int32 {
 	result, callErr := TryHIShapeInset(inShape, inDX, inDY)
@@ -2551,6 +2794,8 @@ func TryHIShapeIntersect(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIM
 // It panics if HIShapeIntersect is unavailable at run time;
 // use [TryHIShapeIntersect] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462645-hishapeintersect
 func HIShapeIntersect(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) int32 {
 	result, callErr := TryHIShapeIntersect(inShape1, inShape2, outResult)
@@ -2560,22 +2805,25 @@ func HIShapeIntersect(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMuta
 	return result
 }
 
-var _hIShapeIntersectsRect func(inShape HIShapeRef, inRect unsafe.Pointer) bool
+var _hIShapeIntersectsRectSymbol uintptr
 var _hIShapeIntersectsRectErr error
 
 // TryHIShapeIntersectsRect is like [HIShapeIntersectsRect] but returns an error
 // instead of panicking if HIShapeIntersectsRect is unavailable at run time.
 func TryHIShapeIntersectsRect(inShape HIShapeRef, inRect unsafe.Pointer) (bool, error) {
-	if _hIShapeIntersectsRect == nil {
+	if _hIShapeIntersectsRectSymbol == 0 {
 		return false, symbolCallError("HIShapeIntersectsRect", "10.4", _hIShapeIntersectsRectErr)
 	}
-	return _hIShapeIntersectsRect(inShape, inRect), nil
+	_r1 := appleffi.Call2(_hIShapeIntersectsRectSymbol, uintptr(inShape), uintptr(inRect))
+	return byte(_r1) != 0, nil
 }
 
 // HIShapeIntersectsRect.
 //
 // It panics if HIShapeIntersectsRect is unavailable at run time;
 // use [TryHIShapeIntersectsRect] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459614-hishapeintersectsrect
 func HIShapeIntersectsRect(inShape HIShapeRef, inRect unsafe.Pointer) bool {
@@ -2586,22 +2834,25 @@ func HIShapeIntersectsRect(inShape HIShapeRef, inRect unsafe.Pointer) bool {
 	return result
 }
 
-var _hIShapeIsEmpty func(inShape HIShapeRef) bool
+var _hIShapeIsEmptySymbol uintptr
 var _hIShapeIsEmptyErr error
 
 // TryHIShapeIsEmpty is like [HIShapeIsEmpty] but returns an error
 // instead of panicking if HIShapeIsEmpty is unavailable at run time.
 func TryHIShapeIsEmpty(inShape HIShapeRef) (bool, error) {
-	if _hIShapeIsEmpty == nil {
+	if _hIShapeIsEmptySymbol == 0 {
 		return false, symbolCallError("HIShapeIsEmpty", "10.2", _hIShapeIsEmptyErr)
 	}
-	return _hIShapeIsEmpty(inShape), nil
+	_r1 := appleffi.Call1(_hIShapeIsEmptySymbol, uintptr(inShape))
+	return byte(_r1) != 0, nil
 }
 
 // HIShapeIsEmpty.
 //
 // It panics if HIShapeIsEmpty is unavailable at run time;
 // use [TryHIShapeIsEmpty] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461878-hishapeisempty
 func HIShapeIsEmpty(inShape HIShapeRef) bool {
@@ -2612,22 +2863,25 @@ func HIShapeIsEmpty(inShape HIShapeRef) bool {
 	return result
 }
 
-var _hIShapeIsRectangular func(inShape HIShapeRef) bool
+var _hIShapeIsRectangularSymbol uintptr
 var _hIShapeIsRectangularErr error
 
 // TryHIShapeIsRectangular is like [HIShapeIsRectangular] but returns an error
 // instead of panicking if HIShapeIsRectangular is unavailable at run time.
 func TryHIShapeIsRectangular(inShape HIShapeRef) (bool, error) {
-	if _hIShapeIsRectangular == nil {
+	if _hIShapeIsRectangularSymbol == 0 {
 		return false, symbolCallError("HIShapeIsRectangular", "10.2", _hIShapeIsRectangularErr)
 	}
-	return _hIShapeIsRectangular(inShape), nil
+	_r1 := appleffi.Call1(_hIShapeIsRectangularSymbol, uintptr(inShape))
+	return byte(_r1) != 0, nil
 }
 
 // HIShapeIsRectangular.
 //
 // It panics if HIShapeIsRectangular is unavailable at run time;
 // use [TryHIShapeIsRectangular] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461292-hishapeisrectangular
 func HIShapeIsRectangular(inShape HIShapeRef) bool {
@@ -2655,6 +2909,8 @@ func TryHIShapeOffset(inShape HIMutableShapeRef, inDX float64, inDY float64) (in
 // It panics if HIShapeOffset is unavailable at run time;
 // use [TryHIShapeOffset] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461775-hishapeoffset
 func HIShapeOffset(inShape HIMutableShapeRef, inDX float64, inDY float64) int32 {
 	result, callErr := TryHIShapeOffset(inShape, inDX, inDY)
@@ -2664,22 +2920,25 @@ func HIShapeOffset(inShape HIMutableShapeRef, inDX float64, inDY float64) int32 
 	return result
 }
 
-var _hIShapeReplacePathInCGContext func(inShape HIShapeRef, inContext coregraphics.CGContextRef) int32
+var _hIShapeReplacePathInCGContextSymbol uintptr
 var _hIShapeReplacePathInCGContextErr error
 
 // TryHIShapeReplacePathInCGContext is like [HIShapeReplacePathInCGContext] but returns an error
 // instead of panicking if HIShapeReplacePathInCGContext is unavailable at run time.
 func TryHIShapeReplacePathInCGContext(inShape HIShapeRef, inContext coregraphics.CGContextRef) (int32, error) {
-	if _hIShapeReplacePathInCGContext == nil {
+	if _hIShapeReplacePathInCGContextSymbol == 0 {
 		return 0, symbolCallError("HIShapeReplacePathInCGContext", "10.2", _hIShapeReplacePathInCGContextErr)
 	}
-	return _hIShapeReplacePathInCGContext(inShape, inContext), nil
+	_r1 := appleffi.Call2(_hIShapeReplacePathInCGContextSymbol, uintptr(inShape), uintptr(inContext))
+	return int32(_r1), nil
 }
 
 // HIShapeReplacePathInCGContext.
 //
 // It panics if HIShapeReplacePathInCGContext is unavailable at run time;
 // use [TryHIShapeReplacePathInCGContext] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460747-hishapereplacepathincgcontext
 func HIShapeReplacePathInCGContext(inShape HIShapeRef, inContext coregraphics.CGContextRef) int32 {
@@ -2707,6 +2966,8 @@ func TryHIShapeSetEmpty(inShape HIMutableShapeRef) (int32, error) {
 // It panics if HIShapeSetEmpty is unavailable at run time;
 // use [TryHIShapeSetEmpty] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461259-hishapesetempty
 func HIShapeSetEmpty(inShape HIMutableShapeRef) int32 {
 	result, callErr := TryHIShapeSetEmpty(inShape)
@@ -2732,6 +2993,8 @@ func TryHIShapeSetWithShape(inDestShape HIMutableShapeRef, inSrcShape HIShapeRef
 //
 // It panics if HIShapeSetWithShape is unavailable at run time;
 // use [TryHIShapeSetWithShape] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462473-hishapesetwithshape
 func HIShapeSetWithShape(inDestShape HIMutableShapeRef, inSrcShape HIShapeRef) int32 {
@@ -2759,6 +3022,8 @@ func TryHIShapeUnion(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutab
 // It panics if HIShapeUnion is unavailable at run time;
 // use [TryHIShapeUnion] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459542-hishapeunion
 func HIShapeUnion(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) int32 {
 	result, callErr := TryHIShapeUnion(inShape1, inShape2, outResult)
@@ -2784,6 +3049,8 @@ func TryHIShapeUnionWithRect(inShape HIMutableShapeRef, inRect unsafe.Pointer) (
 //
 // It panics if HIShapeUnionWithRect is unavailable at run time;
 // use [TryHIShapeUnionWithRect] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462757-hishapeunionwithrect
 func HIShapeUnionWithRect(inShape HIMutableShapeRef, inRect unsafe.Pointer) int32 {
@@ -2811,6 +3078,8 @@ func TryHIShapeXor(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutable
 // It panics if HIShapeXor is unavailable at run time;
 // use [TryHIShapeXor] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461294-hishapexor
 func HIShapeXor(inShape1 HIShapeRef, inShape2 HIShapeRef, outResult HIMutableShapeRef) int32 {
 	result, callErr := TryHIShapeXor(inShape1, inShape2, outResult)
@@ -2836,6 +3105,8 @@ func TryICAddMapEntry(inst ICInstance, entries kernel.Handle, entry *ICMapEntry)
 //
 // It panics if ICAddMapEntry is unavailable at run time;
 // use [TryICAddMapEntry] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -2865,6 +3136,8 @@ func TryICAddProfile(inst ICInstance, prototypeID ICProfileID, newID *ICProfileI
 // It panics if ICAddProfile is unavailable at run time;
 // use [TryICAddProfile] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578498-icaddprofile
@@ -2892,6 +3165,8 @@ func TryICBegin(inst ICInstance, perm ICPerm) (int32, error) {
 //
 // It panics if ICBegin is unavailable at run time;
 // use [TryICBegin] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -2921,6 +3196,8 @@ func TryICCountMapEntries(inst ICInstance, entries kernel.Handle, count *int) (i
 // It panics if ICCountMapEntries is unavailable at run time;
 // use [TryICCountMapEntries] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578509-iccountmapentries
@@ -2948,6 +3225,8 @@ func TryICCountPref(inst ICInstance, count *int) (int32, error) {
 //
 // It panics if ICCountPref is unavailable at run time;
 // use [TryICCountPref] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -2977,6 +3256,8 @@ func TryICCountProfiles(inst ICInstance, count *int) (int32, error) {
 // It panics if ICCountProfiles is unavailable at run time;
 // use [TryICCountProfiles] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578494-iccountprofiles
@@ -2988,12 +3269,12 @@ func ICCountProfiles(inst ICInstance, count *int) int32 {
 	return result
 }
 
-var _iCCreateGURLEvent func(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AppleEvent) int32
+var _iCCreateGURLEvent func(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AEDesc) int32
 var _iCCreateGURLEventErr error
 
 // TryICCreateGURLEvent is like [ICCreateGURLEvent] but returns an error
 // instead of panicking if ICCreateGURLEvent is unavailable at run time.
-func TryICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AppleEvent) (int32, error) {
+func TryICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AEDesc) (int32, error) {
 	if _iCCreateGURLEvent == nil {
 		return 0, symbolCallError("ICCreateGURLEvent", "10.0", _iCCreateGURLEventErr)
 	}
@@ -3005,10 +3286,12 @@ func TryICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Han
 // It panics if ICCreateGURLEvent is unavailable at run time;
 // use [TryICCreateGURLEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578532-iccreategurlevent
-func ICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AppleEvent) int32 {
+func ICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AEDesc) int32 {
 	result, callErr := TryICCreateGURLEvent(inst, helperCreator, urlH, theEvent)
 	if callErr != nil {
 		panic(callErr)
@@ -3032,6 +3315,8 @@ func TryICDeleteMapEntry(inst ICInstance, entries kernel.Handle, pos int) (int32
 //
 // It panics if ICDeleteMapEntry is unavailable at run time;
 // use [TryICDeleteMapEntry] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3061,6 +3346,8 @@ func TryICDeletePref(inst ICInstance, key unsafe.Pointer) (int32, error) {
 // It panics if ICDeletePref is unavailable at run time;
 // use [TryICDeletePref] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578534-icdeletepref
@@ -3088,6 +3375,8 @@ func TryICDeleteProfile(inst ICInstance, thisID ICProfileID) (int32, error) {
 //
 // It panics if ICDeleteProfile is unavailable at run time;
 // use [TryICDeleteProfile] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3117,6 +3406,8 @@ func TryICEditPreferences(inst ICInstance, key unsafe.Pointer) (int32, error) {
 // It panics if ICEditPreferences is unavailable at run time;
 // use [TryICEditPreferences] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578512-iceditpreferences
@@ -3144,6 +3435,8 @@ func TryICEnd(inst ICInstance) (int32, error) {
 //
 // It panics if ICEnd is unavailable at run time;
 // use [TryICEnd] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3173,6 +3466,8 @@ func TryICFindPrefHandle(inst ICInstance, key unsafe.Pointer, attr *ICAttr, pref
 // It panics if ICFindPrefHandle is unavailable at run time;
 // use [TryICFindPrefHandle] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578526-icfindprefhandle
@@ -3200,6 +3495,8 @@ func TryICGetConfigName(inst ICInstance, longname bool, name unsafe.Pointer) (in
 //
 // It panics if ICGetConfigName is unavailable at run time;
 // use [TryICGetConfigName] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3229,6 +3526,8 @@ func TryICGetCurrentProfile(inst ICInstance, currentID *ICProfileID) (int32, err
 // It panics if ICGetCurrentProfile is unavailable at run time;
 // use [TryICGetCurrentProfile] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578505-icgetcurrentprofile
@@ -3256,6 +3555,8 @@ func TryICGetDefaultPref(inst ICInstance, key unsafe.Pointer, prefH kernel.Handl
 //
 // It panics if ICGetDefaultPref is unavailable at run time;
 // use [TryICGetDefaultPref] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3285,6 +3586,8 @@ func TryICGetIndMapEntry(inst ICInstance, entries kernel.Handle, index int, pos 
 // It panics if ICGetIndMapEntry is unavailable at run time;
 // use [TryICGetIndMapEntry] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578493-icgetindmapentry
@@ -3312,6 +3615,8 @@ func TryICGetIndPref(inst ICInstance, index int, key unsafe.Pointer) (int32, err
 //
 // It panics if ICGetIndPref is unavailable at run time;
 // use [TryICGetIndPref] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3341,6 +3646,8 @@ func TryICGetIndProfile(inst ICInstance, index int, thisID *ICProfileID) (int32,
 // It panics if ICGetIndProfile is unavailable at run time;
 // use [TryICGetIndProfile] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578519-icgetindprofile
@@ -3368,6 +3675,8 @@ func TryICGetMapEntry(inst ICInstance, entries kernel.Handle, pos int, entry *IC
 //
 // It panics if ICGetMapEntry is unavailable at run time;
 // use [TryICGetMapEntry] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3397,6 +3706,8 @@ func TryICGetPerm(inst ICInstance, perm *ICPerm) (int32, error) {
 // It panics if ICGetPerm is unavailable at run time;
 // use [TryICGetPerm] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578492-icgetperm
@@ -3424,6 +3735,8 @@ func TryICGetPref(inst ICInstance, key unsafe.Pointer, attr *ICAttr, buf unsafe.
 //
 // It panics if ICGetPref is unavailable at run time;
 // use [TryICGetPref] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3453,6 +3766,8 @@ func TryICGetPrefHandle(inst ICInstance, key unsafe.Pointer, attr *ICAttr, prefh
 // It panics if ICGetPrefHandle is unavailable at run time;
 // use [TryICGetPrefHandle] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578489-icgetprefhandle
@@ -3480,6 +3795,8 @@ func TryICGetProfileName(inst ICInstance, thisID ICProfileID, name unsafe.Pointe
 //
 // It panics if ICGetProfileName is unavailable at run time;
 // use [TryICGetProfileName] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3509,6 +3826,8 @@ func TryICGetSeed(inst ICInstance, seed *int) (int32, error) {
 // It panics if ICGetSeed is unavailable at run time;
 // use [TryICGetSeed] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578514-icgetseed
@@ -3536,6 +3855,8 @@ func TryICGetVersion(inst ICInstance, whichVersion int, version *uint32) (int32,
 //
 // It panics if ICGetVersion is unavailable at run time;
 // use [TryICGetVersion] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3565,6 +3886,8 @@ func TryICLaunchURL(inst ICInstance, hint unsafe.Pointer, data unsafe.Pointer, l
 // It panics if ICLaunchURL is unavailable at run time;
 // use [TryICLaunchURL] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578504-iclaunchurl
@@ -3592,6 +3915,8 @@ func TryICMapEntriesFilename(inst ICInstance, entries kernel.Handle, filename un
 //
 // It panics if ICMapEntriesFilename is unavailable at run time;
 // use [TryICMapEntriesFilename] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3621,6 +3946,8 @@ func TryICMapEntriesTypeCreator(inst ICInstance, entries kernel.Handle, fType ui
 // It panics if ICMapEntriesTypeCreator is unavailable at run time;
 // use [TryICMapEntriesTypeCreator] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578486-icmapentriestypecreator
@@ -3648,6 +3975,8 @@ func TryICMapFilename(inst ICInstance, filename unsafe.Pointer, entry *ICMapEntr
 //
 // It panics if ICMapFilename is unavailable at run time;
 // use [TryICMapFilename] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3677,6 +4006,8 @@ func TryICMapTypeCreator(inst ICInstance, fType uint32, fCreator uint32, filenam
 // It panics if ICMapTypeCreator is unavailable at run time;
 // use [TryICMapTypeCreator] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578520-icmaptypecreator
@@ -3705,6 +4036,8 @@ func TryICParseURL(inst ICInstance, hint unsafe.Pointer, data unsafe.Pointer, le
 // It panics if ICParseURL is unavailable at run time;
 // use [TryICParseURL] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578515-icparseurl
@@ -3716,12 +4049,12 @@ func ICParseURL(inst ICInstance, hint unsafe.Pointer, data unsafe.Pointer, len_ 
 	return result
 }
 
-var _iCSendGURLEvent func(inst ICInstance, theEvent *coreservices.AppleEvent) int32
+var _iCSendGURLEvent func(inst ICInstance, theEvent *coreservices.AEDesc) int32
 var _iCSendGURLEventErr error
 
 // TryICSendGURLEvent is like [ICSendGURLEvent] but returns an error
 // instead of panicking if ICSendGURLEvent is unavailable at run time.
-func TryICSendGURLEvent(inst ICInstance, theEvent *coreservices.AppleEvent) (int32, error) {
+func TryICSendGURLEvent(inst ICInstance, theEvent *coreservices.AEDesc) (int32, error) {
 	if _iCSendGURLEvent == nil {
 		return 0, symbolCallError("ICSendGURLEvent", "10.0", _iCSendGURLEventErr)
 	}
@@ -3733,10 +4066,12 @@ func TryICSendGURLEvent(inst ICInstance, theEvent *coreservices.AppleEvent) (int
 // It panics if ICSendGURLEvent is unavailable at run time;
 // use [TryICSendGURLEvent] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578487-icsendgurlevent
-func ICSendGURLEvent(inst ICInstance, theEvent *coreservices.AppleEvent) int32 {
+func ICSendGURLEvent(inst ICInstance, theEvent *coreservices.AEDesc) int32 {
 	result, callErr := TryICSendGURLEvent(inst, theEvent)
 	if callErr != nil {
 		panic(callErr)
@@ -3760,6 +4095,8 @@ func TryICSetCurrentProfile(inst ICInstance, newID ICProfileID) (int32, error) {
 //
 // It panics if ICSetCurrentProfile is unavailable at run time;
 // use [TryICSetCurrentProfile] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3789,6 +4126,8 @@ func TryICSetMapEntry(inst ICInstance, entries kernel.Handle, pos int, entry *IC
 // It panics if ICSetMapEntry is unavailable at run time;
 // use [TryICSetMapEntry] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578540-icsetmapentry
@@ -3816,6 +4155,8 @@ func TryICSetPref(inst ICInstance, key unsafe.Pointer, attr ICAttr, buf unsafe.P
 //
 // It panics if ICSetPref is unavailable at run time;
 // use [TryICSetPref] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3845,6 +4186,8 @@ func TryICSetPrefHandle(inst ICInstance, key unsafe.Pointer, attr ICAttr, prefh 
 // It panics if ICSetPrefHandle is unavailable at run time;
 // use [TryICSetPrefHandle] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578545-icsetprefhandle
@@ -3873,6 +4216,8 @@ func TryICSetProfileName(inst ICInstance, thisID ICProfileID, name unsafe.Pointe
 // It panics if ICSetProfileName is unavailable at run time;
 // use [TryICSetProfileName] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578501-icsetprofilename
@@ -3884,22 +4229,25 @@ func ICSetProfileName(inst ICInstance, thisID ICProfileID, name unsafe.Pointer) 
 	return result
 }
 
-var _iCStart func(inst *ICInstance, signature uint32) int32
+var _iCStartSymbol uintptr
 var _iCStartErr error
 
 // TryICStart is like [ICStart] but returns an error
 // instead of panicking if ICStart is unavailable at run time.
 func TryICStart(inst *ICInstance, signature uint32) (int32, error) {
-	if _iCStart == nil {
+	if _iCStartSymbol == 0 {
 		return 0, symbolCallError("ICStart", "10.0", _iCStartErr)
 	}
-	return _iCStart(inst, signature), nil
+	_r1 := appleffi.Call2(_iCStartSymbol, uintptr(unsafe.Pointer(inst)), uintptr(signature))
+	return int32(_r1), nil
 }
 
 // ICStart.
 //
 // It panics if ICStart is unavailable at run time;
 // use [TryICStart] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.7.
 //
@@ -3929,6 +4277,8 @@ func TryICStop(inst ICInstance) (int32, error) {
 // It panics if ICStop is unavailable at run time;
 // use [TryICStop] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578518-icstop
@@ -3940,22 +4290,25 @@ func ICStop(inst ICInstance) int32 {
 	return result
 }
 
-var _iconRefContainsCGPoint func(testPt unsafe.Pointer, iconRect unsafe.Pointer, align IconAlignmentType, iconServicesUsageFlags uint32, theIconRef unsafe.Pointer) bool
+var _iconRefContainsCGPointSymbol uintptr
 var _iconRefContainsCGPointErr error
 
 // TryIconRefContainsCGPoint is like [IconRefContainsCGPoint] but returns an error
 // instead of panicking if IconRefContainsCGPoint is unavailable at run time.
 func TryIconRefContainsCGPoint(testPt unsafe.Pointer, iconRect unsafe.Pointer, align IconAlignmentType, iconServicesUsageFlags uint32, theIconRef unsafe.Pointer) (bool, error) {
-	if _iconRefContainsCGPoint == nil {
+	if _iconRefContainsCGPointSymbol == 0 {
 		return false, symbolCallError("IconRefContainsCGPoint", "10.5", _iconRefContainsCGPointErr)
 	}
-	return _iconRefContainsCGPoint(testPt, iconRect, align, iconServicesUsageFlags, theIconRef), nil
+	_r1 := appleffi.Call5(_iconRefContainsCGPointSymbol, uintptr(testPt), uintptr(iconRect), uintptr(align), uintptr(iconServicesUsageFlags), uintptr(theIconRef))
+	return byte(_r1) != 0, nil
 }
 
 // IconRefContainsCGPoint.
 //
 // It panics if IconRefContainsCGPoint is unavailable at run time;
 // use [TryIconRefContainsCGPoint] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461049-iconrefcontainscgpoint
 func IconRefContainsCGPoint(testPt unsafe.Pointer, iconRect unsafe.Pointer, align IconAlignmentType, iconServicesUsageFlags uint32, theIconRef unsafe.Pointer) bool {
@@ -3966,22 +4319,25 @@ func IconRefContainsCGPoint(testPt unsafe.Pointer, iconRect unsafe.Pointer, alig
 	return result
 }
 
-var _iconRefIntersectsCGRect func(testRect unsafe.Pointer, iconRect unsafe.Pointer, align IconAlignmentType, iconServicesUsageFlags uint32, theIconRef unsafe.Pointer) bool
+var _iconRefIntersectsCGRectSymbol uintptr
 var _iconRefIntersectsCGRectErr error
 
 // TryIconRefIntersectsCGRect is like [IconRefIntersectsCGRect] but returns an error
 // instead of panicking if IconRefIntersectsCGRect is unavailable at run time.
 func TryIconRefIntersectsCGRect(testRect unsafe.Pointer, iconRect unsafe.Pointer, align IconAlignmentType, iconServicesUsageFlags uint32, theIconRef unsafe.Pointer) (bool, error) {
-	if _iconRefIntersectsCGRect == nil {
+	if _iconRefIntersectsCGRectSymbol == 0 {
 		return false, symbolCallError("IconRefIntersectsCGRect", "10.5", _iconRefIntersectsCGRectErr)
 	}
-	return _iconRefIntersectsCGRect(testRect, iconRect, align, iconServicesUsageFlags, theIconRef), nil
+	_r1 := appleffi.Call5(_iconRefIntersectsCGRectSymbol, uintptr(testRect), uintptr(iconRect), uintptr(align), uintptr(iconServicesUsageFlags), uintptr(theIconRef))
+	return byte(_r1) != 0, nil
 }
 
 // IconRefIntersectsCGRect.
 //
 // It panics if IconRefIntersectsCGRect is unavailable at run time;
 // use [TryIconRefIntersectsCGRect] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462553-iconrefintersectscgrect
 func IconRefIntersectsCGRect(testRect unsafe.Pointer, iconRect unsafe.Pointer, align IconAlignmentType, iconServicesUsageFlags uint32, theIconRef unsafe.Pointer) bool {
@@ -3992,22 +4348,25 @@ func IconRefIntersectsCGRect(testRect unsafe.Pointer, iconRect unsafe.Pointer, a
 	return result
 }
 
-var _iconRefToHIShape func(iconRect unsafe.Pointer, align IconAlignmentType, iconServicesUsageFlags uint32, theIconRef unsafe.Pointer) HIShapeRef
+var _iconRefToHIShapeSymbol uintptr
 var _iconRefToHIShapeErr error
 
 // TryIconRefToHIShape is like [IconRefToHIShape] but returns an error
 // instead of panicking if IconRefToHIShape is unavailable at run time.
 func TryIconRefToHIShape(iconRect unsafe.Pointer, align IconAlignmentType, iconServicesUsageFlags uint32, theIconRef unsafe.Pointer) (HIShapeRef, error) {
-	if _iconRefToHIShape == nil {
+	if _iconRefToHIShapeSymbol == 0 {
 		return *new(HIShapeRef), symbolCallError("IconRefToHIShape", "10.5", _iconRefToHIShapeErr)
 	}
-	return _iconRefToHIShape(iconRect, align, iconServicesUsageFlags, theIconRef), nil
+	_r1 := appleffi.Call4(_iconRefToHIShapeSymbol, uintptr(iconRect), uintptr(align), uintptr(iconServicesUsageFlags), uintptr(theIconRef))
+	return HIShapeRef(_r1), nil
 }
 
 // IconRefToHIShape.
 //
 // It panics if IconRefToHIShape is unavailable at run time;
 // use [TryIconRefToHIShape] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464005-iconreftohishape
 func IconRefToHIShape(iconRect unsafe.Pointer, align IconAlignmentType, iconServicesUsageFlags uint32, theIconRef unsafe.Pointer) HIShapeRef {
@@ -4018,22 +4377,25 @@ func IconRefToHIShape(iconRect unsafe.Pointer, align IconAlignmentType, iconServ
 	return result
 }
 
-var _iconRefToIconFamily func(theIconRef unsafe.Pointer, whichIcons IconSelectorValue, iconFamily *coreservices.IconFamilyHandle) int16
+var _iconRefToIconFamilySymbol uintptr
 var _iconRefToIconFamilyErr error
 
 // TryIconRefToIconFamily is like [IconRefToIconFamily] but returns an error
 // instead of panicking if IconRefToIconFamily is unavailable at run time.
 func TryIconRefToIconFamily(theIconRef unsafe.Pointer, whichIcons IconSelectorValue, iconFamily *coreservices.IconFamilyHandle) (int16, error) {
-	if _iconRefToIconFamily == nil {
+	if _iconRefToIconFamilySymbol == 0 {
 		return 0, symbolCallError("IconRefToIconFamily", "10.0", _iconRefToIconFamilyErr)
 	}
-	return _iconRefToIconFamily(theIconRef, whichIcons, iconFamily), nil
+	_r1 := appleffi.Call3(_iconRefToIconFamilySymbol, uintptr(theIconRef), uintptr(whichIcons), uintptr(unsafe.Pointer(iconFamily)))
+	return int16(_r1), nil
 }
 
 // IconRefToIconFamily.
 //
 // It panics if IconRefToIconFamily is unavailable at run time;
 // use [TryIconRefToIconFamily] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459977-iconreftoiconfamily
 func IconRefToIconFamily(theIconRef unsafe.Pointer, whichIcons IconSelectorValue, iconFamily *coreservices.IconFamilyHandle) int16 {
@@ -4061,6 +4423,8 @@ func TryInvokeIconActionUPP(theType uint32, theIcon *kernel.Handle, yourDataPtr 
 // It panics if InvokeIconActionUPP is unavailable at run time;
 // use [TryInvokeIconActionUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1464116-invokeiconactionupp
 func InvokeIconActionUPP(theType uint32, theIcon *kernel.Handle, yourDataPtr unsafe.Pointer, userUPP IconActionUPP) int16 {
 	result, callErr := TryInvokeIconActionUPP(theType, theIcon, yourDataPtr, userUPP)
@@ -4086,6 +4450,8 @@ func TryInvokeIconGetterUPP(theType uint32, yourDataPtr unsafe.Pointer, userUPP 
 //
 // It panics if InvokeIconGetterUPP is unavailable at run time;
 // use [TryInvokeIconGetterUPP] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460976-invokeicongetterupp
 func InvokeIconGetterUPP(theType uint32, yourDataPtr unsafe.Pointer, userUPP IconGetterUPP) kernel.Handle {
@@ -4114,6 +4480,8 @@ func TryInvokeSpeechDoneUPP(chan_ *SpeechChannelRecord, refCon uintptr, userUPP 
 // It panics if InvokeSpeechDoneUPP is unavailable at run time;
 // use [TryInvokeSpeechDoneUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552215-invokespeechdoneupp
@@ -4140,6 +4508,8 @@ func TryInvokeSpeechErrorUPP(chan_ *SpeechChannelRecord, refCon uintptr, theErro
 //
 // It panics if InvokeSpeechErrorUPP is unavailable at run time;
 // use [TryInvokeSpeechErrorUPP] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -4168,6 +4538,8 @@ func TryInvokeSpeechPhonemeUPP(chan_ *SpeechChannelRecord, refCon uintptr, phone
 // It panics if InvokeSpeechPhonemeUPP is unavailable at run time;
 // use [TryInvokeSpeechPhonemeUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552234-invokespeechphonemeupp
@@ -4194,6 +4566,8 @@ func TryInvokeSpeechSyncUPP(chan_ *SpeechChannelRecord, refCon uintptr, syncMess
 //
 // It panics if InvokeSpeechSyncUPP is unavailable at run time;
 // use [TryInvokeSpeechSyncUPP] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -4222,6 +4596,8 @@ func TryInvokeSpeechTextDoneUPP(chan_ *SpeechChannelRecord, refCon uintptr, next
 // It panics if InvokeSpeechTextDoneUPP is unavailable at run time;
 // use [TryInvokeSpeechTextDoneUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552249-invokespeechtextdoneupp
@@ -4249,6 +4625,8 @@ func TryInvokeSpeechWordUPP(chan_ *SpeechChannelRecord, refCon uintptr, wordPos 
 // It panics if InvokeSpeechWordUPP is unavailable at run time;
 // use [TryInvokeSpeechWordUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552227-invokespeechwordupp
@@ -4258,22 +4636,25 @@ func InvokeSpeechWordUPP(chan_ *SpeechChannelRecord, refCon uintptr, wordPos uin
 	}
 }
 
-var _isIconRefMaskEmpty func(iconRef unsafe.Pointer) bool
+var _isIconRefMaskEmptySymbol uintptr
 var _isIconRefMaskEmptyErr error
 
 // TryIsIconRefMaskEmpty is like [IsIconRefMaskEmpty] but returns an error
 // instead of panicking if IsIconRefMaskEmpty is unavailable at run time.
 func TryIsIconRefMaskEmpty(iconRef unsafe.Pointer) (bool, error) {
-	if _isIconRefMaskEmpty == nil {
+	if _isIconRefMaskEmptySymbol == 0 {
 		return false, symbolCallError("IsIconRefMaskEmpty", "10.0", _isIconRefMaskEmptyErr)
 	}
-	return _isIconRefMaskEmpty(iconRef), nil
+	_r1 := appleffi.Call1(_isIconRefMaskEmptySymbol, uintptr(iconRef))
+	return byte(_r1) != 0, nil
 }
 
 // IsIconRefMaskEmpty.
 //
 // It panics if IsIconRefMaskEmpty is unavailable at run time;
 // use [TryIsIconRefMaskEmpty] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464419-isiconrefmaskempty
 func IsIconRefMaskEmpty(iconRef unsafe.Pointer) bool {
@@ -4284,22 +4665,25 @@ func IsIconRefMaskEmpty(iconRef unsafe.Pointer) bool {
 	return result
 }
 
-var _isProcessVisible func(psn *ProcessSerialNumber) bool
+var _isProcessVisibleSymbol uintptr
 var _isProcessVisibleErr error
 
 // TryIsProcessVisible is like [IsProcessVisible] but returns an error
 // instead of panicking if IsProcessVisible is unavailable at run time.
 func TryIsProcessVisible(psn *ProcessSerialNumber) (bool, error) {
-	if _isProcessVisible == nil {
+	if _isProcessVisibleSymbol == 0 {
 		return false, symbolCallError("IsProcessVisible", "10.1", _isProcessVisibleErr)
 	}
-	return _isProcessVisible(psn), nil
+	_r1 := appleffi.Call1(_isProcessVisibleSymbol, uintptr(unsafe.Pointer(psn)))
+	return byte(_r1) != 0, nil
 }
 
 // IsProcessVisible.
 //
 // It panics if IsProcessVisible is unavailable at run time;
 // use [TryIsProcessVisible] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -4312,22 +4696,25 @@ func IsProcessVisible(psn *ProcessSerialNumber) bool {
 	return result
 }
 
-var _killProcess func(inProcess *ProcessSerialNumber) int16
+var _killProcessSymbol uintptr
 var _killProcessErr error
 
 // TryKillProcess is like [KillProcess] but returns an error
 // instead of panicking if KillProcess is unavailable at run time.
 func TryKillProcess(inProcess *ProcessSerialNumber) (int16, error) {
-	if _killProcess == nil {
+	if _killProcessSymbol == 0 {
 		return 0, symbolCallError("KillProcess", "10.2", _killProcessErr)
 	}
-	return _killProcess(inProcess), nil
+	_r1 := appleffi.Call1(_killProcessSymbol, uintptr(unsafe.Pointer(inProcess)))
+	return int16(_r1), nil
 }
 
 // KillProcess.
 //
 // It panics if KillProcess is unavailable at run time;
 // use [TryKillProcess] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -4357,6 +4744,8 @@ func TryLaunchApplication(LaunchParams LaunchPBPtr) (int16, error) {
 // It panics if LaunchApplication is unavailable at run time;
 // use [TryLaunchApplication] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1501089-launchapplication
@@ -4368,22 +4757,25 @@ func LaunchApplication(LaunchParams LaunchPBPtr) int16 {
 	return result
 }
 
-var _makeVoiceSpec func(creator uint32, id uint32, voice unsafe.Pointer) int16
+var _makeVoiceSpecSymbol uintptr
 var _makeVoiceSpecErr error
 
 // TryMakeVoiceSpec is like [MakeVoiceSpec] but returns an error
 // instead of panicking if MakeVoiceSpec is unavailable at run time.
 func TryMakeVoiceSpec(creator uint32, id uint32, voice unsafe.Pointer) (int16, error) {
-	if _makeVoiceSpec == nil {
+	if _makeVoiceSpecSymbol == 0 {
 		return 0, symbolCallError("MakeVoiceSpec", "10.0", _makeVoiceSpecErr)
 	}
-	return _makeVoiceSpec(creator, id, voice), nil
+	_r1 := appleffi.Call3(_makeVoiceSpecSymbol, uintptr(creator), uintptr(id), uintptr(voice))
+	return int16(_r1), nil
 }
 
 // MakeVoiceSpec sets the fields of a voice specification structure.
 //
 // It panics if MakeVoiceSpec is unavailable at run time;
 // use [TryMakeVoiceSpec] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -4418,6 +4810,8 @@ func TryNewIconActionUPP(userRoutine IconActionProcPtr) (IconActionUPP, error) {
 // It panics if NewIconActionUPP is unavailable at run time;
 // use [TryNewIconActionUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462738-newiconactionupp
 func NewIconActionUPP(userRoutine IconActionProcPtr) IconActionUPP {
 	result, callErr := TryNewIconActionUPP(userRoutine)
@@ -4449,6 +4843,8 @@ func TryNewIconGetterUPP(userRoutine IconGetterProcPtr) (IconGetterUPP, error) {
 // It panics if NewIconGetterUPP is unavailable at run time;
 // use [TryNewIconGetterUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1458777-newicongetterupp
 func NewIconGetterUPP(userRoutine IconGetterProcPtr) IconGetterUPP {
 	result, callErr := TryNewIconGetterUPP(userRoutine)
@@ -4458,22 +4854,25 @@ func NewIconGetterUPP(userRoutine IconGetterProcPtr) IconGetterUPP {
 	return result
 }
 
-var _newSpeechChannel func(voice unsafe.Pointer, chan_ **SpeechChannelRecord) int16
+var _newSpeechChannelSymbol uintptr
 var _newSpeechChannelErr error
 
 // TryNewSpeechChannel is like [NewSpeechChannel] but returns an error
 // instead of panicking if NewSpeechChannel is unavailable at run time.
 func TryNewSpeechChannel(voice unsafe.Pointer, chan_ **SpeechChannelRecord) (int16, error) {
-	if _newSpeechChannel == nil {
+	if _newSpeechChannelSymbol == 0 {
 		return 0, symbolCallError("NewSpeechChannel", "10.0", _newSpeechChannelErr)
 	}
-	return _newSpeechChannel(voice, chan_), nil
+	_r1 := appleffi.Call2(_newSpeechChannelSymbol, uintptr(voice), uintptr(unsafe.Pointer(chan_)))
+	return int16(_r1), nil
 }
 
 // NewSpeechChannel creates a new speech channel.
 //
 // It panics if NewSpeechChannel is unavailable at run time;
 // use [TryNewSpeechChannel] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -4508,6 +4907,8 @@ func TryNewSpeechDoneUPP(userRoutine SpeechDoneProcPtr) (SpeechDoneUPP, error) {
 // It panics if NewSpeechDoneUPP is unavailable at run time;
 // use [TryNewSpeechDoneUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552218-newspeechdoneupp
@@ -4540,6 +4941,8 @@ func TryNewSpeechErrorUPP(userRoutine SpeechErrorProcPtr) (SpeechErrorUPP, error
 //
 // It panics if NewSpeechErrorUPP is unavailable at run time;
 // use [TryNewSpeechErrorUPP] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -4574,6 +4977,8 @@ func TryNewSpeechPhonemeUPP(userRoutine SpeechPhonemeProcPtr) (SpeechPhonemeUPP,
 // It panics if NewSpeechPhonemeUPP is unavailable at run time;
 // use [TryNewSpeechPhonemeUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552225-newspeechphonemeupp
@@ -4606,6 +5011,8 @@ func TryNewSpeechSyncUPP(userRoutine SpeechSyncProcPtr) (SpeechSyncUPP, error) {
 //
 // It panics if NewSpeechSyncUPP is unavailable at run time;
 // use [TryNewSpeechSyncUPP] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -4640,6 +5047,8 @@ func TryNewSpeechTextDoneUPP(userRoutine SpeechTextDoneProcPtr) (SpeechTextDoneU
 // It panics if NewSpeechTextDoneUPP is unavailable at run time;
 // use [TryNewSpeechTextDoneUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552247-newspeechtextdoneupp
@@ -4673,6 +5082,8 @@ func TryNewSpeechWordUPP(userRoutine SpeechWordProcPtr) (SpeechWordUPP, error) {
 // It panics if NewSpeechWordUPP is unavailable at run time;
 // use [TryNewSpeechWordUPP] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552230-newspeechwordupp
@@ -4684,22 +5095,25 @@ func NewSpeechWordUPP(userRoutine SpeechWordProcPtr) SpeechWordUPP {
 	return result
 }
 
-var _pMCGImageCreateWithEPSDataProvider func(epsDataProvider coregraphics.CGDataProviderRef, epsPreview coregraphics.CGImageRef) coregraphics.CGImageRef
+var _pMCGImageCreateWithEPSDataProviderSymbol uintptr
 var _pMCGImageCreateWithEPSDataProviderErr error
 
 // TryPMCGImageCreateWithEPSDataProvider is like [PMCGImageCreateWithEPSDataProvider] but returns an error
 // instead of panicking if PMCGImageCreateWithEPSDataProvider is unavailable at run time.
 func TryPMCGImageCreateWithEPSDataProvider(epsDataProvider coregraphics.CGDataProviderRef, epsPreview coregraphics.CGImageRef) (coregraphics.CGImageRef, error) {
-	if _pMCGImageCreateWithEPSDataProvider == nil {
+	if _pMCGImageCreateWithEPSDataProviderSymbol == 0 {
 		return *new(coregraphics.CGImageRef), symbolCallError("PMCGImageCreateWithEPSDataProvider", "10.1", _pMCGImageCreateWithEPSDataProviderErr)
 	}
-	return _pMCGImageCreateWithEPSDataProvider(epsDataProvider, epsPreview), nil
+	_r1 := appleffi.Call2(_pMCGImageCreateWithEPSDataProviderSymbol, uintptr(epsDataProvider), uintptr(epsPreview))
+	return coregraphics.CGImageRef(_r1), nil
 }
 
 // PMCGImageCreateWithEPSDataProvider creates an image that references both the PostScript contents of EPS data and a preview (proxy) image for the data.
 //
 // It panics if PMCGImageCreateWithEPSDataProvider is unavailable at run time;
 // use [TryPMCGImageCreateWithEPSDataProvider] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462361-pmcgimagecreatewithepsdataprovid
 func PMCGImageCreateWithEPSDataProvider(epsDataProvider coregraphics.CGDataProviderRef, epsPreview coregraphics.CGImageRef) coregraphics.CGImageRef {
@@ -4710,22 +5124,25 @@ func PMCGImageCreateWithEPSDataProvider(epsDataProvider coregraphics.CGDataProvi
 	return result
 }
 
-var _pMCopyAvailablePPDs func(domain PMPPDDomain, ppds *corefoundation.CFArrayRef) int32
+var _pMCopyAvailablePPDsSymbol uintptr
 var _pMCopyAvailablePPDsErr error
 
 // TryPMCopyAvailablePPDs is like [PMCopyAvailablePPDs] but returns an error
 // instead of panicking if PMCopyAvailablePPDs is unavailable at run time.
 func TryPMCopyAvailablePPDs(domain PMPPDDomain, ppds *corefoundation.CFArrayRef) (int32, error) {
-	if _pMCopyAvailablePPDs == nil {
+	if _pMCopyAvailablePPDsSymbol == 0 {
 		return 0, symbolCallError("PMCopyAvailablePPDs", "10.3", _pMCopyAvailablePPDsErr)
 	}
-	return _pMCopyAvailablePPDs(domain, ppds), nil
+	_r1 := appleffi.Call2(_pMCopyAvailablePPDsSymbol, uintptr(domain), uintptr(unsafe.Pointer(ppds)))
+	return int32(_r1), nil
 }
 
 // PMCopyAvailablePPDs obtains the list of PostScript printer description (PPD) files in a PPD domain.
 //
 // It panics if PMCopyAvailablePPDs is unavailable at run time;
 // use [TryPMCopyAvailablePPDs] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464170-pmcopyavailableppds
 func PMCopyAvailablePPDs(domain PMPPDDomain, ppds *corefoundation.CFArrayRef) int32 {
@@ -4736,22 +5153,25 @@ func PMCopyAvailablePPDs(domain PMPPDDomain, ppds *corefoundation.CFArrayRef) in
 	return result
 }
 
-var _pMCopyLocalizedPPD func(ppd corefoundation.CFURLRef, localizedPPD *corefoundation.CFURLRef) int32
+var _pMCopyLocalizedPPDSymbol uintptr
 var _pMCopyLocalizedPPDErr error
 
 // TryPMCopyLocalizedPPD is like [PMCopyLocalizedPPD] but returns an error
 // instead of panicking if PMCopyLocalizedPPD is unavailable at run time.
 func TryPMCopyLocalizedPPD(ppd corefoundation.CFURLRef, localizedPPD *corefoundation.CFURLRef) (int32, error) {
-	if _pMCopyLocalizedPPD == nil {
+	if _pMCopyLocalizedPPDSymbol == 0 {
 		return 0, symbolCallError("PMCopyLocalizedPPD", "10.3", _pMCopyLocalizedPPDErr)
 	}
-	return _pMCopyLocalizedPPD(ppd, localizedPPD), nil
+	_r1 := appleffi.Call2(_pMCopyLocalizedPPDSymbol, uintptr(ppd), uintptr(unsafe.Pointer(localizedPPD)))
+	return int32(_r1), nil
 }
 
 // PMCopyLocalizedPPD obtains a localized PostScript printer description (PPD) file.
 //
 // It panics if PMCopyLocalizedPPD is unavailable at run time;
 // use [TryPMCopyLocalizedPPD] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459690-pmcopylocalizedppd
 func PMCopyLocalizedPPD(ppd corefoundation.CFURLRef, localizedPPD *corefoundation.CFURLRef) int32 {
@@ -4762,22 +5182,25 @@ func PMCopyLocalizedPPD(ppd corefoundation.CFURLRef, localizedPPD *corefoundatio
 	return result
 }
 
-var _pMCopyPPDData func(ppd corefoundation.CFURLRef, data *corefoundation.CFDataRef) int32
+var _pMCopyPPDDataSymbol uintptr
 var _pMCopyPPDDataErr error
 
 // TryPMCopyPPDData is like [PMCopyPPDData] but returns an error
 // instead of panicking if PMCopyPPDData is unavailable at run time.
 func TryPMCopyPPDData(ppd corefoundation.CFURLRef, data *corefoundation.CFDataRef) (int32, error) {
-	if _pMCopyPPDData == nil {
+	if _pMCopyPPDDataSymbol == 0 {
 		return 0, symbolCallError("PMCopyPPDData", "10.3", _pMCopyPPDDataErr)
 	}
-	return _pMCopyPPDData(ppd, data), nil
+	_r1 := appleffi.Call2(_pMCopyPPDDataSymbol, uintptr(ppd), uintptr(unsafe.Pointer(data)))
+	return int32(_r1), nil
 }
 
 // PMCopyPPDData obtains the uncompressed PPD data for a PostScript printer description (PPD) file.
 //
 // It panics if PMCopyPPDData is unavailable at run time;
 // use [TryPMCopyPPDData] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460345-pmcopyppddata
 func PMCopyPPDData(ppd corefoundation.CFURLRef, data *corefoundation.CFDataRef) int32 {
@@ -4788,22 +5211,25 @@ func PMCopyPPDData(ppd corefoundation.CFURLRef, data *corefoundation.CFDataRef) 
 	return result
 }
 
-var _pMCopyPageFormat func(formatSrc uintptr, formatDest uintptr) int32
+var _pMCopyPageFormatSymbol uintptr
 var _pMCopyPageFormatErr error
 
 // TryPMCopyPageFormat is like [PMCopyPageFormat] but returns an error
 // instead of panicking if PMCopyPageFormat is unavailable at run time.
 func TryPMCopyPageFormat(formatSrc uintptr, formatDest uintptr) (int32, error) {
-	if _pMCopyPageFormat == nil {
+	if _pMCopyPageFormatSymbol == 0 {
 		return 0, symbolCallError("PMCopyPageFormat", "10.0", _pMCopyPageFormatErr)
 	}
-	return _pMCopyPageFormat(formatSrc, formatDest), nil
+	_r1 := appleffi.Call2(_pMCopyPageFormatSymbol, formatSrc, formatDest)
+	return int32(_r1), nil
 }
 
 // PMCopyPageFormat copies the settings from one page format object into another.
 //
 // It panics if PMCopyPageFormat is unavailable at run time;
 // use [TryPMCopyPageFormat] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464669-pmcopypageformat
 func PMCopyPageFormat(formatSrc uintptr, formatDest uintptr) int32 {
@@ -4814,22 +5240,25 @@ func PMCopyPageFormat(formatSrc uintptr, formatDest uintptr) int32 {
 	return result
 }
 
-var _pMCopyPrintSettings func(settingSrc uintptr, settingDest uintptr) int32
+var _pMCopyPrintSettingsSymbol uintptr
 var _pMCopyPrintSettingsErr error
 
 // TryPMCopyPrintSettings is like [PMCopyPrintSettings] but returns an error
 // instead of panicking if PMCopyPrintSettings is unavailable at run time.
 func TryPMCopyPrintSettings(settingSrc uintptr, settingDest uintptr) (int32, error) {
-	if _pMCopyPrintSettings == nil {
+	if _pMCopyPrintSettingsSymbol == 0 {
 		return 0, symbolCallError("PMCopyPrintSettings", "10.0", _pMCopyPrintSettingsErr)
 	}
-	return _pMCopyPrintSettings(settingSrc, settingDest), nil
+	_r1 := appleffi.Call2(_pMCopyPrintSettingsSymbol, settingSrc, settingDest)
+	return int32(_r1), nil
 }
 
 // PMCopyPrintSettings copies the settings from one print settings object into another.
 //
 // It panics if PMCopyPrintSettings is unavailable at run time;
 // use [TryPMCopyPrintSettings] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462491-pmcopyprintsettings
 func PMCopyPrintSettings(settingSrc uintptr, settingDest uintptr) int32 {
@@ -4840,22 +5269,25 @@ func PMCopyPrintSettings(settingSrc uintptr, settingDest uintptr) int32 {
 	return result
 }
 
-var _pMCreateGenericPrinter func(printer *uintptr) int32
+var _pMCreateGenericPrinterSymbol uintptr
 var _pMCreateGenericPrinterErr error
 
 // TryPMCreateGenericPrinter is like [PMCreateGenericPrinter] but returns an error
 // instead of panicking if PMCreateGenericPrinter is unavailable at run time.
 func TryPMCreateGenericPrinter(printer *uintptr) (int32, error) {
-	if _pMCreateGenericPrinter == nil {
+	if _pMCreateGenericPrinterSymbol == 0 {
 		return 0, symbolCallError("PMCreateGenericPrinter", "10.5", _pMCreateGenericPrinterErr)
 	}
-	return _pMCreateGenericPrinter(printer), nil
+	_r1 := appleffi.Call1(_pMCreateGenericPrinterSymbol, uintptr(unsafe.Pointer(printer)))
+	return int32(_r1), nil
 }
 
 // PMCreateGenericPrinter creates a generic printer object.
 //
 // It panics if PMCreateGenericPrinter is unavailable at run time;
 // use [TryPMCreateGenericPrinter] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461960-pmcreategenericprinter
 func PMCreateGenericPrinter(printer *uintptr) int32 {
@@ -4866,22 +5298,25 @@ func PMCreateGenericPrinter(printer *uintptr) int32 {
 	return result
 }
 
-var _pMCreatePageFormat func(pageFormat *uintptr) int32
+var _pMCreatePageFormatSymbol uintptr
 var _pMCreatePageFormatErr error
 
 // TryPMCreatePageFormat is like [PMCreatePageFormat] but returns an error
 // instead of panicking if PMCreatePageFormat is unavailable at run time.
 func TryPMCreatePageFormat(pageFormat *uintptr) (int32, error) {
-	if _pMCreatePageFormat == nil {
+	if _pMCreatePageFormatSymbol == 0 {
 		return 0, symbolCallError("PMCreatePageFormat", "10.0", _pMCreatePageFormatErr)
 	}
-	return _pMCreatePageFormat(pageFormat), nil
+	_r1 := appleffi.Call1(_pMCreatePageFormatSymbol, uintptr(unsafe.Pointer(pageFormat)))
+	return int32(_r1), nil
 }
 
 // PMCreatePageFormat creates a new page format object.
 //
 // It panics if PMCreatePageFormat is unavailable at run time;
 // use [TryPMCreatePageFormat] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459485-pmcreatepageformat
 func PMCreatePageFormat(pageFormat *uintptr) int32 {
@@ -4892,22 +5327,25 @@ func PMCreatePageFormat(pageFormat *uintptr) int32 {
 	return result
 }
 
-var _pMCreatePageFormatWithPMPaper func(pageFormat *uintptr, paper uintptr) int32
+var _pMCreatePageFormatWithPMPaperSymbol uintptr
 var _pMCreatePageFormatWithPMPaperErr error
 
 // TryPMCreatePageFormatWithPMPaper is like [PMCreatePageFormatWithPMPaper] but returns an error
 // instead of panicking if PMCreatePageFormatWithPMPaper is unavailable at run time.
 func TryPMCreatePageFormatWithPMPaper(pageFormat *uintptr, paper uintptr) (int32, error) {
-	if _pMCreatePageFormatWithPMPaper == nil {
+	if _pMCreatePageFormatWithPMPaperSymbol == 0 {
 		return 0, symbolCallError("PMCreatePageFormatWithPMPaper", "10.3", _pMCreatePageFormatWithPMPaperErr)
 	}
-	return _pMCreatePageFormatWithPMPaper(pageFormat, paper), nil
+	_r1 := appleffi.Call2(_pMCreatePageFormatWithPMPaperSymbol, uintptr(unsafe.Pointer(pageFormat)), paper)
+	return int32(_r1), nil
 }
 
 // PMCreatePageFormatWithPMPaper creates a page format object with a specified paper.
 //
 // It panics if PMCreatePageFormatWithPMPaper is unavailable at run time;
 // use [TryPMCreatePageFormatWithPMPaper] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459274-pmcreatepageformatwithpmpaper
 func PMCreatePageFormatWithPMPaper(pageFormat *uintptr, paper uintptr) int32 {
@@ -4918,22 +5356,25 @@ func PMCreatePageFormatWithPMPaper(pageFormat *uintptr, paper uintptr) int32 {
 	return result
 }
 
-var _pMCreatePrintSettings func(printSettings *uintptr) int32
+var _pMCreatePrintSettingsSymbol uintptr
 var _pMCreatePrintSettingsErr error
 
 // TryPMCreatePrintSettings is like [PMCreatePrintSettings] but returns an error
 // instead of panicking if PMCreatePrintSettings is unavailable at run time.
 func TryPMCreatePrintSettings(printSettings *uintptr) (int32, error) {
-	if _pMCreatePrintSettings == nil {
+	if _pMCreatePrintSettingsSymbol == 0 {
 		return 0, symbolCallError("PMCreatePrintSettings", "10.0", _pMCreatePrintSettingsErr)
 	}
-	return _pMCreatePrintSettings(printSettings), nil
+	_r1 := appleffi.Call1(_pMCreatePrintSettingsSymbol, uintptr(unsafe.Pointer(printSettings)))
+	return int32(_r1), nil
 }
 
 // PMCreatePrintSettings creates a new print settings object.
 //
 // It panics if PMCreatePrintSettings is unavailable at run time;
 // use [TryPMCreatePrintSettings] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463239-pmcreateprintsettings
 func PMCreatePrintSettings(printSettings *uintptr) int32 {
@@ -4944,22 +5385,25 @@ func PMCreatePrintSettings(printSettings *uintptr) int32 {
 	return result
 }
 
-var _pMCreateSession func(printSession *PMPrintSession) int32
+var _pMCreateSessionSymbol uintptr
 var _pMCreateSessionErr error
 
 // TryPMCreateSession is like [PMCreateSession] but returns an error
 // instead of panicking if PMCreateSession is unavailable at run time.
 func TryPMCreateSession(printSession *PMPrintSession) (int32, error) {
-	if _pMCreateSession == nil {
+	if _pMCreateSessionSymbol == 0 {
 		return 0, symbolCallError("PMCreateSession", "10.0", _pMCreateSessionErr)
 	}
-	return _pMCreateSession(printSession), nil
+	_r1 := appleffi.Call1(_pMCreateSessionSymbol, uintptr(unsafe.Pointer(printSession)))
+	return int32(_r1), nil
 }
 
 // PMCreateSession creates and initializes a printing session object and creates a context for printing operations.
 //
 // It panics if PMCreateSession is unavailable at run time;
 // use [TryPMCreateSession] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463247-pmcreatesession
 func PMCreateSession(printSession *PMPrintSession) int32 {
@@ -4970,22 +5414,25 @@ func PMCreateSession(printSession *PMPrintSession) int32 {
 	return result
 }
 
-var _pMGetAdjustedPageRect func(pageFormat uintptr, pageRect unsafe.Pointer) int32
+var _pMGetAdjustedPageRectSymbol uintptr
 var _pMGetAdjustedPageRectErr error
 
 // TryPMGetAdjustedPageRect is like [PMGetAdjustedPageRect] but returns an error
 // instead of panicking if PMGetAdjustedPageRect is unavailable at run time.
 func TryPMGetAdjustedPageRect(pageFormat uintptr, pageRect unsafe.Pointer) (int32, error) {
-	if _pMGetAdjustedPageRect == nil {
+	if _pMGetAdjustedPageRectSymbol == 0 {
 		return 0, symbolCallError("PMGetAdjustedPageRect", "10.0", _pMGetAdjustedPageRectErr)
 	}
-	return _pMGetAdjustedPageRect(pageFormat, pageRect), nil
+	_r1 := appleffi.Call2(_pMGetAdjustedPageRectSymbol, pageFormat, uintptr(pageRect))
+	return int32(_r1), nil
 }
 
 // PMGetAdjustedPageRect obtains the imageable area or page rectangle, taking into account orientation, application drawing resolution, and scaling settings.
 //
 // It panics if PMGetAdjustedPageRect is unavailable at run time;
 // use [TryPMGetAdjustedPageRect] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461543-pmgetadjustedpagerect
 func PMGetAdjustedPageRect(pageFormat uintptr, pageRect unsafe.Pointer) int32 {
@@ -4996,22 +5443,25 @@ func PMGetAdjustedPageRect(pageFormat uintptr, pageRect unsafe.Pointer) int32 {
 	return result
 }
 
-var _pMGetAdjustedPaperRect func(pageFormat uintptr, paperRect unsafe.Pointer) int32
+var _pMGetAdjustedPaperRectSymbol uintptr
 var _pMGetAdjustedPaperRectErr error
 
 // TryPMGetAdjustedPaperRect is like [PMGetAdjustedPaperRect] but returns an error
 // instead of panicking if PMGetAdjustedPaperRect is unavailable at run time.
 func TryPMGetAdjustedPaperRect(pageFormat uintptr, paperRect unsafe.Pointer) (int32, error) {
-	if _pMGetAdjustedPaperRect == nil {
+	if _pMGetAdjustedPaperRectSymbol == 0 {
 		return 0, symbolCallError("PMGetAdjustedPaperRect", "10.0", _pMGetAdjustedPaperRectErr)
 	}
-	return _pMGetAdjustedPaperRect(pageFormat, paperRect), nil
+	_r1 := appleffi.Call2(_pMGetAdjustedPaperRectSymbol, pageFormat, uintptr(paperRect))
+	return int32(_r1), nil
 }
 
 // PMGetAdjustedPaperRect obtains the rectangle defining the paper size, taking into account orientation, application drawing resolution, and scaling settings.
 //
 // It panics if PMGetAdjustedPaperRect is unavailable at run time;
 // use [TryPMGetAdjustedPaperRect] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459167-pmgetadjustedpaperrect
 func PMGetAdjustedPaperRect(pageFormat uintptr, paperRect unsafe.Pointer) int32 {
@@ -5022,22 +5472,25 @@ func PMGetAdjustedPaperRect(pageFormat uintptr, paperRect unsafe.Pointer) int32 
 	return result
 }
 
-var _pMGetCollate func(printSettings uintptr, collate unsafe.Pointer) int32
+var _pMGetCollateSymbol uintptr
 var _pMGetCollateErr error
 
 // TryPMGetCollate is like [PMGetCollate] but returns an error
 // instead of panicking if PMGetCollate is unavailable at run time.
 func TryPMGetCollate(printSettings uintptr, collate unsafe.Pointer) (int32, error) {
-	if _pMGetCollate == nil {
+	if _pMGetCollateSymbol == 0 {
 		return 0, symbolCallError("PMGetCollate", "10.2", _pMGetCollateErr)
 	}
-	return _pMGetCollate(printSettings, collate), nil
+	_r1 := appleffi.Call2(_pMGetCollateSymbol, printSettings, uintptr(collate))
+	return int32(_r1), nil
 }
 
 // PMGetCollate obtains a Boolean value that indicates whether the job collate option is selected.
 //
 // It panics if PMGetCollate is unavailable at run time;
 // use [TryPMGetCollate] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464492-pmgetcollate
 func PMGetCollate(printSettings uintptr, collate unsafe.Pointer) int32 {
@@ -5048,22 +5501,25 @@ func PMGetCollate(printSettings uintptr, collate unsafe.Pointer) int32 {
 	return result
 }
 
-var _pMGetCopies func(printSettings uintptr, copies *uint32) int32
+var _pMGetCopiesSymbol uintptr
 var _pMGetCopiesErr error
 
 // TryPMGetCopies is like [PMGetCopies] but returns an error
 // instead of panicking if PMGetCopies is unavailable at run time.
 func TryPMGetCopies(printSettings uintptr, copies *uint32) (int32, error) {
-	if _pMGetCopies == nil {
+	if _pMGetCopiesSymbol == 0 {
 		return 0, symbolCallError("PMGetCopies", "10.0", _pMGetCopiesErr)
 	}
-	return _pMGetCopies(printSettings, copies), nil
+	_r1 := appleffi.Call2(_pMGetCopiesSymbol, printSettings, uintptr(unsafe.Pointer(copies)))
+	return int32(_r1), nil
 }
 
 // PMGetCopies obtains the number of copies that the user requests to be printed.
 //
 // It panics if PMGetCopies is unavailable at run time;
 // use [TryPMGetCopies] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464480-pmgetcopies
 func PMGetCopies(printSettings uintptr, copies *uint32) int32 {
@@ -5074,22 +5530,25 @@ func PMGetCopies(printSettings uintptr, copies *uint32) int32 {
 	return result
 }
 
-var _pMGetDuplex func(printSettings uintptr, duplexSetting *PMDuplexMode) int32
+var _pMGetDuplexSymbol uintptr
 var _pMGetDuplexErr error
 
 // TryPMGetDuplex is like [PMGetDuplex] but returns an error
 // instead of panicking if PMGetDuplex is unavailable at run time.
 func TryPMGetDuplex(printSettings uintptr, duplexSetting *PMDuplexMode) (int32, error) {
-	if _pMGetDuplex == nil {
+	if _pMGetDuplexSymbol == 0 {
 		return 0, symbolCallError("PMGetDuplex", "10.4", _pMGetDuplexErr)
 	}
-	return _pMGetDuplex(printSettings, duplexSetting), nil
+	_r1 := appleffi.Call2(_pMGetDuplexSymbol, printSettings, uintptr(unsafe.Pointer(duplexSetting)))
+	return int32(_r1), nil
 }
 
 // PMGetDuplex obtains the selected duplex mode.
 //
 // It panics if PMGetDuplex is unavailable at run time;
 // use [TryPMGetDuplex] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1458921-pmgetduplex
 func PMGetDuplex(printSettings uintptr, duplexSetting *PMDuplexMode) int32 {
@@ -5100,22 +5559,25 @@ func PMGetDuplex(printSettings uintptr, duplexSetting *PMDuplexMode) int32 {
 	return result
 }
 
-var _pMGetFirstPage func(printSettings uintptr, first *uint32) int32
+var _pMGetFirstPageSymbol uintptr
 var _pMGetFirstPageErr error
 
 // TryPMGetFirstPage is like [PMGetFirstPage] but returns an error
 // instead of panicking if PMGetFirstPage is unavailable at run time.
 func TryPMGetFirstPage(printSettings uintptr, first *uint32) (int32, error) {
-	if _pMGetFirstPage == nil {
+	if _pMGetFirstPageSymbol == 0 {
 		return 0, symbolCallError("PMGetFirstPage", "10.0", _pMGetFirstPageErr)
 	}
-	return _pMGetFirstPage(printSettings, first), nil
+	_r1 := appleffi.Call2(_pMGetFirstPageSymbol, printSettings, uintptr(unsafe.Pointer(first)))
+	return int32(_r1), nil
 }
 
 // PMGetFirstPage obtains the number of the first page to be printed.
 //
 // It panics if PMGetFirstPage is unavailable at run time;
 // use [TryPMGetFirstPage] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460271-pmgetfirstpage
 func PMGetFirstPage(printSettings uintptr, first *uint32) int32 {
@@ -5126,22 +5588,25 @@ func PMGetFirstPage(printSettings uintptr, first *uint32) int32 {
 	return result
 }
 
-var _pMGetLastPage func(printSettings uintptr, last *uint32) int32
+var _pMGetLastPageSymbol uintptr
 var _pMGetLastPageErr error
 
 // TryPMGetLastPage is like [PMGetLastPage] but returns an error
 // instead of panicking if PMGetLastPage is unavailable at run time.
 func TryPMGetLastPage(printSettings uintptr, last *uint32) (int32, error) {
-	if _pMGetLastPage == nil {
+	if _pMGetLastPageSymbol == 0 {
 		return 0, symbolCallError("PMGetLastPage", "10.0", _pMGetLastPageErr)
 	}
-	return _pMGetLastPage(printSettings, last), nil
+	_r1 := appleffi.Call2(_pMGetLastPageSymbol, printSettings, uintptr(unsafe.Pointer(last)))
+	return int32(_r1), nil
 }
 
 // PMGetLastPage obtains the number of the last page to be printed.
 //
 // It panics if PMGetLastPage is unavailable at run time;
 // use [TryPMGetLastPage] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462747-pmgetlastpage
 func PMGetLastPage(printSettings uintptr, last *uint32) int32 {
@@ -5152,22 +5617,25 @@ func PMGetLastPage(printSettings uintptr, last *uint32) int32 {
 	return result
 }
 
-var _pMGetOrientation func(pageFormat uintptr, orientation *PMOrientation) int32
+var _pMGetOrientationSymbol uintptr
 var _pMGetOrientationErr error
 
 // TryPMGetOrientation is like [PMGetOrientation] but returns an error
 // instead of panicking if PMGetOrientation is unavailable at run time.
 func TryPMGetOrientation(pageFormat uintptr, orientation *PMOrientation) (int32, error) {
-	if _pMGetOrientation == nil {
+	if _pMGetOrientationSymbol == 0 {
 		return 0, symbolCallError("PMGetOrientation", "10.0", _pMGetOrientationErr)
 	}
-	return _pMGetOrientation(pageFormat, orientation), nil
+	_r1 := appleffi.Call2(_pMGetOrientationSymbol, pageFormat, uintptr(unsafe.Pointer(orientation)))
+	return int32(_r1), nil
 }
 
 // PMGetOrientation obtains the current setting for page orientation.
 //
 // It panics if PMGetOrientation is unavailable at run time;
 // use [TryPMGetOrientation] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459144-pmgetorientation
 func PMGetOrientation(pageFormat uintptr, orientation *PMOrientation) int32 {
@@ -5178,22 +5646,25 @@ func PMGetOrientation(pageFormat uintptr, orientation *PMOrientation) int32 {
 	return result
 }
 
-var _pMGetPageFormatExtendedData func(pageFormat uintptr, dataID uint32, size *uint32, extendedData unsafe.Pointer) int32
+var _pMGetPageFormatExtendedDataSymbol uintptr
 var _pMGetPageFormatExtendedDataErr error
 
 // TryPMGetPageFormatExtendedData is like [PMGetPageFormatExtendedData] but returns an error
 // instead of panicking if PMGetPageFormatExtendedData is unavailable at run time.
 func TryPMGetPageFormatExtendedData(pageFormat uintptr, dataID uint32, size *uint32, extendedData unsafe.Pointer) (int32, error) {
-	if _pMGetPageFormatExtendedData == nil {
+	if _pMGetPageFormatExtendedDataSymbol == 0 {
 		return 0, symbolCallError("PMGetPageFormatExtendedData", "10.0", _pMGetPageFormatExtendedDataErr)
 	}
-	return _pMGetPageFormatExtendedData(pageFormat, dataID, size, extendedData), nil
+	_r1 := appleffi.Call4(_pMGetPageFormatExtendedDataSymbol, pageFormat, uintptr(dataID), uintptr(unsafe.Pointer(size)), uintptr(extendedData))
+	return int32(_r1), nil
 }
 
 // PMGetPageFormatExtendedData obtains extended page format data previously stored by your application.
 //
 // It panics if PMGetPageFormatExtendedData is unavailable at run time;
 // use [TryPMGetPageFormatExtendedData] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464455-pmgetpageformatextendeddata
 func PMGetPageFormatExtendedData(pageFormat uintptr, dataID uint32, size *uint32, extendedData unsafe.Pointer) int32 {
@@ -5204,22 +5675,25 @@ func PMGetPageFormatExtendedData(pageFormat uintptr, dataID uint32, size *uint32
 	return result
 }
 
-var _pMGetPageFormatPaper func(format uintptr, paper *uintptr) int32
+var _pMGetPageFormatPaperSymbol uintptr
 var _pMGetPageFormatPaperErr error
 
 // TryPMGetPageFormatPaper is like [PMGetPageFormatPaper] but returns an error
 // instead of panicking if PMGetPageFormatPaper is unavailable at run time.
 func TryPMGetPageFormatPaper(format uintptr, paper *uintptr) (int32, error) {
-	if _pMGetPageFormatPaper == nil {
+	if _pMGetPageFormatPaperSymbol == 0 {
 		return 0, symbolCallError("PMGetPageFormatPaper", "10.3", _pMGetPageFormatPaperErr)
 	}
-	return _pMGetPageFormatPaper(format, paper), nil
+	_r1 := appleffi.Call2(_pMGetPageFormatPaperSymbol, format, uintptr(unsafe.Pointer(paper)))
+	return int32(_r1), nil
 }
 
 // PMGetPageFormatPaper obtains the paper associated with a page format object.
 //
 // It panics if PMGetPageFormatPaper is unavailable at run time;
 // use [TryPMGetPageFormatPaper] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461319-pmgetpageformatpaper
 func PMGetPageFormatPaper(format uintptr, paper *uintptr) int32 {
@@ -5230,22 +5704,25 @@ func PMGetPageFormatPaper(format uintptr, paper *uintptr) int32 {
 	return result
 }
 
-var _pMGetPageRange func(printSettings uintptr, minPage *uint32, maxPage *uint32) int32
+var _pMGetPageRangeSymbol uintptr
 var _pMGetPageRangeErr error
 
 // TryPMGetPageRange is like [PMGetPageRange] but returns an error
 // instead of panicking if PMGetPageRange is unavailable at run time.
 func TryPMGetPageRange(printSettings uintptr, minPage *uint32, maxPage *uint32) (int32, error) {
-	if _pMGetPageRange == nil {
+	if _pMGetPageRangeSymbol == 0 {
 		return 0, symbolCallError("PMGetPageRange", "10.0", _pMGetPageRangeErr)
 	}
-	return _pMGetPageRange(printSettings, minPage, maxPage), nil
+	_r1 := appleffi.Call3(_pMGetPageRangeSymbol, printSettings, uintptr(unsafe.Pointer(minPage)), uintptr(unsafe.Pointer(maxPage)))
+	return int32(_r1), nil
 }
 
 // PMGetPageRange obtains the valid range of pages that can be printed.
 //
 // It panics if PMGetPageRange is unavailable at run time;
 // use [TryPMGetPageRange] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459324-pmgetpagerange
 func PMGetPageRange(printSettings uintptr, minPage *uint32, maxPage *uint32) int32 {
@@ -5256,22 +5733,25 @@ func PMGetPageRange(printSettings uintptr, minPage *uint32, maxPage *uint32) int
 	return result
 }
 
-var _pMGetScale func(pageFormat uintptr, scale unsafe.Pointer) int32
+var _pMGetScaleSymbol uintptr
 var _pMGetScaleErr error
 
 // TryPMGetScale is like [PMGetScale] but returns an error
 // instead of panicking if PMGetScale is unavailable at run time.
 func TryPMGetScale(pageFormat uintptr, scale unsafe.Pointer) (int32, error) {
-	if _pMGetScale == nil {
+	if _pMGetScaleSymbol == 0 {
 		return 0, symbolCallError("PMGetScale", "10.0", _pMGetScaleErr)
 	}
-	return _pMGetScale(pageFormat, scale), nil
+	_r1 := appleffi.Call2(_pMGetScaleSymbol, pageFormat, uintptr(scale))
+	return int32(_r1), nil
 }
 
 // PMGetScale obtains the scaling factor currently applied to the page and paper rectangles.
 //
 // It panics if PMGetScale is unavailable at run time;
 // use [TryPMGetScale] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1458796-pmgetscale
 func PMGetScale(pageFormat uintptr, scale unsafe.Pointer) int32 {
@@ -5282,22 +5762,25 @@ func PMGetScale(pageFormat uintptr, scale unsafe.Pointer) int32 {
 	return result
 }
 
-var _pMGetUnadjustedPageRect func(pageFormat uintptr, pageRect unsafe.Pointer) int32
+var _pMGetUnadjustedPageRectSymbol uintptr
 var _pMGetUnadjustedPageRectErr error
 
 // TryPMGetUnadjustedPageRect is like [PMGetUnadjustedPageRect] but returns an error
 // instead of panicking if PMGetUnadjustedPageRect is unavailable at run time.
 func TryPMGetUnadjustedPageRect(pageFormat uintptr, pageRect unsafe.Pointer) (int32, error) {
-	if _pMGetUnadjustedPageRect == nil {
+	if _pMGetUnadjustedPageRectSymbol == 0 {
 		return 0, symbolCallError("PMGetUnadjustedPageRect", "10.0", _pMGetUnadjustedPageRectErr)
 	}
-	return _pMGetUnadjustedPageRect(pageFormat, pageRect), nil
+	_r1 := appleffi.Call2(_pMGetUnadjustedPageRectSymbol, pageFormat, uintptr(pageRect))
+	return int32(_r1), nil
 }
 
 // PMGetUnadjustedPageRect obtains the imageable area or page rectangle, unaffected by orientation, resolution, or scaling.
 //
 // It panics if PMGetUnadjustedPageRect is unavailable at run time;
 // use [TryPMGetUnadjustedPageRect] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462944-pmgetunadjustedpagerect
 func PMGetUnadjustedPageRect(pageFormat uintptr, pageRect unsafe.Pointer) int32 {
@@ -5308,22 +5791,25 @@ func PMGetUnadjustedPageRect(pageFormat uintptr, pageRect unsafe.Pointer) int32 
 	return result
 }
 
-var _pMGetUnadjustedPaperRect func(pageFormat uintptr, paperRect unsafe.Pointer) int32
+var _pMGetUnadjustedPaperRectSymbol uintptr
 var _pMGetUnadjustedPaperRectErr error
 
 // TryPMGetUnadjustedPaperRect is like [PMGetUnadjustedPaperRect] but returns an error
 // instead of panicking if PMGetUnadjustedPaperRect is unavailable at run time.
 func TryPMGetUnadjustedPaperRect(pageFormat uintptr, paperRect unsafe.Pointer) (int32, error) {
-	if _pMGetUnadjustedPaperRect == nil {
+	if _pMGetUnadjustedPaperRectSymbol == 0 {
 		return 0, symbolCallError("PMGetUnadjustedPaperRect", "10.0", _pMGetUnadjustedPaperRectErr)
 	}
-	return _pMGetUnadjustedPaperRect(pageFormat, paperRect), nil
+	_r1 := appleffi.Call2(_pMGetUnadjustedPaperRectSymbol, pageFormat, uintptr(paperRect))
+	return int32(_r1), nil
 }
 
 // PMGetUnadjustedPaperRect obtains the paper rectangle, unaffected by rotation, resolution, or scaling.
 //
 // It panics if PMGetUnadjustedPaperRect is unavailable at run time;
 // use [TryPMGetUnadjustedPaperRect] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462939-pmgetunadjustedpaperrect
 func PMGetUnadjustedPaperRect(pageFormat uintptr, paperRect unsafe.Pointer) int32 {
@@ -5334,22 +5820,25 @@ func PMGetUnadjustedPaperRect(pageFormat uintptr, paperRect unsafe.Pointer) int3
 	return result
 }
 
-var _pMPageFormatCreateDataRepresentation func(pageFormat uintptr, data *corefoundation.CFDataRef, format PMDataFormat) int32
+var _pMPageFormatCreateDataRepresentationSymbol uintptr
 var _pMPageFormatCreateDataRepresentationErr error
 
 // TryPMPageFormatCreateDataRepresentation is like [PMPageFormatCreateDataRepresentation] but returns an error
 // instead of panicking if PMPageFormatCreateDataRepresentation is unavailable at run time.
 func TryPMPageFormatCreateDataRepresentation(pageFormat uintptr, data *corefoundation.CFDataRef, format PMDataFormat) (int32, error) {
-	if _pMPageFormatCreateDataRepresentation == nil {
+	if _pMPageFormatCreateDataRepresentationSymbol == 0 {
 		return 0, symbolCallError("PMPageFormatCreateDataRepresentation", "10.5", _pMPageFormatCreateDataRepresentationErr)
 	}
-	return _pMPageFormatCreateDataRepresentation(pageFormat, data, format), nil
+	_r1 := appleffi.Call3(_pMPageFormatCreateDataRepresentationSymbol, pageFormat, uintptr(unsafe.Pointer(data)), uintptr(format))
+	return int32(_r1), nil
 }
 
 // PMPageFormatCreateDataRepresentation creates a data representation of a page format object.
 //
 // It panics if PMPageFormatCreateDataRepresentation is unavailable at run time;
 // use [TryPMPageFormatCreateDataRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464227-pmpageformatcreatedatarepresenta
 func PMPageFormatCreateDataRepresentation(pageFormat uintptr, data *corefoundation.CFDataRef, format PMDataFormat) int32 {
@@ -5360,22 +5849,25 @@ func PMPageFormatCreateDataRepresentation(pageFormat uintptr, data *corefoundati
 	return result
 }
 
-var _pMPageFormatCreateWithDataRepresentation func(data corefoundation.CFDataRef, pageFormat *uintptr) int32
+var _pMPageFormatCreateWithDataRepresentationSymbol uintptr
 var _pMPageFormatCreateWithDataRepresentationErr error
 
 // TryPMPageFormatCreateWithDataRepresentation is like [PMPageFormatCreateWithDataRepresentation] but returns an error
 // instead of panicking if PMPageFormatCreateWithDataRepresentation is unavailable at run time.
 func TryPMPageFormatCreateWithDataRepresentation(data corefoundation.CFDataRef, pageFormat *uintptr) (int32, error) {
-	if _pMPageFormatCreateWithDataRepresentation == nil {
+	if _pMPageFormatCreateWithDataRepresentationSymbol == 0 {
 		return 0, symbolCallError("PMPageFormatCreateWithDataRepresentation", "10.5", _pMPageFormatCreateWithDataRepresentationErr)
 	}
-	return _pMPageFormatCreateWithDataRepresentation(data, pageFormat), nil
+	_r1 := appleffi.Call2(_pMPageFormatCreateWithDataRepresentationSymbol, uintptr(data), uintptr(unsafe.Pointer(pageFormat)))
+	return int32(_r1), nil
 }
 
 // PMPageFormatCreateWithDataRepresentation creates a page format object from a data representation.
 //
 // It panics if PMPageFormatCreateWithDataRepresentation is unavailable at run time;
 // use [TryPMPageFormatCreateWithDataRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462876-pmpageformatcreatewithdatarepres
 func PMPageFormatCreateWithDataRepresentation(data corefoundation.CFDataRef, pageFormat *uintptr) int32 {
@@ -5386,22 +5878,25 @@ func PMPageFormatCreateWithDataRepresentation(data corefoundation.CFDataRef, pag
 	return result
 }
 
-var _pMPageFormatGetPrinterID func(pageFormat uintptr, printerID *corefoundation.CFStringRef) int32
+var _pMPageFormatGetPrinterIDSymbol uintptr
 var _pMPageFormatGetPrinterIDErr error
 
 // TryPMPageFormatGetPrinterID is like [PMPageFormatGetPrinterID] but returns an error
 // instead of panicking if PMPageFormatGetPrinterID is unavailable at run time.
 func TryPMPageFormatGetPrinterID(pageFormat uintptr, printerID *corefoundation.CFStringRef) (int32, error) {
-	if _pMPageFormatGetPrinterID == nil {
+	if _pMPageFormatGetPrinterIDSymbol == 0 {
 		return 0, symbolCallError("PMPageFormatGetPrinterID", "10.5", _pMPageFormatGetPrinterIDErr)
 	}
-	return _pMPageFormatGetPrinterID(pageFormat, printerID), nil
+	_r1 := appleffi.Call2(_pMPageFormatGetPrinterIDSymbol, pageFormat, uintptr(unsafe.Pointer(printerID)))
+	return int32(_r1), nil
 }
 
 // PMPageFormatGetPrinterID obtains the identifier of the formatting printer for a page format object.
 //
 // It panics if PMPageFormatGetPrinterID is unavailable at run time;
 // use [TryPMPageFormatGetPrinterID] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462961-pmpageformatgetprinterid
 func PMPageFormatGetPrinterID(pageFormat uintptr, printerID *corefoundation.CFStringRef) int32 {
@@ -5412,22 +5907,25 @@ func PMPageFormatGetPrinterID(pageFormat uintptr, printerID *corefoundation.CFSt
 	return result
 }
 
-var _pMPaperCreateCustom func(printer uintptr, id corefoundation.CFStringRef, name corefoundation.CFStringRef, width unsafe.Pointer, height unsafe.Pointer, margins *PMPaperMargins, paperP *uintptr) int32
+var _pMPaperCreateCustomSymbol uintptr
 var _pMPaperCreateCustomErr error
 
 // TryPMPaperCreateCustom is like [PMPaperCreateCustom] but returns an error
 // instead of panicking if PMPaperCreateCustom is unavailable at run time.
 func TryPMPaperCreateCustom(printer uintptr, id corefoundation.CFStringRef, name corefoundation.CFStringRef, width unsafe.Pointer, height unsafe.Pointer, margins *PMPaperMargins, paperP *uintptr) (int32, error) {
-	if _pMPaperCreateCustom == nil {
+	if _pMPaperCreateCustomSymbol == 0 {
 		return 0, symbolCallError("PMPaperCreateCustom", "10.5", _pMPaperCreateCustomErr)
 	}
-	return _pMPaperCreateCustom(printer, id, name, width, height, margins, paperP), nil
+	_r1 := appleffi.Call7(_pMPaperCreateCustomSymbol, printer, uintptr(id), uintptr(name), uintptr(width), uintptr(height), uintptr(unsafe.Pointer(margins)), uintptr(unsafe.Pointer(paperP)))
+	return int32(_r1), nil
 }
 
 // PMPaperCreateCustom creates a custom paper object.
 //
 // It panics if PMPaperCreateCustom is unavailable at run time;
 // use [TryPMPaperCreateCustom] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459322-pmpapercreatecustom
 func PMPaperCreateCustom(printer uintptr, id corefoundation.CFStringRef, name corefoundation.CFStringRef, width unsafe.Pointer, height unsafe.Pointer, margins *PMPaperMargins, paperP *uintptr) int32 {
@@ -5438,22 +5936,25 @@ func PMPaperCreateCustom(printer uintptr, id corefoundation.CFStringRef, name co
 	return result
 }
 
-var _pMPaperCreateLocalizedName func(paper uintptr, printer uintptr, paperName *corefoundation.CFStringRef) int32
+var _pMPaperCreateLocalizedNameSymbol uintptr
 var _pMPaperCreateLocalizedNameErr error
 
 // TryPMPaperCreateLocalizedName is like [PMPaperCreateLocalizedName] but returns an error
 // instead of panicking if PMPaperCreateLocalizedName is unavailable at run time.
 func TryPMPaperCreateLocalizedName(paper uintptr, printer uintptr, paperName *corefoundation.CFStringRef) (int32, error) {
-	if _pMPaperCreateLocalizedName == nil {
+	if _pMPaperCreateLocalizedNameSymbol == 0 {
 		return 0, symbolCallError("PMPaperCreateLocalizedName", "10.5", _pMPaperCreateLocalizedNameErr)
 	}
-	return _pMPaperCreateLocalizedName(paper, printer, paperName), nil
+	_r1 := appleffi.Call3(_pMPaperCreateLocalizedNameSymbol, paper, printer, uintptr(unsafe.Pointer(paperName)))
+	return int32(_r1), nil
 }
 
 // PMPaperCreateLocalizedName obtains the localized name for a given paper.
 //
 // It panics if PMPaperCreateLocalizedName is unavailable at run time;
 // use [TryPMPaperCreateLocalizedName] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460981-pmpapercreatelocalizedname
 func PMPaperCreateLocalizedName(paper uintptr, printer uintptr, paperName *corefoundation.CFStringRef) int32 {
@@ -5464,22 +5965,25 @@ func PMPaperCreateLocalizedName(paper uintptr, printer uintptr, paperName *coref
 	return result
 }
 
-var _pMPaperGetHeight func(paper uintptr, paperHeight unsafe.Pointer) int32
+var _pMPaperGetHeightSymbol uintptr
 var _pMPaperGetHeightErr error
 
 // TryPMPaperGetHeight is like [PMPaperGetHeight] but returns an error
 // instead of panicking if PMPaperGetHeight is unavailable at run time.
 func TryPMPaperGetHeight(paper uintptr, paperHeight unsafe.Pointer) (int32, error) {
-	if _pMPaperGetHeight == nil {
+	if _pMPaperGetHeightSymbol == 0 {
 		return 0, symbolCallError("PMPaperGetHeight", "10.3", _pMPaperGetHeightErr)
 	}
-	return _pMPaperGetHeight(paper, paperHeight), nil
+	_r1 := appleffi.Call2(_pMPaperGetHeightSymbol, paper, uintptr(paperHeight))
+	return int32(_r1), nil
 }
 
 // PMPaperGetHeight obtains the height of the sheet of paper represented by a paper object.
 //
 // It panics if PMPaperGetHeight is unavailable at run time;
 // use [TryPMPaperGetHeight] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460389-pmpapergetheight
 func PMPaperGetHeight(paper uintptr, paperHeight unsafe.Pointer) int32 {
@@ -5490,22 +5994,25 @@ func PMPaperGetHeight(paper uintptr, paperHeight unsafe.Pointer) int32 {
 	return result
 }
 
-var _pMPaperGetID func(paper uintptr, paperID *corefoundation.CFStringRef) int32
+var _pMPaperGetIDSymbol uintptr
 var _pMPaperGetIDErr error
 
 // TryPMPaperGetID is like [PMPaperGetID] but returns an error
 // instead of panicking if PMPaperGetID is unavailable at run time.
 func TryPMPaperGetID(paper uintptr, paperID *corefoundation.CFStringRef) (int32, error) {
-	if _pMPaperGetID == nil {
+	if _pMPaperGetIDSymbol == 0 {
 		return 0, symbolCallError("PMPaperGetID", "10.3", _pMPaperGetIDErr)
 	}
-	return _pMPaperGetID(paper, paperID), nil
+	_r1 := appleffi.Call2(_pMPaperGetIDSymbol, paper, uintptr(unsafe.Pointer(paperID)))
+	return int32(_r1), nil
 }
 
 // PMPaperGetID obtains the identifier of a paper object.
 //
 // It panics if PMPaperGetID is unavailable at run time;
 // use [TryPMPaperGetID] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462910-pmpapergetid
 func PMPaperGetID(paper uintptr, paperID *corefoundation.CFStringRef) int32 {
@@ -5516,22 +6023,25 @@ func PMPaperGetID(paper uintptr, paperID *corefoundation.CFStringRef) int32 {
 	return result
 }
 
-var _pMPaperGetMargins func(paper uintptr, paperMargins *PMPaperMargins) int32
+var _pMPaperGetMarginsSymbol uintptr
 var _pMPaperGetMarginsErr error
 
 // TryPMPaperGetMargins is like [PMPaperGetMargins] but returns an error
 // instead of panicking if PMPaperGetMargins is unavailable at run time.
 func TryPMPaperGetMargins(paper uintptr, paperMargins *PMPaperMargins) (int32, error) {
-	if _pMPaperGetMargins == nil {
+	if _pMPaperGetMarginsSymbol == 0 {
 		return 0, symbolCallError("PMPaperGetMargins", "10.3", _pMPaperGetMarginsErr)
 	}
-	return _pMPaperGetMargins(paper, paperMargins), nil
+	_r1 := appleffi.Call2(_pMPaperGetMarginsSymbol, paper, uintptr(unsafe.Pointer(paperMargins)))
+	return int32(_r1), nil
 }
 
 // PMPaperGetMargins obtains the margins describing the unprintable area of the sheet represented by a paper object.
 //
 // It panics if PMPaperGetMargins is unavailable at run time;
 // use [TryPMPaperGetMargins] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461994-pmpapergetmargins
 func PMPaperGetMargins(paper uintptr, paperMargins *PMPaperMargins) int32 {
@@ -5542,22 +6052,25 @@ func PMPaperGetMargins(paper uintptr, paperMargins *PMPaperMargins) int32 {
 	return result
 }
 
-var _pMPaperGetPPDPaperName func(paper uintptr, paperName *corefoundation.CFStringRef) int32
+var _pMPaperGetPPDPaperNameSymbol uintptr
 var _pMPaperGetPPDPaperNameErr error
 
 // TryPMPaperGetPPDPaperName is like [PMPaperGetPPDPaperName] but returns an error
 // instead of panicking if PMPaperGetPPDPaperName is unavailable at run time.
 func TryPMPaperGetPPDPaperName(paper uintptr, paperName *corefoundation.CFStringRef) (int32, error) {
-	if _pMPaperGetPPDPaperName == nil {
+	if _pMPaperGetPPDPaperNameSymbol == 0 {
 		return 0, symbolCallError("PMPaperGetPPDPaperName", "10.5", _pMPaperGetPPDPaperNameErr)
 	}
-	return _pMPaperGetPPDPaperName(paper, paperName), nil
+	_r1 := appleffi.Call2(_pMPaperGetPPDPaperNameSymbol, paper, uintptr(unsafe.Pointer(paperName)))
+	return int32(_r1), nil
 }
 
 // PMPaperGetPPDPaperName obtains the PPD paper name for a given paper.
 //
 // It panics if PMPaperGetPPDPaperName is unavailable at run time;
 // use [TryPMPaperGetPPDPaperName] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461039-pmpapergetppdpapername
 func PMPaperGetPPDPaperName(paper uintptr, paperName *corefoundation.CFStringRef) int32 {
@@ -5568,22 +6081,25 @@ func PMPaperGetPPDPaperName(paper uintptr, paperName *corefoundation.CFStringRef
 	return result
 }
 
-var _pMPaperGetPrinterID func(paper uintptr, printerID *corefoundation.CFStringRef) int32
+var _pMPaperGetPrinterIDSymbol uintptr
 var _pMPaperGetPrinterIDErr error
 
 // TryPMPaperGetPrinterID is like [PMPaperGetPrinterID] but returns an error
 // instead of panicking if PMPaperGetPrinterID is unavailable at run time.
 func TryPMPaperGetPrinterID(paper uintptr, printerID *corefoundation.CFStringRef) (int32, error) {
-	if _pMPaperGetPrinterID == nil {
+	if _pMPaperGetPrinterIDSymbol == 0 {
 		return 0, symbolCallError("PMPaperGetPrinterID", "10.5", _pMPaperGetPrinterIDErr)
 	}
-	return _pMPaperGetPrinterID(paper, printerID), nil
+	_r1 := appleffi.Call2(_pMPaperGetPrinterIDSymbol, paper, uintptr(unsafe.Pointer(printerID)))
+	return int32(_r1), nil
 }
 
 // PMPaperGetPrinterID obtains the printer ID of the printer to which a given paper corresponds.
 //
 // It panics if PMPaperGetPrinterID is unavailable at run time;
 // use [TryPMPaperGetPrinterID] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461737-pmpapergetprinterid
 func PMPaperGetPrinterID(paper uintptr, printerID *corefoundation.CFStringRef) int32 {
@@ -5594,22 +6110,25 @@ func PMPaperGetPrinterID(paper uintptr, printerID *corefoundation.CFStringRef) i
 	return result
 }
 
-var _pMPaperGetWidth func(paper uintptr, paperWidth unsafe.Pointer) int32
+var _pMPaperGetWidthSymbol uintptr
 var _pMPaperGetWidthErr error
 
 // TryPMPaperGetWidth is like [PMPaperGetWidth] but returns an error
 // instead of panicking if PMPaperGetWidth is unavailable at run time.
 func TryPMPaperGetWidth(paper uintptr, paperWidth unsafe.Pointer) (int32, error) {
-	if _pMPaperGetWidth == nil {
+	if _pMPaperGetWidthSymbol == 0 {
 		return 0, symbolCallError("PMPaperGetWidth", "10.3", _pMPaperGetWidthErr)
 	}
-	return _pMPaperGetWidth(paper, paperWidth), nil
+	_r1 := appleffi.Call2(_pMPaperGetWidthSymbol, paper, uintptr(paperWidth))
+	return int32(_r1), nil
 }
 
 // PMPaperGetWidth obtains the width of the sheet of paper represented by a paper object.
 //
 // It panics if PMPaperGetWidth is unavailable at run time;
 // use [TryPMPaperGetWidth] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459209-pmpapergetwidth
 func PMPaperGetWidth(paper uintptr, paperWidth unsafe.Pointer) int32 {
@@ -5620,22 +6139,25 @@ func PMPaperGetWidth(paper uintptr, paperWidth unsafe.Pointer) int32 {
 	return result
 }
 
-var _pMPaperIsCustom func(paper uintptr) bool
+var _pMPaperIsCustomSymbol uintptr
 var _pMPaperIsCustomErr error
 
 // TryPMPaperIsCustom is like [PMPaperIsCustom] but returns an error
 // instead of panicking if PMPaperIsCustom is unavailable at run time.
 func TryPMPaperIsCustom(paper uintptr) (bool, error) {
-	if _pMPaperIsCustom == nil {
+	if _pMPaperIsCustomSymbol == 0 {
 		return false, symbolCallError("PMPaperIsCustom", "10.5", _pMPaperIsCustomErr)
 	}
-	return _pMPaperIsCustom(paper), nil
+	_r1 := appleffi.Call1(_pMPaperIsCustomSymbol, paper)
+	return byte(_r1) != 0, nil
 }
 
 // PMPaperIsCustom returns a Boolean value indicating whether a specified paper is a custom paper.
 //
 // It panics if PMPaperIsCustom is unavailable at run time;
 // use [TryPMPaperIsCustom] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459526-pmpaperiscustom
 func PMPaperIsCustom(paper uintptr) bool {
@@ -5663,6 +6185,8 @@ func TryPMPresetCopyName(preset PMPreset, name *corefoundation.CFStringRef) (int
 // It panics if PMPresetCopyName is unavailable at run time;
 // use [TryPMPresetCopyName] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460343-pmpresetcopyname
 func PMPresetCopyName(preset PMPreset, name *corefoundation.CFStringRef) int32 {
 	result, callErr := TryPMPresetCopyName(preset, name)
@@ -5688,6 +6212,8 @@ func TryPMPresetCreatePrintSettings(preset PMPreset, session PMPrintSession, pri
 //
 // It panics if PMPresetCreatePrintSettings is unavailable at run time;
 // use [TryPMPresetCreatePrintSettings] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463414-pmpresetcreateprintsettings
 func PMPresetCreatePrintSettings(preset PMPreset, session PMPrintSession, printSettings *uintptr) int32 {
@@ -5715,6 +6241,8 @@ func TryPMPresetGetAttributes(preset PMPreset, attributes *corefoundation.CFDict
 // It panics if PMPresetGetAttributes is unavailable at run time;
 // use [TryPMPresetGetAttributes] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459042-pmpresetgetattributes
 func PMPresetGetAttributes(preset PMPreset, attributes *corefoundation.CFDictionaryRef) int32 {
 	result, callErr := TryPMPresetGetAttributes(preset, attributes)
@@ -5724,22 +6252,25 @@ func PMPresetGetAttributes(preset PMPreset, attributes *corefoundation.CFDiction
 	return result
 }
 
-var _pMPrintSettingsCopyAsDictionary func(printSettings uintptr, settingsDictionary *corefoundation.CFDictionaryRef) int32
+var _pMPrintSettingsCopyAsDictionarySymbol uintptr
 var _pMPrintSettingsCopyAsDictionaryErr error
 
 // TryPMPrintSettingsCopyAsDictionary is like [PMPrintSettingsCopyAsDictionary] but returns an error
 // instead of panicking if PMPrintSettingsCopyAsDictionary is unavailable at run time.
 func TryPMPrintSettingsCopyAsDictionary(printSettings uintptr, settingsDictionary *corefoundation.CFDictionaryRef) (int32, error) {
-	if _pMPrintSettingsCopyAsDictionary == nil {
+	if _pMPrintSettingsCopyAsDictionarySymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsCopyAsDictionary", "10.5", _pMPrintSettingsCopyAsDictionaryErr)
 	}
-	return _pMPrintSettingsCopyAsDictionary(printSettings, settingsDictionary), nil
+	_r1 := appleffi.Call2(_pMPrintSettingsCopyAsDictionarySymbol, printSettings, uintptr(unsafe.Pointer(settingsDictionary)))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsCopyAsDictionary creates a dictionary that contains the settings in a print settings object.
 //
 // It panics if PMPrintSettingsCopyAsDictionary is unavailable at run time;
 // use [TryPMPrintSettingsCopyAsDictionary] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459088-pmprintsettingscopyasdictionary
 func PMPrintSettingsCopyAsDictionary(printSettings uintptr, settingsDictionary *corefoundation.CFDictionaryRef) int32 {
@@ -5750,22 +6281,25 @@ func PMPrintSettingsCopyAsDictionary(printSettings uintptr, settingsDictionary *
 	return result
 }
 
-var _pMPrintSettingsCopyKeys func(printSettings uintptr, settingsKeys *corefoundation.CFArrayRef) int32
+var _pMPrintSettingsCopyKeysSymbol uintptr
 var _pMPrintSettingsCopyKeysErr error
 
 // TryPMPrintSettingsCopyKeys is like [PMPrintSettingsCopyKeys] but returns an error
 // instead of panicking if PMPrintSettingsCopyKeys is unavailable at run time.
 func TryPMPrintSettingsCopyKeys(printSettings uintptr, settingsKeys *corefoundation.CFArrayRef) (int32, error) {
-	if _pMPrintSettingsCopyKeys == nil {
+	if _pMPrintSettingsCopyKeysSymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsCopyKeys", "10.5", _pMPrintSettingsCopyKeysErr)
 	}
-	return _pMPrintSettingsCopyKeys(printSettings, settingsKeys), nil
+	_r1 := appleffi.Call2(_pMPrintSettingsCopyKeysSymbol, printSettings, uintptr(unsafe.Pointer(settingsKeys)))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsCopyKeys obtains the keys for items in a print settings object.
 //
 // It panics if PMPrintSettingsCopyKeys is unavailable at run time;
 // use [TryPMPrintSettingsCopyKeys] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462730-pmprintsettingscopykeys
 func PMPrintSettingsCopyKeys(printSettings uintptr, settingsKeys *corefoundation.CFArrayRef) int32 {
@@ -5776,22 +6310,25 @@ func PMPrintSettingsCopyKeys(printSettings uintptr, settingsKeys *corefoundation
 	return result
 }
 
-var _pMPrintSettingsCreateDataRepresentation func(printSettings uintptr, data *corefoundation.CFDataRef, format PMDataFormat) int32
+var _pMPrintSettingsCreateDataRepresentationSymbol uintptr
 var _pMPrintSettingsCreateDataRepresentationErr error
 
 // TryPMPrintSettingsCreateDataRepresentation is like [PMPrintSettingsCreateDataRepresentation] but returns an error
 // instead of panicking if PMPrintSettingsCreateDataRepresentation is unavailable at run time.
 func TryPMPrintSettingsCreateDataRepresentation(printSettings uintptr, data *corefoundation.CFDataRef, format PMDataFormat) (int32, error) {
-	if _pMPrintSettingsCreateDataRepresentation == nil {
+	if _pMPrintSettingsCreateDataRepresentationSymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsCreateDataRepresentation", "10.5", _pMPrintSettingsCreateDataRepresentationErr)
 	}
-	return _pMPrintSettingsCreateDataRepresentation(printSettings, data, format), nil
+	_r1 := appleffi.Call3(_pMPrintSettingsCreateDataRepresentationSymbol, printSettings, uintptr(unsafe.Pointer(data)), uintptr(format))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsCreateDataRepresentation creates a data representation of a print settings object.
 //
 // It panics if PMPrintSettingsCreateDataRepresentation is unavailable at run time;
 // use [TryPMPrintSettingsCreateDataRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464570-pmprintsettingscreatedatareprese
 func PMPrintSettingsCreateDataRepresentation(printSettings uintptr, data *corefoundation.CFDataRef, format PMDataFormat) int32 {
@@ -5802,22 +6339,25 @@ func PMPrintSettingsCreateDataRepresentation(printSettings uintptr, data *corefo
 	return result
 }
 
-var _pMPrintSettingsCreateWithDataRepresentation func(data corefoundation.CFDataRef, printSettings *uintptr) int32
+var _pMPrintSettingsCreateWithDataRepresentationSymbol uintptr
 var _pMPrintSettingsCreateWithDataRepresentationErr error
 
 // TryPMPrintSettingsCreateWithDataRepresentation is like [PMPrintSettingsCreateWithDataRepresentation] but returns an error
 // instead of panicking if PMPrintSettingsCreateWithDataRepresentation is unavailable at run time.
 func TryPMPrintSettingsCreateWithDataRepresentation(data corefoundation.CFDataRef, printSettings *uintptr) (int32, error) {
-	if _pMPrintSettingsCreateWithDataRepresentation == nil {
+	if _pMPrintSettingsCreateWithDataRepresentationSymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsCreateWithDataRepresentation", "10.5", _pMPrintSettingsCreateWithDataRepresentationErr)
 	}
-	return _pMPrintSettingsCreateWithDataRepresentation(data, printSettings), nil
+	_r1 := appleffi.Call2(_pMPrintSettingsCreateWithDataRepresentationSymbol, uintptr(data), uintptr(unsafe.Pointer(printSettings)))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsCreateWithDataRepresentation creates a print settings object from a data representation.
 //
 // It panics if PMPrintSettingsCreateWithDataRepresentation is unavailable at run time;
 // use [TryPMPrintSettingsCreateWithDataRepresentation] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462203-pmprintsettingscreatewithdatarep
 func PMPrintSettingsCreateWithDataRepresentation(data corefoundation.CFDataRef, printSettings *uintptr) int32 {
@@ -5828,22 +6368,25 @@ func PMPrintSettingsCreateWithDataRepresentation(data corefoundation.CFDataRef, 
 	return result
 }
 
-var _pMPrintSettingsGetJobName func(printSettings uintptr, name *corefoundation.CFStringRef) int32
+var _pMPrintSettingsGetJobNameSymbol uintptr
 var _pMPrintSettingsGetJobNameErr error
 
 // TryPMPrintSettingsGetJobName is like [PMPrintSettingsGetJobName] but returns an error
 // instead of panicking if PMPrintSettingsGetJobName is unavailable at run time.
 func TryPMPrintSettingsGetJobName(printSettings uintptr, name *corefoundation.CFStringRef) (int32, error) {
-	if _pMPrintSettingsGetJobName == nil {
+	if _pMPrintSettingsGetJobNameSymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsGetJobName", "10.4", _pMPrintSettingsGetJobNameErr)
 	}
-	return _pMPrintSettingsGetJobName(printSettings, name), nil
+	_r1 := appleffi.Call2(_pMPrintSettingsGetJobNameSymbol, printSettings, uintptr(unsafe.Pointer(name)))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsGetJobName obtains the name of a print job.
 //
 // It panics if PMPrintSettingsGetJobName is unavailable at run time;
 // use [TryPMPrintSettingsGetJobName] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459233-pmprintsettingsgetjobname
 func PMPrintSettingsGetJobName(printSettings uintptr, name *corefoundation.CFStringRef) int32 {
@@ -5854,22 +6397,25 @@ func PMPrintSettingsGetJobName(printSettings uintptr, name *corefoundation.CFStr
 	return result
 }
 
-var _pMPrintSettingsGetValue func(printSettings uintptr, key corefoundation.CFStringRef, value *corefoundation.CFTypeRef) int32
+var _pMPrintSettingsGetValueSymbol uintptr
 var _pMPrintSettingsGetValueErr error
 
 // TryPMPrintSettingsGetValue is like [PMPrintSettingsGetValue] but returns an error
 // instead of panicking if PMPrintSettingsGetValue is unavailable at run time.
 func TryPMPrintSettingsGetValue(printSettings uintptr, key corefoundation.CFStringRef, value *corefoundation.CFTypeRef) (int32, error) {
-	if _pMPrintSettingsGetValue == nil {
+	if _pMPrintSettingsGetValueSymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsGetValue", "10.4", _pMPrintSettingsGetValueErr)
 	}
-	return _pMPrintSettingsGetValue(printSettings, key, value), nil
+	_r1 := appleffi.Call3(_pMPrintSettingsGetValueSymbol, printSettings, uintptr(key), uintptr(unsafe.Pointer(value)))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsGetValue obtains the value of a setting in a print settings object.
 //
 // It panics if PMPrintSettingsGetValue is unavailable at run time;
 // use [TryPMPrintSettingsGetValue] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460602-pmprintsettingsgetvalue
 func PMPrintSettingsGetValue(printSettings uintptr, key corefoundation.CFStringRef, value *corefoundation.CFTypeRef) int32 {
@@ -5880,22 +6426,25 @@ func PMPrintSettingsGetValue(printSettings uintptr, key corefoundation.CFStringR
 	return result
 }
 
-var _pMPrintSettingsSetJobName func(printSettings uintptr, name corefoundation.CFStringRef) int32
+var _pMPrintSettingsSetJobNameSymbol uintptr
 var _pMPrintSettingsSetJobNameErr error
 
 // TryPMPrintSettingsSetJobName is like [PMPrintSettingsSetJobName] but returns an error
 // instead of panicking if PMPrintSettingsSetJobName is unavailable at run time.
 func TryPMPrintSettingsSetJobName(printSettings uintptr, name corefoundation.CFStringRef) (int32, error) {
-	if _pMPrintSettingsSetJobName == nil {
+	if _pMPrintSettingsSetJobNameSymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsSetJobName", "10.4", _pMPrintSettingsSetJobNameErr)
 	}
-	return _pMPrintSettingsSetJobName(printSettings, name), nil
+	_r1 := appleffi.Call2(_pMPrintSettingsSetJobNameSymbol, printSettings, uintptr(name))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsSetJobName specifies the name of a print job.
 //
 // It panics if PMPrintSettingsSetJobName is unavailable at run time;
 // use [TryPMPrintSettingsSetJobName] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460149-pmprintsettingssetjobname
 func PMPrintSettingsSetJobName(printSettings uintptr, name corefoundation.CFStringRef) int32 {
@@ -5906,22 +6455,25 @@ func PMPrintSettingsSetJobName(printSettings uintptr, name corefoundation.CFStri
 	return result
 }
 
-var _pMPrintSettingsSetValue func(printSettings uintptr, key corefoundation.CFStringRef, value corefoundation.CFTypeRef, locked unsafe.Pointer) int32
+var _pMPrintSettingsSetValueSymbol uintptr
 var _pMPrintSettingsSetValueErr error
 
 // TryPMPrintSettingsSetValue is like [PMPrintSettingsSetValue] but returns an error
 // instead of panicking if PMPrintSettingsSetValue is unavailable at run time.
 func TryPMPrintSettingsSetValue(printSettings uintptr, key corefoundation.CFStringRef, value corefoundation.CFTypeRef, locked unsafe.Pointer) (int32, error) {
-	if _pMPrintSettingsSetValue == nil {
+	if _pMPrintSettingsSetValueSymbol == 0 {
 		return 0, symbolCallError("PMPrintSettingsSetValue", "10.4", _pMPrintSettingsSetValueErr)
 	}
-	return _pMPrintSettingsSetValue(printSettings, key, value, locked), nil
+	_r1 := appleffi.Call4(_pMPrintSettingsSetValueSymbol, printSettings, uintptr(key), uintptr(value), uintptr(locked))
+	return int32(_r1), nil
 }
 
 // PMPrintSettingsSetValue stores the value of a setting in a print settings object.
 //
 // It panics if PMPrintSettingsSetValue is unavailable at run time;
 // use [TryPMPrintSettingsSetValue] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461697-pmprintsettingssetvalue
 func PMPrintSettingsSetValue(printSettings uintptr, key corefoundation.CFStringRef, value corefoundation.CFTypeRef, locked unsafe.Pointer) int32 {
@@ -5949,6 +6501,8 @@ func TryPMPrintSettingsToOptions(settings uintptr, options string) (int32, error
 // It panics if PMPrintSettingsToOptions is unavailable at run time;
 // use [TryPMPrintSettingsToOptions] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459069-pmprintsettingstooptions
 func PMPrintSettingsToOptions(settings uintptr, options string) int32 {
 	result, callErr := TryPMPrintSettingsToOptions(settings, options)
@@ -5975,6 +6529,8 @@ func TryPMPrintSettingsToOptionsWithPrinterAndPageFormat(settings uintptr, print
 // It panics if PMPrintSettingsToOptionsWithPrinterAndPageFormat is unavailable at run time;
 // use [TryPMPrintSettingsToOptionsWithPrinterAndPageFormat] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459435-pmprintsettingstooptionswithprin
 func PMPrintSettingsToOptionsWithPrinterAndPageFormat(settings uintptr, printer uintptr, pageFormat uintptr, options string) int32 {
 	result, callErr := TryPMPrintSettingsToOptionsWithPrinterAndPageFormat(settings, printer, pageFormat, options)
@@ -5984,22 +6540,25 @@ func PMPrintSettingsToOptionsWithPrinterAndPageFormat(settings uintptr, printer 
 	return result
 }
 
-var _pMPrinterCopyDescriptionURL func(printer uintptr, descriptionType corefoundation.CFStringRef, fileURL *corefoundation.CFURLRef) int32
+var _pMPrinterCopyDescriptionURLSymbol uintptr
 var _pMPrinterCopyDescriptionURLErr error
 
 // TryPMPrinterCopyDescriptionURL is like [PMPrinterCopyDescriptionURL] but returns an error
 // instead of panicking if PMPrinterCopyDescriptionURL is unavailable at run time.
 func TryPMPrinterCopyDescriptionURL(printer uintptr, descriptionType corefoundation.CFStringRef, fileURL *corefoundation.CFURLRef) (int32, error) {
-	if _pMPrinterCopyDescriptionURL == nil {
+	if _pMPrinterCopyDescriptionURLSymbol == 0 {
 		return 0, symbolCallError("PMPrinterCopyDescriptionURL", "10.4", _pMPrinterCopyDescriptionURLErr)
 	}
-	return _pMPrinterCopyDescriptionURL(printer, descriptionType, fileURL), nil
+	_r1 := appleffi.Call3(_pMPrinterCopyDescriptionURLSymbol, printer, uintptr(descriptionType), uintptr(unsafe.Pointer(fileURL)))
+	return int32(_r1), nil
 }
 
 // PMPrinterCopyDescriptionURL obtains the URL of the description file for a given printer.
 //
 // It panics if PMPrinterCopyDescriptionURL is unavailable at run time;
 // use [TryPMPrinterCopyDescriptionURL] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459187-pmprintercopydescriptionurl
 func PMPrinterCopyDescriptionURL(printer uintptr, descriptionType corefoundation.CFStringRef, fileURL *corefoundation.CFURLRef) int32 {
@@ -6010,22 +6569,25 @@ func PMPrinterCopyDescriptionURL(printer uintptr, descriptionType corefoundation
 	return result
 }
 
-var _pMPrinterCopyDeviceURI func(printer uintptr, deviceURI *corefoundation.CFURLRef) int32
+var _pMPrinterCopyDeviceURISymbol uintptr
 var _pMPrinterCopyDeviceURIErr error
 
 // TryPMPrinterCopyDeviceURI is like [PMPrinterCopyDeviceURI] but returns an error
 // instead of panicking if PMPrinterCopyDeviceURI is unavailable at run time.
 func TryPMPrinterCopyDeviceURI(printer uintptr, deviceURI *corefoundation.CFURLRef) (int32, error) {
-	if _pMPrinterCopyDeviceURI == nil {
+	if _pMPrinterCopyDeviceURISymbol == 0 {
 		return 0, symbolCallError("PMPrinterCopyDeviceURI", "10.4", _pMPrinterCopyDeviceURIErr)
 	}
-	return _pMPrinterCopyDeviceURI(printer, deviceURI), nil
+	_r1 := appleffi.Call2(_pMPrinterCopyDeviceURISymbol, printer, uintptr(unsafe.Pointer(deviceURI)))
+	return int32(_r1), nil
 }
 
 // PMPrinterCopyDeviceURI obtains the device URI of a given printer.
 //
 // It panics if PMPrinterCopyDeviceURI is unavailable at run time;
 // use [TryPMPrinterCopyDeviceURI] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460543-pmprintercopydeviceuri
 func PMPrinterCopyDeviceURI(printer uintptr, deviceURI *corefoundation.CFURLRef) int32 {
@@ -6036,22 +6598,25 @@ func PMPrinterCopyDeviceURI(printer uintptr, deviceURI *corefoundation.CFURLRef)
 	return result
 }
 
-var _pMPrinterCopyHostName func(printer uintptr, hostNameP *corefoundation.CFStringRef) int32
+var _pMPrinterCopyHostNameSymbol uintptr
 var _pMPrinterCopyHostNameErr error
 
 // TryPMPrinterCopyHostName is like [PMPrinterCopyHostName] but returns an error
 // instead of panicking if PMPrinterCopyHostName is unavailable at run time.
 func TryPMPrinterCopyHostName(printer uintptr, hostNameP *corefoundation.CFStringRef) (int32, error) {
-	if _pMPrinterCopyHostName == nil {
+	if _pMPrinterCopyHostNameSymbol == 0 {
 		return 0, symbolCallError("PMPrinterCopyHostName", "10.3", _pMPrinterCopyHostNameErr)
 	}
-	return _pMPrinterCopyHostName(printer, hostNameP), nil
+	_r1 := appleffi.Call2(_pMPrinterCopyHostNameSymbol, printer, uintptr(unsafe.Pointer(hostNameP)))
+	return int32(_r1), nil
 }
 
 // PMPrinterCopyHostName obtains the name of the server hosting the print queue for a given printer.
 //
 // It panics if PMPrinterCopyHostName is unavailable at run time;
 // use [TryPMPrinterCopyHostName] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462076-pmprintercopyhostname
 func PMPrinterCopyHostName(printer uintptr, hostNameP *corefoundation.CFStringRef) int32 {
@@ -6062,22 +6627,25 @@ func PMPrinterCopyHostName(printer uintptr, hostNameP *corefoundation.CFStringRe
 	return result
 }
 
-var _pMPrinterCopyPresets func(printer uintptr, presetList *corefoundation.CFArrayRef) int32
+var _pMPrinterCopyPresetsSymbol uintptr
 var _pMPrinterCopyPresetsErr error
 
 // TryPMPrinterCopyPresets is like [PMPrinterCopyPresets] but returns an error
 // instead of panicking if PMPrinterCopyPresets is unavailable at run time.
 func TryPMPrinterCopyPresets(printer uintptr, presetList *corefoundation.CFArrayRef) (int32, error) {
-	if _pMPrinterCopyPresets == nil {
+	if _pMPrinterCopyPresetsSymbol == 0 {
 		return 0, symbolCallError("PMPrinterCopyPresets", "10.3", _pMPrinterCopyPresetsErr)
 	}
-	return _pMPrinterCopyPresets(printer, presetList), nil
+	_r1 := appleffi.Call2(_pMPrinterCopyPresetsSymbol, printer, uintptr(unsafe.Pointer(presetList)))
+	return int32(_r1), nil
 }
 
 // PMPrinterCopyPresets obtains a list of print settings presets for a printer.
 //
 // It panics if PMPrinterCopyPresets is unavailable at run time;
 // use [TryPMPrinterCopyPresets] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459117-pmprintercopypresets
 func PMPrinterCopyPresets(printer uintptr, presetList *corefoundation.CFArrayRef) int32 {
@@ -6088,22 +6656,25 @@ func PMPrinterCopyPresets(printer uintptr, presetList *corefoundation.CFArrayRef
 	return result
 }
 
-var _pMPrinterCopyState func(printer uintptr, stateDict *corefoundation.CFDictionaryRef) int32
+var _pMPrinterCopyStateSymbol uintptr
 var _pMPrinterCopyStateErr error
 
 // TryPMPrinterCopyState is like [PMPrinterCopyState] but returns an error
 // instead of panicking if PMPrinterCopyState is unavailable at run time.
 func TryPMPrinterCopyState(printer uintptr, stateDict *corefoundation.CFDictionaryRef) (int32, error) {
-	if _pMPrinterCopyState == nil {
+	if _pMPrinterCopyStateSymbol == 0 {
 		return 0, symbolCallError("PMPrinterCopyState", "10.6", _pMPrinterCopyStateErr)
 	}
-	return _pMPrinterCopyState(printer, stateDict), nil
+	_r1 := appleffi.Call2(_pMPrinterCopyStateSymbol, printer, uintptr(unsafe.Pointer(stateDict)))
+	return int32(_r1), nil
 }
 
 // PMPrinterCopyState.
 //
 // It panics if PMPrinterCopyState is unavailable at run time;
 // use [TryPMPrinterCopyState] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460381-pmprintercopystate
 func PMPrinterCopyState(printer uintptr, stateDict *corefoundation.CFDictionaryRef) int32 {
@@ -6114,22 +6685,25 @@ func PMPrinterCopyState(printer uintptr, stateDict *corefoundation.CFDictionaryR
 	return result
 }
 
-var _pMPrinterCreateFromPrinterID func(printerID corefoundation.CFStringRef) uintptr
+var _pMPrinterCreateFromPrinterIDSymbol uintptr
 var _pMPrinterCreateFromPrinterIDErr error
 
 // TryPMPrinterCreateFromPrinterID is like [PMPrinterCreateFromPrinterID] but returns an error
 // instead of panicking if PMPrinterCreateFromPrinterID is unavailable at run time.
 func TryPMPrinterCreateFromPrinterID(printerID corefoundation.CFStringRef) (uintptr, error) {
-	if _pMPrinterCreateFromPrinterID == nil {
+	if _pMPrinterCreateFromPrinterIDSymbol == 0 {
 		return 0, symbolCallError("PMPrinterCreateFromPrinterID", "10.4", _pMPrinterCreateFromPrinterIDErr)
 	}
-	return _pMPrinterCreateFromPrinterID(printerID), nil
+	_r1 := appleffi.Call1(_pMPrinterCreateFromPrinterIDSymbol, uintptr(printerID))
+	return _r1, nil
 }
 
 // PMPrinterCreateFromPrinterID creates a printer object from a print queue identifier.
 //
 // It panics if PMPrinterCreateFromPrinterID is unavailable at run time;
 // use [TryPMPrinterCreateFromPrinterID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461363-pmprintercreatefromprinterid
 func PMPrinterCreateFromPrinterID(printerID corefoundation.CFStringRef) uintptr {
@@ -6140,22 +6714,25 @@ func PMPrinterCreateFromPrinterID(printerID corefoundation.CFStringRef) uintptr 
 	return result
 }
 
-var _pMPrinterGetCommInfo func(printer uintptr, supportsControlCharRangeP unsafe.Pointer, supportsEightBitP unsafe.Pointer) int32
+var _pMPrinterGetCommInfoSymbol uintptr
 var _pMPrinterGetCommInfoErr error
 
 // TryPMPrinterGetCommInfo is like [PMPrinterGetCommInfo] but returns an error
 // instead of panicking if PMPrinterGetCommInfo is unavailable at run time.
 func TryPMPrinterGetCommInfo(printer uintptr, supportsControlCharRangeP unsafe.Pointer, supportsEightBitP unsafe.Pointer) (int32, error) {
-	if _pMPrinterGetCommInfo == nil {
+	if _pMPrinterGetCommInfoSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetCommInfo", "10.3", _pMPrinterGetCommInfoErr)
 	}
-	return _pMPrinterGetCommInfo(printer, supportsControlCharRangeP, supportsEightBitP), nil
+	_r1 := appleffi.Call3(_pMPrinterGetCommInfoSymbol, printer, uintptr(supportsControlCharRangeP), uintptr(supportsEightBitP))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetCommInfo obtains information about the communication channel for a printer.
 //
 // It panics if PMPrinterGetCommInfo is unavailable at run time;
 // use [TryPMPrinterGetCommInfo] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461069-pmprintergetcomminfo
 func PMPrinterGetCommInfo(printer uintptr, supportsControlCharRangeP unsafe.Pointer, supportsEightBitP unsafe.Pointer) int32 {
@@ -6166,22 +6743,25 @@ func PMPrinterGetCommInfo(printer uintptr, supportsControlCharRangeP unsafe.Poin
 	return result
 }
 
-var _pMPrinterGetDriverCreator func(printer uintptr, creator *uint32) int32
+var _pMPrinterGetDriverCreatorSymbol uintptr
 var _pMPrinterGetDriverCreatorErr error
 
 // TryPMPrinterGetDriverCreator is like [PMPrinterGetDriverCreator] but returns an error
 // instead of panicking if PMPrinterGetDriverCreator is unavailable at run time.
 func TryPMPrinterGetDriverCreator(printer uintptr, creator *uint32) (int32, error) {
-	if _pMPrinterGetDriverCreator == nil {
+	if _pMPrinterGetDriverCreatorSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetDriverCreator", "10.0", _pMPrinterGetDriverCreatorErr)
 	}
-	return _pMPrinterGetDriverCreator(printer, creator), nil
+	_r1 := appleffi.Call2(_pMPrinterGetDriverCreatorSymbol, printer, uintptr(unsafe.Pointer(creator)))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetDriverCreator obtains the creator of the driver associated with the specified printer.
 //
 // It panics if PMPrinterGetDriverCreator is unavailable at run time;
 // use [TryPMPrinterGetDriverCreator] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459107-pmprintergetdrivercreator
 func PMPrinterGetDriverCreator(printer uintptr, creator *uint32) int32 {
@@ -6192,22 +6772,25 @@ func PMPrinterGetDriverCreator(printer uintptr, creator *uint32) int32 {
 	return result
 }
 
-var _pMPrinterGetDriverReleaseInfo func(printer uintptr, release *uintptr) int32
+var _pMPrinterGetDriverReleaseInfoSymbol uintptr
 var _pMPrinterGetDriverReleaseInfoErr error
 
 // TryPMPrinterGetDriverReleaseInfo is like [PMPrinterGetDriverReleaseInfo] but returns an error
 // instead of panicking if PMPrinterGetDriverReleaseInfo is unavailable at run time.
 func TryPMPrinterGetDriverReleaseInfo(printer uintptr, release *uintptr) (int32, error) {
-	if _pMPrinterGetDriverReleaseInfo == nil {
+	if _pMPrinterGetDriverReleaseInfoSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetDriverReleaseInfo", "10.0", _pMPrinterGetDriverReleaseInfoErr)
 	}
-	return _pMPrinterGetDriverReleaseInfo(printer, release), nil
+	_r1 := appleffi.Call2(_pMPrinterGetDriverReleaseInfoSymbol, printer, uintptr(unsafe.Pointer(release)))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetDriverReleaseInfo obtains version information for the driver associated with the specified printer.
 //
 // It panics if PMPrinterGetDriverReleaseInfo is unavailable at run time;
 // use [TryPMPrinterGetDriverReleaseInfo] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464149-pmprintergetdriverreleaseinfo
 func PMPrinterGetDriverReleaseInfo(printer uintptr, release *uintptr) int32 {
@@ -6218,22 +6801,25 @@ func PMPrinterGetDriverReleaseInfo(printer uintptr, release *uintptr) int32 {
 	return result
 }
 
-var _pMPrinterGetID func(printer uintptr) corefoundation.CFStringRef
+var _pMPrinterGetIDSymbol uintptr
 var _pMPrinterGetIDErr error
 
 // TryPMPrinterGetID is like [PMPrinterGetID] but returns an error
 // instead of panicking if PMPrinterGetID is unavailable at run time.
 func TryPMPrinterGetID(printer uintptr) (corefoundation.CFStringRef, error) {
-	if _pMPrinterGetID == nil {
+	if _pMPrinterGetIDSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("PMPrinterGetID", "10.2", _pMPrinterGetIDErr)
 	}
-	return _pMPrinterGetID(printer), nil
+	_r1 := appleffi.Call1(_pMPrinterGetIDSymbol, printer)
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // PMPrinterGetID returns the unique identifier of a printer.
 //
 // It panics if PMPrinterGetID is unavailable at run time;
 // use [TryPMPrinterGetID] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459606-pmprintergetid
 func PMPrinterGetID(printer uintptr) corefoundation.CFStringRef {
@@ -6244,22 +6830,25 @@ func PMPrinterGetID(printer uintptr) corefoundation.CFStringRef {
 	return result
 }
 
-var _pMPrinterGetIndexedPrinterResolution func(printer uintptr, index uint32, resolutionP unsafe.Pointer) int32
+var _pMPrinterGetIndexedPrinterResolutionSymbol uintptr
 var _pMPrinterGetIndexedPrinterResolutionErr error
 
 // TryPMPrinterGetIndexedPrinterResolution is like [PMPrinterGetIndexedPrinterResolution] but returns an error
 // instead of panicking if PMPrinterGetIndexedPrinterResolution is unavailable at run time.
 func TryPMPrinterGetIndexedPrinterResolution(printer uintptr, index uint32, resolutionP unsafe.Pointer) (int32, error) {
-	if _pMPrinterGetIndexedPrinterResolution == nil {
+	if _pMPrinterGetIndexedPrinterResolutionSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetIndexedPrinterResolution", "10.0", _pMPrinterGetIndexedPrinterResolutionErr)
 	}
-	return _pMPrinterGetIndexedPrinterResolution(printer, index, resolutionP), nil
+	_r1 := appleffi.Call3(_pMPrinterGetIndexedPrinterResolutionSymbol, printer, uintptr(index), uintptr(resolutionP))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetIndexedPrinterResolution obtains a resolution setting based on an index into the range of settings supported by the specified printer.
 //
 // It panics if PMPrinterGetIndexedPrinterResolution is unavailable at run time;
 // use [TryPMPrinterGetIndexedPrinterResolution] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464490-pmprintergetindexedprinterresolu
 func PMPrinterGetIndexedPrinterResolution(printer uintptr, index uint32, resolutionP unsafe.Pointer) int32 {
@@ -6270,22 +6859,25 @@ func PMPrinterGetIndexedPrinterResolution(printer uintptr, index uint32, resolut
 	return result
 }
 
-var _pMPrinterGetLanguageInfo func(printer uintptr, info *PMLanguageInfo) int32
+var _pMPrinterGetLanguageInfoSymbol uintptr
 var _pMPrinterGetLanguageInfoErr error
 
 // TryPMPrinterGetLanguageInfo is like [PMPrinterGetLanguageInfo] but returns an error
 // instead of panicking if PMPrinterGetLanguageInfo is unavailable at run time.
 func TryPMPrinterGetLanguageInfo(printer uintptr, info *PMLanguageInfo) (int32, error) {
-	if _pMPrinterGetLanguageInfo == nil {
+	if _pMPrinterGetLanguageInfoSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetLanguageInfo", "10.0", _pMPrinterGetLanguageInfoErr)
 	}
-	return _pMPrinterGetLanguageInfo(printer, info), nil
+	_r1 := appleffi.Call2(_pMPrinterGetLanguageInfoSymbol, printer, uintptr(unsafe.Pointer(info)))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetLanguageInfo obtains information about the imaging language for the specified printer.
 //
 // It panics if PMPrinterGetLanguageInfo is unavailable at run time;
 // use [TryPMPrinterGetLanguageInfo] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1458956-pmprintergetlanguageinfo
 func PMPrinterGetLanguageInfo(printer uintptr, info *PMLanguageInfo) int32 {
@@ -6296,22 +6888,25 @@ func PMPrinterGetLanguageInfo(printer uintptr, info *PMLanguageInfo) int32 {
 	return result
 }
 
-var _pMPrinterGetLocation func(printer uintptr) corefoundation.CFStringRef
+var _pMPrinterGetLocationSymbol uintptr
 var _pMPrinterGetLocationErr error
 
 // TryPMPrinterGetLocation is like [PMPrinterGetLocation] but returns an error
 // instead of panicking if PMPrinterGetLocation is unavailable at run time.
 func TryPMPrinterGetLocation(printer uintptr) (corefoundation.CFStringRef, error) {
-	if _pMPrinterGetLocation == nil {
+	if _pMPrinterGetLocationSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("PMPrinterGetLocation", "10.2", _pMPrinterGetLocationErr)
 	}
-	return _pMPrinterGetLocation(printer), nil
+	_r1 := appleffi.Call1(_pMPrinterGetLocationSymbol, printer)
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // PMPrinterGetLocation returns the location of a printer.
 //
 // It panics if PMPrinterGetLocation is unavailable at run time;
 // use [TryPMPrinterGetLocation] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461467-pmprintergetlocation
 func PMPrinterGetLocation(printer uintptr) corefoundation.CFStringRef {
@@ -6322,22 +6917,25 @@ func PMPrinterGetLocation(printer uintptr) corefoundation.CFStringRef {
 	return result
 }
 
-var _pMPrinterGetMakeAndModelName func(printer uintptr, makeAndModel *corefoundation.CFStringRef) int32
+var _pMPrinterGetMakeAndModelNameSymbol uintptr
 var _pMPrinterGetMakeAndModelNameErr error
 
 // TryPMPrinterGetMakeAndModelName is like [PMPrinterGetMakeAndModelName] but returns an error
 // instead of panicking if PMPrinterGetMakeAndModelName is unavailable at run time.
 func TryPMPrinterGetMakeAndModelName(printer uintptr, makeAndModel *corefoundation.CFStringRef) (int32, error) {
-	if _pMPrinterGetMakeAndModelName == nil {
+	if _pMPrinterGetMakeAndModelNameSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetMakeAndModelName", "10.2", _pMPrinterGetMakeAndModelNameErr)
 	}
-	return _pMPrinterGetMakeAndModelName(printer, makeAndModel), nil
+	_r1 := appleffi.Call2(_pMPrinterGetMakeAndModelNameSymbol, printer, uintptr(unsafe.Pointer(makeAndModel)))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetMakeAndModelName obtains the manufacturer and model name of the specified printer.
 //
 // It panics if PMPrinterGetMakeAndModelName is unavailable at run time;
 // use [TryPMPrinterGetMakeAndModelName] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463347-pmprintergetmakeandmodelname
 func PMPrinterGetMakeAndModelName(printer uintptr, makeAndModel *corefoundation.CFStringRef) int32 {
@@ -6348,22 +6946,25 @@ func PMPrinterGetMakeAndModelName(printer uintptr, makeAndModel *corefoundation.
 	return result
 }
 
-var _pMPrinterGetMimeTypes func(printer uintptr, settings uintptr, mimeTypes *corefoundation.CFArrayRef) int32
+var _pMPrinterGetMimeTypesSymbol uintptr
 var _pMPrinterGetMimeTypesErr error
 
 // TryPMPrinterGetMimeTypes is like [PMPrinterGetMimeTypes] but returns an error
 // instead of panicking if PMPrinterGetMimeTypes is unavailable at run time.
 func TryPMPrinterGetMimeTypes(printer uintptr, settings uintptr, mimeTypes *corefoundation.CFArrayRef) (int32, error) {
-	if _pMPrinterGetMimeTypes == nil {
+	if _pMPrinterGetMimeTypesSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetMimeTypes", "10.3", _pMPrinterGetMimeTypesErr)
 	}
-	return _pMPrinterGetMimeTypes(printer, settings, mimeTypes), nil
+	_r1 := appleffi.Call3(_pMPrinterGetMimeTypesSymbol, printer, settings, uintptr(unsafe.Pointer(mimeTypes)))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetMimeTypes obtains a list of MIME content types supported by a printer using the specified print settings.
 //
 // It panics if PMPrinterGetMimeTypes is unavailable at run time;
 // use [TryPMPrinterGetMimeTypes] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460125-pmprintergetmimetypes
 func PMPrinterGetMimeTypes(printer uintptr, settings uintptr, mimeTypes *corefoundation.CFArrayRef) int32 {
@@ -6374,22 +6975,25 @@ func PMPrinterGetMimeTypes(printer uintptr, settings uintptr, mimeTypes *corefou
 	return result
 }
 
-var _pMPrinterGetName func(printer uintptr) corefoundation.CFStringRef
+var _pMPrinterGetNameSymbol uintptr
 var _pMPrinterGetNameErr error
 
 // TryPMPrinterGetName is like [PMPrinterGetName] but returns an error
 // instead of panicking if PMPrinterGetName is unavailable at run time.
 func TryPMPrinterGetName(printer uintptr) (corefoundation.CFStringRef, error) {
-	if _pMPrinterGetName == nil {
+	if _pMPrinterGetNameSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("PMPrinterGetName", "10.2", _pMPrinterGetNameErr)
 	}
-	return _pMPrinterGetName(printer), nil
+	_r1 := appleffi.Call1(_pMPrinterGetNameSymbol, printer)
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // PMPrinterGetName returns the human-readable name of a printer.
 //
 // It panics if PMPrinterGetName is unavailable at run time;
 // use [TryPMPrinterGetName] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459018-pmprintergetname
 func PMPrinterGetName(printer uintptr) corefoundation.CFStringRef {
@@ -6400,22 +7004,25 @@ func PMPrinterGetName(printer uintptr) corefoundation.CFStringRef {
 	return result
 }
 
-var _pMPrinterGetOutputResolution func(printer uintptr, printSettings uintptr, resolutionP unsafe.Pointer) int32
+var _pMPrinterGetOutputResolutionSymbol uintptr
 var _pMPrinterGetOutputResolutionErr error
 
 // TryPMPrinterGetOutputResolution is like [PMPrinterGetOutputResolution] but returns an error
 // instead of panicking if PMPrinterGetOutputResolution is unavailable at run time.
 func TryPMPrinterGetOutputResolution(printer uintptr, printSettings uintptr, resolutionP unsafe.Pointer) (int32, error) {
-	if _pMPrinterGetOutputResolution == nil {
+	if _pMPrinterGetOutputResolutionSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetOutputResolution", "10.5", _pMPrinterGetOutputResolutionErr)
 	}
-	return _pMPrinterGetOutputResolution(printer, printSettings, resolutionP), nil
+	_r1 := appleffi.Call3(_pMPrinterGetOutputResolutionSymbol, printer, printSettings, uintptr(resolutionP))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetOutputResolution obtains the printer hardware output resolution for the specified print settings.
 //
 // It panics if PMPrinterGetOutputResolution is unavailable at run time;
 // use [TryPMPrinterGetOutputResolution] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459076-pmprintergetoutputresolution
 func PMPrinterGetOutputResolution(printer uintptr, printSettings uintptr, resolutionP unsafe.Pointer) int32 {
@@ -6426,22 +7033,25 @@ func PMPrinterGetOutputResolution(printer uintptr, printSettings uintptr, resolu
 	return result
 }
 
-var _pMPrinterGetPaperList func(printer uintptr, paperList *corefoundation.CFArrayRef) int32
+var _pMPrinterGetPaperListSymbol uintptr
 var _pMPrinterGetPaperListErr error
 
 // TryPMPrinterGetPaperList is like [PMPrinterGetPaperList] but returns an error
 // instead of panicking if PMPrinterGetPaperList is unavailable at run time.
 func TryPMPrinterGetPaperList(printer uintptr, paperList *corefoundation.CFArrayRef) (int32, error) {
-	if _pMPrinterGetPaperList == nil {
+	if _pMPrinterGetPaperListSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetPaperList", "10.3", _pMPrinterGetPaperListErr)
 	}
-	return _pMPrinterGetPaperList(printer, paperList), nil
+	_r1 := appleffi.Call2(_pMPrinterGetPaperListSymbol, printer, uintptr(unsafe.Pointer(paperList)))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetPaperList obtains the list of papers available for a printer.
 //
 // It panics if PMPrinterGetPaperList is unavailable at run time;
 // use [TryPMPrinterGetPaperList] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460088-pmprintergetpaperlist
 func PMPrinterGetPaperList(printer uintptr, paperList *corefoundation.CFArrayRef) int32 {
@@ -6452,22 +7062,25 @@ func PMPrinterGetPaperList(printer uintptr, paperList *corefoundation.CFArrayRef
 	return result
 }
 
-var _pMPrinterGetPrinterResolutionCount func(printer uintptr, countP *uint32) int32
+var _pMPrinterGetPrinterResolutionCountSymbol uintptr
 var _pMPrinterGetPrinterResolutionCountErr error
 
 // TryPMPrinterGetPrinterResolutionCount is like [PMPrinterGetPrinterResolutionCount] but returns an error
 // instead of panicking if PMPrinterGetPrinterResolutionCount is unavailable at run time.
 func TryPMPrinterGetPrinterResolutionCount(printer uintptr, countP *uint32) (int32, error) {
-	if _pMPrinterGetPrinterResolutionCount == nil {
+	if _pMPrinterGetPrinterResolutionCountSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetPrinterResolutionCount", "10.0", _pMPrinterGetPrinterResolutionCountErr)
 	}
-	return _pMPrinterGetPrinterResolutionCount(printer, countP), nil
+	_r1 := appleffi.Call2(_pMPrinterGetPrinterResolutionCountSymbol, printer, uintptr(unsafe.Pointer(countP)))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetPrinterResolutionCount obtains the number of resolution settings supported by the specified printer.
 //
 // It panics if PMPrinterGetPrinterResolutionCount is unavailable at run time;
 // use [TryPMPrinterGetPrinterResolutionCount] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462004-pmprintergetprinterresolutioncou
 func PMPrinterGetPrinterResolutionCount(printer uintptr, countP *uint32) int32 {
@@ -6478,22 +7091,25 @@ func PMPrinterGetPrinterResolutionCount(printer uintptr, countP *uint32) int32 {
 	return result
 }
 
-var _pMPrinterGetState func(printer uintptr, state *PMPrinterState) int32
+var _pMPrinterGetStateSymbol uintptr
 var _pMPrinterGetStateErr error
 
 // TryPMPrinterGetState is like [PMPrinterGetState] but returns an error
 // instead of panicking if PMPrinterGetState is unavailable at run time.
 func TryPMPrinterGetState(printer uintptr, state *PMPrinterState) (int32, error) {
-	if _pMPrinterGetState == nil {
+	if _pMPrinterGetStateSymbol == 0 {
 		return 0, symbolCallError("PMPrinterGetState", "10.2", _pMPrinterGetStateErr)
 	}
-	return _pMPrinterGetState(printer, state), nil
+	_r1 := appleffi.Call2(_pMPrinterGetStateSymbol, printer, uintptr(unsafe.Pointer(state)))
+	return int32(_r1), nil
 }
 
 // PMPrinterGetState obtains the current state of the print queue for a printer.
 //
 // It panics if PMPrinterGetState is unavailable at run time;
 // use [TryPMPrinterGetState] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462954-pmprintergetstate
 func PMPrinterGetState(printer uintptr, state *PMPrinterState) int32 {
@@ -6504,22 +7120,25 @@ func PMPrinterGetState(printer uintptr, state *PMPrinterState) int32 {
 	return result
 }
 
-var _pMPrinterIsDefault func(printer uintptr) bool
+var _pMPrinterIsDefaultSymbol uintptr
 var _pMPrinterIsDefaultErr error
 
 // TryPMPrinterIsDefault is like [PMPrinterIsDefault] but returns an error
 // instead of panicking if PMPrinterIsDefault is unavailable at run time.
 func TryPMPrinterIsDefault(printer uintptr) (bool, error) {
-	if _pMPrinterIsDefault == nil {
+	if _pMPrinterIsDefaultSymbol == 0 {
 		return false, symbolCallError("PMPrinterIsDefault", "10.2", _pMPrinterIsDefaultErr)
 	}
-	return _pMPrinterIsDefault(printer), nil
+	_r1 := appleffi.Call1(_pMPrinterIsDefaultSymbol, printer)
+	return byte(_r1) != 0, nil
 }
 
 // PMPrinterIsDefault returns a Boolean value indicating whether a printer is the default printer for the current user.
 //
 // It panics if PMPrinterIsDefault is unavailable at run time;
 // use [TryPMPrinterIsDefault] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459030-pmprinterisdefault
 func PMPrinterIsDefault(printer uintptr) bool {
@@ -6530,22 +7149,25 @@ func PMPrinterIsDefault(printer uintptr) bool {
 	return result
 }
 
-var _pMPrinterIsFavorite func(printer uintptr) bool
+var _pMPrinterIsFavoriteSymbol uintptr
 var _pMPrinterIsFavoriteErr error
 
 // TryPMPrinterIsFavorite is like [PMPrinterIsFavorite] but returns an error
 // instead of panicking if PMPrinterIsFavorite is unavailable at run time.
 func TryPMPrinterIsFavorite(printer uintptr) (bool, error) {
-	if _pMPrinterIsFavorite == nil {
+	if _pMPrinterIsFavoriteSymbol == 0 {
 		return false, symbolCallError("PMPrinterIsFavorite", "10.2", _pMPrinterIsFavoriteErr)
 	}
-	return _pMPrinterIsFavorite(printer), nil
+	_r1 := appleffi.Call1(_pMPrinterIsFavoriteSymbol, printer)
+	return byte(_r1) != 0, nil
 }
 
 // PMPrinterIsFavorite returns a Boolean value indicating whether a printer is in the user’s list of favorite printers.
 //
 // It panics if PMPrinterIsFavorite is unavailable at run time;
 // use [TryPMPrinterIsFavorite] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462074-pmprinterisfavorite
 func PMPrinterIsFavorite(printer uintptr) bool {
@@ -6556,22 +7178,25 @@ func PMPrinterIsFavorite(printer uintptr) bool {
 	return result
 }
 
-var _pMPrinterIsPostScriptCapable func(printer uintptr) bool
+var _pMPrinterIsPostScriptCapableSymbol uintptr
 var _pMPrinterIsPostScriptCapableErr error
 
 // TryPMPrinterIsPostScriptCapable is like [PMPrinterIsPostScriptCapable] but returns an error
 // instead of panicking if PMPrinterIsPostScriptCapable is unavailable at run time.
 func TryPMPrinterIsPostScriptCapable(printer uintptr) (bool, error) {
-	if _pMPrinterIsPostScriptCapable == nil {
+	if _pMPrinterIsPostScriptCapableSymbol == 0 {
 		return false, symbolCallError("PMPrinterIsPostScriptCapable", "10.2", _pMPrinterIsPostScriptCapableErr)
 	}
-	return _pMPrinterIsPostScriptCapable(printer), nil
+	_r1 := appleffi.Call1(_pMPrinterIsPostScriptCapableSymbol, printer)
+	return byte(_r1) != 0, nil
 }
 
 // PMPrinterIsPostScriptCapable returns a Boolean value indicating whether a printer is PostScript capable.
 //
 // It panics if PMPrinterIsPostScriptCapable is unavailable at run time;
 // use [TryPMPrinterIsPostScriptCapable] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464168-pmprinterispostscriptcapable
 func PMPrinterIsPostScriptCapable(printer uintptr) bool {
@@ -6582,22 +7207,25 @@ func PMPrinterIsPostScriptCapable(printer uintptr) bool {
 	return result
 }
 
-var _pMPrinterIsPostScriptPrinter func(printer uintptr, isPSPrinter unsafe.Pointer) int32
+var _pMPrinterIsPostScriptPrinterSymbol uintptr
 var _pMPrinterIsPostScriptPrinterErr error
 
 // TryPMPrinterIsPostScriptPrinter is like [PMPrinterIsPostScriptPrinter] but returns an error
 // instead of panicking if PMPrinterIsPostScriptPrinter is unavailable at run time.
 func TryPMPrinterIsPostScriptPrinter(printer uintptr, isPSPrinter unsafe.Pointer) (int32, error) {
-	if _pMPrinterIsPostScriptPrinter == nil {
+	if _pMPrinterIsPostScriptPrinterSymbol == 0 {
 		return 0, symbolCallError("PMPrinterIsPostScriptPrinter", "10.5", _pMPrinterIsPostScriptPrinterErr)
 	}
-	return _pMPrinterIsPostScriptPrinter(printer, isPSPrinter), nil
+	_r1 := appleffi.Call2(_pMPrinterIsPostScriptPrinterSymbol, printer, uintptr(isPSPrinter))
+	return int32(_r1), nil
 }
 
 // PMPrinterIsPostScriptPrinter determines whether a printer is a PostScript printer.
 //
 // It panics if PMPrinterIsPostScriptPrinter is unavailable at run time;
 // use [TryPMPrinterIsPostScriptPrinter] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462257-pmprinterispostscriptprinter
 func PMPrinterIsPostScriptPrinter(printer uintptr, isPSPrinter unsafe.Pointer) int32 {
@@ -6608,22 +7236,25 @@ func PMPrinterIsPostScriptPrinter(printer uintptr, isPSPrinter unsafe.Pointer) i
 	return result
 }
 
-var _pMPrinterIsRemote func(printer uintptr, isRemoteP unsafe.Pointer) int32
+var _pMPrinterIsRemoteSymbol uintptr
 var _pMPrinterIsRemoteErr error
 
 // TryPMPrinterIsRemote is like [PMPrinterIsRemote] but returns an error
 // instead of panicking if PMPrinterIsRemote is unavailable at run time.
 func TryPMPrinterIsRemote(printer uintptr, isRemoteP unsafe.Pointer) (int32, error) {
-	if _pMPrinterIsRemote == nil {
+	if _pMPrinterIsRemoteSymbol == 0 {
 		return 0, symbolCallError("PMPrinterIsRemote", "10.3", _pMPrinterIsRemoteErr)
 	}
-	return _pMPrinterIsRemote(printer, isRemoteP), nil
+	_r1 := appleffi.Call2(_pMPrinterIsRemoteSymbol, printer, uintptr(isRemoteP))
+	return int32(_r1), nil
 }
 
 // PMPrinterIsRemote indicates whether a printer is hosted by a remote print server.
 //
 // It panics if PMPrinterIsRemote is unavailable at run time;
 // use [TryPMPrinterIsRemote] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461377-pmprinterisremote
 func PMPrinterIsRemote(printer uintptr, isRemoteP unsafe.Pointer) int32 {
@@ -6634,22 +7265,25 @@ func PMPrinterIsRemote(printer uintptr, isRemoteP unsafe.Pointer) int32 {
 	return result
 }
 
-var _pMPrinterPrintWithFile func(printer uintptr, settings uintptr, format uintptr, mimeType corefoundation.CFStringRef, fileURL corefoundation.CFURLRef) int32
+var _pMPrinterPrintWithFileSymbol uintptr
 var _pMPrinterPrintWithFileErr error
 
 // TryPMPrinterPrintWithFile is like [PMPrinterPrintWithFile] but returns an error
 // instead of panicking if PMPrinterPrintWithFile is unavailable at run time.
 func TryPMPrinterPrintWithFile(printer uintptr, settings uintptr, format uintptr, mimeType corefoundation.CFStringRef, fileURL corefoundation.CFURLRef) (int32, error) {
-	if _pMPrinterPrintWithFile == nil {
+	if _pMPrinterPrintWithFileSymbol == 0 {
 		return 0, symbolCallError("PMPrinterPrintWithFile", "10.3", _pMPrinterPrintWithFileErr)
 	}
-	return _pMPrinterPrintWithFile(printer, settings, format, mimeType, fileURL), nil
+	_r1 := appleffi.Call5(_pMPrinterPrintWithFileSymbol, printer, settings, format, uintptr(mimeType), uintptr(fileURL))
+	return int32(_r1), nil
 }
 
 // PMPrinterPrintWithFile submits a print job to a specified printer using a file that contains print data.
 //
 // It panics if PMPrinterPrintWithFile is unavailable at run time;
 // use [TryPMPrinterPrintWithFile] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464600-pmprinterprintwithfile
 func PMPrinterPrintWithFile(printer uintptr, settings uintptr, format uintptr, mimeType corefoundation.CFStringRef, fileURL corefoundation.CFURLRef) int32 {
@@ -6660,22 +7294,25 @@ func PMPrinterPrintWithFile(printer uintptr, settings uintptr, format uintptr, m
 	return result
 }
 
-var _pMPrinterPrintWithProvider func(printer uintptr, settings uintptr, format uintptr, mimeType corefoundation.CFStringRef, provider coregraphics.CGDataProviderRef) int32
+var _pMPrinterPrintWithProviderSymbol uintptr
 var _pMPrinterPrintWithProviderErr error
 
 // TryPMPrinterPrintWithProvider is like [PMPrinterPrintWithProvider] but returns an error
 // instead of panicking if PMPrinterPrintWithProvider is unavailable at run time.
 func TryPMPrinterPrintWithProvider(printer uintptr, settings uintptr, format uintptr, mimeType corefoundation.CFStringRef, provider coregraphics.CGDataProviderRef) (int32, error) {
-	if _pMPrinterPrintWithProvider == nil {
+	if _pMPrinterPrintWithProviderSymbol == 0 {
 		return 0, symbolCallError("PMPrinterPrintWithProvider", "10.3", _pMPrinterPrintWithProviderErr)
 	}
-	return _pMPrinterPrintWithProvider(printer, settings, format, mimeType, provider), nil
+	_r1 := appleffi.Call5(_pMPrinterPrintWithProviderSymbol, printer, settings, format, uintptr(mimeType), uintptr(provider))
+	return int32(_r1), nil
 }
 
 // PMPrinterPrintWithProvider submits a print job to a specified printer using a Quartz data provider to obtain the print data.
 //
 // It panics if PMPrinterPrintWithProvider is unavailable at run time;
 // use [TryPMPrinterPrintWithProvider] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461110-pmprinterprintwithprovider
 func PMPrinterPrintWithProvider(printer uintptr, settings uintptr, format uintptr, mimeType corefoundation.CFStringRef, provider coregraphics.CGDataProviderRef) int32 {
@@ -6686,22 +7323,25 @@ func PMPrinterPrintWithProvider(printer uintptr, settings uintptr, format uintpt
 	return result
 }
 
-var _pMPrinterSendCommand func(printer uintptr, commandString corefoundation.CFStringRef, jobTitle corefoundation.CFStringRef, options corefoundation.CFDictionaryRef) int32
+var _pMPrinterSendCommandSymbol uintptr
 var _pMPrinterSendCommandErr error
 
 // TryPMPrinterSendCommand is like [PMPrinterSendCommand] but returns an error
 // instead of panicking if PMPrinterSendCommand is unavailable at run time.
 func TryPMPrinterSendCommand(printer uintptr, commandString corefoundation.CFStringRef, jobTitle corefoundation.CFStringRef, options corefoundation.CFDictionaryRef) (int32, error) {
-	if _pMPrinterSendCommand == nil {
+	if _pMPrinterSendCommandSymbol == 0 {
 		return 0, symbolCallError("PMPrinterSendCommand", "10.6", _pMPrinterSendCommandErr)
 	}
-	return _pMPrinterSendCommand(printer, commandString, jobTitle, options), nil
+	_r1 := appleffi.Call4(_pMPrinterSendCommandSymbol, printer, uintptr(commandString), uintptr(jobTitle), uintptr(options))
+	return int32(_r1), nil
 }
 
 // PMPrinterSendCommand.
 //
 // It panics if PMPrinterSendCommand is unavailable at run time;
 // use [TryPMPrinterSendCommand] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463872-pmprintersendcommand
 func PMPrinterSendCommand(printer uintptr, commandString corefoundation.CFStringRef, jobTitle corefoundation.CFStringRef, options corefoundation.CFDictionaryRef) int32 {
@@ -6712,22 +7352,25 @@ func PMPrinterSendCommand(printer uintptr, commandString corefoundation.CFString
 	return result
 }
 
-var _pMPrinterSetDefault func(printer uintptr) int32
+var _pMPrinterSetDefaultSymbol uintptr
 var _pMPrinterSetDefaultErr error
 
 // TryPMPrinterSetDefault is like [PMPrinterSetDefault] but returns an error
 // instead of panicking if PMPrinterSetDefault is unavailable at run time.
 func TryPMPrinterSetDefault(printer uintptr) (int32, error) {
-	if _pMPrinterSetDefault == nil {
+	if _pMPrinterSetDefaultSymbol == 0 {
 		return 0, symbolCallError("PMPrinterSetDefault", "10.5", _pMPrinterSetDefaultErr)
 	}
-	return _pMPrinterSetDefault(printer), nil
+	_r1 := appleffi.Call1(_pMPrinterSetDefaultSymbol, printer)
+	return int32(_r1), nil
 }
 
 // PMPrinterSetDefault sets the default printer for the current user.
 //
 // It panics if PMPrinterSetDefault is unavailable at run time;
 // use [TryPMPrinterSetDefault] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461118-pmprintersetdefault
 func PMPrinterSetDefault(printer uintptr) int32 {
@@ -6738,22 +7381,25 @@ func PMPrinterSetDefault(printer uintptr) int32 {
 	return result
 }
 
-var _pMPrinterSetOutputResolution func(printer uintptr, printSettings uintptr, resolutionP unsafe.Pointer) int32
+var _pMPrinterSetOutputResolutionSymbol uintptr
 var _pMPrinterSetOutputResolutionErr error
 
 // TryPMPrinterSetOutputResolution is like [PMPrinterSetOutputResolution] but returns an error
 // instead of panicking if PMPrinterSetOutputResolution is unavailable at run time.
 func TryPMPrinterSetOutputResolution(printer uintptr, printSettings uintptr, resolutionP unsafe.Pointer) (int32, error) {
-	if _pMPrinterSetOutputResolution == nil {
+	if _pMPrinterSetOutputResolutionSymbol == 0 {
 		return 0, symbolCallError("PMPrinterSetOutputResolution", "10.5", _pMPrinterSetOutputResolutionErr)
 	}
-	return _pMPrinterSetOutputResolution(printer, printSettings, resolutionP), nil
+	_r1 := appleffi.Call3(_pMPrinterSetOutputResolutionSymbol, printer, printSettings, uintptr(resolutionP))
+	return int32(_r1), nil
 }
 
 // PMPrinterSetOutputResolution sets the print settings to reflect the specified printer hardware output resolution.
 //
 // It panics if PMPrinterSetOutputResolution is unavailable at run time;
 // use [TryPMPrinterSetOutputResolution] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459931-pmprintersetoutputresolution
 func PMPrinterSetOutputResolution(printer uintptr, printSettings uintptr, resolutionP unsafe.Pointer) int32 {
@@ -6764,22 +7410,25 @@ func PMPrinterSetOutputResolution(printer uintptr, printSettings uintptr, resolu
 	return result
 }
 
-var _pMPrinterWritePostScriptToURL func(printer uintptr, settings uintptr, format uintptr, mimeType corefoundation.CFStringRef, sourceFileURL corefoundation.CFURLRef, destinationFileURL corefoundation.CFURLRef) int32
+var _pMPrinterWritePostScriptToURLSymbol uintptr
 var _pMPrinterWritePostScriptToURLErr error
 
 // TryPMPrinterWritePostScriptToURL is like [PMPrinterWritePostScriptToURL] but returns an error
 // instead of panicking if PMPrinterWritePostScriptToURL is unavailable at run time.
 func TryPMPrinterWritePostScriptToURL(printer uintptr, settings uintptr, format uintptr, mimeType corefoundation.CFStringRef, sourceFileURL corefoundation.CFURLRef, destinationFileURL corefoundation.CFURLRef) (int32, error) {
-	if _pMPrinterWritePostScriptToURL == nil {
+	if _pMPrinterWritePostScriptToURLSymbol == 0 {
 		return 0, symbolCallError("PMPrinterWritePostScriptToURL", "10.5", _pMPrinterWritePostScriptToURLErr)
 	}
-	return _pMPrinterWritePostScriptToURL(printer, settings, format, mimeType, sourceFileURL, destinationFileURL), nil
+	_r1 := appleffi.Call6(_pMPrinterWritePostScriptToURLSymbol, printer, settings, format, uintptr(mimeType), uintptr(sourceFileURL), uintptr(destinationFileURL))
+	return int32(_r1), nil
 }
 
 // PMPrinterWritePostScriptToURL converts an input file of the specified MIME type to printer-ready PostScript for a destination printer.
 //
 // It panics if PMPrinterWritePostScriptToURL is unavailable at run time;
 // use [TryPMPrinterWritePostScriptToURL] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459729-pmprinterwritepostscripttourl
 func PMPrinterWritePostScriptToURL(printer uintptr, settings uintptr, format uintptr, mimeType corefoundation.CFStringRef, sourceFileURL corefoundation.CFURLRef, destinationFileURL corefoundation.CFURLRef) int32 {
@@ -6807,6 +7456,8 @@ func TryPMRelease(object PMObject) (int32, error) {
 // It panics if PMRelease is unavailable at run time;
 // use [TryPMRelease] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461402-pmrelease
 func PMRelease(object PMObject) int32 {
 	result, callErr := TryPMRelease(object)
@@ -6832,6 +7483,8 @@ func TryPMRetain(object PMObject) (int32, error) {
 //
 // It panics if PMRetain is unavailable at run time;
 // use [TryPMRetain] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460190-pmretain
 func PMRetain(object PMObject) int32 {
@@ -6859,6 +7512,8 @@ func TryPMServerCreatePrinterList(server PMServer, printerList *corefoundation.C
 // It panics if PMServerCreatePrinterList is unavailable at run time;
 // use [TryPMServerCreatePrinterList] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459953-pmservercreateprinterlist
 func PMServerCreatePrinterList(server PMServer, printerList *corefoundation.CFArrayRef) int32 {
 	result, callErr := TryPMServerCreatePrinterList(server, printerList)
@@ -6884,6 +7539,8 @@ func TryPMServerLaunchPrinterBrowser(server PMServer, options corefoundation.CFD
 //
 // It panics if PMServerLaunchPrinterBrowser is unavailable at run time;
 // use [TryPMServerLaunchPrinterBrowser] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460175-pmserverlaunchprinterbrowser
 func PMServerLaunchPrinterBrowser(server PMServer, options corefoundation.CFDictionaryRef) int32 {
@@ -6911,6 +7568,8 @@ func TryPMSessionBeginCGDocumentNoDialog(printSession PMPrintSession, printSetti
 // It panics if PMSessionBeginCGDocumentNoDialog is unavailable at run time;
 // use [TryPMSessionBeginCGDocumentNoDialog] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460101-pmsessionbegincgdocumentnodialog
 func PMSessionBeginCGDocumentNoDialog(printSession PMPrintSession, printSettings uintptr, pageFormat uintptr) int32 {
 	result, callErr := TryPMSessionBeginCGDocumentNoDialog(printSession, printSettings, pageFormat)
@@ -6936,6 +7595,8 @@ func TryPMSessionBeginPageNoDialog(printSession PMPrintSession, pageFormat uintp
 //
 // It panics if PMSessionBeginPageNoDialog is unavailable at run time;
 // use [TryPMSessionBeginPageNoDialog] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463416-pmsessionbeginpagenodialog
 func PMSessionBeginPageNoDialog(printSession PMPrintSession, pageFormat uintptr, pageFrame unsafe.Pointer) int32 {
@@ -6963,6 +7624,8 @@ func TryPMSessionCopyDestinationFormat(printSession PMPrintSession, printSetting
 // It panics if PMSessionCopyDestinationFormat is unavailable at run time;
 // use [TryPMSessionCopyDestinationFormat] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1464266-pmsessioncopydestinationformat
 func PMSessionCopyDestinationFormat(printSession PMPrintSession, printSettings uintptr, destFormatP *corefoundation.CFStringRef) int32 {
 	result, callErr := TryPMSessionCopyDestinationFormat(printSession, printSettings, destFormatP)
@@ -6988,6 +7651,8 @@ func TryPMSessionCopyDestinationLocation(printSession PMPrintSession, printSetti
 //
 // It panics if PMSessionCopyDestinationLocation is unavailable at run time;
 // use [TryPMSessionCopyDestinationLocation] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462967-pmsessioncopydestinationlocation
 func PMSessionCopyDestinationLocation(printSession PMPrintSession, printSettings uintptr, destLocationP *corefoundation.CFURLRef) int32 {
@@ -7015,6 +7680,8 @@ func TryPMSessionCopyOutputFormatList(printSession PMPrintSession, destType PMDe
 // It panics if PMSessionCopyOutputFormatList is unavailable at run time;
 // use [TryPMSessionCopyOutputFormatList] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461332-pmsessioncopyoutputformatlist
 func PMSessionCopyOutputFormatList(printSession PMPrintSession, destType PMDestinationType, documentFormatP *corefoundation.CFArrayRef) int32 {
 	result, callErr := TryPMSessionCopyOutputFormatList(printSession, destType, documentFormatP)
@@ -7040,6 +7707,8 @@ func TryPMSessionCreatePageFormatList(printSession PMPrintSession, printer uintp
 //
 // It panics if PMSessionCreatePageFormatList is unavailable at run time;
 // use [TryPMSessionCreatePageFormatList] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463985-pmsessioncreatepageformatlist
 func PMSessionCreatePageFormatList(printSession PMPrintSession, printer uintptr, pageFormatList *corefoundation.CFArrayRef) int32 {
@@ -7067,6 +7736,8 @@ func TryPMSessionCreatePrinterList(printSession PMPrintSession, printerList *cor
 // It panics if PMSessionCreatePrinterList is unavailable at run time;
 // use [TryPMSessionCreatePrinterList] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460119-pmsessioncreateprinterlist
 func PMSessionCreatePrinterList(printSession PMPrintSession, printerList *corefoundation.CFArrayRef, currentIndex *int, currentPrinter *uintptr) int32 {
 	result, callErr := TryPMSessionCreatePrinterList(printSession, printerList, currentIndex, currentPrinter)
@@ -7092,6 +7763,8 @@ func TryPMSessionDefaultPageFormat(printSession PMPrintSession, pageFormat uintp
 //
 // It panics if PMSessionDefaultPageFormat is unavailable at run time;
 // use [TryPMSessionDefaultPageFormat] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462217-pmsessiondefaultpageformat
 func PMSessionDefaultPageFormat(printSession PMPrintSession, pageFormat uintptr) int32 {
@@ -7119,6 +7792,8 @@ func TryPMSessionDefaultPrintSettings(printSession PMPrintSession, printSettings
 // It panics if PMSessionDefaultPrintSettings is unavailable at run time;
 // use [TryPMSessionDefaultPrintSettings] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460138-pmsessiondefaultprintsettings
 func PMSessionDefaultPrintSettings(printSession PMPrintSession, printSettings uintptr) int32 {
 	result, callErr := TryPMSessionDefaultPrintSettings(printSession, printSettings)
@@ -7144,6 +7819,8 @@ func TryPMSessionEndDocumentNoDialog(printSession PMPrintSession) (int32, error)
 //
 // It panics if PMSessionEndDocumentNoDialog is unavailable at run time;
 // use [TryPMSessionEndDocumentNoDialog] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464527-pmsessionenddocumentnodialog
 func PMSessionEndDocumentNoDialog(printSession PMPrintSession) int32 {
@@ -7171,6 +7848,8 @@ func TryPMSessionEndPageNoDialog(printSession PMPrintSession) (int32, error) {
 // It panics if PMSessionEndPageNoDialog is unavailable at run time;
 // use [TryPMSessionEndPageNoDialog] to get an error instead.
 //
+// Introduced in macOS 10.2.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462014-pmsessionendpagenodialog
 func PMSessionEndPageNoDialog(printSession PMPrintSession) int32 {
 	result, callErr := TryPMSessionEndPageNoDialog(printSession)
@@ -7196,6 +7875,8 @@ func TryPMSessionError(printSession PMPrintSession) (int32, error) {
 //
 // It panics if PMSessionError is unavailable at run time;
 // use [TryPMSessionError] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460003-pmsessionerror
 func PMSessionError(printSession PMPrintSession) int32 {
@@ -7223,6 +7904,8 @@ func TryPMSessionGetCGGraphicsContext(printSession PMPrintSession, context *core
 // It panics if PMSessionGetCGGraphicsContext is unavailable at run time;
 // use [TryPMSessionGetCGGraphicsContext] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461952-pmsessiongetcggraphicscontext
 func PMSessionGetCGGraphicsContext(printSession PMPrintSession, context *coregraphics.CGContextRef) int32 {
 	result, callErr := TryPMSessionGetCGGraphicsContext(printSession, context)
@@ -7248,6 +7931,8 @@ func TryPMSessionGetCurrentPrinter(printSession PMPrintSession, currentPrinter *
 //
 // It panics if PMSessionGetCurrentPrinter is unavailable at run time;
 // use [TryPMSessionGetCurrentPrinter] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1458998-pmsessiongetcurrentprinter
 func PMSessionGetCurrentPrinter(printSession PMPrintSession, currentPrinter *uintptr) int32 {
@@ -7275,6 +7960,8 @@ func TryPMSessionGetDataFromSession(printSession PMPrintSession, key corefoundat
 // It panics if PMSessionGetDataFromSession is unavailable at run time;
 // use [TryPMSessionGetDataFromSession] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462964-pmsessiongetdatafromsession
 func PMSessionGetDataFromSession(printSession PMPrintSession, key corefoundation.CFStringRef, data *corefoundation.CFTypeRef) int32 {
 	result, callErr := TryPMSessionGetDataFromSession(printSession, key, data)
@@ -7300,6 +7987,8 @@ func TryPMSessionGetDestinationType(printSession PMPrintSession, printSettings u
 //
 // It panics if PMSessionGetDestinationType is unavailable at run time;
 // use [TryPMSessionGetDestinationType] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461071-pmsessiongetdestinationtype
 func PMSessionGetDestinationType(printSession PMPrintSession, printSettings uintptr, destTypeP *PMDestinationType) int32 {
@@ -7327,6 +8016,8 @@ func TryPMSessionSetCurrentPMPrinter(session PMPrintSession, printer uintptr) (i
 // It panics if PMSessionSetCurrentPMPrinter is unavailable at run time;
 // use [TryPMSessionSetCurrentPMPrinter] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1461096-pmsessionsetcurrentpmprinter
 func PMSessionSetCurrentPMPrinter(session PMPrintSession, printer uintptr) int32 {
 	result, callErr := TryPMSessionSetCurrentPMPrinter(session, printer)
@@ -7352,6 +8043,8 @@ func TryPMSessionSetDataInSession(printSession PMPrintSession, key corefoundatio
 //
 // It panics if PMSessionSetDataInSession is unavailable at run time;
 // use [TryPMSessionSetDataInSession] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461902-pmsessionsetdatainsession
 func PMSessionSetDataInSession(printSession PMPrintSession, key corefoundation.CFStringRef, data corefoundation.CFTypeRef) int32 {
@@ -7379,6 +8072,8 @@ func TryPMSessionSetDestination(printSession PMPrintSession, printSettings uintp
 // It panics if PMSessionSetDestination is unavailable at run time;
 // use [TryPMSessionSetDestination] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459855-pmsessionsetdestination
 func PMSessionSetDestination(printSession PMPrintSession, printSettings uintptr, destType PMDestinationType, destFormat corefoundation.CFStringRef, destLocation corefoundation.CFURLRef) int32 {
 	result, callErr := TryPMSessionSetDestination(printSession, printSettings, destType, destFormat, destLocation)
@@ -7404,6 +8099,8 @@ func TryPMSessionSetError(printSession PMPrintSession, printError int32) (int32,
 //
 // It panics if PMSessionSetError is unavailable at run time;
 // use [TryPMSessionSetError] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460216-pmsessionseterror
 func PMSessionSetError(printSession PMPrintSession, printError int32) int32 {
@@ -7431,6 +8128,8 @@ func TryPMSessionValidatePageFormat(printSession PMPrintSession, pageFormat uint
 // It panics if PMSessionValidatePageFormat is unavailable at run time;
 // use [TryPMSessionValidatePageFormat] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459090-pmsessionvalidatepageformat
 func PMSessionValidatePageFormat(printSession PMPrintSession, pageFormat uintptr, changed unsafe.Pointer) int32 {
 	result, callErr := TryPMSessionValidatePageFormat(printSession, pageFormat, changed)
@@ -7457,6 +8156,8 @@ func TryPMSessionValidatePrintSettings(printSession PMPrintSession, printSetting
 // It panics if PMSessionValidatePrintSettings is unavailable at run time;
 // use [TryPMSessionValidatePrintSettings] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1458994-pmsessionvalidateprintsettings
 func PMSessionValidatePrintSettings(printSession PMPrintSession, printSettings uintptr, changed unsafe.Pointer) int32 {
 	result, callErr := TryPMSessionValidatePrintSettings(printSession, printSettings, changed)
@@ -7466,22 +8167,25 @@ func PMSessionValidatePrintSettings(printSession PMPrintSession, printSettings u
 	return result
 }
 
-var _pMSetCollate func(printSettings uintptr, collate unsafe.Pointer) int32
+var _pMSetCollateSymbol uintptr
 var _pMSetCollateErr error
 
 // TryPMSetCollate is like [PMSetCollate] but returns an error
 // instead of panicking if PMSetCollate is unavailable at run time.
 func TryPMSetCollate(printSettings uintptr, collate unsafe.Pointer) (int32, error) {
-	if _pMSetCollate == nil {
+	if _pMSetCollateSymbol == 0 {
 		return 0, symbolCallError("PMSetCollate", "10.2", _pMSetCollateErr)
 	}
-	return _pMSetCollate(printSettings, collate), nil
+	_r1 := appleffi.Call2(_pMSetCollateSymbol, printSettings, uintptr(collate))
+	return int32(_r1), nil
 }
 
 // PMSetCollate specifies whether the job collate option is selected.
 //
 // It panics if PMSetCollate is unavailable at run time;
 // use [TryPMSetCollate] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463223-pmsetcollate
 func PMSetCollate(printSettings uintptr, collate unsafe.Pointer) int32 {
@@ -7492,22 +8196,25 @@ func PMSetCollate(printSettings uintptr, collate unsafe.Pointer) int32 {
 	return result
 }
 
-var _pMSetCopies func(printSettings uintptr, copies uint32, lock unsafe.Pointer) int32
+var _pMSetCopiesSymbol uintptr
 var _pMSetCopiesErr error
 
 // TryPMSetCopies is like [PMSetCopies] but returns an error
 // instead of panicking if PMSetCopies is unavailable at run time.
 func TryPMSetCopies(printSettings uintptr, copies uint32, lock unsafe.Pointer) (int32, error) {
-	if _pMSetCopies == nil {
+	if _pMSetCopiesSymbol == 0 {
 		return 0, symbolCallError("PMSetCopies", "10.0", _pMSetCopiesErr)
 	}
-	return _pMSetCopies(printSettings, copies, lock), nil
+	_r1 := appleffi.Call3(_pMSetCopiesSymbol, printSettings, uintptr(copies), uintptr(lock))
+	return int32(_r1), nil
 }
 
 // PMSetCopies sets the initial value for the number of copies to be printed.
 //
 // It panics if PMSetCopies is unavailable at run time;
 // use [TryPMSetCopies] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463804-pmsetcopies
 func PMSetCopies(printSettings uintptr, copies uint32, lock unsafe.Pointer) int32 {
@@ -7518,22 +8225,25 @@ func PMSetCopies(printSettings uintptr, copies uint32, lock unsafe.Pointer) int3
 	return result
 }
 
-var _pMSetDuplex func(printSettings uintptr, duplexSetting PMDuplexMode) int32
+var _pMSetDuplexSymbol uintptr
 var _pMSetDuplexErr error
 
 // TryPMSetDuplex is like [PMSetDuplex] but returns an error
 // instead of panicking if PMSetDuplex is unavailable at run time.
 func TryPMSetDuplex(printSettings uintptr, duplexSetting PMDuplexMode) (int32, error) {
-	if _pMSetDuplex == nil {
+	if _pMSetDuplexSymbol == 0 {
 		return 0, symbolCallError("PMSetDuplex", "10.4", _pMSetDuplexErr)
 	}
-	return _pMSetDuplex(printSettings, duplexSetting), nil
+	_r1 := appleffi.Call2(_pMSetDuplexSymbol, printSettings, uintptr(duplexSetting))
+	return int32(_r1), nil
 }
 
 // PMSetDuplex sets the duplex mode.
 //
 // It panics if PMSetDuplex is unavailable at run time;
 // use [TryPMSetDuplex] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462000-pmsetduplex
 func PMSetDuplex(printSettings uintptr, duplexSetting PMDuplexMode) int32 {
@@ -7544,22 +8254,25 @@ func PMSetDuplex(printSettings uintptr, duplexSetting PMDuplexMode) int32 {
 	return result
 }
 
-var _pMSetFirstPage func(printSettings uintptr, first uint32, lock unsafe.Pointer) int32
+var _pMSetFirstPageSymbol uintptr
 var _pMSetFirstPageErr error
 
 // TryPMSetFirstPage is like [PMSetFirstPage] but returns an error
 // instead of panicking if PMSetFirstPage is unavailable at run time.
 func TryPMSetFirstPage(printSettings uintptr, first uint32, lock unsafe.Pointer) (int32, error) {
-	if _pMSetFirstPage == nil {
+	if _pMSetFirstPageSymbol == 0 {
 		return 0, symbolCallError("PMSetFirstPage", "10.0", _pMSetFirstPageErr)
 	}
-	return _pMSetFirstPage(printSettings, first, lock), nil
+	_r1 := appleffi.Call3(_pMSetFirstPageSymbol, printSettings, uintptr(first), uintptr(lock))
+	return int32(_r1), nil
 }
 
 // PMSetFirstPage sets the default page number of the first page to be printed.
 //
 // It panics if PMSetFirstPage is unavailable at run time;
 // use [TryPMSetFirstPage] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461519-pmsetfirstpage
 func PMSetFirstPage(printSettings uintptr, first uint32, lock unsafe.Pointer) int32 {
@@ -7570,22 +8283,25 @@ func PMSetFirstPage(printSettings uintptr, first uint32, lock unsafe.Pointer) in
 	return result
 }
 
-var _pMSetLastPage func(printSettings uintptr, last uint32, lock unsafe.Pointer) int32
+var _pMSetLastPageSymbol uintptr
 var _pMSetLastPageErr error
 
 // TryPMSetLastPage is like [PMSetLastPage] but returns an error
 // instead of panicking if PMSetLastPage is unavailable at run time.
 func TryPMSetLastPage(printSettings uintptr, last uint32, lock unsafe.Pointer) (int32, error) {
-	if _pMSetLastPage == nil {
+	if _pMSetLastPageSymbol == 0 {
 		return 0, symbolCallError("PMSetLastPage", "10.0", _pMSetLastPageErr)
 	}
-	return _pMSetLastPage(printSettings, last, lock), nil
+	_r1 := appleffi.Call3(_pMSetLastPageSymbol, printSettings, uintptr(last), uintptr(lock))
+	return int32(_r1), nil
 }
 
 // PMSetLastPage sets the page number of the last page to be printed.
 //
 // It panics if PMSetLastPage is unavailable at run time;
 // use [TryPMSetLastPage] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463595-pmsetlastpage
 func PMSetLastPage(printSettings uintptr, last uint32, lock unsafe.Pointer) int32 {
@@ -7596,22 +8312,25 @@ func PMSetLastPage(printSettings uintptr, last uint32, lock unsafe.Pointer) int3
 	return result
 }
 
-var _pMSetOrientation func(pageFormat uintptr, orientation PMOrientation, lock unsafe.Pointer) int32
+var _pMSetOrientationSymbol uintptr
 var _pMSetOrientationErr error
 
 // TryPMSetOrientation is like [PMSetOrientation] but returns an error
 // instead of panicking if PMSetOrientation is unavailable at run time.
 func TryPMSetOrientation(pageFormat uintptr, orientation PMOrientation, lock unsafe.Pointer) (int32, error) {
-	if _pMSetOrientation == nil {
+	if _pMSetOrientationSymbol == 0 {
 		return 0, symbolCallError("PMSetOrientation", "10.0", _pMSetOrientationErr)
 	}
-	return _pMSetOrientation(pageFormat, orientation, lock), nil
+	_r1 := appleffi.Call3(_pMSetOrientationSymbol, pageFormat, uintptr(orientation), uintptr(lock))
+	return int32(_r1), nil
 }
 
 // PMSetOrientation sets the page orientation for printing.
 //
 // It panics if PMSetOrientation is unavailable at run time;
 // use [TryPMSetOrientation] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459016-pmsetorientation
 func PMSetOrientation(pageFormat uintptr, orientation PMOrientation, lock unsafe.Pointer) int32 {
@@ -7622,22 +8341,25 @@ func PMSetOrientation(pageFormat uintptr, orientation PMOrientation, lock unsafe
 	return result
 }
 
-var _pMSetPageFormatExtendedData func(pageFormat uintptr, dataID uint32, size uint32, extendedData unsafe.Pointer) int32
+var _pMSetPageFormatExtendedDataSymbol uintptr
 var _pMSetPageFormatExtendedDataErr error
 
 // TryPMSetPageFormatExtendedData is like [PMSetPageFormatExtendedData] but returns an error
 // instead of panicking if PMSetPageFormatExtendedData is unavailable at run time.
 func TryPMSetPageFormatExtendedData(pageFormat uintptr, dataID uint32, size uint32, extendedData unsafe.Pointer) (int32, error) {
-	if _pMSetPageFormatExtendedData == nil {
+	if _pMSetPageFormatExtendedDataSymbol == 0 {
 		return 0, symbolCallError("PMSetPageFormatExtendedData", "10.0", _pMSetPageFormatExtendedDataErr)
 	}
-	return _pMSetPageFormatExtendedData(pageFormat, dataID, size, extendedData), nil
+	_r1 := appleffi.Call4(_pMSetPageFormatExtendedDataSymbol, pageFormat, uintptr(dataID), uintptr(size), uintptr(extendedData))
+	return int32(_r1), nil
 }
 
 // PMSetPageFormatExtendedData stores your application-specific data in a page format object.
 //
 // It panics if PMSetPageFormatExtendedData is unavailable at run time;
 // use [TryPMSetPageFormatExtendedData] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463464-pmsetpageformatextendeddata
 func PMSetPageFormatExtendedData(pageFormat uintptr, dataID uint32, size uint32, extendedData unsafe.Pointer) int32 {
@@ -7648,22 +8370,25 @@ func PMSetPageFormatExtendedData(pageFormat uintptr, dataID uint32, size uint32,
 	return result
 }
 
-var _pMSetPageRange func(printSettings uintptr, minPage uint32, maxPage uint32) int32
+var _pMSetPageRangeSymbol uintptr
 var _pMSetPageRangeErr error
 
 // TryPMSetPageRange is like [PMSetPageRange] but returns an error
 // instead of panicking if PMSetPageRange is unavailable at run time.
 func TryPMSetPageRange(printSettings uintptr, minPage uint32, maxPage uint32) (int32, error) {
-	if _pMSetPageRange == nil {
+	if _pMSetPageRangeSymbol == 0 {
 		return 0, symbolCallError("PMSetPageRange", "10.0", _pMSetPageRangeErr)
 	}
-	return _pMSetPageRange(printSettings, minPage, maxPage), nil
+	_r1 := appleffi.Call3(_pMSetPageRangeSymbol, printSettings, uintptr(minPage), uintptr(maxPage))
+	return int32(_r1), nil
 }
 
 // PMSetPageRange sets the valid range of pages that can be printed.
 //
 // It panics if PMSetPageRange is unavailable at run time;
 // use [TryPMSetPageRange] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462294-pmsetpagerange
 func PMSetPageRange(printSettings uintptr, minPage uint32, maxPage uint32) int32 {
@@ -7674,22 +8399,25 @@ func PMSetPageRange(printSettings uintptr, minPage uint32, maxPage uint32) int32
 	return result
 }
 
-var _pMSetScale func(pageFormat uintptr, scale unsafe.Pointer) int32
+var _pMSetScaleSymbol uintptr
 var _pMSetScaleErr error
 
 // TryPMSetScale is like [PMSetScale] but returns an error
 // instead of panicking if PMSetScale is unavailable at run time.
 func TryPMSetScale(pageFormat uintptr, scale unsafe.Pointer) (int32, error) {
-	if _pMSetScale == nil {
+	if _pMSetScaleSymbol == 0 {
 		return 0, symbolCallError("PMSetScale", "10.0", _pMSetScaleErr)
 	}
-	return _pMSetScale(pageFormat, scale), nil
+	_r1 := appleffi.Call2(_pMSetScaleSymbol, pageFormat, uintptr(scale))
+	return int32(_r1), nil
 }
 
 // PMSetScale sets the scaling factor for the page and paper rectangles.
 //
 // It panics if PMSetScale is unavailable at run time;
 // use [TryPMSetScale] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463343-pmsetscale
 func PMSetScale(pageFormat uintptr, scale unsafe.Pointer) int32 {
@@ -7700,22 +8428,25 @@ func PMSetScale(pageFormat uintptr, scale unsafe.Pointer) int32 {
 	return result
 }
 
-var _pMWorkflowCopyItems func(workflowItems *corefoundation.CFArrayRef) int32
+var _pMWorkflowCopyItemsSymbol uintptr
 var _pMWorkflowCopyItemsErr error
 
 // TryPMWorkflowCopyItems is like [PMWorkflowCopyItems] but returns an error
 // instead of panicking if PMWorkflowCopyItems is unavailable at run time.
 func TryPMWorkflowCopyItems(workflowItems *corefoundation.CFArrayRef) (int32, error) {
-	if _pMWorkflowCopyItems == nil {
+	if _pMWorkflowCopyItemsSymbol == 0 {
 		return 0, symbolCallError("PMWorkflowCopyItems", "10.3", _pMWorkflowCopyItemsErr)
 	}
-	return _pMWorkflowCopyItems(workflowItems), nil
+	_r1 := appleffi.Call1(_pMWorkflowCopyItemsSymbol, uintptr(unsafe.Pointer(workflowItems)))
+	return int32(_r1), nil
 }
 
 // PMWorkflowCopyItems obtains an array of the available PDF workflow items.
 //
 // It panics if PMWorkflowCopyItems is unavailable at run time;
 // use [TryPMWorkflowCopyItems] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459914-pmworkflowcopyitems
 func PMWorkflowCopyItems(workflowItems *corefoundation.CFArrayRef) int32 {
@@ -7743,6 +8474,8 @@ func TryPMWorkflowSubmitPDFWithOptions(workflowItem corefoundation.CFURLRef, tit
 // It panics if PMWorkflowSubmitPDFWithOptions is unavailable at run time;
 // use [TryPMWorkflowSubmitPDFWithOptions] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1463747-pmworkflowsubmitpdfwithoptions
 func PMWorkflowSubmitPDFWithOptions(workflowItem corefoundation.CFURLRef, title corefoundation.CFStringRef, options string, pdfFile corefoundation.CFURLRef) int32 {
 	result, callErr := TryPMWorkflowSubmitPDFWithOptions(workflowItem, title, options, pdfFile)
@@ -7752,22 +8485,25 @@ func PMWorkflowSubmitPDFWithOptions(workflowItem corefoundation.CFURLRef, title 
 	return result
 }
 
-var _pMWorkflowSubmitPDFWithSettings func(workflowItem corefoundation.CFURLRef, settings uintptr, pdfFile corefoundation.CFURLRef) int32
+var _pMWorkflowSubmitPDFWithSettingsSymbol uintptr
 var _pMWorkflowSubmitPDFWithSettingsErr error
 
 // TryPMWorkflowSubmitPDFWithSettings is like [PMWorkflowSubmitPDFWithSettings] but returns an error
 // instead of panicking if PMWorkflowSubmitPDFWithSettings is unavailable at run time.
 func TryPMWorkflowSubmitPDFWithSettings(workflowItem corefoundation.CFURLRef, settings uintptr, pdfFile corefoundation.CFURLRef) (int32, error) {
-	if _pMWorkflowSubmitPDFWithSettings == nil {
+	if _pMWorkflowSubmitPDFWithSettingsSymbol == 0 {
 		return 0, symbolCallError("PMWorkflowSubmitPDFWithSettings", "10.3", _pMWorkflowSubmitPDFWithSettingsErr)
 	}
-	return _pMWorkflowSubmitPDFWithSettings(workflowItem, settings, pdfFile), nil
+	_r1 := appleffi.Call3(_pMWorkflowSubmitPDFWithSettingsSymbol, uintptr(workflowItem), settings, uintptr(pdfFile))
+	return int32(_r1), nil
 }
 
 // PMWorkflowSubmitPDFWithSettings submits a PDF file for workflow processing using the specified print settings.
 //
 // It panics if PMWorkflowSubmitPDFWithSettings is unavailable at run time;
 // use [TryPMWorkflowSubmitPDFWithSettings] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1458874-pmworkflowsubmitpdfwithsettings
 func PMWorkflowSubmitPDFWithSettings(workflowItem corefoundation.CFURLRef, settings uintptr, pdfFile corefoundation.CFURLRef) int32 {
@@ -7795,6 +8531,8 @@ func TryPasteboardClear(inPasteboard PasteboardRef) (int32, error) {
 // It panics if PasteboardClear is unavailable at run time;
 // use [TryPasteboardClear] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460800-pasteboardclear
 func PasteboardClear(inPasteboard PasteboardRef) int32 {
 	result, callErr := TryPasteboardClear(inPasteboard)
@@ -7820,6 +8558,8 @@ func TryPasteboardCopyItemFlavorData(inPasteboard PasteboardRef, inItem Pasteboa
 //
 // It panics if PasteboardCopyItemFlavorData is unavailable at run time;
 // use [TryPasteboardCopyItemFlavorData] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1458917-pasteboardcopyitemflavordata
 func PasteboardCopyItemFlavorData(inPasteboard PasteboardRef, inItem PasteboardItemID, inFlavorType corefoundation.CFStringRef, outData *corefoundation.CFDataRef) int32 {
@@ -7847,6 +8587,8 @@ func TryPasteboardCopyItemFlavors(inPasteboard PasteboardRef, inItem PasteboardI
 // It panics if PasteboardCopyItemFlavors is unavailable at run time;
 // use [TryPasteboardCopyItemFlavors] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460005-pasteboardcopyitemflavors
 func PasteboardCopyItemFlavors(inPasteboard PasteboardRef, inItem PasteboardItemID, outFlavorTypes *corefoundation.CFArrayRef) int32 {
 	result, callErr := TryPasteboardCopyItemFlavors(inPasteboard, inItem, outFlavorTypes)
@@ -7872,6 +8614,8 @@ func TryPasteboardCopyName(inPasteboard PasteboardRef, outName *corefoundation.C
 //
 // It panics if PasteboardCopyName is unavailable at run time;
 // use [TryPasteboardCopyName] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459455-pasteboardcopyname
 func PasteboardCopyName(inPasteboard PasteboardRef, outName *corefoundation.CFStringRef) int32 {
@@ -7899,6 +8643,8 @@ func TryPasteboardCopyPasteLocation(inPasteboard PasteboardRef, outPasteLocation
 // It panics if PasteboardCopyPasteLocation is unavailable at run time;
 // use [TryPasteboardCopyPasteLocation] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462546-pasteboardcopypastelocation
 func PasteboardCopyPasteLocation(inPasteboard PasteboardRef, outPasteLocation *corefoundation.CFURLRef) int32 {
 	result, callErr := TryPasteboardCopyPasteLocation(inPasteboard, outPasteLocation)
@@ -7908,22 +8654,25 @@ func PasteboardCopyPasteLocation(inPasteboard PasteboardRef, outPasteLocation *c
 	return result
 }
 
-var _pasteboardCreate func(inName corefoundation.CFStringRef, outPasteboard *PasteboardRef) int32
+var _pasteboardCreateSymbol uintptr
 var _pasteboardCreateErr error
 
 // TryPasteboardCreate is like [PasteboardCreate] but returns an error
 // instead of panicking if PasteboardCreate is unavailable at run time.
 func TryPasteboardCreate(inName corefoundation.CFStringRef, outPasteboard *PasteboardRef) (int32, error) {
-	if _pasteboardCreate == nil {
+	if _pasteboardCreateSymbol == 0 {
 		return 0, symbolCallError("PasteboardCreate", "10.3", _pasteboardCreateErr)
 	}
-	return _pasteboardCreate(inName, outPasteboard), nil
+	_r1 := appleffi.Call2(_pasteboardCreateSymbol, uintptr(inName), uintptr(unsafe.Pointer(outPasteboard)))
+	return int32(_r1), nil
 }
 
 // PasteboardCreate.
 //
 // It panics if PasteboardCreate is unavailable at run time;
 // use [TryPasteboardCreate] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1461248-pasteboardcreate
 func PasteboardCreate(inName corefoundation.CFStringRef, outPasteboard *PasteboardRef) int32 {
@@ -7951,6 +8700,8 @@ func TryPasteboardGetItemCount(inPasteboard PasteboardRef, outItemCount unsafe.P
 // It panics if PasteboardGetItemCount is unavailable at run time;
 // use [TryPasteboardGetItemCount] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459551-pasteboardgetitemcount
 func PasteboardGetItemCount(inPasteboard PasteboardRef, outItemCount unsafe.Pointer) int32 {
 	result, callErr := TryPasteboardGetItemCount(inPasteboard, outItemCount)
@@ -7976,6 +8727,8 @@ func TryPasteboardGetItemFlavorFlags(inPasteboard PasteboardRef, inItem Pasteboa
 //
 // It panics if PasteboardGetItemFlavorFlags is unavailable at run time;
 // use [TryPasteboardGetItemFlavorFlags] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459353-pasteboardgetitemflavorflags
 func PasteboardGetItemFlavorFlags(inPasteboard PasteboardRef, inItem PasteboardItemID, inFlavorType corefoundation.CFStringRef, outFlags *PasteboardFlavorFlags) int32 {
@@ -8003,6 +8756,8 @@ func TryPasteboardGetItemIdentifier(inPasteboard PasteboardRef, inIndex int, out
 // It panics if PasteboardGetItemIdentifier is unavailable at run time;
 // use [TryPasteboardGetItemIdentifier] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1463412-pasteboardgetitemidentifier
 func PasteboardGetItemIdentifier(inPasteboard PasteboardRef, inIndex int, outItem *PasteboardItemID) int32 {
 	result, callErr := TryPasteboardGetItemIdentifier(inPasteboard, inIndex, outItem)
@@ -8012,22 +8767,25 @@ func PasteboardGetItemIdentifier(inPasteboard PasteboardRef, inIndex int, outIte
 	return result
 }
 
-var _pasteboardGetTypeID func() uint
+var _pasteboardGetTypeIDSymbol uintptr
 var _pasteboardGetTypeIDErr error
 
 // TryPasteboardGetTypeID is like [PasteboardGetTypeID] but returns an error
 // instead of panicking if PasteboardGetTypeID is unavailable at run time.
 func TryPasteboardGetTypeID() (uint, error) {
-	if _pasteboardGetTypeID == nil {
+	if _pasteboardGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("PasteboardGetTypeID", "10.3", _pasteboardGetTypeIDErr)
 	}
-	return _pasteboardGetTypeID(), nil
+	_r1 := appleffi.Call0(_pasteboardGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // PasteboardGetTypeID.
 //
 // It panics if PasteboardGetTypeID is unavailable at run time;
 // use [TryPasteboardGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463386-pasteboardgettypeid
 func PasteboardGetTypeID() uint {
@@ -8055,6 +8813,8 @@ func TryPasteboardPutItemFlavor(inPasteboard PasteboardRef, inItem PasteboardIte
 // It panics if PasteboardPutItemFlavor is unavailable at run time;
 // use [TryPasteboardPutItemFlavor] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1463184-pasteboardputitemflavor
 func PasteboardPutItemFlavor(inPasteboard PasteboardRef, inItem PasteboardItemID, inFlavorType corefoundation.CFStringRef, inData corefoundation.CFDataRef, inFlags PasteboardFlavorFlags) int32 {
 	result, callErr := TryPasteboardPutItemFlavor(inPasteboard, inItem, inFlavorType, inData, inFlags)
@@ -8081,6 +8841,8 @@ func TryPasteboardResolvePromises(inPasteboard PasteboardRef) (int32, error) {
 // It panics if PasteboardResolvePromises is unavailable at run time;
 // use [TryPasteboardResolvePromises] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460816-pasteboardresolvepromises
 func PasteboardResolvePromises(inPasteboard PasteboardRef) int32 {
 	result, callErr := TryPasteboardResolvePromises(inPasteboard)
@@ -8106,6 +8868,8 @@ func TryPasteboardSetPasteLocation(inPasteboard PasteboardRef, inPasteLocation c
 //
 // It panics if PasteboardSetPasteLocation is unavailable at run time;
 // use [TryPasteboardSetPasteLocation] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1460572-pasteboardsetpastelocation
 func PasteboardSetPasteLocation(inPasteboard PasteboardRef, inPasteLocation corefoundation.CFURLRef) int32 {
@@ -8138,6 +8902,8 @@ func TryPasteboardSetPromiseKeeper(inPasteboard PasteboardRef, inPromiseKeeper P
 // It panics if PasteboardSetPromiseKeeper is unavailable at run time;
 // use [TryPasteboardSetPromiseKeeper] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1463604-pasteboardsetpromisekeeper
 func PasteboardSetPromiseKeeper(inPasteboard PasteboardRef, inPromiseKeeper PasteboardPromiseKeeperProcPtr, inContext unsafe.Pointer) int32 {
 	result, callErr := TryPasteboardSetPromiseKeeper(inPasteboard, inPromiseKeeper, inContext)
@@ -8164,6 +8930,8 @@ func TryPasteboardSynchronize(inPasteboard PasteboardRef) (PasteboardSyncFlags, 
 // It panics if PasteboardSynchronize is unavailable at run time;
 // use [TryPasteboardSynchronize] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459590-pasteboardsynchronize
 func PasteboardSynchronize(inPasteboard PasteboardRef) PasteboardSyncFlags {
 	result, callErr := TryPasteboardSynchronize(inPasteboard)
@@ -8173,22 +8941,25 @@ func PasteboardSynchronize(inPasteboard PasteboardRef) PasteboardSyncFlags {
 	return result
 }
 
-var _pauseSpeechAt func(chan_ *SpeechChannelRecord, whereToPause int32) int16
+var _pauseSpeechAtSymbol uintptr
 var _pauseSpeechAtErr error
 
 // TryPauseSpeechAt is like [PauseSpeechAt] but returns an error
 // instead of panicking if PauseSpeechAt is unavailable at run time.
 func TryPauseSpeechAt(chan_ *SpeechChannelRecord, whereToPause int32) (int16, error) {
-	if _pauseSpeechAt == nil {
+	if _pauseSpeechAtSymbol == 0 {
 		return 0, symbolCallError("PauseSpeechAt", "10.0", _pauseSpeechAtErr)
 	}
-	return _pauseSpeechAt(chan_, whereToPause), nil
+	_r1 := appleffi.Call2(_pauseSpeechAtSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(whereToPause))
+	return int16(_r1), nil
 }
 
 // PauseSpeechAt pauses speech on a speech channel.
 //
 // It panics if PauseSpeechAt is unavailable at run time;
 // use [TryPauseSpeechAt] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8201,22 +8972,25 @@ func PauseSpeechAt(chan_ *SpeechChannelRecord, whereToPause int32) int16 {
 	return result
 }
 
-var _plotIconRefInContext func(inContext coregraphics.CGContextRef, inRect unsafe.Pointer, inAlign IconAlignmentType, inTransform IconTransformType, inLabelColor unsafe.Pointer, inFlags PlotIconRefFlags, inIconRef unsafe.Pointer) int32
+var _plotIconRefInContextSymbol uintptr
 var _plotIconRefInContextErr error
 
 // TryPlotIconRefInContext is like [PlotIconRefInContext] but returns an error
 // instead of panicking if PlotIconRefInContext is unavailable at run time.
 func TryPlotIconRefInContext(inContext coregraphics.CGContextRef, inRect unsafe.Pointer, inAlign IconAlignmentType, inTransform IconTransformType, inLabelColor unsafe.Pointer, inFlags PlotIconRefFlags, inIconRef unsafe.Pointer) (int32, error) {
-	if _plotIconRefInContext == nil {
+	if _plotIconRefInContextSymbol == 0 {
 		return 0, symbolCallError("PlotIconRefInContext", "10.1", _plotIconRefInContextErr)
 	}
-	return _plotIconRefInContext(inContext, inRect, inAlign, inTransform, inLabelColor, inFlags, inIconRef), nil
+	_r1 := appleffi.Call7(_plotIconRefInContextSymbol, uintptr(inContext), uintptr(inRect), uintptr(inAlign), uintptr(inTransform), uintptr(inLabelColor), uintptr(inFlags), uintptr(inIconRef))
+	return int32(_r1), nil
 }
 
 // PlotIconRefInContext.
 //
 // It panics if PlotIconRefInContext is unavailable at run time;
 // use [TryPlotIconRefInContext] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463721-ploticonrefincontext
 func PlotIconRefInContext(inContext coregraphics.CGContextRef, inRect unsafe.Pointer, inAlign IconAlignmentType, inTransform IconTransformType, inLabelColor unsafe.Pointer, inFlags PlotIconRefFlags, inIconRef unsafe.Pointer) int32 {
@@ -8227,22 +9001,25 @@ func PlotIconRefInContext(inContext coregraphics.CGContextRef, inRect unsafe.Poi
 	return result
 }
 
-var _processInformationCopyDictionary func(PSN *ProcessSerialNumber, infoToReturn uint32) corefoundation.CFDictionaryRef
+var _processInformationCopyDictionarySymbol uintptr
 var _processInformationCopyDictionaryErr error
 
 // TryProcessInformationCopyDictionary is like [ProcessInformationCopyDictionary] but returns an error
 // instead of panicking if ProcessInformationCopyDictionary is unavailable at run time.
 func TryProcessInformationCopyDictionary(PSN *ProcessSerialNumber, infoToReturn uint32) (corefoundation.CFDictionaryRef, error) {
-	if _processInformationCopyDictionary == nil {
+	if _processInformationCopyDictionarySymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("ProcessInformationCopyDictionary", "10.2", _processInformationCopyDictionaryErr)
 	}
-	return _processInformationCopyDictionary(PSN, infoToReturn), nil
+	_r1 := appleffi.Call2(_processInformationCopyDictionarySymbol, uintptr(unsafe.Pointer(PSN)), uintptr(infoToReturn))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // ProcessInformationCopyDictionary.
 //
 // It panics if ProcessInformationCopyDictionary is unavailable at run time;
 // use [TryProcessInformationCopyDictionary] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -8255,22 +9032,25 @@ func ProcessInformationCopyDictionary(PSN *ProcessSerialNumber, infoToReturn uin
 	return result
 }
 
-var _sameProcess func(PSN1 *ProcessSerialNumber, PSN2 *ProcessSerialNumber, result *bool) int16
+var _sameProcessSymbol uintptr
 var _sameProcessErr error
 
 // TrySameProcess is like [SameProcess] but returns an error
 // instead of panicking if SameProcess is unavailable at run time.
 func TrySameProcess(PSN1 *ProcessSerialNumber, PSN2 *ProcessSerialNumber, result *bool) (int16, error) {
-	if _sameProcess == nil {
+	if _sameProcessSymbol == 0 {
 		return 0, symbolCallError("SameProcess", "10.0", _sameProcessErr)
 	}
-	return _sameProcess(PSN1, PSN2, result), nil
+	_r1 := appleffi.Call3(_sameProcessSymbol, uintptr(unsafe.Pointer(PSN1)), uintptr(unsafe.Pointer(PSN2)), uintptr(unsafe.Pointer(result)))
+	return int16(_r1), nil
 }
 
 // SameProcess.
 //
 // It panics if SameProcess is unavailable at run time;
 // use [TrySameProcess] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -8283,22 +9063,25 @@ func SameProcess(PSN1 *ProcessSerialNumber, PSN2 *ProcessSerialNumber, result *b
 	return result0
 }
 
-var _setFrontProcess func(pPSN *ProcessSerialNumber) int16
+var _setFrontProcessSymbol uintptr
 var _setFrontProcessErr error
 
 // TrySetFrontProcess is like [SetFrontProcess] but returns an error
 // instead of panicking if SetFrontProcess is unavailable at run time.
 func TrySetFrontProcess(pPSN *ProcessSerialNumber) (int16, error) {
-	if _setFrontProcess == nil {
+	if _setFrontProcessSymbol == 0 {
 		return 0, symbolCallError("SetFrontProcess", "10.0", _setFrontProcessErr)
 	}
-	return _setFrontProcess(pPSN), nil
+	_r1 := appleffi.Call1(_setFrontProcessSymbol, uintptr(unsafe.Pointer(pPSN)))
+	return int16(_r1), nil
 }
 
 // SetFrontProcess.
 //
 // It panics if SetFrontProcess is unavailable at run time;
 // use [TrySetFrontProcess] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -8311,22 +9094,25 @@ func SetFrontProcess(pPSN *ProcessSerialNumber) int16 {
 	return result
 }
 
-var _setFrontProcessWithOptions func(inProcess *ProcessSerialNumber, inOptions uint32) int32
+var _setFrontProcessWithOptionsSymbol uintptr
 var _setFrontProcessWithOptionsErr error
 
 // TrySetFrontProcessWithOptions is like [SetFrontProcessWithOptions] but returns an error
 // instead of panicking if SetFrontProcessWithOptions is unavailable at run time.
 func TrySetFrontProcessWithOptions(inProcess *ProcessSerialNumber, inOptions uint32) (int32, error) {
-	if _setFrontProcessWithOptions == nil {
+	if _setFrontProcessWithOptionsSymbol == 0 {
 		return 0, symbolCallError("SetFrontProcessWithOptions", "10.2", _setFrontProcessWithOptionsErr)
 	}
-	return _setFrontProcessWithOptions(inProcess, inOptions), nil
+	_r1 := appleffi.Call2(_setFrontProcessWithOptionsSymbol, uintptr(unsafe.Pointer(inProcess)), uintptr(inOptions))
+	return int32(_r1), nil
 }
 
 // SetFrontProcessWithOptions.
 //
 // It panics if SetFrontProcessWithOptions is unavailable at run time;
 // use [TrySetFrontProcessWithOptions] to get an error instead.
+//
+// Introduced in macOS 10.2.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -8356,6 +9142,8 @@ func TrySetIconFamilyData(iconFamily unsafe.Pointer, iconType uint32, h kernel.H
 // It panics if SetIconFamilyData is unavailable at run time;
 // use [TrySetIconFamilyData] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1462050-seticonfamilydata
 func SetIconFamilyData(iconFamily unsafe.Pointer, iconType uint32, h kernel.Handle) int16 {
 	result, callErr := TrySetIconFamilyData(iconFamily, iconType, h)
@@ -8365,22 +9153,25 @@ func SetIconFamilyData(iconFamily unsafe.Pointer, iconType uint32, h kernel.Hand
 	return result
 }
 
-var _setSpeechInfo func(chan_ *SpeechChannelRecord, selector uint32, speechInfo unsafe.Pointer) int16
+var _setSpeechInfoSymbol uintptr
 var _setSpeechInfoErr error
 
 // TrySetSpeechInfo is like [SetSpeechInfo] but returns an error
 // instead of panicking if SetSpeechInfo is unavailable at run time.
 func TrySetSpeechInfo(chan_ *SpeechChannelRecord, selector uint32, speechInfo unsafe.Pointer) (int16, error) {
-	if _setSpeechInfo == nil {
+	if _setSpeechInfoSymbol == 0 {
 		return 0, symbolCallError("SetSpeechInfo", "10.0", _setSpeechInfoErr)
 	}
-	return _setSpeechInfo(chan_, selector, speechInfo), nil
+	_r1 := appleffi.Call3(_setSpeechInfoSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(selector), uintptr(speechInfo))
+	return int16(_r1), nil
 }
 
 // SetSpeechInfo changes a setting of a particular speech channel.
 //
 // It panics if SetSpeechInfo is unavailable at run time;
 // use [TrySetSpeechInfo] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -8393,22 +9184,25 @@ func SetSpeechInfo(chan_ *SpeechChannelRecord, selector uint32, speechInfo unsaf
 	return result
 }
 
-var _setSpeechPitch func(chan_ *SpeechChannelRecord, pitch int32) int16
+var _setSpeechPitchSymbol uintptr
 var _setSpeechPitchErr error
 
 // TrySetSpeechPitch is like [SetSpeechPitch] but returns an error
 // instead of panicking if SetSpeechPitch is unavailable at run time.
 func TrySetSpeechPitch(chan_ *SpeechChannelRecord, pitch int32) (int16, error) {
-	if _setSpeechPitch == nil {
+	if _setSpeechPitchSymbol == 0 {
 		return 0, symbolCallError("SetSpeechPitch", "10.0", _setSpeechPitchErr)
 	}
-	return _setSpeechPitch(chan_, pitch), nil
+	_r1 := appleffi.Call2(_setSpeechPitchSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(pitch))
+	return int16(_r1), nil
 }
 
 // SetSpeechPitch sets the speech pitch on a designated speech channel.
 //
 // It panics if SetSpeechPitch is unavailable at run time;
 // use [TrySetSpeechPitch] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8421,22 +9215,25 @@ func SetSpeechPitch(chan_ *SpeechChannelRecord, pitch int32) int16 {
 	return result
 }
 
-var _setSpeechProperty func(chan_ *SpeechChannelRecord, property corefoundation.CFStringRef, object corefoundation.CFTypeRef) int16
+var _setSpeechPropertySymbol uintptr
 var _setSpeechPropertyErr error
 
 // TrySetSpeechProperty is like [SetSpeechProperty] but returns an error
 // instead of panicking if SetSpeechProperty is unavailable at run time.
 func TrySetSpeechProperty(chan_ *SpeechChannelRecord, property corefoundation.CFStringRef, object corefoundation.CFTypeRef) (int16, error) {
-	if _setSpeechProperty == nil {
+	if _setSpeechPropertySymbol == 0 {
 		return 0, symbolCallError("SetSpeechProperty", "10.5", _setSpeechPropertyErr)
 	}
-	return _setSpeechProperty(chan_, property, object), nil
+	_r1 := appleffi.Call3(_setSpeechPropertySymbol, uintptr(unsafe.Pointer(chan_)), uintptr(property), uintptr(object))
+	return int16(_r1), nil
 }
 
 // SetSpeechProperty sets the value of the specified speech-channel property.
 //
 // It panics if SetSpeechProperty is unavailable at run time;
 // use [TrySetSpeechProperty] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8449,22 +9246,25 @@ func SetSpeechProperty(chan_ *SpeechChannelRecord, property corefoundation.CFStr
 	return result
 }
 
-var _setSpeechRate func(chan_ *SpeechChannelRecord, rate int32) int16
+var _setSpeechRateSymbol uintptr
 var _setSpeechRateErr error
 
 // TrySetSpeechRate is like [SetSpeechRate] but returns an error
 // instead of panicking if SetSpeechRate is unavailable at run time.
 func TrySetSpeechRate(chan_ *SpeechChannelRecord, rate int32) (int16, error) {
-	if _setSpeechRate == nil {
+	if _setSpeechRateSymbol == 0 {
 		return 0, symbolCallError("SetSpeechRate", "10.0", _setSpeechRateErr)
 	}
-	return _setSpeechRate(chan_, rate), nil
+	_r1 := appleffi.Call2(_setSpeechRateSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(rate))
+	return int16(_r1), nil
 }
 
 // SetSpeechRate sets the speech rate of a designated speech channel.
 //
 // It panics if SetSpeechRate is unavailable at run time;
 // use [TrySetSpeechRate] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8477,22 +9277,25 @@ func SetSpeechRate(chan_ *SpeechChannelRecord, rate int32) int16 {
 	return result
 }
 
-var _showHideProcess func(psn *ProcessSerialNumber, visible bool) int16
+var _showHideProcessSymbol uintptr
 var _showHideProcessErr error
 
 // TryShowHideProcess is like [ShowHideProcess] but returns an error
 // instead of panicking if ShowHideProcess is unavailable at run time.
 func TryShowHideProcess(psn *ProcessSerialNumber, visible bool) (int16, error) {
-	if _showHideProcess == nil {
+	if _showHideProcessSymbol == 0 {
 		return 0, symbolCallError("ShowHideProcess", "10.1", _showHideProcessErr)
 	}
-	return _showHideProcess(psn, visible), nil
+	_r1 := appleffi.Call2(_showHideProcessSymbol, uintptr(unsafe.Pointer(psn)), ffiBoolToUintptr(visible))
+	return int16(_r1), nil
 }
 
 // ShowHideProcess.
 //
 // It panics if ShowHideProcess is unavailable at run time;
 // use [TryShowHideProcess] to get an error instead.
+//
+// Introduced in macOS 10.1.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -8505,22 +9308,25 @@ func ShowHideProcess(psn *ProcessSerialNumber, visible bool) int16 {
 	return result
 }
 
-var _speakBuffer func(chan_ *SpeechChannelRecord, textBuf unsafe.Pointer, textBytes uint, controlFlags int32) int16
+var _speakBufferSymbol uintptr
 var _speakBufferErr error
 
 // TrySpeakBuffer is like [SpeakBuffer] but returns an error
 // instead of panicking if SpeakBuffer is unavailable at run time.
 func TrySpeakBuffer(chan_ *SpeechChannelRecord, textBuf unsafe.Pointer, textBytes uint, controlFlags int32) (int16, error) {
-	if _speakBuffer == nil {
+	if _speakBufferSymbol == 0 {
 		return 0, symbolCallError("SpeakBuffer", "10.0", _speakBufferErr)
 	}
-	return _speakBuffer(chan_, textBuf, textBytes, controlFlags), nil
+	_r1 := appleffi.Call4(_speakBufferSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(textBuf), uintptr(textBytes), uintptr(controlFlags))
+	return int16(_r1), nil
 }
 
 // SpeakBuffer speaks a buffer of text, using certain flags to controlspeech behavior.
 //
 // It panics if SpeakBuffer is unavailable at run time;
 // use [TrySpeakBuffer] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -8533,22 +9339,25 @@ func SpeakBuffer(chan_ *SpeechChannelRecord, textBuf unsafe.Pointer, textBytes u
 	return result
 }
 
-var _speakCFString func(chan_ *SpeechChannelRecord, aString corefoundation.CFStringRef, options corefoundation.CFDictionaryRef) int16
+var _speakCFStringSymbol uintptr
 var _speakCFStringErr error
 
 // TrySpeakCFString is like [SpeakCFString] but returns an error
 // instead of panicking if SpeakCFString is unavailable at run time.
 func TrySpeakCFString(chan_ *SpeechChannelRecord, aString corefoundation.CFStringRef, options corefoundation.CFDictionaryRef) (int16, error) {
-	if _speakCFString == nil {
+	if _speakCFStringSymbol == 0 {
 		return 0, symbolCallError("SpeakCFString", "10.5", _speakCFStringErr)
 	}
-	return _speakCFString(chan_, aString, options), nil
+	_r1 := appleffi.Call3(_speakCFStringSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(aString), uintptr(options))
+	return int16(_r1), nil
 }
 
 // SpeakCFString begins speaking a string represented as a [CFString] object.
 //
 // It panics if SpeakCFString is unavailable at run time;
 // use [TrySpeakCFString] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8561,22 +9370,25 @@ func SpeakCFString(chan_ *SpeechChannelRecord, aString corefoundation.CFStringRe
 	return result
 }
 
-var _speakString func(textToBeSpoken unsafe.Pointer) int16
+var _speakStringSymbol uintptr
 var _speakStringErr error
 
 // TrySpeakString is like [SpeakString] but returns an error
 // instead of panicking if SpeakString is unavailable at run time.
 func TrySpeakString(textToBeSpoken unsafe.Pointer) (int16, error) {
-	if _speakString == nil {
+	if _speakStringSymbol == 0 {
 		return 0, symbolCallError("SpeakString", "10.0", _speakStringErr)
 	}
-	return _speakString(textToBeSpoken), nil
+	_r1 := appleffi.Call1(_speakStringSymbol, uintptr(textToBeSpoken))
+	return int16(_r1), nil
 }
 
 // SpeakString begins speaking a text string.
 //
 // It panics if SpeakString is unavailable at run time;
 // use [TrySpeakString] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -8589,22 +9401,25 @@ func SpeakString(textToBeSpoken unsafe.Pointer) int16 {
 	return result
 }
 
-var _speakText func(chan_ *SpeechChannelRecord, textBuf unsafe.Pointer, textBytes uint) int16
+var _speakTextSymbol uintptr
 var _speakTextErr error
 
 // TrySpeakText is like [SpeakText] but returns an error
 // instead of panicking if SpeakText is unavailable at run time.
 func TrySpeakText(chan_ *SpeechChannelRecord, textBuf unsafe.Pointer, textBytes uint) (int16, error) {
-	if _speakText == nil {
+	if _speakTextSymbol == 0 {
 		return 0, symbolCallError("SpeakText", "10.0", _speakTextErr)
 	}
-	return _speakText(chan_, textBuf, textBytes), nil
+	_r1 := appleffi.Call3(_speakTextSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(textBuf), uintptr(textBytes))
+	return int16(_r1), nil
 }
 
 // SpeakText begins speaking a buffer of text.
 //
 // It panics if SpeakText is unavailable at run time;
 // use [TrySpeakText] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.8.
 //
@@ -8617,22 +9432,25 @@ func SpeakText(chan_ *SpeechChannelRecord, textBuf unsafe.Pointer, textBytes uin
 	return result
 }
 
-var _speechBusy func() int16
+var _speechBusySymbol uintptr
 var _speechBusyErr error
 
 // TrySpeechBusy is like [SpeechBusy] but returns an error
 // instead of panicking if SpeechBusy is unavailable at run time.
 func TrySpeechBusy() (int16, error) {
-	if _speechBusy == nil {
+	if _speechBusySymbol == 0 {
 		return 0, symbolCallError("SpeechBusy", "10.0", _speechBusyErr)
 	}
-	return _speechBusy(), nil
+	_r1 := appleffi.Call0(_speechBusySymbol)
+	return int16(_r1), nil
 }
 
 // SpeechBusy determines whether any channels of speech are currentlysynthesizing speech.
 //
 // It panics if SpeechBusy is unavailable at run time;
 // use [TrySpeechBusy] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8645,22 +9463,25 @@ func SpeechBusy() int16 {
 	return result
 }
 
-var _speechBusySystemWide func() int16
+var _speechBusySystemWideSymbol uintptr
 var _speechBusySystemWideErr error
 
 // TrySpeechBusySystemWide is like [SpeechBusySystemWide] but returns an error
 // instead of panicking if SpeechBusySystemWide is unavailable at run time.
 func TrySpeechBusySystemWide() (int16, error) {
-	if _speechBusySystemWide == nil {
+	if _speechBusySystemWideSymbol == 0 {
 		return 0, symbolCallError("SpeechBusySystemWide", "10.0", _speechBusySystemWideErr)
 	}
-	return _speechBusySystemWide(), nil
+	_r1 := appleffi.Call0(_speechBusySystemWideSymbol)
+	return int16(_r1), nil
 }
 
 // SpeechBusySystemWide determines if any speech is currently being synthesizedin your application or elsewhere on the computer.
 //
 // It panics if SpeechBusySystemWide is unavailable at run time;
 // use [TrySpeechBusySystemWide] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8673,22 +9494,25 @@ func SpeechBusySystemWide() int16 {
 	return result
 }
 
-var _speechManagerVersion func() uint32
+var _speechManagerVersionSymbol uintptr
 var _speechManagerVersionErr error
 
 // TrySpeechManagerVersion is like [SpeechManagerVersion] but returns an error
 // instead of panicking if SpeechManagerVersion is unavailable at run time.
 func TrySpeechManagerVersion() (uint32, error) {
-	if _speechManagerVersion == nil {
+	if _speechManagerVersionSymbol == 0 {
 		return 0, symbolCallError("SpeechManagerVersion", "10.0", _speechManagerVersionErr)
 	}
-	return _speechManagerVersion(), nil
+	_r1 := appleffi.Call0(_speechManagerVersionSymbol)
+	return uint32(_r1), nil
 }
 
 // SpeechManagerVersion determines the current version of the Speech SynthesisManager installed in the system.
 //
 // It panics if SpeechManagerVersion is unavailable at run time;
 // use [TrySpeechManagerVersion] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8701,22 +9525,25 @@ func SpeechManagerVersion() uint32 {
 	return result
 }
 
-var _speechSynthesisRegisterModuleURL func(url corefoundation.CFURLRef) int16
+var _speechSynthesisRegisterModuleURLSymbol uintptr
 var _speechSynthesisRegisterModuleURLErr error
 
 // TrySpeechSynthesisRegisterModuleURL is like [SpeechSynthesisRegisterModuleURL] but returns an error
 // instead of panicking if SpeechSynthesisRegisterModuleURL is unavailable at run time.
 func TrySpeechSynthesisRegisterModuleURL(url corefoundation.CFURLRef) (int16, error) {
-	if _speechSynthesisRegisterModuleURL == nil {
+	if _speechSynthesisRegisterModuleURLSymbol == 0 {
 		return 0, symbolCallError("SpeechSynthesisRegisterModuleURL", "10.6", _speechSynthesisRegisterModuleURLErr)
 	}
-	return _speechSynthesisRegisterModuleURL(url), nil
+	_r1 := appleffi.Call1(_speechSynthesisRegisterModuleURLSymbol, uintptr(url))
+	return int16(_r1), nil
 }
 
 // SpeechSynthesisRegisterModuleURL registers and makes available a speech synthesizer or voice.
 //
 // It panics if SpeechSynthesisRegisterModuleURL is unavailable at run time;
 // use [TrySpeechSynthesisRegisterModuleURL] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8729,22 +9556,25 @@ func SpeechSynthesisRegisterModuleURL(url corefoundation.CFURLRef) int16 {
 	return result
 }
 
-var _speechSynthesisUnregisterModuleURL func(url corefoundation.CFURLRef) int16
+var _speechSynthesisUnregisterModuleURLSymbol uintptr
 var _speechSynthesisUnregisterModuleURLErr error
 
 // TrySpeechSynthesisUnregisterModuleURL is like [SpeechSynthesisUnregisterModuleURL] but returns an error
 // instead of panicking if SpeechSynthesisUnregisterModuleURL is unavailable at run time.
 func TrySpeechSynthesisUnregisterModuleURL(url corefoundation.CFURLRef) (int16, error) {
-	if _speechSynthesisUnregisterModuleURL == nil {
+	if _speechSynthesisUnregisterModuleURLSymbol == 0 {
 		return 0, symbolCallError("SpeechSynthesisUnregisterModuleURL", "10.6", _speechSynthesisUnregisterModuleURLErr)
 	}
-	return _speechSynthesisUnregisterModuleURL(url), nil
+	_r1 := appleffi.Call1(_speechSynthesisUnregisterModuleURLSymbol, uintptr(url))
+	return int16(_r1), nil
 }
 
 // SpeechSynthesisUnregisterModuleURL unregisters a registered speech synthesizer or voice.
 //
 // It panics if SpeechSynthesisUnregisterModuleURL is unavailable at run time;
 // use [TrySpeechSynthesisUnregisterModuleURL] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8757,22 +9587,25 @@ func SpeechSynthesisUnregisterModuleURL(url corefoundation.CFURLRef) int16 {
 	return result
 }
 
-var _stopSpeech func(chan_ *SpeechChannelRecord) int16
+var _stopSpeechSymbol uintptr
 var _stopSpeechErr error
 
 // TryStopSpeech is like [StopSpeech] but returns an error
 // instead of panicking if StopSpeech is unavailable at run time.
 func TryStopSpeech(chan_ *SpeechChannelRecord) (int16, error) {
-	if _stopSpeech == nil {
+	if _stopSpeechSymbol == 0 {
 		return 0, symbolCallError("StopSpeech", "10.0", _stopSpeechErr)
 	}
-	return _stopSpeech(chan_), nil
+	_r1 := appleffi.Call1(_stopSpeechSymbol, uintptr(unsafe.Pointer(chan_)))
+	return int16(_r1), nil
 }
 
 // StopSpeech terminates speech immediately on the specified channel.
 //
 // It panics if StopSpeech is unavailable at run time;
 // use [TryStopSpeech] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8785,22 +9618,25 @@ func StopSpeech(chan_ *SpeechChannelRecord) int16 {
 	return result
 }
 
-var _stopSpeechAt func(chan_ *SpeechChannelRecord, whereToStop int32) int16
+var _stopSpeechAtSymbol uintptr
 var _stopSpeechAtErr error
 
 // TryStopSpeechAt is like [StopSpeechAt] but returns an error
 // instead of panicking if StopSpeechAt is unavailable at run time.
 func TryStopSpeechAt(chan_ *SpeechChannelRecord, whereToStop int32) (int16, error) {
-	if _stopSpeechAt == nil {
+	if _stopSpeechAtSymbol == 0 {
 		return 0, symbolCallError("StopSpeechAt", "10.0", _stopSpeechAtErr)
 	}
-	return _stopSpeechAt(chan_, whereToStop), nil
+	_r1 := appleffi.Call2(_stopSpeechAtSymbol, uintptr(unsafe.Pointer(chan_)), uintptr(whereToStop))
+	return int16(_r1), nil
 }
 
 // StopSpeechAt terminates speech delivery on a specified channel eitherimmediately or at the end of the current word or sentence.
 //
 // It panics if StopSpeechAt is unavailable at run time;
 // use [TryStopSpeechAt] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -8830,6 +9666,8 @@ func TryTextToPhonemes(chan_ *SpeechChannelRecord, textBuf unsafe.Pointer, textB
 // It panics if TextToPhonemes is unavailable at run time;
 // use [TryTextToPhonemes] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552235-texttophonemes
@@ -8841,22 +9679,25 @@ func TextToPhonemes(chan_ *SpeechChannelRecord, textBuf unsafe.Pointer, textByte
 	return result
 }
 
-var _transformProcessType func(psn unsafe.Pointer, transformState ProcessApplicationTransformState) int32
+var _transformProcessTypeSymbol uintptr
 var _transformProcessTypeErr error
 
 // TryTransformProcessType is like [TransformProcessType] but returns an error
 // instead of panicking if TransformProcessType is unavailable at run time.
 func TryTransformProcessType(psn unsafe.Pointer, transformState ProcessApplicationTransformState) (int32, error) {
-	if _transformProcessType == nil {
+	if _transformProcessTypeSymbol == 0 {
 		return 0, symbolCallError("TransformProcessType", "10.3", _transformProcessTypeErr)
 	}
-	return _transformProcessType(psn, transformState), nil
+	_r1 := appleffi.Call2(_transformProcessTypeSymbol, uintptr(psn), uintptr(transformState))
+	return int32(_r1), nil
 }
 
 // TransformProcessType.
 //
 // It panics if TransformProcessType is unavailable at run time;
 // use [TryTransformProcessType] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462420-transformprocesstype
 func TransformProcessType(psn unsafe.Pointer, transformState ProcessApplicationTransformState) int32 {
@@ -8884,6 +9725,8 @@ func TryTranslationCopyDestinationType(inTranslation TranslationRef, outDestinat
 // It panics if TranslationCopyDestinationType is unavailable at run time;
 // use [TryTranslationCopyDestinationType] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459620-translationcopydestinationtype
 func TranslationCopyDestinationType(inTranslation TranslationRef, outDestinationType *corefoundation.CFStringRef) int32 {
 	result, callErr := TryTranslationCopyDestinationType(inTranslation, outDestinationType)
@@ -8910,6 +9753,8 @@ func TryTranslationCopySourceType(inTranslation TranslationRef, outSourceType *c
 // It panics if TranslationCopySourceType is unavailable at run time;
 // use [TryTranslationCopySourceType] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459344-translationcopysourcetype
 func TranslationCopySourceType(inTranslation TranslationRef, outSourceType *corefoundation.CFStringRef) int32 {
 	result, callErr := TryTranslationCopySourceType(inTranslation, outSourceType)
@@ -8919,22 +9764,25 @@ func TranslationCopySourceType(inTranslation TranslationRef, outSourceType *core
 	return result
 }
 
-var _translationCreate func(inSourceType corefoundation.CFStringRef, inDestinationType corefoundation.CFStringRef, inTranslationFlags TranslationFlags, outTranslation *TranslationRef) int32
+var _translationCreateSymbol uintptr
 var _translationCreateErr error
 
 // TryTranslationCreate is like [TranslationCreate] but returns an error
 // instead of panicking if TranslationCreate is unavailable at run time.
 func TryTranslationCreate(inSourceType corefoundation.CFStringRef, inDestinationType corefoundation.CFStringRef, inTranslationFlags TranslationFlags, outTranslation *TranslationRef) (int32, error) {
-	if _translationCreate == nil {
+	if _translationCreateSymbol == 0 {
 		return 0, symbolCallError("TranslationCreate", "10.3", _translationCreateErr)
 	}
-	return _translationCreate(inSourceType, inDestinationType, inTranslationFlags, outTranslation), nil
+	_r1 := appleffi.Call4(_translationCreateSymbol, uintptr(inSourceType), uintptr(inDestinationType), uintptr(inTranslationFlags), uintptr(unsafe.Pointer(outTranslation)))
+	return int32(_r1), nil
 }
 
 // TranslationCreate.
 //
 // It panics if TranslationCreate is unavailable at run time;
 // use [TryTranslationCreate] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1459231-translationcreate
 func TranslationCreate(inSourceType corefoundation.CFStringRef, inDestinationType corefoundation.CFStringRef, inTranslationFlags TranslationFlags, outTranslation *TranslationRef) int32 {
@@ -8945,22 +9793,25 @@ func TranslationCreate(inSourceType corefoundation.CFStringRef, inDestinationTyp
 	return result
 }
 
-var _translationCreateWithSourceArray func(inSourceTypes corefoundation.CFArrayRef, inTranslationFlags TranslationFlags, outDestinationTypes *corefoundation.CFArrayRef, outTranslations *corefoundation.CFDictionaryRef) int32
+var _translationCreateWithSourceArraySymbol uintptr
 var _translationCreateWithSourceArrayErr error
 
 // TryTranslationCreateWithSourceArray is like [TranslationCreateWithSourceArray] but returns an error
 // instead of panicking if TranslationCreateWithSourceArray is unavailable at run time.
 func TryTranslationCreateWithSourceArray(inSourceTypes corefoundation.CFArrayRef, inTranslationFlags TranslationFlags, outDestinationTypes *corefoundation.CFArrayRef, outTranslations *corefoundation.CFDictionaryRef) (int32, error) {
-	if _translationCreateWithSourceArray == nil {
+	if _translationCreateWithSourceArraySymbol == 0 {
 		return 0, symbolCallError("TranslationCreateWithSourceArray", "10.3", _translationCreateWithSourceArrayErr)
 	}
-	return _translationCreateWithSourceArray(inSourceTypes, inTranslationFlags, outDestinationTypes, outTranslations), nil
+	_r1 := appleffi.Call4(_translationCreateWithSourceArraySymbol, uintptr(inSourceTypes), uintptr(inTranslationFlags), uintptr(unsafe.Pointer(outDestinationTypes)), uintptr(unsafe.Pointer(outTranslations)))
+	return int32(_r1), nil
 }
 
 // TranslationCreateWithSourceArray.
 //
 // It panics if TranslationCreateWithSourceArray is unavailable at run time;
 // use [TryTranslationCreateWithSourceArray] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464306-translationcreatewithsourcearray
 func TranslationCreateWithSourceArray(inSourceTypes corefoundation.CFArrayRef, inTranslationFlags TranslationFlags, outDestinationTypes *corefoundation.CFArrayRef, outTranslations *corefoundation.CFDictionaryRef) int32 {
@@ -8988,6 +9839,8 @@ func TryTranslationGetTranslationFlags(inTranslation TranslationRef, outTranslat
 // It panics if TranslationGetTranslationFlags is unavailable at run time;
 // use [TryTranslationGetTranslationFlags] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1459307-translationgettranslationflags
 func TranslationGetTranslationFlags(inTranslation TranslationRef, outTranslationFlags *TranslationFlags) int32 {
 	result, callErr := TryTranslationGetTranslationFlags(inTranslation, outTranslationFlags)
@@ -8997,22 +9850,25 @@ func TranslationGetTranslationFlags(inTranslation TranslationRef, outTranslation
 	return result
 }
 
-var _translationGetTypeID func() uint
+var _translationGetTypeIDSymbol uintptr
 var _translationGetTypeIDErr error
 
 // TryTranslationGetTypeID is like [TranslationGetTypeID] but returns an error
 // instead of panicking if TranslationGetTypeID is unavailable at run time.
 func TryTranslationGetTypeID() (uint, error) {
-	if _translationGetTypeID == nil {
+	if _translationGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("TranslationGetTypeID", "10.3", _translationGetTypeIDErr)
 	}
-	return _translationGetTypeID(), nil
+	_r1 := appleffi.Call0(_translationGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // TranslationGetTypeID.
 //
 // It panics if TranslationGetTypeID is unavailable at run time;
 // use [TryTranslationGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1463809-translationgettypeid
 func TranslationGetTypeID() uint {
@@ -9040,6 +9896,8 @@ func TryTranslationPerformForData(inTranslation TranslationRef, inSourceData cor
 // It panics if TranslationPerformForData is unavailable at run time;
 // use [TryTranslationPerformForData] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460828-translationperformfordata
 func TranslationPerformForData(inTranslation TranslationRef, inSourceData corefoundation.CFDataRef, outDestinationData *corefoundation.CFDataRef) int32 {
 	result, callErr := TryTranslationPerformForData(inTranslation, inSourceData, outDestinationData)
@@ -9065,6 +9923,8 @@ func TryTranslationPerformForFile(inTranslation TranslationRef, inSourceFile uns
 //
 // It panics if TranslationPerformForFile is unavailable at run time;
 // use [TryTranslationPerformForFile] to get an error instead.
+//
+// Introduced in macOS 10.3.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1464541-translationperformforfile
 func TranslationPerformForFile(inTranslation TranslationRef, inSourceFile unsafe.Pointer, inDestinationDirectory unsafe.Pointer, inDestinationName corefoundation.CFStringRef, outTranslatedFile unsafe.Pointer) int32 {
@@ -9092,6 +9952,8 @@ func TryTranslationPerformForURL(inTranslation TranslationRef, inSourceURL coref
 // It panics if TranslationPerformForURL is unavailable at run time;
 // use [TryTranslationPerformForURL] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // See: https://developer.apple.com/documentation/applicationservices/1460118-translationperformforurl
 func TranslationPerformForURL(inTranslation TranslationRef, inSourceURL corefoundation.CFURLRef, inDestinationURL corefoundation.CFURLRef, outTranslatedURL *corefoundation.CFURLRef) int32 {
 	result, callErr := TryTranslationPerformForURL(inTranslation, inSourceURL, inDestinationURL, outTranslatedURL)
@@ -9101,22 +9963,25 @@ func TranslationPerformForURL(inTranslation TranslationRef, inSourceURL corefoun
 	return result
 }
 
-var _uAZoomChangeFocus func(inRect unsafe.Pointer, inHighlightRect unsafe.Pointer, inType UAZoomChangeFocusType) int32
+var _uAZoomChangeFocusSymbol uintptr
 var _uAZoomChangeFocusErr error
 
 // TryUAZoomChangeFocus is like [UAZoomChangeFocus] but returns an error
 // instead of panicking if UAZoomChangeFocus is unavailable at run time.
 func TryUAZoomChangeFocus(inRect unsafe.Pointer, inHighlightRect unsafe.Pointer, inType UAZoomChangeFocusType) (int32, error) {
-	if _uAZoomChangeFocus == nil {
+	if _uAZoomChangeFocusSymbol == 0 {
 		return 0, symbolCallError("UAZoomChangeFocus", "10.4", _uAZoomChangeFocusErr)
 	}
-	return _uAZoomChangeFocus(inRect, inHighlightRect, inType), nil
+	_r1 := appleffi.Call3(_uAZoomChangeFocusSymbol, uintptr(inRect), uintptr(inHighlightRect), uintptr(inType))
+	return int32(_r1), nil
 }
 
 // UAZoomChangeFocus tells the Universal Access zoom feature where it should focus.
 //
 // It panics if UAZoomChangeFocus is unavailable at run time;
 // use [TryUAZoomChangeFocus] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1458830-uazoomchangefocus
 func UAZoomChangeFocus(inRect unsafe.Pointer, inHighlightRect unsafe.Pointer, inType UAZoomChangeFocusType) int32 {
@@ -9127,22 +9992,25 @@ func UAZoomChangeFocus(inRect unsafe.Pointer, inHighlightRect unsafe.Pointer, in
 	return result
 }
 
-var _uAZoomEnabled func() bool
+var _uAZoomEnabledSymbol uintptr
 var _uAZoomEnabledErr error
 
 // TryUAZoomEnabled is like [UAZoomEnabled] but returns an error
 // instead of panicking if UAZoomEnabled is unavailable at run time.
 func TryUAZoomEnabled() (bool, error) {
-	if _uAZoomEnabled == nil {
+	if _uAZoomEnabledSymbol == 0 {
 		return false, symbolCallError("UAZoomEnabled", "10.4", _uAZoomEnabledErr)
 	}
-	return _uAZoomEnabled(), nil
+	_r1 := appleffi.Call0(_uAZoomEnabledSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // UAZoomEnabled determines if the Universal Access zoom feature is enabled.
 //
 // It panics if UAZoomEnabled is unavailable at run time;
 // use [TryUAZoomEnabled] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1462288-uazoomenabled
 func UAZoomEnabled() bool {
@@ -9170,6 +10038,8 @@ func TryUseDictionary(chan_ *SpeechChannelRecord, dictionary kernel.Handle) (int
 // It panics if UseDictionary is unavailable at run time;
 // use [TryUseDictionary] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1552255-usedictionary
@@ -9181,22 +10051,25 @@ func UseDictionary(chan_ *SpeechChannelRecord, dictionary kernel.Handle) int16 {
 	return result
 }
 
-var _useSpeechDictionary func(chan_ *SpeechChannelRecord, speechDictionary corefoundation.CFDictionaryRef) int16
+var _useSpeechDictionarySymbol uintptr
 var _useSpeechDictionaryErr error
 
 // TryUseSpeechDictionary is like [UseSpeechDictionary] but returns an error
 // instead of panicking if UseSpeechDictionary is unavailable at run time.
 func TryUseSpeechDictionary(chan_ *SpeechChannelRecord, speechDictionary corefoundation.CFDictionaryRef) (int16, error) {
-	if _useSpeechDictionary == nil {
+	if _useSpeechDictionarySymbol == 0 {
 		return 0, symbolCallError("UseSpeechDictionary", "10.5", _useSpeechDictionaryErr)
 	}
-	return _useSpeechDictionary(chan_, speechDictionary), nil
+	_r1 := appleffi.Call2(_useSpeechDictionarySymbol, uintptr(unsafe.Pointer(chan_)), uintptr(speechDictionary))
+	return int16(_r1), nil
 }
 
 // UseSpeechDictionary registers a speech dictionary with a speech channel.
 //
 // It panics if UseSpeechDictionary is unavailable at run time;
 // use [TryUseSpeechDictionary] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // Deprecated: Deprecated since macOS 13.0.
 //
@@ -9209,22 +10082,25 @@ func UseSpeechDictionary(chan_ *SpeechChannelRecord, speechDictionary corefounda
 	return result
 }
 
-var _wakeUpProcess func(PSN *ProcessSerialNumber) int16
+var _wakeUpProcessSymbol uintptr
 var _wakeUpProcessErr error
 
 // TryWakeUpProcess is like [WakeUpProcess] but returns an error
 // instead of panicking if WakeUpProcess is unavailable at run time.
 func TryWakeUpProcess(PSN *ProcessSerialNumber) (int16, error) {
-	if _wakeUpProcess == nil {
+	if _wakeUpProcessSymbol == 0 {
 		return 0, symbolCallError("WakeUpProcess", "10.0", _wakeUpProcessErr)
 	}
-	return _wakeUpProcess(PSN), nil
+	_r1 := appleffi.Call1(_wakeUpProcessSymbol, uintptr(unsafe.Pointer(PSN)))
+	return int16(_r1), nil
 }
 
 // WakeUpProcess.
 //
 // It panics if WakeUpProcess is unavailable at run time;
 // use [TryWakeUpProcess] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.9.
 //
@@ -9241,25 +10117,25 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_aXAPIEnabled, &_aXAPIEnabledErr, frameworkHandle, "AXAPIEnabled", "10.0")
-	registerFunc(&_aXIsProcessTrusted, &_aXIsProcessTrustedErr, frameworkHandle, "AXIsProcessTrusted", "10.4")
-	registerFunc(&_aXIsProcessTrustedWithOptions, &_aXIsProcessTrustedWithOptionsErr, frameworkHandle, "AXIsProcessTrustedWithOptions", "10.9")
-	registerFunc(&_aXMakeProcessTrusted, &_aXMakeProcessTrustedErr, frameworkHandle, "AXMakeProcessTrusted", "10.4")
+	registerSymbol(&_aXAPIEnabledSymbol, &_aXAPIEnabledErr, frameworkHandle, "AXAPIEnabled", "10.0")
+	registerSymbol(&_aXIsProcessTrustedSymbol, &_aXIsProcessTrustedErr, frameworkHandle, "AXIsProcessTrusted", "10.4")
+	registerSymbol(&_aXIsProcessTrustedWithOptionsSymbol, &_aXIsProcessTrustedWithOptionsErr, frameworkHandle, "AXIsProcessTrustedWithOptions", "10.9")
+	registerSymbol(&_aXMakeProcessTrustedSymbol, &_aXMakeProcessTrustedErr, frameworkHandle, "AXMakeProcessTrusted", "10.4")
 	registerFunc(&_aXObserverAddNotification, &_aXObserverAddNotificationErr, frameworkHandle, "AXObserverAddNotification", "10.2")
 	registerFunc(&_aXObserverCreate, &_aXObserverCreateErr, frameworkHandle, "AXObserverCreate", "10.2")
 	registerFunc(&_aXObserverCreateWithInfoCallback, &_aXObserverCreateWithInfoCallbackErr, frameworkHandle, "AXObserverCreateWithInfoCallback", "10.9")
 	registerFunc(&_aXObserverGetRunLoopSource, &_aXObserverGetRunLoopSourceErr, frameworkHandle, "AXObserverGetRunLoopSource", "10.2")
-	registerFunc(&_aXObserverGetTypeID, &_aXObserverGetTypeIDErr, frameworkHandle, "AXObserverGetTypeID", "10.2")
+	registerSymbol(&_aXObserverGetTypeIDSymbol, &_aXObserverGetTypeIDErr, frameworkHandle, "AXObserverGetTypeID", "10.2")
 	registerFunc(&_aXObserverRemoveNotification, &_aXObserverRemoveNotificationErr, frameworkHandle, "AXObserverRemoveNotification", "10.2")
 	registerFunc(&_aXTextMarkerCreate, &_aXTextMarkerCreateErr, frameworkHandle, "AXTextMarkerCreate", "12.0")
 	registerFunc(&_aXTextMarkerGetBytePtr, &_aXTextMarkerGetBytePtrErr, frameworkHandle, "AXTextMarkerGetBytePtr", "12.0")
 	registerFunc(&_aXTextMarkerGetLength, &_aXTextMarkerGetLengthErr, frameworkHandle, "AXTextMarkerGetLength", "12.0")
-	registerFunc(&_aXTextMarkerGetTypeID, &_aXTextMarkerGetTypeIDErr, frameworkHandle, "AXTextMarkerGetTypeID", "12.0")
+	registerSymbol(&_aXTextMarkerGetTypeIDSymbol, &_aXTextMarkerGetTypeIDErr, frameworkHandle, "AXTextMarkerGetTypeID", "12.0")
 	registerFunc(&_aXTextMarkerRangeCopyEndMarker, &_aXTextMarkerRangeCopyEndMarkerErr, frameworkHandle, "AXTextMarkerRangeCopyEndMarker", "12.0")
 	registerFunc(&_aXTextMarkerRangeCopyStartMarker, &_aXTextMarkerRangeCopyStartMarkerErr, frameworkHandle, "AXTextMarkerRangeCopyStartMarker", "12.0")
 	registerFunc(&_aXTextMarkerRangeCreate, &_aXTextMarkerRangeCreateErr, frameworkHandle, "AXTextMarkerRangeCreate", "12.0")
 	registerFunc(&_aXTextMarkerRangeCreateWithBytes, &_aXTextMarkerRangeCreateWithBytesErr, frameworkHandle, "AXTextMarkerRangeCreateWithBytes", "12.0")
-	registerFunc(&_aXTextMarkerRangeGetTypeID, &_aXTextMarkerRangeGetTypeIDErr, frameworkHandle, "AXTextMarkerRangeGetTypeID", "12.0")
+	registerSymbol(&_aXTextMarkerRangeGetTypeIDSymbol, &_aXTextMarkerRangeGetTypeIDErr, frameworkHandle, "AXTextMarkerRangeGetTypeID", "12.0")
 	registerFunc(&_aXUIElementCopyActionDescription, &_aXUIElementCopyActionDescriptionErr, frameworkHandle, "AXUIElementCopyActionDescription", "10.2")
 	registerFunc(&_aXUIElementCopyActionNames, &_aXUIElementCopyActionNamesErr, frameworkHandle, "AXUIElementCopyActionNames", "10.2")
 	registerFunc(&_aXUIElementCopyAttributeNames, &_aXUIElementCopyAttributeNamesErr, frameworkHandle, "AXUIElementCopyAttributeNames", "10.2")
@@ -9273,7 +10149,7 @@ func init() {
 	registerFunc(&_aXUIElementCreateSystemWide, &_aXUIElementCreateSystemWideErr, frameworkHandle, "AXUIElementCreateSystemWide", "10.2")
 	registerFunc(&_aXUIElementGetAttributeValueCount, &_aXUIElementGetAttributeValueCountErr, frameworkHandle, "AXUIElementGetAttributeValueCount", "10.2")
 	registerFunc(&_aXUIElementGetPid, &_aXUIElementGetPidErr, frameworkHandle, "AXUIElementGetPid", "10.2")
-	registerFunc(&_aXUIElementGetTypeID, &_aXUIElementGetTypeIDErr, frameworkHandle, "AXUIElementGetTypeID", "10.2")
+	registerSymbol(&_aXUIElementGetTypeIDSymbol, &_aXUIElementGetTypeIDErr, frameworkHandle, "AXUIElementGetTypeID", "10.2")
 	registerFunc(&_aXUIElementIsAttributeSettable, &_aXUIElementIsAttributeSettableErr, frameworkHandle, "AXUIElementIsAttributeSettable", "10.2")
 	registerFunc(&_aXUIElementPerformAction, &_aXUIElementPerformActionErr, frameworkHandle, "AXUIElementPerformAction", "10.2")
 	registerFunc(&_aXUIElementPostKeyboardEvent, &_aXUIElementPostKeyboardEventErr, frameworkHandle, "AXUIElementPostKeyboardEvent", "10.0")
@@ -9281,62 +10157,62 @@ func init() {
 	registerFunc(&_aXUIElementSetMessagingTimeout, &_aXUIElementSetMessagingTimeoutErr, frameworkHandle, "AXUIElementSetMessagingTimeout", "10.4")
 	registerFunc(&_aXValueCreate, &_aXValueCreateErr, frameworkHandle, "AXValueCreate", "10.2")
 	registerFunc(&_aXValueGetType, &_aXValueGetTypeErr, frameworkHandle, "AXValueGetType", "10.2")
-	registerFunc(&_aXValueGetTypeID, &_aXValueGetTypeIDErr, frameworkHandle, "AXValueGetTypeID", "10.3")
+	registerSymbol(&_aXValueGetTypeIDSymbol, &_aXValueGetTypeIDErr, frameworkHandle, "AXValueGetTypeID", "10.3")
 	registerFunc(&_aXValueGetValue, &_aXValueGetValueErr, frameworkHandle, "AXValueGetValue", "10.2")
-	registerFunc(&_continueSpeech, &_continueSpeechErr, frameworkHandle, "ContinueSpeech", "10.0")
-	registerFunc(&_copyPhonemesFromText, &_copyPhonemesFromTextErr, frameworkHandle, "CopyPhonemesFromText", "10.5")
-	registerFunc(&_copyProcessName, &_copyProcessNameErr, frameworkHandle, "CopyProcessName", "10.0")
-	registerFunc(&_copySpeechProperty, &_copySpeechPropertyErr, frameworkHandle, "CopySpeechProperty", "10.5")
-	registerFunc(&_countVoices, &_countVoicesErr, frameworkHandle, "CountVoices", "10.0")
+	registerSymbol(&_continueSpeechSymbol, &_continueSpeechErr, frameworkHandle, "ContinueSpeech", "10.0")
+	registerSymbol(&_copyPhonemesFromTextSymbol, &_copyPhonemesFromTextErr, frameworkHandle, "CopyPhonemesFromText", "10.5")
+	registerSymbol(&_copyProcessNameSymbol, &_copyProcessNameErr, frameworkHandle, "CopyProcessName", "10.0")
+	registerSymbol(&_copySpeechPropertySymbol, &_copySpeechPropertyErr, frameworkHandle, "CopySpeechProperty", "10.5")
+	registerSymbol(&_countVoicesSymbol, &_countVoicesErr, frameworkHandle, "CountVoices", "10.0")
 	registerFunc(&_disposeIconActionUPP, &_disposeIconActionUPPErr, frameworkHandle, "DisposeIconActionUPP", "10.0")
 	registerFunc(&_disposeIconGetterUPP, &_disposeIconGetterUPPErr, frameworkHandle, "DisposeIconGetterUPP", "10.0")
-	registerFunc(&_disposeSpeechChannel, &_disposeSpeechChannelErr, frameworkHandle, "DisposeSpeechChannel", "10.0")
+	registerSymbol(&_disposeSpeechChannelSymbol, &_disposeSpeechChannelErr, frameworkHandle, "DisposeSpeechChannel", "10.0")
 	registerFunc(&_disposeSpeechDoneUPP, &_disposeSpeechDoneUPPErr, frameworkHandle, "DisposeSpeechDoneUPP", "10.0")
 	registerFunc(&_disposeSpeechErrorUPP, &_disposeSpeechErrorUPPErr, frameworkHandle, "DisposeSpeechErrorUPP", "10.0")
 	registerFunc(&_disposeSpeechPhonemeUPP, &_disposeSpeechPhonemeUPPErr, frameworkHandle, "DisposeSpeechPhonemeUPP", "10.0")
 	registerFunc(&_disposeSpeechSyncUPP, &_disposeSpeechSyncUPPErr, frameworkHandle, "DisposeSpeechSyncUPP", "10.0")
 	registerFunc(&_disposeSpeechTextDoneUPP, &_disposeSpeechTextDoneUPPErr, frameworkHandle, "DisposeSpeechTextDoneUPP", "10.0")
 	registerFunc(&_disposeSpeechWordUPP, &_disposeSpeechWordUPPErr, frameworkHandle, "DisposeSpeechWordUPP", "10.0")
-	registerFunc(&_exitToShell, &_exitToShellErr, frameworkHandle, "ExitToShell", "10.0")
-	registerFunc(&_getCurrentProcess, &_getCurrentProcessErr, frameworkHandle, "GetCurrentProcess", "10.0")
-	registerFunc(&_getFrontProcess, &_getFrontProcessErr, frameworkHandle, "GetFrontProcess", "10.0")
+	registerSymbol(&_exitToShellSymbol, &_exitToShellErr, frameworkHandle, "ExitToShell", "10.0")
+	registerSymbol(&_getCurrentProcessSymbol, &_getCurrentProcessErr, frameworkHandle, "GetCurrentProcess", "10.0")
+	registerSymbol(&_getFrontProcessSymbol, &_getFrontProcessErr, frameworkHandle, "GetFrontProcess", "10.0")
 	registerFunc(&_getIconFamilyData, &_getIconFamilyDataErr, frameworkHandle, "GetIconFamilyData", "10.0")
-	registerFunc(&_getIconRefVariant, &_getIconRefVariantErr, frameworkHandle, "GetIconRefVariant", "10.0")
-	registerFunc(&_getIndVoice, &_getIndVoiceErr, frameworkHandle, "GetIndVoice", "10.0")
-	registerFunc(&_getNextProcess, &_getNextProcessErr, frameworkHandle, "GetNextProcess", "10.0")
-	registerFunc(&_getProcessBundleLocation, &_getProcessBundleLocationErr, frameworkHandle, "GetProcessBundleLocation", "10.0")
-	registerFunc(&_getProcessForPID, &_getProcessForPIDErr, frameworkHandle, "GetProcessForPID", "10.0")
-	registerFunc(&_getProcessInformation, &_getProcessInformationErr, frameworkHandle, "GetProcessInformation", "10.0")
-	registerFunc(&_getProcessPID, &_getProcessPIDErr, frameworkHandle, "GetProcessPID", "10.0")
-	registerFunc(&_getSpeechInfo, &_getSpeechInfoErr, frameworkHandle, "GetSpeechInfo", "10.0")
-	registerFunc(&_getSpeechPitch, &_getSpeechPitchErr, frameworkHandle, "GetSpeechPitch", "10.0")
-	registerFunc(&_getSpeechRate, &_getSpeechRateErr, frameworkHandle, "GetSpeechRate", "10.0")
-	registerFunc(&_getVoiceDescription, &_getVoiceDescriptionErr, frameworkHandle, "GetVoiceDescription", "10.0")
-	registerFunc(&_getVoiceInfo, &_getVoiceInfoErr, frameworkHandle, "GetVoiceInfo", "10.0")
-	registerFunc(&_hIShapeContainsPoint, &_hIShapeContainsPointErr, frameworkHandle, "HIShapeContainsPoint", "10.2")
-	registerFunc(&_hIShapeCreateCopy, &_hIShapeCreateCopyErr, frameworkHandle, "HIShapeCreateCopy", "10.2")
-	registerFunc(&_hIShapeCreateDifference, &_hIShapeCreateDifferenceErr, frameworkHandle, "HIShapeCreateDifference", "10.2")
-	registerFunc(&_hIShapeCreateEmpty, &_hIShapeCreateEmptyErr, frameworkHandle, "HIShapeCreateEmpty", "10.4")
-	registerFunc(&_hIShapeCreateIntersection, &_hIShapeCreateIntersectionErr, frameworkHandle, "HIShapeCreateIntersection", "10.2")
+	registerSymbol(&_getIconRefVariantSymbol, &_getIconRefVariantErr, frameworkHandle, "GetIconRefVariant", "10.0")
+	registerSymbol(&_getIndVoiceSymbol, &_getIndVoiceErr, frameworkHandle, "GetIndVoice", "10.0")
+	registerSymbol(&_getNextProcessSymbol, &_getNextProcessErr, frameworkHandle, "GetNextProcess", "10.0")
+	registerSymbol(&_getProcessBundleLocationSymbol, &_getProcessBundleLocationErr, frameworkHandle, "GetProcessBundleLocation", "10.0")
+	registerSymbol(&_getProcessForPIDSymbol, &_getProcessForPIDErr, frameworkHandle, "GetProcessForPID", "10.0")
+	registerSymbol(&_getProcessInformationSymbol, &_getProcessInformationErr, frameworkHandle, "GetProcessInformation", "10.0")
+	registerSymbol(&_getProcessPIDSymbol, &_getProcessPIDErr, frameworkHandle, "GetProcessPID", "10.0")
+	registerSymbol(&_getSpeechInfoSymbol, &_getSpeechInfoErr, frameworkHandle, "GetSpeechInfo", "10.0")
+	registerSymbol(&_getSpeechPitchSymbol, &_getSpeechPitchErr, frameworkHandle, "GetSpeechPitch", "10.0")
+	registerSymbol(&_getSpeechRateSymbol, &_getSpeechRateErr, frameworkHandle, "GetSpeechRate", "10.0")
+	registerSymbol(&_getVoiceDescriptionSymbol, &_getVoiceDescriptionErr, frameworkHandle, "GetVoiceDescription", "10.0")
+	registerSymbol(&_getVoiceInfoSymbol, &_getVoiceInfoErr, frameworkHandle, "GetVoiceInfo", "10.0")
+	registerSymbol(&_hIShapeContainsPointSymbol, &_hIShapeContainsPointErr, frameworkHandle, "HIShapeContainsPoint", "10.2")
+	registerSymbol(&_hIShapeCreateCopySymbol, &_hIShapeCreateCopyErr, frameworkHandle, "HIShapeCreateCopy", "10.2")
+	registerSymbol(&_hIShapeCreateDifferenceSymbol, &_hIShapeCreateDifferenceErr, frameworkHandle, "HIShapeCreateDifference", "10.2")
+	registerSymbol(&_hIShapeCreateEmptySymbol, &_hIShapeCreateEmptyErr, frameworkHandle, "HIShapeCreateEmpty", "10.4")
+	registerSymbol(&_hIShapeCreateIntersectionSymbol, &_hIShapeCreateIntersectionErr, frameworkHandle, "HIShapeCreateIntersection", "10.2")
 	registerFunc(&_hIShapeCreateMutable, &_hIShapeCreateMutableErr, frameworkHandle, "HIShapeCreateMutable", "10.2")
 	registerFunc(&_hIShapeCreateMutableCopy, &_hIShapeCreateMutableCopyErr, frameworkHandle, "HIShapeCreateMutableCopy", "10.2")
 	registerFunc(&_hIShapeCreateMutableWithRect, &_hIShapeCreateMutableWithRectErr, frameworkHandle, "HIShapeCreateMutableWithRect", "10.5")
-	registerFunc(&_hIShapeCreateUnion, &_hIShapeCreateUnionErr, frameworkHandle, "HIShapeCreateUnion", "10.2")
-	registerFunc(&_hIShapeCreateWithQDRgn, &_hIShapeCreateWithQDRgnErr, frameworkHandle, "HIShapeCreateWithQDRgn", "10.2")
-	registerFunc(&_hIShapeCreateWithRect, &_hIShapeCreateWithRectErr, frameworkHandle, "HIShapeCreateWithRect", "10.2")
-	registerFunc(&_hIShapeCreateXor, &_hIShapeCreateXorErr, frameworkHandle, "HIShapeCreateXor", "10.5")
+	registerSymbol(&_hIShapeCreateUnionSymbol, &_hIShapeCreateUnionErr, frameworkHandle, "HIShapeCreateUnion", "10.2")
+	registerSymbol(&_hIShapeCreateWithQDRgnSymbol, &_hIShapeCreateWithQDRgnErr, frameworkHandle, "HIShapeCreateWithQDRgn", "10.2")
+	registerSymbol(&_hIShapeCreateWithRectSymbol, &_hIShapeCreateWithRectErr, frameworkHandle, "HIShapeCreateWithRect", "10.2")
+	registerSymbol(&_hIShapeCreateXorSymbol, &_hIShapeCreateXorErr, frameworkHandle, "HIShapeCreateXor", "10.5")
 	registerFunc(&_hIShapeDifference, &_hIShapeDifferenceErr, frameworkHandle, "HIShapeDifference", "10.2")
 	registerFunc(&_hIShapeEnumerate, &_hIShapeEnumerateErr, frameworkHandle, "HIShapeEnumerate", "10.5")
-	registerFunc(&_hIShapeGetAsQDRgn, &_hIShapeGetAsQDRgnErr, frameworkHandle, "HIShapeGetAsQDRgn", "10.2")
-	registerFunc(&_hIShapeGetBounds, &_hIShapeGetBoundsErr, frameworkHandle, "HIShapeGetBounds", "10.2")
-	registerFunc(&_hIShapeGetTypeID, &_hIShapeGetTypeIDErr, frameworkHandle, "HIShapeGetTypeID", "10.2")
+	registerSymbol(&_hIShapeGetAsQDRgnSymbol, &_hIShapeGetAsQDRgnErr, frameworkHandle, "HIShapeGetAsQDRgn", "10.2")
+	registerSymbol(&_hIShapeGetBoundsSymbol, &_hIShapeGetBoundsErr, frameworkHandle, "HIShapeGetBounds", "10.2")
+	registerSymbol(&_hIShapeGetTypeIDSymbol, &_hIShapeGetTypeIDErr, frameworkHandle, "HIShapeGetTypeID", "10.2")
 	registerFunc(&_hIShapeInset, &_hIShapeInsetErr, frameworkHandle, "HIShapeInset", "10.5")
 	registerFunc(&_hIShapeIntersect, &_hIShapeIntersectErr, frameworkHandle, "HIShapeIntersect", "10.2")
-	registerFunc(&_hIShapeIntersectsRect, &_hIShapeIntersectsRectErr, frameworkHandle, "HIShapeIntersectsRect", "10.4")
-	registerFunc(&_hIShapeIsEmpty, &_hIShapeIsEmptyErr, frameworkHandle, "HIShapeIsEmpty", "10.2")
-	registerFunc(&_hIShapeIsRectangular, &_hIShapeIsRectangularErr, frameworkHandle, "HIShapeIsRectangular", "10.2")
+	registerSymbol(&_hIShapeIntersectsRectSymbol, &_hIShapeIntersectsRectErr, frameworkHandle, "HIShapeIntersectsRect", "10.4")
+	registerSymbol(&_hIShapeIsEmptySymbol, &_hIShapeIsEmptyErr, frameworkHandle, "HIShapeIsEmpty", "10.2")
+	registerSymbol(&_hIShapeIsRectangularSymbol, &_hIShapeIsRectangularErr, frameworkHandle, "HIShapeIsRectangular", "10.2")
 	registerFunc(&_hIShapeOffset, &_hIShapeOffsetErr, frameworkHandle, "HIShapeOffset", "10.2")
-	registerFunc(&_hIShapeReplacePathInCGContext, &_hIShapeReplacePathInCGContextErr, frameworkHandle, "HIShapeReplacePathInCGContext", "10.2")
+	registerSymbol(&_hIShapeReplacePathInCGContextSymbol, &_hIShapeReplacePathInCGContextErr, frameworkHandle, "HIShapeReplacePathInCGContext", "10.2")
 	registerFunc(&_hIShapeSetEmpty, &_hIShapeSetEmptyErr, frameworkHandle, "HIShapeSetEmpty", "10.2")
 	registerFunc(&_hIShapeSetWithShape, &_hIShapeSetWithShapeErr, frameworkHandle, "HIShapeSetWithShape", "10.5")
 	registerFunc(&_hIShapeUnion, &_hIShapeUnionErr, frameworkHandle, "HIShapeUnion", "10.2")
@@ -9380,12 +10256,12 @@ func init() {
 	registerFunc(&_iCSetPref, &_iCSetPrefErr, frameworkHandle, "ICSetPref", "10.0")
 	registerFunc(&_iCSetPrefHandle, &_iCSetPrefHandleErr, frameworkHandle, "ICSetPrefHandle", "10.0")
 	registerFunc(&_iCSetProfileName, &_iCSetProfileNameErr, frameworkHandle, "ICSetProfileName", "10.0")
-	registerFunc(&_iCStart, &_iCStartErr, frameworkHandle, "ICStart", "10.0")
+	registerSymbol(&_iCStartSymbol, &_iCStartErr, frameworkHandle, "ICStart", "10.0")
 	registerFunc(&_iCStop, &_iCStopErr, frameworkHandle, "ICStop", "10.0")
-	registerFunc(&_iconRefContainsCGPoint, &_iconRefContainsCGPointErr, frameworkHandle, "IconRefContainsCGPoint", "10.5")
-	registerFunc(&_iconRefIntersectsCGRect, &_iconRefIntersectsCGRectErr, frameworkHandle, "IconRefIntersectsCGRect", "10.5")
-	registerFunc(&_iconRefToHIShape, &_iconRefToHIShapeErr, frameworkHandle, "IconRefToHIShape", "10.5")
-	registerFunc(&_iconRefToIconFamily, &_iconRefToIconFamilyErr, frameworkHandle, "IconRefToIconFamily", "10.0")
+	registerSymbol(&_iconRefContainsCGPointSymbol, &_iconRefContainsCGPointErr, frameworkHandle, "IconRefContainsCGPoint", "10.5")
+	registerSymbol(&_iconRefIntersectsCGRectSymbol, &_iconRefIntersectsCGRectErr, frameworkHandle, "IconRefIntersectsCGRect", "10.5")
+	registerSymbol(&_iconRefToHIShapeSymbol, &_iconRefToHIShapeErr, frameworkHandle, "IconRefToHIShape", "10.5")
+	registerSymbol(&_iconRefToIconFamilySymbol, &_iconRefToIconFamilyErr, frameworkHandle, "IconRefToIconFamily", "10.0")
 	registerFunc(&_invokeIconActionUPP, &_invokeIconActionUPPErr, frameworkHandle, "InvokeIconActionUPP", "10.0")
 	registerFunc(&_invokeIconGetterUPP, &_invokeIconGetterUPPErr, frameworkHandle, "InvokeIconGetterUPP", "10.0")
 	registerFunc(&_invokeSpeechDoneUPP, &_invokeSpeechDoneUPPErr, frameworkHandle, "InvokeSpeechDoneUPP", "10.0")
@@ -9394,101 +10270,101 @@ func init() {
 	registerFunc(&_invokeSpeechSyncUPP, &_invokeSpeechSyncUPPErr, frameworkHandle, "InvokeSpeechSyncUPP", "10.0")
 	registerFunc(&_invokeSpeechTextDoneUPP, &_invokeSpeechTextDoneUPPErr, frameworkHandle, "InvokeSpeechTextDoneUPP", "10.0")
 	registerFunc(&_invokeSpeechWordUPP, &_invokeSpeechWordUPPErr, frameworkHandle, "InvokeSpeechWordUPP", "10.0")
-	registerFunc(&_isIconRefMaskEmpty, &_isIconRefMaskEmptyErr, frameworkHandle, "IsIconRefMaskEmpty", "10.0")
-	registerFunc(&_isProcessVisible, &_isProcessVisibleErr, frameworkHandle, "IsProcessVisible", "10.1")
-	registerFunc(&_killProcess, &_killProcessErr, frameworkHandle, "KillProcess", "10.2")
+	registerSymbol(&_isIconRefMaskEmptySymbol, &_isIconRefMaskEmptyErr, frameworkHandle, "IsIconRefMaskEmpty", "10.0")
+	registerSymbol(&_isProcessVisibleSymbol, &_isProcessVisibleErr, frameworkHandle, "IsProcessVisible", "10.1")
+	registerSymbol(&_killProcessSymbol, &_killProcessErr, frameworkHandle, "KillProcess", "10.2")
 	registerFunc(&_launchApplication, &_launchApplicationErr, frameworkHandle, "LaunchApplication", "10.0")
-	registerFunc(&_makeVoiceSpec, &_makeVoiceSpecErr, frameworkHandle, "MakeVoiceSpec", "10.0")
+	registerSymbol(&_makeVoiceSpecSymbol, &_makeVoiceSpecErr, frameworkHandle, "MakeVoiceSpec", "10.0")
 	registerFunc(&_newIconActionUPP, &_newIconActionUPPErr, frameworkHandle, "NewIconActionUPP", "10.0")
 	registerFunc(&_newIconGetterUPP, &_newIconGetterUPPErr, frameworkHandle, "NewIconGetterUPP", "10.0")
-	registerFunc(&_newSpeechChannel, &_newSpeechChannelErr, frameworkHandle, "NewSpeechChannel", "10.0")
+	registerSymbol(&_newSpeechChannelSymbol, &_newSpeechChannelErr, frameworkHandle, "NewSpeechChannel", "10.0")
 	registerFunc(&_newSpeechDoneUPP, &_newSpeechDoneUPPErr, frameworkHandle, "NewSpeechDoneUPP", "10.0")
 	registerFunc(&_newSpeechErrorUPP, &_newSpeechErrorUPPErr, frameworkHandle, "NewSpeechErrorUPP", "10.0")
 	registerFunc(&_newSpeechPhonemeUPP, &_newSpeechPhonemeUPPErr, frameworkHandle, "NewSpeechPhonemeUPP", "10.0")
 	registerFunc(&_newSpeechSyncUPP, &_newSpeechSyncUPPErr, frameworkHandle, "NewSpeechSyncUPP", "10.0")
 	registerFunc(&_newSpeechTextDoneUPP, &_newSpeechTextDoneUPPErr, frameworkHandle, "NewSpeechTextDoneUPP", "10.0")
 	registerFunc(&_newSpeechWordUPP, &_newSpeechWordUPPErr, frameworkHandle, "NewSpeechWordUPP", "10.0")
-	registerFunc(&_pMCGImageCreateWithEPSDataProvider, &_pMCGImageCreateWithEPSDataProviderErr, frameworkHandle, "PMCGImageCreateWithEPSDataProvider", "10.1")
-	registerFunc(&_pMCopyAvailablePPDs, &_pMCopyAvailablePPDsErr, frameworkHandle, "PMCopyAvailablePPDs", "10.3")
-	registerFunc(&_pMCopyLocalizedPPD, &_pMCopyLocalizedPPDErr, frameworkHandle, "PMCopyLocalizedPPD", "10.3")
-	registerFunc(&_pMCopyPPDData, &_pMCopyPPDDataErr, frameworkHandle, "PMCopyPPDData", "10.3")
-	registerFunc(&_pMCopyPageFormat, &_pMCopyPageFormatErr, frameworkHandle, "PMCopyPageFormat", "10.0")
-	registerFunc(&_pMCopyPrintSettings, &_pMCopyPrintSettingsErr, frameworkHandle, "PMCopyPrintSettings", "10.0")
-	registerFunc(&_pMCreateGenericPrinter, &_pMCreateGenericPrinterErr, frameworkHandle, "PMCreateGenericPrinter", "10.5")
-	registerFunc(&_pMCreatePageFormat, &_pMCreatePageFormatErr, frameworkHandle, "PMCreatePageFormat", "10.0")
-	registerFunc(&_pMCreatePageFormatWithPMPaper, &_pMCreatePageFormatWithPMPaperErr, frameworkHandle, "PMCreatePageFormatWithPMPaper", "10.3")
-	registerFunc(&_pMCreatePrintSettings, &_pMCreatePrintSettingsErr, frameworkHandle, "PMCreatePrintSettings", "10.0")
-	registerFunc(&_pMCreateSession, &_pMCreateSessionErr, frameworkHandle, "PMCreateSession", "10.0")
-	registerFunc(&_pMGetAdjustedPageRect, &_pMGetAdjustedPageRectErr, frameworkHandle, "PMGetAdjustedPageRect", "10.0")
-	registerFunc(&_pMGetAdjustedPaperRect, &_pMGetAdjustedPaperRectErr, frameworkHandle, "PMGetAdjustedPaperRect", "10.0")
-	registerFunc(&_pMGetCollate, &_pMGetCollateErr, frameworkHandle, "PMGetCollate", "10.2")
-	registerFunc(&_pMGetCopies, &_pMGetCopiesErr, frameworkHandle, "PMGetCopies", "10.0")
-	registerFunc(&_pMGetDuplex, &_pMGetDuplexErr, frameworkHandle, "PMGetDuplex", "10.4")
-	registerFunc(&_pMGetFirstPage, &_pMGetFirstPageErr, frameworkHandle, "PMGetFirstPage", "10.0")
-	registerFunc(&_pMGetLastPage, &_pMGetLastPageErr, frameworkHandle, "PMGetLastPage", "10.0")
-	registerFunc(&_pMGetOrientation, &_pMGetOrientationErr, frameworkHandle, "PMGetOrientation", "10.0")
-	registerFunc(&_pMGetPageFormatExtendedData, &_pMGetPageFormatExtendedDataErr, frameworkHandle, "PMGetPageFormatExtendedData", "10.0")
-	registerFunc(&_pMGetPageFormatPaper, &_pMGetPageFormatPaperErr, frameworkHandle, "PMGetPageFormatPaper", "10.3")
-	registerFunc(&_pMGetPageRange, &_pMGetPageRangeErr, frameworkHandle, "PMGetPageRange", "10.0")
-	registerFunc(&_pMGetScale, &_pMGetScaleErr, frameworkHandle, "PMGetScale", "10.0")
-	registerFunc(&_pMGetUnadjustedPageRect, &_pMGetUnadjustedPageRectErr, frameworkHandle, "PMGetUnadjustedPageRect", "10.0")
-	registerFunc(&_pMGetUnadjustedPaperRect, &_pMGetUnadjustedPaperRectErr, frameworkHandle, "PMGetUnadjustedPaperRect", "10.0")
-	registerFunc(&_pMPageFormatCreateDataRepresentation, &_pMPageFormatCreateDataRepresentationErr, frameworkHandle, "PMPageFormatCreateDataRepresentation", "10.5")
-	registerFunc(&_pMPageFormatCreateWithDataRepresentation, &_pMPageFormatCreateWithDataRepresentationErr, frameworkHandle, "PMPageFormatCreateWithDataRepresentation", "10.5")
-	registerFunc(&_pMPageFormatGetPrinterID, &_pMPageFormatGetPrinterIDErr, frameworkHandle, "PMPageFormatGetPrinterID", "10.5")
-	registerFunc(&_pMPaperCreateCustom, &_pMPaperCreateCustomErr, frameworkHandle, "PMPaperCreateCustom", "10.5")
-	registerFunc(&_pMPaperCreateLocalizedName, &_pMPaperCreateLocalizedNameErr, frameworkHandle, "PMPaperCreateLocalizedName", "10.5")
-	registerFunc(&_pMPaperGetHeight, &_pMPaperGetHeightErr, frameworkHandle, "PMPaperGetHeight", "10.3")
-	registerFunc(&_pMPaperGetID, &_pMPaperGetIDErr, frameworkHandle, "PMPaperGetID", "10.3")
-	registerFunc(&_pMPaperGetMargins, &_pMPaperGetMarginsErr, frameworkHandle, "PMPaperGetMargins", "10.3")
-	registerFunc(&_pMPaperGetPPDPaperName, &_pMPaperGetPPDPaperNameErr, frameworkHandle, "PMPaperGetPPDPaperName", "10.5")
-	registerFunc(&_pMPaperGetPrinterID, &_pMPaperGetPrinterIDErr, frameworkHandle, "PMPaperGetPrinterID", "10.5")
-	registerFunc(&_pMPaperGetWidth, &_pMPaperGetWidthErr, frameworkHandle, "PMPaperGetWidth", "10.3")
-	registerFunc(&_pMPaperIsCustom, &_pMPaperIsCustomErr, frameworkHandle, "PMPaperIsCustom", "10.5")
+	registerSymbol(&_pMCGImageCreateWithEPSDataProviderSymbol, &_pMCGImageCreateWithEPSDataProviderErr, frameworkHandle, "PMCGImageCreateWithEPSDataProvider", "10.1")
+	registerSymbol(&_pMCopyAvailablePPDsSymbol, &_pMCopyAvailablePPDsErr, frameworkHandle, "PMCopyAvailablePPDs", "10.3")
+	registerSymbol(&_pMCopyLocalizedPPDSymbol, &_pMCopyLocalizedPPDErr, frameworkHandle, "PMCopyLocalizedPPD", "10.3")
+	registerSymbol(&_pMCopyPPDDataSymbol, &_pMCopyPPDDataErr, frameworkHandle, "PMCopyPPDData", "10.3")
+	registerSymbol(&_pMCopyPageFormatSymbol, &_pMCopyPageFormatErr, frameworkHandle, "PMCopyPageFormat", "10.0")
+	registerSymbol(&_pMCopyPrintSettingsSymbol, &_pMCopyPrintSettingsErr, frameworkHandle, "PMCopyPrintSettings", "10.0")
+	registerSymbol(&_pMCreateGenericPrinterSymbol, &_pMCreateGenericPrinterErr, frameworkHandle, "PMCreateGenericPrinter", "10.5")
+	registerSymbol(&_pMCreatePageFormatSymbol, &_pMCreatePageFormatErr, frameworkHandle, "PMCreatePageFormat", "10.0")
+	registerSymbol(&_pMCreatePageFormatWithPMPaperSymbol, &_pMCreatePageFormatWithPMPaperErr, frameworkHandle, "PMCreatePageFormatWithPMPaper", "10.3")
+	registerSymbol(&_pMCreatePrintSettingsSymbol, &_pMCreatePrintSettingsErr, frameworkHandle, "PMCreatePrintSettings", "10.0")
+	registerSymbol(&_pMCreateSessionSymbol, &_pMCreateSessionErr, frameworkHandle, "PMCreateSession", "10.0")
+	registerSymbol(&_pMGetAdjustedPageRectSymbol, &_pMGetAdjustedPageRectErr, frameworkHandle, "PMGetAdjustedPageRect", "10.0")
+	registerSymbol(&_pMGetAdjustedPaperRectSymbol, &_pMGetAdjustedPaperRectErr, frameworkHandle, "PMGetAdjustedPaperRect", "10.0")
+	registerSymbol(&_pMGetCollateSymbol, &_pMGetCollateErr, frameworkHandle, "PMGetCollate", "10.2")
+	registerSymbol(&_pMGetCopiesSymbol, &_pMGetCopiesErr, frameworkHandle, "PMGetCopies", "10.0")
+	registerSymbol(&_pMGetDuplexSymbol, &_pMGetDuplexErr, frameworkHandle, "PMGetDuplex", "10.4")
+	registerSymbol(&_pMGetFirstPageSymbol, &_pMGetFirstPageErr, frameworkHandle, "PMGetFirstPage", "10.0")
+	registerSymbol(&_pMGetLastPageSymbol, &_pMGetLastPageErr, frameworkHandle, "PMGetLastPage", "10.0")
+	registerSymbol(&_pMGetOrientationSymbol, &_pMGetOrientationErr, frameworkHandle, "PMGetOrientation", "10.0")
+	registerSymbol(&_pMGetPageFormatExtendedDataSymbol, &_pMGetPageFormatExtendedDataErr, frameworkHandle, "PMGetPageFormatExtendedData", "10.0")
+	registerSymbol(&_pMGetPageFormatPaperSymbol, &_pMGetPageFormatPaperErr, frameworkHandle, "PMGetPageFormatPaper", "10.3")
+	registerSymbol(&_pMGetPageRangeSymbol, &_pMGetPageRangeErr, frameworkHandle, "PMGetPageRange", "10.0")
+	registerSymbol(&_pMGetScaleSymbol, &_pMGetScaleErr, frameworkHandle, "PMGetScale", "10.0")
+	registerSymbol(&_pMGetUnadjustedPageRectSymbol, &_pMGetUnadjustedPageRectErr, frameworkHandle, "PMGetUnadjustedPageRect", "10.0")
+	registerSymbol(&_pMGetUnadjustedPaperRectSymbol, &_pMGetUnadjustedPaperRectErr, frameworkHandle, "PMGetUnadjustedPaperRect", "10.0")
+	registerSymbol(&_pMPageFormatCreateDataRepresentationSymbol, &_pMPageFormatCreateDataRepresentationErr, frameworkHandle, "PMPageFormatCreateDataRepresentation", "10.5")
+	registerSymbol(&_pMPageFormatCreateWithDataRepresentationSymbol, &_pMPageFormatCreateWithDataRepresentationErr, frameworkHandle, "PMPageFormatCreateWithDataRepresentation", "10.5")
+	registerSymbol(&_pMPageFormatGetPrinterIDSymbol, &_pMPageFormatGetPrinterIDErr, frameworkHandle, "PMPageFormatGetPrinterID", "10.5")
+	registerSymbol(&_pMPaperCreateCustomSymbol, &_pMPaperCreateCustomErr, frameworkHandle, "PMPaperCreateCustom", "10.5")
+	registerSymbol(&_pMPaperCreateLocalizedNameSymbol, &_pMPaperCreateLocalizedNameErr, frameworkHandle, "PMPaperCreateLocalizedName", "10.5")
+	registerSymbol(&_pMPaperGetHeightSymbol, &_pMPaperGetHeightErr, frameworkHandle, "PMPaperGetHeight", "10.3")
+	registerSymbol(&_pMPaperGetIDSymbol, &_pMPaperGetIDErr, frameworkHandle, "PMPaperGetID", "10.3")
+	registerSymbol(&_pMPaperGetMarginsSymbol, &_pMPaperGetMarginsErr, frameworkHandle, "PMPaperGetMargins", "10.3")
+	registerSymbol(&_pMPaperGetPPDPaperNameSymbol, &_pMPaperGetPPDPaperNameErr, frameworkHandle, "PMPaperGetPPDPaperName", "10.5")
+	registerSymbol(&_pMPaperGetPrinterIDSymbol, &_pMPaperGetPrinterIDErr, frameworkHandle, "PMPaperGetPrinterID", "10.5")
+	registerSymbol(&_pMPaperGetWidthSymbol, &_pMPaperGetWidthErr, frameworkHandle, "PMPaperGetWidth", "10.3")
+	registerSymbol(&_pMPaperIsCustomSymbol, &_pMPaperIsCustomErr, frameworkHandle, "PMPaperIsCustom", "10.5")
 	registerFunc(&_pMPresetCopyName, &_pMPresetCopyNameErr, frameworkHandle, "PMPresetCopyName", "10.3")
 	registerFunc(&_pMPresetCreatePrintSettings, &_pMPresetCreatePrintSettingsErr, frameworkHandle, "PMPresetCreatePrintSettings", "10.3")
 	registerFunc(&_pMPresetGetAttributes, &_pMPresetGetAttributesErr, frameworkHandle, "PMPresetGetAttributes", "10.3")
-	registerFunc(&_pMPrintSettingsCopyAsDictionary, &_pMPrintSettingsCopyAsDictionaryErr, frameworkHandle, "PMPrintSettingsCopyAsDictionary", "10.5")
-	registerFunc(&_pMPrintSettingsCopyKeys, &_pMPrintSettingsCopyKeysErr, frameworkHandle, "PMPrintSettingsCopyKeys", "10.5")
-	registerFunc(&_pMPrintSettingsCreateDataRepresentation, &_pMPrintSettingsCreateDataRepresentationErr, frameworkHandle, "PMPrintSettingsCreateDataRepresentation", "10.5")
-	registerFunc(&_pMPrintSettingsCreateWithDataRepresentation, &_pMPrintSettingsCreateWithDataRepresentationErr, frameworkHandle, "PMPrintSettingsCreateWithDataRepresentation", "10.5")
-	registerFunc(&_pMPrintSettingsGetJobName, &_pMPrintSettingsGetJobNameErr, frameworkHandle, "PMPrintSettingsGetJobName", "10.4")
-	registerFunc(&_pMPrintSettingsGetValue, &_pMPrintSettingsGetValueErr, frameworkHandle, "PMPrintSettingsGetValue", "10.4")
-	registerFunc(&_pMPrintSettingsSetJobName, &_pMPrintSettingsSetJobNameErr, frameworkHandle, "PMPrintSettingsSetJobName", "10.4")
-	registerFunc(&_pMPrintSettingsSetValue, &_pMPrintSettingsSetValueErr, frameworkHandle, "PMPrintSettingsSetValue", "10.4")
+	registerSymbol(&_pMPrintSettingsCopyAsDictionarySymbol, &_pMPrintSettingsCopyAsDictionaryErr, frameworkHandle, "PMPrintSettingsCopyAsDictionary", "10.5")
+	registerSymbol(&_pMPrintSettingsCopyKeysSymbol, &_pMPrintSettingsCopyKeysErr, frameworkHandle, "PMPrintSettingsCopyKeys", "10.5")
+	registerSymbol(&_pMPrintSettingsCreateDataRepresentationSymbol, &_pMPrintSettingsCreateDataRepresentationErr, frameworkHandle, "PMPrintSettingsCreateDataRepresentation", "10.5")
+	registerSymbol(&_pMPrintSettingsCreateWithDataRepresentationSymbol, &_pMPrintSettingsCreateWithDataRepresentationErr, frameworkHandle, "PMPrintSettingsCreateWithDataRepresentation", "10.5")
+	registerSymbol(&_pMPrintSettingsGetJobNameSymbol, &_pMPrintSettingsGetJobNameErr, frameworkHandle, "PMPrintSettingsGetJobName", "10.4")
+	registerSymbol(&_pMPrintSettingsGetValueSymbol, &_pMPrintSettingsGetValueErr, frameworkHandle, "PMPrintSettingsGetValue", "10.4")
+	registerSymbol(&_pMPrintSettingsSetJobNameSymbol, &_pMPrintSettingsSetJobNameErr, frameworkHandle, "PMPrintSettingsSetJobName", "10.4")
+	registerSymbol(&_pMPrintSettingsSetValueSymbol, &_pMPrintSettingsSetValueErr, frameworkHandle, "PMPrintSettingsSetValue", "10.4")
 	registerFunc(&_pMPrintSettingsToOptions, &_pMPrintSettingsToOptionsErr, frameworkHandle, "PMPrintSettingsToOptions", "10.3")
 	registerFunc(&_pMPrintSettingsToOptionsWithPrinterAndPageFormat, &_pMPrintSettingsToOptionsWithPrinterAndPageFormatErr, frameworkHandle, "PMPrintSettingsToOptionsWithPrinterAndPageFormat", "10.5")
-	registerFunc(&_pMPrinterCopyDescriptionURL, &_pMPrinterCopyDescriptionURLErr, frameworkHandle, "PMPrinterCopyDescriptionURL", "10.4")
-	registerFunc(&_pMPrinterCopyDeviceURI, &_pMPrinterCopyDeviceURIErr, frameworkHandle, "PMPrinterCopyDeviceURI", "10.4")
-	registerFunc(&_pMPrinterCopyHostName, &_pMPrinterCopyHostNameErr, frameworkHandle, "PMPrinterCopyHostName", "10.3")
-	registerFunc(&_pMPrinterCopyPresets, &_pMPrinterCopyPresetsErr, frameworkHandle, "PMPrinterCopyPresets", "10.3")
-	registerFunc(&_pMPrinterCopyState, &_pMPrinterCopyStateErr, frameworkHandle, "PMPrinterCopyState", "10.6")
-	registerFunc(&_pMPrinterCreateFromPrinterID, &_pMPrinterCreateFromPrinterIDErr, frameworkHandle, "PMPrinterCreateFromPrinterID", "10.4")
-	registerFunc(&_pMPrinterGetCommInfo, &_pMPrinterGetCommInfoErr, frameworkHandle, "PMPrinterGetCommInfo", "10.3")
-	registerFunc(&_pMPrinterGetDriverCreator, &_pMPrinterGetDriverCreatorErr, frameworkHandle, "PMPrinterGetDriverCreator", "10.0")
-	registerFunc(&_pMPrinterGetDriverReleaseInfo, &_pMPrinterGetDriverReleaseInfoErr, frameworkHandle, "PMPrinterGetDriverReleaseInfo", "10.0")
-	registerFunc(&_pMPrinterGetID, &_pMPrinterGetIDErr, frameworkHandle, "PMPrinterGetID", "10.2")
-	registerFunc(&_pMPrinterGetIndexedPrinterResolution, &_pMPrinterGetIndexedPrinterResolutionErr, frameworkHandle, "PMPrinterGetIndexedPrinterResolution", "10.0")
-	registerFunc(&_pMPrinterGetLanguageInfo, &_pMPrinterGetLanguageInfoErr, frameworkHandle, "PMPrinterGetLanguageInfo", "10.0")
-	registerFunc(&_pMPrinterGetLocation, &_pMPrinterGetLocationErr, frameworkHandle, "PMPrinterGetLocation", "10.2")
-	registerFunc(&_pMPrinterGetMakeAndModelName, &_pMPrinterGetMakeAndModelNameErr, frameworkHandle, "PMPrinterGetMakeAndModelName", "10.2")
-	registerFunc(&_pMPrinterGetMimeTypes, &_pMPrinterGetMimeTypesErr, frameworkHandle, "PMPrinterGetMimeTypes", "10.3")
-	registerFunc(&_pMPrinterGetName, &_pMPrinterGetNameErr, frameworkHandle, "PMPrinterGetName", "10.2")
-	registerFunc(&_pMPrinterGetOutputResolution, &_pMPrinterGetOutputResolutionErr, frameworkHandle, "PMPrinterGetOutputResolution", "10.5")
-	registerFunc(&_pMPrinterGetPaperList, &_pMPrinterGetPaperListErr, frameworkHandle, "PMPrinterGetPaperList", "10.3")
-	registerFunc(&_pMPrinterGetPrinterResolutionCount, &_pMPrinterGetPrinterResolutionCountErr, frameworkHandle, "PMPrinterGetPrinterResolutionCount", "10.0")
-	registerFunc(&_pMPrinterGetState, &_pMPrinterGetStateErr, frameworkHandle, "PMPrinterGetState", "10.2")
-	registerFunc(&_pMPrinterIsDefault, &_pMPrinterIsDefaultErr, frameworkHandle, "PMPrinterIsDefault", "10.2")
-	registerFunc(&_pMPrinterIsFavorite, &_pMPrinterIsFavoriteErr, frameworkHandle, "PMPrinterIsFavorite", "10.2")
-	registerFunc(&_pMPrinterIsPostScriptCapable, &_pMPrinterIsPostScriptCapableErr, frameworkHandle, "PMPrinterIsPostScriptCapable", "10.2")
-	registerFunc(&_pMPrinterIsPostScriptPrinter, &_pMPrinterIsPostScriptPrinterErr, frameworkHandle, "PMPrinterIsPostScriptPrinter", "10.5")
-	registerFunc(&_pMPrinterIsRemote, &_pMPrinterIsRemoteErr, frameworkHandle, "PMPrinterIsRemote", "10.3")
-	registerFunc(&_pMPrinterPrintWithFile, &_pMPrinterPrintWithFileErr, frameworkHandle, "PMPrinterPrintWithFile", "10.3")
-	registerFunc(&_pMPrinterPrintWithProvider, &_pMPrinterPrintWithProviderErr, frameworkHandle, "PMPrinterPrintWithProvider", "10.3")
-	registerFunc(&_pMPrinterSendCommand, &_pMPrinterSendCommandErr, frameworkHandle, "PMPrinterSendCommand", "10.6")
-	registerFunc(&_pMPrinterSetDefault, &_pMPrinterSetDefaultErr, frameworkHandle, "PMPrinterSetDefault", "10.5")
-	registerFunc(&_pMPrinterSetOutputResolution, &_pMPrinterSetOutputResolutionErr, frameworkHandle, "PMPrinterSetOutputResolution", "10.5")
-	registerFunc(&_pMPrinterWritePostScriptToURL, &_pMPrinterWritePostScriptToURLErr, frameworkHandle, "PMPrinterWritePostScriptToURL", "10.5")
+	registerSymbol(&_pMPrinterCopyDescriptionURLSymbol, &_pMPrinterCopyDescriptionURLErr, frameworkHandle, "PMPrinterCopyDescriptionURL", "10.4")
+	registerSymbol(&_pMPrinterCopyDeviceURISymbol, &_pMPrinterCopyDeviceURIErr, frameworkHandle, "PMPrinterCopyDeviceURI", "10.4")
+	registerSymbol(&_pMPrinterCopyHostNameSymbol, &_pMPrinterCopyHostNameErr, frameworkHandle, "PMPrinterCopyHostName", "10.3")
+	registerSymbol(&_pMPrinterCopyPresetsSymbol, &_pMPrinterCopyPresetsErr, frameworkHandle, "PMPrinterCopyPresets", "10.3")
+	registerSymbol(&_pMPrinterCopyStateSymbol, &_pMPrinterCopyStateErr, frameworkHandle, "PMPrinterCopyState", "10.6")
+	registerSymbol(&_pMPrinterCreateFromPrinterIDSymbol, &_pMPrinterCreateFromPrinterIDErr, frameworkHandle, "PMPrinterCreateFromPrinterID", "10.4")
+	registerSymbol(&_pMPrinterGetCommInfoSymbol, &_pMPrinterGetCommInfoErr, frameworkHandle, "PMPrinterGetCommInfo", "10.3")
+	registerSymbol(&_pMPrinterGetDriverCreatorSymbol, &_pMPrinterGetDriverCreatorErr, frameworkHandle, "PMPrinterGetDriverCreator", "10.0")
+	registerSymbol(&_pMPrinterGetDriverReleaseInfoSymbol, &_pMPrinterGetDriverReleaseInfoErr, frameworkHandle, "PMPrinterGetDriverReleaseInfo", "10.0")
+	registerSymbol(&_pMPrinterGetIDSymbol, &_pMPrinterGetIDErr, frameworkHandle, "PMPrinterGetID", "10.2")
+	registerSymbol(&_pMPrinterGetIndexedPrinterResolutionSymbol, &_pMPrinterGetIndexedPrinterResolutionErr, frameworkHandle, "PMPrinterGetIndexedPrinterResolution", "10.0")
+	registerSymbol(&_pMPrinterGetLanguageInfoSymbol, &_pMPrinterGetLanguageInfoErr, frameworkHandle, "PMPrinterGetLanguageInfo", "10.0")
+	registerSymbol(&_pMPrinterGetLocationSymbol, &_pMPrinterGetLocationErr, frameworkHandle, "PMPrinterGetLocation", "10.2")
+	registerSymbol(&_pMPrinterGetMakeAndModelNameSymbol, &_pMPrinterGetMakeAndModelNameErr, frameworkHandle, "PMPrinterGetMakeAndModelName", "10.2")
+	registerSymbol(&_pMPrinterGetMimeTypesSymbol, &_pMPrinterGetMimeTypesErr, frameworkHandle, "PMPrinterGetMimeTypes", "10.3")
+	registerSymbol(&_pMPrinterGetNameSymbol, &_pMPrinterGetNameErr, frameworkHandle, "PMPrinterGetName", "10.2")
+	registerSymbol(&_pMPrinterGetOutputResolutionSymbol, &_pMPrinterGetOutputResolutionErr, frameworkHandle, "PMPrinterGetOutputResolution", "10.5")
+	registerSymbol(&_pMPrinterGetPaperListSymbol, &_pMPrinterGetPaperListErr, frameworkHandle, "PMPrinterGetPaperList", "10.3")
+	registerSymbol(&_pMPrinterGetPrinterResolutionCountSymbol, &_pMPrinterGetPrinterResolutionCountErr, frameworkHandle, "PMPrinterGetPrinterResolutionCount", "10.0")
+	registerSymbol(&_pMPrinterGetStateSymbol, &_pMPrinterGetStateErr, frameworkHandle, "PMPrinterGetState", "10.2")
+	registerSymbol(&_pMPrinterIsDefaultSymbol, &_pMPrinterIsDefaultErr, frameworkHandle, "PMPrinterIsDefault", "10.2")
+	registerSymbol(&_pMPrinterIsFavoriteSymbol, &_pMPrinterIsFavoriteErr, frameworkHandle, "PMPrinterIsFavorite", "10.2")
+	registerSymbol(&_pMPrinterIsPostScriptCapableSymbol, &_pMPrinterIsPostScriptCapableErr, frameworkHandle, "PMPrinterIsPostScriptCapable", "10.2")
+	registerSymbol(&_pMPrinterIsPostScriptPrinterSymbol, &_pMPrinterIsPostScriptPrinterErr, frameworkHandle, "PMPrinterIsPostScriptPrinter", "10.5")
+	registerSymbol(&_pMPrinterIsRemoteSymbol, &_pMPrinterIsRemoteErr, frameworkHandle, "PMPrinterIsRemote", "10.3")
+	registerSymbol(&_pMPrinterPrintWithFileSymbol, &_pMPrinterPrintWithFileErr, frameworkHandle, "PMPrinterPrintWithFile", "10.3")
+	registerSymbol(&_pMPrinterPrintWithProviderSymbol, &_pMPrinterPrintWithProviderErr, frameworkHandle, "PMPrinterPrintWithProvider", "10.3")
+	registerSymbol(&_pMPrinterSendCommandSymbol, &_pMPrinterSendCommandErr, frameworkHandle, "PMPrinterSendCommand", "10.6")
+	registerSymbol(&_pMPrinterSetDefaultSymbol, &_pMPrinterSetDefaultErr, frameworkHandle, "PMPrinterSetDefault", "10.5")
+	registerSymbol(&_pMPrinterSetOutputResolutionSymbol, &_pMPrinterSetOutputResolutionErr, frameworkHandle, "PMPrinterSetOutputResolution", "10.5")
+	registerSymbol(&_pMPrinterWritePostScriptToURLSymbol, &_pMPrinterWritePostScriptToURLErr, frameworkHandle, "PMPrinterWritePostScriptToURL", "10.5")
 	registerFunc(&_pMRelease, &_pMReleaseErr, frameworkHandle, "PMRelease", "10.0")
 	registerFunc(&_pMRetain, &_pMRetainErr, frameworkHandle, "PMRetain", "10.0")
 	registerFunc(&_pMServerCreatePrinterList, &_pMServerCreatePrinterListErr, frameworkHandle, "PMServerCreatePrinterList", "10.2")
@@ -9515,70 +10391,70 @@ func init() {
 	registerFunc(&_pMSessionSetError, &_pMSessionSetErrorErr, frameworkHandle, "PMSessionSetError", "10.0")
 	registerFunc(&_pMSessionValidatePageFormat, &_pMSessionValidatePageFormatErr, frameworkHandle, "PMSessionValidatePageFormat", "10.0")
 	registerFunc(&_pMSessionValidatePrintSettings, &_pMSessionValidatePrintSettingsErr, frameworkHandle, "PMSessionValidatePrintSettings", "10.0")
-	registerFunc(&_pMSetCollate, &_pMSetCollateErr, frameworkHandle, "PMSetCollate", "10.2")
-	registerFunc(&_pMSetCopies, &_pMSetCopiesErr, frameworkHandle, "PMSetCopies", "10.0")
-	registerFunc(&_pMSetDuplex, &_pMSetDuplexErr, frameworkHandle, "PMSetDuplex", "10.4")
-	registerFunc(&_pMSetFirstPage, &_pMSetFirstPageErr, frameworkHandle, "PMSetFirstPage", "10.0")
-	registerFunc(&_pMSetLastPage, &_pMSetLastPageErr, frameworkHandle, "PMSetLastPage", "10.0")
-	registerFunc(&_pMSetOrientation, &_pMSetOrientationErr, frameworkHandle, "PMSetOrientation", "10.0")
-	registerFunc(&_pMSetPageFormatExtendedData, &_pMSetPageFormatExtendedDataErr, frameworkHandle, "PMSetPageFormatExtendedData", "10.0")
-	registerFunc(&_pMSetPageRange, &_pMSetPageRangeErr, frameworkHandle, "PMSetPageRange", "10.0")
-	registerFunc(&_pMSetScale, &_pMSetScaleErr, frameworkHandle, "PMSetScale", "10.0")
-	registerFunc(&_pMWorkflowCopyItems, &_pMWorkflowCopyItemsErr, frameworkHandle, "PMWorkflowCopyItems", "10.3")
+	registerSymbol(&_pMSetCollateSymbol, &_pMSetCollateErr, frameworkHandle, "PMSetCollate", "10.2")
+	registerSymbol(&_pMSetCopiesSymbol, &_pMSetCopiesErr, frameworkHandle, "PMSetCopies", "10.0")
+	registerSymbol(&_pMSetDuplexSymbol, &_pMSetDuplexErr, frameworkHandle, "PMSetDuplex", "10.4")
+	registerSymbol(&_pMSetFirstPageSymbol, &_pMSetFirstPageErr, frameworkHandle, "PMSetFirstPage", "10.0")
+	registerSymbol(&_pMSetLastPageSymbol, &_pMSetLastPageErr, frameworkHandle, "PMSetLastPage", "10.0")
+	registerSymbol(&_pMSetOrientationSymbol, &_pMSetOrientationErr, frameworkHandle, "PMSetOrientation", "10.0")
+	registerSymbol(&_pMSetPageFormatExtendedDataSymbol, &_pMSetPageFormatExtendedDataErr, frameworkHandle, "PMSetPageFormatExtendedData", "10.0")
+	registerSymbol(&_pMSetPageRangeSymbol, &_pMSetPageRangeErr, frameworkHandle, "PMSetPageRange", "10.0")
+	registerSymbol(&_pMSetScaleSymbol, &_pMSetScaleErr, frameworkHandle, "PMSetScale", "10.0")
+	registerSymbol(&_pMWorkflowCopyItemsSymbol, &_pMWorkflowCopyItemsErr, frameworkHandle, "PMWorkflowCopyItems", "10.3")
 	registerFunc(&_pMWorkflowSubmitPDFWithOptions, &_pMWorkflowSubmitPDFWithOptionsErr, frameworkHandle, "PMWorkflowSubmitPDFWithOptions", "10.3")
-	registerFunc(&_pMWorkflowSubmitPDFWithSettings, &_pMWorkflowSubmitPDFWithSettingsErr, frameworkHandle, "PMWorkflowSubmitPDFWithSettings", "10.3")
+	registerSymbol(&_pMWorkflowSubmitPDFWithSettingsSymbol, &_pMWorkflowSubmitPDFWithSettingsErr, frameworkHandle, "PMWorkflowSubmitPDFWithSettings", "10.3")
 	registerFunc(&_pasteboardClear, &_pasteboardClearErr, frameworkHandle, "PasteboardClear", "10.3")
 	registerFunc(&_pasteboardCopyItemFlavorData, &_pasteboardCopyItemFlavorDataErr, frameworkHandle, "PasteboardCopyItemFlavorData", "10.3")
 	registerFunc(&_pasteboardCopyItemFlavors, &_pasteboardCopyItemFlavorsErr, frameworkHandle, "PasteboardCopyItemFlavors", "10.3")
 	registerFunc(&_pasteboardCopyName, &_pasteboardCopyNameErr, frameworkHandle, "PasteboardCopyName", "10.4")
 	registerFunc(&_pasteboardCopyPasteLocation, &_pasteboardCopyPasteLocationErr, frameworkHandle, "PasteboardCopyPasteLocation", "10.3")
-	registerFunc(&_pasteboardCreate, &_pasteboardCreateErr, frameworkHandle, "PasteboardCreate", "10.3")
+	registerSymbol(&_pasteboardCreateSymbol, &_pasteboardCreateErr, frameworkHandle, "PasteboardCreate", "10.3")
 	registerFunc(&_pasteboardGetItemCount, &_pasteboardGetItemCountErr, frameworkHandle, "PasteboardGetItemCount", "10.3")
 	registerFunc(&_pasteboardGetItemFlavorFlags, &_pasteboardGetItemFlavorFlagsErr, frameworkHandle, "PasteboardGetItemFlavorFlags", "10.3")
 	registerFunc(&_pasteboardGetItemIdentifier, &_pasteboardGetItemIdentifierErr, frameworkHandle, "PasteboardGetItemIdentifier", "10.3")
-	registerFunc(&_pasteboardGetTypeID, &_pasteboardGetTypeIDErr, frameworkHandle, "PasteboardGetTypeID", "10.3")
+	registerSymbol(&_pasteboardGetTypeIDSymbol, &_pasteboardGetTypeIDErr, frameworkHandle, "PasteboardGetTypeID", "10.3")
 	registerFunc(&_pasteboardPutItemFlavor, &_pasteboardPutItemFlavorErr, frameworkHandle, "PasteboardPutItemFlavor", "10.3")
 	registerFunc(&_pasteboardResolvePromises, &_pasteboardResolvePromisesErr, frameworkHandle, "PasteboardResolvePromises", "10.3")
 	registerFunc(&_pasteboardSetPasteLocation, &_pasteboardSetPasteLocationErr, frameworkHandle, "PasteboardSetPasteLocation", "10.3")
 	registerFunc(&_pasteboardSetPromiseKeeper, &_pasteboardSetPromiseKeeperErr, frameworkHandle, "PasteboardSetPromiseKeeper", "10.3")
 	registerFunc(&_pasteboardSynchronize, &_pasteboardSynchronizeErr, frameworkHandle, "PasteboardSynchronize", "10.3")
-	registerFunc(&_pauseSpeechAt, &_pauseSpeechAtErr, frameworkHandle, "PauseSpeechAt", "10.0")
-	registerFunc(&_plotIconRefInContext, &_plotIconRefInContextErr, frameworkHandle, "PlotIconRefInContext", "10.1")
-	registerFunc(&_processInformationCopyDictionary, &_processInformationCopyDictionaryErr, frameworkHandle, "ProcessInformationCopyDictionary", "10.2")
-	registerFunc(&_sameProcess, &_sameProcessErr, frameworkHandle, "SameProcess", "10.0")
-	registerFunc(&_setFrontProcess, &_setFrontProcessErr, frameworkHandle, "SetFrontProcess", "10.0")
-	registerFunc(&_setFrontProcessWithOptions, &_setFrontProcessWithOptionsErr, frameworkHandle, "SetFrontProcessWithOptions", "10.2")
+	registerSymbol(&_pauseSpeechAtSymbol, &_pauseSpeechAtErr, frameworkHandle, "PauseSpeechAt", "10.0")
+	registerSymbol(&_plotIconRefInContextSymbol, &_plotIconRefInContextErr, frameworkHandle, "PlotIconRefInContext", "10.1")
+	registerSymbol(&_processInformationCopyDictionarySymbol, &_processInformationCopyDictionaryErr, frameworkHandle, "ProcessInformationCopyDictionary", "10.2")
+	registerSymbol(&_sameProcessSymbol, &_sameProcessErr, frameworkHandle, "SameProcess", "10.0")
+	registerSymbol(&_setFrontProcessSymbol, &_setFrontProcessErr, frameworkHandle, "SetFrontProcess", "10.0")
+	registerSymbol(&_setFrontProcessWithOptionsSymbol, &_setFrontProcessWithOptionsErr, frameworkHandle, "SetFrontProcessWithOptions", "10.2")
 	registerFunc(&_setIconFamilyData, &_setIconFamilyDataErr, frameworkHandle, "SetIconFamilyData", "10.0")
-	registerFunc(&_setSpeechInfo, &_setSpeechInfoErr, frameworkHandle, "SetSpeechInfo", "10.0")
-	registerFunc(&_setSpeechPitch, &_setSpeechPitchErr, frameworkHandle, "SetSpeechPitch", "10.0")
-	registerFunc(&_setSpeechProperty, &_setSpeechPropertyErr, frameworkHandle, "SetSpeechProperty", "10.5")
-	registerFunc(&_setSpeechRate, &_setSpeechRateErr, frameworkHandle, "SetSpeechRate", "10.0")
-	registerFunc(&_showHideProcess, &_showHideProcessErr, frameworkHandle, "ShowHideProcess", "10.1")
-	registerFunc(&_speakBuffer, &_speakBufferErr, frameworkHandle, "SpeakBuffer", "10.0")
-	registerFunc(&_speakCFString, &_speakCFStringErr, frameworkHandle, "SpeakCFString", "10.5")
-	registerFunc(&_speakString, &_speakStringErr, frameworkHandle, "SpeakString", "10.0")
-	registerFunc(&_speakText, &_speakTextErr, frameworkHandle, "SpeakText", "10.0")
-	registerFunc(&_speechBusy, &_speechBusyErr, frameworkHandle, "SpeechBusy", "10.0")
-	registerFunc(&_speechBusySystemWide, &_speechBusySystemWideErr, frameworkHandle, "SpeechBusySystemWide", "10.0")
-	registerFunc(&_speechManagerVersion, &_speechManagerVersionErr, frameworkHandle, "SpeechManagerVersion", "10.0")
-	registerFunc(&_speechSynthesisRegisterModuleURL, &_speechSynthesisRegisterModuleURLErr, frameworkHandle, "SpeechSynthesisRegisterModuleURL", "10.6")
-	registerFunc(&_speechSynthesisUnregisterModuleURL, &_speechSynthesisUnregisterModuleURLErr, frameworkHandle, "SpeechSynthesisUnregisterModuleURL", "10.6")
-	registerFunc(&_stopSpeech, &_stopSpeechErr, frameworkHandle, "StopSpeech", "10.0")
-	registerFunc(&_stopSpeechAt, &_stopSpeechAtErr, frameworkHandle, "StopSpeechAt", "10.0")
+	registerSymbol(&_setSpeechInfoSymbol, &_setSpeechInfoErr, frameworkHandle, "SetSpeechInfo", "10.0")
+	registerSymbol(&_setSpeechPitchSymbol, &_setSpeechPitchErr, frameworkHandle, "SetSpeechPitch", "10.0")
+	registerSymbol(&_setSpeechPropertySymbol, &_setSpeechPropertyErr, frameworkHandle, "SetSpeechProperty", "10.5")
+	registerSymbol(&_setSpeechRateSymbol, &_setSpeechRateErr, frameworkHandle, "SetSpeechRate", "10.0")
+	registerSymbol(&_showHideProcessSymbol, &_showHideProcessErr, frameworkHandle, "ShowHideProcess", "10.1")
+	registerSymbol(&_speakBufferSymbol, &_speakBufferErr, frameworkHandle, "SpeakBuffer", "10.0")
+	registerSymbol(&_speakCFStringSymbol, &_speakCFStringErr, frameworkHandle, "SpeakCFString", "10.5")
+	registerSymbol(&_speakStringSymbol, &_speakStringErr, frameworkHandle, "SpeakString", "10.0")
+	registerSymbol(&_speakTextSymbol, &_speakTextErr, frameworkHandle, "SpeakText", "10.0")
+	registerSymbol(&_speechBusySymbol, &_speechBusyErr, frameworkHandle, "SpeechBusy", "10.0")
+	registerSymbol(&_speechBusySystemWideSymbol, &_speechBusySystemWideErr, frameworkHandle, "SpeechBusySystemWide", "10.0")
+	registerSymbol(&_speechManagerVersionSymbol, &_speechManagerVersionErr, frameworkHandle, "SpeechManagerVersion", "10.0")
+	registerSymbol(&_speechSynthesisRegisterModuleURLSymbol, &_speechSynthesisRegisterModuleURLErr, frameworkHandle, "SpeechSynthesisRegisterModuleURL", "10.6")
+	registerSymbol(&_speechSynthesisUnregisterModuleURLSymbol, &_speechSynthesisUnregisterModuleURLErr, frameworkHandle, "SpeechSynthesisUnregisterModuleURL", "10.6")
+	registerSymbol(&_stopSpeechSymbol, &_stopSpeechErr, frameworkHandle, "StopSpeech", "10.0")
+	registerSymbol(&_stopSpeechAtSymbol, &_stopSpeechAtErr, frameworkHandle, "StopSpeechAt", "10.0")
 	registerFunc(&_textToPhonemes, &_textToPhonemesErr, frameworkHandle, "TextToPhonemes", "10.0")
-	registerFunc(&_transformProcessType, &_transformProcessTypeErr, frameworkHandle, "TransformProcessType", "10.3")
+	registerSymbol(&_transformProcessTypeSymbol, &_transformProcessTypeErr, frameworkHandle, "TransformProcessType", "10.3")
 	registerFunc(&_translationCopyDestinationType, &_translationCopyDestinationTypeErr, frameworkHandle, "TranslationCopyDestinationType", "10.3")
 	registerFunc(&_translationCopySourceType, &_translationCopySourceTypeErr, frameworkHandle, "TranslationCopySourceType", "10.3")
-	registerFunc(&_translationCreate, &_translationCreateErr, frameworkHandle, "TranslationCreate", "10.3")
-	registerFunc(&_translationCreateWithSourceArray, &_translationCreateWithSourceArrayErr, frameworkHandle, "TranslationCreateWithSourceArray", "10.3")
+	registerSymbol(&_translationCreateSymbol, &_translationCreateErr, frameworkHandle, "TranslationCreate", "10.3")
+	registerSymbol(&_translationCreateWithSourceArraySymbol, &_translationCreateWithSourceArrayErr, frameworkHandle, "TranslationCreateWithSourceArray", "10.3")
 	registerFunc(&_translationGetTranslationFlags, &_translationGetTranslationFlagsErr, frameworkHandle, "TranslationGetTranslationFlags", "10.3")
-	registerFunc(&_translationGetTypeID, &_translationGetTypeIDErr, frameworkHandle, "TranslationGetTypeID", "10.3")
+	registerSymbol(&_translationGetTypeIDSymbol, &_translationGetTypeIDErr, frameworkHandle, "TranslationGetTypeID", "10.3")
 	registerFunc(&_translationPerformForData, &_translationPerformForDataErr, frameworkHandle, "TranslationPerformForData", "10.3")
 	registerFunc(&_translationPerformForFile, &_translationPerformForFileErr, frameworkHandle, "TranslationPerformForFile", "10.3")
 	registerFunc(&_translationPerformForURL, &_translationPerformForURLErr, frameworkHandle, "TranslationPerformForURL", "10.3")
-	registerFunc(&_uAZoomChangeFocus, &_uAZoomChangeFocusErr, frameworkHandle, "UAZoomChangeFocus", "10.4")
-	registerFunc(&_uAZoomEnabled, &_uAZoomEnabledErr, frameworkHandle, "UAZoomEnabled", "10.4")
+	registerSymbol(&_uAZoomChangeFocusSymbol, &_uAZoomChangeFocusErr, frameworkHandle, "UAZoomChangeFocus", "10.4")
+	registerSymbol(&_uAZoomEnabledSymbol, &_uAZoomEnabledErr, frameworkHandle, "UAZoomEnabled", "10.4")
 	registerFunc(&_useDictionary, &_useDictionaryErr, frameworkHandle, "UseDictionary", "10.0")
-	registerFunc(&_useSpeechDictionary, &_useSpeechDictionaryErr, frameworkHandle, "UseSpeechDictionary", "10.5")
-	registerFunc(&_wakeUpProcess, &_wakeUpProcessErr, frameworkHandle, "WakeUpProcess", "10.0")
+	registerSymbol(&_useSpeechDictionarySymbol, &_useSpeechDictionaryErr, frameworkHandle, "UseSpeechDictionary", "10.5")
+	registerSymbol(&_wakeUpProcessSymbol, &_wakeUpProcessErr, frameworkHandle, "WakeUpProcess", "10.0")
 }

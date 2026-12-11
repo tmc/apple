@@ -405,12 +405,9 @@ type NSComboBoxDelegateConfig struct {
 
 // NewNSComboBoxDelegate creates an Objective-C object implementing the [NSComboBoxDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSComboBoxDelegateObject] satisfies the [NSComboBoxDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -419,116 +416,116 @@ type NSComboBoxDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nscomboboxdelegate
 func NewNSComboBoxDelegate(config NSComboBoxDelegateConfig) NSComboBoxDelegateObject {
-	instance, err := delegateClassNSComboBoxDelegate.New(&config, []bool{
-		config.SelectionDidChange != nil,
-		config.SelectionIsChanging != nil,
-		config.WillDismiss != nil,
-		config.WillPopUp != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSComboBoxDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSComboBoxDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.SelectionDidChange != nil {
+		fn := config.SelectionDidChange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("comboBoxSelectionDidChange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSComboBoxDelegate", "comboBoxSelectionDidChange:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.SelectionIsChanging != nil {
+		fn := config.SelectionIsChanging
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("comboBoxSelectionIsChanging:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSComboBoxDelegate", "comboBoxSelectionIsChanging:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.WillDismiss != nil {
+		fn := config.WillDismiss
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("comboBoxWillDismiss:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSComboBoxDelegate", "comboBoxWillDismiss:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.WillPopUp != nil {
+		fn := config.WillPopUp
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("comboBoxWillPopUp:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSComboBoxDelegate", "comboBoxWillPopUp:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSComboBoxDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSComboBoxDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSComboBoxDelegateObjectFromID(instance)
 }
-
-// delegateClassNSComboBoxDelegate holds the Objective-C classes behind
-// [NewNSComboBoxDelegate]. Its methods are shared by every object and find the
-// object's [NSComboBoxDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSComboBoxDelegate = objc.NewDelegateClass("NSComboBoxDelegate",
-	objc.DelegateMethod{
-		Selector: "comboBoxSelectionDidChange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSComboBoxDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionDidChange == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionDidChange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSComboBoxDelegate", "comboBoxSelectionDidChange:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "comboBoxSelectionIsChanging:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSComboBoxDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionIsChanging == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionIsChanging
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSComboBoxDelegate", "comboBoxSelectionIsChanging:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "comboBoxWillDismiss:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSComboBoxDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillDismiss == nil {
-				return
-			}
-			fn := _delegateConfig.WillDismiss
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSComboBoxDelegate", "comboBoxWillDismiss:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "comboBoxWillPopUp:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSComboBoxDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillPopUp == nil {
-				return
-			}
-			fn := _delegateConfig.WillPopUp
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSComboBoxDelegate", "comboBoxWillPopUp:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-)

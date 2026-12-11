@@ -56,7 +56,8 @@ const (
 	// OSSecurityConfigMte: # Discussion
 	OSSecurityConfigMte OSSecurityConfig = 0x4
 	// OSSecurityConfigNone: # Discussion
-	OSSecurityConfigNone OSSecurityConfig = 0
+	OSSecurityConfigNone               OSSecurityConfig = 0
+	OSSecurityConfigScriptRestrictions OSSecurityConfig = 64
 	// OSSecurityConfigTpro: # Discussion
 	OSSecurityConfigTpro OSSecurityConfig = 0x2
 )
@@ -71,6 +72,8 @@ func (e OSSecurityConfig) String() string {
 		return "OSSecurityConfigMte"
 	case OSSecurityConfigNone:
 		return "OSSecurityConfigNone"
+	case OSSecurityConfigScriptRestrictions:
+		return "OSSecurityConfigScriptRestrictions"
 	case OSSecurityConfigTpro:
 		return "OSSecurityConfigTpro"
 	default:
@@ -169,6 +172,7 @@ func (e OSLogType) String() string {
 	}
 }
 
+// Deprecated: Use [OSSignposter](<https://developer.apple.com/documentation/os/OSSignposter>) instead.
 // See: https://developer.apple.com/documentation/os/OSSignpostType
 type OSSignpostType uint8
 

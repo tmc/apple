@@ -66,12 +66,9 @@ type NSAccessibilityCustomRotorItemSearchDelegateConfig struct {
 
 // NewNSAccessibilityCustomRotorItemSearchDelegate creates an Objective-C object implementing the [NSAccessibilityCustomRotorItemSearchDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSAccessibilityCustomRotorItemSearchDelegateObject] satisfies the [NSAccessibilityCustomRotorItemSearchDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -80,43 +77,49 @@ type NSAccessibilityCustomRotorItemSearchDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsaccessibilitycustomrotoritemsearchdelegate
 func NewNSAccessibilityCustomRotorItemSearchDelegate(config NSAccessibilityCustomRotorItemSearchDelegateConfig) NSAccessibilityCustomRotorItemSearchDelegateObject {
-	instance, err := delegateClassNSAccessibilityCustomRotorItemSearchDelegate.New(&config, []bool{
-		config.RotorResultForSearchParameters != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSAccessibilityCustomRotorItemSearchDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSAccessibilityCustomRotorItemSearchDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.RotorResultForSearchParameters != nil {
+		fn := config.RotorResultForSearchParameters
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("rotor:resultForSearchParameters:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, rotorID objc.ID, searchParametersID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSAccessibilityCustomRotorItemSearchDelegate", "rotor:resultForSearchParameters:")
+					}
+				}()
+				rotor := NSAccessibilityCustomRotorFromID(rotorID)
+				searchParameters := NSAccessibilityCustomRotorSearchParametersFromID(searchParametersID)
+				_delegateResult := fn(rotor, searchParameters).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSAccessibilityCustomRotorItemSearchDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSAccessibilityCustomRotorItemSearchDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSAccessibilityCustomRotorItemSearchDelegateObjectFromID(instance)
 }
-
-// delegateClassNSAccessibilityCustomRotorItemSearchDelegate holds the Objective-C classes behind
-// [NewNSAccessibilityCustomRotorItemSearchDelegate]. Its methods are shared by every object and find the
-// object's [NSAccessibilityCustomRotorItemSearchDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSAccessibilityCustomRotorItemSearchDelegate = objc.NewDelegateClass("NSAccessibilityCustomRotorItemSearchDelegate",
-	objc.DelegateMethod{
-		Selector: "rotor:resultForSearchParameters:",
-		Fn: func(self objc.ID, _cmd objc.SEL, rotorID objc.ID, searchParametersID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSAccessibilityCustomRotorItemSearchDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.RotorResultForSearchParameters == nil {
-				return
-			}
-			fn := _delegateConfig.RotorResultForSearchParameters
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSAccessibilityCustomRotorItemSearchDelegate", "rotor:resultForSearchParameters:")
-				}
-			}()
-			rotor := NSAccessibilityCustomRotorFromID(rotorID)
-			searchParameters := NSAccessibilityCustomRotorSearchParametersFromID(searchParametersID)
-			_delegateResult = fn(rotor, searchParameters).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

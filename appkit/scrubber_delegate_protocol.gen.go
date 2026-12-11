@@ -129,12 +129,9 @@ type NSScrubberDelegateConfig struct {
 
 // NewNSScrubberDelegate creates an Objective-C object implementing the [NSScrubberDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSScrubberDelegateObject] satisfies the [NSScrubberDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -143,166 +140,162 @@ type NSScrubberDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsscrubberdelegate
 func NewNSScrubberDelegate(config NSScrubberDelegateConfig) NSScrubberDelegateObject {
-	instance, err := delegateClassNSScrubberDelegate.New(&config, []bool{
-		config.ScrubberDidSelectItemAtIndex != nil,
-		config.ScrubberDidHighlightItemAtIndex != nil,
-		config.ScrubberDidChangeVisibleRange != nil,
-		config.DidBeginInteractingWithScrubber != nil,
-		config.DidFinishInteractingWithScrubber != nil,
-		config.DidCancelInteractingWithScrubber != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSScrubberDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSScrubberDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ScrubberDidSelectItemAtIndex != nil {
+		fn := config.ScrubberDidSelectItemAtIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("scrubber:didSelectItemAtIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID, selectedIndex int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSScrubberDelegate", "scrubber:didSelectItemAtIndex:")
+					}
+				}()
+				scrubber := NSScrubberFromID(scrubberID)
+				fn(scrubber, selectedIndex)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.ScrubberDidHighlightItemAtIndex != nil {
+		fn := config.ScrubberDidHighlightItemAtIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("scrubber:didHighlightItemAtIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID, highlightedIndex int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSScrubberDelegate", "scrubber:didHighlightItemAtIndex:")
+					}
+				}()
+				scrubber := NSScrubberFromID(scrubberID)
+				fn(scrubber, highlightedIndex)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ScrubberDidChangeVisibleRange != nil {
+		fn := config.ScrubberDidChangeVisibleRange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("scrubber:didChangeVisibleRange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID, visibleRange foundation.NSRange) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSScrubberDelegate", "scrubber:didChangeVisibleRange:")
+					}
+				}()
+				scrubber := NSScrubberFromID(scrubberID)
+				fn(scrubber, visibleRange)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidBeginInteractingWithScrubber != nil {
+		fn := config.DidBeginInteractingWithScrubber
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("didBeginInteractingWithScrubber:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSScrubberDelegate", "didBeginInteractingWithScrubber:")
+					}
+				}()
+				scrubber := NSScrubberFromID(scrubberID)
+				fn(scrubber)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidFinishInteractingWithScrubber != nil {
+		fn := config.DidFinishInteractingWithScrubber
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("didFinishInteractingWithScrubber:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSScrubberDelegate", "didFinishInteractingWithScrubber:")
+					}
+				}()
+				scrubber := NSScrubberFromID(scrubberID)
+				fn(scrubber)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidCancelInteractingWithScrubber != nil {
+		fn := config.DidCancelInteractingWithScrubber
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("didCancelInteractingWithScrubber:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSScrubberDelegate", "didCancelInteractingWithScrubber:")
+					}
+				}()
+				scrubber := NSScrubberFromID(scrubberID)
+				fn(scrubber)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSScrubberDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSScrubberDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSScrubberDelegateObjectFromID(instance)
 }
-
-// delegateClassNSScrubberDelegate holds the Objective-C classes behind
-// [NewNSScrubberDelegate]. Its methods are shared by every object and find the
-// object's [NSScrubberDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSScrubberDelegate = objc.NewDelegateClass("NSScrubberDelegate",
-	objc.DelegateMethod{
-		Selector: "scrubber:didSelectItemAtIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID, selectedIndex int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSScrubberDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ScrubberDidSelectItemAtIndex == nil {
-				return
-			}
-			fn := _delegateConfig.ScrubberDidSelectItemAtIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSScrubberDelegate", "scrubber:didSelectItemAtIndex:")
-				}
-			}()
-			scrubber := NSScrubberFromID(scrubberID)
-			fn(scrubber, selectedIndex)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "scrubber:didHighlightItemAtIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID, highlightedIndex int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSScrubberDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ScrubberDidHighlightItemAtIndex == nil {
-				return
-			}
-			fn := _delegateConfig.ScrubberDidHighlightItemAtIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSScrubberDelegate", "scrubber:didHighlightItemAtIndex:")
-				}
-			}()
-			scrubber := NSScrubberFromID(scrubberID)
-			fn(scrubber, highlightedIndex)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "scrubber:didChangeVisibleRange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID, visibleRange foundation.NSRange) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSScrubberDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ScrubberDidChangeVisibleRange == nil {
-				return
-			}
-			fn := _delegateConfig.ScrubberDidChangeVisibleRange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSScrubberDelegate", "scrubber:didChangeVisibleRange:")
-				}
-			}()
-			scrubber := NSScrubberFromID(scrubberID)
-			fn(scrubber, visibleRange)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "didBeginInteractingWithScrubber:",
-		Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSScrubberDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidBeginInteractingWithScrubber == nil {
-				return
-			}
-			fn := _delegateConfig.DidBeginInteractingWithScrubber
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSScrubberDelegate", "didBeginInteractingWithScrubber:")
-				}
-			}()
-			scrubber := NSScrubberFromID(scrubberID)
-			fn(scrubber)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "didFinishInteractingWithScrubber:",
-		Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSScrubberDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidFinishInteractingWithScrubber == nil {
-				return
-			}
-			fn := _delegateConfig.DidFinishInteractingWithScrubber
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSScrubberDelegate", "didFinishInteractingWithScrubber:")
-				}
-			}()
-			scrubber := NSScrubberFromID(scrubberID)
-			fn(scrubber)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "didCancelInteractingWithScrubber:",
-		Fn: func(self objc.ID, _cmd objc.SEL, scrubberID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSScrubberDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidCancelInteractingWithScrubber == nil {
-				return
-			}
-			fn := _delegateConfig.DidCancelInteractingWithScrubber
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSScrubberDelegate", "didCancelInteractingWithScrubber:")
-				}
-			}()
-			scrubber := NSScrubberFromID(scrubberID)
-			fn(scrubber)
-			_delegateDone = true
-		},
-	},
-)

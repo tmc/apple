@@ -369,8 +369,8 @@ type INSText interface {
 	// Topic: Changing the selection
 
 	// The receiver’s characters within `aRange`.
-	SelectedRange() foundation.Range
-	SetSelectedRange(value foundation.Range)
+	SelectedRange() foundation.NSRange
+	SetSelectedRange(value foundation.NSRange)
 
 	// Topic: Replacing text
 
@@ -520,12 +520,8 @@ func NewNSText() NSText {
 	return rv
 }
 
-// Deprecated: Use [NewNSText] instead.
-//
-//go:fix inline
-func NewText() NSText {
-	return NewNSText()
-}
+// Deprecated: use NewNSText instead.
+var NewText = NewNSText
 
 // See: https://developer.apple.com/documentation/AppKit/NSText/init(coder:)
 func NewNSTextWithCoder(coder foundation.INSCoder) NSText {
@@ -534,12 +530,8 @@ func NewNSTextWithCoder(coder foundation.INSCoder) NSText {
 	return NSTextFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextWithCoder] instead.
-//
-//go:fix inline
-func NewTextWithCoder(coder foundation.INSCoder) NSText {
-	return NewNSTextWithCoder(coder)
-}
+// Deprecated: use NewNSTextWithCoder instead.
+var NewTextWithCoder = NewNSTextWithCoder
 
 // See: https://developer.apple.com/documentation/AppKit/NSText/init(frame:)
 func NewNSTextWithFrame(frameRect corefoundation.CGRect) NSText {
@@ -548,12 +540,8 @@ func NewNSTextWithFrame(frameRect corefoundation.CGRect) NSText {
 	return NSTextFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextWithFrame] instead.
-//
-//go:fix inline
-func NewTextWithFrame(frameRect corefoundation.CGRect) NSText {
-	return NewNSTextWithFrame(frameRect)
-}
+// Deprecated: use NewNSTextWithFrame instead.
+var NewTextWithFrame = NewNSTextWithFrame
 
 // This action method shows or hides the ruler, if the receiver is enclosed in
 // a scroll view.
@@ -896,8 +884,8 @@ func (t NSText) WriteRTFDToFileAtomically(path string, flag bool) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/rtfd(from:)
 func (t NSText) RTFDFromRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("RTFDFromRange:"), range_)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](t.ID, objc.Sel("RTFDFromRange:"), range_)
+	return foundation.NSData(rv)
 }
 
 // Returns an NSData object that contains an RTF stream corresponding to the
@@ -915,8 +903,8 @@ func (t NSText) RTFDFromRange(range_ foundation.NSRange) foundation.NSData {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/rtf(from:)
 func (t NSText) RTFFromRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("RTFFromRange:"), range_)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](t.ID, objc.Sel("RTFFromRange:"), range_)
+	return foundation.NSData(rv)
 }
 
 // This action method searches for a misspelled word in the receiver’s text.
@@ -1155,11 +1143,11 @@ func (t NSText) IsRulerVisible() bool {
 // The receiver’s characters within `aRange`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/selectedRange
-func (t NSText) SelectedRange() foundation.Range {
+func (t NSText) SelectedRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("selectedRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
-func (t NSText) SetSelectedRange(value foundation.Range) {
+func (t NSText) SetSelectedRange(value foundation.NSRange) {
 	objc.Send[struct{}](t.ID, objc.Sel("setSelectedRange:"), value)
 }
 

@@ -158,12 +158,8 @@ func NewNSFontPanel() NSFontPanel {
 	return rv
 }
 
-// Deprecated: Use [NewNSFontPanel] instead.
-//
-//go:fix inline
-func NewFontPanel() NSFontPanel {
-	return NewNSFontPanel()
-}
+// Deprecated: use NewNSFontPanel instead.
+var NewFontPanel = NewNSFontPanel
 
 // Creates a titled window that contains the specified content view
 // controller.
@@ -195,12 +191,8 @@ func NewNSFontPanelWindowWithContentViewController(contentViewController INSView
 	return NSFontPanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontPanelWindowWithContentViewController] instead.
-//
-//go:fix inline
-func NewFontPanelWindowWithContentViewController(contentViewController INSViewController) NSFontPanel {
-	return NewNSFontPanelWindowWithContentViewController(contentViewController)
-}
+// Deprecated: use NewNSFontPanelWindowWithContentViewController instead.
+var NewFontPanelWindowWithContentViewController = NewNSFontPanelWindowWithContentViewController
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -213,12 +205,8 @@ func NewNSFontPanelWithCoder(coder foundation.INSCoder) NSFontPanel {
 	return NSFontPanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontPanelWithCoder] instead.
-//
-//go:fix inline
-func NewFontPanelWithCoder(coder foundation.INSCoder) NSFontPanel {
-	return NewNSFontPanelWithCoder(coder)
-}
+// Deprecated: use NewNSFontPanelWithCoder instead.
+var NewFontPanelWithCoder = NewNSFontPanelWithCoder
 
 // Initializes the window with the specified values.
 //
@@ -268,12 +256,8 @@ func NewNSFontPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundati
 	return NSFontPanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontPanelWithContentRectStyleMaskBackingDefer] instead.
-//
-//go:fix inline
-func NewFontPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSFontPanel {
-	return NewNSFontPanelWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
-}
+// Deprecated: use NewNSFontPanelWithContentRectStyleMaskBackingDefer instead.
+var NewFontPanelWithContentRectStyleMaskBackingDefer = NewNSFontPanelWithContentRectStyleMaskBackingDefer
 
 // Initializes an allocated window with the specified values.
 //
@@ -326,12 +310,8 @@ func NewNSFontPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefo
 	return NSFontPanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontPanelWithContentRectStyleMaskBackingDeferScreen] instead.
-//
-//go:fix inline
-func NewFontPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSFontPanel {
-	return NewNSFontPanelWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
-}
+// Deprecated: use NewNSFontPanelWithContentRectStyleMaskBackingDeferScreen instead.
+var NewFontPanelWithContentRectStyleMaskBackingDeferScreen = NewNSFontPanelWithContentRectStyleMaskBackingDeferScreen
 
 // Triggers a reload to the default state, so that the delegate is called.
 //

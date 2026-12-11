@@ -136,12 +136,8 @@ func NewNSTextTableBlock() NSTextTableBlock {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextTableBlock] instead.
-//
-//go:fix inline
-func NewTextTableBlock() NSTextTableBlock {
-	return NewNSTextTableBlock()
-}
+// Deprecated: use NewNSTextTableBlock instead.
+var NewTextTableBlock = NewNSTextTableBlock
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/init(coder:)
 func NewNSTextTableBlockWithCoder(coder foundation.INSCoder) NSTextTableBlock {
@@ -150,12 +146,8 @@ func NewNSTextTableBlockWithCoder(coder foundation.INSCoder) NSTextTableBlock {
 	return NSTextTableBlockFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextTableBlockWithCoder] instead.
-//
-//go:fix inline
-func NewTextTableBlockWithCoder(coder foundation.INSCoder) NSTextTableBlock {
-	return NewNSTextTableBlockWithCoder(coder)
-}
+// Deprecated: use NewNSTextTableBlockWithCoder instead.
+var NewTextTableBlockWithCoder = NewNSTextTableBlockWithCoder
 
 // Returns an initialized text table block.
 //
@@ -180,12 +172,8 @@ func NewNSTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan(tabl
 	return NSTextTableBlockFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan] instead.
-//
-//go:fix inline
-func NewTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan(table INSTextTable, row int, rowSpan int, col int, colSpan int) NSTextTableBlock {
-	return NewNSTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan(table, row, rowSpan, col, colSpan)
-}
+// Deprecated: use NewNSTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan instead.
+var NewTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan = NewNSTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan
 
 // Returns an initialized text table block.
 //

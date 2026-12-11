@@ -191,12 +191,8 @@ func NewNSMenuItemCell() NSMenuItemCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSMenuItemCell] instead.
-//
-//go:fix inline
-func NewMenuItemCell() NSMenuItemCell {
-	return NewNSMenuItemCell()
-}
+// Deprecated: use NewNSMenuItemCell instead.
+var NewMenuItemCell = NewNSMenuItemCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(imageCell:)
 func NewNSMenuItemCellImageCell(image INSImage) NSMenuItemCell {
@@ -205,12 +201,8 @@ func NewNSMenuItemCellImageCell(image INSImage) NSMenuItemCell {
 	return NSMenuItemCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSMenuItemCellImageCell] instead.
-//
-//go:fix inline
-func NewMenuItemCellImageCell(image INSImage) NSMenuItemCell {
-	return NewNSMenuItemCellImageCell(image)
-}
+// Deprecated: use NewNSMenuItemCellImageCell instead.
+var NewMenuItemCellImageCell = NewNSMenuItemCellImageCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/init(textCell:)
 func NewNSMenuItemCellTextCell(string_ string) NSMenuItemCell {
@@ -219,12 +211,8 @@ func NewNSMenuItemCellTextCell(string_ string) NSMenuItemCell {
 	return NSMenuItemCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSMenuItemCellTextCell] instead.
-//
-//go:fix inline
-func NewMenuItemCellTextCell(string_ string) NSMenuItemCell {
-	return NewNSMenuItemCellTextCell(string_)
-}
+// Deprecated: use NewNSMenuItemCellTextCell instead.
+var NewMenuItemCellTextCell = NewNSMenuItemCellTextCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/init(coder:)
 func NewNSMenuItemCellWithCoder(coder foundation.INSCoder) NSMenuItemCell {
@@ -233,12 +221,8 @@ func NewNSMenuItemCellWithCoder(coder foundation.INSCoder) NSMenuItemCell {
 	return NSMenuItemCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSMenuItemCellWithCoder] instead.
-//
-//go:fix inline
-func NewMenuItemCellWithCoder(coder foundation.INSCoder) NSMenuItemCell {
-	return NewNSMenuItemCellWithCoder(coder)
-}
+// Deprecated: use NewNSMenuItemCellWithCoder instead.
+var NewMenuItemCellWithCoder = NewNSMenuItemCellWithCoder
 
 // Calculates the minimum required width and height of the receiver’s menu
 // item.

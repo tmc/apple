@@ -84,12 +84,8 @@ func NewVNDetectHorizonRequest() VNDetectHorizonRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNDetectHorizonRequest] instead.
-//
-//go:fix inline
-func NewDetectHorizonRequest() VNDetectHorizonRequest {
-	return NewVNDetectHorizonRequest()
-}
+// Deprecated: use NewVNDetectHorizonRequest instead.
+var NewDetectHorizonRequest = NewVNDetectHorizonRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -103,15 +99,12 @@ func NewDetectHorizonRequest() VNDetectHorizonRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNDetectHorizonRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHorizonRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNDetectHorizonRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectHorizonRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectHorizonRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewDetectHorizonRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHorizonRequest {
-	return NewVNDetectHorizonRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNDetectHorizonRequestWithCompletionHandler instead.
+var NewDetectHorizonRequestWithCompletionHandler = NewVNDetectHorizonRequestWithCompletionHandler

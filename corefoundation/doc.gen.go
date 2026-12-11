@@ -16,7 +16,7 @@
 //
 //   - [Base Utilities] ([CFComparatorFunction], [CFIndex], [CFOptionFlags], [CFRange], [CFComparisonResult])
 //   - [Byte-Order Utilities] ([CFSwappedFloat32], [CFSwappedFloat64], [CFByteOrder])
-//   - [Core Foundation URL Access Utilities] ([CFURLError])
+//   - [Core Foundation URL Access Utilities]
 //   - [Preferences Utilities]
 //   - [Socket Name Server Utilities]
 //   - [Time Utilities] ([CFAbsoluteTime], [CFGregorianDate], [CFGregorianUnits], [CFTimeInterval], [CFGregorianUnitFlags])

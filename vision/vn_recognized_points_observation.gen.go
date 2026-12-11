@@ -125,12 +125,8 @@ func NewVNRecognizedPointsObservation() VNRecognizedPointsObservation {
 	return rv
 }
 
-// Deprecated: Use [NewVNRecognizedPointsObservation] instead.
-//
-//go:fix inline
-func NewRecognizedPointsObservation() VNRecognizedPointsObservation {
-	return NewVNRecognizedPointsObservation()
-}
+// Deprecated: use NewVNRecognizedPointsObservation instead.
+var NewRecognizedPointsObservation = NewVNRecognizedPointsObservation
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNRecognizedPointsObservationWithCoder(coder foundation.INSCoder) VNRecognizedPointsObservation {
@@ -139,12 +135,8 @@ func NewVNRecognizedPointsObservationWithCoder(coder foundation.INSCoder) VNReco
 	return VNRecognizedPointsObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNRecognizedPointsObservationWithCoder] instead.
-//
-//go:fix inline
-func NewRecognizedPointsObservationWithCoder(coder foundation.INSCoder) VNRecognizedPointsObservation {
-	return NewVNRecognizedPointsObservationWithCoder(coder)
-}
+// Deprecated: use NewVNRecognizedPointsObservationWithCoder instead.
+var NewRecognizedPointsObservationWithCoder = NewVNRecognizedPointsObservationWithCoder
 
 // Retrieves a recognized point for a key.
 //

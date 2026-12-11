@@ -188,8 +188,8 @@ type INSSound interface {
 	Volume() float32
 	SetVolume(value float32)
 	// The sound’s playback progress, in seconds.
-	CurrentTime() foundation.TimeInterval
-	SetCurrentTime(value foundation.TimeInterval)
+	CurrentTime() foundation.NSTimeInterval
+	SetCurrentTime(value foundation.NSTimeInterval)
 	// A Boolean that indicates whether the sound restarts playback when it reaches the end of its content.
 	Loops() bool
 	SetLoops(value bool)
@@ -200,7 +200,7 @@ type INSSound interface {
 	// Topic: Getting Sound Information
 
 	// The duration of the sound, in seconds.
-	Duration() foundation.TimeInterval
+	Duration() foundation.NSTimeInterval
 
 	// Topic: Playing Sounds
 
@@ -250,12 +250,8 @@ func NewNSSound() NSSound {
 	return rv
 }
 
-// Deprecated: Use [NewNSSound] instead.
-//
-//go:fix inline
-func NewSound() NSSound {
-	return NewNSSound()
-}
+// Deprecated: use NewNSSound instead.
+var NewSound = NewNSSound
 
 // Returns the [NSSound] instance associated with a given name.
 //
@@ -297,12 +293,8 @@ func NewNSSoundNamed(name NSSoundName) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: Use [NewNSSoundNamed] instead.
-//
-//go:fix inline
-func NewSoundNamed(name NSSoundName) NSSound {
-	return NewNSSoundNamed(name)
-}
+// Deprecated: use NewNSSoundNamed instead.
+var NewSoundNamed = NewNSSoundNamed
 
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(coder:)
 func NewNSSoundWithCoder(coder foundation.INSCoder) NSSound {
@@ -311,12 +303,8 @@ func NewNSSoundWithCoder(coder foundation.INSCoder) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: Use [NewNSSoundWithCoder] instead.
-//
-//go:fix inline
-func NewSoundWithCoder(coder foundation.INSCoder) NSSound {
-	return NewNSSoundWithCoder(coder)
-}
+// Deprecated: use NewNSSoundWithCoder instead.
+var NewSoundWithCoder = NewNSSoundWithCoder
 
 // Initializes the receiver with the audio data located at a given filepath.
 //
@@ -339,12 +327,8 @@ func NewNSSoundWithContentsOfFileByReference(path string, byRef bool) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: Use [NewNSSoundWithContentsOfFileByReference] instead.
-//
-//go:fix inline
-func NewSoundWithContentsOfFileByReference(path string, byRef bool) NSSound {
-	return NewNSSoundWithContentsOfFileByReference(path, byRef)
-}
+// Deprecated: use NewNSSoundWithContentsOfFileByReference instead.
+var NewSoundWithContentsOfFileByReference = NewNSSoundWithContentsOfFileByReference
 
 // Initializes the receiver with the audio data located at a given URL.
 //
@@ -367,12 +351,8 @@ func NewNSSoundWithContentsOfURLByReference(url foundation.NSURL, byRef bool) NS
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: Use [NewNSSoundWithContentsOfURLByReference] instead.
-//
-//go:fix inline
-func NewSoundWithContentsOfURLByReference(url foundation.NSURL, byRef bool) NSSound {
-	return NewNSSoundWithContentsOfURLByReference(url, byRef)
-}
+// Deprecated: use NewNSSoundWithContentsOfURLByReference instead.
+var NewSoundWithContentsOfURLByReference = NewNSSoundWithContentsOfURLByReference
 
 // Initializes the receiver with a given audio data.
 //
@@ -391,12 +371,8 @@ func NewNSSoundWithData(data foundation.NSData) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: Use [NewNSSoundWithData] instead.
-//
-//go:fix inline
-func NewSoundWithData(data foundation.NSData) NSSound {
-	return NewNSSoundWithData(data)
-}
+// Deprecated: use NewNSSoundWithData instead.
+var NewSoundWithData = NewNSSoundWithData
 
 // Initializes the receiver with data from a pasteboard. The pasteboard should
 // contain a type returned by [NSSound]. [NSSound] expects the data to have a
@@ -418,12 +394,8 @@ func NewNSSoundWithPasteboard(pasteboard INSPasteboard) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: Use [NewNSSoundWithPasteboard] instead.
-//
-//go:fix inline
-func NewSoundWithPasteboard(pasteboard INSPasteboard) NSSound {
-	return NewNSSoundWithPasteboard(pasteboard)
-}
+// Deprecated: use NewNSSoundWithPasteboard instead.
+var NewSoundWithPasteboard = NewNSSoundWithPasteboard
 
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(pasteboardPropertyList:ofType:)
 func NewNSSoundWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSSound {
@@ -432,12 +404,8 @@ func NewNSSoundWithPasteboardPropertyListOfType(propertyList objectivec.IObject,
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: Use [NewNSSoundWithPasteboardPropertyListOfType] instead.
-//
-//go:fix inline
-func NewSoundWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSSound {
-	return NewNSSoundWithPasteboardPropertyListOfType(propertyList, type_)
-}
+// Deprecated: use NewNSSoundWithPasteboardPropertyListOfType instead.
+var NewSoundWithPasteboardPropertyListOfType = NewNSSoundWithPasteboardPropertyListOfType
 
 // Initializes the receiver with the audio data located at a given filepath.
 //
@@ -816,11 +784,11 @@ func (s NSSound) SetVolume(value float32) {
 // This property is not archived, copied, or stored on the pasteboard.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/currentTime
-func (s NSSound) CurrentTime() foundation.TimeInterval {
+func (s NSSound) CurrentTime() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("currentTime"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (s NSSound) SetCurrentTime(value foundation.TimeInterval) {
+func (s NSSound) SetCurrentTime(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](s.ID, objc.Sel("setCurrentTime:"), value)
 }
 
@@ -857,9 +825,9 @@ func (s NSSound) SetPlaybackDeviceIdentifier(value NSSoundPlaybackDeviceIdentifi
 // The duration of the sound, in seconds.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/duration
-func (s NSSound) Duration() foundation.TimeInterval {
+func (s NSSound) Duration() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("duration"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // A Boolean that indicates whether the sound is playing its audio data.

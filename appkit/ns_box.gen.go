@@ -270,12 +270,8 @@ func NewNSBox() NSBox {
 	return rv
 }
 
-// Deprecated: Use [NewNSBox] instead.
-//
-//go:fix inline
-func NewBox() NSBox {
-	return NewNSBox()
-}
+// Deprecated: use NewNSBox instead.
+var NewBox = NewNSBox
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -292,12 +288,8 @@ func NewNSBoxWithCoder(coder foundation.INSCoder) NSBox {
 	return NSBoxFromID(rv)
 }
 
-// Deprecated: Use [NewNSBoxWithCoder] instead.
-//
-//go:fix inline
-func NewBoxWithCoder(coder foundation.INSCoder) NSBox {
-	return NewNSBoxWithCoder(coder)
-}
+// Deprecated: use NewNSBoxWithCoder instead.
+var NewBoxWithCoder = NewNSBoxWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -321,12 +313,8 @@ func NewNSBoxWithFrame(frameRect corefoundation.CGRect) NSBox {
 	return NSBoxFromID(rv)
 }
 
-// Deprecated: Use [NewNSBoxWithFrame] instead.
-//
-//go:fix inline
-func NewBoxWithFrame(frameRect corefoundation.CGRect) NSBox {
-	return NewNSBoxWithFrame(frameRect)
-}
+// Deprecated: use NewNSBoxWithFrame instead.
+var NewBoxWithFrame = NewNSBoxWithFrame
 
 // Places the receiver so its content view lies on the specified frame.
 //

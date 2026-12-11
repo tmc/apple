@@ -187,12 +187,8 @@ func NewNSDraggingSession() NSDraggingSession {
 	return rv
 }
 
-// Deprecated: Use [NewNSDraggingSession] instead.
-//
-//go:fix inline
-func NewDraggingSession() NSDraggingSession {
-	return NewNSDraggingSession()
-}
+// Deprecated: use NewNSDraggingSession instead.
+var NewDraggingSession = NewNSDraggingSession
 
 // Enumerates through each dragging item.
 //

@@ -223,12 +223,8 @@ func NewNSTextContentManager() NSTextContentManager {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextContentManager] instead.
-//
-//go:fix inline
-func NewTextContentManager() NSTextContentManager {
-	return NewNSTextContentManager()
-}
+// Deprecated: use NewNSTextContentManager instead.
+var NewTextContentManager = NewNSTextContentManager
 
 // Creates a new content manager object from data in an unarchiver.
 //
@@ -243,12 +239,8 @@ func NewNSTextContentManagerWithCoder(coder foundation.INSCoder) NSTextContentMa
 	return NSTextContentManagerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextContentManagerWithCoder] instead.
-//
-//go:fix inline
-func NewTextContentManagerWithCoder(coder foundation.INSCoder) NSTextContentManager {
-	return NewNSTextContentManagerWithCoder(coder)
-}
+// Deprecated: use NewNSTextContentManagerWithCoder instead.
+var NewTextContentManagerWithCoder = NewNSTextContentManagerWithCoder
 
 // Creates a new content manager object from data in an unarchiver.
 //
@@ -326,7 +318,8 @@ func (t NSTextContentManager) RemoveTextLayoutManager(textLayoutManager INSTextL
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContentManager/synchronizeTextLayoutManagers(_:)
 func (t NSTextContentManager) SynchronizeTextLayoutManagers(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](t.ID, objc.Sel("synchronizeTextLayoutManagers:"), _block0)
 }
 
@@ -492,7 +485,8 @@ func (t NSTextContentManager) ReplaceContentsInRangeWithTextElements(range_ INST
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextElementProvider/synchronizeToBackingStore(_:)
 func (t NSTextContentManager) SynchronizeToBackingStore(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](t.ID, objc.Sel("synchronizeToBackingStore:"), _block0)
 }
 func (t NSTextContentManager) EncodeWithCoder(coder foundation.INSCoder) {

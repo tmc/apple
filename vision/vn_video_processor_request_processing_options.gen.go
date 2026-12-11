@@ -101,12 +101,8 @@ func NewVNVideoProcessorRequestProcessingOptions() VNVideoProcessorRequestProces
 	return rv
 }
 
-// Deprecated: Use [NewVNVideoProcessorRequestProcessingOptions] instead.
-//
-//go:fix inline
-func NewVideoProcessorRequestProcessingOptions() VNVideoProcessorRequestProcessingOptions {
-	return NewVNVideoProcessorRequestProcessingOptions()
-}
+// Deprecated: use NewVNVideoProcessorRequestProcessingOptions instead.
+var NewVideoProcessorRequestProcessingOptions = NewVNVideoProcessorRequestProcessingOptions
 
 // The cadence the video processor maintains to process the request.
 //

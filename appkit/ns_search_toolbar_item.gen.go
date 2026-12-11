@@ -140,12 +140,8 @@ func NewNSSearchToolbarItem() NSSearchToolbarItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSSearchToolbarItem] instead.
-//
-//go:fix inline
-func NewSearchToolbarItem() NSSearchToolbarItem {
-	return NewNSSearchToolbarItem()
-}
+// Deprecated: use NewNSSearchToolbarItem instead.
+var NewSearchToolbarItem = NewNSSearchToolbarItem
 
 // Creates a toolbar item with the specified identifier.
 //
@@ -164,12 +160,8 @@ func NewNSSearchToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdenti
 	return NSSearchToolbarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSSearchToolbarItemWithItemIdentifier] instead.
-//
-//go:fix inline
-func NewSearchToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSSearchToolbarItem {
-	return NewNSSearchToolbarItemWithItemIdentifier(itemIdentifier)
-}
+// Deprecated: use NewNSSearchToolbarItemWithItemIdentifier instead.
+var NewSearchToolbarItemWithItemIdentifier = NewNSSearchToolbarItemWithItemIdentifier
 
 // Starts a search interaction and moves the keyboard focus to the search
 // field.

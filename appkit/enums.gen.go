@@ -572,7 +572,8 @@ const (
 	// NSApplicationPresentationDisableMenuBarTransparency: The menu bar transparency appearance is disabled.
 	NSApplicationPresentationDisableMenuBarTransparency NSApplicationPresentationOptions = 512
 	// NSApplicationPresentationDisableProcessSwitching: The process switching user interface (Command + Tab to cycle through apps) is disabled.
-	NSApplicationPresentationDisableProcessSwitching NSApplicationPresentationOptions = 32
+	NSApplicationPresentationDisableProcessSwitching         NSApplicationPresentationOptions = 32
+	NSApplicationPresentationDisableScreenCornerInteractions NSApplicationPresentationOptions = 32768
 	// NSApplicationPresentationDisableSessionTermination: The panel that shows the Restart, Shut Down, and Log Out options that are displayed as a result of pushing the power key is disabled.
 	NSApplicationPresentationDisableSessionTermination NSApplicationPresentationOptions = 128
 	// NSApplicationPresentationFullScreen: The app is in fullscreen mode.
@@ -605,6 +606,8 @@ func (e NSApplicationPresentationOptions) String() string {
 		return "NSApplicationPresentationDisableMenuBarTransparency"
 	case NSApplicationPresentationDisableProcessSwitching:
 		return "NSApplicationPresentationDisableProcessSwitching"
+	case NSApplicationPresentationDisableScreenCornerInteractions:
+		return "NSApplicationPresentationDisableScreenCornerInteractions"
 	case NSApplicationPresentationDisableSessionTermination:
 		return "NSApplicationPresentationDisableSessionTermination"
 	case NSApplicationPresentationFullScreen:
@@ -7897,9 +7900,15 @@ func (e NSTextAlignment) String() string {
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/Dimension
-type NSTextBlockDimension uint
+type NSTextBlockDimension int
 
 const (
+	NSTextBlockDimensionHeight        NSTextBlockDimension = 4
+	NSTextBlockDimensionMaximumHeight NSTextBlockDimension = 6
+	NSTextBlockDimensionMaximumWidth  NSTextBlockDimension = 2
+	NSTextBlockDimensionMinimumHeight NSTextBlockDimension = 5
+	NSTextBlockDimensionMinimumWidth  NSTextBlockDimension = 1
+	NSTextBlockDimensionWidth         NSTextBlockDimension = 0
 	// NSTextBlockHeight: Height of the text block.
 	NSTextBlockHeight NSTextBlockDimension = 4
 	// NSTextBlockMaximumHeight: Maximum height of the text block.
@@ -7916,18 +7925,18 @@ const (
 
 func (e NSTextBlockDimension) String() string {
 	switch e {
-	case NSTextBlockHeight:
-		return "NSTextBlockHeight"
-	case NSTextBlockMaximumHeight:
-		return "NSTextBlockMaximumHeight"
-	case NSTextBlockMaximumWidth:
-		return "NSTextBlockMaximumWidth"
-	case NSTextBlockMinimumHeight:
-		return "NSTextBlockMinimumHeight"
-	case NSTextBlockMinimumWidth:
-		return "NSTextBlockMinimumWidth"
-	case NSTextBlockWidth:
-		return "NSTextBlockWidth"
+	case NSTextBlockDimensionHeight:
+		return "NSTextBlockDimensionHeight"
+	case NSTextBlockDimensionMaximumHeight:
+		return "NSTextBlockDimensionMaximumHeight"
+	case NSTextBlockDimensionMaximumWidth:
+		return "NSTextBlockDimensionMaximumWidth"
+	case NSTextBlockDimensionMinimumHeight:
+		return "NSTextBlockDimensionMinimumHeight"
+	case NSTextBlockDimensionMinimumWidth:
+		return "NSTextBlockDimensionMinimumWidth"
+	case NSTextBlockDimensionWidth:
+		return "NSTextBlockDimensionWidth"
 	default:
 		return fmt.Sprintf("NSTextBlockDimension(%d)", e)
 	}
@@ -7938,7 +7947,10 @@ type NSTextBlockLayer int
 
 const (
 	// NSTextBlockBorder: The border of the text block.
-	NSTextBlockBorder NSTextBlockLayer = 0
+	NSTextBlockBorder       NSTextBlockLayer = 0
+	NSTextBlockLayerBorder  NSTextBlockLayer = 0
+	NSTextBlockLayerMargin  NSTextBlockLayer = 1
+	NSTextBlockLayerPadding NSTextBlockLayer = -1
 	// NSTextBlockMargin: Margin of the text block: space surrounding the border.
 	NSTextBlockMargin NSTextBlockLayer = 1
 	// NSTextBlockPadding: Padding of the text block: space surrounding the content area extending to the border.
@@ -7949,23 +7961,25 @@ func (e NSTextBlockLayer) String() string {
 	switch e {
 	case NSTextBlockBorder:
 		return "NSTextBlockBorder"
-	case NSTextBlockMargin:
-		return "NSTextBlockMargin"
-	case NSTextBlockPadding:
-		return "NSTextBlockPadding"
+	case NSTextBlockLayerMargin:
+		return "NSTextBlockLayerMargin"
+	case NSTextBlockLayerPadding:
+		return "NSTextBlockLayerPadding"
 	default:
 		return fmt.Sprintf("NSTextBlockLayer(%d)", e)
 	}
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/ValueType
-type NSTextBlockValueType uint
+type NSTextBlockValueType int
 
 const (
 	// NSTextBlockAbsoluteValueType: Absolute value in points.
 	NSTextBlockAbsoluteValueType NSTextBlockValueType = 0
 	// NSTextBlockPercentageValueType: Percentage value (out of 100).
 	NSTextBlockPercentageValueType NSTextBlockValueType = 1
+	NSTextBlockValueTypeAbsolute   NSTextBlockValueType = 0
+	NSTextBlockValueTypePercentage NSTextBlockValueType = 1
 )
 
 func (e NSTextBlockValueType) String() string {
@@ -7980,7 +7994,7 @@ func (e NSTextBlockValueType) String() string {
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/VerticalAlignment-swift.enum
-type NSTextBlockVerticalAlignment uint
+type NSTextBlockVerticalAlignment int
 
 const (
 	// NSTextBlockBaselineAlignment: Aligns adjacent blocks at the baseline of the first line of text in the block.
@@ -7990,7 +8004,11 @@ const (
 	// NSTextBlockMiddleAlignment: Aligns adjacent blocks at their middle.
 	NSTextBlockMiddleAlignment NSTextBlockVerticalAlignment = 1
 	// NSTextBlockTopAlignment: Aligns adjacent blocks at their top.
-	NSTextBlockTopAlignment NSTextBlockVerticalAlignment = 0
+	NSTextBlockTopAlignment              NSTextBlockVerticalAlignment = 0
+	NSTextBlockVerticalAlignmentBaseline NSTextBlockVerticalAlignment = 3
+	NSTextBlockVerticalAlignmentBottom   NSTextBlockVerticalAlignment = 2
+	NSTextBlockVerticalAlignmentMiddle   NSTextBlockVerticalAlignment = 1
+	NSTextBlockVerticalAlignmentTop      NSTextBlockVerticalAlignment = 0
 )
 
 func (e NSTextBlockVerticalAlignment) String() string {
@@ -8828,13 +8846,15 @@ func (e NSTextTabType) String() string {
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextTable/LayoutAlgorithm-swift.enum
-type NSTextTableLayoutAlgorithm uint
+type NSTextTableLayoutAlgorithm int
 
 const (
 	// NSTextTableAutomaticLayoutAlgorithm: Specifies automatic layout algorithm
 	NSTextTableAutomaticLayoutAlgorithm NSTextTableLayoutAlgorithm = 0
 	// NSTextTableFixedLayoutAlgorithm: Specifies fixed layout algorithm
-	NSTextTableFixedLayoutAlgorithm NSTextTableLayoutAlgorithm = 1
+	NSTextTableFixedLayoutAlgorithm     NSTextTableLayoutAlgorithm = 1
+	NSTextTableLayoutAlgorithmAutomatic NSTextTableLayoutAlgorithm = 0
+	NSTextTableLayoutAlgorithmFixed     NSTextTableLayoutAlgorithm = 1
 )
 
 func (e NSTextTableLayoutAlgorithm) String() string {
@@ -9855,6 +9875,31 @@ func (e NSViewControllerTransitionOptions) String() string {
 	}
 }
 
+// See: https://developer.apple.com/documentation/AppKit/NSView/ExclusiveGestureBehavior-swift.enum
+type NSViewExclusiveGestureBehavior int
+
+const (
+	// NSViewExclusiveGestureBehaviorExclusive: This view and its subviews have exclusive gestures
+	NSViewExclusiveGestureBehaviorExclusive NSViewExclusiveGestureBehavior = 1
+	// NSViewExclusiveGestureBehaviorInherit: Inherit from superview
+	NSViewExclusiveGestureBehaviorInherit NSViewExclusiveGestureBehavior = 0
+	// NSViewExclusiveGestureBehaviorNotExclusive: This view and its subviews do not have exclusive gestures
+	NSViewExclusiveGestureBehaviorNotExclusive NSViewExclusiveGestureBehavior = 2
+)
+
+func (e NSViewExclusiveGestureBehavior) String() string {
+	switch e {
+	case NSViewExclusiveGestureBehaviorExclusive:
+		return "NSViewExclusiveGestureBehaviorExclusive"
+	case NSViewExclusiveGestureBehaviorInherit:
+		return "NSViewExclusiveGestureBehaviorInherit"
+	case NSViewExclusiveGestureBehaviorNotExclusive:
+		return "NSViewExclusiveGestureBehaviorNotExclusive"
+	default:
+		return fmt.Sprintf("NSViewExclusiveGestureBehavior(%d)", e)
+	}
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSView/LayerContentsPlacement-swift.enum
 type NSViewLayerContentsPlacement int
 
@@ -10837,6 +10882,7 @@ const (
 	NSWritingToolsCoordinatorTextAnimationAnticipate NSWritingToolsCoordinatorTextAnimation = 0
 	// NSWritingToolsCoordinatorTextAnimationAnticipateInactive: The animation effect that Writing Tools performs when the view is waiting for results, but the system isn’t actively evaluating the text.
 	NSWritingToolsCoordinatorTextAnimationAnticipateInactive NSWritingToolsCoordinatorTextAnimation = 8
+	NSWritingToolsCoordinatorTextAnimationIndicateGrammar    NSWritingToolsCoordinatorTextAnimation = 10
 	// NSWritingToolsCoordinatorTextAnimationInsert: The animation that Writing Tools performs when inserting text into your view.
 	NSWritingToolsCoordinatorTextAnimationInsert NSWritingToolsCoordinatorTextAnimation = 2
 	// NSWritingToolsCoordinatorTextAnimationRemove: The animation that Writing Tools performs when removing text from your view.
@@ -10851,6 +10897,8 @@ func (e NSWritingToolsCoordinatorTextAnimation) String() string {
 		return "NSWritingToolsCoordinatorTextAnimationAnticipate"
 	case NSWritingToolsCoordinatorTextAnimationAnticipateInactive:
 		return "NSWritingToolsCoordinatorTextAnimationAnticipateInactive"
+	case NSWritingToolsCoordinatorTextAnimationIndicateGrammar:
+		return "NSWritingToolsCoordinatorTextAnimationIndicateGrammar"
 	case NSWritingToolsCoordinatorTextAnimationInsert:
 		return "NSWritingToolsCoordinatorTextAnimationInsert"
 	case NSWritingToolsCoordinatorTextAnimationRemove:
@@ -10866,18 +10914,27 @@ func (e NSWritingToolsCoordinatorTextAnimation) String() string {
 type NSWritingToolsCoordinatorTextReplacementReason int
 
 const (
+	NSWritingToolsCoordinatorTextReplacementReasonAccepted NSWritingToolsCoordinatorTextReplacementReason = 2
 	// NSWritingToolsCoordinatorTextReplacementReasonInteractive: An option to animate the replacement of text in your view.
 	NSWritingToolsCoordinatorTextReplacementReasonInteractive NSWritingToolsCoordinatorTextReplacementReason = 0
 	// NSWritingToolsCoordinatorTextReplacementReasonNoninteractive: An option to replace the text in your view without animating the change.
 	NSWritingToolsCoordinatorTextReplacementReasonNoninteractive NSWritingToolsCoordinatorTextReplacementReason = 1
+	NSWritingToolsCoordinatorTextReplacementReasonRejected       NSWritingToolsCoordinatorTextReplacementReason = 3
+	NSWritingToolsCoordinatorTextReplacementReasonTemporary      NSWritingToolsCoordinatorTextReplacementReason = 4
 )
 
 func (e NSWritingToolsCoordinatorTextReplacementReason) String() string {
 	switch e {
+	case NSWritingToolsCoordinatorTextReplacementReasonAccepted:
+		return "NSWritingToolsCoordinatorTextReplacementReasonAccepted"
 	case NSWritingToolsCoordinatorTextReplacementReasonInteractive:
 		return "NSWritingToolsCoordinatorTextReplacementReasonInteractive"
 	case NSWritingToolsCoordinatorTextReplacementReasonNoninteractive:
 		return "NSWritingToolsCoordinatorTextReplacementReasonNoninteractive"
+	case NSWritingToolsCoordinatorTextReplacementReasonRejected:
+		return "NSWritingToolsCoordinatorTextReplacementReasonRejected"
+	case NSWritingToolsCoordinatorTextReplacementReasonTemporary:
+		return "NSWritingToolsCoordinatorTextReplacementReasonTemporary"
 	default:
 		return fmt.Sprintf("NSWritingToolsCoordinatorTextReplacementReason(%d)", e)
 	}

@@ -656,12 +656,8 @@ func NewNSScrubber() NSScrubber {
 	return rv
 }
 
-// Deprecated: Use [NewNSScrubber] instead.
-//
-//go:fix inline
-func NewScrubber() NSScrubber {
-	return NewNSScrubber()
-}
+// Deprecated: use NewNSScrubber instead.
+var NewScrubber = NewNSScrubber
 
 // Initializes and returns a newly allocated scrubber object from a storyboard
 // or nib file.
@@ -673,12 +669,8 @@ func NewNSScrubberWithCoder(coder foundation.INSCoder) NSScrubber {
 	return NSScrubberFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrubberWithCoder] instead.
-//
-//go:fix inline
-func NewScrubberWithCoder(coder foundation.INSCoder) NSScrubber {
-	return NewNSScrubberWithCoder(coder)
-}
+// Deprecated: use NewNSScrubberWithCoder instead.
+var NewScrubberWithCoder = NewNSScrubberWithCoder
 
 // Initializes and returns a newly allocated scrubber object with the
 // specified frame rectangle.
@@ -690,12 +682,8 @@ func NewNSScrubberWithFrame(frameRect corefoundation.CGRect) NSScrubber {
 	return NSScrubberFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrubberWithFrame] instead.
-//
-//go:fix inline
-func NewScrubberWithFrame(frameRect corefoundation.CGRect) NSScrubber {
-	return NewNSScrubberWithFrame(frameRect)
-}
+// Deprecated: use NewNSScrubberWithFrame instead.
+var NewScrubberWithFrame = NewNSScrubberWithFrame
 
 // Registers a class for the scrubber to use when it creates new items.
 //

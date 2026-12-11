@@ -45,15 +45,6 @@ func (nc NSCustomTouchBarItemClass) Alloc() NSCustomTouchBarItem {
 // A bar item that contains a responder of your choice, such as a view, a
 // button, or a scrubber.
 //
-// # Providing item content
-//
-//   - [NSCustomTouchBarItem.SetView]: The view displayed in the bar to represent this item.
-//   - [NSCustomTouchBarItem.SetViewController]: A view controller whose view is displayed in the bar to represent this item.
-//
-// # Configuring bar customization
-//
-//   - [NSCustomTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
-//
 // See: https://developer.apple.com/documentation/AppKit/NSCustomTouchBarItem
 type NSCustomTouchBarItem struct {
 	NSTouchBarItem
@@ -72,30 +63,9 @@ func NSCustomTouchBarItemFromID(id objc.ID) NSCustomTouchBarItem {
 
 // An interface definition for the [NSCustomTouchBarItem] class.
 //
-// # Providing item content
-//
-//   - [INSCustomTouchBarItem.SetView]: The view displayed in the bar to represent this item.
-//   - [INSCustomTouchBarItem.SetViewController]: A view controller whose view is displayed in the bar to represent this item.
-//
-// # Configuring bar customization
-//
-//   - [INSCustomTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
-//
 // See: https://developer.apple.com/documentation/AppKit/NSCustomTouchBarItem
 type INSCustomTouchBarItem interface {
 	INSTouchBarItem
-
-	// Topic: Providing item content
-
-	// The view displayed in the bar to represent this item.
-	SetView(value INSView)
-	// A view controller whose view is displayed in the bar to represent this item.
-	SetViewController(value INSViewController)
-
-	// Topic: Configuring bar customization
-
-	// The user-visible string identifying this item during bar customization.
-	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -117,12 +87,8 @@ func NewNSCustomTouchBarItem() NSCustomTouchBarItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSCustomTouchBarItem] instead.
-//
-//go:fix inline
-func NewCustomTouchBarItem() NSCustomTouchBarItem {
-	return NewNSCustomTouchBarItem()
-}
+// Deprecated: use NewNSCustomTouchBarItem instead.
+var NewCustomTouchBarItem = NewNSCustomTouchBarItem
 
 // Initializes and returns a new item from a storyboard or nib file.
 //
@@ -133,12 +99,8 @@ func NewNSCustomTouchBarItemWithCoder(coder foundation.INSCoder) NSCustomTouchBa
 	return NSCustomTouchBarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCustomTouchBarItemWithCoder] instead.
-//
-//go:fix inline
-func NewCustomTouchBarItemWithCoder(coder foundation.INSCoder) NSCustomTouchBarItem {
-	return NewNSCustomTouchBarItemWithCoder(coder)
-}
+// Deprecated: use NewNSCustomTouchBarItemWithCoder instead.
+var NewCustomTouchBarItemWithCoder = NewNSCustomTouchBarItemWithCoder
 
 // Creates a new item with the specified identifier.
 //
@@ -154,30 +116,5 @@ func NewNSCustomTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) 
 	return NSCustomTouchBarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCustomTouchBarItemWithIdentifier] instead.
-//
-//go:fix inline
-func NewCustomTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSCustomTouchBarItem {
-	return NewNSCustomTouchBarItemWithIdentifier(identifier)
-}
-
-// SetView sets the view property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSCustomTouchBarItem/view
-func (c NSCustomTouchBarItem) SetView(value INSView) {
-	objc.Send[struct{}](c.ID, objc.Sel("setView:"), value)
-}
-
-// SetViewController sets the viewController property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSCustomTouchBarItem/viewController
-func (c NSCustomTouchBarItem) SetViewController(value INSViewController) {
-	objc.Send[struct{}](c.ID, objc.Sel("setViewController:"), value)
-}
-
-// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSCustomTouchBarItem/customizationLabel
-func (c NSCustomTouchBarItem) SetCustomizationLabel(value string) {
-	objc.Send[struct{}](c.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
-}
+// Deprecated: use NewNSCustomTouchBarItemWithIdentifier instead.
+var NewCustomTouchBarItemWithIdentifier = NewNSCustomTouchBarItemWithIdentifier

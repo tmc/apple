@@ -358,12 +358,9 @@ type NSTextFieldDelegateConfig struct {
 
 // NewNSTextFieldDelegate creates an Objective-C object implementing the [NSTextFieldDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSTextFieldDelegateObject] satisfies the [NSTextFieldDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -372,70 +369,74 @@ type NSTextFieldDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstextfielddelegate
 func NewNSTextFieldDelegate(config NSTextFieldDelegateConfig) NSTextFieldDelegateObject {
-	instance, err := delegateClassNSTextFieldDelegate.New(&config, []bool{
-		config.TextViewCandidatesForSelectedRange != nil,
-		config.TextViewShouldSelectCandidateAtIndex != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSTextFieldDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSTextFieldDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.TextViewCandidatesForSelectedRange != nil {
+		fn := config.TextViewCandidatesForSelectedRange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textField:textView:candidatesForSelectedRange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textFieldID objc.ID, textViewID objc.ID, selectedRange foundation.NSRange) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextFieldDelegate", "textField:textView:candidatesForSelectedRange:")
+					}
+				}()
+				textField := NSTextFieldFromID(textFieldID)
+				textView := NSTextViewFromID(textViewID)
+				_delegateResult := fn(textField, textView, selectedRange).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.TextViewShouldSelectCandidateAtIndex != nil {
+		fn := config.TextViewShouldSelectCandidateAtIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textField:textView:shouldSelectCandidateAtIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textFieldID objc.ID, textViewID objc.ID, index uint) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextFieldDelegate", "textField:textView:shouldSelectCandidateAtIndex:")
+					}
+				}()
+				textField := NSTextFieldFromID(textFieldID)
+				textView := NSTextViewFromID(textViewID)
+				_delegateResult := fn(textField, textView, index)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSTextFieldDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSTextFieldDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSTextFieldDelegateObjectFromID(instance)
 }
-
-// delegateClassNSTextFieldDelegate holds the Objective-C classes behind
-// [NewNSTextFieldDelegate]. Its methods are shared by every object and find the
-// object's [NSTextFieldDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSTextFieldDelegate = objc.NewDelegateClass("NSTextFieldDelegate",
-	objc.DelegateMethod{
-		Selector: "textField:textView:candidatesForSelectedRange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textFieldID objc.ID, textViewID objc.ID, selectedRange foundation.NSRange) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextFieldDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextViewCandidatesForSelectedRange == nil {
-				return
-			}
-			fn := _delegateConfig.TextViewCandidatesForSelectedRange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextFieldDelegate", "textField:textView:candidatesForSelectedRange:")
-				}
-			}()
-			textField := NSTextFieldFromID(textFieldID)
-			textView := NSTextViewFromID(textViewID)
-			_delegateResult = fn(textField, textView, selectedRange).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textField:textView:shouldSelectCandidateAtIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textFieldID objc.ID, textViewID objc.ID, index uint) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextFieldDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextViewShouldSelectCandidateAtIndex == nil {
-				return
-			}
-			fn := _delegateConfig.TextViewShouldSelectCandidateAtIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextFieldDelegate", "textField:textView:shouldSelectCandidateAtIndex:")
-				}
-			}()
-			textField := NSTextFieldFromID(textFieldID)
-			textView := NSTextViewFromID(textViewID)
-			_delegateResult = fn(textField, textView, index)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

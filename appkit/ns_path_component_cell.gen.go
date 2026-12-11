@@ -107,12 +107,8 @@ func NewNSPathComponentCell() NSPathComponentCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSPathComponentCell] instead.
-//
-//go:fix inline
-func NewPathComponentCell() NSPathComponentCell {
-	return NewNSPathComponentCell()
-}
+// Deprecated: use NewNSPathComponentCell instead.
+var NewPathComponentCell = NewNSPathComponentCell
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -136,12 +132,8 @@ func NewNSPathComponentCellImageCell(image INSImage) NSPathComponentCell {
 	return NSPathComponentCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPathComponentCellImageCell] instead.
-//
-//go:fix inline
-func NewPathComponentCellImageCell(image INSImage) NSPathComponentCell {
-	return NewNSPathComponentCellImageCell(image)
-}
+// Deprecated: use NewNSPathComponentCellImageCell instead.
+var NewPathComponentCellImageCell = NewNSPathComponentCellImageCell
 
 // Initializes a text field cell that displays the specified string.
 //
@@ -158,12 +150,8 @@ func NewNSPathComponentCellTextCell(string_ string) NSPathComponentCell {
 	return NSPathComponentCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPathComponentCellTextCell] instead.
-//
-//go:fix inline
-func NewPathComponentCellTextCell(string_ string) NSPathComponentCell {
-	return NewNSPathComponentCellTextCell(string_)
-}
+// Deprecated: use NewNSPathComponentCellTextCell instead.
+var NewPathComponentCellTextCell = NewNSPathComponentCellTextCell
 
 // Initializes a text field cell from data in the provided unarchiver.
 //
@@ -180,20 +168,16 @@ func NewNSPathComponentCellWithCoder(coder foundation.INSCoder) NSPathComponentC
 	return NSPathComponentCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPathComponentCellWithCoder] instead.
-//
-//go:fix inline
-func NewPathComponentCellWithCoder(coder foundation.INSCoder) NSPathComponentCell {
-	return NewNSPathComponentCellWithCoder(coder)
-}
+// Deprecated: use NewNSPathComponentCellWithCoder instead.
+var NewPathComponentCellWithCoder = NewNSPathComponentCellWithCoder
 
 // The portion of the path from the root through the component represented by
 // the receiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathComponentCell/url
 func (p NSPathComponentCell) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](p.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }
 func (p NSPathComponentCell) SetURL(value foundation.NSURL) {
 	objc.Send[struct{}](p.ID, objc.Sel("setURL:"), value)

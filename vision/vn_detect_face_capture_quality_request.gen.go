@@ -102,12 +102,8 @@ func NewVNDetectFaceCaptureQualityRequest() VNDetectFaceCaptureQualityRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNDetectFaceCaptureQualityRequest] instead.
-//
-//go:fix inline
-func NewDetectFaceCaptureQualityRequest() VNDetectFaceCaptureQualityRequest {
-	return NewVNDetectFaceCaptureQualityRequest()
-}
+// Deprecated: use NewVNDetectFaceCaptureQualityRequest instead.
+var NewDetectFaceCaptureQualityRequest = NewVNDetectFaceCaptureQualityRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -121,18 +117,15 @@ func NewDetectFaceCaptureQualityRequest() VNDetectFaceCaptureQualityRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNDetectFaceCaptureQualityRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectFaceCaptureQualityRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNDetectFaceCaptureQualityRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectFaceCaptureQualityRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectFaceCaptureQualityRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewDetectFaceCaptureQualityRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectFaceCaptureQualityRequest {
-	return NewVNDetectFaceCaptureQualityRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNDetectFaceCaptureQualityRequestWithCompletionHandler instead.
+var NewDetectFaceCaptureQualityRequestWithCompletionHandler = NewVNDetectFaceCaptureQualityRequestWithCompletionHandler
 
 // An array of [VNFaceObservation] objects to process as part of the request.
 //

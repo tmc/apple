@@ -111,12 +111,8 @@ func NewVNVideoProcessorTimeIntervalCadence() VNVideoProcessorTimeIntervalCadenc
 	return rv
 }
 
-// Deprecated: Use [NewVNVideoProcessorTimeIntervalCadence] instead.
-//
-//go:fix inline
-func NewVideoProcessorTimeIntervalCadence() VNVideoProcessorTimeIntervalCadence {
-	return NewVNVideoProcessorTimeIntervalCadence()
-}
+// Deprecated: use NewVNVideoProcessorTimeIntervalCadence instead.
+var NewVideoProcessorTimeIntervalCadence = NewVNVideoProcessorTimeIntervalCadence
 
 // Creates a new time-based cadence with a time interval.
 //
@@ -129,12 +125,8 @@ func NewVNVideoProcessorTimeIntervalCadenceWithTimeInterval(timeInterval corefou
 	return VNVideoProcessorTimeIntervalCadenceFromID(rv)
 }
 
-// Deprecated: Use [NewVNVideoProcessorTimeIntervalCadenceWithTimeInterval] instead.
-//
-//go:fix inline
-func NewVideoProcessorTimeIntervalCadenceWithTimeInterval(timeInterval corefoundation.CFTimeInterval) VNVideoProcessorTimeIntervalCadence {
-	return NewVNVideoProcessorTimeIntervalCadenceWithTimeInterval(timeInterval)
-}
+// Deprecated: use NewVNVideoProcessorTimeIntervalCadenceWithTimeInterval instead.
+var NewVideoProcessorTimeIntervalCadenceWithTimeInterval = NewVNVideoProcessorTimeIntervalCadenceWithTimeInterval
 
 // Creates a new time-based cadence with a time interval.
 //

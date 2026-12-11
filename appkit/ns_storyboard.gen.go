@@ -131,12 +131,8 @@ func NewNSStoryboard() NSStoryboard {
 	return rv
 }
 
-// Deprecated: Use [NewNSStoryboard] instead.
-//
-//go:fix inline
-func NewStoryboard() NSStoryboard {
-	return NewNSStoryboard()
-}
+// Deprecated: use NewNSStoryboard instead.
+var NewStoryboard = NewNSStoryboard
 
 // Creates a storyboard based on the named storyboard file in the specified
 // bundle.
@@ -158,12 +154,8 @@ func NewNSStoryboardWithNameBundle(name NSStoryboardName, storyboardBundleOrNil 
 	return NSStoryboardFromID(rv)
 }
 
-// Deprecated: Use [NewNSStoryboardWithNameBundle] instead.
-//
-//go:fix inline
-func NewStoryboardWithNameBundle(name NSStoryboardName, storyboardBundleOrNil foundation.NSBundle) NSStoryboard {
-	return NewNSStoryboardWithNameBundle(name, storyboardBundleOrNil)
-}
+// Deprecated: use NewNSStoryboardWithNameBundle instead.
+var NewStoryboardWithNameBundle = NewNSStoryboardWithNameBundle
 
 // Creates the initial view controller or window controller from a storyboard.
 //

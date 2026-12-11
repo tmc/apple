@@ -57,8 +57,7 @@ func (nc NSCandidateListTouchBarItemClass) Alloc() NSCandidateListTouchBarItem {
 //
 //   - [NSCandidateListTouchBarItem.SetCandidatesForSelectedRangeInString]: Sets an array of candidate objects to be displayed in the candidate list bar item.
 //   - [NSCandidateListTouchBarItem.Candidates]: The array of candidate objects previously set by [setCandidates(_:forSelectedRange:in:)](<https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem/setCandidates(_:forSelectedRange:in:)>).
-//   - [NSCandidateListTouchBarItem.AttributedStringForCandidate]: A block that converts a candidate object into an attributed string for display in the candidate list item.
-//   - [NSCandidateListTouchBarItem.SetAttributedStringForCandidate]
+//   - [NSCandidateListTouchBarItem.SetAttributedStringForCandidate]: A block that converts a candidate object into an attributed string for display in the candidate list item.
 //   - [NSCandidateListTouchBarItem.AllowsTextInputContextCandidates]: A Boolean value that specifies whether a candidate list item displays candidates from text input providers.
 //   - [NSCandidateListTouchBarItem.SetAllowsTextInputContextCandidates]
 //
@@ -73,10 +72,6 @@ func (nc NSCandidateListTouchBarItemClass) Alloc() NSCandidateListTouchBarItem {
 //
 //   - [NSCandidateListTouchBarItem.IsCandidateListVisible]: A Boolean value that represents the visibility of this item’s candidate list.
 //   - [NSCandidateListTouchBarItem.UpdateWithInsertionPointVisibility]: Updates the candidate list visibility configuration based on the client’s insertion point state.
-//
-// # Configuring bar customization
-//
-//   - [NSCandidateListTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem
 type NSCandidateListTouchBarItem struct {
@@ -107,8 +102,7 @@ func NSCandidateListTouchBarItemFromID(id objc.ID) NSCandidateListTouchBarItem {
 //
 //   - [INSCandidateListTouchBarItem.SetCandidatesForSelectedRangeInString]: Sets an array of candidate objects to be displayed in the candidate list bar item.
 //   - [INSCandidateListTouchBarItem.Candidates]: The array of candidate objects previously set by [setCandidates(_:forSelectedRange:in:)](<https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem/setCandidates(_:forSelectedRange:in:)>).
-//   - [INSCandidateListTouchBarItem.AttributedStringForCandidate]: A block that converts a candidate object into an attributed string for display in the candidate list item.
-//   - [INSCandidateListTouchBarItem.SetAttributedStringForCandidate]
+//   - [INSCandidateListTouchBarItem.SetAttributedStringForCandidate]: A block that converts a candidate object into an attributed string for display in the candidate list item.
 //   - [INSCandidateListTouchBarItem.AllowsTextInputContextCandidates]: A Boolean value that specifies whether a candidate list item displays candidates from text input providers.
 //   - [INSCandidateListTouchBarItem.SetAllowsTextInputContextCandidates]
 //
@@ -123,10 +117,6 @@ func NSCandidateListTouchBarItemFromID(id objc.ID) NSCandidateListTouchBarItem {
 //
 //   - [INSCandidateListTouchBarItem.IsCandidateListVisible]: A Boolean value that represents the visibility of this item’s candidate list.
 //   - [INSCandidateListTouchBarItem.UpdateWithInsertionPointVisibility]: Updates the candidate list visibility configuration based on the client’s insertion point state.
-//
-// # Configuring bar customization
-//
-//   - [INSCandidateListTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem
 type INSCandidateListTouchBarItem interface {
@@ -148,7 +138,6 @@ type INSCandidateListTouchBarItem interface {
 	// The array of candidate objects previously set by [setCandidates(_:forSelectedRange:in:)](<https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem/setCandidates(_:forSelectedRange:in:)>).
 	Candidates() []objectivec.IObject
 	// A block that converts a candidate object into an attributed string for display in the candidate list item.
-	AttributedStringForCandidate() NSAttributedStringIObjectHandler
 	SetAttributedStringForCandidate(value NSAttributedStringIObjectHandler)
 	// A Boolean value that specifies whether a candidate list item displays candidates from text input providers.
 	AllowsTextInputContextCandidates() bool
@@ -169,11 +158,6 @@ type INSCandidateListTouchBarItem interface {
 	IsCandidateListVisible() bool
 	// Updates the candidate list visibility configuration based on the client’s insertion point state.
 	UpdateWithInsertionPointVisibility(isVisible bool)
-
-	// Topic: Configuring bar customization
-
-	// The user-visible string identifying this item during bar customization.
-	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -195,12 +179,8 @@ func NewNSCandidateListTouchBarItem() NSCandidateListTouchBarItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSCandidateListTouchBarItem] instead.
-//
-//go:fix inline
-func NewCandidateListTouchBarItem() NSCandidateListTouchBarItem {
-	return NewNSCandidateListTouchBarItem()
-}
+// Deprecated: use NewNSCandidateListTouchBarItem instead.
+var NewCandidateListTouchBarItem = NewNSCandidateListTouchBarItem
 
 // Initializes and returns a new item from a storyboard or nib file.
 //
@@ -211,12 +191,8 @@ func NewNSCandidateListTouchBarItemWithCoder(coder foundation.INSCoder) NSCandid
 	return NSCandidateListTouchBarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCandidateListTouchBarItemWithCoder] instead.
-//
-//go:fix inline
-func NewCandidateListTouchBarItemWithCoder(coder foundation.INSCoder) NSCandidateListTouchBarItem {
-	return NewNSCandidateListTouchBarItemWithCoder(coder)
-}
+// Deprecated: use NewNSCandidateListTouchBarItemWithCoder instead.
+var NewCandidateListTouchBarItemWithCoder = NewNSCandidateListTouchBarItemWithCoder
 
 // Creates a new item with the specified identifier.
 //
@@ -232,12 +208,8 @@ func NewNSCandidateListTouchBarItemWithIdentifier(identifier NSTouchBarItemIdent
 	return NSCandidateListTouchBarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCandidateListTouchBarItemWithIdentifier] instead.
-//
-//go:fix inline
-func NewCandidateListTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSCandidateListTouchBarItem {
-	return NewNSCandidateListTouchBarItemWithIdentifier(identifier)
-}
+// Deprecated: use NewNSCandidateListTouchBarItemWithIdentifier instead.
+var NewCandidateListTouchBarItemWithIdentifier = NewNSCandidateListTouchBarItemWithIdentifier
 
 // Sets an array of candidate objects to be displayed in the candidate list
 // bar item.
@@ -337,11 +309,6 @@ func (c NSCandidateListTouchBarItem) Candidates() []objectivec.IObject {
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
 // [font]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/font
 // [foregroundColor]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/foregroundColor
-func (c NSCandidateListTouchBarItem) AttributedStringForCandidate() NSAttributedStringIObjectHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("attributedStringForCandidate"))
-	_ = rv
-	return nil
-}
 func (c NSCandidateListTouchBarItem) SetAttributedStringForCandidate(value NSAttributedStringIObjectHandler) {
 	block, cleanup := NewNSAttributedStringIObjectBlock(value)
 	defer cleanup()
@@ -419,11 +386,4 @@ func (c NSCandidateListTouchBarItem) SetCollapsed(value bool) {
 func (c NSCandidateListTouchBarItem) IsCandidateListVisible() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isCandidateListVisible"))
 	return rv
-}
-
-// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem/customizationLabel
-func (c NSCandidateListTouchBarItem) SetCustomizationLabel(value string) {
-	objc.Send[struct{}](c.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
 }

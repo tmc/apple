@@ -49,15 +49,13 @@ func (vc VNClassifyImageRequestClass) Alloc() VNClassifyImageRequest {
 //
 // This type of request produces a collection of [VNClassificationObservation]
 // objects that describe an image. Access the classifications through
-// [knownClassifications(forRevision:)].
+// [VNClassifyImageRequestClass.KnownClassificationsForRevisionError].
 //
 // # Accessing Results
 //
 //   - [VNClassifyImageRequest.SupportedIdentifiersAndReturnError]: Returns the classification identifiers that the request supports in its current configuration.
 //
 // See: https://developer.apple.com/documentation/Vision/VNClassifyImageRequest
-//
-// [knownClassifications(forRevision:)]: https://developer.apple.com/documentation/Vision/VNClassifyImageRequest/knownClassifications(forRevision:)
 type VNClassifyImageRequest struct {
 	VNImageBasedRequest
 }
@@ -107,12 +105,8 @@ func NewVNClassifyImageRequest() VNClassifyImageRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNClassifyImageRequest] instead.
-//
-//go:fix inline
-func NewClassifyImageRequest() VNClassifyImageRequest {
-	return NewVNClassifyImageRequest()
-}
+// Deprecated: use NewVNClassifyImageRequest instead.
+var NewClassifyImageRequest = NewVNClassifyImageRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -126,18 +120,15 @@ func NewClassifyImageRequest() VNClassifyImageRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNClassifyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNClassifyImageRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNClassifyImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNClassifyImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNClassifyImageRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewClassifyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNClassifyImageRequest {
-	return NewVNClassifyImageRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNClassifyImageRequestWithCompletionHandler instead.
+var NewClassifyImageRequestWithCompletionHandler = NewVNClassifyImageRequestWithCompletionHandler
 
 // Returns the classification identifiers that the request supports in its
 // current configuration.

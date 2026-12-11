@@ -236,12 +236,8 @@ func NewNSScroller() NSScroller {
 	return rv
 }
 
-// Deprecated: Use [NewNSScroller] instead.
-//
-//go:fix inline
-func NewScroller() NSScroller {
-	return NewNSScroller()
-}
+// Deprecated: use NewNSScroller instead.
+var NewScroller = NewNSScroller
 
 // Initializes a control with data in an unarchiver.
 //
@@ -252,12 +248,8 @@ func NewNSScrollerWithCoder(coder foundation.INSCoder) NSScroller {
 	return NSScrollerFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrollerWithCoder] instead.
-//
-//go:fix inline
-func NewScrollerWithCoder(coder foundation.INSCoder) NSScroller {
-	return NewNSScrollerWithCoder(coder)
-}
+// Deprecated: use NewNSScrollerWithCoder instead.
+var NewScrollerWithCoder = NewNSScrollerWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -285,12 +277,8 @@ func NewNSScrollerWithFrame(frameRect corefoundation.CGRect) NSScroller {
 	return NSScrollerFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrollerWithFrame] instead.
-//
-//go:fix inline
-func NewScrollerWithFrame(frameRect corefoundation.CGRect) NSScroller {
-	return NewNSScrollerWithFrame(frameRect)
-}
+// Deprecated: use NewNSScrollerWithFrame instead.
+var NewScrollerWithFrame = NewNSScrollerWithFrame
 
 // Returns the rectangle occupied by `aPart`, which for this method is
 // interpreted literally rather than as an indicator of scrolling direction.
@@ -407,16 +395,14 @@ func (s NSScroller) TrackKnob(event INSEvent) {
 //
 // # Discussion
 //
-// You should use this method in preference to [scrollerWidthForControlSize:],
-// which assumes a scroller style of [NSScrollerStyleLegacy], and
-// [scrollerWidth] which in addition assumes a control size of
-// [NSRegularControlSize].
+// You should use this method in preference to
+// [NSScrollerClass.ScrollerWidthForControlSize], which assumes a scroller
+// style of [NSScrollerStyleLegacy], and [NSScrollerClass.ScrollerWidth] which
+// in addition assumes a control size of [NSRegularControlSize].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScroller/scrollerWidth(for:scrollerStyle:)
 //
 // [NSRegularControlSize]: https://developer.apple.com/documentation/AppKit/NSRegularControlSize
-// [scrollerWidthForControlSize:]: https://developer.apple.com/documentation/AppKit/NSScroller/scrollerWidthForControlSize:
-// [scrollerWidth]: https://developer.apple.com/documentation/AppKit/NSScroller/scrollerWidth
 func (_NSScrollerClass NSScrollerClass) ScrollerWidthForControlSizeScrollerStyle(controlSize NSControlSize, scrollerStyle NSScrollerStyle) float64 {
 	rv := objc.Send[float64](objc.ID(_NSScrollerClass.class), objc.Sel("scrollerWidthForControlSize:scrollerStyle:"), controlSize, scrollerStyle)
 	return rv

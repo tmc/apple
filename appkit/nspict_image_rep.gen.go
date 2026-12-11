@@ -120,12 +120,8 @@ func NewNSPICTImageRep() NSPICTImageRep {
 	return rv
 }
 
-// Deprecated: Use [NewNSPICTImageRep] instead.
-//
-//go:fix inline
-func NewPICTImageRep() NSPICTImageRep {
-	return NewNSPICTImageRep()
-}
+// Deprecated: use NewNSPICTImageRep instead.
+var NewPICTImageRep = NewNSPICTImageRep
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -137,12 +133,8 @@ func NewNSPICTImageRepWithCoder(coder foundation.INSCoder) NSPICTImageRep {
 	return NSPICTImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSPICTImageRepWithCoder] instead.
-//
-//go:fix inline
-func NewPICTImageRepWithCoder(coder foundation.INSCoder) NSPICTImageRep {
-	return NewNSPICTImageRepWithCoder(coder)
-}
+// Deprecated: use NewNSPICTImageRepWithCoder instead.
+var NewPICTImageRepWithCoder = NewNSPICTImageRepWithCoder
 
 // Returns a representation of an image from the specified data in the PICT
 // file format.
@@ -169,12 +161,8 @@ func NewNSPICTImageRepWithData(pictData foundation.NSData) NSPICTImageRep {
 	return NSPICTImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSPICTImageRepWithData] instead.
-//
-//go:fix inline
-func NewPICTImageRepWithData(pictData foundation.NSData) NSPICTImageRep {
-	return NewNSPICTImageRepWithData(pictData)
-}
+// Deprecated: use NewNSPICTImageRepWithData instead.
+var NewPICTImageRepWithData = NewNSPICTImageRepWithData
 
 // Returns a representation of an image from the specified data in the PICT
 // file format.
@@ -242,6 +230,6 @@ func (p NSPICTImageRep) BoundingBox() corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPICTImageRep/pictRepresentation
 func (p NSPICTImageRep) PICTRepresentation() foundation.NSData {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("PICTRepresentation"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("PICTRepresentation"))
+	return foundation.NSData(rv)
 }

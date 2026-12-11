@@ -289,12 +289,8 @@ func NewNSComboBoxCell() NSComboBoxCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSComboBoxCell] instead.
-//
-//go:fix inline
-func NewComboBoxCell() NSComboBoxCell {
-	return NewNSComboBoxCell()
-}
+// Deprecated: use NewNSComboBoxCell instead.
+var NewComboBoxCell = NewNSComboBoxCell
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -318,12 +314,8 @@ func NewNSComboBoxCellImageCell(image INSImage) NSComboBoxCell {
 	return NSComboBoxCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSComboBoxCellImageCell] instead.
-//
-//go:fix inline
-func NewComboBoxCellImageCell(image INSImage) NSComboBoxCell {
-	return NewNSComboBoxCellImageCell(image)
-}
+// Deprecated: use NewNSComboBoxCellImageCell instead.
+var NewComboBoxCellImageCell = NewNSComboBoxCellImageCell
 
 // Initializes a text field cell that displays the specified string.
 //
@@ -340,12 +332,8 @@ func NewNSComboBoxCellTextCell(string_ string) NSComboBoxCell {
 	return NSComboBoxCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSComboBoxCellTextCell] instead.
-//
-//go:fix inline
-func NewComboBoxCellTextCell(string_ string) NSComboBoxCell {
-	return NewNSComboBoxCellTextCell(string_)
-}
+// Deprecated: use NewNSComboBoxCellTextCell instead.
+var NewComboBoxCellTextCell = NewNSComboBoxCellTextCell
 
 // Initializes a text field cell from data in the provided unarchiver.
 //
@@ -362,12 +350,8 @@ func NewNSComboBoxCellWithCoder(coder foundation.INSCoder) NSComboBoxCell {
 	return NSComboBoxCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSComboBoxCellWithCoder] instead.
-//
-//go:fix inline
-func NewComboBoxCellWithCoder(coder foundation.INSCoder) NSComboBoxCell {
-	return NewNSComboBoxCellWithCoder(coder)
-}
+// Deprecated: use NewNSComboBoxCellWithCoder instead.
+var NewComboBoxCellWithCoder = NewNSComboBoxCellWithCoder
 
 // Adds multiple objects to the internal item list.
 //

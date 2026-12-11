@@ -402,12 +402,8 @@ func NewNSTouchBarItem() NSTouchBarItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSTouchBarItem] instead.
-//
-//go:fix inline
-func NewTouchBarItem() NSTouchBarItem {
-	return NewNSTouchBarItem()
-}
+// Deprecated: use NewNSTouchBarItem instead.
+var NewTouchBarItem = NewNSTouchBarItem
 
 // Initializes and returns a new item from a storyboard or nib file.
 //
@@ -418,12 +414,8 @@ func NewNSTouchBarItemWithCoder(coder foundation.INSCoder) NSTouchBarItem {
 	return NSTouchBarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSTouchBarItemWithCoder] instead.
-//
-//go:fix inline
-func NewTouchBarItemWithCoder(coder foundation.INSCoder) NSTouchBarItem {
-	return NewNSTouchBarItemWithCoder(coder)
-}
+// Deprecated: use NewNSTouchBarItemWithCoder instead.
+var NewTouchBarItemWithCoder = NewNSTouchBarItemWithCoder
 
 // Creates a new item with the specified identifier.
 //
@@ -439,12 +431,8 @@ func NewNSTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSTouc
 	return NSTouchBarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSTouchBarItemWithIdentifier] instead.
-//
-//go:fix inline
-func NewTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSTouchBarItem {
-	return NewNSTouchBarItemWithIdentifier(identifier)
-}
+// Deprecated: use NewNSTouchBarItemWithIdentifier instead.
+var NewTouchBarItemWithIdentifier = NewNSTouchBarItemWithIdentifier
 
 // Creates a new item with the specified identifier.
 //

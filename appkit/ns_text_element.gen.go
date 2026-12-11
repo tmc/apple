@@ -153,12 +153,8 @@ func NewNSTextElement() NSTextElement {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextElement] instead.
-//
-//go:fix inline
-func NewTextElement() NSTextElement {
-	return NewNSTextElement()
-}
+// Deprecated: use NewNSTextElement instead.
+var NewTextElement = NewNSTextElement
 
 // Creates a new text element with the content manager you provide.
 //
@@ -171,12 +167,8 @@ func NewNSTextElementWithTextContentManager(textContentManager INSTextContentMan
 	return NSTextElementFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextElementWithTextContentManager] instead.
-//
-//go:fix inline
-func NewTextElementWithTextContentManager(textContentManager INSTextContentManager) NSTextElement {
-	return NewNSTextElementWithTextContentManager(textContentManager)
-}
+// Deprecated: use NewNSTextElementWithTextContentManager instead.
+var NewTextElementWithTextContentManager = NewNSTextElementWithTextContentManager
 
 // Creates a new text element with the content manager you provide.
 //

@@ -121,12 +121,8 @@ func NewNSTextParagraph() NSTextParagraph {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextParagraph] instead.
-//
-//go:fix inline
-func NewTextParagraph() NSTextParagraph {
-	return NewNSTextParagraph()
-}
+// Deprecated: use NewNSTextParagraph instead.
+var NewTextParagraph = NewNSTextParagraph
 
 // Creates a new paragraph with the attributed string you provide.
 //
@@ -141,12 +137,8 @@ func NewNSTextParagraphWithAttributedString(attributedString foundation.NSAttrib
 	return NSTextParagraphFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextParagraphWithAttributedString] instead.
-//
-//go:fix inline
-func NewTextParagraphWithAttributedString(attributedString foundation.NSAttributedString) NSTextParagraph {
-	return NewNSTextParagraphWithAttributedString(attributedString)
-}
+// Deprecated: use NewNSTextParagraphWithAttributedString instead.
+var NewTextParagraphWithAttributedString = NewNSTextParagraphWithAttributedString
 
 // Creates a new text element with the content manager you provide.
 //
@@ -159,12 +151,8 @@ func NewNSTextParagraphWithTextContentManager(textContentManager INSTextContentM
 	return NSTextParagraphFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextParagraphWithTextContentManager] instead.
-//
-//go:fix inline
-func NewTextParagraphWithTextContentManager(textContentManager INSTextContentManager) NSTextParagraph {
-	return NewNSTextParagraphWithTextContentManager(textContentManager)
-}
+// Deprecated: use NewNSTextParagraphWithTextContentManager instead.
+var NewTextParagraphWithTextContentManager = NewNSTextParagraphWithTextContentManager
 
 // Creates a new paragraph with the attributed string you provide.
 //
@@ -182,8 +170,8 @@ func (t NSTextParagraph) InitWithAttributedString(attributedString foundation.NS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextParagraph/attributedString
 func (t NSTextParagraph) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedString"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedString"))
+	return foundation.NSAttributedString(rv)
 }
 
 // Returns the range of the paragraph in the containing text’s attributed

@@ -198,12 +198,8 @@ func NewNSTrackingArea() NSTrackingArea {
 	return rv
 }
 
-// Deprecated: Use [NewNSTrackingArea] instead.
-//
-//go:fix inline
-func NewTrackingArea() NSTrackingArea {
-	return NewNSTrackingArea()
-}
+// Deprecated: use NewNSTrackingArea instead.
+var NewTrackingArea = NewNSTrackingArea
 
 // See: https://developer.apple.com/documentation/AppKit/NSTrackingArea/init(coder:)
 func NewNSTrackingAreaWithCoder(coder foundation.INSCoder) NSTrackingArea {
@@ -212,12 +208,8 @@ func NewNSTrackingAreaWithCoder(coder foundation.INSCoder) NSTrackingArea {
 	return NSTrackingAreaFromID(rv)
 }
 
-// Deprecated: Use [NewNSTrackingAreaWithCoder] instead.
-//
-//go:fix inline
-func NewTrackingAreaWithCoder(coder foundation.INSCoder) NSTrackingArea {
-	return NewNSTrackingAreaWithCoder(coder)
-}
+// Deprecated: use NewNSTrackingAreaWithCoder instead.
+var NewTrackingAreaWithCoder = NewNSTrackingAreaWithCoder
 
 // Initializes and returns an object defining a region of a view to receive
 // mouse-tracking events, mouse-moved events, cursor-update events, or
@@ -277,12 +269,8 @@ func NewNSTrackingAreaWithRectOptionsOwnerUserInfo(rect corefoundation.CGRect, o
 	return NSTrackingAreaFromID(rv)
 }
 
-// Deprecated: Use [NewNSTrackingAreaWithRectOptionsOwnerUserInfo] instead.
-//
-//go:fix inline
-func NewTrackingAreaWithRectOptionsOwnerUserInfo(rect corefoundation.CGRect, options NSTrackingAreaOptions, owner objectivec.IObject, userInfo foundation.INSDictionary) NSTrackingArea {
-	return NewNSTrackingAreaWithRectOptionsOwnerUserInfo(rect, options, owner, userInfo)
-}
+// Deprecated: use NewNSTrackingAreaWithRectOptionsOwnerUserInfo instead.
+var NewTrackingAreaWithRectOptionsOwnerUserInfo = NewNSTrackingAreaWithRectOptionsOwnerUserInfo
 
 // Initializes and returns an object defining a region of a view to receive
 // mouse-tracking events, mouse-moved events, cursor-update events, or

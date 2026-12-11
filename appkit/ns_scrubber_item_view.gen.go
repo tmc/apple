@@ -86,12 +86,8 @@ func NewNSScrubberItemView() NSScrubberItemView {
 	return rv
 }
 
-// Deprecated: Use [NewNSScrubberItemView] instead.
-//
-//go:fix inline
-func NewScrubberItemView() NSScrubberItemView {
-	return NewNSScrubberItemView()
-}
+// Deprecated: use NewNSScrubberItemView instead.
+var NewScrubberItemView = NewNSScrubberItemView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -108,12 +104,8 @@ func NewNSScrubberItemViewWithCoder(coder foundation.INSCoder) NSScrubberItemVie
 	return NSScrubberItemViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrubberItemViewWithCoder] instead.
-//
-//go:fix inline
-func NewScrubberItemViewWithCoder(coder foundation.INSCoder) NSScrubberItemView {
-	return NewNSScrubberItemViewWithCoder(coder)
-}
+// Deprecated: use NewNSScrubberItemViewWithCoder instead.
+var NewScrubberItemViewWithCoder = NewNSScrubberItemViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -137,9 +129,5 @@ func NewNSScrubberItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberI
 	return NSScrubberItemViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrubberItemViewWithFrame] instead.
-//
-//go:fix inline
-func NewScrubberItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberItemView {
-	return NewNSScrubberItemViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSScrubberItemViewWithFrame instead.
+var NewScrubberItemViewWithFrame = NewNSScrubberItemViewWithFrame

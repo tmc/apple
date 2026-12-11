@@ -156,6 +156,8 @@ type NSAnimationDelegateConfig struct {
 	DidStop func(animation NSAnimation)
 	// ShouldStart — Sent to the delegate just after an animation is started.
 	ShouldStart func(animation NSAnimation) bool
+	// ValueForProgress — Requests a custom curve value for the current progress value.
+	ValueForProgress func(animation NSAnimation, progress NSAnimationProgress) float32
 
 	// Managing Progress Marks
 	// DidReachProgressMark — Sent to the delegate when an animation reaches a specific progress mark.
@@ -164,12 +166,9 @@ type NSAnimationDelegateConfig struct {
 
 // NewNSAnimationDelegate creates an Objective-C object implementing the [NSAnimationDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSAnimationDelegateObject] satisfies the [NSAnimationDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -178,117 +177,141 @@ type NSAnimationDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsanimationdelegate
 func NewNSAnimationDelegate(config NSAnimationDelegateConfig) NSAnimationDelegateObject {
-	instance, err := delegateClassNSAnimationDelegate.New(&config, []bool{
-		config.DidEnd != nil,
-		config.DidStop != nil,
-		config.ShouldStart != nil,
-		config.DidReachProgressMark != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSAnimationDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSAnimationDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.DidEnd != nil {
+		fn := config.DidEnd
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("animationDidEnd:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, animationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSAnimationDelegate", "animationDidEnd:")
+					}
+				}()
+				animation := NSAnimationFromID(animationID)
+				fn(animation)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.DidStop != nil {
+		fn := config.DidStop
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("animationDidStop:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, animationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSAnimationDelegate", "animationDidStop:")
+					}
+				}()
+				animation := NSAnimationFromID(animationID)
+				fn(animation)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ShouldStart != nil {
+		fn := config.ShouldStart
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("animationShouldStart:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, animationID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSAnimationDelegate", "animationShouldStart:")
+					}
+				}()
+				animation := NSAnimationFromID(animationID)
+				_delegateResult := fn(animation)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ValueForProgress != nil {
+		fn := config.ValueForProgress
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("animation:valueForProgress:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, animationID objc.ID, progress NSAnimationProgress) float32 {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSAnimationDelegate", "animation:valueForProgress:")
+					}
+				}()
+				animation := NSAnimationFromID(animationID)
+				_delegateResult := fn(animation, progress)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DidReachProgressMark != nil {
+		fn := config.DidReachProgressMark
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("animation:didReachProgressMark:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, animationID objc.ID, progress NSAnimationProgress) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSAnimationDelegate", "animation:didReachProgressMark:")
+					}
+				}()
+				animation := NSAnimationFromID(animationID)
+				fn(animation, progress)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSAnimationDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSAnimationDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSAnimationDelegateObjectFromID(instance)
 }
-
-// delegateClassNSAnimationDelegate holds the Objective-C classes behind
-// [NewNSAnimationDelegate]. Its methods are shared by every object and find the
-// object's [NSAnimationDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSAnimationDelegate = objc.NewDelegateClass("NSAnimationDelegate",
-	objc.DelegateMethod{
-		Selector: "animationDidEnd:",
-		Fn: func(self objc.ID, _cmd objc.SEL, animationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSAnimationDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidEnd == nil {
-				return
-			}
-			fn := _delegateConfig.DidEnd
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSAnimationDelegate", "animationDidEnd:")
-				}
-			}()
-			animation := NSAnimationFromID(animationID)
-			fn(animation)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "animationDidStop:",
-		Fn: func(self objc.ID, _cmd objc.SEL, animationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSAnimationDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidStop == nil {
-				return
-			}
-			fn := _delegateConfig.DidStop
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSAnimationDelegate", "animationDidStop:")
-				}
-			}()
-			animation := NSAnimationFromID(animationID)
-			fn(animation)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "animationShouldStart:",
-		Fn: func(self objc.ID, _cmd objc.SEL, animationID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSAnimationDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldStart == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldStart
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSAnimationDelegate", "animationShouldStart:")
-				}
-			}()
-			animation := NSAnimationFromID(animationID)
-			_delegateResult = fn(animation)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "animation:didReachProgressMark:",
-		Fn: func(self objc.ID, _cmd objc.SEL, animationID objc.ID, progress NSAnimationProgress) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSAnimationDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidReachProgressMark == nil {
-				return
-			}
-			fn := _delegateConfig.DidReachProgressMark
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSAnimationDelegate", "animation:didReachProgressMark:")
-				}
-			}()
-			animation := NSAnimationFromID(animationID)
-			fn(animation, progress)
-			_delegateDone = true
-		},
-	},
-)

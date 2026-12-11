@@ -370,16 +370,14 @@ func (o NSTableViewDelegateObject) TableViewHeightOfRow(tableView INSTableView, 
 // # Discussion
 //
 // By default, [NSTableView] iterates every row in the table, accesses a cell
-// via [preparedCell(atColumn:row:)], and requests the [NSCell.CellSize] to
-// find the appropriate largest width to use.
+// via [NSTableView.PreparedCellAtColumnRow], and requests the
+// [NSCell.CellSize] to find the appropriate largest width to use.
 //
 // For accurate results and performance, it’s recommended that this method
 // is implemented when using large tables. By default, large tables use a
 // Monte Carlo simulation instead of iterating every row.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDelegate/tableView(_:sizeToFitWidthOfColumn:)
-//
-// [preparedCell(atColumn:row:)]: https://developer.apple.com/documentation/AppKit/NSTableView/preparedCell(atColumn:row:)
 func (o NSTableViewDelegateObject) TableViewSizeToFitWidthOfColumn(tableView INSTableView, column int) float64 {
 	rv := objc.Send[float64](o.ID, objc.Sel("tableView:sizeToFitWidthOfColumn:"), tableView, column)
 	return rv
@@ -458,8 +456,8 @@ func (o NSTableViewDelegateObject) TableViewShouldSelectRow(tableView INSTableVi
 //
 // [NSIndexSet]: https://developer.apple.com/documentation/Foundation/NSIndexSet
 func (o NSTableViewDelegateObject) TableViewSelectionIndexesForProposedSelection(tableView INSTableView, proposedSelectionIndexes foundation.NSIndexSet) foundation.NSIndexSet {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("tableView:selectionIndexesForProposedSelection:"), tableView, proposedSelectionIndexes)
-	return foundation.NSIndexSetFromID(rv)
+	rv := objc.Send[foundation.NSIndexSet](o.ID, objc.Sel("tableView:selectionIndexesForProposedSelection:"), tableView, proposedSelectionIndexes)
+	return rv
 }
 
 // Asks the delegate whether the specified table column can be selected.
@@ -1079,6 +1077,12 @@ type NSTableViewDelegateConfig struct {
 	// IsGroupRow — Returns whether the specified row is a group row.
 	IsGroupRow func(tableView NSTableView, row int) bool
 
+	// Setting row and column size
+	// HeightOfRow — Asks the delegate for the height of the specified row.
+	HeightOfRow func(tableView NSTableView, row int) float64
+	// SizeToFitWidthOfColumn — Asks the delegate to provide custom sizing behavior when a column’s resize divider is double clicked.
+	SizeToFitWidthOfColumn func(tableView NSTableView, column int) float64
+
 	// Selecting rows
 	// ShouldSelectRow — Asks the delegate if the table view should allow selection of the specified row.
 	ShouldSelectRow func(tableView NSTableView, row int) bool
@@ -1128,12 +1132,9 @@ type NSTableViewDelegateConfig struct {
 
 // NewNSTableViewDelegate creates an Objective-C object implementing the [NSTableViewDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSTableViewDelegateObject] satisfies the [NSTableViewDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -1142,593 +1143,605 @@ type NSTableViewDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstableviewdelegate
 func NewNSTableViewDelegate(config NSTableViewDelegateConfig) NSTableViewDelegateObject {
-	instance, err := delegateClassNSTableViewDelegate.New(&config, []bool{
-		config.ViewForTableColumnRow != nil,
-		config.RowViewForRow != nil,
-		config.DidAddRowViewForRow != nil,
-		config.DidRemoveRowViewForRow != nil,
-		config.IsGroupRow != nil,
-		config.DataCellForTableColumnRow != nil,
-		config.ShouldShowCellExpansionForTableColumnRow != nil,
-		config.ShouldEditTableColumnRow != nil,
-		config.SelectionShouldChangeInTableView != nil,
-		config.ShouldSelectRow != nil,
-		config.SelectionIndexesForProposedSelection != nil,
-		config.ShouldSelectTableColumn != nil,
-		config.SelectionIsChanging != nil,
-		config.SelectionDidChange != nil,
-		config.ShouldReorderColumnToColumn != nil,
-		config.DidDragTableColumn != nil,
-		config.ColumnDidMove != nil,
-		config.ColumnDidResize != nil,
-		config.DidClickTableColumn != nil,
-		config.MouseDownInHeaderOfTableColumn != nil,
-		config.ShouldTrackCellForTableColumnRow != nil,
-		config.UserCanChangeVisibilityOfTableColumn != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSTableViewDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSTableViewDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ViewForTableColumnRow != nil {
+		fn := config.ViewForTableColumnRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:viewForTableColumn:row:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID, row int) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:viewForTableColumn:row:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				_delegateResult := fn(tableView, tableColumn, row).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.RowViewForRow != nil {
+		fn := config.RowViewForRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:rowViewForRow:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, row int) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:rowViewForRow:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				_delegateResult := fn(tableView, row).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DidAddRowViewForRow != nil {
+		fn := config.DidAddRowViewForRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:didAddRowView:forRow:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, rowViewID objc.ID, row int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:didAddRowView:forRow:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				rowView := NSTableRowViewFromID(rowViewID)
+				fn(tableView, rowView, row)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidRemoveRowViewForRow != nil {
+		fn := config.DidRemoveRowViewForRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:didRemoveRowView:forRow:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, rowViewID objc.ID, row int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:didRemoveRowView:forRow:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				rowView := NSTableRowViewFromID(rowViewID)
+				fn(tableView, rowView, row)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.IsGroupRow != nil {
+		fn := config.IsGroupRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:isGroupRow:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, row int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:isGroupRow:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				_delegateResult := fn(tableView, row)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DataCellForTableColumnRow != nil {
+		fn := config.DataCellForTableColumnRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:dataCellForTableColumn:row:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID, row int) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:dataCellForTableColumn:row:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				_delegateResult := fn(tableView, tableColumn, row).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldShowCellExpansionForTableColumnRow != nil {
+		fn := config.ShouldShowCellExpansionForTableColumnRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:shouldShowCellExpansionForTableColumn:row:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID, row int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldShowCellExpansionForTableColumn:row:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				_delegateResult := fn(tableView, tableColumn, row)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldEditTableColumnRow != nil {
+		fn := config.ShouldEditTableColumnRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:shouldEditTableColumn:row:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID, row int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldEditTableColumn:row:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				_delegateResult := fn(tableView, tableColumn, row)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.HeightOfRow != nil {
+		fn := config.HeightOfRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:heightOfRow:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, row int) float64 {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:heightOfRow:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				_delegateResult := fn(tableView, row)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SizeToFitWidthOfColumn != nil {
+		fn := config.SizeToFitWidthOfColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:sizeToFitWidthOfColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, column int) float64 {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:sizeToFitWidthOfColumn:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				_delegateResult := fn(tableView, column)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SelectionShouldChangeInTableView != nil {
+		fn := config.SelectionShouldChangeInTableView
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("selectionShouldChangeInTableView:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "selectionShouldChangeInTableView:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				_delegateResult := fn(tableView)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldSelectRow != nil {
+		fn := config.ShouldSelectRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:shouldSelectRow:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, row int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldSelectRow:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				_delegateResult := fn(tableView, row)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SelectionIndexesForProposedSelection != nil {
+		fn := config.SelectionIndexesForProposedSelection
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:selectionIndexesForProposedSelection:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, proposedSelectionIndexesID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:selectionIndexesForProposedSelection:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				proposedSelectionIndexes := foundation.NSIndexSetFromID(proposedSelectionIndexesID)
+				_delegateResult := fn(tableView, proposedSelectionIndexes).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldSelectTableColumn != nil {
+		fn := config.ShouldSelectTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:shouldSelectTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldSelectTableColumn:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				_delegateResult := fn(tableView, tableColumn)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SelectionIsChanging != nil {
+		fn := config.SelectionIsChanging
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableViewSelectionIsChanging:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableViewSelectionIsChanging:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.SelectionDidChange != nil {
+		fn := config.SelectionDidChange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableViewSelectionDidChange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableViewSelectionDidChange:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ShouldReorderColumnToColumn != nil {
+		fn := config.ShouldReorderColumnToColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:shouldReorderColumn:toColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, columnIndex int, newColumnIndex int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldReorderColumn:toColumn:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				_delegateResult := fn(tableView, columnIndex, newColumnIndex)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DidDragTableColumn != nil {
+		fn := config.DidDragTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:didDragTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:didDragTableColumn:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				fn(tableView, tableColumn)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ColumnDidMove != nil {
+		fn := config.ColumnDidMove
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableViewColumnDidMove:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableViewColumnDidMove:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ColumnDidResize != nil {
+		fn := config.ColumnDidResize
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableViewColumnDidResize:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableViewColumnDidResize:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidClickTableColumn != nil {
+		fn := config.DidClickTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:didClickTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:didClickTableColumn:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				fn(tableView, tableColumn)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.MouseDownInHeaderOfTableColumn != nil {
+		fn := config.MouseDownInHeaderOfTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:mouseDownInHeaderOfTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:mouseDownInHeaderOfTableColumn:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				fn(tableView, tableColumn)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ShouldTrackCellForTableColumnRow != nil {
+		fn := config.ShouldTrackCellForTableColumnRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:shouldTrackCell:forTableColumn:row:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, cellID objc.ID, tableColumnID objc.ID, row int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldTrackCell:forTableColumn:row:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				cell := NSCellFromID(cellID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				_delegateResult := fn(tableView, cell, tableColumn, row)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.UserCanChangeVisibilityOfTableColumn != nil {
+		fn := config.UserCanChangeVisibilityOfTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tableView:userCanChangeVisibilityOfTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, columnID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:userCanChangeVisibilityOfTableColumn:")
+					}
+				}()
+				tableView := NSTableViewFromID(tableViewID)
+				column := NSTableColumnFromID(columnID)
+				_delegateResult := fn(tableView, column)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSTableViewDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSTableViewDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSTableViewDelegateObjectFromID(instance)
 }
-
-// delegateClassNSTableViewDelegate holds the Objective-C classes behind
-// [NewNSTableViewDelegate]. Its methods are shared by every object and find the
-// object's [NSTableViewDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSTableViewDelegate = objc.NewDelegateClass("NSTableViewDelegate",
-	objc.DelegateMethod{
-		Selector: "tableView:viewForTableColumn:row:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID, row int) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ViewForTableColumnRow == nil {
-				return
-			}
-			fn := _delegateConfig.ViewForTableColumnRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:viewForTableColumn:row:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			_delegateResult = fn(tableView, tableColumn, row).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:rowViewForRow:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, row int) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.RowViewForRow == nil {
-				return
-			}
-			fn := _delegateConfig.RowViewForRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:rowViewForRow:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			_delegateResult = fn(tableView, row).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:didAddRowView:forRow:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, rowViewID objc.ID, row int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidAddRowViewForRow == nil {
-				return
-			}
-			fn := _delegateConfig.DidAddRowViewForRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:didAddRowView:forRow:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			rowView := NSTableRowViewFromID(rowViewID)
-			fn(tableView, rowView, row)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:didRemoveRowView:forRow:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, rowViewID objc.ID, row int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidRemoveRowViewForRow == nil {
-				return
-			}
-			fn := _delegateConfig.DidRemoveRowViewForRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:didRemoveRowView:forRow:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			rowView := NSTableRowViewFromID(rowViewID)
-			fn(tableView, rowView, row)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:isGroupRow:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, row int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.IsGroupRow == nil {
-				return
-			}
-			fn := _delegateConfig.IsGroupRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:isGroupRow:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			_delegateResult = fn(tableView, row)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:dataCellForTableColumn:row:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID, row int) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DataCellForTableColumnRow == nil {
-				return
-			}
-			fn := _delegateConfig.DataCellForTableColumnRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:dataCellForTableColumn:row:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			_delegateResult = fn(tableView, tableColumn, row).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:shouldShowCellExpansionForTableColumn:row:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID, row int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldShowCellExpansionForTableColumnRow == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldShowCellExpansionForTableColumnRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldShowCellExpansionForTableColumn:row:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			_delegateResult = fn(tableView, tableColumn, row)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:shouldEditTableColumn:row:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID, row int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldEditTableColumnRow == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldEditTableColumnRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldEditTableColumn:row:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			_delegateResult = fn(tableView, tableColumn, row)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "selectionShouldChangeInTableView:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionShouldChangeInTableView == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionShouldChangeInTableView
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "selectionShouldChangeInTableView:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			_delegateResult = fn(tableView)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:shouldSelectRow:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, row int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldSelectRow == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldSelectRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldSelectRow:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			_delegateResult = fn(tableView, row)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:selectionIndexesForProposedSelection:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, proposedSelectionIndexesID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionIndexesForProposedSelection == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionIndexesForProposedSelection
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:selectionIndexesForProposedSelection:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			proposedSelectionIndexes := foundation.NSIndexSetFromID(proposedSelectionIndexesID)
-			_delegateResult = fn(tableView, proposedSelectionIndexes).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:shouldSelectTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldSelectTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldSelectTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldSelectTableColumn:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			_delegateResult = fn(tableView, tableColumn)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableViewSelectionIsChanging:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionIsChanging == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionIsChanging
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableViewSelectionIsChanging:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableViewSelectionDidChange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionDidChange == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionDidChange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableViewSelectionDidChange:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:shouldReorderColumn:toColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, columnIndex int, newColumnIndex int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldReorderColumnToColumn == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldReorderColumnToColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldReorderColumn:toColumn:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			_delegateResult = fn(tableView, columnIndex, newColumnIndex)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:didDragTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidDragTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.DidDragTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:didDragTableColumn:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			fn(tableView, tableColumn)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableViewColumnDidMove:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ColumnDidMove == nil {
-				return
-			}
-			fn := _delegateConfig.ColumnDidMove
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableViewColumnDidMove:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableViewColumnDidResize:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ColumnDidResize == nil {
-				return
-			}
-			fn := _delegateConfig.ColumnDidResize
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableViewColumnDidResize:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:didClickTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidClickTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.DidClickTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:didClickTableColumn:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			fn(tableView, tableColumn)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:mouseDownInHeaderOfTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, tableColumnID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.MouseDownInHeaderOfTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.MouseDownInHeaderOfTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:mouseDownInHeaderOfTableColumn:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			fn(tableView, tableColumn)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:shouldTrackCell:forTableColumn:row:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, cellID objc.ID, tableColumnID objc.ID, row int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldTrackCellForTableColumnRow == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldTrackCellForTableColumnRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:shouldTrackCell:forTableColumn:row:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			cell := NSCellFromID(cellID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			_delegateResult = fn(tableView, cell, tableColumn, row)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tableView:userCanChangeVisibilityOfTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tableViewID objc.ID, columnID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTableViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.UserCanChangeVisibilityOfTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.UserCanChangeVisibilityOfTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTableViewDelegate", "tableView:userCanChangeVisibilityOfTableColumn:")
-				}
-			}()
-			tableView := NSTableViewFromID(tableViewID)
-			column := NSTableColumnFromID(columnID)
-			_delegateResult = fn(tableView, column)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

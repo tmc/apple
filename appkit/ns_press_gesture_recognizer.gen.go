@@ -112,8 +112,8 @@ type INSPressGestureRecognizer interface {
 	ButtonMask() uint
 	SetButtonMask(value uint)
 	// The minimum time (in seconds) that the user must hold the mouse button in the view for a valid gesture.
-	MinimumPressDuration() foundation.TimeInterval
-	SetMinimumPressDuration(value foundation.TimeInterval)
+	MinimumPressDuration() foundation.NSTimeInterval
+	SetMinimumPressDuration(value foundation.NSTimeInterval)
 	// The number of necessary touches on a Touch Bar for the gesture recognizer to match.
 	NumberOfTouchesRequired() int
 	SetNumberOfTouchesRequired(value int)
@@ -138,12 +138,8 @@ func NewNSPressGestureRecognizer() NSPressGestureRecognizer {
 	return rv
 }
 
-// Deprecated: Use [NewNSPressGestureRecognizer] instead.
-//
-//go:fix inline
-func NewPressGestureRecognizer() NSPressGestureRecognizer {
-	return NewNSPressGestureRecognizer()
-}
+// Deprecated: use NewNSPressGestureRecognizer instead.
+var NewPressGestureRecognizer = NewNSPressGestureRecognizer
 
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
 func NewNSPressGestureRecognizerWithCoder(coder foundation.INSCoder) NSPressGestureRecognizer {
@@ -152,12 +148,8 @@ func NewNSPressGestureRecognizerWithCoder(coder foundation.INSCoder) NSPressGest
 	return NSPressGestureRecognizerFromID(rv)
 }
 
-// Deprecated: Use [NewNSPressGestureRecognizerWithCoder] instead.
-//
-//go:fix inline
-func NewPressGestureRecognizerWithCoder(coder foundation.INSCoder) NSPressGestureRecognizer {
-	return NewNSPressGestureRecognizerWithCoder(coder)
-}
+// Deprecated: use NewNSPressGestureRecognizerWithCoder instead.
+var NewPressGestureRecognizerWithCoder = NewNSPressGestureRecognizerWithCoder
 
 // Initializes the gesture recognizer with the specified target and action
 // information.
@@ -191,12 +183,8 @@ func NewNSPressGestureRecognizerWithTargetAction(target objectivec.IObject, acti
 	return NSPressGestureRecognizerFromID(rv)
 }
 
-// Deprecated: Use [NewNSPressGestureRecognizerWithTargetAction] instead.
-//
-//go:fix inline
-func NewPressGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSPressGestureRecognizer {
-	return NewNSPressGestureRecognizerWithTargetAction(target, action)
-}
+// Deprecated: use NewNSPressGestureRecognizerWithTargetAction instead.
+var NewPressGestureRecognizerWithTargetAction = NewNSPressGestureRecognizerWithTargetAction
 
 // The maximum movement of the mouse in the view before the gesture fails.
 //
@@ -249,11 +237,11 @@ func (p NSPressGestureRecognizer) SetButtonMask(value uint) {
 // interval.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPressGestureRecognizer/minimumPressDuration
-func (p NSPressGestureRecognizer) MinimumPressDuration() foundation.TimeInterval {
+func (p NSPressGestureRecognizer) MinimumPressDuration() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("minimumPressDuration"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (p NSPressGestureRecognizer) SetMinimumPressDuration(value foundation.TimeInterval) {
+func (p NSPressGestureRecognizer) SetMinimumPressDuration(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setMinimumPressDuration:"), value)
 }
 

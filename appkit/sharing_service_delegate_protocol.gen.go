@@ -204,12 +204,9 @@ type NSSharingServiceDelegateConfig struct {
 
 // NewNSSharingServiceDelegate creates an Objective-C object implementing the [NSSharingServiceDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSSharingServiceDelegateObject] satisfies the [NSSharingServiceDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -218,148 +215,146 @@ type NSSharingServiceDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nssharingservicedelegate
 func NewNSSharingServiceDelegate(config NSSharingServiceDelegateConfig) NSSharingServiceDelegateObject {
-	instance, err := delegateClassNSSharingServiceDelegate.New(&config, []bool{
-		config.WillShareItems != nil,
-		config.DidShareItems != nil,
-		config.DidFailToShareItemsError != nil,
-		config.SourceWindowForShareItemsSharingContentScope != nil,
-		config.AnchoringViewForSharingServiceShowRelativeToRectPreferredEdge != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSSharingServiceDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSSharingServiceDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.WillShareItems != nil {
+		fn := config.WillShareItems
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("sharingService:willShareItems:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSSharingServiceDelegate", "sharingService:willShareItems:")
+					}
+				}()
+				sharingService := NSSharingServiceFromID(sharingServiceID)
+				items := foundation.NSArrayFromID(itemsID)
+				fn(sharingService, items)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.DidShareItems != nil {
+		fn := config.DidShareItems
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("sharingService:didShareItems:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSSharingServiceDelegate", "sharingService:didShareItems:")
+					}
+				}()
+				sharingService := NSSharingServiceFromID(sharingServiceID)
+				items := foundation.NSArrayFromID(itemsID)
+				fn(sharingService, items)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidFailToShareItemsError != nil {
+		fn := config.DidFailToShareItemsError
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("sharingService:didFailToShareItems:error:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID, error_ID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSSharingServiceDelegate", "sharingService:didFailToShareItems:error:")
+					}
+				}()
+				sharingService := NSSharingServiceFromID(sharingServiceID)
+				items := foundation.NSArrayFromID(itemsID)
+				error_ := foundation.NSErrorFromID(error_ID)
+				fn(sharingService, items, error_)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.SourceWindowForShareItemsSharingContentScope != nil {
+		fn := config.SourceWindowForShareItemsSharingContentScope
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("sharingService:sourceWindowForShareItems:sharingContentScope:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID, sharingContentScope *NSSharingContentScope) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSSharingServiceDelegate", "sharingService:sourceWindowForShareItems:sharingContentScope:")
+					}
+				}()
+				sharingService := NSSharingServiceFromID(sharingServiceID)
+				items := foundation.NSArrayFromID(itemsID)
+				_delegateResult := fn(sharingService, items, sharingContentScope).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.AnchoringViewForSharingServiceShowRelativeToRectPreferredEdge != nil {
+		fn := config.AnchoringViewForSharingServiceShowRelativeToRectPreferredEdge
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("anchoringViewForSharingService:showRelativeToRect:preferredEdge:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, positioningRect *corefoundation.CGRect, preferredEdge foundation.NSRectEdge) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSSharingServiceDelegate", "anchoringViewForSharingService:showRelativeToRect:preferredEdge:")
+					}
+				}()
+				sharingService := NSSharingServiceFromID(sharingServiceID)
+				_delegateResult := fn(sharingService, positioningRect, preferredEdge).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSSharingServiceDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSSharingServiceDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSSharingServiceDelegateObjectFromID(instance)
 }
-
-// delegateClassNSSharingServiceDelegate holds the Objective-C classes behind
-// [NewNSSharingServiceDelegate]. Its methods are shared by every object and find the
-// object's [NSSharingServiceDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSSharingServiceDelegate = objc.NewDelegateClass("NSSharingServiceDelegate",
-	objc.DelegateMethod{
-		Selector: "sharingService:willShareItems:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSharingServiceDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillShareItems == nil {
-				return
-			}
-			fn := _delegateConfig.WillShareItems
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSSharingServiceDelegate", "sharingService:willShareItems:")
-				}
-			}()
-			sharingService := NSSharingServiceFromID(sharingServiceID)
-			items := foundation.NSArrayFromID(itemsID)
-			fn(sharingService, items)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "sharingService:didShareItems:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSharingServiceDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidShareItems == nil {
-				return
-			}
-			fn := _delegateConfig.DidShareItems
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSSharingServiceDelegate", "sharingService:didShareItems:")
-				}
-			}()
-			sharingService := NSSharingServiceFromID(sharingServiceID)
-			items := foundation.NSArrayFromID(itemsID)
-			fn(sharingService, items)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "sharingService:didFailToShareItems:error:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID, error_ID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSharingServiceDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidFailToShareItemsError == nil {
-				return
-			}
-			fn := _delegateConfig.DidFailToShareItemsError
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSSharingServiceDelegate", "sharingService:didFailToShareItems:error:")
-				}
-			}()
-			sharingService := NSSharingServiceFromID(sharingServiceID)
-			items := foundation.NSArrayFromID(itemsID)
-			error_ := foundation.NSErrorFromID(error_ID)
-			fn(sharingService, items, error_)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "sharingService:sourceWindowForShareItems:sharingContentScope:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID, sharingContentScope *NSSharingContentScope) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSharingServiceDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SourceWindowForShareItemsSharingContentScope == nil {
-				return
-			}
-			fn := _delegateConfig.SourceWindowForShareItemsSharingContentScope
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSSharingServiceDelegate", "sharingService:sourceWindowForShareItems:sharingContentScope:")
-				}
-			}()
-			sharingService := NSSharingServiceFromID(sharingServiceID)
-			items := foundation.NSArrayFromID(itemsID)
-			_delegateResult = fn(sharingService, items, sharingContentScope).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "anchoringViewForSharingService:showRelativeToRect:preferredEdge:",
-		Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, positioningRect *corefoundation.CGRect, preferredEdge foundation.NSRectEdge) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSharingServiceDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.AnchoringViewForSharingServiceShowRelativeToRectPreferredEdge == nil {
-				return
-			}
-			fn := _delegateConfig.AnchoringViewForSharingServiceShowRelativeToRectPreferredEdge
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSSharingServiceDelegate", "anchoringViewForSharingService:showRelativeToRect:preferredEdge:")
-				}
-			}()
-			sharingService := NSSharingServiceFromID(sharingServiceID)
-			_delegateResult = fn(sharingService, positioningRect, preferredEdge).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

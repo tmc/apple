@@ -81,12 +81,8 @@ func NewNSInputServer() NSInputServer {
 	return rv
 }
 
-// Deprecated: Use [NewNSInputServer] instead.
-//
-//go:fix inline
-func NewInputServer() NSInputServer {
-	return NewNSInputServer()
-}
+// Deprecated: use NewNSInputServer instead.
+var NewInputServer = NewNSInputServer
 
 // See: https://developer.apple.com/documentation/AppKit/NSInputServer/initWithDelegate:name:
 func NewNSInputServerWithDelegateName(delegate objectivec.IObject, name string) NSInputServer {
@@ -95,12 +91,8 @@ func NewNSInputServerWithDelegateName(delegate objectivec.IObject, name string) 
 	return NSInputServerFromID(rv)
 }
 
-// Deprecated: Use [NewNSInputServerWithDelegateName] instead.
-//
-//go:fix inline
-func NewInputServerWithDelegateName(delegate objectivec.IObject, name string) NSInputServer {
-	return NewNSInputServerWithDelegateName(delegate, name)
-}
+// Deprecated: use NewNSInputServerWithDelegateName instead.
+var NewInputServerWithDelegateName = NewNSInputServerWithDelegateName
 
 // Protocol methods for NSInputServerMouseTracker
 

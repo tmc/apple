@@ -207,12 +207,8 @@ func NewNSSearchField() NSSearchField {
 	return rv
 }
 
-// Deprecated: Use [NewNSSearchField] instead.
-//
-//go:fix inline
-func NewSearchField() NSSearchField {
-	return NewNSSearchField()
-}
+// Deprecated: use NewNSSearchField instead.
+var NewSearchField = NewNSSearchField
 
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
@@ -235,12 +231,8 @@ func NewNSSearchFieldLabelWithAttributedString(attributedStringValue foundation.
 	return NSSearchFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSSearchFieldLabelWithAttributedString] instead.
-//
-//go:fix inline
-func NewSearchFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSSearchField {
-	return NewNSSearchFieldLabelWithAttributedString(attributedStringValue)
-}
+// Deprecated: use NewNSSearchFieldLabelWithAttributedString instead.
+var NewSearchFieldLabelWithAttributedString = NewNSSearchFieldLabelWithAttributedString
 
 // Initializes a text field for use as a static label that uses the system
 // default font, doesn’t wrap, and doesn’t have selectable text.
@@ -257,12 +249,8 @@ func NewNSSearchFieldLabelWithString(stringValue string) NSSearchField {
 	return NSSearchFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSSearchFieldLabelWithString] instead.
-//
-//go:fix inline
-func NewSearchFieldLabelWithString(stringValue string) NSSearchField {
-	return NewNSSearchFieldLabelWithString(stringValue)
-}
+// Deprecated: use NewNSSearchFieldLabelWithString instead.
+var NewSearchFieldLabelWithString = NewNSSearchFieldLabelWithString
 
 // Initializes a single-line editable text field for user input using the
 // system default font and standard visual appearance.
@@ -279,12 +267,8 @@ func NewNSSearchFieldTextFieldWithString(stringValue string) NSSearchField {
 	return NSSearchFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSSearchFieldTextFieldWithString] instead.
-//
-//go:fix inline
-func NewSearchFieldTextFieldWithString(stringValue string) NSSearchField {
-	return NewNSSearchFieldTextFieldWithString(stringValue)
-}
+// Deprecated: use NewNSSearchFieldTextFieldWithString instead.
+var NewSearchFieldTextFieldWithString = NewNSSearchFieldTextFieldWithString
 
 // Initializes a control with data in an unarchiver.
 //
@@ -295,12 +279,8 @@ func NewNSSearchFieldWithCoder(coder foundation.INSCoder) NSSearchField {
 	return NSSearchFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSSearchFieldWithCoder] instead.
-//
-//go:fix inline
-func NewSearchFieldWithCoder(coder foundation.INSCoder) NSSearchField {
-	return NewNSSearchFieldWithCoder(coder)
-}
+// Deprecated: use NewNSSearchFieldWithCoder instead.
+var NewSearchFieldWithCoder = NewNSSearchFieldWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -328,12 +308,8 @@ func NewNSSearchFieldWithFrame(frameRect corefoundation.CGRect) NSSearchField {
 	return NSSearchFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSSearchFieldWithFrame] instead.
-//
-//go:fix inline
-func NewSearchFieldWithFrame(frameRect corefoundation.CGRect) NSSearchField {
-	return NewNSSearchFieldWithFrame(frameRect)
-}
+// Deprecated: use NewNSSearchFieldWithFrame instead.
+var NewSearchFieldWithFrame = NewNSSearchFieldWithFrame
 
 // Initializes a text field for use as a multiline static label with
 // selectable text that uses the system default font.
@@ -350,12 +326,8 @@ func NewNSSearchFieldWrappingLabelWithString(stringValue string) NSSearchField {
 	return NSSearchFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSSearchFieldWrappingLabelWithString] instead.
-//
-//go:fix inline
-func NewSearchFieldWrappingLabelWithString(stringValue string) NSSearchField {
-	return NewNSSearchFieldWrappingLabelWithString(stringValue)
-}
+// Deprecated: use NewNSSearchFieldWrappingLabelWithString instead.
+var NewSearchFieldWrappingLabelWithString = NewNSSearchFieldWrappingLabelWithString
 
 // The menu object used to dynamically construct the search field’s pop-up
 // icon menu.

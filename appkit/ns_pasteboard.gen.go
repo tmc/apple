@@ -345,12 +345,8 @@ func NewNSPasteboard() NSPasteboard {
 	return rv
 }
 
-// Deprecated: Use [NewNSPasteboard] instead.
-//
-//go:fix inline
-func NewPasteboard() NSPasteboard {
-	return NewNSPasteboard()
-}
+// Deprecated: use NewNSPasteboard instead.
+var NewPasteboard = NewNSPasteboard
 
 // Creates a new pasteboard object that supplies the specified data in as many
 // types as possible based on the available filter services.
@@ -376,12 +372,8 @@ func NewNSPasteboardByFilteringDataOfType(data foundation.NSData, type_ NSPasteb
 	return NSPasteboardFromID(rv)
 }
 
-// Deprecated: Use [NewNSPasteboardByFilteringDataOfType] instead.
-//
-//go:fix inline
-func NewPasteboardByFilteringDataOfType(data foundation.NSData, type_ NSPasteboardType) NSPasteboard {
-	return NewNSPasteboardByFilteringDataOfType(data, type_)
-}
+// Deprecated: use NewNSPasteboardByFilteringDataOfType instead.
+var NewPasteboardByFilteringDataOfType = NewNSPasteboardByFilteringDataOfType
 
 // Creates a new pasteboard object that supplies the specified file in as many
 // types as possible based on the available filter services.
@@ -403,12 +395,8 @@ func NewNSPasteboardByFilteringFile(filename string) NSPasteboard {
 	return NSPasteboardFromID(rv)
 }
 
-// Deprecated: Use [NewNSPasteboardByFilteringFile] instead.
-//
-//go:fix inline
-func NewPasteboardByFilteringFile(filename string) NSPasteboard {
-	return NewNSPasteboardByFilteringFile(filename)
-}
+// Deprecated: use NewNSPasteboardByFilteringFile instead.
+var NewPasteboardByFilteringFile = NewNSPasteboardByFilteringFile
 
 // Creates a new pasteboard object that supplies the specified pasteboard data
 // in as many types as possible based on the available filter services.
@@ -441,12 +429,8 @@ func NewNSPasteboardByFilteringTypesInPasteboard(pboard INSPasteboard) NSPastebo
 	return NSPasteboardFromID(rv)
 }
 
-// Deprecated: Use [NewNSPasteboardByFilteringTypesInPasteboard] instead.
-//
-//go:fix inline
-func NewPasteboardByFilteringTypesInPasteboard(pboard INSPasteboard) NSPasteboard {
-	return NewNSPasteboardByFilteringTypesInPasteboard(pboard)
-}
+// Deprecated: use NewNSPasteboardByFilteringTypesInPasteboard instead.
+var NewPasteboardByFilteringTypesInPasteboard = NewNSPasteboardByFilteringTypesInPasteboard
 
 // Returns the pasteboard with the specified name.
 //
@@ -470,12 +454,8 @@ func NewNSPasteboardWithName(name NSPasteboardName) NSPasteboard {
 	return NSPasteboardFromID(rv)
 }
 
-// Deprecated: Use [NewNSPasteboardWithName] instead.
-//
-//go:fix inline
-func NewPasteboardWithName(name NSPasteboardName) NSPasteboard {
-	return NewNSPasteboardWithName(name)
-}
+// Deprecated: use NewNSPasteboardWithName instead.
+var NewPasteboardWithName = NewNSPasteboardWithName
 
 // Releases the receiver’s resources in the pasteboard server.
 //
@@ -704,8 +684,8 @@ func (p NSPasteboard) IndexOfPasteboardItem(pasteboardItem INSPasteboardItem) ui
 //
 // [pasteboard:provideDataForType:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/pasteboard:provideDataForType:
 func (p NSPasteboard) DataForType(dataType NSPasteboardType) foundation.NSData {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("dataForType:"), objc.String(string(dataType)))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("dataForType:"), objc.String(string(dataType)))
+	return foundation.NSData(rv)
 }
 
 // Returns the property list for the specified type from the first item in the
@@ -1034,8 +1014,8 @@ func (p NSPasteboard) ReadFileContentsTypeToFile(type_ NSPasteboardType, filenam
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/readFileWrapper()
 func (p NSPasteboard) ReadFileWrapper() foundation.FileWrapper {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("readFileWrapper"))
-	return foundation.NSFileWrapperFromID(rv)
+	rv := objc.Send[foundation.NSFileWrapper](p.ID, objc.Sel("readFileWrapper"))
+	return foundation.FileWrapper(rv)
 }
 
 // Creates and returns a new pasteboard with a name that is guaranteed to be
@@ -1172,8 +1152,8 @@ func (p NSPasteboard) SetCalendarEvents(value []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/appkit/nspasteboard/detectedmetadata/contenttype
 func (p NSPasteboard) ContentType() uniformtypeidentifiers.UTType {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("contentType"))
-	return uniformtypeidentifiers.UTTypeFromID(objc.ID(rv))
+	rv := objc.Send[uniformtypeidentifiers.UTType](p.ID, objc.Sel("contentType"))
+	return uniformtypeidentifiers.UTType(rv)
 }
 func (p NSPasteboard) SetContentType(value uniformtypeidentifiers.UTType) {
 	objc.Send[struct{}](p.ID, objc.Sel("setContentType:"), value)
@@ -1223,8 +1203,8 @@ func (p NSPasteboard) SetLinks(value []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/appkit/nspasteboard/detectedmetadata/metadatatypes
 func (p NSPasteboard) MetadataTypes() foundation.NSSet {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("metadataTypes"))
-	return foundation.NSSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSSet](p.ID, objc.Sel("metadataTypes"))
+	return foundation.NSSet(rv)
 }
 func (p NSPasteboard) SetMetadataTypes(value foundation.NSSet) {
 	objc.Send[struct{}](p.ID, objc.Sel("setMetadataTypes:"), value)
@@ -1260,8 +1240,8 @@ func (p NSPasteboard) SetNumber(value float64) {
 //
 // See: https://developer.apple.com/documentation/appkit/nspasteboard/detectedvalues/patterns
 func (p NSPasteboard) Patterns() foundation.NSSet {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("patterns"))
-	return foundation.NSSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSSet](p.ID, objc.Sel("patterns"))
+	return foundation.NSSet(rv)
 }
 func (p NSPasteboard) SetPatterns(value foundation.NSSet) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPatterns:"), value)

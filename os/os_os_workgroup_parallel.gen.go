@@ -64,7 +64,6 @@ func OS_os_workgroup_parallelFromID(id objc.ID) OSOSWorkgroupParallel {
 // See: https://developer.apple.com/documentation/os/OS_os_workgroup_parallel-c.class
 type IOSOSWorkgroupParallel interface {
 	IOSOSWorkgroup
-	OS_os_workgroup_parallel
 }
 
 // Init initializes the instance.
@@ -86,11 +85,5 @@ func NewOSOSWorkgroupParallel() OSOSWorkgroupParallel {
 	return rv
 }
 
-// Deprecated: Use [NewOSOSWorkgroupParallel] instead.
-//
-//go:fix inline
-func NewOS_os_workgroup_parallel() OSOSWorkgroupParallel {
-	return NewOSOSWorkgroupParallel()
-}
-
-// Protocol methods for OS_os_workgroup_parallel
+// Deprecated: use NewOSOSWorkgroupParallel instead.
+var NewOS_os_workgroup_parallel = NewOSOSWorkgroupParallel

@@ -230,13 +230,13 @@ type INSScreen interface {
 	// The maximum number of frames per second that the screen supports.
 	MaximumFramesPerSecond() int
 	// The shortest refresh interval that the screen supports.
-	MinimumRefreshInterval() foundation.TimeInterval
+	MinimumRefreshInterval() foundation.NSTimeInterval
 	// The largest refresh interval that the screen supports.
-	MaximumRefreshInterval() foundation.TimeInterval
+	MaximumRefreshInterval() foundation.NSTimeInterval
 	// The number of seconds between the screen’s supported update rates, for screens that support fixed update rates.
-	DisplayUpdateGranularity() foundation.TimeInterval
+	DisplayUpdateGranularity() foundation.NSTimeInterval
 	// The time of the last framebuffer update, expressed as the number of seconds since system startup.
-	LastDisplayUpdateTimestamp() foundation.TimeInterval
+	LastDisplayUpdateTimestamp() foundation.NSTimeInterval
 
 	// Topic: Synchronizing with the display’s refresh rate
 
@@ -268,12 +268,8 @@ func NewNSScreen() NSScreen {
 	return rv
 }
 
-// Deprecated: Use [NewNSScreen] instead.
-//
-//go:fix inline
-func NewScreen() NSScreen {
-	return NewNSScreen()
-}
+// Deprecated: use NewNSScreen instead.
+var NewScreen = NewNSScreen
 
 // A Boolean value indicating whether the color space of the screen is capable
 // of representing the specified display gamut.
@@ -354,8 +350,8 @@ func (s NSScreen) ConvertRectToBacking(rect corefoundation.CGRect) corefoundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/displayLink(target:selector:)
 func (s NSScreen) DisplayLinkWithTargetSelector(target objectivec.IObject, selector objc.SEL) quartzcore.CADisplayLink {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
-	return quartzcore.CADisplayLinkFromID(rv)
+	rv := objc.Send[quartzcore.CADisplayLink](s.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
+	return quartzcore.CADisplayLink(rv)
 }
 
 // The current bit depth and colorspace information of the screen.
@@ -598,9 +594,9 @@ func (s NSScreen) MaximumFramesPerSecond() int {
 // the display.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/minimumRefreshInterval
-func (s NSScreen) MinimumRefreshInterval() foundation.TimeInterval {
+func (s NSScreen) MinimumRefreshInterval() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("minimumRefreshInterval"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The largest refresh interval that the screen supports.
@@ -612,9 +608,9 @@ func (s NSScreen) MinimumRefreshInterval() foundation.TimeInterval {
 // the display.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/maximumRefreshInterval
-func (s NSScreen) MaximumRefreshInterval() foundation.TimeInterval {
+func (s NSScreen) MaximumRefreshInterval() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("maximumRefreshInterval"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The number of seconds between the screen’s supported update rates, for
@@ -634,9 +630,9 @@ func (s NSScreen) MaximumRefreshInterval() foundation.TimeInterval {
 // between the minimum and maximum refresh intervals.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/displayUpdateGranularity
-func (s NSScreen) DisplayUpdateGranularity() foundation.TimeInterval {
+func (s NSScreen) DisplayUpdateGranularity() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("displayUpdateGranularity"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The time of the last framebuffer update, expressed as the number of seconds
@@ -648,9 +644,9 @@ func (s NSScreen) DisplayUpdateGranularity() foundation.TimeInterval {
 // update.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/lastDisplayUpdateTimestamp
-func (s NSScreen) LastDisplayUpdateTimestamp() foundation.TimeInterval {
+func (s NSScreen) LastDisplayUpdateTimestamp() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("lastDisplayUpdateTimestamp"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The CGDirectDisplayID for this screen. This will return

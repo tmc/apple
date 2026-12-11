@@ -64,12 +64,9 @@ type NSSoundDelegateConfig struct {
 
 // NewNSSoundDelegate creates an Objective-C object implementing the [NSSoundDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSSoundDelegateObject] satisfies the [NSSoundDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -78,41 +75,47 @@ type NSSoundDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nssounddelegate
 func NewNSSoundDelegate(config NSSoundDelegateConfig) NSSoundDelegateObject {
-	instance, err := delegateClassNSSoundDelegate.New(&config, []bool{
-		config.SoundDidFinishPlaying != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSSoundDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSSoundDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.SoundDidFinishPlaying != nil {
+		fn := config.SoundDidFinishPlaying
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("sound:didFinishPlaying:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, soundID objc.ID, flag bool) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSSoundDelegate", "sound:didFinishPlaying:")
+					}
+				}()
+				sound := NSSoundFromID(soundID)
+				fn(sound, flag)
+				_delegateDone = true
+			},
+		})
 	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSSoundDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSSoundDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSSoundDelegateObjectFromID(instance)
 }
-
-// delegateClassNSSoundDelegate holds the Objective-C classes behind
-// [NewNSSoundDelegate]. Its methods are shared by every object and find the
-// object's [NSSoundDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSSoundDelegate = objc.NewDelegateClass("NSSoundDelegate",
-	objc.DelegateMethod{
-		Selector: "sound:didFinishPlaying:",
-		Fn: func(self objc.ID, _cmd objc.SEL, soundID objc.ID, flag bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSoundDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SoundDidFinishPlaying == nil {
-				return
-			}
-			fn := _delegateConfig.SoundDidFinishPlaying
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSSoundDelegate", "sound:didFinishPlaying:")
-				}
-			}()
-			sound := NSSoundFromID(soundID)
-			fn(sound, flag)
-			_delegateDone = true
-		},
-	},
-)

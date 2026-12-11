@@ -130,12 +130,8 @@ func NewVNFeaturePrintObservation() VNFeaturePrintObservation {
 	return rv
 }
 
-// Deprecated: Use [NewVNFeaturePrintObservation] instead.
-//
-//go:fix inline
-func NewFeaturePrintObservation() VNFeaturePrintObservation {
-	return NewVNFeaturePrintObservation()
-}
+// Deprecated: use NewVNFeaturePrintObservation instead.
+var NewFeaturePrintObservation = NewVNFeaturePrintObservation
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNFeaturePrintObservationWithCoder(coder foundation.INSCoder) VNFeaturePrintObservation {
@@ -144,12 +140,8 @@ func NewVNFeaturePrintObservationWithCoder(coder foundation.INSCoder) VNFeatureP
 	return VNFeaturePrintObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNFeaturePrintObservationWithCoder] instead.
-//
-//go:fix inline
-func NewFeaturePrintObservationWithCoder(coder foundation.INSCoder) VNFeaturePrintObservation {
-	return NewVNFeaturePrintObservationWithCoder(coder)
-}
+// Deprecated: use NewVNFeaturePrintObservationWithCoder instead.
+var NewFeaturePrintObservationWithCoder = NewVNFeaturePrintObservationWithCoder
 
 // Computes the distance between two feature print observations.
 //
@@ -186,8 +178,8 @@ func (f VNFeaturePrintObservation) ComputeDistanceToFeaturePrintObservationError
 //
 // See: https://developer.apple.com/documentation/Vision/VNFeaturePrintObservation/data
 func (f VNFeaturePrintObservation) Data() foundation.NSData {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("data"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](f.ID, objc.Sel("data"))
+	return foundation.NSData(rv)
 }
 
 // The total number of elements in the data.

@@ -333,12 +333,8 @@ func NewNSPopUpButtonCell() NSPopUpButtonCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSPopUpButtonCell] instead.
-//
-//go:fix inline
-func NewPopUpButtonCell() NSPopUpButtonCell {
-	return NewNSPopUpButtonCell()
-}
+// Deprecated: use NewNSPopUpButtonCell instead.
+var NewPopUpButtonCell = NewNSPopUpButtonCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(imageCell:)
 func NewNSPopUpButtonCellImageCell(image INSImage) NSPopUpButtonCell {
@@ -347,12 +343,8 @@ func NewNSPopUpButtonCellImageCell(image INSImage) NSPopUpButtonCell {
 	return NSPopUpButtonCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPopUpButtonCellImageCell] instead.
-//
-//go:fix inline
-func NewPopUpButtonCellImageCell(image INSImage) NSPopUpButtonCell {
-	return NewNSPopUpButtonCellImageCell(image)
-}
+// Deprecated: use NewNSPopUpButtonCellImageCell instead.
+var NewPopUpButtonCellImageCell = NewNSPopUpButtonCellImageCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/init(textCell:)
 func NewNSPopUpButtonCellTextCell(string_ string) NSPopUpButtonCell {
@@ -361,12 +353,8 @@ func NewNSPopUpButtonCellTextCell(string_ string) NSPopUpButtonCell {
 	return NSPopUpButtonCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPopUpButtonCellTextCell] instead.
-//
-//go:fix inline
-func NewPopUpButtonCellTextCell(string_ string) NSPopUpButtonCell {
-	return NewNSPopUpButtonCellTextCell(string_)
-}
+// Deprecated: use NewNSPopUpButtonCellTextCell instead.
+var NewPopUpButtonCellTextCell = NewNSPopUpButtonCellTextCell
 
 // Returns an [NSPopUpButtonCell] object initialized with the specified title.
 //
@@ -396,12 +384,8 @@ func NewNSPopUpButtonCellTextCellPullsDown(stringValue string, pullDown bool) NS
 	return NSPopUpButtonCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPopUpButtonCellTextCellPullsDown] instead.
-//
-//go:fix inline
-func NewPopUpButtonCellTextCellPullsDown(stringValue string, pullDown bool) NSPopUpButtonCell {
-	return NewNSPopUpButtonCellTextCellPullsDown(stringValue, pullDown)
-}
+// Deprecated: use NewNSPopUpButtonCellTextCellPullsDown instead.
+var NewPopUpButtonCellTextCellPullsDown = NewNSPopUpButtonCellTextCellPullsDown
 
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/init(coder:)
 func NewNSPopUpButtonCellWithCoder(coder foundation.INSCoder) NSPopUpButtonCell {
@@ -410,12 +394,8 @@ func NewNSPopUpButtonCellWithCoder(coder foundation.INSCoder) NSPopUpButtonCell 
 	return NSPopUpButtonCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPopUpButtonCellWithCoder] instead.
-//
-//go:fix inline
-func NewPopUpButtonCellWithCoder(coder foundation.INSCoder) NSPopUpButtonCell {
-	return NewNSPopUpButtonCellWithCoder(coder)
-}
+// Deprecated: use NewNSPopUpButtonCellWithCoder instead.
+var NewPopUpButtonCellWithCoder = NewNSPopUpButtonCellWithCoder
 
 // Returns an [NSPopUpButtonCell] object initialized with the specified title.
 //

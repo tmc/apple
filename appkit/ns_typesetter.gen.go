@@ -93,12 +93,13 @@ func (nc NSTypesetterClass) Alloc() NSTypesetter {
 //
 // - [NSTypesetter.CharacterRangeForGlyphRangeActualGlyphRange] -
 // [NSTypesetter.GlyphRangeForCharacterRangeActualCharacterRange] -
-// [getGlyphs(in:glyphs:characterIndexes:glyphInscriptions:elasticBits:bidiLevels:)]
+// [NSTypesetter.GetGlyphsInRangeGlyphsCharacterIndexesGlyphInscriptionsElasticBitsBidiLevels]
 // -
 // [NSTypesetter.GetLineFragmentRectUsedRectRemainingRectForStartingGlyphAtIndexProposedRectLineSpacingParagraphSpacingBeforeParagraphSpacingAfter]
 // - [NSTypesetter.SetLineFragmentRectForGlyphRangeUsedRectBaselineOffset] -
-// [substituteGlyphs(in:withGlyphs:)] -
-// [insertGlyph(_:atGlyphIndex:characterIndex:)] - [deleteGlyphs(in:)] -
+// [NSTypesetter.SubstituteGlyphsInRangeWithGlyphs] -
+// [NSTypesetter.InsertGlyphAtGlyphIndexCharacterIndex] -
+// [NSTypesetter.DeleteGlyphsInRange] -
 // [NSTypesetter.SetNotShownAttributeForGlyphRange] -
 // [NSTypesetter.SetDrawsOutsideLineFragmentForGlyphRange] -
 // [NSTypesetter.SetLocationWithAdvancementsForStartOfGlyphRange] -
@@ -211,11 +212,6 @@ func (nc NSTypesetterClass) Alloc() NSTypesetter {
 //   - [NSTypesetter.ActionForControlCharacterAtIndex]: Returns the action associated with a control character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter
-//
-// [deleteGlyphs(in:)]: https://developer.apple.com/documentation/AppKit/NSTypesetter/deleteGlyphs(in:)
-// [getGlyphs(in:glyphs:characterIndexes:glyphInscriptions:elasticBits:bidiLevels:)]: https://developer.apple.com/documentation/AppKit/NSTypesetter/getGlyphs(in:glyphs:characterIndexes:glyphInscriptions:elasticBits:bidiLevels:)
-// [insertGlyph(_:atGlyphIndex:characterIndex:)]: https://developer.apple.com/documentation/AppKit/NSTypesetter/insertGlyph(_:atGlyphIndex:characterIndex:)
-// [substituteGlyphs(in:withGlyphs:)]: https://developer.apple.com/documentation/AppKit/NSTypesetter/substituteGlyphs(in:withGlyphs:)
 type NSTypesetter struct {
 	objectivec.Object
 }
@@ -383,13 +379,13 @@ type INSTypesetter interface {
 	// Sets the current glyph range being processed.
 	SetParagraphGlyphRangeSeparatorGlyphRange(paragraphRange foundation.NSRange, paragraphSeparatorRange foundation.NSRange)
 	// Returns the glyph range currently being processed.
-	ParagraphGlyphRange() foundation.Range
+	ParagraphGlyphRange() foundation.NSRange
 	// Returns the current paragraph separator range.
-	ParagraphSeparatorGlyphRange() foundation.Range
+	ParagraphSeparatorGlyphRange() foundation.NSRange
 	// Returns the character range currently being processed.
-	ParagraphCharacterRange() foundation.Range
+	ParagraphCharacterRange() foundation.NSRange
 	// Returns the current paragraph separator character range.
-	ParagraphSeparatorCharacterRange() foundation.Range
+	ParagraphSeparatorCharacterRange() foundation.NSRange
 	// Returns the attributes used to lay out the extra line fragment.
 	AttributesForExtraLineFragment() foundation.INSDictionary
 
@@ -418,7 +414,7 @@ type INSTypesetter interface {
 	// Topic: Laying out characters
 
 	// Lays out characters in the given character range for the specified layout manager.
-	LayoutCharactersInRangeForLayoutManagerMaximumNumberOfLineFragments(characterRange foundation.NSRange, layoutManager INSLayoutManager, maxNumLines uint) foundation.Range
+	LayoutCharactersInRangeForLayoutManagerMaximumNumberOfLineFragments(characterRange foundation.NSRange, layoutManager INSLayoutManager, maxNumLines uint) foundation.NSRange
 
 	// Topic: Laying out glyphs
 
@@ -446,9 +442,9 @@ type INSTypesetter interface {
 	// Topic: Interfacing with Glyph Storage
 
 	// Returns the range for the characters in the receiver’s text store that are mapped to the specified glyphs.
-	CharacterRangeForGlyphRangeActualGlyphRange(glyphRange foundation.NSRange, actualGlyphRange foundation.NSRangePointer) foundation.Range
+	CharacterRangeForGlyphRangeActualGlyphRange(glyphRange foundation.NSRange, actualGlyphRange foundation.NSRangePointer) foundation.NSRange
 	// Returns the range for the glyphs mapped to the characters of the text store in the specified range.
-	GlyphRangeForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) foundation.Range
+	GlyphRangeForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) foundation.NSRange
 	// Sets the size the specified glyphs (assumed to be attachments) will be asked to draw themselves at.
 	SetAttachmentSizeForGlyphRange(attachmentSize corefoundation.CGSize, glyphRange foundation.NSRange)
 	// Sets the direction of the specified glyphs for bidirectional text.
@@ -487,12 +483,8 @@ func NewNSTypesetter() NSTypesetter {
 	return rv
 }
 
-// Deprecated: Use [NewNSTypesetter] instead.
-//
-//go:fix inline
-func NewTypesetter() NSTypesetter {
-	return NewNSTypesetter()
-}
+// Deprecated: use NewNSTypesetter instead.
+var NewTypesetter = NewNSTypesetter
 
 // Returns the distance from the bottom of the line fragment rectangle in
 // which the glyph resides to the glyph baseline.
@@ -764,9 +756,9 @@ func (t NSTypesetter) EndLineWithGlyphRange(lineGlyphRange foundation.NSRange) {
 // exceeds `maxNumLines`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/layoutCharacters(in:for:maximumNumberOfLineFragments:)
-func (t NSTypesetter) LayoutCharactersInRangeForLayoutManagerMaximumNumberOfLineFragments(characterRange foundation.NSRange, layoutManager INSLayoutManager, maxNumLines uint) foundation.Range {
+func (t NSTypesetter) LayoutCharactersInRangeForLayoutManagerMaximumNumberOfLineFragments(characterRange foundation.NSRange, layoutManager INSLayoutManager, maxNumLines uint) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("layoutCharactersInRange:forLayoutManager:maximumNumberOfLineFragments:"), characterRange, layoutManager, maxNumLines)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Lays out glyphs in the specified layout manager starting at a specified
@@ -1027,9 +1019,9 @@ func (t NSTypesetter) SetHardInvalidationForGlyphRange(flag bool, glyphRange fou
 // A subclass can override this method to interact with custom glyph storage.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/characterRange(forGlyphRange:actualGlyphRange:)
-func (t NSTypesetter) CharacterRangeForGlyphRangeActualGlyphRange(glyphRange foundation.NSRange, actualGlyphRange foundation.NSRangePointer) foundation.Range {
+func (t NSTypesetter) CharacterRangeForGlyphRangeActualGlyphRange(glyphRange foundation.NSRange, actualGlyphRange foundation.NSRangePointer) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("characterRangeForGlyphRange:actualGlyphRange:"), glyphRange, actualGlyphRange)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range for the glyphs mapped to the characters of the text store
@@ -1049,9 +1041,9 @@ func (t NSTypesetter) CharacterRangeForGlyphRangeActualGlyphRange(glyphRange fou
 // A subclass can override this method to interact with custom glyph storage.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/glyphRange(forCharacterRange:actualCharacterRange:)
-func (t NSTypesetter) GlyphRangeForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) foundation.Range {
+func (t NSTypesetter) GlyphRangeForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("glyphRangeForCharacterRange:actualCharacterRange:"), charRange, actualCharRange)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Sets the size the specified glyphs (assumed to be attachments) will be
@@ -1391,8 +1383,8 @@ func (t NSTypesetter) CurrentParagraphStyle() INSParagraphStyle {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/attributedString
 func (t NSTypesetter) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedString"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedString"))
+	return foundation.NSAttributedString(rv)
 }
 func (t NSTypesetter) SetAttributedString(value foundation.NSAttributedString) {
 	objc.Send[struct{}](t.ID, objc.Sel("setAttributedString:"), value)
@@ -1405,9 +1397,9 @@ func (t NSTypesetter) SetAttributedString(value foundation.NSAttributedString) {
 // The glyph range currently being processed.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/paragraphGlyphRange
-func (t NSTypesetter) ParagraphGlyphRange() foundation.Range {
+func (t NSTypesetter) ParagraphGlyphRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("paragraphGlyphRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the current paragraph separator range.
@@ -1419,9 +1411,9 @@ func (t NSTypesetter) ParagraphGlyphRange() foundation.Range {
 // separator character to the next.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/paragraphSeparatorGlyphRange
-func (t NSTypesetter) ParagraphSeparatorGlyphRange() foundation.Range {
+func (t NSTypesetter) ParagraphSeparatorGlyphRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("paragraphSeparatorGlyphRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the character range currently being processed.
@@ -1431,9 +1423,9 @@ func (t NSTypesetter) ParagraphSeparatorGlyphRange() foundation.Range {
 // The character range currently being processed.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/paragraphCharacterRange
-func (t NSTypesetter) ParagraphCharacterRange() foundation.Range {
+func (t NSTypesetter) ParagraphCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("paragraphCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the current paragraph separator character range.
@@ -1445,9 +1437,9 @@ func (t NSTypesetter) ParagraphCharacterRange() foundation.Range {
 // paragraph separator character to the next.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter/paragraphSeparatorCharacterRange
-func (t NSTypesetter) ParagraphSeparatorCharacterRange() foundation.Range {
+func (t NSTypesetter) ParagraphSeparatorCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("paragraphSeparatorCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the attributes used to lay out the extra line fragment.

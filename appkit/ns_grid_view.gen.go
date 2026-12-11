@@ -242,12 +242,8 @@ func NewNSGridView() NSGridView {
 	return rv
 }
 
-// Deprecated: Use [NewNSGridView] instead.
-//
-//go:fix inline
-func NewGridView() NSGridView {
-	return NewNSGridView()
-}
+// Deprecated: use NewNSGridView instead.
+var NewGridView = NewNSGridView
 
 // Creates a newly allocated grid view object from the coder.
 //
@@ -260,12 +256,8 @@ func NewNSGridViewWithCoder(coder foundation.INSCoder) NSGridView {
 	return NSGridViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSGridViewWithCoder] instead.
-//
-//go:fix inline
-func NewGridViewWithCoder(coder foundation.INSCoder) NSGridView {
-	return NewNSGridViewWithCoder(coder)
-}
+// Deprecated: use NewNSGridViewWithCoder instead.
+var NewGridViewWithCoder = NewNSGridViewWithCoder
 
 // Creates a newly allocated grid view object with the specified frame
 // rectangle.
@@ -280,12 +272,8 @@ func NewNSGridViewWithFrame(frameRect corefoundation.CGRect) NSGridView {
 	return NSGridViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSGridViewWithFrame] instead.
-//
-//go:fix inline
-func NewGridViewWithFrame(frameRect corefoundation.CGRect) NSGridView {
-	return NewNSGridViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSGridViewWithFrame instead.
+var NewGridViewWithFrame = NewNSGridViewWithFrame
 
 // Creates a newly allocated grid view object with the specified number of
 // columns and rows.
@@ -300,12 +288,8 @@ func NewNSGridViewWithNumberOfColumnsRows(columnCount int, rowCount int) NSGridV
 	return NSGridViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSGridViewWithNumberOfColumnsRows] instead.
-//
-//go:fix inline
-func NewGridViewWithNumberOfColumnsRows(columnCount int, rowCount int) NSGridView {
-	return NewNSGridViewWithNumberOfColumnsRows(columnCount, rowCount)
-}
+// Deprecated: use NewNSGridViewWithNumberOfColumnsRows instead.
+var NewGridViewWithNumberOfColumnsRows = NewNSGridViewWithNumberOfColumnsRows
 
 // Creates a newly allocated grid view object with the specified array of
 // arrays of views.
@@ -324,12 +308,8 @@ func NewNSGridViewWithViews(rows []foundation.NSArray) NSGridView {
 	return NSGridViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSGridViewWithViews] instead.
-//
-//go:fix inline
-func NewGridViewWithViews(rows []foundation.NSArray) NSGridView {
-	return NewNSGridViewWithViews(rows)
-}
+// Deprecated: use NewNSGridViewWithViews instead.
+var NewGridViewWithViews = NewNSGridViewWithViews
 
 // Returns the index of the specified grid column.
 //

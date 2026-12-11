@@ -504,12 +504,8 @@ func NewNSScrollView() NSScrollView {
 	return rv
 }
 
-// Deprecated: Use [NewNSScrollView] instead.
-//
-//go:fix inline
-func NewScrollView() NSScrollView {
-	return NewNSScrollView()
-}
+// Deprecated: use NewNSScrollView instead.
+var NewScrollView = NewNSScrollView
 
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/init(coder:)
 func NewNSScrollViewWithCoder(coder foundation.INSCoder) NSScrollView {
@@ -518,12 +514,8 @@ func NewNSScrollViewWithCoder(coder foundation.INSCoder) NSScrollView {
 	return NSScrollViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrollViewWithCoder] instead.
-//
-//go:fix inline
-func NewScrollViewWithCoder(coder foundation.INSCoder) NSScrollView {
-	return NewNSScrollViewWithCoder(coder)
-}
+// Deprecated: use NewNSScrollViewWithCoder instead.
+var NewScrollViewWithCoder = NewNSScrollViewWithCoder
 
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/init(frame:)
 func NewNSScrollViewWithFrame(frameRect corefoundation.CGRect) NSScrollView {
@@ -532,12 +524,8 @@ func NewNSScrollViewWithFrame(frameRect corefoundation.CGRect) NSScrollView {
 	return NSScrollViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrollViewWithFrame] instead.
-//
-//go:fix inline
-func NewScrollViewWithFrame(frameRect corefoundation.CGRect) NSScrollView {
-	return NewNSScrollViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSScrollViewWithFrame instead.
+var NewScrollViewWithFrame = NewNSScrollViewWithFrame
 
 // Adds a floating subview to the document view.
 //

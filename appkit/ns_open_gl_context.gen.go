@@ -159,12 +159,8 @@ func NewNSOpenGLContext() NSOpenGLContext {
 	return rv
 }
 
-// Deprecated: Use [NewNSOpenGLContext] instead.
-//
-//go:fix inline
-func NewOpenGLContext() NSOpenGLContext {
-	return NewNSOpenGLContext()
-}
+// Deprecated: use NewNSOpenGLContext instead.
+var NewOpenGLContext = NewNSOpenGLContext
 
 // Initializes and returns an OpenGL context object using an existing CGL
 // context.
@@ -194,12 +190,8 @@ func NewNSOpenGLContextWithCGLContextObj(context unsafe.Pointer) NSOpenGLContext
 	return NSOpenGLContextFromID(rv)
 }
 
-// Deprecated: Use [NewNSOpenGLContextWithCGLContextObj] instead.
-//
-//go:fix inline
-func NewOpenGLContextWithCGLContextObj(context unsafe.Pointer) NSOpenGLContext {
-	return NewNSOpenGLContextWithCGLContextObj(context)
-}
+// Deprecated: use NewNSOpenGLContextWithCGLContextObj instead.
+var NewOpenGLContextWithCGLContextObj = NewNSOpenGLContextWithCGLContextObj
 
 // Returns an OpenGL context object initialized with the specified pixel
 // format information.
@@ -238,12 +230,8 @@ func NewNSOpenGLContextWithFormatShareContext(format INSOpenGLPixelFormat, share
 	return NSOpenGLContextFromID(rv)
 }
 
-// Deprecated: Use [NewNSOpenGLContextWithFormatShareContext] instead.
-//
-//go:fix inline
-func NewOpenGLContextWithFormatShareContext(format INSOpenGLPixelFormat, share INSOpenGLContext) NSOpenGLContext {
-	return NewNSOpenGLContextWithFormatShareContext(format, share)
-}
+// Deprecated: use NewNSOpenGLContextWithFormatShareContext instead.
+var NewOpenGLContextWithFormatShareContext = NewNSOpenGLContextWithFormatShareContext
 
 // Returns the OpenGL context’s view.
 //

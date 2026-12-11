@@ -156,12 +156,8 @@ func NewNSHelpManager() NSHelpManager {
 	return rv
 }
 
-// Deprecated: Use [NewNSHelpManager] instead.
-//
-//go:fix inline
-func NewHelpManager() NSHelpManager {
-	return NewNSHelpManager()
-}
+// Deprecated: use NewNSHelpManager instead.
+var NewHelpManager = NewNSHelpManager
 
 // Performs a search for the specified string in the specified book.
 //
@@ -270,8 +266,8 @@ func (h NSHelpManager) RemoveContextHelpForObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSHelpManager/contextHelp(for:)
 func (h NSHelpManager) ContextHelpForObject(object objectivec.IObject) foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](h.ID, objc.Sel("contextHelpForObject:"), object)
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](h.ID, objc.Sel("contextHelpForObject:"), object)
+	return foundation.NSAttributedString(rv)
 }
 
 // Displays the context-sensitive help for a given object at or near the point

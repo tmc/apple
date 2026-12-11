@@ -87,12 +87,8 @@ func NewNSHapticFeedbackManager() NSHapticFeedbackManager {
 	return rv
 }
 
-// Deprecated: Use [NewNSHapticFeedbackManager] instead.
-//
-//go:fix inline
-func NewHapticFeedbackManager() NSHapticFeedbackManager {
-	return NewNSHapticFeedbackManager()
-}
+// Deprecated: use NewNSHapticFeedbackManager instead.
+var NewHapticFeedbackManager = NewNSHapticFeedbackManager
 
 // Requests a haptic feedback performer object that is based on the current
 // input device, accessibility settings, and user preferences.

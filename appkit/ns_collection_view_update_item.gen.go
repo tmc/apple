@@ -114,12 +114,8 @@ func NewNSCollectionViewUpdateItem() NSCollectionViewUpdateItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionViewUpdateItem] instead.
-//
-//go:fix inline
-func NewCollectionViewUpdateItem() NSCollectionViewUpdateItem {
-	return NewNSCollectionViewUpdateItem()
-}
+// Deprecated: use NewNSCollectionViewUpdateItem instead.
+var NewCollectionViewUpdateItem = NewNSCollectionViewUpdateItem
 
 // The index path of the item before the update.
 //
@@ -130,8 +126,8 @@ func NewCollectionViewUpdateItem() NSCollectionViewUpdateItem {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewUpdateItem/indexPathBeforeUpdate
 func (c NSCollectionViewUpdateItem) IndexPathBeforeUpdate() foundation.NSIndexPath {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPathBeforeUpdate"))
-	return foundation.NSIndexPathFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPathBeforeUpdate"))
+	return foundation.NSIndexPath(rv)
 }
 
 // The index path of the item after the update.
@@ -143,8 +139,8 @@ func (c NSCollectionViewUpdateItem) IndexPathBeforeUpdate() foundation.NSIndexPa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewUpdateItem/indexPathAfterUpdate
 func (c NSCollectionViewUpdateItem) IndexPathAfterUpdate() foundation.NSIndexPath {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPathAfterUpdate"))
-	return foundation.NSIndexPathFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPathAfterUpdate"))
+	return foundation.NSIndexPath(rv)
 }
 
 // The action being performed on the item.

@@ -3,8 +3,9 @@
 package coregraphics
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // CGDisplayStreamFrameAvailableHandler handles A block called when a data stream has a new frame event to process.
@@ -15,12 +16,7 @@ func NewCGDisplayStreamFrameAvailableHandlerBlock(handler CGDisplayStreamFrameAv
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive CGDisplayStreamFrameStatus, extra0 uint64, extra1ID objc.ID, extra2 *CGDisplayStreamUpdateRef) {
-		var extra1 objectivec.IObject
-		if extra1ID != 0 {
-			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
-			extra1 = objectivec.ObjectFromID(extra1ID)
-		}
+	block := objc.NewBlock(func(b objc.Block, primitive CGDisplayStreamFrameStatus, extra0 uint64, extra1 unsafe.Pointer, extra2 *CGDisplayStreamUpdateRef) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }

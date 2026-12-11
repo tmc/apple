@@ -272,6 +272,8 @@ var (
 	AccessibilityActivationPointAttribute string
 	// AccessibilityAllowedValuesAttribute is the allowed values in the slider ([NSArray]).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/allowedValues
 	AccessibilityAllowedValuesAttribute string
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/alternateUIVisible
@@ -286,19 +288,27 @@ var (
 	AccessibilityCancelButtonAttribute string
 	// AccessibilityChildrenAttribute is the element’s child elements in the accessibility hierarchy ([NSArray]).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/children
 	AccessibilityChildrenAttribute string
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/childrenInNavigationOrderAttribute
 	AccessibilityChildrenInNavigationOrderAttribute string
 	// AccessibilityClearButtonAttribute is the element that represents the clear button in a search field (`id`).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/clearButton
 	AccessibilityClearButtonAttribute string
 	// AccessibilityCloseButtonAttribute is the element representing the close button (`id`).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/closeButton
 	AccessibilityCloseButtonAttribute string
 	// AccessibilityColumnCountAttribute is the number of columns in the grid ([NSNumber] as `intValue`).
+	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/columnCount
 	AccessibilityColumnCountAttribute string
@@ -345,6 +355,8 @@ var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/description
 	AccessibilityDescriptionAttribute string
 	// AccessibilityDisclosedByRowAttribute is the row disclosing this row (`id`).
+	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/disclosedByRow
 	AccessibilityDisclosedByRowAttribute string
@@ -396,6 +408,8 @@ var (
 	AccessibilityFocusedAttribute string
 	// AccessibilityFocusedUIElementAttribute is the element with the current focus (`id`).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/focusedUIElement
 	AccessibilityFocusedUIElementAttribute string
 	// AccessibilityFocusedWindowAttribute is the app’s window that has current focus (`id`).
@@ -415,6 +429,8 @@ var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/growArea
 	AccessibilityGrowAreaAttribute string
 	// AccessibilityHandlesAttribute is the drag handles of the item ([NSArray]).
+	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/handles
 	AccessibilityHandlesAttribute string
@@ -442,6 +458,8 @@ var (
 	AccessibilityHorizontalUnitDescriptionAttribute string
 	// AccessibilityHorizontalUnitsAttribute is the units that the layout view uses for horizontal values ([NSString]).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/horizontalUnits
 	AccessibilityHorizontalUnitsAttribute string
 	// AccessibilityIdentifierAttribute is the identity of the element ([NSString]).
@@ -458,6 +476,8 @@ var (
 	AccessibilityIndexAttribute string
 	// AccessibilityInsertionPointLineNumberAttribute is the line number containing the insertion point ([NSNumber]).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility Programming Guide for OS X](<https://developer.apple.com/library/archive/documentation/Accessibility/Conceptual/AccessibilityMacOSX/index.html#//apple_ref/doc/uid/TP40001078>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/insertionPointLineNumber
 	AccessibilityInsertionPointLineNumberAttribute string
 	// AccessibilityLabelUIElementsAttribute is the elements that represent the slider’s labels ([NSArray]).
@@ -472,6 +492,8 @@ var (
 	AccessibilityLanguageAttribute string
 	// AccessibilityLinkedUIElementsAttribute is the elements with which this element is related ([NSArray]).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility Programming Guide for OS X](<https://developer.apple.com/library/archive/documentation/Accessibility/Conceptual/AccessibilityMacOSX/index.html#//apple_ref/doc/uid/TP40001078>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/linkedUIElements
 	AccessibilityLinkedUIElementsAttribute string
 	// AccessibilityMainAttribute is a flag that indicates whether the window is the main window ([NSNumber]).
@@ -483,6 +505,8 @@ var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/mainWindow
 	AccessibilityMainWindowAttribute string
 	// AccessibilityMarkerGroupUIElementAttribute is a marker group user interface element (`id`).
+	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility Programming Guide for OS X](<https://developer.apple.com/library/archive/documentation/Accessibility/Conceptual/AccessibilityMacOSX/index.html#//apple_ref/doc/uid/TP40001078>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/markerGroupUIElement
 	AccessibilityMarkerGroupUIElementAttribute string
@@ -600,6 +624,8 @@ var (
 	AccessibilityRowHeaderUIElementsAttribute string
 	// AccessibilityRowIndexRangeAttribute is the row index range of the cell (an [NSValue] instance that contains the row’s starting index and index span in the table).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility Programming Guide for OS X](<https://developer.apple.com/library/archive/documentation/Accessibility/Conceptual/AccessibilityMacOSX/index.html#//apple_ref/doc/uid/TP40001078>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/rowIndexRange
 	AccessibilityRowIndexRangeAttribute string
 	// AccessibilityRowsAttribute is the table’s rows ([NSArray]).
@@ -643,6 +669,8 @@ var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/selected
 	AccessibilitySelectedAttribute string
 	// AccessibilitySelectedCellsAttribute is the table’s selected cells ([NSArray]). This attribute is required for cell-based tables.
+	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility Programming Guide for OS X](<https://developer.apple.com/library/archive/documentation/Accessibility/Conceptual/AccessibilityMacOSX/index.html#//apple_ref/doc/uid/TP40001078>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/selectedCells
 	AccessibilitySelectedCellsAttribute string
@@ -1296,6 +1324,8 @@ var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityAnnotationTextAttribute
 	AccessibilityAnnotationTextAttribute foundation.NSAttributedStringKey
 	// AccessibilityAttachmentTextAttribute is text attachment (`id`).
+	//
+	// Deprecated: Use [NSAccessibility](<https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct>) instead.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityAttachmentTextAttribute
 	AccessibilityAttachmentTextAttribute foundation.NSAttributedStringKey
@@ -2016,6 +2046,8 @@ var (
 var (
 	// AccessibilityAscendingSortDirectionValue is the column is sorted in ascending values.
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/SortDirectionValue/ascending
 	AccessibilityAscendingSortDirectionValue NSAccessibilitySortDirectionValue
 	// AccessibilityDescendingSortDirectionValue is the column is sorted in descending values.
@@ -2039,6 +2071,8 @@ var (
 	AccessibilityBoundsForRangeParameterizedAttribute NSAccessibilityParameterizedAttributeName
 	// AccessibilityCellForColumnAndRowParameterizedAttribute is the cell at the specified row and column.
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/cellForColumnAndRow
 	AccessibilityCellForColumnAndRowParameterizedAttribute NSAccessibilityParameterizedAttributeName
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/indexForChildUIElementAttribute
@@ -2047,6 +2081,8 @@ var (
 	AccessibilityIndexForChildUIElementInNavigationOrderAttribute NSAccessibilityParameterizedAttributeName
 	// AccessibilityLayoutPointForScreenPointParameterizedAttribute is the point in the layout area ([NSValue]) corresponding to the specified point on the screen ([NSValue]).
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility Programming Guide for OS X](<https://developer.apple.com/library/archive/documentation/Accessibility/Conceptual/AccessibilityMacOSX/index.html#//apple_ref/doc/uid/TP40001078>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/layoutPointForScreenPoint
 	AccessibilityLayoutPointForScreenPointParameterizedAttribute NSAccessibilityParameterizedAttributeName
 	// AccessibilityLayoutSizeForScreenSizeParameterizedAttribute is the size of the layout area in points ([NSValue]) corresponding to the specified screen size ([NSValue]).
@@ -2054,6 +2090,8 @@ var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/layoutSizeForScreenSize
 	AccessibilityLayoutSizeForScreenSizeParameterizedAttribute NSAccessibilityParameterizedAttributeName
 	// AccessibilityLineForIndexParameterizedAttribute is the line number ([NSNumber]) of the specified character ([NSNumber]).
+	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility Programming Guide for OS X](<https://developer.apple.com/library/archive/documentation/Accessibility/Conceptual/AccessibilityMacOSX/index.html#//apple_ref/doc/uid/TP40001078>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/lineForIndex
 	AccessibilityLineForIndexParameterizedAttribute NSAccessibilityParameterizedAttributeName
@@ -2101,6 +2139,8 @@ var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Action/cancel
 	AccessibilityCancelAction NSAccessibilityActionName
 	// AccessibilityConfirmAction is an action that simulates pressing Return in the object, such as a text field.
+	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Action/confirm
 	AccessibilityConfirmAction NSAccessibilityActionName
@@ -2163,6 +2203,8 @@ var (
 	AccessibilityHeadIndentMarkerTypeValue NSAccessibilityRulerMarkerTypeValue
 	// AccessibilityLeftTabStopMarkerTypeValue is left tab stop.
 	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility Programming Guide for OS X](<https://developer.apple.com/library/archive/documentation/Accessibility/Conceptual/AccessibilityMacOSX/index.html#//apple_ref/doc/uid/TP40001078>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/RulerMarkerTypeValue/leftTabStop
 	AccessibilityLeftTabStopMarkerTypeValue NSAccessibilityRulerMarkerTypeValue
 	// AccessibilityRightTabStopMarkerTypeValue is right tab stop.
@@ -2185,6 +2227,8 @@ var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/RulerUnitValue/centimeters
 	AccessibilityCentimetersUnitValue NSAccessibilityRulerUnitValue
 	// AccessibilityInchesUnitValue is the units are inches.
+	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/RulerUnitValue/inches
 	AccessibilityInchesUnitValue NSAccessibilityRulerUnitValue
@@ -2350,6 +2394,8 @@ var (
 
 var (
 	// AccessibilityHorizontalOrientationValue is the element is oriented horizontally.
+	//
+	// Deprecated: Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility for AppKit](<https://developer.apple.com/documentation/AppKit/accessibility-for-appkit>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/OrientationValue/horizontal
 	AccessibilityHorizontalOrientationValue NSAccessibilityOrientationValue
@@ -4014,19 +4060,19 @@ var (
 	// Deprecated: Deprecated since macOS 11.0.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSMultipleValuesMarker
-	MultipleValuesMarker objectivec.Id
+	MultipleValuesMarker objectivec.Object
 	// NoSelectionMarker is this marker indicates that the controller’s selection is currently empty.
 	//
 	// Deprecated: Deprecated since macOS 11.0.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSNoSelectionMarker
-	NoSelectionMarker objectivec.Id
+	NoSelectionMarker objectivec.Object
 	// NotApplicableMarker is this marker indicates that an object is not key-value coding compliant for the requested key.
 	//
 	// Deprecated: Deprecated since macOS 11.0.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSNotApplicableMarker
-	NotApplicableMarker objectivec.Id
+	NotApplicableMarker objectivec.Object
 )
 
 var (
@@ -13690,7 +13736,7 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSMultipleValuesMarker"); err == nil && ptr != 0 {
-		MultipleValuesMarker = objc.ValueAt[objectivec.Id](ptr)
+		MultipleValuesMarker = objectivec.ObjectFromID(objc.IDValueAt(ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSMultipleValuesPlaceholderBindingOption"); err == nil && ptr != 0 {
@@ -13744,7 +13790,7 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNoSelectionMarker"); err == nil && ptr != 0 {
-		NoSelectionMarker = objc.ValueAt[objectivec.Id](ptr)
+		NoSelectionMarker = objectivec.ObjectFromID(objc.IDValueAt(ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNoSelectionPlaceholderBindingOption"); err == nil && ptr != 0 {
@@ -13758,7 +13804,7 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNotApplicableMarker"); err == nil && ptr != 0 {
-		NotApplicableMarker = objc.ValueAt[objectivec.Id](ptr)
+		NotApplicableMarker = objectivec.ObjectFromID(objc.IDValueAt(ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNotApplicablePlaceholderBindingOption"); err == nil && ptr != 0 {

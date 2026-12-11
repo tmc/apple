@@ -131,12 +131,8 @@ func NewNSController() NSController {
 	return rv
 }
 
-// Deprecated: Use [NewNSController] instead.
-//
-//go:fix inline
-func NewController() NSController {
-	return NewNSController()
-}
+// Deprecated: use NewNSController instead.
+var NewController = NewNSController
 
 // See: https://developer.apple.com/documentation/AppKit/NSController/init(coder:)
 func NewNSControllerWithCoder(coder foundation.INSCoder) NSController {
@@ -145,12 +141,8 @@ func NewNSControllerWithCoder(coder foundation.INSCoder) NSController {
 	return NSControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSControllerWithCoder] instead.
-//
-//go:fix inline
-func NewControllerWithCoder(coder foundation.INSCoder) NSController {
-	return NewNSControllerWithCoder(coder)
-}
+// Deprecated: use NewNSControllerWithCoder instead.
+var NewControllerWithCoder = NewNSControllerWithCoder
 
 // Invoked to inform the receiver that `editor` has uncommitted changes that
 // can affect the receiver.

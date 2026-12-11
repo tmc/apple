@@ -868,7 +868,7 @@ type INSCell interface {
 	// Returns the column header accessibility elements for the table or outline.
 	AccessibilityColumnHeaderUIElements() foundation.INSArray
 	// Returns the column index range of the cell.
-	AccessibilityColumnIndexRange() foundation.Range
+	AccessibilityColumnIndexRange() foundation.NSRange
 	// Returns the column titles for the accessibility element.
 	AccessibilityColumnTitles() foundation.INSArray
 	// Returns the column accessibility elements for the table or outline.
@@ -1000,11 +1000,11 @@ type INSCell interface {
 	// Returns the rich text format (RTF) data that describes the specified range of characters.
 	AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData
 	// Returns the range of characters for the glyph that includes the specified character.
-	AccessibilityRangeForIndex(index int) foundation.Range
+	AccessibilityRangeForIndex(index int) foundation.NSRange
 	// Returns the range of characters in the specified line.
-	AccessibilityRangeForLine(line int) foundation.Range
+	AccessibilityRangeForLine(line int) foundation.NSRange
 	// Returns the range of characters for the glyph at the specified point.
-	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range
+	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange
 	// Returns the type of interface element that the accessibility element represents.
 	AccessibilityRole() NSAccessibilityRole
 	// Returns a localized, human-intelligible description of the accessibility element’s role, such as radio button.
@@ -1014,7 +1014,7 @@ type INSCell interface {
 	// Returns the row header accessibility elements for the table or outline.
 	AccessibilityRowHeaderUIElements() foundation.INSArray
 	// Returns the row index range of the cell.
-	AccessibilityRowIndexRange() foundation.Range
+	AccessibilityRowIndexRange() foundation.NSRange
 	// Returns the row accessibility elements for the table or outline.
 	AccessibilityRows() foundation.INSArray
 	// Returns the type of markers for the ruler.
@@ -1038,13 +1038,13 @@ type INSCell interface {
 	// Returns the currently selected text.
 	AccessibilitySelectedText() string
 	// Returns the range of the currently selected text.
-	AccessibilitySelectedTextRange() foundation.Range
+	AccessibilitySelectedTextRange() foundation.NSRange
 	// Returns an array of ranges for the currently selected text.
 	AccessibilitySelectedTextRanges() []foundation.NSValue
 	// Returns the list of elements that the accessibility element is a title for.
 	AccessibilityServesAsTitleForUIElements() foundation.INSArray
 	// Returns the range of characters that the accessibility element displays.
-	AccessibilitySharedCharacterRange() foundation.Range
+	AccessibilitySharedCharacterRange() foundation.NSRange
 	// Returns the array of elements that shares the keyboard focus with the accessibility element.
 	AccessibilitySharedFocusElements() foundation.INSArray
 	// Returns the other elements that share text with the accessibility element.
@@ -1058,7 +1058,7 @@ type INSCell interface {
 	// Returns the substring for the specified range.
 	AccessibilityStringForRange(range_ foundation.NSRange) string
 	// Returns a range of characters that all have the same style as the specified character.
-	AccessibilityStyleRangeForIndex(index int) foundation.Range
+	AccessibilityStyleRangeForIndex(index int) foundation.NSRange
 	// Returns the specialized interface element type that the accessibility element represents.
 	AccessibilitySubrole() NSAccessibilitySubrole
 	// Returns the tab accessibility elements for the tab view.
@@ -1091,7 +1091,7 @@ type INSCell interface {
 	// Returns the visible cells for the table.
 	AccessibilityVisibleCells() foundation.INSArray
 	// Returns the range of visible characters in the document.
-	AccessibilityVisibleCharacterRange() foundation.Range
+	AccessibilityVisibleCharacterRange() foundation.NSRange
 	// Returns the accessibility element’s visible child accessibility elements.
 	AccessibilityVisibleChildren() foundation.INSArray
 	// Returns the visible columns for the table or outline.
@@ -1410,12 +1410,8 @@ func NewNSCell() NSCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSCell] instead.
-//
-//go:fix inline
-func NewCell() NSCell {
-	return NewNSCell()
-}
+// Deprecated: use NewNSCell instead.
+var NewCell = NewNSCell
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -1439,12 +1435,8 @@ func NewNSCellImageCell(image INSImage) NSCell {
 	return NSCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSCellImageCell] instead.
-//
-//go:fix inline
-func NewCellImageCell(image INSImage) NSCell {
-	return NewNSCellImageCell(image)
-}
+// Deprecated: use NewNSCellImageCell instead.
+var NewCellImageCell = NewNSCellImageCell
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -1471,12 +1463,8 @@ func NewNSCellTextCell(string_ string) NSCell {
 	return NSCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSCellTextCell] instead.
-//
-//go:fix inline
-func NewCellTextCell(string_ string) NSCell {
-	return NewNSCellTextCell(string_)
-}
+// Deprecated: use NewNSCellTextCell instead.
+var NewCellTextCell = NewNSCellTextCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSCellWithCoder(coder foundation.INSCoder) NSCell {
@@ -1485,12 +1473,8 @@ func NewNSCellWithCoder(coder foundation.INSCoder) NSCell {
 	return NSCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSCellWithCoder] instead.
-//
-//go:fix inline
-func NewCellWithCoder(coder foundation.INSCoder) NSCell {
-	return NewNSCellWithCoder(coder)
-}
+// Deprecated: use NewNSCellWithCoder instead.
+var NewCellWithCoder = NewNSCellWithCoder
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -2112,15 +2096,13 @@ func (c NSCell) FocusRingMaskBoundsForFrameInView(cellFrame corefoundation.CGRec
 // Objects (such as controls) that manage [NSCell] objects generally maintain
 // a flag that informs them if any of their cells have been modified in such a
 // way that the location or size of the cell should be recomputed. If so,
-// [calcSize()] method of [NSControl] is automatically invoked prior to the
-// display of the cell, and that method invokes the [NSCell.CalcDrawInfo]
-// method of the cell.
+// [NSControl.CalcSize] method of [NSControl] is automatically invoked prior
+// to the display of the cell, and that method invokes the
+// [NSCell.CalcDrawInfo] method of the cell.
 //
 // The default implementation of this method does nothing.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/calcDrawInfo(_:)
-//
-// [calcSize()]: https://developer.apple.com/documentation/AppKit/NSControl/calcSize()
 func (c NSCell) CalcDrawInfo(rect corefoundation.CGRect) {
 	objc.Send[struct{}](c.ID, objc.Sel("calcDrawInfo:"), rect)
 }
@@ -2486,8 +2468,8 @@ func (c NSCell) AccessibilityApplicationFocusedUIElement() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityAttributedString(for:)
 func (c NSCell) AccessibilityAttributedStringForRange(range_ foundation.NSRange) foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](c.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
+	return foundation.NSAttributedString(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityAttributedUserInputLabels()
@@ -2583,9 +2565,9 @@ func (c NSCell) AccessibilityColumnHeaderUIElements() foundation.INSArray {
 // Returns the column index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityColumnIndexRange()
-func (c NSCell) AccessibilityColumnIndexRange() foundation.Range {
+func (c NSCell) AccessibilityColumnIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("accessibilityColumnIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the column titles for the accessibility element.
@@ -3302,8 +3284,8 @@ func (c NSCell) AccessibilityProxy() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRTF(for:)
 func (c NSCell) AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("accessibilityRTFForRange:"), range_)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("accessibilityRTFForRange:"), range_)
+	return foundation.NSData(rv)
 }
 
 // Returns the range of characters for the glyph that includes the specified
@@ -3321,9 +3303,9 @@ func (c NSCell) AccessibilityRTFForRange(range_ foundation.NSRange) foundation.N
 // additional characters if that character is part of a multicharacter glyph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-func (c NSCell) AccessibilityRangeForIndex(index int) foundation.Range {
+func (c NSCell) AccessibilityRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("accessibilityRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range of characters in the specified line.
@@ -3336,9 +3318,9 @@ func (c NSCell) AccessibilityRangeForIndex(index int) foundation.Range {
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-func (c NSCell) AccessibilityRangeForLine(line int) foundation.Range {
+func (c NSCell) AccessibilityRangeForLine(line int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("accessibilityRangeForLine:"), line)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range of characters for the glyph at the specified point.
@@ -3350,9 +3332,9 @@ func (c NSCell) AccessibilityRangeForLine(line int) foundation.Range {
 // The range of characters that make up the glyph at the given point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-func (c NSCell) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range {
+func (c NSCell) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("accessibilityRangeForPosition:"), point)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the type of interface element that the accessibility element
@@ -3392,9 +3374,9 @@ func (c NSCell) AccessibilityRowHeaderUIElements() foundation.INSArray {
 // Returns the row index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRowIndexRange()
-func (c NSCell) AccessibilityRowIndexRange() foundation.Range {
+func (c NSCell) AccessibilityRowIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("accessibilityRowIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the row accessibility elements for the table or outline.
@@ -3502,9 +3484,9 @@ func (c NSCell) AccessibilitySelectedText() string {
 // Returns the range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySelectedTextRange()
-func (c NSCell) AccessibilitySelectedTextRange() foundation.Range {
+func (c NSCell) AccessibilitySelectedTextRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("accessibilitySelectedTextRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns an array of ranges for the currently selected text.
@@ -3528,9 +3510,9 @@ func (c NSCell) AccessibilityServesAsTitleForUIElements() foundation.INSArray {
 // Returns the range of characters that the accessibility element displays.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySharedCharacterRange()
-func (c NSCell) AccessibilitySharedCharacterRange() foundation.Range {
+func (c NSCell) AccessibilitySharedCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("accessibilitySharedCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the array of elements that shares the keyboard focus with the
@@ -3607,9 +3589,9 @@ func (c NSCell) AccessibilityStringForRange(range_ foundation.NSRange) string {
 // returns only the specified character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-func (c NSCell) AccessibilityStyleRangeForIndex(index int) foundation.Range {
+func (c NSCell) AccessibilityStyleRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("accessibilityStyleRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the specialized interface element type that the accessibility
@@ -3668,8 +3650,8 @@ func (c NSCell) AccessibilityTopLevelUIElement() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityURL()
 func (c NSCell) AccessibilityURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("accessibilityURL"))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](c.ID, objc.Sel("accessibilityURL"))
+	return foundation.NSURL(rv)
 }
 
 // Returns the human-readable description of the ruler’s units.
@@ -3746,9 +3728,9 @@ func (c NSCell) AccessibilityVisibleCells() foundation.INSArray {
 // Returns the range of visible characters in the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityVisibleCharacterRange()
-func (c NSCell) AccessibilityVisibleCharacterRange() foundation.Range {
+func (c NSCell) AccessibilityVisibleCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](c.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the accessibility element’s visible child accessibility elements.
@@ -5432,8 +5414,8 @@ func (c NSCell) SetBaseWritingDirection(value NSWritingDirection) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/attributedStringValue
 func (c NSCell) AttributedStringValue() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("attributedStringValue"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](c.ID, objc.Sel("attributedStringValue"))
+	return foundation.NSAttributedString(rv)
 }
 func (c NSCell) SetAttributedStringValue(value foundation.NSAttributedString) {
 	objc.Send[struct{}](c.ID, objc.Sel("setAttributedStringValue:"), value)
@@ -5617,8 +5599,8 @@ func (c NSCell) SetTag(value int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/formatter
 func (c NSCell) Formatter() foundation.Formatter {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("formatter"))
-	return foundation.FormatterFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSFormatter](c.ID, objc.Sel("formatter"))
+	return foundation.Formatter(rv)
 }
 func (c NSCell) SetFormatter(value foundation.Formatter) {
 	objc.Send[struct{}](c.ID, objc.Sel("setFormatter:"), value)

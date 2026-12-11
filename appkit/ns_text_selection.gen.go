@@ -181,12 +181,8 @@ func NewNSTextSelection() NSTextSelection {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextSelection] instead.
-//
-//go:fix inline
-func NewTextSelection() NSTextSelection {
-	return NewNSTextSelection()
-}
+// Deprecated: use NewNSTextSelection instead.
+var NewTextSelection = NewNSTextSelection
 
 // Creates a test selection from data in an unarchiver.
 //
@@ -201,12 +197,8 @@ func NewNSTextSelectionWithCoder(coder foundation.INSCoder) NSTextSelection {
 	return NSTextSelectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextSelectionWithCoder] instead.
-//
-//go:fix inline
-func NewTextSelectionWithCoder(coder foundation.INSCoder) NSTextSelection {
-	return NewNSTextSelectionWithCoder(coder)
-}
+// Deprecated: use NewNSTextSelectionWithCoder instead.
+var NewTextSelectionWithCoder = NewNSTextSelectionWithCoder
 
 // Creates a new text selection with the location and selection affinity you
 // provide.
@@ -224,12 +216,8 @@ func NewNSTextSelectionWithLocationAffinity(location NSTextLocation, affinity NS
 	return NSTextSelectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextSelectionWithLocationAffinity] instead.
-//
-//go:fix inline
-func NewTextSelectionWithLocationAffinity(location NSTextLocation, affinity NSTextSelectionAffinity) NSTextSelection {
-	return NewNSTextSelectionWithLocationAffinity(location, affinity)
-}
+// Deprecated: use NewNSTextSelectionWithLocationAffinity instead.
+var NewTextSelectionWithLocationAffinity = NewNSTextSelectionWithLocationAffinity
 
 // Creates a new text selection with the range, selection affinity, and
 // granularity you provide.
@@ -250,12 +238,8 @@ func NewNSTextSelectionWithRangeAffinityGranularity(range_ INSTextRange, affinit
 	return NSTextSelectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextSelectionWithRangeAffinityGranularity] instead.
-//
-//go:fix inline
-func NewTextSelectionWithRangeAffinityGranularity(range_ INSTextRange, affinity NSTextSelectionAffinity, granularity NSTextSelectionGranularity) NSTextSelection {
-	return NewNSTextSelectionWithRangeAffinityGranularity(range_, affinity, granularity)
-}
+// Deprecated: use NewNSTextSelectionWithRangeAffinityGranularity instead.
+var NewTextSelectionWithRangeAffinityGranularity = NewNSTextSelectionWithRangeAffinityGranularity
 
 // Creates a new text selection with the ranges, selection affinity, and
 // granularity you provide.
@@ -276,12 +260,8 @@ func NewNSTextSelectionWithRangesAffinityGranularity(textRanges []NSTextRange, a
 	return NSTextSelectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextSelectionWithRangesAffinityGranularity] instead.
-//
-//go:fix inline
-func NewTextSelectionWithRangesAffinityGranularity(textRanges []NSTextRange, affinity NSTextSelectionAffinity, granularity NSTextSelectionGranularity) NSTextSelection {
-	return NewNSTextSelectionWithRangesAffinityGranularity(textRanges, affinity, granularity)
-}
+// Deprecated: use NewNSTextSelectionWithRangesAffinityGranularity instead.
+var NewTextSelectionWithRangesAffinityGranularity = NewNSTextSelectionWithRangesAffinityGranularity
 
 // Creates a new text selection with the location and selection affinity you
 // provide.

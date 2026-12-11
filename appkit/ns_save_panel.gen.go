@@ -327,12 +327,8 @@ func NewNSSavePanel() NSSavePanel {
 	return rv
 }
 
-// Deprecated: Use [NewNSSavePanel] instead.
-//
-//go:fix inline
-func NewSavePanel() NSSavePanel {
-	return NewNSSavePanel()
-}
+// Deprecated: use NewNSSavePanel instead.
+var NewSavePanel = NewNSSavePanel
 
 // Creates a titled window that contains the specified content view
 // controller.
@@ -364,12 +360,8 @@ func NewNSSavePanelWindowWithContentViewController(contentViewController INSView
 	return NSSavePanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSSavePanelWindowWithContentViewController] instead.
-//
-//go:fix inline
-func NewSavePanelWindowWithContentViewController(contentViewController INSViewController) NSSavePanel {
-	return NewNSSavePanelWindowWithContentViewController(contentViewController)
-}
+// Deprecated: use NewNSSavePanelWindowWithContentViewController instead.
+var NewSavePanelWindowWithContentViewController = NewNSSavePanelWindowWithContentViewController
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -382,12 +374,8 @@ func NewNSSavePanelWithCoder(coder foundation.INSCoder) NSSavePanel {
 	return NSSavePanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSSavePanelWithCoder] instead.
-//
-//go:fix inline
-func NewSavePanelWithCoder(coder foundation.INSCoder) NSSavePanel {
-	return NewNSSavePanelWithCoder(coder)
-}
+// Deprecated: use NewNSSavePanelWithCoder instead.
+var NewSavePanelWithCoder = NewNSSavePanelWithCoder
 
 // Initializes the window with the specified values.
 //
@@ -437,12 +425,8 @@ func NewNSSavePanelWithContentRectStyleMaskBackingDefer(contentRect corefoundati
 	return NSSavePanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSSavePanelWithContentRectStyleMaskBackingDefer] instead.
-//
-//go:fix inline
-func NewSavePanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSSavePanel {
-	return NewNSSavePanelWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
-}
+// Deprecated: use NewNSSavePanelWithContentRectStyleMaskBackingDefer instead.
+var NewSavePanelWithContentRectStyleMaskBackingDefer = NewNSSavePanelWithContentRectStyleMaskBackingDefer
 
 // Initializes an allocated window with the specified values.
 //
@@ -495,12 +479,8 @@ func NewNSSavePanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefo
 	return NSSavePanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSSavePanelWithContentRectStyleMaskBackingDeferScreen] instead.
-//
-//go:fix inline
-func NewSavePanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSSavePanel {
-	return NewNSSavePanelWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
-}
+// Deprecated: use NewNSSavePanelWithContentRectStyleMaskBackingDeferScreen instead.
+var NewSavePanelWithContentRectStyleMaskBackingDeferScreen = NewNSSavePanelWithContentRectStyleMaskBackingDeferScreen
 
 // Presents the panel as a sheet modal to the specified window.
 //
@@ -521,7 +501,8 @@ func NewSavePanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoun
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/beginSheetModal(for:completionHandler:)
 func (s NSSavePanel) BeginSheetModalForWindowCompletionHandler(window INSWindow, handler ModalResponseHandler) {
-	_block1, _ := NewModalResponseBlock(handler)
+	_block1, _cleanup1 := NewModalResponseBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](s.ID, objc.Sel("beginSheetModalForWindow:completionHandler:"), window, _block1)
 }
 
@@ -541,7 +522,8 @@ func (s NSSavePanel) BeginSheetModalForWindowCompletionHandler(window INSWindow,
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/begin(completionHandler:)
 func (s NSSavePanel) BeginWithCompletionHandler(handler ModalResponseHandler) {
-	_block0, _ := NewModalResponseBlock(handler)
+	_block0, _cleanup0 := NewModalResponseBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](s.ID, objc.Sel("beginWithCompletionHandler:"), _block0)
 }
 
@@ -625,8 +607,8 @@ func (_NSSavePanelClass NSSavePanelClass) SavePanel() NSSavePanel {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/url
 func (s NSSavePanel) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](s.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }
 
 // The text to display in the default button.
@@ -704,8 +686,8 @@ func (s NSSavePanel) SetNameFieldStringValue(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/directoryURL
 func (s NSSavePanel) DirectoryURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("directoryURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](s.ID, objc.Sel("directoryURL"))
+	return foundation.NSURL(rv)
 }
 func (s NSSavePanel) SetDirectoryURL(value foundation.NSURL) {
 	objc.Send[struct{}](s.ID, objc.Sel("setDirectoryURL:"), value)
@@ -937,8 +919,8 @@ func (s NSSavePanel) SetTreatsFilePackagesAsDirectories(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/currentContentType
 func (s NSSavePanel) CurrentContentType() uniformtypeidentifiers.UTType {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("currentContentType"))
-	return uniformtypeidentifiers.UTTypeFromID(objc.ID(rv))
+	rv := objc.Send[uniformtypeidentifiers.UTType](s.ID, objc.Sel("currentContentType"))
+	return uniformtypeidentifiers.UTType(rv)
 }
 func (s NSSavePanel) SetCurrentContentType(value uniformtypeidentifiers.UTType) {
 	objc.Send[struct{}](s.ID, objc.Sel("setCurrentContentType:"), value)

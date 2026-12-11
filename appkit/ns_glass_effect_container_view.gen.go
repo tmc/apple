@@ -113,12 +113,8 @@ func NewNSGlassEffectContainerView() NSGlassEffectContainerView {
 	return rv
 }
 
-// Deprecated: Use [NewNSGlassEffectContainerView] instead.
-//
-//go:fix inline
-func NewGlassEffectContainerView() NSGlassEffectContainerView {
-	return NewNSGlassEffectContainerView()
-}
+// Deprecated: use NewNSGlassEffectContainerView instead.
+var NewGlassEffectContainerView = NewNSGlassEffectContainerView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -135,12 +131,8 @@ func NewNSGlassEffectContainerViewWithCoder(coder foundation.INSCoder) NSGlassEf
 	return NSGlassEffectContainerViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSGlassEffectContainerViewWithCoder] instead.
-//
-//go:fix inline
-func NewGlassEffectContainerViewWithCoder(coder foundation.INSCoder) NSGlassEffectContainerView {
-	return NewNSGlassEffectContainerViewWithCoder(coder)
-}
+// Deprecated: use NewNSGlassEffectContainerViewWithCoder instead.
+var NewGlassEffectContainerViewWithCoder = NewNSGlassEffectContainerViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -164,12 +156,8 @@ func NewNSGlassEffectContainerViewWithFrame(frameRect corefoundation.CGRect) NSG
 	return NSGlassEffectContainerViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSGlassEffectContainerViewWithFrame] instead.
-//
-//go:fix inline
-func NewGlassEffectContainerViewWithFrame(frameRect corefoundation.CGRect) NSGlassEffectContainerView {
-	return NewNSGlassEffectContainerViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSGlassEffectContainerViewWithFrame instead.
+var NewGlassEffectContainerViewWithFrame = NewNSGlassEffectContainerViewWithFrame
 
 // The view that contains descendant views to merge together when in proximity
 // to each other.

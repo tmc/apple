@@ -60,7 +60,7 @@
 //   - [Common Security Services Manager]: A set of open source modules underpinning the legacy implementation of the Security framework. ([Cssm_applecspdl_db_change_password_parameters], [Cssm_applecspdl_db_is_locked_parameters], [Cssm_applecspdl_db_settings_parameters], [Cssm_appledl_open_parameters], [Cssm_authorizationgroup])
 //   - [Secure Transport]: Secure network communication using standardized transport layer security mechanisms. ([SSLProtocolSide], [SSLConnectionType], [SSLSessionOption], [SSLReadFunc], [SSLWriteFunc])
 //   - [Secure Download]: Implement Apple’s Secure Download System in macOS.
-//   - [Security legacy reference]: Learn about legacy APIs. ([MDS_HANDLE], [OS_sec_certificate], [OS_sec_identity], [OS_sec_object], [OS_sec_protocol_metadata])
+//   - [Security legacy reference]: Learn about legacy APIs. ([MDS_HANDLE], [SecAsn1Template])
 //
 // # Variables
 //

@@ -64,7 +64,6 @@ func OS_os_workgroup_intervalFromID(id objc.ID) OSOSWorkgroupInterval {
 // See: https://developer.apple.com/documentation/os/OS_os_workgroup_interval-c.class
 type IOSOSWorkgroupInterval interface {
 	IOSOSWorkgroup
-	OS_os_workgroup_interval
 }
 
 // Init initializes the instance.
@@ -86,11 +85,5 @@ func NewOSOSWorkgroupInterval() OSOSWorkgroupInterval {
 	return rv
 }
 
-// Deprecated: Use [NewOSOSWorkgroupInterval] instead.
-//
-//go:fix inline
-func NewOS_os_workgroup_interval() OSOSWorkgroupInterval {
-	return NewOSOSWorkgroupInterval()
-}
-
-// Protocol methods for OS_os_workgroup_interval
+// Deprecated: use NewOSOSWorkgroupInterval instead.
+var NewOS_os_workgroup_interval = NewOSOSWorkgroupInterval

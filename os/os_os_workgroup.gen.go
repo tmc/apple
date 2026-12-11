@@ -83,9 +83,5 @@ func NewOSOSWorkgroup() OSOSWorkgroup {
 	return rv
 }
 
-// Deprecated: Use [NewOSOSWorkgroup] instead.
-//
-//go:fix inline
-func NewOS_os_workgroup() OSOSWorkgroup {
-	return NewOSOSWorkgroup()
-}
+// Deprecated: use NewOSOSWorkgroup instead.
+var NewOS_os_workgroup = NewOSOSWorkgroup

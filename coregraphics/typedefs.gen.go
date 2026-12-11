@@ -6,7 +6,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/objectivec"
 )
 
 // CGBitmapContextReleaseDataCallback is a callback function used to release data associate with the bitmap context.
@@ -121,10 +120,14 @@ type CGDisplayConfigRef uintptr
 
 // CGDisplayCount is the number of displays in various lists.
 //
+// Deprecated: Use uint32_t instead.
+//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayCount
 type CGDisplayCount = uint32
 
 // CGDisplayErr is a uniform type for result codes returned by functions in Quartz Display Services.
+//
+// Deprecated: Use [CGError](<https://developer.apple.com/documentation/CoreGraphics/CGError>) instead.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayErr
 type CGDisplayErr = CGError
@@ -157,7 +160,7 @@ type CGDisplayReservationInterval = float32
 // CGDisplayStreamFrameAvailableHandler is a block called when a data stream has a new frame event to process.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStreamFrameAvailableHandler
-type CGDisplayStreamFrameAvailableHandler = func(CGDisplayStreamFrameStatus, uint64, objectivec.IObject, *CGDisplayStreamUpdateRef)
+type CGDisplayStreamFrameAvailableHandler = func(CGDisplayStreamFrameStatus, uint64, unsafe.Pointer, *CGDisplayStreamUpdateRef)
 
 // CGDisplayStreamRef is a reference to a display stream object.
 //

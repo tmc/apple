@@ -70,8 +70,7 @@ func (nc NSAccessibilityCustomActionClass) Alloc() NSAccessibilityCustomAction {
 //
 // # Getting the Action
 //
-//   - [NSAccessibilityCustomAction.Handler]: The closure that handles the execution of the action.
-//   - [NSAccessibilityCustomAction.SetHandler]
+//   - [NSAccessibilityCustomAction.SetHandler]: The closure that handles the execution of the action.
 //   - [NSAccessibilityCustomAction.Target]: The object that performs the action through a selector.
 //   - [NSAccessibilityCustomAction.SetTarget]
 //   - [NSAccessibilityCustomAction.Selector]: The method to call on the target to perform the action.
@@ -106,8 +105,7 @@ func NSAccessibilityCustomActionFromID(id objc.ID) NSAccessibilityCustomAction {
 //
 // # Getting the Action
 //
-//   - [INSAccessibilityCustomAction.Handler]: The closure that handles the execution of the action.
-//   - [INSAccessibilityCustomAction.SetHandler]
+//   - [INSAccessibilityCustomAction.SetHandler]: The closure that handles the execution of the action.
 //   - [INSAccessibilityCustomAction.Target]: The object that performs the action through a selector.
 //   - [INSAccessibilityCustomAction.SetTarget]
 //   - [INSAccessibilityCustomAction.Selector]: The method to call on the target to perform the action.
@@ -133,7 +131,6 @@ type INSAccessibilityCustomAction interface {
 	// Topic: Getting the Action
 
 	// The closure that handles the execution of the action.
-	Handler() BoolVoidHandler
 	SetHandler(value BoolVoidHandler)
 	// The object that performs the action through a selector.
 	Target() objectivec.Object
@@ -162,12 +159,8 @@ func NewNSAccessibilityCustomAction() NSAccessibilityCustomAction {
 	return rv
 }
 
-// Deprecated: Use [NewNSAccessibilityCustomAction] instead.
-//
-//go:fix inline
-func NewAccessibilityCustomAction() NSAccessibilityCustomAction {
-	return NewNSAccessibilityCustomAction()
-}
+// Deprecated: use NewNSAccessibilityCustomAction instead.
+var NewAccessibilityCustomAction = NewNSAccessibilityCustomAction
 
 // Creates a custom action object with the specified name and handler.
 //
@@ -178,12 +171,8 @@ func NewNSAccessibilityCustomActionWithNameHandler(name string, handler bool) NS
 	return NSAccessibilityCustomActionFromID(rv)
 }
 
-// Deprecated: Use [NewNSAccessibilityCustomActionWithNameHandler] instead.
-//
-//go:fix inline
-func NewAccessibilityCustomActionWithNameHandler(name string, handler bool) NSAccessibilityCustomAction {
-	return NewNSAccessibilityCustomActionWithNameHandler(name, handler)
-}
+// Deprecated: use NewNSAccessibilityCustomActionWithNameHandler instead.
+var NewAccessibilityCustomActionWithNameHandler = NewNSAccessibilityCustomActionWithNameHandler
 
 // Creates a custom action object with the specified name, target, and
 // selector.
@@ -195,12 +184,8 @@ func NewNSAccessibilityCustomActionWithNameTargetSelector(name string, target ob
 	return NSAccessibilityCustomActionFromID(rv)
 }
 
-// Deprecated: Use [NewNSAccessibilityCustomActionWithNameTargetSelector] instead.
-//
-//go:fix inline
-func NewAccessibilityCustomActionWithNameTargetSelector(name string, target objectivec.NSObject, selector objc.SEL) NSAccessibilityCustomAction {
-	return NewNSAccessibilityCustomActionWithNameTargetSelector(name, target, selector)
-}
+// Deprecated: use NewNSAccessibilityCustomActionWithNameTargetSelector instead.
+var NewAccessibilityCustomActionWithNameTargetSelector = NewNSAccessibilityCustomActionWithNameTargetSelector
 
 // Creates a custom action object with the specified name and handler.
 //
@@ -233,11 +218,6 @@ func (a NSAccessibilityCustomAction) SetName(value string) {
 // The closure that handles the execution of the action.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityCustomAction/handler
-func (a NSAccessibilityCustomAction) Handler() BoolVoidHandler {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("handler"))
-	_ = rv
-	return nil
-}
 func (a NSAccessibilityCustomAction) SetHandler(value BoolVoidHandler) {
 	block, cleanup := NewBoolVoidBlock(value)
 	defer cleanup()

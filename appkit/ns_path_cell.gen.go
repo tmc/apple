@@ -329,12 +329,8 @@ func NewNSPathCell() NSPathCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSPathCell] instead.
-//
-//go:fix inline
-func NewPathCell() NSPathCell {
-	return NewNSPathCell()
-}
+// Deprecated: use NewNSPathCell instead.
+var NewPathCell = NewNSPathCell
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -358,12 +354,8 @@ func NewNSPathCellImageCell(image INSImage) NSPathCell {
 	return NSPathCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPathCellImageCell] instead.
-//
-//go:fix inline
-func NewPathCellImageCell(image INSImage) NSPathCell {
-	return NewNSPathCellImageCell(image)
-}
+// Deprecated: use NewNSPathCellImageCell instead.
+var NewPathCellImageCell = NewNSPathCellImageCell
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -390,12 +382,8 @@ func NewNSPathCellTextCell(string_ string) NSPathCell {
 	return NSPathCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPathCellTextCell] instead.
-//
-//go:fix inline
-func NewPathCellTextCell(string_ string) NSPathCell {
-	return NewNSPathCellTextCell(string_)
-}
+// Deprecated: use NewNSPathCellTextCell instead.
+var NewPathCellTextCell = NewNSPathCellTextCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
@@ -404,12 +392,8 @@ func NewNSPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
 	return NSPathCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSPathCellWithCoder] instead.
-//
-//go:fix inline
-func NewPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
-	return NewNSPathCellWithCoder(coder)
-}
+// Deprecated: use NewNSPathCellWithCoder instead.
+var NewPathCellWithCoder = NewNSPathCellWithCoder
 
 // Displays the cell component over which the mouse is hovering.
 //
@@ -707,8 +691,8 @@ func (p NSPathCell) SetPathStyle(value NSPathStyle) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathCell/placeholderAttributedString
 func (p NSPathCell) PlaceholderAttributedString() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("placeholderAttributedString"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](p.ID, objc.Sel("placeholderAttributedString"))
+	return foundation.NSAttributedString(rv)
 }
 func (p NSPathCell) SetPlaceholderAttributedString(value foundation.NSAttributedString) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPlaceholderAttributedString:"), value)
@@ -789,8 +773,8 @@ func (p NSPathCell) SetDoubleAction(value objc.SEL) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathCell/url
 func (p NSPathCell) URL() foundation.NSURL {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](p.ID, objc.Sel("URL"))
+	return foundation.NSURL(rv)
 }
 func (p NSPathCell) SetURL(value foundation.NSURL) {
 	objc.Send[struct{}](p.ID, objc.Sel("setURL:"), value)

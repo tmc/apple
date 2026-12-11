@@ -81,12 +81,8 @@ func NewNSInputManager() NSInputManager {
 	return rv
 }
 
-// Deprecated: Use [NewNSInputManager] instead.
-//
-//go:fix inline
-func NewInputManager() NSInputManager {
-	return NewNSInputManager()
-}
+// Deprecated: use NewNSInputManager instead.
+var NewInputManager = NewNSInputManager
 
 // See: https://developer.apple.com/documentation/AppKit/NSInputManager/initWithName:host:
 func NewNSInputManagerWithNameHost(inputServerName string, hostName string) NSInputManager {
@@ -95,11 +91,7 @@ func NewNSInputManagerWithNameHost(inputServerName string, hostName string) NSIn
 	return NSInputManagerFromID(rv)
 }
 
-// Deprecated: Use [NewNSInputManagerWithNameHost] instead.
-//
-//go:fix inline
-func NewInputManagerWithNameHost(inputServerName string, hostName string) NSInputManager {
-	return NewNSInputManagerWithNameHost(inputServerName, hostName)
-}
+// Deprecated: use NewNSInputManagerWithNameHost instead.
+var NewInputManagerWithNameHost = NewNSInputManagerWithNameHost
 
 // Protocol methods for NSTextInput

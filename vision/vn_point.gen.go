@@ -141,12 +141,8 @@ func NewVNPoint() VNPoint {
 	return rv
 }
 
-// Deprecated: Use [NewVNPoint] instead.
-//
-//go:fix inline
-func NewPoint() VNPoint {
-	return NewVNPoint()
-}
+// Deprecated: use NewVNPoint instead.
+var NewPoint = NewVNPoint
 
 // See: https://developer.apple.com/documentation/Vision/VNPoint/init(coder:)
 func NewVNPointWithCoder(coder foundation.INSCoder) VNPoint {
@@ -155,12 +151,8 @@ func NewVNPointWithCoder(coder foundation.INSCoder) VNPoint {
 	return VNPointFromID(rv)
 }
 
-// Deprecated: Use [NewVNPointWithCoder] instead.
-//
-//go:fix inline
-func NewPointWithCoder(coder foundation.INSCoder) VNPoint {
-	return NewVNPointWithCoder(coder)
-}
+// Deprecated: use NewVNPointWithCoder instead.
+var NewPointWithCoder = NewVNPointWithCoder
 
 // Creates a point object from the specified Core Graphics point.
 //
@@ -173,12 +165,8 @@ func NewVNPointWithLocation(location corefoundation.CGPoint) VNPoint {
 	return VNPointFromID(rv)
 }
 
-// Deprecated: Use [NewVNPointWithLocation] instead.
-//
-//go:fix inline
-func NewPointWithLocation(location corefoundation.CGPoint) VNPoint {
-	return NewVNPointWithLocation(location)
-}
+// Deprecated: use NewVNPointWithLocation instead.
+var NewPointWithLocation = NewVNPointWithLocation
 
 // Creates a point object with the specified coordinates.
 //
@@ -193,12 +181,8 @@ func NewVNPointWithXY(x float64, y float64) VNPoint {
 	return VNPointFromID(rv)
 }
 
-// Deprecated: Use [NewVNPointWithXY] instead.
-//
-//go:fix inline
-func NewPointWithXY(x float64, y float64) VNPoint {
-	return NewVNPointWithXY(x, y)
-}
+// Deprecated: use NewVNPointWithXY instead.
+var NewPointWithXY = NewVNPointWithXY
 
 // Creates a point object with the specified coordinates.
 //

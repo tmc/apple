@@ -101,12 +101,8 @@ func NewVNRecognizedPoint() VNRecognizedPoint {
 	return rv
 }
 
-// Deprecated: Use [NewVNRecognizedPoint] instead.
-//
-//go:fix inline
-func NewRecognizedPoint() VNRecognizedPoint {
-	return NewVNRecognizedPoint()
-}
+// Deprecated: use NewVNRecognizedPoint instead.
+var NewRecognizedPoint = NewVNRecognizedPoint
 
 // See: https://developer.apple.com/documentation/Vision/VNPoint/init(coder:)
 func NewVNRecognizedPointWithCoder(coder foundation.INSCoder) VNRecognizedPoint {
@@ -115,12 +111,8 @@ func NewVNRecognizedPointWithCoder(coder foundation.INSCoder) VNRecognizedPoint 
 	return VNRecognizedPointFromID(rv)
 }
 
-// Deprecated: Use [NewVNRecognizedPointWithCoder] instead.
-//
-//go:fix inline
-func NewRecognizedPointWithCoder(coder foundation.INSCoder) VNRecognizedPoint {
-	return NewVNRecognizedPointWithCoder(coder)
-}
+// Deprecated: use NewVNRecognizedPointWithCoder instead.
+var NewRecognizedPointWithCoder = NewVNRecognizedPointWithCoder
 
 // Creates a point object from the specified Core Graphics point.
 //
@@ -133,12 +125,8 @@ func NewVNRecognizedPointWithLocation(location corefoundation.CGPoint) VNRecogni
 	return VNRecognizedPointFromID(rv)
 }
 
-// Deprecated: Use [NewVNRecognizedPointWithLocation] instead.
-//
-//go:fix inline
-func NewRecognizedPointWithLocation(location corefoundation.CGPoint) VNRecognizedPoint {
-	return NewVNRecognizedPointWithLocation(location)
-}
+// Deprecated: use NewVNRecognizedPointWithLocation instead.
+var NewRecognizedPointWithLocation = NewVNRecognizedPointWithLocation
 
 // Creates a point object with the specified coordinates.
 //
@@ -153,12 +141,8 @@ func NewVNRecognizedPointWithXY(x float64, y float64) VNRecognizedPoint {
 	return VNRecognizedPointFromID(rv)
 }
 
-// Deprecated: Use [NewVNRecognizedPointWithXY] instead.
-//
-//go:fix inline
-func NewRecognizedPointWithXY(x float64, y float64) VNRecognizedPoint {
-	return NewVNRecognizedPointWithXY(x, y)
-}
+// Deprecated: use NewVNRecognizedPointWithXY instead.
+var NewRecognizedPointWithXY = NewVNRecognizedPointWithXY
 
 // The point’s identifier label.
 //

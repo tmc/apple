@@ -119,12 +119,8 @@ func NewVNDetectFaceLandmarksRequest() VNDetectFaceLandmarksRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNDetectFaceLandmarksRequest] instead.
-//
-//go:fix inline
-func NewDetectFaceLandmarksRequest() VNDetectFaceLandmarksRequest {
-	return NewVNDetectFaceLandmarksRequest()
-}
+// Deprecated: use NewVNDetectFaceLandmarksRequest instead.
+var NewDetectFaceLandmarksRequest = NewVNDetectFaceLandmarksRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -138,18 +134,15 @@ func NewDetectFaceLandmarksRequest() VNDetectFaceLandmarksRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNDetectFaceLandmarksRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectFaceLandmarksRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNDetectFaceLandmarksRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectFaceLandmarksRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectFaceLandmarksRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewDetectFaceLandmarksRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectFaceLandmarksRequest {
-	return NewVNDetectFaceLandmarksRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNDetectFaceLandmarksRequestWithCompletionHandler instead.
+var NewDetectFaceLandmarksRequestWithCompletionHandler = NewVNDetectFaceLandmarksRequestWithCompletionHandler
 
 // An array of [VNFaceObservation] objects to process as part of the request.
 //

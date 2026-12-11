@@ -322,12 +322,8 @@ func NewNSObjectController() NSObjectController {
 	return rv
 }
 
-// Deprecated: Use [NewNSObjectController] instead.
-//
-//go:fix inline
-func NewObjectController() NSObjectController {
-	return NewNSObjectController()
-}
+// Deprecated: use NewNSObjectController instead.
+var NewObjectController = NewNSObjectController
 
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(coder:)
 func NewNSObjectControllerWithCoder(coder foundation.INSCoder) NSObjectController {
@@ -336,12 +332,8 @@ func NewNSObjectControllerWithCoder(coder foundation.INSCoder) NSObjectControlle
 	return NSObjectControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSObjectControllerWithCoder] instead.
-//
-//go:fix inline
-func NewObjectControllerWithCoder(coder foundation.INSCoder) NSObjectController {
-	return NewNSObjectControllerWithCoder(coder)
-}
+// Deprecated: use NewNSObjectControllerWithCoder instead.
+var NewObjectControllerWithCoder = NewNSObjectControllerWithCoder
 
 // Initializes and returns an [NSObjectController] object with the given
 // content.
@@ -360,12 +352,8 @@ func NewNSObjectControllerWithContent(content objectivec.IObject) NSObjectContro
 	return NSObjectControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSObjectControllerWithContent] instead.
-//
-//go:fix inline
-func NewObjectControllerWithContent(content objectivec.IObject) NSObjectController {
-	return NewNSObjectControllerWithContent(content)
-}
+// Deprecated: use NewNSObjectControllerWithContent instead.
+var NewObjectControllerWithContent = NewNSObjectControllerWithContent
 
 // Initializes and returns an [NSObjectController] object with the given
 // content.
@@ -532,8 +520,8 @@ func (o NSObjectController) Fetch(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/defaultFetchRequest()
 func (o NSObjectController) DefaultFetchRequest() coredata.NSFetchRequest {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("defaultFetchRequest"))
-	return coredata.NSFetchRequestFromID(rv)
+	rv := objc.Send[coredata.NSFetchRequest](o.ID, objc.Sel("defaultFetchRequest"))
+	return coredata.NSFetchRequest(rv)
 }
 
 // Subclasses should override this method to customize a fetch request, for
@@ -717,8 +705,8 @@ func (o NSObjectController) SetUsesLazyFetching(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/fetchPredicate
 func (o NSObjectController) FetchPredicate() foundation.NSPredicate {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("fetchPredicate"))
-	return foundation.NSPredicateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSPredicate](o.ID, objc.Sel("fetchPredicate"))
+	return foundation.NSPredicate(rv)
 }
 func (o NSObjectController) SetFetchPredicate(value foundation.NSPredicate) {
 	objc.Send[struct{}](o.ID, objc.Sel("setFetchPredicate:"), value)
@@ -728,8 +716,8 @@ func (o NSObjectController) SetFetchPredicate(value foundation.NSPredicate) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/managedObjectContext
 func (o NSObjectController) ManagedObjectContext() coredata.NSManagedObjectContext {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("managedObjectContext"))
-	return coredata.NSManagedObjectContextFromID(objc.ID(rv))
+	rv := objc.Send[coredata.NSManagedObjectContext](o.ID, objc.Sel("managedObjectContext"))
+	return coredata.NSManagedObjectContext(rv)
 }
 func (o NSObjectController) SetManagedObjectContext(value coredata.NSManagedObjectContext) {
 	objc.Send[struct{}](o.ID, objc.Sel("setManagedObjectContext:"), value)

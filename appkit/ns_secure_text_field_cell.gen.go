@@ -107,12 +107,8 @@ func NewNSSecureTextFieldCell() NSSecureTextFieldCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSSecureTextFieldCell] instead.
-//
-//go:fix inline
-func NewSecureTextFieldCell() NSSecureTextFieldCell {
-	return NewNSSecureTextFieldCell()
-}
+// Deprecated: use NewNSSecureTextFieldCell instead.
+var NewSecureTextFieldCell = NewNSSecureTextFieldCell
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -136,12 +132,8 @@ func NewNSSecureTextFieldCellImageCell(image INSImage) NSSecureTextFieldCell {
 	return NSSecureTextFieldCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSSecureTextFieldCellImageCell] instead.
-//
-//go:fix inline
-func NewSecureTextFieldCellImageCell(image INSImage) NSSecureTextFieldCell {
-	return NewNSSecureTextFieldCellImageCell(image)
-}
+// Deprecated: use NewNSSecureTextFieldCellImageCell instead.
+var NewSecureTextFieldCellImageCell = NewNSSecureTextFieldCellImageCell
 
 // Initializes a text field cell that displays the specified string.
 //
@@ -158,12 +150,8 @@ func NewNSSecureTextFieldCellTextCell(string_ string) NSSecureTextFieldCell {
 	return NSSecureTextFieldCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSSecureTextFieldCellTextCell] instead.
-//
-//go:fix inline
-func NewSecureTextFieldCellTextCell(string_ string) NSSecureTextFieldCell {
-	return NewNSSecureTextFieldCellTextCell(string_)
-}
+// Deprecated: use NewNSSecureTextFieldCellTextCell instead.
+var NewSecureTextFieldCellTextCell = NewNSSecureTextFieldCellTextCell
 
 // Initializes a text field cell from data in the provided unarchiver.
 //
@@ -180,12 +168,8 @@ func NewNSSecureTextFieldCellWithCoder(coder foundation.INSCoder) NSSecureTextFi
 	return NSSecureTextFieldCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSSecureTextFieldCellWithCoder] instead.
-//
-//go:fix inline
-func NewSecureTextFieldCellWithCoder(coder foundation.INSCoder) NSSecureTextFieldCell {
-	return NewNSSecureTextFieldCellWithCoder(coder)
-}
+// Deprecated: use NewNSSecureTextFieldCellWithCoder instead.
+var NewSecureTextFieldCellWithCoder = NewNSSecureTextFieldCellWithCoder
 
 // A Boolean that indicates whether the receiver echoes a bullet character
 // rather than each character typed.

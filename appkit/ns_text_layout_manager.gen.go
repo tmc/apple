@@ -63,8 +63,7 @@ func (nc NSTextLayoutManagerClass) Alloc() NSTextLayoutManager {
 //
 //   - [NSTextLayoutManager.LayoutQueue]: The queue that the framework dispatches layout operations on.
 //   - [NSTextLayoutManager.SetLayoutQueue]
-//   - [NSTextLayoutManager.RenderingAttributesValidator]: A callback block that the framework invokes whenever the text layout manager needs to validate the rendering attributes for the range.
-//   - [NSTextLayoutManager.SetRenderingAttributesValidator]
+//   - [NSTextLayoutManager.SetRenderingAttributesValidator]: A callback block that the framework invokes whenever the text layout manager needs to validate the rendering attributes for the range.
 //   - [NSTextLayoutManager.UsesFontLeading]: A Boolean value that controls whether the framework uses the leading information specified by the font when laying out text.
 //   - [NSTextLayoutManager.SetUsesFontLeading]
 //   - [NSTextLayoutManager.UsesHyphenation]: A Boolean values that controls whether the text layout manager attempts to hyphenate when wrapping lines.
@@ -142,8 +141,7 @@ func NSTextLayoutManagerFromID(id objc.ID) NSTextLayoutManager {
 //
 //   - [INSTextLayoutManager.LayoutQueue]: The queue that the framework dispatches layout operations on.
 //   - [INSTextLayoutManager.SetLayoutQueue]
-//   - [INSTextLayoutManager.RenderingAttributesValidator]: A callback block that the framework invokes whenever the text layout manager needs to validate the rendering attributes for the range.
-//   - [INSTextLayoutManager.SetRenderingAttributesValidator]
+//   - [INSTextLayoutManager.SetRenderingAttributesValidator]: A callback block that the framework invokes whenever the text layout manager needs to validate the rendering attributes for the range.
 //   - [INSTextLayoutManager.UsesFontLeading]: A Boolean value that controls whether the framework uses the leading information specified by the font when laying out text.
 //   - [INSTextLayoutManager.SetUsesFontLeading]
 //   - [INSTextLayoutManager.UsesHyphenation]: A Boolean values that controls whether the text layout manager attempts to hyphenate when wrapping lines.
@@ -210,7 +208,6 @@ type INSTextLayoutManager interface {
 	LayoutQueue() foundation.OperationQueue
 	SetLayoutQueue(value foundation.OperationQueue)
 	// A callback block that the framework invokes whenever the text layout manager needs to validate the rendering attributes for the range.
-	RenderingAttributesValidator() TextLayoutManagerTextLayoutFragmentHandler
 	SetRenderingAttributesValidator(value TextLayoutManagerTextLayoutFragmentHandler)
 	// A Boolean value that controls whether the framework uses the leading information specified by the font when laying out text.
 	UsesFontLeading() bool
@@ -332,12 +329,8 @@ func NewNSTextLayoutManager() NSTextLayoutManager {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextLayoutManager] instead.
-//
-//go:fix inline
-func NewTextLayoutManager() NSTextLayoutManager {
-	return NewNSTextLayoutManager()
-}
+// Deprecated: use NewNSTextLayoutManager instead.
+var NewTextLayoutManager = NewNSTextLayoutManager
 
 // Creates a new text layout manager with the coder you provide.
 //
@@ -352,12 +345,8 @@ func NewNSTextLayoutManagerWithCoder(coder foundation.INSCoder) NSTextLayoutMana
 	return NSTextLayoutManagerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextLayoutManagerWithCoder] instead.
-//
-//go:fix inline
-func NewTextLayoutManagerWithCoder(coder foundation.INSCoder) NSTextLayoutManager {
-	return NewNSTextLayoutManagerWithCoder(coder)
-}
+// Deprecated: use NewNSTextLayoutManagerWithCoder instead.
+var NewTextLayoutManagerWithCoder = NewNSTextLayoutManagerWithCoder
 
 // Creates a new text layout manager with the coder you provide.
 //
@@ -833,8 +822,8 @@ func (t NSTextLayoutManager) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/layoutQueue
 func (t NSTextLayoutManager) LayoutQueue() foundation.OperationQueue {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("layoutQueue"))
-	return foundation.OperationQueueFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSOperationQueue](t.ID, objc.Sel("layoutQueue"))
+	return foundation.OperationQueue(rv)
 }
 func (t NSTextLayoutManager) SetLayoutQueue(value foundation.OperationQueue) {
 	objc.Send[struct{}](t.ID, objc.Sel("setLayoutQueue:"), value)
@@ -850,11 +839,6 @@ func (t NSTextLayoutManager) SetLayoutQueue(value foundation.OperationQueue) {
 // `textLayoutFragment`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/renderingAttributesValidator
-func (t NSTextLayoutManager) RenderingAttributesValidator() TextLayoutManagerTextLayoutFragmentHandler {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("renderingAttributesValidator"))
-	_ = rv
-	return nil
-}
 func (t NSTextLayoutManager) SetRenderingAttributesValidator(value TextLayoutManagerTextLayoutFragmentHandler) {
 	block, cleanup := NewTextLayoutManagerTextLayoutFragmentBlock(value)
 	defer cleanup()

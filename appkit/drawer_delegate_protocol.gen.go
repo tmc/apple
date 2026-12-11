@@ -167,12 +167,9 @@ type NSDrawerDelegateConfig struct {
 
 // NewNSDrawerDelegate creates an Objective-C object implementing the [NSDrawerDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSDrawerDelegateObject] satisfies the [NSDrawerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -181,168 +178,164 @@ type NSDrawerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsdrawerdelegate
 func NewNSDrawerDelegate(config NSDrawerDelegateConfig) NSDrawerDelegateObject {
-	instance, err := delegateClassNSDrawerDelegate.New(&config, []bool{
-		config.ShouldOpen != nil,
-		config.WillOpen != nil,
-		config.DidOpen != nil,
-		config.ShouldClose != nil,
-		config.WillClose != nil,
-		config.DidClose != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSDrawerDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSDrawerDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ShouldOpen != nil {
+		fn := config.ShouldOpen
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("drawerShouldOpen:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSDrawerDelegate", "drawerShouldOpen:")
+					}
+				}()
+				sender := NSDrawerFromID(senderID)
+				_delegateResult := fn(sender)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.WillOpen != nil {
+		fn := config.WillOpen
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("drawerWillOpen:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSDrawerDelegate", "drawerWillOpen:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidOpen != nil {
+		fn := config.DidOpen
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("drawerDidOpen:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSDrawerDelegate", "drawerDidOpen:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ShouldClose != nil {
+		fn := config.ShouldClose
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("drawerShouldClose:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSDrawerDelegate", "drawerShouldClose:")
+					}
+				}()
+				sender := NSDrawerFromID(senderID)
+				_delegateResult := fn(sender)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.WillClose != nil {
+		fn := config.WillClose
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("drawerWillClose:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSDrawerDelegate", "drawerWillClose:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidClose != nil {
+		fn := config.DidClose
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("drawerDidClose:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSDrawerDelegate", "drawerDidClose:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSDrawerDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSDrawerDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSDrawerDelegateObjectFromID(instance)
 }
-
-// delegateClassNSDrawerDelegate holds the Objective-C classes behind
-// [NewNSDrawerDelegate]. Its methods are shared by every object and find the
-// object's [NSDrawerDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSDrawerDelegate = objc.NewDelegateClass("NSDrawerDelegate",
-	objc.DelegateMethod{
-		Selector: "drawerShouldOpen:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSDrawerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldOpen == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldOpen
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSDrawerDelegate", "drawerShouldOpen:")
-				}
-			}()
-			sender := NSDrawerFromID(senderID)
-			_delegateResult = fn(sender)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "drawerWillOpen:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSDrawerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillOpen == nil {
-				return
-			}
-			fn := _delegateConfig.WillOpen
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSDrawerDelegate", "drawerWillOpen:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "drawerDidOpen:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSDrawerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidOpen == nil {
-				return
-			}
-			fn := _delegateConfig.DidOpen
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSDrawerDelegate", "drawerDidOpen:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "drawerShouldClose:",
-		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSDrawerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldClose == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldClose
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSDrawerDelegate", "drawerShouldClose:")
-				}
-			}()
-			sender := NSDrawerFromID(senderID)
-			_delegateResult = fn(sender)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "drawerWillClose:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSDrawerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillClose == nil {
-				return
-			}
-			fn := _delegateConfig.WillClose
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSDrawerDelegate", "drawerWillClose:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "drawerDidClose:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSDrawerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidClose == nil {
-				return
-			}
-			fn := _delegateConfig.DidClose
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSDrawerDelegate", "drawerDidClose:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-)

@@ -415,12 +415,8 @@ func NewNSCollectionViewFlowLayout() NSCollectionViewFlowLayout {
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionViewFlowLayout] instead.
-//
-//go:fix inline
-func NewCollectionViewFlowLayout() NSCollectionViewFlowLayout {
-	return NewNSCollectionViewFlowLayout()
-}
+// Deprecated: use NewNSCollectionViewFlowLayout instead.
+var NewCollectionViewFlowLayout = NewNSCollectionViewFlowLayout
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
 func NewNSCollectionViewFlowLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewFlowLayout {
@@ -429,12 +425,8 @@ func NewNSCollectionViewFlowLayoutWithCoder(coder foundation.INSCoder) NSCollect
 	return NSCollectionViewFlowLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewFlowLayoutWithCoder] instead.
-//
-//go:fix inline
-func NewCollectionViewFlowLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewFlowLayout {
-	return NewNSCollectionViewFlowLayoutWithCoder(coder)
-}
+// Deprecated: use NewNSCollectionViewFlowLayoutWithCoder instead.
+var NewCollectionViewFlowLayoutWithCoder = NewNSCollectionViewFlowLayoutWithCoder
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewFlowLayout/collapseSection(at:)
 func (c NSCollectionViewFlowLayout) CollapseSectionAtIndex(sectionIndex uint) {

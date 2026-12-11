@@ -112,12 +112,8 @@ func NewVNDetectHumanHandPoseRequest() VNDetectHumanHandPoseRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNDetectHumanHandPoseRequest] instead.
-//
-//go:fix inline
-func NewDetectHumanHandPoseRequest() VNDetectHumanHandPoseRequest {
-	return NewVNDetectHumanHandPoseRequest()
-}
+// Deprecated: use NewVNDetectHumanHandPoseRequest instead.
+var NewDetectHumanHandPoseRequest = NewVNDetectHumanHandPoseRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -131,18 +127,15 @@ func NewDetectHumanHandPoseRequest() VNDetectHumanHandPoseRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNDetectHumanHandPoseRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanHandPoseRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNDetectHumanHandPoseRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectHumanHandPoseRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectHumanHandPoseRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewDetectHumanHandPoseRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanHandPoseRequest {
-	return NewVNDetectHumanHandPoseRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNDetectHumanHandPoseRequestWithCompletionHandler instead.
+var NewDetectHumanHandPoseRequestWithCompletionHandler = NewVNDetectHumanHandPoseRequestWithCompletionHandler
 
 // Retrieves the supported joint names.
 //

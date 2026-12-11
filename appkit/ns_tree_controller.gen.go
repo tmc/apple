@@ -323,12 +323,8 @@ func NewNSTreeController() NSTreeController {
 	return rv
 }
 
-// Deprecated: Use [NewNSTreeController] instead.
-//
-//go:fix inline
-func NewTreeController() NSTreeController {
-	return NewNSTreeController()
-}
+// Deprecated: use NewNSTreeController instead.
+var NewTreeController = NewNSTreeController
 
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(coder:)
 func NewNSTreeControllerWithCoder(coder foundation.INSCoder) NSTreeController {
@@ -337,12 +333,8 @@ func NewNSTreeControllerWithCoder(coder foundation.INSCoder) NSTreeController {
 	return NSTreeControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTreeControllerWithCoder] instead.
-//
-//go:fix inline
-func NewTreeControllerWithCoder(coder foundation.INSCoder) NSTreeController {
-	return NewNSTreeControllerWithCoder(coder)
-}
+// Deprecated: use NewNSTreeControllerWithCoder instead.
+var NewTreeControllerWithCoder = NewNSTreeControllerWithCoder
 
 // Initializes and returns an [NSObjectController] object with the given
 // content.
@@ -361,12 +353,8 @@ func NewNSTreeControllerWithContent(content objectivec.IObject) NSTreeController
 	return NSTreeControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTreeControllerWithContent] instead.
-//
-//go:fix inline
-func NewTreeControllerWithContent(content objectivec.IObject) NSTreeController {
-	return NewNSTreeControllerWithContent(content)
-}
+// Deprecated: use NewNSTreeControllerWithContent instead.
+var NewTreeControllerWithContent = NewNSTreeControllerWithContent
 
 // Use this method to trigger reordering of the tree controller’s content.
 //
@@ -669,8 +657,8 @@ func (t NSTreeController) ArrangedObjects() INSTreeNode {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/selectionIndexPath
 func (t NSTreeController) SelectionIndexPath() foundation.NSIndexPath {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("selectionIndexPath"))
-	return foundation.NSIndexPathFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSIndexPath](t.ID, objc.Sel("selectionIndexPath"))
+	return foundation.NSIndexPath(rv)
 }
 
 // An array containing the index paths of the currently selected objects.

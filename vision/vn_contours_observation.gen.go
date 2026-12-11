@@ -120,12 +120,8 @@ func NewVNContoursObservation() VNContoursObservation {
 	return rv
 }
 
-// Deprecated: Use [NewVNContoursObservation] instead.
-//
-//go:fix inline
-func NewContoursObservation() VNContoursObservation {
-	return NewVNContoursObservation()
-}
+// Deprecated: use NewVNContoursObservation instead.
+var NewContoursObservation = NewVNContoursObservation
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNContoursObservationWithCoder(coder foundation.INSCoder) VNContoursObservation {
@@ -134,12 +130,8 @@ func NewVNContoursObservationWithCoder(coder foundation.INSCoder) VNContoursObse
 	return VNContoursObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNContoursObservationWithCoder] instead.
-//
-//go:fix inline
-func NewContoursObservationWithCoder(coder foundation.INSCoder) VNContoursObservation {
-	return NewVNContoursObservationWithCoder(coder)
-}
+// Deprecated: use NewVNContoursObservationWithCoder instead.
+var NewContoursObservationWithCoder = NewVNContoursObservationWithCoder
 
 // Retrieves the contour object at the specified index, irrespective of
 // hierarchy.

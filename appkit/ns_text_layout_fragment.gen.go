@@ -238,12 +238,8 @@ func NewNSTextLayoutFragment() NSTextLayoutFragment {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextLayoutFragment] instead.
-//
-//go:fix inline
-func NewTextLayoutFragment() NSTextLayoutFragment {
-	return NewNSTextLayoutFragment()
-}
+// Deprecated: use NewNSTextLayoutFragment instead.
+var NewTextLayoutFragment = NewNSTextLayoutFragment
 
 // Creates a new layout fragment with the coder you provide.
 //
@@ -258,12 +254,8 @@ func NewNSTextLayoutFragmentWithCoder(coder foundation.INSCoder) NSTextLayoutFra
 	return NSTextLayoutFragmentFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextLayoutFragmentWithCoder] instead.
-//
-//go:fix inline
-func NewTextLayoutFragmentWithCoder(coder foundation.INSCoder) NSTextLayoutFragment {
-	return NewNSTextLayoutFragmentWithCoder(coder)
-}
+// Deprecated: use NewNSTextLayoutFragmentWithCoder instead.
+var NewTextLayoutFragmentWithCoder = NewNSTextLayoutFragmentWithCoder
 
 // Create a new layout fragment using the provided text element and range.
 //
@@ -279,12 +271,8 @@ func NewNSTextLayoutFragmentWithTextElementRange(textElement INSTextElement, ran
 	return NSTextLayoutFragmentFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextLayoutFragmentWithTextElementRange] instead.
-//
-//go:fix inline
-func NewTextLayoutFragmentWithTextElementRange(textElement INSTextElement, rangeInElement INSTextRange) NSTextLayoutFragment {
-	return NewNSTextLayoutFragmentWithTextElementRange(textElement, rangeInElement)
-}
+// Deprecated: use NewNSTextLayoutFragmentWithTextElementRange instead.
+var NewTextLayoutFragmentWithTextElementRange = NewNSTextLayoutFragmentWithTextElementRange
 
 // Creates a new layout fragment with the coder you provide.
 //
@@ -511,8 +499,8 @@ func (t NSTextLayoutFragment) TextAttachmentViewProviders() []NSTextAttachmentVi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutFragment/layoutQueue
 func (t NSTextLayoutFragment) LayoutQueue() foundation.OperationQueue {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("layoutQueue"))
-	return foundation.OperationQueueFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSOperationQueue](t.ID, objc.Sel("layoutQueue"))
+	return foundation.OperationQueue(rv)
 }
 func (t NSTextLayoutFragment) SetLayoutQueue(value foundation.OperationQueue) {
 	objc.Send[struct{}](t.ID, objc.Sel("setLayoutQueue:"), value)

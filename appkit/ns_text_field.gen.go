@@ -427,12 +427,8 @@ func NewNSTextField() NSTextField {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextField] instead.
-//
-//go:fix inline
-func NewTextField() NSTextField {
-	return NewNSTextField()
-}
+// Deprecated: use NewNSTextField instead.
+var NewTextField = NewNSTextField
 
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
@@ -455,12 +451,8 @@ func NewNSTextFieldLabelWithAttributedString(attributedStringValue foundation.NS
 	return NSTextFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextFieldLabelWithAttributedString] instead.
-//
-//go:fix inline
-func NewTextFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSTextField {
-	return NewNSTextFieldLabelWithAttributedString(attributedStringValue)
-}
+// Deprecated: use NewNSTextFieldLabelWithAttributedString instead.
+var NewTextFieldLabelWithAttributedString = NewNSTextFieldLabelWithAttributedString
 
 // Initializes a text field for use as a static label that uses the system
 // default font, doesn’t wrap, and doesn’t have selectable text.
@@ -477,12 +469,8 @@ func NewNSTextFieldLabelWithString(stringValue string) NSTextField {
 	return NSTextFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextFieldLabelWithString] instead.
-//
-//go:fix inline
-func NewTextFieldLabelWithString(stringValue string) NSTextField {
-	return NewNSTextFieldLabelWithString(stringValue)
-}
+// Deprecated: use NewNSTextFieldLabelWithString instead.
+var NewTextFieldLabelWithString = NewNSTextFieldLabelWithString
 
 // Initializes a control with data in an unarchiver.
 //
@@ -493,12 +481,8 @@ func NewNSTextFieldWithCoder(coder foundation.INSCoder) NSTextField {
 	return NSTextFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextFieldWithCoder] instead.
-//
-//go:fix inline
-func NewTextFieldWithCoder(coder foundation.INSCoder) NSTextField {
-	return NewNSTextFieldWithCoder(coder)
-}
+// Deprecated: use NewNSTextFieldWithCoder instead.
+var NewTextFieldWithCoder = NewNSTextFieldWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -526,12 +510,8 @@ func NewNSTextFieldWithFrame(frameRect corefoundation.CGRect) NSTextField {
 	return NSTextFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextFieldWithFrame] instead.
-//
-//go:fix inline
-func NewTextFieldWithFrame(frameRect corefoundation.CGRect) NSTextField {
-	return NewNSTextFieldWithFrame(frameRect)
-}
+// Deprecated: use NewNSTextFieldWithFrame instead.
+var NewTextFieldWithFrame = NewNSTextFieldWithFrame
 
 // Initializes a single-line editable text field for user input using the
 // system default font and standard visual appearance.
@@ -548,12 +528,8 @@ func NewNSTextFieldWithString(stringValue string) NSTextField {
 	return NSTextFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextFieldWithString] instead.
-//
-//go:fix inline
-func NewTextFieldWithString(stringValue string) NSTextField {
-	return NewNSTextFieldWithString(stringValue)
-}
+// Deprecated: use NewNSTextFieldWithString instead.
+var NewTextFieldWithString = NewNSTextFieldWithString
 
 // Initializes a text field for use as a multiline static label with
 // selectable text that uses the system default font.
@@ -570,12 +546,8 @@ func NewNSTextFieldWrappingLabelWithString(stringValue string) NSTextField {
 	return NSTextFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextFieldWrappingLabelWithString] instead.
-//
-//go:fix inline
-func NewTextFieldWrappingLabelWithString(stringValue string) NSTextField {
-	return NewNSTextFieldWrappingLabelWithString(stringValue)
-}
+// Deprecated: use NewNSTextFieldWrappingLabelWithString instead.
+var NewTextFieldWrappingLabelWithString = NewNSTextFieldWrappingLabelWithString
 
 // Ends editing in the text field and, if it’s selectable, selects the
 // entire text content.
@@ -665,15 +637,13 @@ func (t NSTextField) TextDidChange(notification foundation.NSNotification) {
 // # Discussion
 //
 // This method validates the text field’s new value using the [NSCell]
-// method [isEntryAcceptable:]. If the new value is valid and the delegate
-// responds to [ControlTextShouldEndEditing], this method invokes that method
-// and returns the result. If the delegate returns false, the system beeps to
-// indicate that the text field can’t validate the text. See [NSControl] for
-// more information about the text delegate method.
+// method [NSCell.IsEntryAcceptable]. If the new value is valid and the
+// delegate responds to [ControlTextShouldEndEditing], this method invokes
+// that method and returns the result. If the delegate returns false, the
+// system beeps to indicate that the text field can’t validate the text. See
+// [NSControl] for more information about the text delegate method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/textShouldEndEditing(_:)
-//
-// [isEntryAcceptable:]: https://developer.apple.com/documentation/AppKit/NSCell/isEntryAcceptable:
 func (t NSTextField) TextShouldEndEditing(textObject INSText) bool {
 	rv := objc.Send[bool](t.ID, objc.Sel("textShouldEndEditing:"), textObject)
 	return rv
@@ -837,8 +807,8 @@ func (t NSTextField) SetPlaceholderString(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/placeholderAttributedString
 func (t NSTextField) PlaceholderAttributedString() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("placeholderAttributedString"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("placeholderAttributedString"))
+	return foundation.NSAttributedString(rv)
 }
 func (t NSTextField) SetPlaceholderAttributedString(value foundation.NSAttributedString) {
 	objc.Send[struct{}](t.ID, objc.Sel("setPlaceholderAttributedString:"), value)

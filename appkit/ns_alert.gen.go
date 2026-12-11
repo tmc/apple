@@ -285,12 +285,8 @@ func NewNSAlert() NSAlert {
 	return rv
 }
 
-// Deprecated: Use [NewNSAlert] instead.
-//
-//go:fix inline
-func NewAlert() NSAlert {
-	return NewNSAlert()
-}
+// Deprecated: use NewNSAlert instead.
+var NewAlert = NewNSAlert
 
 // Returns an alert initialized from information in an error object.
 //
@@ -313,12 +309,8 @@ func NewNSAlertWithError(error_ foundation.NSError) NSAlert {
 	return NSAlertFromID(rv)
 }
 
-// Deprecated: Use [NewNSAlertWithError] instead.
-//
-//go:fix inline
-func NewAlertWithError(error_ foundation.NSError) NSAlert {
-	return NewNSAlertWithError(error_)
-}
+// Deprecated: use NewNSAlertWithError instead.
+var NewAlertWithError = NewNSAlertWithError
 
 // Specifies that the alert must do immediate layout instead of lazily just
 // before display.
@@ -349,7 +341,7 @@ func (a NSAlert) Layout() {
 // You can create the alert either through the standard allocation and
 // initialization procedure or, if necessary in your app, by using the
 // deprecated compatibility method
-// [alertWithMessageText:defaultButton:alternateButton:otherButton:informativeTextWithFormat:].
+// [NSAlertClass.AlertWithMessageTextDefaultButtonAlternateButtonOtherButtonInformativeTextWithFormat].
 //
 // # Special Considerations
 //
@@ -366,7 +358,6 @@ func (a NSAlert) Layout() {
 //
 // [alertFirstButtonReturn]: https://developer.apple.com/documentation/AppKit/NSApplication/ModalResponse/alertFirstButtonReturn
 // [alertSecondButtonReturn]: https://developer.apple.com/documentation/AppKit/NSApplication/ModalResponse/alertSecondButtonReturn
-// [alertWithMessageText:defaultButton:alternateButton:otherButton:informativeTextWithFormat:]: https://developer.apple.com/documentation/AppKit/NSAlert/alertWithMessageText:defaultButton:alternateButton:otherButton:informativeTextWithFormat:
 func (a NSAlert) RunModal() NSModalResponse {
 	rv := objc.Send[NSModalResponse](a.ID, objc.Sel("runModal"))
 	return NSModalResponse(rv)
@@ -396,7 +387,8 @@ func (a NSAlert) RunModal() NSModalResponse {
 //
 // [NSCriticalAlertStyle]: https://developer.apple.com/documentation/AppKit/NSCriticalAlertStyle
 func (a NSAlert) BeginSheetModalForWindowCompletionHandler(sheetWindow INSWindow, handler ModalResponseHandler) {
-	_block1, _ := NewModalResponseBlock(handler)
+	_block1, _cleanup1 := NewModalResponseBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("beginSheetModalForWindow:completionHandler:"), sheetWindow, _block1)
 }
 

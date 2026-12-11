@@ -148,12 +148,8 @@ func NewNSTextAlternatives() NSTextAlternatives {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextAlternatives] instead.
-//
-//go:fix inline
-func NewTextAlternatives() NSTextAlternatives {
-	return NewNSTextAlternatives()
-}
+// Deprecated: use NewNSTextAlternatives instead.
+var NewTextAlternatives = NewNSTextAlternatives
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextAlternatives/init(coder:)
 func NewNSTextAlternativesWithCoder(coder foundation.INSCoder) NSTextAlternatives {
@@ -162,12 +158,8 @@ func NewNSTextAlternativesWithCoder(coder foundation.INSCoder) NSTextAlternative
 	return NSTextAlternativesFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextAlternativesWithCoder] instead.
-//
-//go:fix inline
-func NewTextAlternativesWithCoder(coder foundation.INSCoder) NSTextAlternatives {
-	return NewNSTextAlternativesWithCoder(coder)
-}
+// Deprecated: use NewNSTextAlternativesWithCoder instead.
+var NewTextAlternativesWithCoder = NewNSTextAlternativesWithCoder
 
 // Initializes an [NSTextAlternatives] instance.
 //
@@ -187,12 +179,8 @@ func NewNSTextAlternativesWithPrimaryStringAlternativeStrings(primaryString stri
 	return NSTextAlternativesFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextAlternativesWithPrimaryStringAlternativeStrings] instead.
-//
-//go:fix inline
-func NewTextAlternativesWithPrimaryStringAlternativeStrings(primaryString string, alternativeStrings []string) NSTextAlternatives {
-	return NewNSTextAlternativesWithPrimaryStringAlternativeStrings(primaryString, alternativeStrings)
-}
+// Deprecated: use NewNSTextAlternativesWithPrimaryStringAlternativeStrings instead.
+var NewTextAlternativesWithPrimaryStringAlternativeStrings = NewNSTextAlternativesWithPrimaryStringAlternativeStrings
 
 // Initializes an [NSTextAlternatives] instance.
 //

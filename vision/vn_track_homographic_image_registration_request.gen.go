@@ -5,7 +5,6 @@ package vision
 import (
 	"sync"
 
-	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -95,12 +94,8 @@ func NewVNTrackHomographicImageRegistrationRequest() VNTrackHomographicImageRegi
 	return rv
 }
 
-// Deprecated: Use [NewVNTrackHomographicImageRegistrationRequest] instead.
-//
-//go:fix inline
-func NewTrackHomographicImageRegistrationRequest() VNTrackHomographicImageRegistrationRequest {
-	return NewVNTrackHomographicImageRegistrationRequest()
-}
+// Deprecated: use NewVNTrackHomographicImageRegistrationRequest instead.
+var NewTrackHomographicImageRegistrationRequest = NewVNTrackHomographicImageRegistrationRequest
 
 // Creates a new request that tracks the homographic transformation of two
 // images, with a system callback on completion.
@@ -109,43 +104,12 @@ func NewTrackHomographicImageRegistrationRequest() VNTrackHomographicImageRegist
 //
 // See: https://developer.apple.com/documentation/Vision/VNTrackHomographicImageRegistrationRequest/init(completionHandler:)
 func NewVNTrackHomographicImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNTrackHomographicImageRegistrationRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNTrackHomographicImageRegistrationRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTrackHomographicImageRegistrationRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewTrackHomographicImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
-	return NewVNTrackHomographicImageRegistrationRequestWithCompletionHandler(completionHandler)
-}
-
-// Initializes a video-based request.
-//
-// frameAnalysisSpacing: A [CMTime] value that indicates the duration between analysis operations.
-// Increase this value to reduce the number of frames analyzed on slower
-// devices. Set this argument to [zero] to analyze all frames.
-//
-// completionHandler: A closure that’s invoked after the request has completed its processing.
-// The system invokes the completion handler on the same dispatch queue as the
-// request performs its processing.
-//
-// See: https://developer.apple.com/documentation/Vision/VNStatefulRequest/init(frameAnalysisSpacing:completionHandler:)
-//
-// [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func NewVNTrackHomographicImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
-	_block1, _ := NewVNRequestErrorBlock(completionHandler)
-	instance := getVNTrackHomographicImageRegistrationRequestClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
-	return VNTrackHomographicImageRegistrationRequestFromID(rv)
-}
-
-// Deprecated: Use [NewVNTrackHomographicImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler] instead.
-//
-//go:fix inline
-func NewTrackHomographicImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
-	return NewVNTrackHomographicImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
-}
+// Deprecated: use NewVNTrackHomographicImageRegistrationRequestWithCompletionHandler instead.
+var NewTrackHomographicImageRegistrationRequestWithCompletionHandler = NewVNTrackHomographicImageRegistrationRequestWithCompletionHandler

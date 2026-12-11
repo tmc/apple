@@ -164,12 +164,8 @@ func NewNSTextTab() NSTextTab {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextTab] instead.
-//
-//go:fix inline
-func NewTextTab() NSTextTab {
-	return NewNSTextTab()
-}
+// Deprecated: use NewNSTextTab instead.
+var NewTextTab = NewNSTextTab
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextTab/init(coder:)
 func NewNSTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
@@ -178,12 +174,8 @@ func NewNSTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
 	return NSTextTabFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextTabWithCoder] instead.
-//
-//go:fix inline
-func NewTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
-	return NewNSTextTabWithCoder(coder)
-}
+// Deprecated: use NewNSTextTabWithCoder instead.
+var NewTextTabWithCoder = NewNSTextTabWithCoder
 
 // Initializes a text tab with the specified text alignment, location, and
 // options.
@@ -213,12 +205,8 @@ func NewNSTextTabWithTextAlignmentLocationOptions(alignment NSTextAlignment, loc
 	return NSTextTabFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextTabWithTextAlignmentLocationOptions] instead.
-//
-//go:fix inline
-func NewTextTabWithTextAlignmentLocationOptions(alignment NSTextAlignment, loc float64, options foundation.INSDictionary) NSTextTab {
-	return NewNSTextTabWithTextAlignmentLocationOptions(alignment, loc, options)
-}
+// Deprecated: use NewNSTextTabWithTextAlignmentLocationOptions instead.
+var NewTextTabWithTextAlignmentLocationOptions = NewNSTextTabWithTextAlignmentLocationOptions
 
 // Initializes a newly allocated text tab with the specified alignment and
 // location.
@@ -238,12 +226,8 @@ func NewNSTextTabWithTypeLocation(type_ NSTextTabType, loc float64) NSTextTab {
 	return NSTextTabFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextTabWithTypeLocation] instead.
-//
-//go:fix inline
-func NewTextTabWithTypeLocation(type_ NSTextTabType, loc float64) NSTextTab {
-	return NewNSTextTabWithTypeLocation(type_, loc)
-}
+// Deprecated: use NewNSTextTabWithTypeLocation instead.
+var NewTextTabWithTypeLocation = NewNSTextTabWithTypeLocation
 
 // Initializes a text tab with the specified text alignment, location, and
 // options.
@@ -319,8 +303,8 @@ func (t NSTextTab) EncodeWithCoder(coder foundation.INSCoder) {
 // [current]: https://developer.apple.com/documentation/Foundation/NSLocale/current
 // [columnTerminators]: https://developer.apple.com/documentation/AppKit/NSTextTab/OptionKey/columnTerminators
 func (_NSTextTabClass NSTextTabClass) ColumnTerminatorsForLocale(aLocale foundation.NSLocale) foundation.NSCharacterSet {
-	rv := objc.Send[objc.ID](objc.ID(_NSTextTabClass.class), objc.Sel("columnTerminatorsForLocale:"), aLocale)
-	return foundation.NSCharacterSetFromID(rv)
+	rv := objc.Send[foundation.NSCharacterSet](objc.ID(_NSTextTabClass.class), objc.Sel("columnTerminatorsForLocale:"), aLocale)
+	return foundation.NSCharacterSet(rv)
 }
 
 // The text tab’s ruler location relative to the back margin.

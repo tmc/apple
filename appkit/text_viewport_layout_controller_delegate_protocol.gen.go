@@ -131,12 +131,9 @@ type NSTextViewportLayoutControllerDelegateConfig struct {
 
 // NewNSTextViewportLayoutControllerDelegate creates an Objective-C object implementing the [NSTextViewportLayoutControllerDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSTextViewportLayoutControllerDelegateObject] satisfies the [NSTextViewportLayoutControllerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -145,92 +142,94 @@ type NSTextViewportLayoutControllerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstextviewportlayoutcontrollerdelegate
 func NewNSTextViewportLayoutControllerDelegate(config NSTextViewportLayoutControllerDelegateConfig) NSTextViewportLayoutControllerDelegateObject {
-	instance, err := delegateClassNSTextViewportLayoutControllerDelegate.New(&config, []bool{
-		config.TextViewportLayoutControllerConfigureRenderingSurfaceForTextLayoutFragment != nil,
-		config.TextViewportLayoutControllerDidLayout != nil,
-		config.TextViewportLayoutControllerWillLayout != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSTextViewportLayoutControllerDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSTextViewportLayoutControllerDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.TextViewportLayoutControllerConfigureRenderingSurfaceForTextLayoutFragment != nil {
+		fn := config.TextViewportLayoutControllerConfigureRenderingSurfaceForTextLayoutFragment
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textViewportLayoutController:configureRenderingSurfaceForTextLayoutFragment:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewportLayoutControllerID objc.ID, textLayoutFragmentID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewportLayoutControllerDelegate", "textViewportLayoutController:configureRenderingSurfaceForTextLayoutFragment:")
+					}
+				}()
+				textViewportLayoutController := NSTextViewportLayoutControllerFromID(textViewportLayoutControllerID)
+				textLayoutFragment := NSTextLayoutFragmentFromID(textLayoutFragmentID)
+				fn(textViewportLayoutController, textLayoutFragment)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.TextViewportLayoutControllerDidLayout != nil {
+		fn := config.TextViewportLayoutControllerDidLayout
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textViewportLayoutControllerDidLayout:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewportLayoutControllerID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewportLayoutControllerDelegate", "textViewportLayoutControllerDidLayout:")
+					}
+				}()
+				textViewportLayoutController := NSTextViewportLayoutControllerFromID(textViewportLayoutControllerID)
+				fn(textViewportLayoutController)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.TextViewportLayoutControllerWillLayout != nil {
+		fn := config.TextViewportLayoutControllerWillLayout
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textViewportLayoutControllerWillLayout:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewportLayoutControllerID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewportLayoutControllerDelegate", "textViewportLayoutControllerWillLayout:")
+					}
+				}()
+				textViewportLayoutController := NSTextViewportLayoutControllerFromID(textViewportLayoutControllerID)
+				fn(textViewportLayoutController)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSTextViewportLayoutControllerDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSTextViewportLayoutControllerDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSTextViewportLayoutControllerDelegateObjectFromID(instance)
 }
-
-// delegateClassNSTextViewportLayoutControllerDelegate holds the Objective-C classes behind
-// [NewNSTextViewportLayoutControllerDelegate]. Its methods are shared by every object and find the
-// object's [NSTextViewportLayoutControllerDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSTextViewportLayoutControllerDelegate = objc.NewDelegateClass("NSTextViewportLayoutControllerDelegate",
-	objc.DelegateMethod{
-		Selector: "textViewportLayoutController:configureRenderingSurfaceForTextLayoutFragment:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewportLayoutControllerID objc.ID, textLayoutFragmentID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewportLayoutControllerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextViewportLayoutControllerConfigureRenderingSurfaceForTextLayoutFragment == nil {
-				return
-			}
-			fn := _delegateConfig.TextViewportLayoutControllerConfigureRenderingSurfaceForTextLayoutFragment
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewportLayoutControllerDelegate", "textViewportLayoutController:configureRenderingSurfaceForTextLayoutFragment:")
-				}
-			}()
-			textViewportLayoutController := NSTextViewportLayoutControllerFromID(textViewportLayoutControllerID)
-			textLayoutFragment := NSTextLayoutFragmentFromID(textLayoutFragmentID)
-			fn(textViewportLayoutController, textLayoutFragment)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textViewportLayoutControllerDidLayout:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewportLayoutControllerID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewportLayoutControllerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextViewportLayoutControllerDidLayout == nil {
-				return
-			}
-			fn := _delegateConfig.TextViewportLayoutControllerDidLayout
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewportLayoutControllerDelegate", "textViewportLayoutControllerDidLayout:")
-				}
-			}()
-			textViewportLayoutController := NSTextViewportLayoutControllerFromID(textViewportLayoutControllerID)
-			fn(textViewportLayoutController)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textViewportLayoutControllerWillLayout:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewportLayoutControllerID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewportLayoutControllerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextViewportLayoutControllerWillLayout == nil {
-				return
-			}
-			fn := _delegateConfig.TextViewportLayoutControllerWillLayout
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewportLayoutControllerDelegate", "textViewportLayoutControllerWillLayout:")
-				}
-			}()
-			textViewportLayoutController := NSTextViewportLayoutControllerFromID(textViewportLayoutControllerID)
-			fn(textViewportLayoutController)
-			_delegateDone = true
-		},
-	},
-)

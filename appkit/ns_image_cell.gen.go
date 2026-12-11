@@ -146,12 +146,8 @@ func NewNSImageCell() NSImageCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSImageCell] instead.
-//
-//go:fix inline
-func NewImageCell() NSImageCell {
-	return NewNSImageCell()
-}
+// Deprecated: use NewNSImageCell instead.
+var NewImageCell = NewNSImageCell
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -175,12 +171,8 @@ func NewNSImageCellImageCell(image INSImage) NSImageCell {
 	return NSImageCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageCellImageCell] instead.
-//
-//go:fix inline
-func NewImageCellImageCell(image INSImage) NSImageCell {
-	return NewNSImageCellImageCell(image)
-}
+// Deprecated: use NewNSImageCellImageCell instead.
+var NewImageCellImageCell = NewNSImageCellImageCell
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -207,12 +199,8 @@ func NewNSImageCellTextCell(string_ string) NSImageCell {
 	return NSImageCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageCellTextCell] instead.
-//
-//go:fix inline
-func NewImageCellTextCell(string_ string) NSImageCell {
-	return NewNSImageCellTextCell(string_)
-}
+// Deprecated: use NewNSImageCellTextCell instead.
+var NewImageCellTextCell = NewNSImageCellTextCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSImageCellWithCoder(coder foundation.INSCoder) NSImageCell {
@@ -221,12 +209,8 @@ func NewNSImageCellWithCoder(coder foundation.INSCoder) NSImageCell {
 	return NSImageCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageCellWithCoder] instead.
-//
-//go:fix inline
-func NewImageCellWithCoder(coder foundation.INSCoder) NSImageCell {
-	return NewNSImageCellWithCoder(coder)
-}
+// Deprecated: use NewNSImageCellWithCoder instead.
+var NewImageCellWithCoder = NewNSImageCellWithCoder
 
 // The alignment of the receiver’s image relative to its frame.
 //

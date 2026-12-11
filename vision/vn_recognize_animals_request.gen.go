@@ -47,16 +47,15 @@ func (vc VNRecognizeAnimalsRequestClass) Alloc() VNRecognizeAnimalsRequest {
 //
 // # Overview
 //
-// Use the [knownAnimalIdentifiers(forRevision:)] method to determine which
-// animals the request supports.
+// Use the
+// [VNRecognizeAnimalsRequestClass.KnownAnimalIdentifiersForRevisionError]
+// method to determine which animals the request supports.
 //
 // # Identifying Animals
 //
 //   - [VNRecognizeAnimalsRequest.SupportedIdentifiersAndReturnError]: Returns the identifiers of the animals that the request detects.
 //
 // See: https://developer.apple.com/documentation/Vision/VNRecognizeAnimalsRequest
-//
-// [knownAnimalIdentifiers(forRevision:)]: https://developer.apple.com/documentation/Vision/VNRecognizeAnimalsRequest/knownAnimalIdentifiers(forRevision:)
 type VNRecognizeAnimalsRequest struct {
 	VNImageBasedRequest
 }
@@ -106,12 +105,8 @@ func NewVNRecognizeAnimalsRequest() VNRecognizeAnimalsRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNRecognizeAnimalsRequest] instead.
-//
-//go:fix inline
-func NewRecognizeAnimalsRequest() VNRecognizeAnimalsRequest {
-	return NewVNRecognizeAnimalsRequest()
-}
+// Deprecated: use NewVNRecognizeAnimalsRequest instead.
+var NewRecognizeAnimalsRequest = NewVNRecognizeAnimalsRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -125,18 +120,15 @@ func NewRecognizeAnimalsRequest() VNRecognizeAnimalsRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNRecognizeAnimalsRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeAnimalsRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNRecognizeAnimalsRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNRecognizeAnimalsRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNRecognizeAnimalsRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewRecognizeAnimalsRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeAnimalsRequest {
-	return NewVNRecognizeAnimalsRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNRecognizeAnimalsRequestWithCompletionHandler instead.
+var NewRecognizeAnimalsRequestWithCompletionHandler = NewVNRecognizeAnimalsRequestWithCompletionHandler
 
 // Returns the identifiers of the animals that the request detects.
 //

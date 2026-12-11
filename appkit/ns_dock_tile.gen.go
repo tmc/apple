@@ -193,12 +193,8 @@ func NewNSDockTile() NSDockTile {
 	return rv
 }
 
-// Deprecated: Use [NewNSDockTile] instead.
-//
-//go:fix inline
-func NewDockTile() NSDockTile {
-	return NewNSDockTile()
-}
+// Deprecated: use NewNSDockTile instead.
+var NewDockTile = NewNSDockTile
 
 // Redraws the dock tile’s content.
 //

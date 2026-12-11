@@ -124,12 +124,8 @@ func NewNSCollectionLayoutDecorationItem() NSCollectionLayoutDecorationItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionLayoutDecorationItem] instead.
-//
-//go:fix inline
-func NewCollectionLayoutDecorationItem() NSCollectionLayoutDecorationItem {
-	return NewNSCollectionLayoutDecorationItem()
-}
+// Deprecated: use NewNSCollectionLayoutDecorationItem instead.
+var NewCollectionLayoutDecorationItem = NewNSCollectionLayoutDecorationItem
 
 // Creates an item of the specified size.
 //
@@ -139,12 +135,8 @@ func NewNSCollectionLayoutDecorationItemWithLayoutSize(layoutSize INSCollectionL
 	return NSCollectionLayoutDecorationItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutDecorationItemWithLayoutSize] instead.
-//
-//go:fix inline
-func NewCollectionLayoutDecorationItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutDecorationItem {
-	return NewNSCollectionLayoutDecorationItemWithLayoutSize(layoutSize)
-}
+// Deprecated: use NewNSCollectionLayoutDecorationItemWithLayoutSize instead.
+var NewCollectionLayoutDecorationItemWithLayoutSize = NewNSCollectionLayoutDecorationItemWithLayoutSize
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
@@ -155,12 +147,8 @@ func NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutS
 	return NSCollectionLayoutDecorationItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems] instead.
-//
-//go:fix inline
-func NewCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutDecorationItem {
-	return NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
-}
+// Deprecated: use NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems instead.
+var NewCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems = NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems
 
 // Creates a section background with a string to identify the element kind.
 //

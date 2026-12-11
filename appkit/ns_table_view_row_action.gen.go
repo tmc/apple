@@ -145,12 +145,8 @@ func NewNSTableViewRowAction() NSTableViewRowAction {
 	return rv
 }
 
-// Deprecated: Use [NewNSTableViewRowAction] instead.
-//
-//go:fix inline
-func NewTableViewRowAction() NSTableViewRowAction {
-	return NewNSTableViewRowAction()
-}
+// Deprecated: use NewNSTableViewRowAction instead.
+var NewTableViewRowAction = NewNSTableViewRowAction
 
 // Creates and returns a new table view row action object.
 //
@@ -192,7 +188,8 @@ func NewTableViewRowAction() NSTableViewRowAction {
 //
 // [NSTableViewRowAction.Style]: https://developer.apple.com/documentation/AppKit/NSTableViewRowAction/Style-swift.enum
 func (_NSTableViewRowActionClass NSTableViewRowActionClass) RowActionWithStyleTitleHandler(style NSTableViewRowActionStyle, title string, handler TableViewRowActionIntHandler) NSTableViewRowAction {
-	_block2, _ := NewTableViewRowActionIntBlock(handler)
+	_block2, _cleanup2 := NewTableViewRowActionIntBlock(handler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](objc.ID(_NSTableViewRowActionClass.class), objc.Sel("rowActionWithStyle:title:handler:"), style, objc.String(title), _block2)
 	return NSTableViewRowActionFromID(rv)
 }

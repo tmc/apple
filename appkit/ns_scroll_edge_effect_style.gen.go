@@ -85,28 +85,8 @@ func NewNSScrollEdgeEffectStyle() NSScrollEdgeEffectStyle {
 	return rv
 }
 
-// Deprecated: Use [NewNSScrollEdgeEffectStyle] instead.
-//
-//go:fix inline
-func NewScrollEdgeEffectStyle() NSScrollEdgeEffectStyle {
-	return NewNSScrollEdgeEffectStyle()
-}
-
-// NewNSScrollEdgeEffectStyleChecked checks runtime availability before creating an instance.
-// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
-func NewNSScrollEdgeEffectStyleChecked() (NSScrollEdgeEffectStyle, error) {
-	if getNSScrollEdgeEffectStyleClass().class == 0 {
-		return NSScrollEdgeEffectStyle{}, &objc.UnrecognizedSelectorError{Selector: "new"}
-	}
-	if !objc.RespondsToSelector(objc.ID(getNSScrollEdgeEffectStyleClass().class), objc.Sel("new")) {
-		return NSScrollEdgeEffectStyle{}, &objc.UnrecognizedSelectorError{Selector: "new"}
-	}
-	rv := objc.Send[objc.ID](objc.ID(getNSScrollEdgeEffectStyleClass().class), objc.Sel("new"))
-	if rv == 0 {
-		return NSScrollEdgeEffectStyle{}, objc.ErrInitFailed
-	}
-	return NSScrollEdgeEffectStyleFromID(rv), nil
-}
+// Deprecated: use NewNSScrollEdgeEffectStyle instead.
+var NewScrollEdgeEffectStyle = NewNSScrollEdgeEffectStyle
 
 // The automatic scroll edge effect style.
 //
@@ -114,15 +94,6 @@ func NewNSScrollEdgeEffectStyleChecked() (NSScrollEdgeEffectStyle, error) {
 func (_NSScrollEdgeEffectStyleClass NSScrollEdgeEffectStyleClass) AutomaticStyle() NSScrollEdgeEffectStyle {
 	rv := objc.Send[objc.ID](objc.ID(_NSScrollEdgeEffectStyleClass.class), objc.Sel("automaticStyle"))
 	return NSScrollEdgeEffectStyleFromID(objc.ID(rv))
-}
-
-// AutomaticStyleChecked calls AutomaticStyle if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (_NSScrollEdgeEffectStyleClass NSScrollEdgeEffectStyleClass) AutomaticStyleChecked() (NSScrollEdgeEffectStyle, error) {
-	if !objc.RespondsToSelector(objc.ID(_NSScrollEdgeEffectStyleClass.class), objc.Sel("automaticStyle")) {
-		return NSScrollEdgeEffectStyle{}, &objc.UnrecognizedSelectorError{Selector: "automaticStyle"}
-	}
-	return _NSScrollEdgeEffectStyleClass.AutomaticStyle(), nil
 }
 
 // A scroll edge effect with a hard cutoff.
@@ -133,28 +104,10 @@ func (_NSScrollEdgeEffectStyleClass NSScrollEdgeEffectStyleClass) HardStyle() NS
 	return NSScrollEdgeEffectStyleFromID(objc.ID(rv))
 }
 
-// HardStyleChecked calls HardStyle if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (_NSScrollEdgeEffectStyleClass NSScrollEdgeEffectStyleClass) HardStyleChecked() (NSScrollEdgeEffectStyle, error) {
-	if !objc.RespondsToSelector(objc.ID(_NSScrollEdgeEffectStyleClass.class), objc.Sel("hardStyle")) {
-		return NSScrollEdgeEffectStyle{}, &objc.UnrecognizedSelectorError{Selector: "hardStyle"}
-	}
-	return _NSScrollEdgeEffectStyleClass.HardStyle(), nil
-}
-
 // A scroll edge effect with a soft edge.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrollEdgeEffectStyle/soft
 func (_NSScrollEdgeEffectStyleClass NSScrollEdgeEffectStyleClass) SoftStyle() NSScrollEdgeEffectStyle {
 	rv := objc.Send[objc.ID](objc.ID(_NSScrollEdgeEffectStyleClass.class), objc.Sel("softStyle"))
 	return NSScrollEdgeEffectStyleFromID(objc.ID(rv))
-}
-
-// SoftStyleChecked calls SoftStyle if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (_NSScrollEdgeEffectStyleClass NSScrollEdgeEffectStyleClass) SoftStyleChecked() (NSScrollEdgeEffectStyle, error) {
-	if !objc.RespondsToSelector(objc.ID(_NSScrollEdgeEffectStyleClass.class), objc.Sel("softStyle")) {
-		return NSScrollEdgeEffectStyle{}, &objc.UnrecognizedSelectorError{Selector: "softStyle"}
-	}
-	return _NSScrollEdgeEffectStyleClass.SoftStyle(), nil
 }

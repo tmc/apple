@@ -335,7 +335,7 @@ type INSEvent interface {
 	// The event location in the base coordinate system of the associated window.
 	LocationInWindow() corefoundation.CGPoint
 	// The time when the event occurred in seconds since system startup.
-	Timestamp() foundation.TimeInterval
+	Timestamp() foundation.NSTimeInterval
 	// The window object associated with the event.
 	Window() INSWindow
 	// The identifier for the window device associated with the event.
@@ -520,12 +520,8 @@ func NewNSEvent() NSEvent {
 	return rv
 }
 
-// Deprecated: Use [NewNSEvent] instead.
-//
-//go:fix inline
-func NewEvent() NSEvent {
-	return NewNSEvent()
-}
+// Deprecated: use NewNSEvent instead.
+var NewEvent = NewNSEvent
 
 // Creates and returns an event object for a Core Graphics event.
 //
@@ -550,12 +546,8 @@ func NewNSEventWithCGEvent(cgEvent coregraphics.CGEvent) NSEvent {
 	return NSEventFromID(rv)
 }
 
-// Deprecated: Use [NewNSEventWithCGEvent] instead.
-//
-//go:fix inline
-func NewEventWithCGEvent(cgEvent coregraphics.CGEvent) NSEvent {
-	return NewNSEventWithCGEvent(cgEvent)
-}
+// Deprecated: use NewNSEventWithCGEvent instead.
+var NewEventWithCGEvent = NewNSEventWithCGEvent
 
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/init(coder:)
 func NewNSEventWithCoder(coder foundation.INSCoder) NSEvent {
@@ -564,12 +556,8 @@ func NewNSEventWithCoder(coder foundation.INSCoder) NSEvent {
 	return NSEventFromID(rv)
 }
 
-// Deprecated: Use [NewNSEventWithCoder] instead.
-//
-//go:fix inline
-func NewEventWithCoder(coder foundation.INSCoder) NSEvent {
-	return NewNSEventWithCoder(coder)
-}
+// Deprecated: use NewNSEventWithCoder instead.
+var NewEventWithCoder = NewNSEventWithCoder
 
 // Creates and returns a new event object for a Carbon event.
 //
@@ -592,12 +580,8 @@ func NewNSEventWithEventRef(eventRef unsafe.Pointer) NSEvent {
 	return NSEventFromID(rv)
 }
 
-// Deprecated: Use [NewNSEventWithEventRef] instead.
-//
-//go:fix inline
-func NewEventWithEventRef(eventRef unsafe.Pointer) NSEvent {
-	return NewNSEventWithEventRef(eventRef)
-}
+// Deprecated: use NewNSEventWithEventRef instead.
+var NewEventWithEventRef = NewNSEventWithEventRef
 
 // Returns the new characters that result if you apply the specified modifier
 // keys to the event.
@@ -693,7 +677,8 @@ func (e NSEvent) CharactersByApplyingModifiers(modifiers NSEventModifierFlags) s
 // [NSEvent.SwipeTrackingOptions]: https://developer.apple.com/documentation/AppKit/NSEvent/SwipeTrackingOptions
 // [NSEvent.Phase]: https://developer.apple.com/documentation/AppKit/NSEvent/Phase-swift.struct
 func (e NSEvent) TrackSwipeEventWithOptionsDampenAmountThresholdMinMaxUsingHandler(options NSEventSwipeTrackingOptions, minDampenThreshold float64, maxDampenThreshold float64, trackingHandler Float64NSEventPhaseBoolBoolHandler) {
-	_block3, _ := NewFloat64NSEventPhaseBoolBoolBlock(trackingHandler)
+	_block3, _cleanup3 := NewFloat64NSEventPhaseBoolBoolBlock(trackingHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](e.ID, objc.Sel("trackSwipeEventWithOptions:dampenAmountThresholdMin:max:usingHandler:"), options, minDampenThreshold, maxDampenThreshold, _block3)
 }
 
@@ -1067,7 +1052,8 @@ func (_NSEventClass NSEventClass) StopPeriodicEvents() {
 // [NSTabletPoint]: https://developer.apple.com/documentation/AppKit/NSTabletPoint
 // [NSTabletProximity]: https://developer.apple.com/documentation/AppKit/NSTabletProximity
 func (_NSEventClass NSEventClass) AddGlobalMonitorForEventsMatchingMaskHandler(mask NSEventMask, block EventHandler) objectivec.IObject {
-	_block1, _ := NewEventBlock(block)
+	_block1, _cleanup1 := NewEventBlock(block)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](objc.ID(_NSEventClass.class), objc.Sel("addGlobalMonitorForEventsMatchingMask:handler:"), mask, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -1124,7 +1110,8 @@ func (_NSEventClass NSEventClass) AddGlobalMonitorForEventsMatchingMaskHandler(m
 // [NSTabletPoint]: https://developer.apple.com/documentation/AppKit/NSTabletPoint
 // [NSTabletProximity]: https://developer.apple.com/documentation/AppKit/NSTabletProximity
 func (_NSEventClass NSEventClass) AddLocalMonitorForEventsMatchingMaskHandler(mask NSEventMask, block NSEventEventHandler) objectivec.IObject {
-	_block1, _ := NewNSEventEventBlock(block)
+	_block1, _cleanup1 := NewNSEventEventBlock(block)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](objc.ID(_NSEventClass.class), objc.Sel("addLocalMonitorForEventsMatchingMask:handler:"), mask, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -1211,9 +1198,9 @@ func (e NSEvent) LocationInWindow() corefoundation.CGPoint {
 // The time when the event occurred in seconds since system startup.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/timestamp
-func (e NSEvent) Timestamp() foundation.TimeInterval {
+func (e NSEvent) Timestamp() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](e.ID, objc.Sel("timestamp"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The window object associated with the event.

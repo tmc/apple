@@ -225,12 +225,8 @@ func NewNSProgressIndicator() NSProgressIndicator {
 	return rv
 }
 
-// Deprecated: Use [NewNSProgressIndicator] instead.
-//
-//go:fix inline
-func NewProgressIndicator() NSProgressIndicator {
-	return NewNSProgressIndicator()
-}
+// Deprecated: use NewNSProgressIndicator instead.
+var NewProgressIndicator = NewNSProgressIndicator
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -247,12 +243,8 @@ func NewNSProgressIndicatorWithCoder(coder foundation.INSCoder) NSProgressIndica
 	return NSProgressIndicatorFromID(rv)
 }
 
-// Deprecated: Use [NewNSProgressIndicatorWithCoder] instead.
-//
-//go:fix inline
-func NewProgressIndicatorWithCoder(coder foundation.INSCoder) NSProgressIndicator {
-	return NewNSProgressIndicatorWithCoder(coder)
-}
+// Deprecated: use NewNSProgressIndicatorWithCoder instead.
+var NewProgressIndicatorWithCoder = NewNSProgressIndicatorWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -276,12 +268,8 @@ func NewNSProgressIndicatorWithFrame(frameRect corefoundation.CGRect) NSProgress
 	return NSProgressIndicatorFromID(rv)
 }
 
-// Deprecated: Use [NewNSProgressIndicatorWithFrame] instead.
-//
-//go:fix inline
-func NewProgressIndicatorWithFrame(frameRect corefoundation.CGRect) NSProgressIndicator {
-	return NewNSProgressIndicatorWithFrame(frameRect)
-}
+// Deprecated: use NewNSProgressIndicatorWithFrame instead.
+var NewProgressIndicatorWithFrame = NewNSProgressIndicatorWithFrame
 
 // Starts the animation of an indeterminate progress indicator.
 //
@@ -427,8 +415,8 @@ func (p NSProgressIndicator) SetMaxValue(value float64) {
 //
 // [Progress]: https://developer.apple.com/documentation/Foundation/Progress
 func (p NSProgressIndicator) ObservedProgress() foundation.Progress {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("observedProgress"))
-	return foundation.ProgressFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSProgress](p.ID, objc.Sel("observedProgress"))
+	return foundation.Progress(rv)
 }
 func (p NSProgressIndicator) SetObservedProgress(value foundation.Progress) {
 	objc.Send[struct{}](p.ID, objc.Sel("setObservedProgress:"), value)

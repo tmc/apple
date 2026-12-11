@@ -1157,7 +1157,7 @@ type INSWindow interface {
 	// Sets the origin and size of the window’s frame rectangle, with optional animation, according to a given frame rectangle, thereby setting its position and size onscreen.
 	SetFrameDisplayAnimate(frameRect corefoundation.CGRect, displayFlag bool, animateFlag bool)
 	// Specifies the duration of a smooth frame-size change.
-	AnimationResizeTime(newFrame corefoundation.CGRect) foundation.TimeInterval
+	AnimationResizeTime(newFrame corefoundation.CGRect) foundation.NSTimeInterval
 	// The window’s aspect ratio, which constrains the size of its frame rectangle to integral multiples of this ratio when the user resizes it.
 	AspectRatio() corefoundation.CGSize
 	SetAspectRatio(value corefoundation.CGSize)
@@ -1757,7 +1757,7 @@ type INSWindow interface {
 	// Returns the column header accessibility elements for the table or outline.
 	AccessibilityColumnHeaderUIElements() foundation.INSArray
 	// Returns the column index range of the cell.
-	AccessibilityColumnIndexRange() foundation.Range
+	AccessibilityColumnIndexRange() foundation.NSRange
 	// Returns the column titles for the accessibility element.
 	AccessibilityColumnTitles() foundation.INSArray
 	// Returns the column accessibility elements for the table or outline.
@@ -1889,11 +1889,11 @@ type INSWindow interface {
 	// Returns the rich text format (RTF) data that describes the specified range of characters.
 	AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData
 	// Returns the range of characters for the glyph that includes the specified character.
-	AccessibilityRangeForIndex(index int) foundation.Range
+	AccessibilityRangeForIndex(index int) foundation.NSRange
 	// Returns the range of characters in the specified line.
-	AccessibilityRangeForLine(line int) foundation.Range
+	AccessibilityRangeForLine(line int) foundation.NSRange
 	// Returns the range of characters for the glyph at the specified point.
-	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range
+	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange
 	// Returns the type of interface element that the accessibility element represents.
 	AccessibilityRole() NSAccessibilityRole
 	// Returns a localized, human-intelligible description of the accessibility element’s role, such as radio button.
@@ -1903,7 +1903,7 @@ type INSWindow interface {
 	// Returns the row header accessibility elements for the table or outline.
 	AccessibilityRowHeaderUIElements() foundation.INSArray
 	// Returns the row index range of the cell.
-	AccessibilityRowIndexRange() foundation.Range
+	AccessibilityRowIndexRange() foundation.NSRange
 	// Returns the row accessibility elements for the table or outline.
 	AccessibilityRows() foundation.INSArray
 	// Returns the type of markers for the ruler.
@@ -1927,13 +1927,13 @@ type INSWindow interface {
 	// Returns the currently selected text.
 	AccessibilitySelectedText() string
 	// Returns the range of the currently selected text.
-	AccessibilitySelectedTextRange() foundation.Range
+	AccessibilitySelectedTextRange() foundation.NSRange
 	// Returns an array of ranges for the currently selected text.
 	AccessibilitySelectedTextRanges() []foundation.NSValue
 	// Returns the list of elements that the accessibility element is a title for.
 	AccessibilityServesAsTitleForUIElements() foundation.INSArray
 	// Returns the range of characters that the accessibility element displays.
-	AccessibilitySharedCharacterRange() foundation.Range
+	AccessibilitySharedCharacterRange() foundation.NSRange
 	// Returns the array of elements that shares the keyboard focus with the accessibility element.
 	AccessibilitySharedFocusElements() foundation.INSArray
 	// Returns the other elements that share text with the accessibility element.
@@ -1947,7 +1947,7 @@ type INSWindow interface {
 	// Returns the substring for the specified range.
 	AccessibilityStringForRange(range_ foundation.NSRange) string
 	// Returns a range of characters that all have the same style as the specified character.
-	AccessibilityStyleRangeForIndex(index int) foundation.Range
+	AccessibilityStyleRangeForIndex(index int) foundation.NSRange
 	// Returns the specialized interface element type that the accessibility element represents.
 	AccessibilitySubrole() NSAccessibilitySubrole
 	// Returns the tab accessibility elements for the tab view.
@@ -1980,7 +1980,7 @@ type INSWindow interface {
 	// Returns the visible cells for the table.
 	AccessibilityVisibleCells() foundation.INSArray
 	// Returns the range of visible characters in the document.
-	AccessibilityVisibleCharacterRange() foundation.Range
+	AccessibilityVisibleCharacterRange() foundation.NSRange
 	// Returns the accessibility element’s visible child accessibility elements.
 	AccessibilityVisibleChildren() foundation.INSArray
 	// Returns the visible columns for the table or outline.
@@ -2312,12 +2312,8 @@ func NewNSWindow() NSWindow {
 	return rv
 }
 
-// Deprecated: Use [NewNSWindow] instead.
-//
-//go:fix inline
-func NewWindow() NSWindow {
-	return NewNSWindow()
-}
+// Deprecated: use NewNSWindow instead.
+var NewWindow = NewNSWindow
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -2330,12 +2326,8 @@ func NewNSWindowWithCoder(coder foundation.INSCoder) NSWindow {
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: Use [NewNSWindowWithCoder] instead.
-//
-//go:fix inline
-func NewWindowWithCoder(coder foundation.INSCoder) NSWindow {
-	return NewNSWindowWithCoder(coder)
-}
+// Deprecated: use NewNSWindowWithCoder instead.
+var NewWindowWithCoder = NewNSWindowWithCoder
 
 // Initializes the window with the specified values.
 //
@@ -2385,12 +2377,8 @@ func NewNSWindowWithContentRectStyleMaskBackingDefer(contentRect corefoundation.
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: Use [NewNSWindowWithContentRectStyleMaskBackingDefer] instead.
-//
-//go:fix inline
-func NewWindowWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSWindow {
-	return NewNSWindowWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
-}
+// Deprecated: use NewNSWindowWithContentRectStyleMaskBackingDefer instead.
+var NewWindowWithContentRectStyleMaskBackingDefer = NewNSWindowWithContentRectStyleMaskBackingDefer
 
 // Initializes an allocated window with the specified values.
 //
@@ -2443,12 +2431,8 @@ func NewNSWindowWithContentRectStyleMaskBackingDeferScreen(contentRect corefound
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: Use [NewNSWindowWithContentRectStyleMaskBackingDeferScreen] instead.
-//
-//go:fix inline
-func NewWindowWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSWindow {
-	return NewNSWindowWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
-}
+// Deprecated: use NewNSWindowWithContentRectStyleMaskBackingDeferScreen instead.
+var NewWindowWithContentRectStyleMaskBackingDeferScreen = NewNSWindowWithContentRectStyleMaskBackingDeferScreen
 
 // Creates a titled window that contains the specified content view
 // controller.
@@ -2480,12 +2464,8 @@ func NewNSWindowWithContentViewController(contentViewController INSViewControlle
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: Use [NewNSWindowWithContentViewController] instead.
-//
-//go:fix inline
-func NewWindowWithContentViewController(contentViewController INSViewController) NSWindow {
-	return NewNSWindowWithContentViewController(contentViewController)
-}
+// Deprecated: use NewNSWindowWithContentViewController instead.
+var NewWindowWithContentViewController = NewNSWindowWithContentViewController
 
 // Returns a Cocoa window created from a Carbon window.
 //
@@ -2515,12 +2495,8 @@ func NewNSWindowWithWindowRef(windowRef WindowRef) NSWindow {
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: Use [NewNSWindowWithWindowRef] instead.
-//
-//go:fix inline
-func NewWindowWithWindowRef(windowRef WindowRef) NSWindow {
-	return NewNSWindowWithWindowRef(windowRef)
-}
+// Deprecated: use NewNSWindowWithWindowRef instead.
+var NewWindowWithWindowRef = NewNSWindowWithWindowRef
 
 // Initializes the window with the specified values.
 //
@@ -2751,8 +2727,8 @@ func (w NSWindow) SetContentBorderThicknessForEdge(thickness float64, edge found
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/displayLink(target:selector:)
 func (w NSWindow) DisplayLinkWithTargetSelector(target objectivec.IObject, selector objc.SEL) quartzcore.CADisplayLink {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
-	return quartzcore.CADisplayLinkFromID(rv)
+	rv := objc.Send[quartzcore.CADisplayLink](w.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
+	return quartzcore.CADisplayLink(rv)
 }
 
 // Returns the window’s content rectangle with a given frame rectangle.
@@ -2829,7 +2805,8 @@ func (w NSWindow) FrameRectForContentRect(contentRect corefoundation.CGRect) cor
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/beginSheet(_:completionHandler:)
 func (w NSWindow) BeginSheetCompletionHandler(sheetWindow INSWindow, handler ModalResponseHandler) {
-	_block1, _ := NewModalResponseBlock(handler)
+	_block1, _cleanup1 := NewModalResponseBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("beginSheet:completionHandler:"), sheetWindow, _block1)
 }
 
@@ -2855,7 +2832,8 @@ func (w NSWindow) BeginSheetCompletionHandler(sheetWindow INSWindow, handler Mod
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/beginCriticalSheet(_:completionHandler:)
 func (w NSWindow) BeginCriticalSheetCompletionHandler(sheetWindow INSWindow, handler ModalResponseHandler) {
-	_block1, _ := NewModalResponseBlock(handler)
+	_block1, _cleanup1 := NewModalResponseBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("beginCriticalSheet:completionHandler:"), sheetWindow, _block1)
 }
 
@@ -3031,9 +3009,9 @@ func (w NSWindow) SetFrameDisplayAnimate(frameRect corefoundation.CGRect, displa
 // may be different in different releases of macOS).
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/animationResizeTime(_:)
-func (w NSWindow) AnimationResizeTime(newFrame corefoundation.CGRect) foundation.TimeInterval {
+func (w NSWindow) AnimationResizeTime(newFrame corefoundation.CGRect) foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](w.ID, objc.Sel("animationResizeTime:"), newFrame)
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // This action method simulates the user clicking the zoom box by momentarily
@@ -3986,7 +3964,8 @@ func (w NSWindow) RecalculateKeyViewLoop() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/transferWindowSharing(to:completionHandler:)
 func (w NSWindow) TransferWindowSharingToWindowCompletionHandler(window INSWindow, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("transferWindowSharingToWindow:completionHandler:"), window, _block1)
 }
 
@@ -4461,8 +4440,8 @@ func (w NSWindow) Print(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/dataWithEPS(inside:)
 func (w NSWindow) DataWithEPSInsideRect(rect corefoundation.CGRect) foundation.NSData {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("dataWithEPSInsideRect:"), rect)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](w.ID, objc.Sel("dataWithEPSInsideRect:"), rect)
+	return foundation.NSData(rv)
 }
 
 // Returns PDF data that draws the region of the window within a given
@@ -4482,8 +4461,8 @@ func (w NSWindow) DataWithEPSInsideRect(rect corefoundation.CGRect) foundation.N
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/dataWithPDF(inside:)
 func (w NSWindow) DataWithPDFInsideRect(rect corefoundation.CGRect) foundation.NSData {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("dataWithPDFInsideRect:"), rect)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](w.ID, objc.Sel("dataWithPDFInsideRect:"), rect)
+	return foundation.NSData(rv)
 }
 
 // Updates the constraints based on changes to views in the window since the
@@ -4688,7 +4667,8 @@ func (w NSWindow) BeginDraggingSessionWithItemsEventSource(items []NSDraggingIte
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/requestSharingOfWindow(_:completionHandler:)
 func (w NSWindow) RequestSharingOfWindowCompletionHandler(window INSWindow, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("requestSharingOfWindow:completionHandler:"), window, _block1)
 }
 
@@ -4712,7 +4692,8 @@ func (w NSWindow) RequestSharingOfWindowCompletionHandler(window INSWindow, comp
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/requestSharingOfWindow(usingPreview:title:completionHandler:)
 func (w NSWindow) RequestSharingOfWindowUsingPreviewTitleCompletionHandler(image INSImage, title string, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("requestSharingOfWindowUsingPreview:title:completionHandler:"), image, objc.String(title), _block2)
 }
 
@@ -4752,8 +4733,8 @@ func (w NSWindow) AccessibilityApplicationFocusedUIElement() objectivec.IObject 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityAttributedString(for:)
 func (w NSWindow) AccessibilityAttributedStringForRange(range_ foundation.NSRange) foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](w.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
+	return foundation.NSAttributedString(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityAttributedUserInputLabels()
@@ -4849,9 +4830,9 @@ func (w NSWindow) AccessibilityColumnHeaderUIElements() foundation.INSArray {
 // Returns the column index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityColumnIndexRange()
-func (w NSWindow) AccessibilityColumnIndexRange() foundation.Range {
+func (w NSWindow) AccessibilityColumnIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityColumnIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the column titles for the accessibility element.
@@ -5568,8 +5549,8 @@ func (w NSWindow) AccessibilityProxy() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRTF(for:)
 func (w NSWindow) AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("accessibilityRTFForRange:"), range_)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](w.ID, objc.Sel("accessibilityRTFForRange:"), range_)
+	return foundation.NSData(rv)
 }
 
 // Returns the range of characters for the glyph that includes the specified
@@ -5587,9 +5568,9 @@ func (w NSWindow) AccessibilityRTFForRange(range_ foundation.NSRange) foundation
 // additional characters if that character is part of a multicharacter glyph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-func (w NSWindow) AccessibilityRangeForIndex(index int) foundation.Range {
+func (w NSWindow) AccessibilityRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range of characters in the specified line.
@@ -5602,9 +5583,9 @@ func (w NSWindow) AccessibilityRangeForIndex(index int) foundation.Range {
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-func (w NSWindow) AccessibilityRangeForLine(line int) foundation.Range {
+func (w NSWindow) AccessibilityRangeForLine(line int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityRangeForLine:"), line)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range of characters for the glyph at the specified point.
@@ -5616,9 +5597,9 @@ func (w NSWindow) AccessibilityRangeForLine(line int) foundation.Range {
 // The range of characters that make up the glyph at the given point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-func (w NSWindow) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range {
+func (w NSWindow) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityRangeForPosition:"), point)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the type of interface element that the accessibility element
@@ -5658,9 +5639,9 @@ func (w NSWindow) AccessibilityRowHeaderUIElements() foundation.INSArray {
 // Returns the row index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRowIndexRange()
-func (w NSWindow) AccessibilityRowIndexRange() foundation.Range {
+func (w NSWindow) AccessibilityRowIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityRowIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the row accessibility elements for the table or outline.
@@ -5768,9 +5749,9 @@ func (w NSWindow) AccessibilitySelectedText() string {
 // Returns the range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySelectedTextRange()
-func (w NSWindow) AccessibilitySelectedTextRange() foundation.Range {
+func (w NSWindow) AccessibilitySelectedTextRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilitySelectedTextRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns an array of ranges for the currently selected text.
@@ -5794,9 +5775,9 @@ func (w NSWindow) AccessibilityServesAsTitleForUIElements() foundation.INSArray 
 // Returns the range of characters that the accessibility element displays.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySharedCharacterRange()
-func (w NSWindow) AccessibilitySharedCharacterRange() foundation.Range {
+func (w NSWindow) AccessibilitySharedCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilitySharedCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the array of elements that shares the keyboard focus with the
@@ -5873,9 +5854,9 @@ func (w NSWindow) AccessibilityStringForRange(range_ foundation.NSRange) string 
 // returns only the specified character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-func (w NSWindow) AccessibilityStyleRangeForIndex(index int) foundation.Range {
+func (w NSWindow) AccessibilityStyleRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityStyleRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the specialized interface element type that the accessibility
@@ -5934,8 +5915,8 @@ func (w NSWindow) AccessibilityTopLevelUIElement() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityURL()
 func (w NSWindow) AccessibilityURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("accessibilityURL"))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("accessibilityURL"))
+	return foundation.NSURL(rv)
 }
 
 // Returns the human-readable description of the ruler’s units.
@@ -6012,9 +5993,9 @@ func (w NSWindow) AccessibilityVisibleCells() foundation.INSArray {
 // Returns the range of visible characters in the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityVisibleCharacterRange()
-func (w NSWindow) AccessibilityVisibleCharacterRange() foundation.Range {
+func (w NSWindow) AccessibilityVisibleCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the accessibility element’s visible child accessibility elements.
@@ -9170,8 +9151,8 @@ func (w NSWindow) SetRepresentedFilename(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/representedURL
 func (w NSWindow) RepresentedURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("representedURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](w.ID, objc.Sel("representedURL"))
+	return foundation.NSURL(rv)
 }
 func (w NSWindow) SetRepresentedURL(value foundation.NSURL) {
 	objc.Send[struct{}](w.ID, objc.Sel("setRepresentedURL:"), value)

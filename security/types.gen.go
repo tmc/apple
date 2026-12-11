@@ -199,10 +199,10 @@ func (u *CE_Data) AuthorityKeyID() *CE_AuthorityKeyID {
 	return (*CE_AuthorityKeyID)(unsafe.Pointer(u))
 }
 
-// SubjectKeyID returns the union interpreted as *Cssm_data.
+// SubjectKeyID returns the union interpreted as *CE_SubjectKeyID.
 // The returned pointer aliases the receiver's memory.
-func (u *CE_Data) SubjectKeyID() *Cssm_data {
-	return (*Cssm_data)(unsafe.Pointer(u))
+func (u *CE_Data) SubjectKeyID() *CE_SubjectKeyID {
+	return (*CE_SubjectKeyID)(unsafe.Pointer(u))
 }
 
 // KeyUsage returns the union interpreted as *CE_KeyUsage.
@@ -601,9 +601,12 @@ type CSSM_TP_APPLE_EVIDENCE_INFO struct {
 	NumStatusCodes uint32
 	StatusCodes    unsafe.Pointer
 	Index          uint32
-	DlDbHandle     [2]uint64
-	UniqueRecord   CSSM_DB_UNIQUE_RECORD_PTR
-	CrlReason      int32
+	DlDbHandle     struct {
+		DLHandle uint64
+		DBHandle uint64
+	}
+	UniqueRecord CSSM_DB_UNIQUE_RECORD_PTR
+	CrlReason    int32
 }
 
 // CSSM_TUPLE

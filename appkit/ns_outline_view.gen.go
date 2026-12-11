@@ -360,12 +360,8 @@ func NewNSOutlineView() NSOutlineView {
 	return rv
 }
 
-// Deprecated: Use [NewNSOutlineView] instead.
-//
-//go:fix inline
-func NewOutlineView() NSOutlineView {
-	return NewNSOutlineView()
-}
+// Deprecated: use NewNSOutlineView instead.
+var NewOutlineView = NewNSOutlineView
 
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/init(coder:)
 func NewNSOutlineViewWithCoder(coder foundation.INSCoder) NSOutlineView {
@@ -374,12 +370,8 @@ func NewNSOutlineViewWithCoder(coder foundation.INSCoder) NSOutlineView {
 	return NSOutlineViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSOutlineViewWithCoder] instead.
-//
-//go:fix inline
-func NewOutlineViewWithCoder(coder foundation.INSCoder) NSOutlineView {
-	return NewNSOutlineViewWithCoder(coder)
-}
+// Deprecated: use NewNSOutlineViewWithCoder instead.
+var NewOutlineViewWithCoder = NewNSOutlineViewWithCoder
 
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/init(frame:)
 func NewNSOutlineViewWithFrame(frameRect corefoundation.CGRect) NSOutlineView {
@@ -388,12 +380,8 @@ func NewNSOutlineViewWithFrame(frameRect corefoundation.CGRect) NSOutlineView {
 	return NSOutlineViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSOutlineViewWithFrame] instead.
-//
-//go:fix inline
-func NewOutlineViewWithFrame(frameRect corefoundation.CGRect) NSOutlineView {
-	return NewNSOutlineViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSOutlineViewWithFrame instead.
+var NewOutlineViewWithFrame = NewNSOutlineViewWithFrame
 
 // Returns a Boolean value that indicates whether a given item is expandable.
 //
@@ -833,80 +821,6 @@ func (o NSOutlineView) MoveItemAtIndexInParentToIndexInParent(fromIndex int, old
 // [removeObjects(at:)]: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeObjects(at:)
 func (o NSOutlineView) RemoveItemsAtIndexesInParentWithAnimation(indexes foundation.NSIndexSet, parent objectivec.IObject, animationOptions NSTableViewAnimationOptions) {
 	objc.Send[struct{}](o.ID, objc.Sel("removeItemsAtIndexes:inParent:withAnimation:"), indexes, parent, animationOptions)
-}
-
-// Informs the delegate that the text object has begun editing (that the user
-// has begun changing it).
-//
-// # Discussion
-//
-// The name of `aNotification` is [didBeginEditingNotification].
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textDidBeginEditing(_:)
-//
-// [didBeginEditingNotification]: https://developer.apple.com/documentation/AppKit/NSText/didBeginEditingNotification
-func (o NSOutlineView) TextDidBeginEditing(notification foundation.NSNotification) {
-	objc.Send[struct{}](o.ID, objc.Sel("textDidBeginEditing:"), notification)
-}
-
-// Informs the delegate that the text object has changed its characters or
-// formatting attributes.
-//
-// # Discussion
-//
-// The name of `aNotification` is [didChangeNotification].
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textDidChange(_:)
-//
-// [didChangeNotification]: https://developer.apple.com/documentation/AppKit/NSText/didChangeNotification
-func (o NSOutlineView) TextDidChange(notification foundation.NSNotification) {
-	objc.Send[struct{}](o.ID, objc.Sel("textDidChange:"), notification)
-}
-
-// Informs the delegate that the text object has finished editing (that it has
-// resigned first responder status).
-//
-// # Discussion
-//
-// The name of `aNotification` is [didEndEditingNotification].
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textDidEndEditing(_:)
-//
-// [didEndEditingNotification]: https://developer.apple.com/documentation/AppKit/NSText/didEndEditingNotification
-func (o NSOutlineView) TextDidEndEditing(notification foundation.NSNotification) {
-	objc.Send[struct{}](o.ID, objc.Sel("textDidEndEditing:"), notification)
-}
-
-// Invoked when a text object begins to change its text, this method requests
-// permission for `aTextObject` to begin editing.
-//
-// # Discussion
-//
-// If the delegate returns true, the text object proceeds to make changes. If
-// the delegate returns false, the text object abandons the editing operation.
-// This method is also invoked when the user drags and drops a file onto the
-// text object.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textShouldBeginEditing(_:)
-func (o NSOutlineView) TextShouldBeginEditing(textObject INSText) bool {
-	rv := objc.Send[bool](o.ID, objc.Sel("textShouldBeginEditing:"), textObject)
-	return rv
-}
-
-// Invoked from a text object’s implementation of
-// [NSResponder.ResignFirstResponder], this method requests permission for
-// `aTextObject` to end editing.
-//
-// # Discussion
-//
-// If the delegate returns true, the text object proceeds to finish editing
-// and resign first responder status. If the delegate returns false, the text
-// object selects all of its text and remains the first responder.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textShouldEndEditing(_:)
-func (o NSOutlineView) TextShouldEndEditing(textObject INSText) bool {
-	rv := objc.Send[bool](o.ID, objc.Sel("textShouldEndEditing:"), textObject)
-	return rv
 }
 
 // A Boolean value that indicates whether the outline view retains and

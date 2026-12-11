@@ -311,12 +311,8 @@ func NewNSRulerView() NSRulerView {
 	return rv
 }
 
-// Deprecated: Use [NewNSRulerView] instead.
-//
-//go:fix inline
-func NewRulerView() NSRulerView {
-	return NewNSRulerView()
-}
+// Deprecated: use NewNSRulerView instead.
+var NewRulerView = NewNSRulerView
 
 // See: https://developer.apple.com/documentation/AppKit/NSRulerView/init(coder:)
 func NewNSRulerViewWithCoder(coder foundation.INSCoder) NSRulerView {
@@ -325,12 +321,8 @@ func NewNSRulerViewWithCoder(coder foundation.INSCoder) NSRulerView {
 	return NSRulerViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSRulerViewWithCoder] instead.
-//
-//go:fix inline
-func NewRulerViewWithCoder(coder foundation.INSCoder) NSRulerView {
-	return NewNSRulerViewWithCoder(coder)
-}
+// Deprecated: use NewNSRulerViewWithCoder instead.
+var NewRulerViewWithCoder = NewNSRulerViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -354,12 +346,8 @@ func NewNSRulerViewWithFrame(frameRect corefoundation.CGRect) NSRulerView {
 	return NSRulerViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSRulerViewWithFrame] instead.
-//
-//go:fix inline
-func NewRulerViewWithFrame(frameRect corefoundation.CGRect) NSRulerView {
-	return NewNSRulerViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSRulerViewWithFrame instead.
+var NewRulerViewWithFrame = NewNSRulerViewWithFrame
 
 // Initializes a newly allocated NSRulerView to have `orientation`
 // ([NSHorizontalRuler] or [NSVerticalRuler]) within `aScrollView`.
@@ -381,12 +369,8 @@ func NewNSRulerViewWithScrollViewOrientation(scrollView INSScrollView, orientati
 	return NSRulerViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSRulerViewWithScrollViewOrientation] instead.
-//
-//go:fix inline
-func NewRulerViewWithScrollViewOrientation(scrollView INSScrollView, orientation NSRulerOrientation) NSRulerView {
-	return NewNSRulerViewWithScrollViewOrientation(scrollView, orientation)
-}
+// Deprecated: use NewNSRulerViewWithScrollViewOrientation instead.
+var NewRulerViewWithScrollViewOrientation = NewNSRulerViewWithScrollViewOrientation
 
 // Initializes a newly allocated NSRulerView to have `orientation`
 // ([NSHorizontalRuler] or [NSVerticalRuler]) within `aScrollView`.

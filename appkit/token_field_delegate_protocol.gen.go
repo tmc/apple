@@ -584,12 +584,9 @@ type NSTokenFieldDelegateConfig struct {
 
 // NewNSTokenFieldDelegate creates an Objective-C object implementing the [NSTokenFieldDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSTokenFieldDelegateObject] satisfies the [NSTokenFieldDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -598,98 +595,100 @@ type NSTokenFieldDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstokenfielddelegate
 func NewNSTokenFieldDelegate(config NSTokenFieldDelegateConfig) NSTokenFieldDelegateObject {
-	instance, err := delegateClassNSTokenFieldDelegate.New(&config, []bool{
-		config.ShouldAddObjectsAtIndex != nil,
-		config.ReadFromPasteboard != nil,
-		config.WriteRepresentedObjectsToPasteboard != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSTokenFieldDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSTokenFieldDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ShouldAddObjectsAtIndex != nil {
+		fn := config.ShouldAddObjectsAtIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tokenField:shouldAddObjects:atIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tokenFieldID objc.ID, tokensID objc.ID, index uint) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTokenFieldDelegate", "tokenField:shouldAddObjects:atIndex:")
+					}
+				}()
+				tokenField := NSTokenFieldFromID(tokenFieldID)
+				tokens := foundation.NSArrayFromID(tokensID)
+				_delegateResult := fn(tokenField, tokens, index).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.ReadFromPasteboard != nil {
+		fn := config.ReadFromPasteboard
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tokenField:readFromPasteboard:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tokenFieldID objc.ID, pboardID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTokenFieldDelegate", "tokenField:readFromPasteboard:")
+					}
+				}()
+				tokenField := NSTokenFieldFromID(tokenFieldID)
+				pboard := NSPasteboardFromID(pboardID)
+				_delegateResult := fn(tokenField, pboard).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.WriteRepresentedObjectsToPasteboard != nil {
+		fn := config.WriteRepresentedObjectsToPasteboard
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("tokenField:writeRepresentedObjects:toPasteboard:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, tokenFieldID objc.ID, objectsID objc.ID, pboardID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTokenFieldDelegate", "tokenField:writeRepresentedObjects:toPasteboard:")
+					}
+				}()
+				tokenField := NSTokenFieldFromID(tokenFieldID)
+				objects := foundation.NSArrayFromID(objectsID)
+				pboard := NSPasteboardFromID(pboardID)
+				_delegateResult := fn(tokenField, objects, pboard)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSTokenFieldDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSTokenFieldDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSTokenFieldDelegateObjectFromID(instance)
 }
-
-// delegateClassNSTokenFieldDelegate holds the Objective-C classes behind
-// [NewNSTokenFieldDelegate]. Its methods are shared by every object and find the
-// object's [NSTokenFieldDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSTokenFieldDelegate = objc.NewDelegateClass("NSTokenFieldDelegate",
-	objc.DelegateMethod{
-		Selector: "tokenField:shouldAddObjects:atIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tokenFieldID objc.ID, tokensID objc.ID, index uint) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTokenFieldDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldAddObjectsAtIndex == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldAddObjectsAtIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTokenFieldDelegate", "tokenField:shouldAddObjects:atIndex:")
-				}
-			}()
-			tokenField := NSTokenFieldFromID(tokenFieldID)
-			tokens := foundation.NSArrayFromID(tokensID)
-			_delegateResult = fn(tokenField, tokens, index).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tokenField:readFromPasteboard:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tokenFieldID objc.ID, pboardID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTokenFieldDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ReadFromPasteboard == nil {
-				return
-			}
-			fn := _delegateConfig.ReadFromPasteboard
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTokenFieldDelegate", "tokenField:readFromPasteboard:")
-				}
-			}()
-			tokenField := NSTokenFieldFromID(tokenFieldID)
-			pboard := NSPasteboardFromID(pboardID)
-			_delegateResult = fn(tokenField, pboard).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "tokenField:writeRepresentedObjects:toPasteboard:",
-		Fn: func(self objc.ID, _cmd objc.SEL, tokenFieldID objc.ID, objectsID objc.ID, pboardID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTokenFieldDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WriteRepresentedObjectsToPasteboard == nil {
-				return
-			}
-			fn := _delegateConfig.WriteRepresentedObjectsToPasteboard
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTokenFieldDelegate", "tokenField:writeRepresentedObjects:toPasteboard:")
-				}
-			}()
-			tokenField := NSTokenFieldFromID(tokenFieldID)
-			objects := foundation.NSArrayFromID(objectsID)
-			pboard := NSPasteboardFromID(pboardID)
-			_delegateResult = fn(tokenField, objects, pboard)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

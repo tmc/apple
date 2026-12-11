@@ -9,6 +9,7 @@ import (
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -103,6 +104,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the AppKit C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the AppKit C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the AppKit symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -127,6 +142,13 @@ func BindFunc(fptr any, name string) (err error) {
 	}()
 	purego.RegisterFunc(fptr, sym)
 	return nil
+}
+
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
 }
 
 var _nSAccessibilityActionDescription func(action NSAccessibilityActionName) *foundation.NSString
@@ -172,6 +194,8 @@ func TryNSAccessibilityFrameInView(parentView NSView, frame corefoundation.CGRec
 // It panics if NSAccessibilityFrameInView is unavailable at run time;
 // use [TryNSAccessibilityFrameInView] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/screenRect(fromView:rect:)
 func NSAccessibilityFrameInView(parentView NSView, frame corefoundation.CGRect) corefoundation.CGRect {
 	result, callErr := TryNSAccessibilityFrameInView(parentView, frame)
@@ -198,6 +222,8 @@ func TryNSAccessibilityPointInView(parentView NSView, point corefoundation.CGPoi
 // It panics if NSAccessibilityPointInView is unavailable at run time;
 // use [TryNSAccessibilityPointInView] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/screenPoint(fromView:point:)
 func NSAccessibilityPointInView(parentView NSView, point corefoundation.CGPoint) corefoundation.CGPoint {
 	result, callErr := TryNSAccessibilityPointInView(parentView, point)
@@ -207,12 +233,12 @@ func NSAccessibilityPointInView(parentView NSView, point corefoundation.CGPoint)
 	return result
 }
 
-var _nSAccessibilityPostNotification func(element objectivec.Id, notification NSAccessibilityNotificationName)
+var _nSAccessibilityPostNotification func(element objectivec.Object, notification NSAccessibilityNotificationName)
 var _nSAccessibilityPostNotificationErr error
 
 // TryNSAccessibilityPostNotification is like [NSAccessibilityPostNotification] but returns an error
 // instead of panicking if NSAccessibilityPostNotification is unavailable at run time.
-func TryNSAccessibilityPostNotification(element objectivec.Id, notification NSAccessibilityNotificationName) error {
+func TryNSAccessibilityPostNotification(element objectivec.Object, notification NSAccessibilityNotificationName) error {
 	if _nSAccessibilityPostNotification == nil {
 		return symbolCallError("NSAccessibilityPostNotification", "", _nSAccessibilityPostNotificationErr)
 	}
@@ -226,18 +252,18 @@ func TryNSAccessibilityPostNotification(element objectivec.Id, notification NSAc
 // use [TryNSAccessibilityPostNotification] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/post(element:notification:)
-func NSAccessibilityPostNotification(element objectivec.Id, notification NSAccessibilityNotificationName) {
+func NSAccessibilityPostNotification(element objectivec.Object, notification NSAccessibilityNotificationName) {
 	if callErr := TryNSAccessibilityPostNotification(element, notification); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSAccessibilityPostNotificationWithUserInfo func(element objectivec.Id, notification NSAccessibilityNotificationName, userInfo uintptr)
+var _nSAccessibilityPostNotificationWithUserInfo func(element objectivec.Object, notification NSAccessibilityNotificationName, userInfo foundation.INSDictionary)
 var _nSAccessibilityPostNotificationWithUserInfoErr error
 
 // TryNSAccessibilityPostNotificationWithUserInfo is like [NSAccessibilityPostNotificationWithUserInfo] but returns an error
 // instead of panicking if NSAccessibilityPostNotificationWithUserInfo is unavailable at run time.
-func TryNSAccessibilityPostNotificationWithUserInfo(element objectivec.Id, notification NSAccessibilityNotificationName, userInfo uintptr) error {
+func TryNSAccessibilityPostNotificationWithUserInfo(element objectivec.Object, notification NSAccessibilityNotificationName, userInfo foundation.INSDictionary) error {
 	if _nSAccessibilityPostNotificationWithUserInfo == nil {
 		return symbolCallError("NSAccessibilityPostNotificationWithUserInfo", "10.7", _nSAccessibilityPostNotificationWithUserInfoErr)
 	}
@@ -250,19 +276,21 @@ func TryNSAccessibilityPostNotificationWithUserInfo(element objectivec.Id, notif
 // It panics if NSAccessibilityPostNotificationWithUserInfo is unavailable at run time;
 // use [TryNSAccessibilityPostNotificationWithUserInfo] to get an error instead.
 //
+// Introduced in macOS 10.7.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/post(element:notification:userInfo:)
-func NSAccessibilityPostNotificationWithUserInfo(element objectivec.Id, notification NSAccessibilityNotificationName, userInfo uintptr) {
+func NSAccessibilityPostNotificationWithUserInfo(element objectivec.Object, notification NSAccessibilityNotificationName, userInfo foundation.INSDictionary) {
 	if callErr := TryNSAccessibilityPostNotificationWithUserInfo(element, notification, userInfo); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSAccessibilityRaiseBadArgumentException func(element objectivec.Id, attribute string, value objectivec.Id)
+var _nSAccessibilityRaiseBadArgumentException func(element objectivec.Object, attribute string, value objectivec.Object)
 var _nSAccessibilityRaiseBadArgumentExceptionErr error
 
 // TryNSAccessibilityRaiseBadArgumentException is like [NSAccessibilityRaiseBadArgumentException] but returns an error
 // instead of panicking if NSAccessibilityRaiseBadArgumentException is unavailable at run time.
-func TryNSAccessibilityRaiseBadArgumentException(element objectivec.Id, attribute string, value objectivec.Id) error {
+func TryNSAccessibilityRaiseBadArgumentException(element objectivec.Object, attribute string, value objectivec.Object) error {
 	if _nSAccessibilityRaiseBadArgumentException == nil {
 		return symbolCallError("NSAccessibilityRaiseBadArgumentException", "10.1", _nSAccessibilityRaiseBadArgumentExceptionErr)
 	}
@@ -275,10 +303,12 @@ func TryNSAccessibilityRaiseBadArgumentException(element objectivec.Id, attribut
 // It panics if NSAccessibilityRaiseBadArgumentException is unavailable at run time;
 // use [TryNSAccessibilityRaiseBadArgumentException] to get an error instead.
 //
+// Introduced in macOS 10.1.
+//
 // Deprecated: Deprecated since macOS 10.11. Exceptions are no longer appropriate for indicating errors in accessibility API. Unexpected values should be handled through appropriate type checking.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/raiseBadArgumentException(_:_:_:)
-func NSAccessibilityRaiseBadArgumentException(element objectivec.Id, attribute string, value objectivec.Id) {
+func NSAccessibilityRaiseBadArgumentException(element objectivec.Object, attribute string, value objectivec.Object) {
 	if callErr := TryNSAccessibilityRaiseBadArgumentException(element, attribute, value); callErr != nil {
 		panic(callErr)
 	}
@@ -310,12 +340,12 @@ func NSAccessibilityRoleDescription(role NSAccessibilityRole, subrole NSAccessib
 	return result
 }
 
-var _nSAccessibilityRoleDescriptionForUIElement func(element objectivec.Id) *foundation.NSString
+var _nSAccessibilityRoleDescriptionForUIElement func(element objectivec.Object) *foundation.NSString
 var _nSAccessibilityRoleDescriptionForUIElementErr error
 
 // TryNSAccessibilityRoleDescriptionForUIElement is like [NSAccessibilityRoleDescriptionForUIElement] but returns an error
 // instead of panicking if NSAccessibilityRoleDescriptionForUIElement is unavailable at run time.
-func TryNSAccessibilityRoleDescriptionForUIElement(element objectivec.Id) (*foundation.NSString, error) {
+func TryNSAccessibilityRoleDescriptionForUIElement(element objectivec.Object) (*foundation.NSString, error) {
 	if _nSAccessibilityRoleDescriptionForUIElement == nil {
 		return nil, symbolCallError("NSAccessibilityRoleDescriptionForUIElement", "", _nSAccessibilityRoleDescriptionForUIElementErr)
 	}
@@ -328,7 +358,7 @@ func TryNSAccessibilityRoleDescriptionForUIElement(element objectivec.Id) (*foun
 // use [TryNSAccessibilityRoleDescriptionForUIElement] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Role/description(for:)
-func NSAccessibilityRoleDescriptionForUIElement(element objectivec.Id) *foundation.NSString {
+func NSAccessibilityRoleDescriptionForUIElement(element objectivec.Object) *foundation.NSString {
 	result, callErr := TryNSAccessibilityRoleDescriptionForUIElement(element)
 	if callErr != nil {
 		panic(callErr)
@@ -336,16 +366,17 @@ func NSAccessibilityRoleDescriptionForUIElement(element objectivec.Id) *foundati
 	return result
 }
 
-var _nSAccessibilitySetMayContainProtectedContent func(flag bool) bool
+var _nSAccessibilitySetMayContainProtectedContentSymbol uintptr
 var _nSAccessibilitySetMayContainProtectedContentErr error
 
 // TryNSAccessibilitySetMayContainProtectedContent is like [NSAccessibilitySetMayContainProtectedContent] but returns an error
 // instead of panicking if NSAccessibilitySetMayContainProtectedContent is unavailable at run time.
 func TryNSAccessibilitySetMayContainProtectedContent(flag bool) (bool, error) {
-	if _nSAccessibilitySetMayContainProtectedContent == nil {
+	if _nSAccessibilitySetMayContainProtectedContentSymbol == 0 {
 		return false, symbolCallError("NSAccessibilitySetMayContainProtectedContent", "", _nSAccessibilitySetMayContainProtectedContentErr)
 	}
-	return _nSAccessibilitySetMayContainProtectedContent(flag), nil
+	_r1 := appleffi.Call1(_nSAccessibilitySetMayContainProtectedContentSymbol, ffiBoolToUintptr(flag))
+	return byte(_r1) != 0, nil
 }
 
 // NSAccessibilitySetMayContainProtectedContent sets whether the app may have protected content.
@@ -362,14 +393,14 @@ func NSAccessibilitySetMayContainProtectedContent(flag bool) bool {
 	return result
 }
 
-var _nSAccessibilityUnignoredAncestor func(element objectivec.Id) objectivec.Id
+var _nSAccessibilityUnignoredAncestor func(element objectivec.Object) objectivec.Object
 var _nSAccessibilityUnignoredAncestorErr error
 
 // TryNSAccessibilityUnignoredAncestor is like [NSAccessibilityUnignoredAncestor] but returns an error
 // instead of panicking if NSAccessibilityUnignoredAncestor is unavailable at run time.
-func TryNSAccessibilityUnignoredAncestor(element objectivec.Id) (objectivec.Id, error) {
+func TryNSAccessibilityUnignoredAncestor(element objectivec.Object) (objectivec.Object, error) {
 	if _nSAccessibilityUnignoredAncestor == nil {
-		return objectivec.Id{}, symbolCallError("NSAccessibilityUnignoredAncestor", "", _nSAccessibilityUnignoredAncestorErr)
+		return objectivec.Object{}, symbolCallError("NSAccessibilityUnignoredAncestor", "", _nSAccessibilityUnignoredAncestorErr)
 	}
 	return _nSAccessibilityUnignoredAncestor(element), nil
 }
@@ -380,7 +411,7 @@ func TryNSAccessibilityUnignoredAncestor(element objectivec.Id) (objectivec.Id, 
 // use [TryNSAccessibilityUnignoredAncestor] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/unignoredAncestor(of:)
-func NSAccessibilityUnignoredAncestor(element objectivec.Id) objectivec.Id {
+func NSAccessibilityUnignoredAncestor(element objectivec.Object) objectivec.Object {
 	result, callErr := TryNSAccessibilityUnignoredAncestor(element)
 	if callErr != nil {
 		panic(callErr)
@@ -388,16 +419,17 @@ func NSAccessibilityUnignoredAncestor(element objectivec.Id) objectivec.Id {
 	return result
 }
 
-var _nSAccessibilityUnignoredChildren func(originalChildren *foundation.NSArray) *foundation.NSArray
+var _nSAccessibilityUnignoredChildrenSymbol uintptr
 var _nSAccessibilityUnignoredChildrenErr error
 
 // TryNSAccessibilityUnignoredChildren is like [NSAccessibilityUnignoredChildren] but returns an error
 // instead of panicking if NSAccessibilityUnignoredChildren is unavailable at run time.
 func TryNSAccessibilityUnignoredChildren(originalChildren *foundation.NSArray) (*foundation.NSArray, error) {
-	if _nSAccessibilityUnignoredChildren == nil {
+	if _nSAccessibilityUnignoredChildrenSymbol == 0 {
 		return nil, symbolCallError("NSAccessibilityUnignoredChildren", "", _nSAccessibilityUnignoredChildrenErr)
 	}
-	return _nSAccessibilityUnignoredChildren(originalChildren), nil
+	_r1 := appleffi.Call1(_nSAccessibilityUnignoredChildrenSymbol, uintptr(unsafe.Pointer(originalChildren)))
+	return *(*(*foundation.NSArray))(unsafe.Pointer(&_r1)), nil
 }
 
 // NSAccessibilityUnignoredChildren returns a list of unignored accessibility objects, descending the hierarchy, if necessary.
@@ -414,12 +446,12 @@ func NSAccessibilityUnignoredChildren(originalChildren *foundation.NSArray) *fou
 	return result
 }
 
-var _nSAccessibilityUnignoredChildrenForOnlyChild func(originalChild objectivec.Id) *foundation.NSArray
+var _nSAccessibilityUnignoredChildrenForOnlyChild func(originalChild objectivec.Object) *foundation.NSArray
 var _nSAccessibilityUnignoredChildrenForOnlyChildErr error
 
 // TryNSAccessibilityUnignoredChildrenForOnlyChild is like [NSAccessibilityUnignoredChildrenForOnlyChild] but returns an error
 // instead of panicking if NSAccessibilityUnignoredChildrenForOnlyChild is unavailable at run time.
-func TryNSAccessibilityUnignoredChildrenForOnlyChild(originalChild objectivec.Id) (*foundation.NSArray, error) {
+func TryNSAccessibilityUnignoredChildrenForOnlyChild(originalChild objectivec.Object) (*foundation.NSArray, error) {
 	if _nSAccessibilityUnignoredChildrenForOnlyChild == nil {
 		return nil, symbolCallError("NSAccessibilityUnignoredChildrenForOnlyChild", "", _nSAccessibilityUnignoredChildrenForOnlyChildErr)
 	}
@@ -432,7 +464,7 @@ func TryNSAccessibilityUnignoredChildrenForOnlyChild(originalChild objectivec.Id
 // use [TryNSAccessibilityUnignoredChildrenForOnlyChild] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/unignoredChildrenForOnlyChild(from:)
-func NSAccessibilityUnignoredChildrenForOnlyChild(originalChild objectivec.Id) *foundation.NSArray {
+func NSAccessibilityUnignoredChildrenForOnlyChild(originalChild objectivec.Object) *foundation.NSArray {
 	result, callErr := TryNSAccessibilityUnignoredChildrenForOnlyChild(originalChild)
 	if callErr != nil {
 		panic(callErr)
@@ -440,14 +472,14 @@ func NSAccessibilityUnignoredChildrenForOnlyChild(originalChild objectivec.Id) *
 	return result
 }
 
-var _nSAccessibilityUnignoredDescendant func(element objectivec.Id) objectivec.Id
+var _nSAccessibilityUnignoredDescendant func(element objectivec.Object) objectivec.Object
 var _nSAccessibilityUnignoredDescendantErr error
 
 // TryNSAccessibilityUnignoredDescendant is like [NSAccessibilityUnignoredDescendant] but returns an error
 // instead of panicking if NSAccessibilityUnignoredDescendant is unavailable at run time.
-func TryNSAccessibilityUnignoredDescendant(element objectivec.Id) (objectivec.Id, error) {
+func TryNSAccessibilityUnignoredDescendant(element objectivec.Object) (objectivec.Object, error) {
 	if _nSAccessibilityUnignoredDescendant == nil {
-		return objectivec.Id{}, symbolCallError("NSAccessibilityUnignoredDescendant", "", _nSAccessibilityUnignoredDescendantErr)
+		return objectivec.Object{}, symbolCallError("NSAccessibilityUnignoredDescendant", "", _nSAccessibilityUnignoredDescendantErr)
 	}
 	return _nSAccessibilityUnignoredDescendant(element), nil
 }
@@ -458,7 +490,7 @@ func TryNSAccessibilityUnignoredDescendant(element objectivec.Id) (objectivec.Id
 // use [TryNSAccessibilityUnignoredDescendant] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/unignoredDescendant(of:)
-func NSAccessibilityUnignoredDescendant(element objectivec.Id) objectivec.Id {
+func NSAccessibilityUnignoredDescendant(element objectivec.Object) objectivec.Object {
 	result, callErr := TryNSAccessibilityUnignoredDescendant(element)
 	if callErr != nil {
 		panic(callErr)
@@ -466,16 +498,17 @@ func NSAccessibilityUnignoredDescendant(element objectivec.Id) objectivec.Id {
 	return result
 }
 
-var _nSApplicationLoad func() bool
+var _nSApplicationLoadSymbol uintptr
 var _nSApplicationLoadErr error
 
 // TryNSApplicationLoad is like [NSApplicationLoad] but returns an error
 // instead of panicking if NSApplicationLoad is unavailable at run time.
 func TryNSApplicationLoad() (bool, error) {
-	if _nSApplicationLoad == nil {
+	if _nSApplicationLoadSymbol == 0 {
 		return false, symbolCallError("NSApplicationLoad", "", _nSApplicationLoadErr)
 	}
-	return _nSApplicationLoad(), nil
+	_r1 := appleffi.Call0(_nSApplicationLoadSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // NSApplicationLoad startup function to call when running Cocoa code from a Carbon application.
@@ -492,16 +525,17 @@ func NSApplicationLoad() bool {
 	return result
 }
 
-var _nSApplicationMain func(argc int32, argv string) int32
+var _nSApplicationMainSymbol uintptr
 var _nSApplicationMainErr error
 
 // TryNSApplicationMain is like [NSApplicationMain] but returns an error
 // instead of panicking if NSApplicationMain is unavailable at run time.
-func TryNSApplicationMain(argc int32, argv string) (int32, error) {
-	if _nSApplicationMain == nil {
+func TryNSApplicationMain(argc int32, argv **byte) (int32, error) {
+	if _nSApplicationMainSymbol == 0 {
 		return 0, symbolCallError("NSApplicationMain", "", _nSApplicationMainErr)
 	}
-	return _nSApplicationMain(argc, argv), nil
+	_r1 := appleffi.Call2(_nSApplicationMainSymbol, uintptr(argc), uintptr(unsafe.Pointer(argv)))
+	return int32(_r1), nil
 }
 
 // NSApplicationMain called by the main function to create and run the application.
@@ -510,7 +544,7 @@ func TryNSApplicationMain(argc int32, argv string) (int32, error) {
 // use [TryNSApplicationMain] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSApplicationMain
-func NSApplicationMain(argc int32, argv string) int32 {
+func NSApplicationMain(argc int32, argv **byte) int32 {
 	result, callErr := TryNSApplicationMain(argc, argv)
 	if callErr != nil {
 		panic(callErr)
@@ -518,16 +552,17 @@ func NSApplicationMain(argc int32, argv string) int32 {
 	return result
 }
 
-var _nSAvailableWindowDepths func() *NSWindowDepth
+var _nSAvailableWindowDepthsSymbol uintptr
 var _nSAvailableWindowDepthsErr error
 
 // TryNSAvailableWindowDepths is like [NSAvailableWindowDepths] but returns an error
 // instead of panicking if NSAvailableWindowDepths is unavailable at run time.
 func TryNSAvailableWindowDepths() (*NSWindowDepth, error) {
-	if _nSAvailableWindowDepths == nil {
+	if _nSAvailableWindowDepthsSymbol == 0 {
 		return nil, symbolCallError("NSAvailableWindowDepths", "", _nSAvailableWindowDepthsErr)
 	}
-	return _nSAvailableWindowDepths(), nil
+	_r1 := appleffi.Call0(_nSAvailableWindowDepthsSymbol)
+	return *(*(*NSWindowDepth))(unsafe.Pointer(&_r1)), nil
 }
 
 // NSAvailableWindowDepths returns the available window depth values.
@@ -544,16 +579,16 @@ func NSAvailableWindowDepths() *NSWindowDepth {
 	return result
 }
 
-var _nSBeep func()
+var _nSBeepSymbol uintptr
 var _nSBeepErr error
 
 // TryNSBeep is like [NSBeep] but returns an error
 // instead of panicking if NSBeep is unavailable at run time.
 func TryNSBeep() error {
-	if _nSBeep == nil {
+	if _nSBeepSymbol == 0 {
 		return symbolCallError("NSBeep", "", _nSBeepErr)
 	}
-	_nSBeep()
+	appleffi.Call0(_nSBeepSymbol)
 	return nil
 }
 
@@ -569,12 +604,12 @@ func NSBeep() {
 	}
 }
 
-var _nSBeginAlertSheet func(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Id, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString)
+var _nSBeginAlertSheet func(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Object, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString)
 var _nSBeginAlertSheetErr error
 
 // TryNSBeginAlertSheet is like [NSBeginAlertSheet] but returns an error
 // instead of panicking if NSBeginAlertSheet is unavailable at run time.
-func TryNSBeginAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Id, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) error {
+func TryNSBeginAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Object, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) error {
 	if _nSBeginAlertSheet == nil {
 		return symbolCallError("NSBeginAlertSheet", "10.0", _nSBeginAlertSheetErr)
 	}
@@ -587,21 +622,23 @@ func TryNSBeginAlertSheet(title *foundation.NSString, defaultButton *foundation.
 // It panics if NSBeginAlertSheet is unavailable at run time;
 // use [TryNSBeginAlertSheet] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBeginAlertSheet
-func NSBeginAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Id, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) {
+func NSBeginAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Object, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) {
 	if callErr := TryNSBeginAlertSheet(title, defaultButton, alternateButton, otherButton, docWindow, modalDelegate, didEndSelector, didDismissSelector, contextInfo, msgFormat); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSBeginCriticalAlertSheet func(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Id, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString)
+var _nSBeginCriticalAlertSheet func(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Object, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString)
 var _nSBeginCriticalAlertSheetErr error
 
 // TryNSBeginCriticalAlertSheet is like [NSBeginCriticalAlertSheet] but returns an error
 // instead of panicking if NSBeginCriticalAlertSheet is unavailable at run time.
-func TryNSBeginCriticalAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Id, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) error {
+func TryNSBeginCriticalAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Object, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) error {
 	if _nSBeginCriticalAlertSheet == nil {
 		return symbolCallError("NSBeginCriticalAlertSheet", "10.0", _nSBeginCriticalAlertSheetErr)
 	}
@@ -614,21 +651,23 @@ func TryNSBeginCriticalAlertSheet(title *foundation.NSString, defaultButton *fou
 // It panics if NSBeginCriticalAlertSheet is unavailable at run time;
 // use [TryNSBeginCriticalAlertSheet] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBeginCriticalAlertSheet
-func NSBeginCriticalAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Id, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) {
+func NSBeginCriticalAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Object, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) {
 	if callErr := TryNSBeginCriticalAlertSheet(title, defaultButton, alternateButton, otherButton, docWindow, modalDelegate, didEndSelector, didDismissSelector, contextInfo, msgFormat); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSBeginInformationalAlertSheet func(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Id, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString)
+var _nSBeginInformationalAlertSheet func(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Object, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString)
 var _nSBeginInformationalAlertSheetErr error
 
 // TryNSBeginInformationalAlertSheet is like [NSBeginInformationalAlertSheet] but returns an error
 // instead of panicking if NSBeginInformationalAlertSheet is unavailable at run time.
-func TryNSBeginInformationalAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Id, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) error {
+func TryNSBeginInformationalAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Object, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) error {
 	if _nSBeginInformationalAlertSheet == nil {
 		return symbolCallError("NSBeginInformationalAlertSheet", "10.0", _nSBeginInformationalAlertSheetErr)
 	}
@@ -641,10 +680,12 @@ func TryNSBeginInformationalAlertSheet(title *foundation.NSString, defaultButton
 // It panics if NSBeginInformationalAlertSheet is unavailable at run time;
 // use [TryNSBeginInformationalAlertSheet] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBeginInformationalAlertSheet
-func NSBeginInformationalAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Id, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) {
+func NSBeginInformationalAlertSheet(title *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString, docWindow NSWindow, modalDelegate objectivec.Object, didEndSelector objc.SEL, didDismissSelector objc.SEL, contextInfo uintptr, msgFormat *foundation.NSString) {
 	if callErr := TryNSBeginInformationalAlertSheet(title, defaultButton, alternateButton, otherButton, docWindow, modalDelegate, didEndSelector, didDismissSelector, contextInfo, msgFormat); callErr != nil {
 		panic(callErr)
 	}
@@ -676,16 +717,17 @@ func NSBestDepth(colorSpace NSColorSpaceName, bps int, bpp int, planar bool, exa
 	return result
 }
 
-var _nSBitsPerPixelFromDepth func(depth NSWindowDepth) int
+var _nSBitsPerPixelFromDepthSymbol uintptr
 var _nSBitsPerPixelFromDepthErr error
 
 // TryNSBitsPerPixelFromDepth is like [NSBitsPerPixelFromDepth] but returns an error
 // instead of panicking if NSBitsPerPixelFromDepth is unavailable at run time.
 func TryNSBitsPerPixelFromDepth(depth NSWindowDepth) (int, error) {
-	if _nSBitsPerPixelFromDepth == nil {
+	if _nSBitsPerPixelFromDepthSymbol == 0 {
 		return 0, symbolCallError("NSBitsPerPixelFromDepth", "", _nSBitsPerPixelFromDepthErr)
 	}
-	return _nSBitsPerPixelFromDepth(depth), nil
+	_r1 := appleffi.Call1(_nSBitsPerPixelFromDepthSymbol, uintptr(depth))
+	return int(_r1), nil
 }
 
 // NSBitsPerPixelFromDepth returns the bits per pixel for the specified window depth.
@@ -702,16 +744,17 @@ func NSBitsPerPixelFromDepth(depth NSWindowDepth) int {
 	return result
 }
 
-var _nSBitsPerSampleFromDepth func(depth NSWindowDepth) int
+var _nSBitsPerSampleFromDepthSymbol uintptr
 var _nSBitsPerSampleFromDepthErr error
 
 // TryNSBitsPerSampleFromDepth is like [NSBitsPerSampleFromDepth] but returns an error
 // instead of panicking if NSBitsPerSampleFromDepth is unavailable at run time.
 func TryNSBitsPerSampleFromDepth(depth NSWindowDepth) (int, error) {
-	if _nSBitsPerSampleFromDepth == nil {
+	if _nSBitsPerSampleFromDepthSymbol == 0 {
 		return 0, symbolCallError("NSBitsPerSampleFromDepth", "", _nSBitsPerSampleFromDepthErr)
 	}
-	return _nSBitsPerSampleFromDepth(depth), nil
+	_r1 := appleffi.Call1(_nSBitsPerSampleFromDepthSymbol, uintptr(depth))
+	return int(_r1), nil
 }
 
 // NSBitsPerSampleFromDepth returns the bits per sample for the specified window depth.
@@ -771,6 +814,8 @@ func TryNSConvertGlyphsToPackedGlyphs(glBuf *NSGlyph, count int, packing NSMulti
 // It panics if NSConvertGlyphsToPackedGlyphs is unavailable at run time;
 // use [TryNSConvertGlyphsToPackedGlyphs] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSConvertGlyphsToPackedGlyphs(_:_:_:_:)
@@ -800,6 +845,8 @@ func TryNSCopyBits(srcGState int, srcRect corefoundation.CGRect, destPoint coref
 // It panics if NSCopyBits is unavailable at run time;
 // use [TryNSCopyBits] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCopyBits(_:_:_:)
@@ -809,16 +856,16 @@ func NSCopyBits(srcGState int, srcRect corefoundation.CGRect, destPoint corefoun
 	}
 }
 
-var _nSCountWindows func(count *int)
+var _nSCountWindowsSymbol uintptr
 var _nSCountWindowsErr error
 
 // TryNSCountWindows is like [NSCountWindows] but returns an error
 // instead of panicking if NSCountWindows is unavailable at run time.
 func TryNSCountWindows(count *int) error {
-	if _nSCountWindows == nil {
+	if _nSCountWindowsSymbol == 0 {
 		return symbolCallError("NSCountWindows", "10.0", _nSCountWindowsErr)
 	}
-	_nSCountWindows(count)
+	appleffi.Call1(_nSCountWindowsSymbol, uintptr(unsafe.Pointer(count)))
 	return nil
 }
 
@@ -826,6 +873,8 @@ func TryNSCountWindows(count *int) error {
 //
 // It panics if NSCountWindows is unavailable at run time;
 // use [TryNSCountWindows] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -836,16 +885,16 @@ func NSCountWindows(count *int) {
 	}
 }
 
-var _nSCountWindowsForContext func(context int, count *int)
+var _nSCountWindowsForContextSymbol uintptr
 var _nSCountWindowsForContextErr error
 
 // TryNSCountWindowsForContext is like [NSCountWindowsForContext] but returns an error
 // instead of panicking if NSCountWindowsForContext is unavailable at run time.
 func TryNSCountWindowsForContext(context int, count *int) error {
-	if _nSCountWindowsForContext == nil {
+	if _nSCountWindowsForContextSymbol == 0 {
 		return symbolCallError("NSCountWindowsForContext", "10.0", _nSCountWindowsForContextErr)
 	}
-	_nSCountWindowsForContext(context, count)
+	appleffi.Call2(_nSCountWindowsForContextSymbol, uintptr(context), uintptr(unsafe.Pointer(count)))
 	return nil
 }
 
@@ -853,6 +902,8 @@ func TryNSCountWindowsForContext(context int, count *int) error {
 //
 // It panics if NSCountWindowsForContext is unavailable at run time;
 // use [TryNSCountWindowsForContext] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -880,6 +931,8 @@ func TryNSCreateFileContentsPboardType(fileType *foundation.NSString) (NSPastebo
 // It panics if NSCreateFileContentsPboardType is unavailable at run time;
 // use [TryNSCreateFileContentsPboardType] to get an error instead.
 //
+// Deprecated: The file contents pboard type allowed you to synthesize a pboard type for a file’s contents based on the file’s extension. Using the UTI of a file to represent its contents now replaces this functionality.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/fileContentsType(forPathExtension:)
 func NSCreateFileContentsPboardType(fileType *foundation.NSString) NSPasteboardType {
 	result, callErr := TryNSCreateFileContentsPboardType(fileType)
@@ -906,6 +959,8 @@ func TryNSCreateFilenamePboardType(fileType *foundation.NSString) (NSPasteboardT
 // It panics if NSCreateFilenamePboardType is unavailable at run time;
 // use [TryNSCreateFilenamePboardType] to get an error instead.
 //
+// Deprecated: The file contents pboard type allowed you to synthesize a pboard type for a file’s contents based on the file’s extension. Using the UTI of a file to represent its contents now replaces this functionality.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/fileNameType(forPathExtension:)
 func NSCreateFilenamePboardType(fileType *foundation.NSString) NSPasteboardType {
 	result, callErr := TryNSCreateFilenamePboardType(fileType)
@@ -915,16 +970,16 @@ func NSCreateFilenamePboardType(fileType *foundation.NSString) NSPasteboardType 
 	return result
 }
 
-var _nSDisableScreenUpdates func()
+var _nSDisableScreenUpdatesSymbol uintptr
 var _nSDisableScreenUpdatesErr error
 
 // TryNSDisableScreenUpdates is like [NSDisableScreenUpdates] but returns an error
 // instead of panicking if NSDisableScreenUpdates is unavailable at run time.
 func TryNSDisableScreenUpdates() error {
-	if _nSDisableScreenUpdates == nil {
+	if _nSDisableScreenUpdatesSymbol == 0 {
 		return symbolCallError("NSDisableScreenUpdates", "10.0", _nSDisableScreenUpdatesErr)
 	}
-	_nSDisableScreenUpdates()
+	appleffi.Call0(_nSDisableScreenUpdatesSymbol)
 	return nil
 }
 
@@ -932,6 +987,8 @@ func TryNSDisableScreenUpdates() error {
 //
 // It panics if NSDisableScreenUpdates is unavailable at run time;
 // use [TryNSDisableScreenUpdates] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.11. As of 10.11 it is not generally necessary to take explicit action to achieve visual atomicity. +[NSAnimationContext runAnimationGroup:] and other similar methods can be used when a stronger than normal need for visual atomicity is required. The NSAnimationContext methods do not suffer from the same performance problems as NSDisableScreenUpdates.
 //
@@ -967,12 +1024,12 @@ func NSDottedFrameRect(rect corefoundation.CGRect) {
 	}
 }
 
-var _nSDrawBitmap func(rect corefoundation.CGRect, width int, height int, bps int, spp int, bpp int, bpr int, isPlanar bool, hasAlpha bool, colorSpaceName NSColorSpaceName, data string)
+var _nSDrawBitmap func(rect corefoundation.CGRect, width int, height int, bps int, spp int, bpp int, bpr int, isPlanar bool, hasAlpha bool, colorSpaceName NSColorSpaceName, data **byte)
 var _nSDrawBitmapErr error
 
 // TryNSDrawBitmap is like [NSDrawBitmap] but returns an error
 // instead of panicking if NSDrawBitmap is unavailable at run time.
-func TryNSDrawBitmap(rect corefoundation.CGRect, width int, height int, bps int, spp int, bpp int, bpr int, isPlanar bool, hasAlpha bool, colorSpaceName NSColorSpaceName, data string) error {
+func TryNSDrawBitmap(rect corefoundation.CGRect, width int, height int, bps int, spp int, bpp int, bpr int, isPlanar bool, hasAlpha bool, colorSpaceName NSColorSpaceName, data **byte) error {
 	if _nSDrawBitmap == nil {
 		return symbolCallError("NSDrawBitmap", "", _nSDrawBitmapErr)
 	}
@@ -986,7 +1043,7 @@ func TryNSDrawBitmap(rect corefoundation.CGRect, width int, height int, bps int,
 // use [TryNSDrawBitmap] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDrawBitmap(_:_:_:_:_:_:_:_:_:_:_:)
-func NSDrawBitmap(rect corefoundation.CGRect, width int, height int, bps int, spp int, bpp int, bpr int, isPlanar bool, hasAlpha bool, colorSpaceName NSColorSpaceName, data string) {
+func NSDrawBitmap(rect corefoundation.CGRect, width int, height int, bps int, spp int, bpp int, bpr int, isPlanar bool, hasAlpha bool, colorSpaceName NSColorSpaceName, data **byte) {
 	if callErr := TryNSDrawBitmap(rect, width, height, bps, spp, bpp, bpr, isPlanar, hasAlpha, colorSpaceName, data); callErr != nil {
 		panic(callErr)
 	}
@@ -1161,6 +1218,8 @@ func TryNSDrawNinePartImage(frame corefoundation.CGRect, topLeftCorner NSImage, 
 // It panics if NSDrawNinePartImage is unavailable at run time;
 // use [TryNSDrawNinePartImage] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSDrawNinePartImage(_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func NSDrawNinePartImage(frame corefoundation.CGRect, topLeftCorner NSImage, topEdgeFill NSImage, topRightCorner NSImage, leftEdgeFill NSImage, centerFill NSImage, rightEdgeFill NSImage, bottomLeftCorner NSImage, bottomEdgeFill NSImage, bottomRightCorner NSImage, op NSCompositingOperation, alphaFraction float64, flipped bool) {
 	if callErr := TryNSDrawNinePartImage(frame, topLeftCorner, topEdgeFill, topRightCorner, leftEdgeFill, centerFill, rightEdgeFill, bottomLeftCorner, bottomEdgeFill, bottomRightCorner, op, alphaFraction, flipped); callErr != nil {
@@ -1185,6 +1244,8 @@ func TryNSDrawThreePartImage(frame corefoundation.CGRect, startCap NSImage, cent
 //
 // It panics if NSDrawThreePartImage is unavailable at run time;
 // use [TryNSDrawThreePartImage] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDrawThreePartImage(_:_:_:_:_:_:_:_:)
 func NSDrawThreePartImage(frame corefoundation.CGRect, startCap NSImage, centerFill NSImage, endCap NSImage, vertical bool, op NSCompositingOperation, alphaFraction float64, flipped bool) {
@@ -1269,16 +1330,16 @@ func NSDrawWindowBackground(rect corefoundation.CGRect) {
 	}
 }
 
-var _nSEnableScreenUpdates func()
+var _nSEnableScreenUpdatesSymbol uintptr
 var _nSEnableScreenUpdatesErr error
 
 // TryNSEnableScreenUpdates is like [NSEnableScreenUpdates] but returns an error
 // instead of panicking if NSEnableScreenUpdates is unavailable at run time.
 func TryNSEnableScreenUpdates() error {
-	if _nSEnableScreenUpdates == nil {
+	if _nSEnableScreenUpdatesSymbol == 0 {
 		return symbolCallError("NSEnableScreenUpdates", "10.0", _nSEnableScreenUpdatesErr)
 	}
-	_nSEnableScreenUpdates()
+	appleffi.Call0(_nSEnableScreenUpdatesSymbol)
 	return nil
 }
 
@@ -1286,6 +1347,8 @@ func TryNSEnableScreenUpdates() error {
 //
 // It panics if NSEnableScreenUpdates is unavailable at run time;
 // use [TryNSEnableScreenUpdates] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.11. As of 10.11 it is not generally necessary to take explicit action to achieve visual atomicity. +[NSAnimationContext runAnimationGroup:] and other similar methods can be used when a stronger than normal need for visual atomicity is required. The NSAnimationContext methods do not suffer from the same performance problems as NSEnableScreenUpdates.
 //
@@ -1396,14 +1459,14 @@ func NSFrameRectWithWidthUsingOperation(rect corefoundation.CGRect, frameWidth f
 	}
 }
 
-var _nSGetAlertPanel func(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Id
+var _nSGetAlertPanel func(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Object
 var _nSGetAlertPanelErr error
 
 // TryNSGetAlertPanel is like [NSGetAlertPanel] but returns an error
 // instead of panicking if NSGetAlertPanel is unavailable at run time.
-func TryNSGetAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) (objectivec.Id, error) {
+func TryNSGetAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) (objectivec.Object, error) {
 	if _nSGetAlertPanel == nil {
-		return objectivec.Id{}, symbolCallError("NSGetAlertPanel", "10.0", _nSGetAlertPanelErr)
+		return objectivec.Object{}, symbolCallError("NSGetAlertPanel", "10.0", _nSGetAlertPanelErr)
 	}
 	return _nSGetAlertPanel(title, msgFormat, defaultButton, alternateButton, otherButton), nil
 }
@@ -1413,10 +1476,12 @@ func TryNSGetAlertPanel(title *foundation.NSString, msgFormat *foundation.NSStri
 // It panics if NSGetAlertPanel is unavailable at run time;
 // use [TryNSGetAlertPanel] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGetAlertPanel
-func NSGetAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Id {
+func NSGetAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Object {
 	result, callErr := TryNSGetAlertPanel(title, msgFormat, defaultButton, alternateButton, otherButton)
 	if callErr != nil {
 		panic(callErr)
@@ -1424,14 +1489,14 @@ func NSGetAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString,
 	return result
 }
 
-var _nSGetCriticalAlertPanel func(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Id
+var _nSGetCriticalAlertPanel func(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Object
 var _nSGetCriticalAlertPanelErr error
 
 // TryNSGetCriticalAlertPanel is like [NSGetCriticalAlertPanel] but returns an error
 // instead of panicking if NSGetCriticalAlertPanel is unavailable at run time.
-func TryNSGetCriticalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) (objectivec.Id, error) {
+func TryNSGetCriticalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) (objectivec.Object, error) {
 	if _nSGetCriticalAlertPanel == nil {
-		return objectivec.Id{}, symbolCallError("NSGetCriticalAlertPanel", "10.0", _nSGetCriticalAlertPanelErr)
+		return objectivec.Object{}, symbolCallError("NSGetCriticalAlertPanel", "10.0", _nSGetCriticalAlertPanelErr)
 	}
 	return _nSGetCriticalAlertPanel(title, msgFormat, defaultButton, alternateButton, otherButton), nil
 }
@@ -1441,10 +1506,12 @@ func TryNSGetCriticalAlertPanel(title *foundation.NSString, msgFormat *foundatio
 // It panics if NSGetCriticalAlertPanel is unavailable at run time;
 // use [TryNSGetCriticalAlertPanel] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGetCriticalAlertPanel
-func NSGetCriticalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Id {
+func NSGetCriticalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Object {
 	result, callErr := TryNSGetCriticalAlertPanel(title, msgFormat, defaultButton, alternateButton, otherButton)
 	if callErr != nil {
 		panic(callErr)
@@ -1468,6 +1535,8 @@ func TryNSGetFileType(pboardType NSPasteboardType) (*foundation.NSString, error)
 //
 // It panics if NSGetFileType is unavailable at run time;
 // use [TryNSGetFileType] to get an error instead.
+//
+// Deprecated: The file contents pboard type allowed you to synthesize a pboard type for a file’s contents based on the file’s extension. Using the UTI of a file to represent its contents now replaces this functionality.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/representedPathExtension
 func NSGetFileType(pboardType NSPasteboardType) *foundation.NSString {
@@ -1495,6 +1564,8 @@ func TryNSGetFileTypes(pboardTypes []*foundation.NSString) ([]*foundation.NSStri
 // It panics if NSGetFileTypes is unavailable at run time;
 // use [TryNSGetFileTypes] to get an error instead.
 //
+// Deprecated: The file contents pboard type allowed you to synthesize a pboard type for a file’s contents based on the file’s extension. Using the UTI of a file to represent its contents now replaces this functionality.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/representedPathExtensions(from:)
 func NSGetFileTypes(pboardTypes []*foundation.NSString) []*foundation.NSString {
 	result, callErr := TryNSGetFileTypes(pboardTypes)
@@ -1504,14 +1575,14 @@ func NSGetFileTypes(pboardTypes []*foundation.NSString) []*foundation.NSString {
 	return result
 }
 
-var _nSGetInformationalAlertPanel func(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Id
+var _nSGetInformationalAlertPanel func(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Object
 var _nSGetInformationalAlertPanelErr error
 
 // TryNSGetInformationalAlertPanel is like [NSGetInformationalAlertPanel] but returns an error
 // instead of panicking if NSGetInformationalAlertPanel is unavailable at run time.
-func TryNSGetInformationalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) (objectivec.Id, error) {
+func TryNSGetInformationalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) (objectivec.Object, error) {
 	if _nSGetInformationalAlertPanel == nil {
-		return objectivec.Id{}, symbolCallError("NSGetInformationalAlertPanel", "10.0", _nSGetInformationalAlertPanelErr)
+		return objectivec.Object{}, symbolCallError("NSGetInformationalAlertPanel", "10.0", _nSGetInformationalAlertPanelErr)
 	}
 	return _nSGetInformationalAlertPanel(title, msgFormat, defaultButton, alternateButton, otherButton), nil
 }
@@ -1521,10 +1592,12 @@ func TryNSGetInformationalAlertPanel(title *foundation.NSString, msgFormat *foun
 // It panics if NSGetInformationalAlertPanel is unavailable at run time;
 // use [TryNSGetInformationalAlertPanel] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGetInformationalAlertPanel
-func NSGetInformationalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Id {
+func NSGetInformationalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) objectivec.Object {
 	result, callErr := TryNSGetInformationalAlertPanel(title, msgFormat, defaultButton, alternateButton, otherButton)
 	if callErr != nil {
 		panic(callErr)
@@ -1548,6 +1621,8 @@ func TryNSGetWindowServerMemory(context int, virtualMemory *int, windowBackingMe
 //
 // It panics if NSGetWindowServerMemory is unavailable at run time;
 // use [TryNSGetWindowServerMemory] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.14. Doesn't return anything useful since 10.0
 //
@@ -1578,6 +1653,8 @@ func TryNSHighlightRect(rect corefoundation.CGRect) error {
 // It panics if NSHighlightRect is unavailable at run time;
 // use [TryNSHighlightRect] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSHighlightRect
@@ -1604,6 +1681,8 @@ func TryNSInterfaceStyleForKey(key *foundation.NSString, responder NSResponder) 
 // It panics if NSInterfaceStyleForKey is unavailable at run time;
 // use [TryNSInterfaceStyleForKey] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSInterfaceStyleForKey
@@ -1615,12 +1694,12 @@ func NSInterfaceStyleForKey(key *foundation.NSString, responder NSResponder) NSI
 	return result
 }
 
-var _nSIsControllerMarker func(object objectivec.Id) bool
+var _nSIsControllerMarker func(object objectivec.Object) bool
 var _nSIsControllerMarkerErr error
 
 // TryNSIsControllerMarker is like [NSIsControllerMarker] but returns an error
 // instead of panicking if NSIsControllerMarker is unavailable at run time.
-func TryNSIsControllerMarker(object objectivec.Id) (bool, error) {
+func TryNSIsControllerMarker(object objectivec.Object) (bool, error) {
 	if _nSIsControllerMarker == nil {
 		return false, symbolCallError("NSIsControllerMarker", "", _nSIsControllerMarkerErr)
 	}
@@ -1633,7 +1712,7 @@ func TryNSIsControllerMarker(object objectivec.Id) (bool, error) {
 // use [TryNSIsControllerMarker] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSIsControllerMarker(_:)
-func NSIsControllerMarker(object objectivec.Id) bool {
+func NSIsControllerMarker(object objectivec.Object) bool {
 	result, callErr := TryNSIsControllerMarker(object)
 	if callErr != nil {
 		panic(callErr)
@@ -1667,16 +1746,16 @@ func NSNumberOfColorComponents(colorSpaceName NSColorSpaceName) int {
 	return result
 }
 
-var _nSOpenGLGetOption func(pname NSOpenGLGlobalOption, param int32)
+var _nSOpenGLGetOptionSymbol uintptr
 var _nSOpenGLGetOptionErr error
 
 // TryNSOpenGLGetOption is like [NSOpenGLGetOption] but returns an error
 // instead of panicking if NSOpenGLGetOption is unavailable at run time.
 func TryNSOpenGLGetOption(pname NSOpenGLGlobalOption, param int32) error {
-	if _nSOpenGLGetOption == nil {
+	if _nSOpenGLGetOptionSymbol == 0 {
 		return symbolCallError("NSOpenGLGetOption", "10.0", _nSOpenGLGetOptionErr)
 	}
-	_nSOpenGLGetOption(pname, param)
+	appleffi.Call2(_nSOpenGLGetOptionSymbol, uintptr(pname), uintptr(param))
 	return nil
 }
 
@@ -1684,6 +1763,8 @@ func TryNSOpenGLGetOption(pname NSOpenGLGlobalOption, param int32) error {
 //
 // It panics if NSOpenGLGetOption is unavailable at run time;
 // use [TryNSOpenGLGetOption] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.14. The OpenGL API is deprecated. Use [Metal](<https://developer.apple.com/documentation/Metal>) and [MetalKit](<https://developer.apple.com/documentation/MetalKit>) instead.
 //
@@ -1694,16 +1775,16 @@ func NSOpenGLGetOption(pname NSOpenGLGlobalOption, param int32) {
 	}
 }
 
-var _nSOpenGLGetVersion func(major int32, minor int32)
+var _nSOpenGLGetVersionSymbol uintptr
 var _nSOpenGLGetVersionErr error
 
 // TryNSOpenGLGetVersion is like [NSOpenGLGetVersion] but returns an error
 // instead of panicking if NSOpenGLGetVersion is unavailable at run time.
 func TryNSOpenGLGetVersion(major int32, minor int32) error {
-	if _nSOpenGLGetVersion == nil {
+	if _nSOpenGLGetVersionSymbol == 0 {
 		return symbolCallError("NSOpenGLGetVersion", "10.0", _nSOpenGLGetVersionErr)
 	}
-	_nSOpenGLGetVersion(major, minor)
+	appleffi.Call2(_nSOpenGLGetVersionSymbol, uintptr(major), uintptr(minor))
 	return nil
 }
 
@@ -1711,6 +1792,8 @@ func TryNSOpenGLGetVersion(major int32, minor int32) error {
 //
 // It panics if NSOpenGLGetVersion is unavailable at run time;
 // use [TryNSOpenGLGetVersion] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.14. The OpenGL API is deprecated. Use [Metal](<https://developer.apple.com/documentation/Metal>) and [MetalKit](<https://developer.apple.com/documentation/MetalKit>) instead.
 //
@@ -1721,16 +1804,16 @@ func NSOpenGLGetVersion(major int32, minor int32) {
 	}
 }
 
-var _nSOpenGLSetOption func(pname NSOpenGLGlobalOption, param int32)
+var _nSOpenGLSetOptionSymbol uintptr
 var _nSOpenGLSetOptionErr error
 
 // TryNSOpenGLSetOption is like [NSOpenGLSetOption] but returns an error
 // instead of panicking if NSOpenGLSetOption is unavailable at run time.
 func TryNSOpenGLSetOption(pname NSOpenGLGlobalOption, param int32) error {
-	if _nSOpenGLSetOption == nil {
+	if _nSOpenGLSetOptionSymbol == 0 {
 		return symbolCallError("NSOpenGLSetOption", "10.0", _nSOpenGLSetOptionErr)
 	}
-	_nSOpenGLSetOption(pname, param)
+	appleffi.Call2(_nSOpenGLSetOptionSymbol, uintptr(pname), uintptr(param))
 	return nil
 }
 
@@ -1738,6 +1821,8 @@ func TryNSOpenGLSetOption(pname NSOpenGLGlobalOption, param int32) error {
 //
 // It panics if NSOpenGLSetOption is unavailable at run time;
 // use [TryNSOpenGLSetOption] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.14. The OpenGL API is deprecated. Use [Metal](<https://developer.apple.com/documentation/Metal>) and [MetalKit](<https://developer.apple.com/documentation/MetalKit>) instead.
 //
@@ -1774,16 +1859,17 @@ func NSPerformService(itemName *foundation.NSString, pboard NSPasteboard) bool {
 	return result
 }
 
-var _nSPlanarFromDepth func(depth NSWindowDepth) bool
+var _nSPlanarFromDepthSymbol uintptr
 var _nSPlanarFromDepthErr error
 
 // TryNSPlanarFromDepth is like [NSPlanarFromDepth] but returns an error
 // instead of panicking if NSPlanarFromDepth is unavailable at run time.
 func TryNSPlanarFromDepth(depth NSWindowDepth) (bool, error) {
-	if _nSPlanarFromDepth == nil {
+	if _nSPlanarFromDepthSymbol == 0 {
 		return false, symbolCallError("NSPlanarFromDepth", "", _nSPlanarFromDepthErr)
 	}
-	return _nSPlanarFromDepth(depth), nil
+	_r1 := appleffi.Call1(_nSPlanarFromDepthSymbol, uintptr(depth))
+	return byte(_r1) != 0, nil
 }
 
 // NSPlanarFromDepth returns whether the specified window depth is planar.
@@ -1816,6 +1902,8 @@ func TryNSReadPixel(passedPoint corefoundation.CGPoint) (NSColor, error) {
 //
 // It panics if NSReadPixel is unavailable at run time;
 // use [TryNSReadPixel] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.14. Use -[NSBitmapImageRep colorAtX:y:] to interrogate pixel values. If necessary, use -[NSView cacheDisplayInRect:toBitmapImageRep:] to snapshot a view hierarchy into an NSBitmapImageRep.
 //
@@ -1853,16 +1941,16 @@ func NSRectClip(rect corefoundation.CGRect) {
 	}
 }
 
-var _nSRectClipList func(rects *corefoundation.CGRect, count int)
+var _nSRectClipListSymbol uintptr
 var _nSRectClipListErr error
 
 // TryNSRectClipList is like [NSRectClipList] but returns an error
 // instead of panicking if NSRectClipList is unavailable at run time.
 func TryNSRectClipList(rects *corefoundation.CGRect, count int) error {
-	if _nSRectClipList == nil {
+	if _nSRectClipListSymbol == 0 {
 		return symbolCallError("NSRectClipList", "", _nSRectClipListErr)
 	}
-	_nSRectClipList(rects, count)
+	appleffi.Call2(_nSRectClipListSymbol, uintptr(unsafe.Pointer(rects)), uintptr(count))
 	return nil
 }
 
@@ -1903,16 +1991,16 @@ func NSRectFill(rect corefoundation.CGRect) {
 	}
 }
 
-var _nSRectFillList func(rects *corefoundation.CGRect, count int)
+var _nSRectFillListSymbol uintptr
 var _nSRectFillListErr error
 
 // TryNSRectFillList is like [NSRectFillList] but returns an error
 // instead of panicking if NSRectFillList is unavailable at run time.
 func TryNSRectFillList(rects *corefoundation.CGRect, count int) error {
-	if _nSRectFillList == nil {
+	if _nSRectFillListSymbol == 0 {
 		return symbolCallError("NSRectFillList", "", _nSRectFillListErr)
 	}
-	_nSRectFillList(rects, count)
+	appleffi.Call2(_nSRectFillListSymbol, uintptr(unsafe.Pointer(rects)), uintptr(count))
 	return nil
 }
 
@@ -1928,16 +2016,16 @@ func NSRectFillList(rects *corefoundation.CGRect, count int) {
 	}
 }
 
-var _nSRectFillListUsingOperation func(rects *corefoundation.CGRect, count int, op NSCompositingOperation)
+var _nSRectFillListUsingOperationSymbol uintptr
 var _nSRectFillListUsingOperationErr error
 
 // TryNSRectFillListUsingOperation is like [NSRectFillListUsingOperation] but returns an error
 // instead of panicking if NSRectFillListUsingOperation is unavailable at run time.
 func TryNSRectFillListUsingOperation(rects *corefoundation.CGRect, count int, op NSCompositingOperation) error {
-	if _nSRectFillListUsingOperation == nil {
+	if _nSRectFillListUsingOperationSymbol == 0 {
 		return symbolCallError("NSRectFillListUsingOperation", "", _nSRectFillListUsingOperationErr)
 	}
-	_nSRectFillListUsingOperation(rects, count, op)
+	appleffi.Call3(_nSRectFillListUsingOperationSymbol, uintptr(unsafe.Pointer(rects)), uintptr(count), uintptr(op))
 	return nil
 }
 
@@ -2003,16 +2091,16 @@ func NSRectFillListWithColorsUsingOperation(rects *corefoundation.CGRect, colors
 	}
 }
 
-var _nSRectFillListWithGrays func(rects *corefoundation.CGRect, grays *float64, num int)
+var _nSRectFillListWithGraysSymbol uintptr
 var _nSRectFillListWithGraysErr error
 
 // TryNSRectFillListWithGrays is like [NSRectFillListWithGrays] but returns an error
 // instead of panicking if NSRectFillListWithGrays is unavailable at run time.
 func TryNSRectFillListWithGrays(rects *corefoundation.CGRect, grays *float64, num int) error {
-	if _nSRectFillListWithGrays == nil {
+	if _nSRectFillListWithGraysSymbol == 0 {
 		return symbolCallError("NSRectFillListWithGrays", "", _nSRectFillListWithGraysErr)
 	}
-	_nSRectFillListWithGrays(rects, grays, num)
+	appleffi.Call3(_nSRectFillListWithGraysSymbol, uintptr(unsafe.Pointer(rects)), uintptr(unsafe.Pointer(grays)), uintptr(num))
 	return nil
 }
 
@@ -2053,12 +2141,12 @@ func NSRectFillUsingOperation(rect corefoundation.CGRect, op NSCompositingOperat
 	}
 }
 
-var _nSRegisterServicesProvider func(provider objectivec.Id, name NSServiceProviderName)
+var _nSRegisterServicesProvider func(provider objectivec.Object, name NSServiceProviderName)
 var _nSRegisterServicesProviderErr error
 
 // TryNSRegisterServicesProvider is like [NSRegisterServicesProvider] but returns an error
 // instead of panicking if NSRegisterServicesProvider is unavailable at run time.
-func TryNSRegisterServicesProvider(provider objectivec.Id, name NSServiceProviderName) error {
+func TryNSRegisterServicesProvider(provider objectivec.Object, name NSServiceProviderName) error {
 	if _nSRegisterServicesProvider == nil {
 		return symbolCallError("NSRegisterServicesProvider", "", _nSRegisterServicesProviderErr)
 	}
@@ -2072,18 +2160,18 @@ func TryNSRegisterServicesProvider(provider objectivec.Id, name NSServiceProvide
 // use [TryNSRegisterServicesProvider] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRegisterServicesProvider(_:_:)
-func NSRegisterServicesProvider(provider objectivec.Id, name NSServiceProviderName) {
+func NSRegisterServicesProvider(provider objectivec.Object, name NSServiceProviderName) {
 	if callErr := TryNSRegisterServicesProvider(provider, name); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSReleaseAlertPanel func(panel objectivec.Id)
+var _nSReleaseAlertPanel func(panel objectivec.Object)
 var _nSReleaseAlertPanelErr error
 
 // TryNSReleaseAlertPanel is like [NSReleaseAlertPanel] but returns an error
 // instead of panicking if NSReleaseAlertPanel is unavailable at run time.
-func TryNSReleaseAlertPanel(panel objectivec.Id) error {
+func TryNSReleaseAlertPanel(panel objectivec.Object) error {
 	if _nSReleaseAlertPanel == nil {
 		return symbolCallError("NSReleaseAlertPanel", "10.0", _nSReleaseAlertPanelErr)
 	}
@@ -2096,31 +2184,36 @@ func TryNSReleaseAlertPanel(panel objectivec.Id) error {
 // It panics if NSReleaseAlertPanel is unavailable at run time;
 // use [TryNSReleaseAlertPanel] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSReleaseAlertPanel(_:)
-func NSReleaseAlertPanel(panel objectivec.Id) {
+func NSReleaseAlertPanel(panel objectivec.Object) {
 	if callErr := TryNSReleaseAlertPanel(panel); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSRunAlertPanel func(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) int
+var _nSRunAlertPanelSymbol uintptr
 var _nSRunAlertPanelErr error
 
 // TryNSRunAlertPanel is like [NSRunAlertPanel] but returns an error
 // instead of panicking if NSRunAlertPanel is unavailable at run time.
 func TryNSRunAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) (int, error) {
-	if _nSRunAlertPanel == nil {
+	if _nSRunAlertPanelSymbol == 0 {
 		return 0, symbolCallError("NSRunAlertPanel", "10.0", _nSRunAlertPanelErr)
 	}
-	return _nSRunAlertPanel(title, msgFormat, defaultButton, alternateButton, otherButton), nil
+	_r1 := appleffi.Call5(_nSRunAlertPanelSymbol, uintptr(unsafe.Pointer(title)), uintptr(unsafe.Pointer(msgFormat)), uintptr(unsafe.Pointer(defaultButton)), uintptr(unsafe.Pointer(alternateButton)), uintptr(unsafe.Pointer(otherButton)))
+	return int(_r1), nil
 }
 
 // NSRunAlertPanel creates an alert panel.
 //
 // It panics if NSRunAlertPanel is unavailable at run time;
 // use [TryNSRunAlertPanel] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
@@ -2150,6 +2243,8 @@ func TryNSRunAlertPanelRelativeToWindow(title *foundation.NSString, msgFormat *f
 // It panics if NSRunAlertPanelRelativeToWindow is unavailable at run time;
 // use [TryNSRunAlertPanelRelativeToWindow] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRunAlertPanelRelativeToWindow
@@ -2161,22 +2256,25 @@ func NSRunAlertPanelRelativeToWindow(title *foundation.NSString, msgFormat *foun
 	return result
 }
 
-var _nSRunCriticalAlertPanel func(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) int
+var _nSRunCriticalAlertPanelSymbol uintptr
 var _nSRunCriticalAlertPanelErr error
 
 // TryNSRunCriticalAlertPanel is like [NSRunCriticalAlertPanel] but returns an error
 // instead of panicking if NSRunCriticalAlertPanel is unavailable at run time.
 func TryNSRunCriticalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) (int, error) {
-	if _nSRunCriticalAlertPanel == nil {
+	if _nSRunCriticalAlertPanelSymbol == 0 {
 		return 0, symbolCallError("NSRunCriticalAlertPanel", "10.0", _nSRunCriticalAlertPanelErr)
 	}
-	return _nSRunCriticalAlertPanel(title, msgFormat, defaultButton, alternateButton, otherButton), nil
+	_r1 := appleffi.Call5(_nSRunCriticalAlertPanelSymbol, uintptr(unsafe.Pointer(title)), uintptr(unsafe.Pointer(msgFormat)), uintptr(unsafe.Pointer(defaultButton)), uintptr(unsafe.Pointer(alternateButton)), uintptr(unsafe.Pointer(otherButton)))
+	return int(_r1), nil
 }
 
 // NSRunCriticalAlertPanel creates and runs a critical alert panel.
 //
 // It panics if NSRunCriticalAlertPanel is unavailable at run time;
 // use [TryNSRunCriticalAlertPanel] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
@@ -2206,6 +2304,8 @@ func TryNSRunCriticalAlertPanelRelativeToWindow(title *foundation.NSString, msgF
 // It panics if NSRunCriticalAlertPanelRelativeToWindow is unavailable at run time;
 // use [TryNSRunCriticalAlertPanelRelativeToWindow] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRunCriticalAlertPanelRelativeToWindow
@@ -2217,22 +2317,25 @@ func NSRunCriticalAlertPanelRelativeToWindow(title *foundation.NSString, msgForm
 	return result
 }
 
-var _nSRunInformationalAlertPanel func(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) int
+var _nSRunInformationalAlertPanelSymbol uintptr
 var _nSRunInformationalAlertPanelErr error
 
 // TryNSRunInformationalAlertPanel is like [NSRunInformationalAlertPanel] but returns an error
 // instead of panicking if NSRunInformationalAlertPanel is unavailable at run time.
 func TryNSRunInformationalAlertPanel(title *foundation.NSString, msgFormat *foundation.NSString, defaultButton *foundation.NSString, alternateButton *foundation.NSString, otherButton *foundation.NSString) (int, error) {
-	if _nSRunInformationalAlertPanel == nil {
+	if _nSRunInformationalAlertPanelSymbol == 0 {
 		return 0, symbolCallError("NSRunInformationalAlertPanel", "10.0", _nSRunInformationalAlertPanelErr)
 	}
-	return _nSRunInformationalAlertPanel(title, msgFormat, defaultButton, alternateButton, otherButton), nil
+	_r1 := appleffi.Call5(_nSRunInformationalAlertPanelSymbol, uintptr(unsafe.Pointer(title)), uintptr(unsafe.Pointer(msgFormat)), uintptr(unsafe.Pointer(defaultButton)), uintptr(unsafe.Pointer(alternateButton)), uintptr(unsafe.Pointer(otherButton)))
+	return int(_r1), nil
 }
 
 // NSRunInformationalAlertPanel creates and runs an informational alert panel.
 //
 // It panics if NSRunInformationalAlertPanel is unavailable at run time;
 // use [TryNSRunInformationalAlertPanel] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.10. Use [NSAlert](<https://developer.apple.com/documentation/AppKit/NSAlert>) instead.
 //
@@ -2262,6 +2365,8 @@ func TryNSRunInformationalAlertPanelRelativeToWindow(title *foundation.NSString,
 // It panics if NSRunInformationalAlertPanelRelativeToWindow is unavailable at run time;
 // use [TryNSRunInformationalAlertPanelRelativeToWindow] to get an error instead.
 //
+// Introduced in macOS 10.0.
+//
 // Deprecated: Deprecated since macOS 10.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRunInformationalAlertPanelRelativeToWindow
@@ -2273,16 +2378,16 @@ func NSRunInformationalAlertPanelRelativeToWindow(title *foundation.NSString, ms
 	return result
 }
 
-var _nSSetFocusRingStyle func(placement NSFocusRingPlacement)
+var _nSSetFocusRingStyleSymbol uintptr
 var _nSSetFocusRingStyleErr error
 
 // TryNSSetFocusRingStyle is like [NSSetFocusRingStyle] but returns an error
 // instead of panicking if NSSetFocusRingStyle is unavailable at run time.
 func TryNSSetFocusRingStyle(placement NSFocusRingPlacement) error {
-	if _nSSetFocusRingStyle == nil {
+	if _nSSetFocusRingStyleSymbol == 0 {
 		return symbolCallError("NSSetFocusRingStyle", "", _nSSetFocusRingStyleErr)
 	}
-	_nSSetFocusRingStyle(placement)
+	appleffi.Call1(_nSSetFocusRingStyleSymbol, uintptr(placement))
 	return nil
 }
 
@@ -2298,16 +2403,17 @@ func NSSetFocusRingStyle(placement NSFocusRingPlacement) {
 	}
 }
 
-var _nSSetShowsServicesMenuItem func(itemName *foundation.NSString, enabled bool) int
+var _nSSetShowsServicesMenuItemSymbol uintptr
 var _nSSetShowsServicesMenuItemErr error
 
 // TryNSSetShowsServicesMenuItem is like [NSSetShowsServicesMenuItem] but returns an error
 // instead of panicking if NSSetShowsServicesMenuItem is unavailable at run time.
 func TryNSSetShowsServicesMenuItem(itemName *foundation.NSString, enabled bool) (int, error) {
-	if _nSSetShowsServicesMenuItem == nil {
+	if _nSSetShowsServicesMenuItemSymbol == 0 {
 		return 0, symbolCallError("NSSetShowsServicesMenuItem", "", _nSSetShowsServicesMenuItemErr)
 	}
-	return _nSSetShowsServicesMenuItem(itemName, enabled), nil
+	_r1 := appleffi.Call2(_nSSetShowsServicesMenuItemSymbol, uintptr(unsafe.Pointer(itemName)), ffiBoolToUintptr(enabled))
+	return int(_r1), nil
 }
 
 // NSSetShowsServicesMenuItem specifies whether an item should be included in Services menus.
@@ -2324,12 +2430,12 @@ func NSSetShowsServicesMenuItem(itemName *foundation.NSString, enabled bool) int
 	return result
 }
 
-var _nSShowAnimationEffect func(animationEffect NSAnimationEffect, centerLocation corefoundation.CGPoint, size corefoundation.CGSize, animationDelegate objectivec.Id, didEndSelector objc.SEL, contextInfo uintptr)
+var _nSShowAnimationEffect func(animationEffect NSAnimationEffect, centerLocation corefoundation.CGPoint, size corefoundation.CGSize, animationDelegate objectivec.Object, didEndSelector objc.SEL, contextInfo uintptr)
 var _nSShowAnimationEffectErr error
 
 // TryNSShowAnimationEffect is like [NSShowAnimationEffect] but returns an error
 // instead of panicking if NSShowAnimationEffect is unavailable at run time.
-func TryNSShowAnimationEffect(animationEffect NSAnimationEffect, centerLocation corefoundation.CGPoint, size corefoundation.CGSize, animationDelegate objectivec.Id, didEndSelector objc.SEL, contextInfo uintptr) error {
+func TryNSShowAnimationEffect(animationEffect NSAnimationEffect, centerLocation corefoundation.CGPoint, size corefoundation.CGSize, animationDelegate objectivec.Object, didEndSelector objc.SEL, contextInfo uintptr) error {
 	if _nSShowAnimationEffect == nil {
 		return symbolCallError("NSShowAnimationEffect", "10.3", _nSShowAnimationEffectErr)
 	}
@@ -2342,25 +2448,28 @@ func TryNSShowAnimationEffect(animationEffect NSAnimationEffect, centerLocation 
 // It panics if NSShowAnimationEffect is unavailable at run time;
 // use [TryNSShowAnimationEffect] to get an error instead.
 //
+// Introduced in macOS 10.3.
+//
 // Deprecated: Deprecated since macOS 14.0. Use [disappearingItem](<https://developer.apple.com/documentation/AppKit/NSCursor/disappearingItem>) instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSShowAnimationEffect
-func NSShowAnimationEffect(animationEffect NSAnimationEffect, centerLocation corefoundation.CGPoint, size corefoundation.CGSize, animationDelegate objectivec.Id, didEndSelector objc.SEL, contextInfo uintptr) {
+func NSShowAnimationEffect(animationEffect NSAnimationEffect, centerLocation corefoundation.CGPoint, size corefoundation.CGSize, animationDelegate objectivec.Object, didEndSelector objc.SEL, contextInfo uintptr) {
 	if callErr := TryNSShowAnimationEffect(animationEffect, centerLocation, size, animationDelegate, didEndSelector, contextInfo); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSShowsServicesMenuItem func(itemName *foundation.NSString) bool
+var _nSShowsServicesMenuItemSymbol uintptr
 var _nSShowsServicesMenuItemErr error
 
 // TryNSShowsServicesMenuItem is like [NSShowsServicesMenuItem] but returns an error
 // instead of panicking if NSShowsServicesMenuItem is unavailable at run time.
 func TryNSShowsServicesMenuItem(itemName *foundation.NSString) (bool, error) {
-	if _nSShowsServicesMenuItem == nil {
+	if _nSShowsServicesMenuItemSymbol == 0 {
 		return false, symbolCallError("NSShowsServicesMenuItem", "", _nSShowsServicesMenuItemErr)
 	}
-	return _nSShowsServicesMenuItem(itemName), nil
+	_r1 := appleffi.Call1(_nSShowsServicesMenuItemSymbol, uintptr(unsafe.Pointer(itemName)))
+	return byte(_r1) != 0, nil
 }
 
 // NSShowsServicesMenuItem specifies whether a Services menu item is currently enabled.
@@ -2402,16 +2511,16 @@ func NSUnregisterServicesProvider(name NSServiceProviderName) {
 	}
 }
 
-var _nSUpdateDynamicServices func()
+var _nSUpdateDynamicServicesSymbol uintptr
 var _nSUpdateDynamicServicesErr error
 
 // TryNSUpdateDynamicServices is like [NSUpdateDynamicServices] but returns an error
 // instead of panicking if NSUpdateDynamicServices is unavailable at run time.
 func TryNSUpdateDynamicServices() error {
-	if _nSUpdateDynamicServices == nil {
+	if _nSUpdateDynamicServicesSymbol == 0 {
 		return symbolCallError("NSUpdateDynamicServices", "", _nSUpdateDynamicServicesErr)
 	}
-	_nSUpdateDynamicServices()
+	appleffi.Call0(_nSUpdateDynamicServicesSymbol)
 	return nil
 }
 
@@ -2427,16 +2536,16 @@ func NSUpdateDynamicServices() {
 	}
 }
 
-var _nSWindowList func(size int, list *int)
+var _nSWindowListSymbol uintptr
 var _nSWindowListErr error
 
 // TryNSWindowList is like [NSWindowList] but returns an error
 // instead of panicking if NSWindowList is unavailable at run time.
 func TryNSWindowList(size int, list *int) error {
-	if _nSWindowList == nil {
+	if _nSWindowListSymbol == 0 {
 		return symbolCallError("NSWindowList", "10.0", _nSWindowListErr)
 	}
-	_nSWindowList(size, list)
+	appleffi.Call2(_nSWindowListSymbol, uintptr(size), uintptr(unsafe.Pointer(list)))
 	return nil
 }
 
@@ -2444,6 +2553,8 @@ func TryNSWindowList(size int, list *int) error {
 //
 // It panics if NSWindowList is unavailable at run time;
 // use [TryNSWindowList] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -2454,16 +2565,16 @@ func NSWindowList(size int, list *int) {
 	}
 }
 
-var _nSWindowListForContext func(context int, size int, list *int)
+var _nSWindowListForContextSymbol uintptr
 var _nSWindowListForContextErr error
 
 // TryNSWindowListForContext is like [NSWindowListForContext] but returns an error
 // instead of panicking if NSWindowListForContext is unavailable at run time.
 func TryNSWindowListForContext(context int, size int, list *int) error {
-	if _nSWindowListForContext == nil {
+	if _nSWindowListForContextSymbol == 0 {
 		return symbolCallError("NSWindowListForContext", "10.0", _nSWindowListForContextErr)
 	}
-	_nSWindowListForContext(context, size, list)
+	appleffi.Call3(_nSWindowListForContextSymbol, uintptr(context), uintptr(size), uintptr(unsafe.Pointer(list)))
 	return nil
 }
 
@@ -2471,6 +2582,8 @@ func TryNSWindowListForContext(context int, size int, list *int) error {
 //
 // It panics if NSWindowListForContext is unavailable at run time;
 // use [TryNSWindowListForContext] to get an error instead.
+//
+// Introduced in macOS 10.0.
 //
 // Deprecated: Deprecated since macOS 10.6.
 //
@@ -2493,29 +2606,29 @@ func init() {
 	registerFunc(&_nSAccessibilityRaiseBadArgumentException, &_nSAccessibilityRaiseBadArgumentExceptionErr, frameworkHandle, "NSAccessibilityRaiseBadArgumentException", "10.1")
 	registerFunc(&_nSAccessibilityRoleDescription, &_nSAccessibilityRoleDescriptionErr, frameworkHandle, "NSAccessibilityRoleDescription", "")
 	registerFunc(&_nSAccessibilityRoleDescriptionForUIElement, &_nSAccessibilityRoleDescriptionForUIElementErr, frameworkHandle, "NSAccessibilityRoleDescriptionForUIElement", "")
-	registerFunc(&_nSAccessibilitySetMayContainProtectedContent, &_nSAccessibilitySetMayContainProtectedContentErr, frameworkHandle, "NSAccessibilitySetMayContainProtectedContent", "")
+	registerSymbol(&_nSAccessibilitySetMayContainProtectedContentSymbol, &_nSAccessibilitySetMayContainProtectedContentErr, frameworkHandle, "NSAccessibilitySetMayContainProtectedContent", "")
 	registerFunc(&_nSAccessibilityUnignoredAncestor, &_nSAccessibilityUnignoredAncestorErr, frameworkHandle, "NSAccessibilityUnignoredAncestor", "")
-	registerFunc(&_nSAccessibilityUnignoredChildren, &_nSAccessibilityUnignoredChildrenErr, frameworkHandle, "NSAccessibilityUnignoredChildren", "")
+	registerSymbol(&_nSAccessibilityUnignoredChildrenSymbol, &_nSAccessibilityUnignoredChildrenErr, frameworkHandle, "NSAccessibilityUnignoredChildren", "")
 	registerFunc(&_nSAccessibilityUnignoredChildrenForOnlyChild, &_nSAccessibilityUnignoredChildrenForOnlyChildErr, frameworkHandle, "NSAccessibilityUnignoredChildrenForOnlyChild", "")
 	registerFunc(&_nSAccessibilityUnignoredDescendant, &_nSAccessibilityUnignoredDescendantErr, frameworkHandle, "NSAccessibilityUnignoredDescendant", "")
-	registerFunc(&_nSApplicationLoad, &_nSApplicationLoadErr, frameworkHandle, "NSApplicationLoad", "")
-	registerFunc(&_nSApplicationMain, &_nSApplicationMainErr, frameworkHandle, "NSApplicationMain", "")
-	registerFunc(&_nSAvailableWindowDepths, &_nSAvailableWindowDepthsErr, frameworkHandle, "NSAvailableWindowDepths", "")
-	registerFunc(&_nSBeep, &_nSBeepErr, frameworkHandle, "NSBeep", "")
+	registerSymbol(&_nSApplicationLoadSymbol, &_nSApplicationLoadErr, frameworkHandle, "NSApplicationLoad", "")
+	registerSymbol(&_nSApplicationMainSymbol, &_nSApplicationMainErr, frameworkHandle, "NSApplicationMain", "")
+	registerSymbol(&_nSAvailableWindowDepthsSymbol, &_nSAvailableWindowDepthsErr, frameworkHandle, "NSAvailableWindowDepths", "")
+	registerSymbol(&_nSBeepSymbol, &_nSBeepErr, frameworkHandle, "NSBeep", "")
 	registerFunc(&_nSBeginAlertSheet, &_nSBeginAlertSheetErr, frameworkHandle, "NSBeginAlertSheet", "10.0")
 	registerFunc(&_nSBeginCriticalAlertSheet, &_nSBeginCriticalAlertSheetErr, frameworkHandle, "NSBeginCriticalAlertSheet", "10.0")
 	registerFunc(&_nSBeginInformationalAlertSheet, &_nSBeginInformationalAlertSheetErr, frameworkHandle, "NSBeginInformationalAlertSheet", "10.0")
 	registerFunc(&_nSBestDepth, &_nSBestDepthErr, frameworkHandle, "NSBestDepth", "")
-	registerFunc(&_nSBitsPerPixelFromDepth, &_nSBitsPerPixelFromDepthErr, frameworkHandle, "NSBitsPerPixelFromDepth", "")
-	registerFunc(&_nSBitsPerSampleFromDepth, &_nSBitsPerSampleFromDepthErr, frameworkHandle, "NSBitsPerSampleFromDepth", "")
+	registerSymbol(&_nSBitsPerPixelFromDepthSymbol, &_nSBitsPerPixelFromDepthErr, frameworkHandle, "NSBitsPerPixelFromDepth", "")
+	registerSymbol(&_nSBitsPerSampleFromDepthSymbol, &_nSBitsPerSampleFromDepthErr, frameworkHandle, "NSBitsPerSampleFromDepth", "")
 	registerFunc(&_nSColorSpaceFromDepth, &_nSColorSpaceFromDepthErr, frameworkHandle, "NSColorSpaceFromDepth", "")
 	registerFunc(&_nSConvertGlyphsToPackedGlyphs, &_nSConvertGlyphsToPackedGlyphsErr, frameworkHandle, "NSConvertGlyphsToPackedGlyphs", "10.0")
 	registerFunc(&_nSCopyBits, &_nSCopyBitsErr, frameworkHandle, "NSCopyBits", "10.0")
-	registerFunc(&_nSCountWindows, &_nSCountWindowsErr, frameworkHandle, "NSCountWindows", "10.0")
-	registerFunc(&_nSCountWindowsForContext, &_nSCountWindowsForContextErr, frameworkHandle, "NSCountWindowsForContext", "10.0")
+	registerSymbol(&_nSCountWindowsSymbol, &_nSCountWindowsErr, frameworkHandle, "NSCountWindows", "10.0")
+	registerSymbol(&_nSCountWindowsForContextSymbol, &_nSCountWindowsForContextErr, frameworkHandle, "NSCountWindowsForContext", "10.0")
 	registerFunc(&_nSCreateFileContentsPboardType, &_nSCreateFileContentsPboardTypeErr, frameworkHandle, "NSCreateFileContentsPboardType", "")
 	registerFunc(&_nSCreateFilenamePboardType, &_nSCreateFilenamePboardTypeErr, frameworkHandle, "NSCreateFilenamePboardType", "")
-	registerFunc(&_nSDisableScreenUpdates, &_nSDisableScreenUpdatesErr, frameworkHandle, "NSDisableScreenUpdates", "10.0")
+	registerSymbol(&_nSDisableScreenUpdatesSymbol, &_nSDisableScreenUpdatesErr, frameworkHandle, "NSDisableScreenUpdates", "10.0")
 	registerFunc(&_nSDottedFrameRect, &_nSDottedFrameRectErr, frameworkHandle, "NSDottedFrameRect", "")
 	registerFunc(&_nSDrawBitmap, &_nSDrawBitmapErr, frameworkHandle, "NSDrawBitmap", "")
 	registerFunc(&_nSDrawButton, &_nSDrawButtonErr, frameworkHandle, "NSDrawButton", "")
@@ -2529,7 +2642,7 @@ func init() {
 	registerFunc(&_nSDrawTiledRects, &_nSDrawTiledRectsErr, frameworkHandle, "NSDrawTiledRects", "")
 	registerFunc(&_nSDrawWhiteBezel, &_nSDrawWhiteBezelErr, frameworkHandle, "NSDrawWhiteBezel", "")
 	registerFunc(&_nSDrawWindowBackground, &_nSDrawWindowBackgroundErr, frameworkHandle, "NSDrawWindowBackground", "")
-	registerFunc(&_nSEnableScreenUpdates, &_nSEnableScreenUpdatesErr, frameworkHandle, "NSEnableScreenUpdates", "10.0")
+	registerSymbol(&_nSEnableScreenUpdatesSymbol, &_nSEnableScreenUpdatesErr, frameworkHandle, "NSEnableScreenUpdates", "10.0")
 	registerFunc(&_nSEraseRect, &_nSEraseRectErr, frameworkHandle, "NSEraseRect", "")
 	registerFunc(&_nSFrameRect, &_nSFrameRectErr, frameworkHandle, "NSFrameRect", "")
 	registerFunc(&_nSFrameRectWithWidth, &_nSFrameRectWithWidthErr, frameworkHandle, "NSFrameRectWithWidth", "")
@@ -2544,35 +2657,35 @@ func init() {
 	registerFunc(&_nSInterfaceStyleForKey, &_nSInterfaceStyleForKeyErr, frameworkHandle, "NSInterfaceStyleForKey", "10.0")
 	registerFunc(&_nSIsControllerMarker, &_nSIsControllerMarkerErr, frameworkHandle, "NSIsControllerMarker", "")
 	registerFunc(&_nSNumberOfColorComponents, &_nSNumberOfColorComponentsErr, frameworkHandle, "NSNumberOfColorComponents", "")
-	registerFunc(&_nSOpenGLGetOption, &_nSOpenGLGetOptionErr, frameworkHandle, "NSOpenGLGetOption", "10.0")
-	registerFunc(&_nSOpenGLGetVersion, &_nSOpenGLGetVersionErr, frameworkHandle, "NSOpenGLGetVersion", "10.0")
-	registerFunc(&_nSOpenGLSetOption, &_nSOpenGLSetOptionErr, frameworkHandle, "NSOpenGLSetOption", "10.0")
+	registerSymbol(&_nSOpenGLGetOptionSymbol, &_nSOpenGLGetOptionErr, frameworkHandle, "NSOpenGLGetOption", "10.0")
+	registerSymbol(&_nSOpenGLGetVersionSymbol, &_nSOpenGLGetVersionErr, frameworkHandle, "NSOpenGLGetVersion", "10.0")
+	registerSymbol(&_nSOpenGLSetOptionSymbol, &_nSOpenGLSetOptionErr, frameworkHandle, "NSOpenGLSetOption", "10.0")
 	registerFunc(&_nSPerformService, &_nSPerformServiceErr, frameworkHandle, "NSPerformService", "")
-	registerFunc(&_nSPlanarFromDepth, &_nSPlanarFromDepthErr, frameworkHandle, "NSPlanarFromDepth", "")
+	registerSymbol(&_nSPlanarFromDepthSymbol, &_nSPlanarFromDepthErr, frameworkHandle, "NSPlanarFromDepth", "")
 	registerFunc(&_nSReadPixel, &_nSReadPixelErr, frameworkHandle, "NSReadPixel", "10.0")
 	registerFunc(&_nSRectClip, &_nSRectClipErr, frameworkHandle, "NSRectClip", "")
-	registerFunc(&_nSRectClipList, &_nSRectClipListErr, frameworkHandle, "NSRectClipList", "")
+	registerSymbol(&_nSRectClipListSymbol, &_nSRectClipListErr, frameworkHandle, "NSRectClipList", "")
 	registerFunc(&_nSRectFill, &_nSRectFillErr, frameworkHandle, "NSRectFill", "")
-	registerFunc(&_nSRectFillList, &_nSRectFillListErr, frameworkHandle, "NSRectFillList", "")
-	registerFunc(&_nSRectFillListUsingOperation, &_nSRectFillListUsingOperationErr, frameworkHandle, "NSRectFillListUsingOperation", "")
+	registerSymbol(&_nSRectFillListSymbol, &_nSRectFillListErr, frameworkHandle, "NSRectFillList", "")
+	registerSymbol(&_nSRectFillListUsingOperationSymbol, &_nSRectFillListUsingOperationErr, frameworkHandle, "NSRectFillListUsingOperation", "")
 	registerFunc(&_nSRectFillListWithColors, &_nSRectFillListWithColorsErr, frameworkHandle, "NSRectFillListWithColors", "")
 	registerFunc(&_nSRectFillListWithColorsUsingOperation, &_nSRectFillListWithColorsUsingOperationErr, frameworkHandle, "NSRectFillListWithColorsUsingOperation", "")
-	registerFunc(&_nSRectFillListWithGrays, &_nSRectFillListWithGraysErr, frameworkHandle, "NSRectFillListWithGrays", "")
+	registerSymbol(&_nSRectFillListWithGraysSymbol, &_nSRectFillListWithGraysErr, frameworkHandle, "NSRectFillListWithGrays", "")
 	registerFunc(&_nSRectFillUsingOperation, &_nSRectFillUsingOperationErr, frameworkHandle, "NSRectFillUsingOperation", "")
 	registerFunc(&_nSRegisterServicesProvider, &_nSRegisterServicesProviderErr, frameworkHandle, "NSRegisterServicesProvider", "")
 	registerFunc(&_nSReleaseAlertPanel, &_nSReleaseAlertPanelErr, frameworkHandle, "NSReleaseAlertPanel", "10.0")
-	registerFunc(&_nSRunAlertPanel, &_nSRunAlertPanelErr, frameworkHandle, "NSRunAlertPanel", "10.0")
+	registerSymbol(&_nSRunAlertPanelSymbol, &_nSRunAlertPanelErr, frameworkHandle, "NSRunAlertPanel", "10.0")
 	registerFunc(&_nSRunAlertPanelRelativeToWindow, &_nSRunAlertPanelRelativeToWindowErr, frameworkHandle, "NSRunAlertPanelRelativeToWindow", "10.0")
-	registerFunc(&_nSRunCriticalAlertPanel, &_nSRunCriticalAlertPanelErr, frameworkHandle, "NSRunCriticalAlertPanel", "10.0")
+	registerSymbol(&_nSRunCriticalAlertPanelSymbol, &_nSRunCriticalAlertPanelErr, frameworkHandle, "NSRunCriticalAlertPanel", "10.0")
 	registerFunc(&_nSRunCriticalAlertPanelRelativeToWindow, &_nSRunCriticalAlertPanelRelativeToWindowErr, frameworkHandle, "NSRunCriticalAlertPanelRelativeToWindow", "10.0")
-	registerFunc(&_nSRunInformationalAlertPanel, &_nSRunInformationalAlertPanelErr, frameworkHandle, "NSRunInformationalAlertPanel", "10.0")
+	registerSymbol(&_nSRunInformationalAlertPanelSymbol, &_nSRunInformationalAlertPanelErr, frameworkHandle, "NSRunInformationalAlertPanel", "10.0")
 	registerFunc(&_nSRunInformationalAlertPanelRelativeToWindow, &_nSRunInformationalAlertPanelRelativeToWindowErr, frameworkHandle, "NSRunInformationalAlertPanelRelativeToWindow", "10.0")
-	registerFunc(&_nSSetFocusRingStyle, &_nSSetFocusRingStyleErr, frameworkHandle, "NSSetFocusRingStyle", "")
-	registerFunc(&_nSSetShowsServicesMenuItem, &_nSSetShowsServicesMenuItemErr, frameworkHandle, "NSSetShowsServicesMenuItem", "")
+	registerSymbol(&_nSSetFocusRingStyleSymbol, &_nSSetFocusRingStyleErr, frameworkHandle, "NSSetFocusRingStyle", "")
+	registerSymbol(&_nSSetShowsServicesMenuItemSymbol, &_nSSetShowsServicesMenuItemErr, frameworkHandle, "NSSetShowsServicesMenuItem", "")
 	registerFunc(&_nSShowAnimationEffect, &_nSShowAnimationEffectErr, frameworkHandle, "NSShowAnimationEffect", "10.3")
-	registerFunc(&_nSShowsServicesMenuItem, &_nSShowsServicesMenuItemErr, frameworkHandle, "NSShowsServicesMenuItem", "")
+	registerSymbol(&_nSShowsServicesMenuItemSymbol, &_nSShowsServicesMenuItemErr, frameworkHandle, "NSShowsServicesMenuItem", "")
 	registerFunc(&_nSUnregisterServicesProvider, &_nSUnregisterServicesProviderErr, frameworkHandle, "NSUnregisterServicesProvider", "")
-	registerFunc(&_nSUpdateDynamicServices, &_nSUpdateDynamicServicesErr, frameworkHandle, "NSUpdateDynamicServices", "")
-	registerFunc(&_nSWindowList, &_nSWindowListErr, frameworkHandle, "NSWindowList", "10.0")
-	registerFunc(&_nSWindowListForContext, &_nSWindowListForContextErr, frameworkHandle, "NSWindowListForContext", "10.0")
+	registerSymbol(&_nSUpdateDynamicServicesSymbol, &_nSUpdateDynamicServicesErr, frameworkHandle, "NSUpdateDynamicServices", "")
+	registerSymbol(&_nSWindowListSymbol, &_nSWindowListErr, frameworkHandle, "NSWindowList", "10.0")
+	registerSymbol(&_nSWindowListForContextSymbol, &_nSWindowListForContextErr, frameworkHandle, "NSWindowListForContext", "10.0")
 }

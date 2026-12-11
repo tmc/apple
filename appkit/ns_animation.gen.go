@@ -211,8 +211,8 @@ type INSAnimation interface {
 	AnimationCurve() NSAnimationCurve
 	SetAnimationCurve(value NSAnimationCurve)
 	// The duration of the animation, in seconds.
-	Duration() foundation.TimeInterval
-	SetDuration(value foundation.TimeInterval)
+	Duration() foundation.NSTimeInterval
+	SetDuration(value foundation.NSTimeInterval)
 	// The number of frame updates per second to generate for the animation.
 	FrameRate() float32
 	SetFrameRate(value float32)
@@ -284,12 +284,8 @@ func NewNSAnimation() NSAnimation {
 	return rv
 }
 
-// Deprecated: Use [NewNSAnimation] instead.
-//
-//go:fix inline
-func NewAnimation() NSAnimation {
-	return NewNSAnimation()
-}
+// Deprecated: use NewNSAnimation instead.
+var NewAnimation = NewNSAnimation
 
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/init(coder:)
 func NewNSAnimationWithCoder(coder foundation.INSCoder) NSAnimation {
@@ -298,12 +294,8 @@ func NewNSAnimationWithCoder(coder foundation.INSCoder) NSAnimation {
 	return NSAnimationFromID(rv)
 }
 
-// Deprecated: Use [NewNSAnimationWithCoder] instead.
-//
-//go:fix inline
-func NewAnimationWithCoder(coder foundation.INSCoder) NSAnimation {
-	return NewNSAnimationWithCoder(coder)
-}
+// Deprecated: use NewNSAnimationWithCoder instead.
+var NewAnimationWithCoder = NewNSAnimationWithCoder
 
 // Returns an [NSAnimation] object initialized with the specified duration and
 // animation-curve values.
@@ -334,12 +326,8 @@ func NewNSAnimationWithDurationAnimationCurve(duration foundation.NSTimeInterval
 	return NSAnimationFromID(rv)
 }
 
-// Deprecated: Use [NewNSAnimationWithDurationAnimationCurve] instead.
-//
-//go:fix inline
-func NewAnimationWithDurationAnimationCurve(duration foundation.NSTimeInterval, animationCurve NSAnimationCurve) NSAnimation {
-	return NewNSAnimationWithDurationAnimationCurve(duration, animationCurve)
-}
+// Deprecated: use NewNSAnimationWithDurationAnimationCurve instead.
+var NewAnimationWithDurationAnimationCurve = NewNSAnimationWithDurationAnimationCurve
 
 // Returns an [NSAnimation] object initialized with the specified duration and
 // animation-curve values.
@@ -585,11 +573,11 @@ func (a NSAnimation) SetAnimationCurve(value NSAnimationCurve) {
 // an in-progress animation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/duration
-func (a NSAnimation) Duration() foundation.TimeInterval {
+func (a NSAnimation) Duration() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (a NSAnimation) SetDuration(value foundation.TimeInterval) {
+func (a NSAnimation) SetDuration(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDuration:"), value)
 }
 

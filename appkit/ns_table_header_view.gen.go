@@ -151,12 +151,8 @@ func NewNSTableHeaderView() NSTableHeaderView {
 	return rv
 }
 
-// Deprecated: Use [NewNSTableHeaderView] instead.
-//
-//go:fix inline
-func NewTableHeaderView() NSTableHeaderView {
-	return NewNSTableHeaderView()
-}
+// Deprecated: use NewNSTableHeaderView instead.
+var NewTableHeaderView = NewNSTableHeaderView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -173,12 +169,8 @@ func NewNSTableHeaderViewWithCoder(coder foundation.INSCoder) NSTableHeaderView 
 	return NSTableHeaderViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSTableHeaderViewWithCoder] instead.
-//
-//go:fix inline
-func NewTableHeaderViewWithCoder(coder foundation.INSCoder) NSTableHeaderView {
-	return NewNSTableHeaderViewWithCoder(coder)
-}
+// Deprecated: use NewNSTableHeaderViewWithCoder instead.
+var NewTableHeaderViewWithCoder = NewNSTableHeaderViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -202,12 +194,8 @@ func NewNSTableHeaderViewWithFrame(frameRect corefoundation.CGRect) NSTableHeade
 	return NSTableHeaderViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSTableHeaderViewWithFrame] instead.
-//
-//go:fix inline
-func NewTableHeaderViewWithFrame(frameRect corefoundation.CGRect) NSTableHeaderView {
-	return NewNSTableHeaderViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSTableHeaderViewWithFrame instead.
+var NewTableHeaderViewWithFrame = NewNSTableHeaderViewWithFrame
 
 // Returns the index of the column whose header lies under `aPoint` in the
 // receiver, or –1 if no such column is found.

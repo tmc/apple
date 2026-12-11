@@ -125,12 +125,8 @@ func NewNSCollectionViewFlowLayoutInvalidationContext() NSCollectionViewFlowLayo
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionViewFlowLayoutInvalidationContext] instead.
-//
-//go:fix inline
-func NewCollectionViewFlowLayoutInvalidationContext() NSCollectionViewFlowLayoutInvalidationContext {
-	return NewNSCollectionViewFlowLayoutInvalidationContext()
-}
+// Deprecated: use NewNSCollectionViewFlowLayoutInvalidationContext instead.
+var NewCollectionViewFlowLayoutInvalidationContext = NewNSCollectionViewFlowLayoutInvalidationContext
 
 // A Boolean value indicating whether the flow layout object should invalidate
 // its current attributes.

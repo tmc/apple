@@ -183,12 +183,8 @@ func NewNSAppearance() NSAppearance {
 	return rv
 }
 
-// Deprecated: Use [NewNSAppearance] instead.
-//
-//go:fix inline
-func NewAppearance() NSAppearance {
-	return NewNSAppearance()
-}
+// Deprecated: use NewNSAppearance instead.
+var NewAppearance = NewNSAppearance
 
 // Creates an appearance object based on the name of one of the standard
 // system appearances.
@@ -213,12 +209,8 @@ func NewNSAppearanceNamed(name NSAppearanceName) NSAppearance {
 	return NSAppearanceFromID(rv)
 }
 
-// Deprecated: Use [NewNSAppearanceNamed] instead.
-//
-//go:fix inline
-func NewAppearanceNamed(name NSAppearanceName) NSAppearance {
-	return NewNSAppearanceNamed(name)
-}
+// Deprecated: use NewNSAppearanceNamed instead.
+var NewAppearanceNamed = NewNSAppearanceNamed
 
 // Creates an appearance object from the named appearance file located in the
 // specified bundle.
@@ -240,12 +232,8 @@ func NewNSAppearanceWithAppearanceNamedBundle(name NSAppearanceName, bundle foun
 	return NSAppearanceFromID(rv)
 }
 
-// Deprecated: Use [NewNSAppearanceWithAppearanceNamedBundle] instead.
-//
-//go:fix inline
-func NewAppearanceWithAppearanceNamedBundle(name NSAppearanceName, bundle foundation.NSBundle) NSAppearance {
-	return NewNSAppearanceWithAppearanceNamedBundle(name, bundle)
-}
+// Deprecated: use NewNSAppearanceWithAppearanceNamedBundle instead.
+var NewAppearanceWithAppearanceNamedBundle = NewNSAppearanceWithAppearanceNamedBundle
 
 // See: https://developer.apple.com/documentation/AppKit/NSAppearance/init(coder:)
 func NewNSAppearanceWithCoder(coder foundation.INSCoder) NSAppearance {
@@ -254,12 +242,8 @@ func NewNSAppearanceWithCoder(coder foundation.INSCoder) NSAppearance {
 	return NSAppearanceFromID(rv)
 }
 
-// Deprecated: Use [NewNSAppearanceWithCoder] instead.
-//
-//go:fix inline
-func NewAppearanceWithCoder(coder foundation.INSCoder) NSAppearance {
-	return NewNSAppearanceWithCoder(coder)
-}
+// Deprecated: use NewNSAppearanceWithCoder instead.
+var NewAppearanceWithCoder = NewNSAppearanceWithCoder
 
 // Creates an appearance object from the named appearance file located in the
 // specified bundle.

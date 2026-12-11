@@ -362,12 +362,8 @@ func NewNSToolbar() NSToolbar {
 	return rv
 }
 
-// Deprecated: Use [NewNSToolbar] instead.
-//
-//go:fix inline
-func NewToolbar() NSToolbar {
-	return NewNSToolbar()
-}
+// Deprecated: use NewNSToolbar instead.
+var NewToolbar = NewNSToolbar
 
 // Creates a newly allocated toolbar with the specified identifier.
 //
@@ -389,12 +385,8 @@ func NewNSToolbarWithIdentifier(identifier NSToolbarIdentifier) NSToolbar {
 	return NSToolbarFromID(rv)
 }
 
-// Deprecated: Use [NewNSToolbarWithIdentifier] instead.
-//
-//go:fix inline
-func NewToolbarWithIdentifier(identifier NSToolbarIdentifier) NSToolbar {
-	return NewNSToolbarWithIdentifier(identifier)
-}
+// Deprecated: use NewNSToolbarWithIdentifier instead.
+var NewToolbarWithIdentifier = NewNSToolbarWithIdentifier
 
 // Creates a newly allocated toolbar with the specified identifier.
 //

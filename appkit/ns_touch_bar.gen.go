@@ -756,12 +756,8 @@ func NewNSTouchBar() NSTouchBar {
 	return rv
 }
 
-// Deprecated: Use [NewNSTouchBar] instead.
-//
-//go:fix inline
-func NewTouchBar() NSTouchBar {
-	return NewNSTouchBar()
-}
+// Deprecated: use NewNSTouchBar instead.
+var NewTouchBar = NewNSTouchBar
 
 // Creates a Touch Bar object from a coder object provided by a storyboard or
 // NIB file.
@@ -778,12 +774,8 @@ func NewNSTouchBarWithCoder(coder foundation.INSCoder) NSTouchBar {
 	return NSTouchBarFromID(rv)
 }
 
-// Deprecated: Use [NewNSTouchBarWithCoder] instead.
-//
-//go:fix inline
-func NewTouchBarWithCoder(coder foundation.INSCoder) NSTouchBar {
-	return NewNSTouchBarWithCoder(coder)
-}
+// Deprecated: use NewNSTouchBarWithCoder instead.
+var NewTouchBarWithCoder = NewNSTouchBarWithCoder
 
 // Creates a Touch Bar object from a coder object provided by a storyboard or
 // NIB file.

@@ -216,12 +216,8 @@ func NewNSPasteboardItem() NSPasteboardItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSPasteboardItem] instead.
-//
-//go:fix inline
-func NewPasteboardItem() NSPasteboardItem {
-	return NewNSPasteboardItem()
-}
+// Deprecated: use NewNSPasteboardItem instead.
+var NewPasteboardItem = NewNSPasteboardItem
 
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboardItem/init(pasteboardPropertyList:ofType:)
 func NewNSPasteboardItemWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSPasteboardItem {
@@ -230,12 +226,8 @@ func NewNSPasteboardItemWithPasteboardPropertyListOfType(propertyList objectivec
 	return NSPasteboardItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSPasteboardItemWithPasteboardPropertyListOfType] instead.
-//
-//go:fix inline
-func NewPasteboardItemWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSPasteboardItem {
-	return NewNSPasteboardItemWithPasteboardPropertyListOfType(propertyList, type_)
-}
+// Deprecated: use NewNSPasteboardItemWithPasteboardPropertyListOfType instead.
+var NewPasteboardItemWithPasteboardPropertyListOfType = NewNSPasteboardItemWithPasteboardPropertyListOfType
 
 // Returns from a given array of types the first type within the pasteboard
 // item, according to the ordering of types.
@@ -342,8 +334,8 @@ func (p NSPasteboardItem) SetPropertyListForType(propertyList objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboardItem/data(forType:)
 func (p NSPasteboardItem) DataForType(type_ NSPasteboardType) foundation.NSData {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("dataForType:"), objc.String(string(type_)))
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("dataForType:"), objc.String(string(type_)))
+	return foundation.NSData(rv)
 }
 
 // Returns the value for the specified type as a string.

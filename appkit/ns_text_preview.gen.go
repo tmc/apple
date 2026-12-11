@@ -147,12 +147,8 @@ func NewNSTextPreview() NSTextPreview {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextPreview] instead.
-//
-//go:fix inline
-func NewTextPreview() NSTextPreview {
-	return NewNSTextPreview()
-}
+// Deprecated: use NewNSTextPreview instead.
+var NewTextPreview = NewNSTextPreview
 
 // Creates a text preview using the specified image.
 //
@@ -172,12 +168,8 @@ func NewNSTextPreviewWithSnapshotImagePresentationFrame(snapshotImage coregraphi
 	return NSTextPreviewFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextPreviewWithSnapshotImagePresentationFrame] instead.
-//
-//go:fix inline
-func NewTextPreviewWithSnapshotImagePresentationFrame(snapshotImage coregraphics.CGImageRef, presentationFrame corefoundation.CGRect) NSTextPreview {
-	return NewNSTextPreviewWithSnapshotImagePresentationFrame(snapshotImage, presentationFrame)
-}
+// Deprecated: use NewNSTextPreviewWithSnapshotImagePresentationFrame instead.
+var NewTextPreviewWithSnapshotImagePresentationFrame = NewNSTextPreviewWithSnapshotImagePresentationFrame
 
 // Creates a text preview using the specified image and rectangles that
 // indicate the portions of text to highlight.
@@ -207,12 +199,8 @@ func NewNSTextPreviewWithSnapshotImagePresentationFrameCandidateRects(snapshotIm
 	return NSTextPreviewFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextPreviewWithSnapshotImagePresentationFrameCandidateRects] instead.
-//
-//go:fix inline
-func NewTextPreviewWithSnapshotImagePresentationFrameCandidateRects(snapshotImage coregraphics.CGImageRef, presentationFrame corefoundation.CGRect, candidateRects []foundation.NSValue) NSTextPreview {
-	return NewNSTextPreviewWithSnapshotImagePresentationFrameCandidateRects(snapshotImage, presentationFrame, candidateRects)
-}
+// Deprecated: use NewNSTextPreviewWithSnapshotImagePresentationFrameCandidateRects instead.
+var NewTextPreviewWithSnapshotImagePresentationFrameCandidateRects = NewNSTextPreviewWithSnapshotImagePresentationFrameCandidateRects
 
 // Creates a text preview using the specified image.
 //

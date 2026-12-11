@@ -119,7 +119,8 @@ func (o NSTextElementProviderObject) ReplaceContentsInRangeWithTextElements(rang
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextElementProvider/synchronizeToBackingStore(_:)
 func (o NSTextElementProviderObject) SynchronizeToBackingStore(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("synchronizeToBackingStore:"), _block0)
 }
 

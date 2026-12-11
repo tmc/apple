@@ -186,12 +186,8 @@ func NewNSTableCellView() NSTableCellView {
 	return rv
 }
 
-// Deprecated: Use [NewNSTableCellView] instead.
-//
-//go:fix inline
-func NewTableCellView() NSTableCellView {
-	return NewNSTableCellView()
-}
+// Deprecated: use NewNSTableCellView instead.
+var NewTableCellView = NewNSTableCellView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -208,12 +204,8 @@ func NewNSTableCellViewWithCoder(coder foundation.INSCoder) NSTableCellView {
 	return NSTableCellViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSTableCellViewWithCoder] instead.
-//
-//go:fix inline
-func NewTableCellViewWithCoder(coder foundation.INSCoder) NSTableCellView {
-	return NewNSTableCellViewWithCoder(coder)
-}
+// Deprecated: use NewNSTableCellViewWithCoder instead.
+var NewTableCellViewWithCoder = NewNSTableCellViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -237,12 +229,8 @@ func NewNSTableCellViewWithFrame(frameRect corefoundation.CGRect) NSTableCellVie
 	return NSTableCellViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSTableCellViewWithFrame] instead.
-//
-//go:fix inline
-func NewTableCellViewWithFrame(frameRect corefoundation.CGRect) NSTableCellView {
-	return NewNSTableCellViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSTableCellViewWithFrame instead.
+var NewTableCellViewWithFrame = NewNSTableCellViewWithFrame
 
 // The object that represents the cell data.
 //

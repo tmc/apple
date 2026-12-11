@@ -133,12 +133,8 @@ func NewNSStatusBar() NSStatusBar {
 	return rv
 }
 
-// Deprecated: Use [NewNSStatusBar] instead.
-//
-//go:fix inline
-func NewStatusBar() NSStatusBar {
-	return NewNSStatusBar()
-}
+// Deprecated: use NewNSStatusBar instead.
+var NewStatusBar = NewNSStatusBar
 
 // Returns a newly created status item that has been allotted a specified
 // space within the status bar.

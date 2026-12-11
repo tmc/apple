@@ -4,11 +4,13 @@ package corevideo
 
 import (
 	"fmt"
+	"math"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 )
@@ -103,6 +105,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the CoreVideo C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the CoreVideo C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the CoreVideo symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -146,6 +162,8 @@ func TryCVBufferCopyAttachment(buffer CVBufferRef, key corefoundation.CFStringRe
 // It panics if CVBufferCopyAttachment is unavailable at run time;
 // use [TryCVBufferCopyAttachment] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferCopyAttachment(_:_:_:)
 func CVBufferCopyAttachment(buffer CVBufferRef, key corefoundation.CFStringRef, attachmentMode *CVAttachmentMode) corefoundation.CFTypeRef {
 	result, callErr := TryCVBufferCopyAttachment(buffer, key, attachmentMode)
@@ -172,6 +190,8 @@ func TryCVBufferCopyAttachments(buffer CVBufferRef, attachmentMode CVAttachmentM
 // It panics if CVBufferCopyAttachments is unavailable at run time;
 // use [TryCVBufferCopyAttachments] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferCopyAttachments(_:_:)
 func CVBufferCopyAttachments(buffer CVBufferRef, attachmentMode CVAttachmentMode) corefoundation.CFDictionaryRef {
 	result, callErr := TryCVBufferCopyAttachments(buffer, attachmentMode)
@@ -197,6 +217,8 @@ func TryCVBufferGetAttachment(buffer CVBufferRef, key corefoundation.CFStringRef
 //
 // It panics if CVBufferGetAttachment is unavailable at run time;
 // use [TryCVBufferGetAttachment] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 12.0. Use [CVBufferCopyAttachment(_:_:_:)](<https://developer.apple.com/documentation/CoreVideo/CVBufferCopyAttachment(_:_:_:)>) instead.
 //
@@ -226,6 +248,8 @@ func TryCVBufferGetAttachments(buffer CVBufferRef, attachmentMode CVAttachmentMo
 // It panics if CVBufferGetAttachments is unavailable at run time;
 // use [TryCVBufferGetAttachments] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 12.0. Use [CVBufferCopyAttachments(_:_:)](<https://developer.apple.com/documentation/CoreVideo/CVBufferCopyAttachments(_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferGetAttachments(_:_:)
@@ -254,6 +278,8 @@ func TryCVBufferHasAttachment(buffer CVBufferRef, key corefoundation.CFStringRef
 // It panics if CVBufferHasAttachment is unavailable at run time;
 // use [TryCVBufferHasAttachment] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferHasAttachment(_:_:)
 func CVBufferHasAttachment(buffer CVBufferRef, key corefoundation.CFStringRef) bool {
 	result, callErr := TryCVBufferHasAttachment(buffer, key)
@@ -281,6 +307,8 @@ func TryCVBufferPropagateAttachments(sourceBuffer CVBufferRef, destinationBuffer
 // It panics if CVBufferPropagateAttachments is unavailable at run time;
 // use [TryCVBufferPropagateAttachments] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferPropagateAttachments(_:_:)
 func CVBufferPropagateAttachments(sourceBuffer CVBufferRef, destinationBuffer CVBufferRef) {
 	if callErr := TryCVBufferPropagateAttachments(sourceBuffer, destinationBuffer); callErr != nil {
@@ -305,6 +333,8 @@ func TryCVBufferRelease(buffer CVBufferRef) error {
 //
 // It panics if CVBufferRelease is unavailable at run time;
 // use [TryCVBufferRelease] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferRelease
 func CVBufferRelease(buffer CVBufferRef) {
@@ -331,6 +361,8 @@ func TryCVBufferRemoveAllAttachments(buffer CVBufferRef) error {
 // It panics if CVBufferRemoveAllAttachments is unavailable at run time;
 // use [TryCVBufferRemoveAllAttachments] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferRemoveAllAttachments(_:)
 func CVBufferRemoveAllAttachments(buffer CVBufferRef) {
 	if callErr := TryCVBufferRemoveAllAttachments(buffer); callErr != nil {
@@ -356,6 +388,8 @@ func TryCVBufferRemoveAttachment(buffer CVBufferRef, key corefoundation.CFString
 // It panics if CVBufferRemoveAttachment is unavailable at run time;
 // use [TryCVBufferRemoveAttachment] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferRemoveAttachment(_:_:)
 func CVBufferRemoveAttachment(buffer CVBufferRef, key corefoundation.CFStringRef) {
 	if callErr := TryCVBufferRemoveAttachment(buffer, key); callErr != nil {
@@ -379,6 +413,8 @@ func TryCVBufferRetain(buffer CVBufferRef) (CVBufferRef, error) {
 //
 // It panics if CVBufferRetain is unavailable at run time;
 // use [TryCVBufferRetain] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferRetain
 func CVBufferRetain(buffer CVBufferRef) CVBufferRef {
@@ -407,6 +443,8 @@ func TryCVBufferSetAttachment(buffer CVBufferRef, key corefoundation.CFStringRef
 // It panics if CVBufferSetAttachment is unavailable at run time;
 // use [TryCVBufferSetAttachment] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferSetAttachment(_:_:_:_:)
 func CVBufferSetAttachment(buffer CVBufferRef, key corefoundation.CFStringRef, value corefoundation.CFTypeRef, attachmentMode CVAttachmentMode) {
 	if callErr := TryCVBufferSetAttachment(buffer, key, value, attachmentMode); callErr != nil {
@@ -432,6 +470,8 @@ func TryCVBufferSetAttachments(buffer CVBufferRef, theAttachments corefoundation
 // It panics if CVBufferSetAttachments is unavailable at run time;
 // use [TryCVBufferSetAttachments] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferSetAttachments(_:_:_:)
 func CVBufferSetAttachments(buffer CVBufferRef, theAttachments corefoundation.CFDictionaryRef, attachmentMode CVAttachmentMode) {
 	if callErr := TryCVBufferSetAttachments(buffer, theAttachments, attachmentMode); callErr != nil {
@@ -439,22 +479,25 @@ func CVBufferSetAttachments(buffer CVBufferRef, theAttachments corefoundation.CF
 	}
 }
 
-var _cVColorPrimariesGetIntegerCodePointForString func(colorPrimariesString corefoundation.CFStringRef) int32
+var _cVColorPrimariesGetIntegerCodePointForStringSymbol uintptr
 var _cVColorPrimariesGetIntegerCodePointForStringErr error
 
 // TryCVColorPrimariesGetIntegerCodePointForString is like [CVColorPrimariesGetIntegerCodePointForString] but returns an error
 // instead of panicking if CVColorPrimariesGetIntegerCodePointForString is unavailable at run time.
 func TryCVColorPrimariesGetIntegerCodePointForString(colorPrimariesString corefoundation.CFStringRef) (int32, error) {
-	if _cVColorPrimariesGetIntegerCodePointForString == nil {
+	if _cVColorPrimariesGetIntegerCodePointForStringSymbol == 0 {
 		return 0, symbolCallError("CVColorPrimariesGetIntegerCodePointForString", "10.13", _cVColorPrimariesGetIntegerCodePointForStringErr)
 	}
-	return _cVColorPrimariesGetIntegerCodePointForString(colorPrimariesString), nil
+	_r1 := appleffi.Call1(_cVColorPrimariesGetIntegerCodePointForStringSymbol, uintptr(colorPrimariesString))
+	return int32(_r1), nil
 }
 
 // CVColorPrimariesGetIntegerCodePointForString returns the standard integer code point corresponding to the Core Video color primaries constant string that you specify.
 //
 // It panics if CVColorPrimariesGetIntegerCodePointForString is unavailable at run time;
 // use [TryCVColorPrimariesGetIntegerCodePointForString] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVColorPrimariesGetIntegerCodePointForString(_:)
 func CVColorPrimariesGetIntegerCodePointForString(colorPrimariesString corefoundation.CFStringRef) int32 {
@@ -465,22 +508,25 @@ func CVColorPrimariesGetIntegerCodePointForString(colorPrimariesString corefound
 	return result
 }
 
-var _cVColorPrimariesGetStringForIntegerCodePoint func(colorPrimariesCodePoint int32) corefoundation.CFStringRef
+var _cVColorPrimariesGetStringForIntegerCodePointSymbol uintptr
 var _cVColorPrimariesGetStringForIntegerCodePointErr error
 
 // TryCVColorPrimariesGetStringForIntegerCodePoint is like [CVColorPrimariesGetStringForIntegerCodePoint] but returns an error
 // instead of panicking if CVColorPrimariesGetStringForIntegerCodePoint is unavailable at run time.
 func TryCVColorPrimariesGetStringForIntegerCodePoint(colorPrimariesCodePoint int32) (corefoundation.CFStringRef, error) {
-	if _cVColorPrimariesGetStringForIntegerCodePoint == nil {
+	if _cVColorPrimariesGetStringForIntegerCodePointSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("CVColorPrimariesGetStringForIntegerCodePoint", "10.13", _cVColorPrimariesGetStringForIntegerCodePointErr)
 	}
-	return _cVColorPrimariesGetStringForIntegerCodePoint(colorPrimariesCodePoint), nil
+	_r1 := appleffi.Call1(_cVColorPrimariesGetStringForIntegerCodePointSymbol, uintptr(colorPrimariesCodePoint))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // CVColorPrimariesGetStringForIntegerCodePoint returns the Core Video color primaries string corresponding to the standard integer code point that you specify.
 //
 // It panics if CVColorPrimariesGetStringForIntegerCodePoint is unavailable at run time;
 // use [TryCVColorPrimariesGetStringForIntegerCodePoint] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVColorPrimariesGetStringForIntegerCodePoint(_:)
 func CVColorPrimariesGetStringForIntegerCodePoint(colorPrimariesCodePoint int32) corefoundation.CFStringRef {
@@ -491,22 +537,25 @@ func CVColorPrimariesGetStringForIntegerCodePoint(colorPrimariesCodePoint int32)
 	return result
 }
 
-var _cVDisplayLinkCreateWithActiveCGDisplays func(displayLinkOut *CVDisplayLinkRef) CVReturn
+var _cVDisplayLinkCreateWithActiveCGDisplaysSymbol uintptr
 var _cVDisplayLinkCreateWithActiveCGDisplaysErr error
 
 // TryCVDisplayLinkCreateWithActiveCGDisplays is like [CVDisplayLinkCreateWithActiveCGDisplays] but returns an error
 // instead of panicking if CVDisplayLinkCreateWithActiveCGDisplays is unavailable at run time.
 func TryCVDisplayLinkCreateWithActiveCGDisplays(displayLinkOut *CVDisplayLinkRef) (CVReturn, error) {
-	if _cVDisplayLinkCreateWithActiveCGDisplays == nil {
+	if _cVDisplayLinkCreateWithActiveCGDisplaysSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVDisplayLinkCreateWithActiveCGDisplays", "10.4", _cVDisplayLinkCreateWithActiveCGDisplaysErr)
 	}
-	return _cVDisplayLinkCreateWithActiveCGDisplays(displayLinkOut), nil
+	_r1 := appleffi.Call1(_cVDisplayLinkCreateWithActiveCGDisplaysSymbol, uintptr(unsafe.Pointer(displayLinkOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVDisplayLinkCreateWithActiveCGDisplays creates a display link capable of being used with all active displays.
 //
 // It panics if CVDisplayLinkCreateWithActiveCGDisplays is unavailable at run time;
 // use [TryCVDisplayLinkCreateWithActiveCGDisplays] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -519,22 +568,25 @@ func CVDisplayLinkCreateWithActiveCGDisplays(displayLinkOut *CVDisplayLinkRef) C
 	return result
 }
 
-var _cVDisplayLinkCreateWithCGDisplay func(displayID uint32, displayLinkOut *CVDisplayLinkRef) CVReturn
+var _cVDisplayLinkCreateWithCGDisplaySymbol uintptr
 var _cVDisplayLinkCreateWithCGDisplayErr error
 
 // TryCVDisplayLinkCreateWithCGDisplay is like [CVDisplayLinkCreateWithCGDisplay] but returns an error
 // instead of panicking if CVDisplayLinkCreateWithCGDisplay is unavailable at run time.
 func TryCVDisplayLinkCreateWithCGDisplay(displayID uint32, displayLinkOut *CVDisplayLinkRef) (CVReturn, error) {
-	if _cVDisplayLinkCreateWithCGDisplay == nil {
+	if _cVDisplayLinkCreateWithCGDisplaySymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVDisplayLinkCreateWithCGDisplay", "10.4", _cVDisplayLinkCreateWithCGDisplayErr)
 	}
-	return _cVDisplayLinkCreateWithCGDisplay(displayID, displayLinkOut), nil
+	_r1 := appleffi.Call2(_cVDisplayLinkCreateWithCGDisplaySymbol, uintptr(displayID), uintptr(unsafe.Pointer(displayLinkOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVDisplayLinkCreateWithCGDisplay creates a display link for a single display.
 //
 // It panics if CVDisplayLinkCreateWithCGDisplay is unavailable at run time;
 // use [TryCVDisplayLinkCreateWithCGDisplay] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -547,22 +599,25 @@ func CVDisplayLinkCreateWithCGDisplay(displayID uint32, displayLinkOut *CVDispla
 	return result
 }
 
-var _cVDisplayLinkCreateWithCGDisplays func(displayArray *uint32, count int, displayLinkOut *CVDisplayLinkRef) CVReturn
+var _cVDisplayLinkCreateWithCGDisplaysSymbol uintptr
 var _cVDisplayLinkCreateWithCGDisplaysErr error
 
 // TryCVDisplayLinkCreateWithCGDisplays is like [CVDisplayLinkCreateWithCGDisplays] but returns an error
 // instead of panicking if CVDisplayLinkCreateWithCGDisplays is unavailable at run time.
 func TryCVDisplayLinkCreateWithCGDisplays(displayArray *uint32, count int, displayLinkOut *CVDisplayLinkRef) (CVReturn, error) {
-	if _cVDisplayLinkCreateWithCGDisplays == nil {
+	if _cVDisplayLinkCreateWithCGDisplaysSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVDisplayLinkCreateWithCGDisplays", "10.4", _cVDisplayLinkCreateWithCGDisplaysErr)
 	}
-	return _cVDisplayLinkCreateWithCGDisplays(displayArray, count, displayLinkOut), nil
+	_r1 := appleffi.Call3(_cVDisplayLinkCreateWithCGDisplaysSymbol, uintptr(unsafe.Pointer(displayArray)), uintptr(count), uintptr(unsafe.Pointer(displayLinkOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVDisplayLinkCreateWithCGDisplays creates a display link for an array of displays.
 //
 // It panics if CVDisplayLinkCreateWithCGDisplays is unavailable at run time;
 // use [TryCVDisplayLinkCreateWithCGDisplays] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -575,22 +630,25 @@ func CVDisplayLinkCreateWithCGDisplays(displayArray *uint32, count int, displayL
 	return result
 }
 
-var _cVDisplayLinkCreateWithOpenGLDisplayMask func(mask uint32, displayLinkOut *CVDisplayLinkRef) CVReturn
+var _cVDisplayLinkCreateWithOpenGLDisplayMaskSymbol uintptr
 var _cVDisplayLinkCreateWithOpenGLDisplayMaskErr error
 
 // TryCVDisplayLinkCreateWithOpenGLDisplayMask is like [CVDisplayLinkCreateWithOpenGLDisplayMask] but returns an error
 // instead of panicking if CVDisplayLinkCreateWithOpenGLDisplayMask is unavailable at run time.
 func TryCVDisplayLinkCreateWithOpenGLDisplayMask(mask uint32, displayLinkOut *CVDisplayLinkRef) (CVReturn, error) {
-	if _cVDisplayLinkCreateWithOpenGLDisplayMask == nil {
+	if _cVDisplayLinkCreateWithOpenGLDisplayMaskSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVDisplayLinkCreateWithOpenGLDisplayMask", "10.4", _cVDisplayLinkCreateWithOpenGLDisplayMaskErr)
 	}
-	return _cVDisplayLinkCreateWithOpenGLDisplayMask(mask, displayLinkOut), nil
+	_r1 := appleffi.Call2(_cVDisplayLinkCreateWithOpenGLDisplayMaskSymbol, uintptr(mask), uintptr(unsafe.Pointer(displayLinkOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVDisplayLinkCreateWithOpenGLDisplayMask creates a display link from an OpenGL display mask.
 //
 // It panics if CVDisplayLinkCreateWithOpenGLDisplayMask is unavailable at run time;
 // use [TryCVDisplayLinkCreateWithOpenGLDisplayMask] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -620,6 +678,8 @@ func TryCVDisplayLinkGetActualOutputVideoRefreshPeriod(displayLink CVDisplayLink
 // It panics if CVDisplayLinkGetActualOutputVideoRefreshPeriod is unavailable at run time;
 // use [TryCVDisplayLinkGetActualOutputVideoRefreshPeriod] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVDisplayLinkGetActualOutputVideoRefreshPeriod(_:)
@@ -647,6 +707,8 @@ func TryCVDisplayLinkGetCurrentCGDisplay(displayLink CVDisplayLinkRef) (uint32, 
 //
 // It panics if CVDisplayLinkGetCurrentCGDisplay is unavailable at run time;
 // use [TryCVDisplayLinkGetCurrentCGDisplay] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -676,6 +738,8 @@ func TryCVDisplayLinkGetCurrentTime(displayLink CVDisplayLinkRef, outTime *CVTim
 // It panics if CVDisplayLinkGetCurrentTime is unavailable at run time;
 // use [TryCVDisplayLinkGetCurrentTime] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVDisplayLinkGetCurrentTime(_:_:)
@@ -703,6 +767,8 @@ func TryCVDisplayLinkGetNominalOutputVideoRefreshPeriod(displayLink CVDisplayLin
 //
 // It panics if CVDisplayLinkGetNominalOutputVideoRefreshPeriod is unavailable at run time;
 // use [TryCVDisplayLinkGetNominalOutputVideoRefreshPeriod] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -732,6 +798,8 @@ func TryCVDisplayLinkGetOutputVideoLatency(displayLink CVDisplayLinkRef) (CVTime
 // It panics if CVDisplayLinkGetOutputVideoLatency is unavailable at run time;
 // use [TryCVDisplayLinkGetOutputVideoLatency] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVDisplayLinkGetOutputVideoLatency(_:)
@@ -743,22 +811,25 @@ func CVDisplayLinkGetOutputVideoLatency(displayLink CVDisplayLinkRef) CVTime {
 	return result
 }
 
-var _cVDisplayLinkGetTypeID func() uint
+var _cVDisplayLinkGetTypeIDSymbol uintptr
 var _cVDisplayLinkGetTypeIDErr error
 
 // TryCVDisplayLinkGetTypeID is like [CVDisplayLinkGetTypeID] but returns an error
 // instead of panicking if CVDisplayLinkGetTypeID is unavailable at run time.
 func TryCVDisplayLinkGetTypeID() (uint, error) {
-	if _cVDisplayLinkGetTypeID == nil {
+	if _cVDisplayLinkGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVDisplayLinkGetTypeID", "10.4", _cVDisplayLinkGetTypeIDErr)
 	}
-	return _cVDisplayLinkGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVDisplayLinkGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVDisplayLinkGetTypeID obtains the Core Foundation ID for the display link data type.
 //
 // It panics if CVDisplayLinkGetTypeID is unavailable at run time;
 // use [TryCVDisplayLinkGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -787,6 +858,8 @@ func TryCVDisplayLinkIsRunning(displayLink CVDisplayLinkRef) (bool, error) {
 //
 // It panics if CVDisplayLinkIsRunning is unavailable at run time;
 // use [TryCVDisplayLinkIsRunning] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -817,6 +890,8 @@ func TryCVDisplayLinkRelease(displayLink CVDisplayLinkRef) error {
 // It panics if CVDisplayLinkRelease is unavailable at run time;
 // use [TryCVDisplayLinkRelease] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVDisplayLinkRelease
@@ -842,6 +917,8 @@ func TryCVDisplayLinkRetain(displayLink CVDisplayLinkRef) (CVDisplayLinkRef, err
 //
 // It panics if CVDisplayLinkRetain is unavailable at run time;
 // use [TryCVDisplayLinkRetain] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0.
 //
@@ -871,6 +948,8 @@ func TryCVDisplayLinkSetCurrentCGDisplay(displayLink CVDisplayLinkRef, displayID
 // It panics if CVDisplayLinkSetCurrentCGDisplay is unavailable at run time;
 // use [TryCVDisplayLinkSetCurrentCGDisplay] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVDisplayLinkSetCurrentCGDisplay(_:_:)
@@ -899,6 +978,8 @@ func TryCVDisplayLinkSetCurrentCGDisplayFromOpenGLContext(displayLink CVDisplayL
 // It panics if CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext is unavailable at run time;
 // use [TryCVDisplayLinkSetCurrentCGDisplayFromOpenGLContext] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext(_:_:_:)
@@ -926,6 +1007,8 @@ func TryCVDisplayLinkSetOutputCallback(displayLink CVDisplayLinkRef, callback CV
 //
 // It panics if CVDisplayLinkSetOutputCallback is unavailable at run time;
 // use [TryCVDisplayLinkSetOutputCallback] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -960,6 +1043,8 @@ func TryCVDisplayLinkSetOutputHandler(displayLink CVDisplayLinkRef, handler CVDi
 // It panics if CVDisplayLinkSetOutputHandler is unavailable at run time;
 // use [TryCVDisplayLinkSetOutputHandler] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVDisplayLinkSetOutputHandler(_:_:)
@@ -987,6 +1072,8 @@ func TryCVDisplayLinkStart(displayLink CVDisplayLinkRef) (CVReturn, error) {
 //
 // It panics if CVDisplayLinkStart is unavailable at run time;
 // use [TryCVDisplayLinkStart] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
@@ -1016,6 +1103,8 @@ func TryCVDisplayLinkStop(displayLink CVDisplayLinkRef) (CVReturn, error) {
 // It panics if CVDisplayLinkStop is unavailable at run time;
 // use [TryCVDisplayLinkStop] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVDisplayLinkStop(_:)
@@ -1044,6 +1133,8 @@ func TryCVDisplayLinkTranslateTime(displayLink CVDisplayLinkRef, inTime *CVTimeS
 // It panics if CVDisplayLinkTranslateTime is unavailable at run time;
 // use [TryCVDisplayLinkTranslateTime] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVDisplayLinkTranslateTime(_:_:_:)
@@ -1055,22 +1146,25 @@ func CVDisplayLinkTranslateTime(displayLink CVDisplayLinkRef, inTime *CVTimeStam
 	return result
 }
 
-var _cVGetCurrentHostTime func() uint64
+var _cVGetCurrentHostTimeSymbol uintptr
 var _cVGetCurrentHostTimeErr error
 
 // TryCVGetCurrentHostTime is like [CVGetCurrentHostTime] but returns an error
 // instead of panicking if CVGetCurrentHostTime is unavailable at run time.
 func TryCVGetCurrentHostTime() (uint64, error) {
-	if _cVGetCurrentHostTime == nil {
+	if _cVGetCurrentHostTimeSymbol == 0 {
 		return 0, symbolCallError("CVGetCurrentHostTime", "10.4", _cVGetCurrentHostTimeErr)
 	}
-	return _cVGetCurrentHostTime(), nil
+	_r1 := appleffi.Call0(_cVGetCurrentHostTimeSymbol)
+	return uint64(_r1), nil
 }
 
 // CVGetCurrentHostTime returns the current system time.
 //
 // It panics if CVGetCurrentHostTime is unavailable at run time;
 // use [TryCVGetCurrentHostTime] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVGetCurrentHostTime()
 func CVGetCurrentHostTime() uint64 {
@@ -1081,22 +1175,26 @@ func CVGetCurrentHostTime() uint64 {
 	return result
 }
 
-var _cVGetHostClockFrequency func() float64
+var _cVGetHostClockFrequencySymbol uintptr
 var _cVGetHostClockFrequencyErr error
 
 // TryCVGetHostClockFrequency is like [CVGetHostClockFrequency] but returns an error
 // instead of panicking if CVGetHostClockFrequency is unavailable at run time.
 func TryCVGetHostClockFrequency() (float64, error) {
-	if _cVGetHostClockFrequency == nil {
+	if _cVGetHostClockFrequencySymbol == 0 {
 		return 0.0, symbolCallError("CVGetHostClockFrequency", "10.4", _cVGetHostClockFrequencyErr)
 	}
-	return _cVGetHostClockFrequency(), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_, _rf1 := appleffi.CallFloat(_cVGetHostClockFrequencySymbol, 0, &_args, 0)
+	return math.Float64frombits(uint64(_rf1)), nil
 }
 
 // CVGetHostClockFrequency returns the frequency of updates to the system time.
 //
 // It panics if CVGetHostClockFrequency is unavailable at run time;
 // use [TryCVGetHostClockFrequency] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVGetHostClockFrequency()
 func CVGetHostClockFrequency() float64 {
@@ -1107,22 +1205,25 @@ func CVGetHostClockFrequency() float64 {
 	return result
 }
 
-var _cVGetHostClockMinimumTimeDelta func() uint32
+var _cVGetHostClockMinimumTimeDeltaSymbol uintptr
 var _cVGetHostClockMinimumTimeDeltaErr error
 
 // TryCVGetHostClockMinimumTimeDelta is like [CVGetHostClockMinimumTimeDelta] but returns an error
 // instead of panicking if CVGetHostClockMinimumTimeDelta is unavailable at run time.
 func TryCVGetHostClockMinimumTimeDelta() (uint32, error) {
-	if _cVGetHostClockMinimumTimeDelta == nil {
+	if _cVGetHostClockMinimumTimeDeltaSymbol == 0 {
 		return 0, symbolCallError("CVGetHostClockMinimumTimeDelta", "10.4", _cVGetHostClockMinimumTimeDeltaErr)
 	}
-	return _cVGetHostClockMinimumTimeDelta(), nil
+	_r1 := appleffi.Call0(_cVGetHostClockMinimumTimeDeltaSymbol)
+	return uint32(_r1), nil
 }
 
 // CVGetHostClockMinimumTimeDelta returns the smallest possible increment in the system time.
 //
 // It panics if CVGetHostClockMinimumTimeDelta is unavailable at run time;
 // use [TryCVGetHostClockMinimumTimeDelta] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVGetHostClockMinimumTimeDelta()
 func CVGetHostClockMinimumTimeDelta() uint32 {
@@ -1133,22 +1234,25 @@ func CVGetHostClockMinimumTimeDelta() uint32 {
 	return result
 }
 
-var _cVImageBufferCreateColorSpaceFromAttachments func(attachments corefoundation.CFDictionaryRef) coregraphics.CGColorSpaceRef
+var _cVImageBufferCreateColorSpaceFromAttachmentsSymbol uintptr
 var _cVImageBufferCreateColorSpaceFromAttachmentsErr error
 
 // TryCVImageBufferCreateColorSpaceFromAttachments is like [CVImageBufferCreateColorSpaceFromAttachments] but returns an error
 // instead of panicking if CVImageBufferCreateColorSpaceFromAttachments is unavailable at run time.
 func TryCVImageBufferCreateColorSpaceFromAttachments(attachments corefoundation.CFDictionaryRef) (coregraphics.CGColorSpaceRef, error) {
-	if _cVImageBufferCreateColorSpaceFromAttachments == nil {
+	if _cVImageBufferCreateColorSpaceFromAttachmentsSymbol == 0 {
 		return *new(coregraphics.CGColorSpaceRef), symbolCallError("CVImageBufferCreateColorSpaceFromAttachments", "10.8", _cVImageBufferCreateColorSpaceFromAttachmentsErr)
 	}
-	return _cVImageBufferCreateColorSpaceFromAttachments(attachments), nil
+	_r1 := appleffi.Call1(_cVImageBufferCreateColorSpaceFromAttachmentsSymbol, uintptr(attachments))
+	return coregraphics.CGColorSpaceRef(_r1), nil
 }
 
 // CVImageBufferCreateColorSpaceFromAttachments attempts to create a Core Graphics color space from the image buffer’s attachments that you specify.
 //
 // It panics if CVImageBufferCreateColorSpaceFromAttachments is unavailable at run time;
 // use [TryCVImageBufferCreateColorSpaceFromAttachments] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVImageBufferCreateColorSpaceFromAttachments(_:)
 func CVImageBufferCreateColorSpaceFromAttachments(attachments corefoundation.CFDictionaryRef) coregraphics.CGColorSpaceRef {
@@ -1176,6 +1280,8 @@ func TryCVImageBufferGetCleanRect(imageBuffer CVImageBufferRef) (corefoundation.
 // It panics if CVImageBufferGetCleanRect is unavailable at run time;
 // use [TryCVImageBufferGetCleanRect] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVImageBufferGetCleanRect(_:)
 func CVImageBufferGetCleanRect(imageBuffer CVImageBufferRef) corefoundation.CGRect {
 	result, callErr := TryCVImageBufferGetCleanRect(imageBuffer)
@@ -1185,22 +1291,25 @@ func CVImageBufferGetCleanRect(imageBuffer CVImageBufferRef) corefoundation.CGRe
 	return result
 }
 
-var _cVImageBufferGetColorSpace func(imageBuffer CVImageBufferRef) coregraphics.CGColorSpaceRef
+var _cVImageBufferGetColorSpaceSymbol uintptr
 var _cVImageBufferGetColorSpaceErr error
 
 // TryCVImageBufferGetColorSpace is like [CVImageBufferGetColorSpace] but returns an error
 // instead of panicking if CVImageBufferGetColorSpace is unavailable at run time.
 func TryCVImageBufferGetColorSpace(imageBuffer CVImageBufferRef) (coregraphics.CGColorSpaceRef, error) {
-	if _cVImageBufferGetColorSpace == nil {
+	if _cVImageBufferGetColorSpaceSymbol == 0 {
 		return *new(coregraphics.CGColorSpaceRef), symbolCallError("CVImageBufferGetColorSpace", "10.4", _cVImageBufferGetColorSpaceErr)
 	}
-	return _cVImageBufferGetColorSpace(imageBuffer), nil
+	_r1 := appleffi.Call1(_cVImageBufferGetColorSpaceSymbol, uintptr(imageBuffer))
+	return coregraphics.CGColorSpaceRef(_r1), nil
 }
 
 // CVImageBufferGetColorSpace returns the color space of a Core Video image buffer.
 //
 // It panics if CVImageBufferGetColorSpace is unavailable at run time;
 // use [TryCVImageBufferGetColorSpace] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVImageBufferGetColorSpace(_:)
 func CVImageBufferGetColorSpace(imageBuffer CVImageBufferRef) coregraphics.CGColorSpaceRef {
@@ -1228,6 +1337,8 @@ func TryCVImageBufferGetDisplaySize(imageBuffer CVImageBufferRef) (corefoundatio
 // It panics if CVImageBufferGetDisplaySize is unavailable at run time;
 // use [TryCVImageBufferGetDisplaySize] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVImageBufferGetDisplaySize(_:)
 func CVImageBufferGetDisplaySize(imageBuffer CVImageBufferRef) corefoundation.CGSize {
 	result, callErr := TryCVImageBufferGetDisplaySize(imageBuffer)
@@ -1254,6 +1365,8 @@ func TryCVImageBufferGetEncodedSize(imageBuffer CVImageBufferRef) (corefoundatio
 // It panics if CVImageBufferGetEncodedSize is unavailable at run time;
 // use [TryCVImageBufferGetEncodedSize] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVImageBufferGetEncodedSize(_:)
 func CVImageBufferGetEncodedSize(imageBuffer CVImageBufferRef) corefoundation.CGSize {
 	result, callErr := TryCVImageBufferGetEncodedSize(imageBuffer)
@@ -1263,22 +1376,25 @@ func CVImageBufferGetEncodedSize(imageBuffer CVImageBufferRef) corefoundation.CG
 	return result
 }
 
-var _cVImageBufferIsFlipped func(imageBuffer CVImageBufferRef) bool
+var _cVImageBufferIsFlippedSymbol uintptr
 var _cVImageBufferIsFlippedErr error
 
 // TryCVImageBufferIsFlipped is like [CVImageBufferIsFlipped] but returns an error
 // instead of panicking if CVImageBufferIsFlipped is unavailable at run time.
 func TryCVImageBufferIsFlipped(imageBuffer CVImageBufferRef) (bool, error) {
-	if _cVImageBufferIsFlipped == nil {
+	if _cVImageBufferIsFlippedSymbol == 0 {
 		return false, symbolCallError("CVImageBufferIsFlipped", "10.4", _cVImageBufferIsFlippedErr)
 	}
-	return _cVImageBufferIsFlipped(imageBuffer), nil
+	_r1 := appleffi.Call1(_cVImageBufferIsFlippedSymbol, uintptr(imageBuffer))
+	return byte(_r1) != 0, nil
 }
 
 // CVImageBufferIsFlipped returns a Boolean value indicating whether the image is vertically flipped.
 //
 // It panics if CVImageBufferIsFlipped is unavailable at run time;
 // use [TryCVImageBufferIsFlipped] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVImageBufferIsFlipped(_:)
 func CVImageBufferIsFlipped(imageBuffer CVImageBufferRef) bool {
@@ -1289,22 +1405,25 @@ func CVImageBufferIsFlipped(imageBuffer CVImageBufferRef) bool {
 	return result
 }
 
-var _cVIsCompressedPixelFormatAvailable func(pixelFormatType uint32) bool
+var _cVIsCompressedPixelFormatAvailableSymbol uintptr
 var _cVIsCompressedPixelFormatAvailableErr error
 
 // TryCVIsCompressedPixelFormatAvailable is like [CVIsCompressedPixelFormatAvailable] but returns an error
 // instead of panicking if CVIsCompressedPixelFormatAvailable is unavailable at run time.
 func TryCVIsCompressedPixelFormatAvailable(pixelFormatType uint32) (bool, error) {
-	if _cVIsCompressedPixelFormatAvailable == nil {
+	if _cVIsCompressedPixelFormatAvailableSymbol == 0 {
 		return false, symbolCallError("CVIsCompressedPixelFormatAvailable", "12.0", _cVIsCompressedPixelFormatAvailableErr)
 	}
-	return _cVIsCompressedPixelFormatAvailable(pixelFormatType), nil
+	_r1 := appleffi.Call1(_cVIsCompressedPixelFormatAvailableSymbol, uintptr(pixelFormatType))
+	return byte(_r1) != 0, nil
 }
 
 // CVIsCompressedPixelFormatAvailable.
 //
 // It panics if CVIsCompressedPixelFormatAvailable is unavailable at run time;
 // use [TryCVIsCompressedPixelFormatAvailable] to get an error instead.
+//
+// Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVIsCompressedPixelFormatAvailable(_:)
 func CVIsCompressedPixelFormatAvailable(pixelFormatType uint32) bool {
@@ -1332,6 +1451,8 @@ func TryCVMetalBufferCacheCreate(allocator corefoundation.CFAllocatorRef, cacheA
 // It panics if CVMetalBufferCacheCreate is unavailable at run time;
 // use [TryCVMetalBufferCacheCreate] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalBufferCacheCreate(_:_:_:_:)
 func CVMetalBufferCacheCreate(allocator corefoundation.CFAllocatorRef, cacheAttributes corefoundation.CFDictionaryRef, metalDevice metal.MTLDeviceObject, cacheOut *CVMetalBufferCacheRef) CVReturn {
 	result, callErr := TryCVMetalBufferCacheCreate(allocator, cacheAttributes, metalDevice, cacheOut)
@@ -1357,6 +1478,8 @@ func TryCVMetalBufferCacheCreateBufferFromImage(allocator corefoundation.CFAlloc
 //
 // It panics if CVMetalBufferCacheCreateBufferFromImage is unavailable at run time;
 // use [TryCVMetalBufferCacheCreateBufferFromImage] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalBufferCacheCreateBufferFromImage(_:_:_:_:)
 func CVMetalBufferCacheCreateBufferFromImage(allocator corefoundation.CFAllocatorRef, bufferCache CVMetalBufferCacheRef, imageBuffer CVImageBufferRef, bufferOut *CVMetalBufferRef) CVReturn {
@@ -1385,6 +1508,8 @@ func TryCVMetalBufferCacheFlush(bufferCache CVMetalBufferCacheRef, options CVOpt
 // It panics if CVMetalBufferCacheFlush is unavailable at run time;
 // use [TryCVMetalBufferCacheFlush] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalBufferCacheFlush(_:_:)
 func CVMetalBufferCacheFlush(bufferCache CVMetalBufferCacheRef, options CVOptionFlags) {
 	if callErr := TryCVMetalBufferCacheFlush(bufferCache, options); callErr != nil {
@@ -1392,22 +1517,25 @@ func CVMetalBufferCacheFlush(bufferCache CVMetalBufferCacheRef, options CVOption
 	}
 }
 
-var _cVMetalBufferCacheGetTypeID func() uint
+var _cVMetalBufferCacheGetTypeIDSymbol uintptr
 var _cVMetalBufferCacheGetTypeIDErr error
 
 // TryCVMetalBufferCacheGetTypeID is like [CVMetalBufferCacheGetTypeID] but returns an error
 // instead of panicking if CVMetalBufferCacheGetTypeID is unavailable at run time.
 func TryCVMetalBufferCacheGetTypeID() (uint, error) {
-	if _cVMetalBufferCacheGetTypeID == nil {
+	if _cVMetalBufferCacheGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVMetalBufferCacheGetTypeID", "15.0", _cVMetalBufferCacheGetTypeIDErr)
 	}
-	return _cVMetalBufferCacheGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVMetalBufferCacheGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVMetalBufferCacheGetTypeID.
 //
 // It panics if CVMetalBufferCacheGetTypeID is unavailable at run time;
 // use [TryCVMetalBufferCacheGetTypeID] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalBufferCacheGetTypeID()
 func CVMetalBufferCacheGetTypeID() uint {
@@ -1436,6 +1564,8 @@ func TryCVMetalBufferGetBuffer(buffer CVMetalBufferRef) (metal.MTLBufferObject, 
 // It panics if CVMetalBufferGetBuffer is unavailable at run time;
 // use [TryCVMetalBufferGetBuffer] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalBufferGetBuffer(_:)
 func CVMetalBufferGetBuffer(buffer CVMetalBufferRef) metal.MTLBufferObject {
 	result, callErr := TryCVMetalBufferGetBuffer(buffer)
@@ -1445,22 +1575,25 @@ func CVMetalBufferGetBuffer(buffer CVMetalBufferRef) metal.MTLBufferObject {
 	return result
 }
 
-var _cVMetalBufferGetTypeID func() uint
+var _cVMetalBufferGetTypeIDSymbol uintptr
 var _cVMetalBufferGetTypeIDErr error
 
 // TryCVMetalBufferGetTypeID is like [CVMetalBufferGetTypeID] but returns an error
 // instead of panicking if CVMetalBufferGetTypeID is unavailable at run time.
 func TryCVMetalBufferGetTypeID() (uint, error) {
-	if _cVMetalBufferGetTypeID == nil {
+	if _cVMetalBufferGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVMetalBufferGetTypeID", "15.0", _cVMetalBufferGetTypeIDErr)
 	}
-	return _cVMetalBufferGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVMetalBufferGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVMetalBufferGetTypeID.
 //
 // It panics if CVMetalBufferGetTypeID is unavailable at run time;
 // use [TryCVMetalBufferGetTypeID] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalBufferGetTypeID()
 func CVMetalBufferGetTypeID() uint {
@@ -1488,6 +1621,8 @@ func TryCVMetalTextureCacheCreate(allocator corefoundation.CFAllocatorRef, cache
 // It panics if CVMetalTextureCacheCreate is unavailable at run time;
 // use [TryCVMetalTextureCacheCreate] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalTextureCacheCreate(_:_:_:_:_:)
 func CVMetalTextureCacheCreate(allocator corefoundation.CFAllocatorRef, cacheAttributes corefoundation.CFDictionaryRef, metalDevice metal.MTLDeviceObject, textureAttributes corefoundation.CFDictionaryRef, cacheOut *CVMetalTextureCacheRef) CVReturn {
 	result, callErr := TryCVMetalTextureCacheCreate(allocator, cacheAttributes, metalDevice, textureAttributes, cacheOut)
@@ -1513,6 +1648,8 @@ func TryCVMetalTextureCacheCreateTextureFromImage(allocator corefoundation.CFAll
 //
 // It panics if CVMetalTextureCacheCreateTextureFromImage is unavailable at run time;
 // use [TryCVMetalTextureCacheCreateTextureFromImage] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalTextureCacheCreateTextureFromImage(_:_:_:_:_:_:_:_:_:)
 func CVMetalTextureCacheCreateTextureFromImage(allocator corefoundation.CFAllocatorRef, textureCache CVMetalTextureCacheRef, sourceImage CVImageBufferRef, textureAttributes corefoundation.CFDictionaryRef, pixelFormat metal.MTLPixelFormat, width uintptr, height uintptr, planeIndex uintptr, textureOut *CVMetalTextureRef) CVReturn {
@@ -1541,6 +1678,8 @@ func TryCVMetalTextureCacheFlush(textureCache CVMetalTextureCacheRef, options CV
 // It panics if CVMetalTextureCacheFlush is unavailable at run time;
 // use [TryCVMetalTextureCacheFlush] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalTextureCacheFlush(_:_:)
 func CVMetalTextureCacheFlush(textureCache CVMetalTextureCacheRef, options CVOptionFlags) {
 	if callErr := TryCVMetalTextureCacheFlush(textureCache, options); callErr != nil {
@@ -1548,22 +1687,25 @@ func CVMetalTextureCacheFlush(textureCache CVMetalTextureCacheRef, options CVOpt
 	}
 }
 
-var _cVMetalTextureCacheGetTypeID func() uint
+var _cVMetalTextureCacheGetTypeIDSymbol uintptr
 var _cVMetalTextureCacheGetTypeIDErr error
 
 // TryCVMetalTextureCacheGetTypeID is like [CVMetalTextureCacheGetTypeID] but returns an error
 // instead of panicking if CVMetalTextureCacheGetTypeID is unavailable at run time.
 func TryCVMetalTextureCacheGetTypeID() (uint, error) {
-	if _cVMetalTextureCacheGetTypeID == nil {
+	if _cVMetalTextureCacheGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVMetalTextureCacheGetTypeID", "10.11", _cVMetalTextureCacheGetTypeIDErr)
 	}
-	return _cVMetalTextureCacheGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVMetalTextureCacheGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVMetalTextureCacheGetTypeID returns the Core Foundation type identifier for a Core Video Metal texture cache.
 //
 // It panics if CVMetalTextureCacheGetTypeID is unavailable at run time;
 // use [TryCVMetalTextureCacheGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalTextureCacheGetTypeID()
 func CVMetalTextureCacheGetTypeID() uint {
@@ -1574,16 +1716,16 @@ func CVMetalTextureCacheGetTypeID() uint {
 	return result
 }
 
-var _cVMetalTextureGetCleanTexCoords func(image CVMetalTextureRef, lowerLeft unsafe.Pointer, lowerRight unsafe.Pointer, upperRight unsafe.Pointer, upperLeft unsafe.Pointer)
+var _cVMetalTextureGetCleanTexCoords func(image CVMetalTextureRef, lowerLeft *float32, lowerRight *float32, upperRight *float32, upperLeft *float32)
 var _cVMetalTextureGetCleanTexCoordsErr error
 
 // TryCVMetalTextureGetCleanTexCoords is like [CVMetalTextureGetCleanTexCoords] but returns an error
 // instead of panicking if CVMetalTextureGetCleanTexCoords is unavailable at run time.
-func TryCVMetalTextureGetCleanTexCoords(image CVMetalTextureRef, lowerLeft unsafe.Pointer, lowerRight unsafe.Pointer, upperRight unsafe.Pointer, upperLeft unsafe.Pointer) error {
+func TryCVMetalTextureGetCleanTexCoords(image CVMetalTextureRef, lowerLeft []float32, lowerRight []float32, upperRight []float32, upperLeft []float32) error {
 	if _cVMetalTextureGetCleanTexCoords == nil {
 		return symbolCallError("CVMetalTextureGetCleanTexCoords", "10.11", _cVMetalTextureGetCleanTexCoordsErr)
 	}
-	_cVMetalTextureGetCleanTexCoords(image, lowerLeft, lowerRight, upperRight, upperLeft)
+	_cVMetalTextureGetCleanTexCoords(image, unsafe.SliceData(lowerLeft), unsafe.SliceData(lowerRight), unsafe.SliceData(upperRight), unsafe.SliceData(upperLeft))
 	return nil
 }
 
@@ -1592,8 +1734,10 @@ func TryCVMetalTextureGetCleanTexCoords(image CVMetalTextureRef, lowerLeft unsaf
 // It panics if CVMetalTextureGetCleanTexCoords is unavailable at run time;
 // use [TryCVMetalTextureGetCleanTexCoords] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalTextureGetCleanTexCoords(_:_:_:_:_:)
-func CVMetalTextureGetCleanTexCoords(image CVMetalTextureRef, lowerLeft unsafe.Pointer, lowerRight unsafe.Pointer, upperRight unsafe.Pointer, upperLeft unsafe.Pointer) {
+func CVMetalTextureGetCleanTexCoords(image CVMetalTextureRef, lowerLeft []float32, lowerRight []float32, upperRight []float32, upperLeft []float32) {
 	if callErr := TryCVMetalTextureGetCleanTexCoords(image, lowerLeft, lowerRight, upperRight, upperLeft); callErr != nil {
 		panic(callErr)
 	}
@@ -1617,6 +1761,8 @@ func TryCVMetalTextureGetTexture(image CVMetalTextureRef) (metal.MTLTextureObjec
 // It panics if CVMetalTextureGetTexture is unavailable at run time;
 // use [TryCVMetalTextureGetTexture] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalTextureGetTexture(_:)
 func CVMetalTextureGetTexture(image CVMetalTextureRef) metal.MTLTextureObject {
 	result, callErr := TryCVMetalTextureGetTexture(image)
@@ -1626,22 +1772,25 @@ func CVMetalTextureGetTexture(image CVMetalTextureRef) metal.MTLTextureObject {
 	return result
 }
 
-var _cVMetalTextureGetTypeID func() uint
+var _cVMetalTextureGetTypeIDSymbol uintptr
 var _cVMetalTextureGetTypeIDErr error
 
 // TryCVMetalTextureGetTypeID is like [CVMetalTextureGetTypeID] but returns an error
 // instead of panicking if CVMetalTextureGetTypeID is unavailable at run time.
 func TryCVMetalTextureGetTypeID() (uint, error) {
-	if _cVMetalTextureGetTypeID == nil {
+	if _cVMetalTextureGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVMetalTextureGetTypeID", "10.11", _cVMetalTextureGetTypeIDErr)
 	}
-	return _cVMetalTextureGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVMetalTextureGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVMetalTextureGetTypeID returns the Core Foundation type identifier for a CoreVideo Metal texture-based image buffer.
 //
 // It panics if CVMetalTextureGetTypeID is unavailable at run time;
 // use [TryCVMetalTextureGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalTextureGetTypeID()
 func CVMetalTextureGetTypeID() uint {
@@ -1652,22 +1801,25 @@ func CVMetalTextureGetTypeID() uint {
 	return result
 }
 
-var _cVMetalTextureIsFlipped func(image CVMetalTextureRef) bool
+var _cVMetalTextureIsFlippedSymbol uintptr
 var _cVMetalTextureIsFlippedErr error
 
 // TryCVMetalTextureIsFlipped is like [CVMetalTextureIsFlipped] but returns an error
 // instead of panicking if CVMetalTextureIsFlipped is unavailable at run time.
 func TryCVMetalTextureIsFlipped(image CVMetalTextureRef) (bool, error) {
-	if _cVMetalTextureIsFlipped == nil {
+	if _cVMetalTextureIsFlippedSymbol == 0 {
 		return false, symbolCallError("CVMetalTextureIsFlipped", "10.11", _cVMetalTextureIsFlippedErr)
 	}
-	return _cVMetalTextureIsFlipped(image), nil
+	_r1 := appleffi.Call1(_cVMetalTextureIsFlippedSymbol, uintptr(image))
+	return byte(_r1) != 0, nil
 }
 
 // CVMetalTextureIsFlipped returns a Boolean value indicating whether the texture image is vertically flipped.
 //
 // It panics if CVMetalTextureIsFlipped is unavailable at run time;
 // use [TryCVMetalTextureIsFlipped] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVMetalTextureIsFlipped(_:)
 func CVMetalTextureIsFlipped(image CVMetalTextureRef) bool {
@@ -1678,22 +1830,25 @@ func CVMetalTextureIsFlipped(image CVMetalTextureRef) bool {
 	return result
 }
 
-var _cVOpenGLBufferAttach func(openGLBuffer CVOpenGLBufferRef, cglContext unsafe.Pointer, face uint32, level int32, screen int32) CVReturn
+var _cVOpenGLBufferAttachSymbol uintptr
 var _cVOpenGLBufferAttachErr error
 
 // TryCVOpenGLBufferAttach is like [CVOpenGLBufferAttach] but returns an error
 // instead of panicking if CVOpenGLBufferAttach is unavailable at run time.
 func TryCVOpenGLBufferAttach(openGLBuffer CVOpenGLBufferRef, cglContext unsafe.Pointer, face uint32, level int32, screen int32) (CVReturn, error) {
-	if _cVOpenGLBufferAttach == nil {
+	if _cVOpenGLBufferAttachSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVOpenGLBufferAttach", "10.4", _cVOpenGLBufferAttachErr)
 	}
-	return _cVOpenGLBufferAttach(openGLBuffer, cglContext, face, level, screen), nil
+	_r1 := appleffi.Call5(_cVOpenGLBufferAttachSymbol, uintptr(openGLBuffer), uintptr(cglContext), uintptr(face), uintptr(level), uintptr(screen))
+	return CVReturn(_r1), nil
 }
 
 // CVOpenGLBufferAttach attaches an OpenGL context to a Core Video OpenGL buffer.
 //
 // It panics if CVOpenGLBufferAttach is unavailable at run time;
 // use [TryCVOpenGLBufferAttach] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -1706,22 +1861,25 @@ func CVOpenGLBufferAttach(openGLBuffer CVOpenGLBufferRef, cglContext unsafe.Poin
 	return result
 }
 
-var _cVOpenGLBufferCreate func(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, attributes corefoundation.CFDictionaryRef, bufferOut *CVOpenGLBufferRef) CVReturn
+var _cVOpenGLBufferCreateSymbol uintptr
 var _cVOpenGLBufferCreateErr error
 
 // TryCVOpenGLBufferCreate is like [CVOpenGLBufferCreate] but returns an error
 // instead of panicking if CVOpenGLBufferCreate is unavailable at run time.
 func TryCVOpenGLBufferCreate(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, attributes corefoundation.CFDictionaryRef, bufferOut *CVOpenGLBufferRef) (CVReturn, error) {
-	if _cVOpenGLBufferCreate == nil {
+	if _cVOpenGLBufferCreateSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVOpenGLBufferCreate", "10.4", _cVOpenGLBufferCreateErr)
 	}
-	return _cVOpenGLBufferCreate(allocator, width, height, attributes, bufferOut), nil
+	_r1 := appleffi.Call5(_cVOpenGLBufferCreateSymbol, uintptr(allocator), width, height, uintptr(attributes), uintptr(unsafe.Pointer(bufferOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVOpenGLBufferCreate creates a new Core Video OpenGL buffer that can be used for OpenGL rendering purposes
 //
 // It panics if CVOpenGLBufferCreate is unavailable at run time;
 // use [TryCVOpenGLBufferCreate] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -1734,22 +1892,25 @@ func CVOpenGLBufferCreate(allocator corefoundation.CFAllocatorRef, width uintptr
 	return result
 }
 
-var _cVOpenGLBufferGetAttributes func(openGLBuffer CVOpenGLBufferRef) corefoundation.CFDictionaryRef
+var _cVOpenGLBufferGetAttributesSymbol uintptr
 var _cVOpenGLBufferGetAttributesErr error
 
 // TryCVOpenGLBufferGetAttributes is like [CVOpenGLBufferGetAttributes] but returns an error
 // instead of panicking if CVOpenGLBufferGetAttributes is unavailable at run time.
 func TryCVOpenGLBufferGetAttributes(openGLBuffer CVOpenGLBufferRef) (corefoundation.CFDictionaryRef, error) {
-	if _cVOpenGLBufferGetAttributes == nil {
+	if _cVOpenGLBufferGetAttributesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CVOpenGLBufferGetAttributes", "10.4", _cVOpenGLBufferGetAttributesErr)
 	}
-	return _cVOpenGLBufferGetAttributes(openGLBuffer), nil
+	_r1 := appleffi.Call1(_cVOpenGLBufferGetAttributesSymbol, uintptr(openGLBuffer))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // CVOpenGLBufferGetAttributes obtains the attributes of a Core Video OpenGL buffer.
 //
 // It panics if CVOpenGLBufferGetAttributes is unavailable at run time;
 // use [TryCVOpenGLBufferGetAttributes] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -1762,22 +1923,25 @@ func CVOpenGLBufferGetAttributes(openGLBuffer CVOpenGLBufferRef) corefoundation.
 	return result
 }
 
-var _cVOpenGLBufferGetTypeID func() uint
+var _cVOpenGLBufferGetTypeIDSymbol uintptr
 var _cVOpenGLBufferGetTypeIDErr error
 
 // TryCVOpenGLBufferGetTypeID is like [CVOpenGLBufferGetTypeID] but returns an error
 // instead of panicking if CVOpenGLBufferGetTypeID is unavailable at run time.
 func TryCVOpenGLBufferGetTypeID() (uint, error) {
-	if _cVOpenGLBufferGetTypeID == nil {
+	if _cVOpenGLBufferGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVOpenGLBufferGetTypeID", "10.4", _cVOpenGLBufferGetTypeIDErr)
 	}
-	return _cVOpenGLBufferGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVOpenGLBufferGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVOpenGLBufferGetTypeID obtains the Core Foundation type ID for the OpenGL buffer type.
 //
 // It panics if CVOpenGLBufferGetTypeID is unavailable at run time;
 // use [TryCVOpenGLBufferGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -1790,22 +1954,25 @@ func CVOpenGLBufferGetTypeID() uint {
 	return result
 }
 
-var _cVOpenGLBufferPoolCreate func(allocator corefoundation.CFAllocatorRef, poolAttributes corefoundation.CFDictionaryRef, openGLBufferAttributes corefoundation.CFDictionaryRef, poolOut *CVOpenGLBufferPoolRef) CVReturn
+var _cVOpenGLBufferPoolCreateSymbol uintptr
 var _cVOpenGLBufferPoolCreateErr error
 
 // TryCVOpenGLBufferPoolCreate is like [CVOpenGLBufferPoolCreate] but returns an error
 // instead of panicking if CVOpenGLBufferPoolCreate is unavailable at run time.
 func TryCVOpenGLBufferPoolCreate(allocator corefoundation.CFAllocatorRef, poolAttributes corefoundation.CFDictionaryRef, openGLBufferAttributes corefoundation.CFDictionaryRef, poolOut *CVOpenGLBufferPoolRef) (CVReturn, error) {
-	if _cVOpenGLBufferPoolCreate == nil {
+	if _cVOpenGLBufferPoolCreateSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVOpenGLBufferPoolCreate", "10.4", _cVOpenGLBufferPoolCreateErr)
 	}
-	return _cVOpenGLBufferPoolCreate(allocator, poolAttributes, openGLBufferAttributes, poolOut), nil
+	_r1 := appleffi.Call4(_cVOpenGLBufferPoolCreateSymbol, uintptr(allocator), uintptr(poolAttributes), uintptr(openGLBufferAttributes), uintptr(unsafe.Pointer(poolOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVOpenGLBufferPoolCreate creates a new OpenGL buffer pool.
 //
 // It panics if CVOpenGLBufferPoolCreate is unavailable at run time;
 // use [TryCVOpenGLBufferPoolCreate] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -1835,6 +2002,8 @@ func TryCVOpenGLBufferPoolCreateOpenGLBuffer(allocator corefoundation.CFAllocato
 // It panics if CVOpenGLBufferPoolCreateOpenGLBuffer is unavailable at run time;
 // use [TryCVOpenGLBufferPoolCreateOpenGLBuffer] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferPoolCreateOpenGLBuffer(_:_:_:)
@@ -1862,6 +2031,8 @@ func TryCVOpenGLBufferPoolGetAttributes(pool CVOpenGLBufferPoolRef) (corefoundat
 //
 // It panics if CVOpenGLBufferPoolGetAttributes is unavailable at run time;
 // use [TryCVOpenGLBufferPoolGetAttributes] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -1891,6 +2062,8 @@ func TryCVOpenGLBufferPoolGetOpenGLBufferAttributes(pool CVOpenGLBufferPoolRef) 
 // It panics if CVOpenGLBufferPoolGetOpenGLBufferAttributes is unavailable at run time;
 // use [TryCVOpenGLBufferPoolGetOpenGLBufferAttributes] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferPoolGetOpenGLBufferAttributes(_:)
@@ -1902,22 +2075,25 @@ func CVOpenGLBufferPoolGetOpenGLBufferAttributes(pool CVOpenGLBufferPoolRef) cor
 	return result
 }
 
-var _cVOpenGLBufferPoolGetTypeID func() uint
+var _cVOpenGLBufferPoolGetTypeIDSymbol uintptr
 var _cVOpenGLBufferPoolGetTypeIDErr error
 
 // TryCVOpenGLBufferPoolGetTypeID is like [CVOpenGLBufferPoolGetTypeID] but returns an error
 // instead of panicking if CVOpenGLBufferPoolGetTypeID is unavailable at run time.
 func TryCVOpenGLBufferPoolGetTypeID() (uint, error) {
-	if _cVOpenGLBufferPoolGetTypeID == nil {
+	if _cVOpenGLBufferPoolGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVOpenGLBufferPoolGetTypeID", "10.4", _cVOpenGLBufferPoolGetTypeIDErr)
 	}
-	return _cVOpenGLBufferPoolGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVOpenGLBufferPoolGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVOpenGLBufferPoolGetTypeID obtains the Core Foundation ID for the OpenGL buffer pool type.
 //
 // It panics if CVOpenGLBufferPoolGetTypeID is unavailable at run time;
 // use [TryCVOpenGLBufferPoolGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -1948,6 +2124,8 @@ func TryCVOpenGLBufferPoolRelease(openGLBufferPool CVOpenGLBufferPoolRef) error 
 // It panics if CVOpenGLBufferPoolRelease is unavailable at run time;
 // use [TryCVOpenGLBufferPoolRelease] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferPoolRelease
@@ -1974,6 +2152,8 @@ func TryCVOpenGLBufferPoolRetain(openGLBufferPool CVOpenGLBufferPoolRef) (CVOpen
 // It panics if CVOpenGLBufferPoolRetain is unavailable at run time;
 // use [TryCVOpenGLBufferPoolRetain] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferPoolRetain
@@ -1985,16 +2165,16 @@ func CVOpenGLBufferPoolRetain(openGLBufferPool CVOpenGLBufferPoolRef) CVOpenGLBu
 	return result
 }
 
-var _cVOpenGLBufferRelease func(buffer CVOpenGLBufferRef)
+var _cVOpenGLBufferReleaseSymbol uintptr
 var _cVOpenGLBufferReleaseErr error
 
 // TryCVOpenGLBufferRelease is like [CVOpenGLBufferRelease] but returns an error
 // instead of panicking if CVOpenGLBufferRelease is unavailable at run time.
 func TryCVOpenGLBufferRelease(buffer CVOpenGLBufferRef) error {
-	if _cVOpenGLBufferRelease == nil {
+	if _cVOpenGLBufferReleaseSymbol == 0 {
 		return symbolCallError("CVOpenGLBufferRelease", "10.4", _cVOpenGLBufferReleaseErr)
 	}
-	_cVOpenGLBufferRelease(buffer)
+	appleffi.Call1(_cVOpenGLBufferReleaseSymbol, uintptr(buffer))
 	return nil
 }
 
@@ -2002,6 +2182,8 @@ func TryCVOpenGLBufferRelease(buffer CVOpenGLBufferRef) error {
 //
 // It panics if CVOpenGLBufferRelease is unavailable at run time;
 // use [TryCVOpenGLBufferRelease] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14.
 //
@@ -2012,22 +2194,25 @@ func CVOpenGLBufferRelease(buffer CVOpenGLBufferRef) {
 	}
 }
 
-var _cVOpenGLBufferRetain func(buffer CVOpenGLBufferRef) CVOpenGLBufferRef
+var _cVOpenGLBufferRetainSymbol uintptr
 var _cVOpenGLBufferRetainErr error
 
 // TryCVOpenGLBufferRetain is like [CVOpenGLBufferRetain] but returns an error
 // instead of panicking if CVOpenGLBufferRetain is unavailable at run time.
 func TryCVOpenGLBufferRetain(buffer CVOpenGLBufferRef) (CVOpenGLBufferRef, error) {
-	if _cVOpenGLBufferRetain == nil {
+	if _cVOpenGLBufferRetainSymbol == 0 {
 		return *new(CVOpenGLBufferRef), symbolCallError("CVOpenGLBufferRetain", "10.4", _cVOpenGLBufferRetainErr)
 	}
-	return _cVOpenGLBufferRetain(buffer), nil
+	_r1 := appleffi.Call1(_cVOpenGLBufferRetainSymbol, uintptr(buffer))
+	return CVOpenGLBufferRef(_r1), nil
 }
 
 // CVOpenGLBufferRetain retains a Core Video OpenGL buffer.
 //
 // It panics if CVOpenGLBufferRetain is unavailable at run time;
 // use [TryCVOpenGLBufferRetain] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14.
 //
@@ -2040,22 +2225,25 @@ func CVOpenGLBufferRetain(buffer CVOpenGLBufferRef) CVOpenGLBufferRef {
 	return result
 }
 
-var _cVOpenGLTextureCacheCreate func(allocator corefoundation.CFAllocatorRef, cacheAttributes corefoundation.CFDictionaryRef, cglContext unsafe.Pointer, cglPixelFormat unsafe.Pointer, textureAttributes corefoundation.CFDictionaryRef, cacheOut *CVOpenGLTextureCacheRef) CVReturn
+var _cVOpenGLTextureCacheCreateSymbol uintptr
 var _cVOpenGLTextureCacheCreateErr error
 
 // TryCVOpenGLTextureCacheCreate is like [CVOpenGLTextureCacheCreate] but returns an error
 // instead of panicking if CVOpenGLTextureCacheCreate is unavailable at run time.
 func TryCVOpenGLTextureCacheCreate(allocator corefoundation.CFAllocatorRef, cacheAttributes corefoundation.CFDictionaryRef, cglContext unsafe.Pointer, cglPixelFormat unsafe.Pointer, textureAttributes corefoundation.CFDictionaryRef, cacheOut *CVOpenGLTextureCacheRef) (CVReturn, error) {
-	if _cVOpenGLTextureCacheCreate == nil {
+	if _cVOpenGLTextureCacheCreateSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVOpenGLTextureCacheCreate", "10.4", _cVOpenGLTextureCacheCreateErr)
 	}
-	return _cVOpenGLTextureCacheCreate(allocator, cacheAttributes, cglContext, cglPixelFormat, textureAttributes, cacheOut), nil
+	_r1 := appleffi.Call6(_cVOpenGLTextureCacheCreateSymbol, uintptr(allocator), uintptr(cacheAttributes), uintptr(cglContext), uintptr(cglPixelFormat), uintptr(textureAttributes), uintptr(unsafe.Pointer(cacheOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVOpenGLTextureCacheCreate creates a new texture cache.
 //
 // It panics if CVOpenGLTextureCacheCreate is unavailable at run time;
 // use [TryCVOpenGLTextureCacheCreate] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -2084,6 +2272,8 @@ func TryCVOpenGLTextureCacheCreateTextureFromImage(allocator corefoundation.CFAl
 //
 // It panics if CVOpenGLTextureCacheCreateTextureFromImage is unavailable at run time;
 // use [TryCVOpenGLTextureCacheCreateTextureFromImage] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -2114,6 +2304,8 @@ func TryCVOpenGLTextureCacheFlush(textureCache CVOpenGLTextureCacheRef, options 
 // It panics if CVOpenGLTextureCacheFlush is unavailable at run time;
 // use [TryCVOpenGLTextureCacheFlush] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureCacheFlush(_:_:)
@@ -2123,22 +2315,25 @@ func CVOpenGLTextureCacheFlush(textureCache CVOpenGLTextureCacheRef, options CVO
 	}
 }
 
-var _cVOpenGLTextureCacheGetTypeID func() uint
+var _cVOpenGLTextureCacheGetTypeIDSymbol uintptr
 var _cVOpenGLTextureCacheGetTypeIDErr error
 
 // TryCVOpenGLTextureCacheGetTypeID is like [CVOpenGLTextureCacheGetTypeID] but returns an error
 // instead of panicking if CVOpenGLTextureCacheGetTypeID is unavailable at run time.
 func TryCVOpenGLTextureCacheGetTypeID() (uint, error) {
-	if _cVOpenGLTextureCacheGetTypeID == nil {
+	if _cVOpenGLTextureCacheGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVOpenGLTextureCacheGetTypeID", "10.4", _cVOpenGLTextureCacheGetTypeIDErr)
 	}
-	return _cVOpenGLTextureCacheGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVOpenGLTextureCacheGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVOpenGLTextureCacheGetTypeID returns the Core Foundation type identifier for a the texture cache.
 //
 // It panics if CVOpenGLTextureCacheGetTypeID is unavailable at run time;
 // use [TryCVOpenGLTextureCacheGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -2169,6 +2364,8 @@ func TryCVOpenGLTextureCacheRelease(textureCache CVOpenGLTextureCacheRef) error 
 // It panics if CVOpenGLTextureCacheRelease is unavailable at run time;
 // use [TryCVOpenGLTextureCacheRelease] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureCacheRelease
@@ -2195,6 +2392,8 @@ func TryCVOpenGLTextureCacheRetain(textureCache CVOpenGLTextureCacheRef) (CVOpen
 // It panics if CVOpenGLTextureCacheRetain is unavailable at run time;
 // use [TryCVOpenGLTextureCacheRetain] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // Deprecated: Deprecated since macOS 10.14.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureCacheRetain
@@ -2206,16 +2405,22 @@ func CVOpenGLTextureCacheRetain(textureCache CVOpenGLTextureCacheRef) CVOpenGLTe
 	return result
 }
 
-var _cVOpenGLTextureGetCleanTexCoords func(image CVOpenGLTextureRef, lowerLeft float32, lowerRight float32, upperRight float32, upperLeft float32)
+var _cVOpenGLTextureGetCleanTexCoordsSymbol uintptr
 var _cVOpenGLTextureGetCleanTexCoordsErr error
 
 // TryCVOpenGLTextureGetCleanTexCoords is like [CVOpenGLTextureGetCleanTexCoords] but returns an error
 // instead of panicking if CVOpenGLTextureGetCleanTexCoords is unavailable at run time.
 func TryCVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft float32, lowerRight float32, upperRight float32, upperLeft float32) error {
-	if _cVOpenGLTextureGetCleanTexCoords == nil {
+	if _cVOpenGLTextureGetCleanTexCoordsSymbol == 0 {
 		return symbolCallError("CVOpenGLTextureGetCleanTexCoords", "10.4", _cVOpenGLTextureGetCleanTexCoordsErr)
 	}
-	_cVOpenGLTextureGetCleanTexCoords(image, lowerLeft, lowerRight, upperRight, upperLeft)
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(image)
+	_args[1] = uintptr(math.Float32bits(lowerLeft))
+	_args[2] = uintptr(math.Float32bits(lowerRight))
+	_args[3] = uintptr(math.Float32bits(upperRight))
+	_args[4] = uintptr(math.Float32bits(upperLeft))
+	appleffi.Call(_cVOpenGLTextureGetCleanTexCoordsSymbol, 5, &_args, 0x1e)
 	return nil
 }
 
@@ -2223,6 +2428,8 @@ func TryCVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft flo
 //
 // It panics if CVOpenGLTextureGetCleanTexCoords is unavailable at run time;
 // use [TryCVOpenGLTextureGetCleanTexCoords] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -2233,22 +2440,25 @@ func CVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft float3
 	}
 }
 
-var _cVOpenGLTextureGetName func(image CVOpenGLTextureRef) uint32
+var _cVOpenGLTextureGetNameSymbol uintptr
 var _cVOpenGLTextureGetNameErr error
 
 // TryCVOpenGLTextureGetName is like [CVOpenGLTextureGetName] but returns an error
 // instead of panicking if CVOpenGLTextureGetName is unavailable at run time.
 func TryCVOpenGLTextureGetName(image CVOpenGLTextureRef) (uint32, error) {
-	if _cVOpenGLTextureGetName == nil {
+	if _cVOpenGLTextureGetNameSymbol == 0 {
 		return 0, symbolCallError("CVOpenGLTextureGetName", "10.4", _cVOpenGLTextureGetNameErr)
 	}
-	return _cVOpenGLTextureGetName(image), nil
+	_r1 := appleffi.Call1(_cVOpenGLTextureGetNameSymbol, uintptr(image))
+	return uint32(_r1), nil
 }
 
 // CVOpenGLTextureGetName returns the texture target name of a CoreVideo OpenGL texture.
 //
 // It panics if CVOpenGLTextureGetName is unavailable at run time;
 // use [TryCVOpenGLTextureGetName] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -2261,22 +2471,25 @@ func CVOpenGLTextureGetName(image CVOpenGLTextureRef) uint32 {
 	return result
 }
 
-var _cVOpenGLTextureGetTarget func(image CVOpenGLTextureRef) uint32
+var _cVOpenGLTextureGetTargetSymbol uintptr
 var _cVOpenGLTextureGetTargetErr error
 
 // TryCVOpenGLTextureGetTarget is like [CVOpenGLTextureGetTarget] but returns an error
 // instead of panicking if CVOpenGLTextureGetTarget is unavailable at run time.
 func TryCVOpenGLTextureGetTarget(image CVOpenGLTextureRef) (uint32, error) {
-	if _cVOpenGLTextureGetTarget == nil {
+	if _cVOpenGLTextureGetTargetSymbol == 0 {
 		return 0, symbolCallError("CVOpenGLTextureGetTarget", "10.4", _cVOpenGLTextureGetTargetErr)
 	}
-	return _cVOpenGLTextureGetTarget(image), nil
+	_r1 := appleffi.Call1(_cVOpenGLTextureGetTargetSymbol, uintptr(image))
+	return uint32(_r1), nil
 }
 
 // CVOpenGLTextureGetTarget returns the texture target (for example, `GL_TEXTURE_2D`) of an OpenGL texture.
 //
 // It panics if CVOpenGLTextureGetTarget is unavailable at run time;
 // use [TryCVOpenGLTextureGetTarget] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -2289,22 +2502,25 @@ func CVOpenGLTextureGetTarget(image CVOpenGLTextureRef) uint32 {
 	return result
 }
 
-var _cVOpenGLTextureGetTypeID func() uint
+var _cVOpenGLTextureGetTypeIDSymbol uintptr
 var _cVOpenGLTextureGetTypeIDErr error
 
 // TryCVOpenGLTextureGetTypeID is like [CVOpenGLTextureGetTypeID] but returns an error
 // instead of panicking if CVOpenGLTextureGetTypeID is unavailable at run time.
 func TryCVOpenGLTextureGetTypeID() (uint, error) {
-	if _cVOpenGLTextureGetTypeID == nil {
+	if _cVOpenGLTextureGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVOpenGLTextureGetTypeID", "10.4", _cVOpenGLTextureGetTypeIDErr)
 	}
-	return _cVOpenGLTextureGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVOpenGLTextureGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVOpenGLTextureGetTypeID obtains the Core Foundation ID for the Core Video OpenGL texture type.
 //
 // It panics if CVOpenGLTextureGetTypeID is unavailable at run time;
 // use [TryCVOpenGLTextureGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -2317,22 +2533,25 @@ func CVOpenGLTextureGetTypeID() uint {
 	return result
 }
 
-var _cVOpenGLTextureIsFlipped func(image CVOpenGLTextureRef) bool
+var _cVOpenGLTextureIsFlippedSymbol uintptr
 var _cVOpenGLTextureIsFlippedErr error
 
 // TryCVOpenGLTextureIsFlipped is like [CVOpenGLTextureIsFlipped] but returns an error
 // instead of panicking if CVOpenGLTextureIsFlipped is unavailable at run time.
 func TryCVOpenGLTextureIsFlipped(image CVOpenGLTextureRef) (bool, error) {
-	if _cVOpenGLTextureIsFlipped == nil {
+	if _cVOpenGLTextureIsFlippedSymbol == 0 {
 		return false, symbolCallError("CVOpenGLTextureIsFlipped", "10.4", _cVOpenGLTextureIsFlippedErr)
 	}
-	return _cVOpenGLTextureIsFlipped(image), nil
+	_r1 := appleffi.Call1(_cVOpenGLTextureIsFlippedSymbol, uintptr(image))
+	return byte(_r1) != 0, nil
 }
 
 // CVOpenGLTextureIsFlipped determines whether an OpenGL texture is flipped vertically.
 //
 // It panics if CVOpenGLTextureIsFlipped is unavailable at run time;
 // use [TryCVOpenGLTextureIsFlipped] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
 //
@@ -2345,16 +2564,16 @@ func CVOpenGLTextureIsFlipped(image CVOpenGLTextureRef) bool {
 	return result
 }
 
-var _cVOpenGLTextureRelease func(texture CVOpenGLTextureRef)
+var _cVOpenGLTextureReleaseSymbol uintptr
 var _cVOpenGLTextureReleaseErr error
 
 // TryCVOpenGLTextureRelease is like [CVOpenGLTextureRelease] but returns an error
 // instead of panicking if CVOpenGLTextureRelease is unavailable at run time.
 func TryCVOpenGLTextureRelease(texture CVOpenGLTextureRef) error {
-	if _cVOpenGLTextureRelease == nil {
+	if _cVOpenGLTextureReleaseSymbol == 0 {
 		return symbolCallError("CVOpenGLTextureRelease", "10.4", _cVOpenGLTextureReleaseErr)
 	}
-	_cVOpenGLTextureRelease(texture)
+	appleffi.Call1(_cVOpenGLTextureReleaseSymbol, uintptr(texture))
 	return nil
 }
 
@@ -2362,6 +2581,8 @@ func TryCVOpenGLTextureRelease(texture CVOpenGLTextureRef) error {
 //
 // It panics if CVOpenGLTextureRelease is unavailable at run time;
 // use [TryCVOpenGLTextureRelease] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14.
 //
@@ -2372,22 +2593,25 @@ func CVOpenGLTextureRelease(texture CVOpenGLTextureRef) {
 	}
 }
 
-var _cVOpenGLTextureRetain func(texture CVOpenGLTextureRef) CVOpenGLTextureRef
+var _cVOpenGLTextureRetainSymbol uintptr
 var _cVOpenGLTextureRetainErr error
 
 // TryCVOpenGLTextureRetain is like [CVOpenGLTextureRetain] but returns an error
 // instead of panicking if CVOpenGLTextureRetain is unavailable at run time.
 func TryCVOpenGLTextureRetain(texture CVOpenGLTextureRef) (CVOpenGLTextureRef, error) {
-	if _cVOpenGLTextureRetain == nil {
+	if _cVOpenGLTextureRetainSymbol == 0 {
 		return *new(CVOpenGLTextureRef), symbolCallError("CVOpenGLTextureRetain", "10.4", _cVOpenGLTextureRetainErr)
 	}
-	return _cVOpenGLTextureRetain(texture), nil
+	_r1 := appleffi.Call1(_cVOpenGLTextureRetainSymbol, uintptr(texture))
+	return CVOpenGLTextureRef(_r1), nil
 }
 
 // CVOpenGLTextureRetain retains a Core Video OpenGL texture.
 //
 // It panics if CVOpenGLTextureRetain is unavailable at run time;
 // use [TryCVOpenGLTextureRetain] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // Deprecated: Deprecated since macOS 10.14.
 //
@@ -2400,22 +2624,25 @@ func CVOpenGLTextureRetain(texture CVOpenGLTextureRef) CVOpenGLTextureRef {
 	return result
 }
 
-var _cVPixelBufferCopyCreationAttributes func(pixelBuffer CVPixelBufferRef) corefoundation.CFDictionaryRef
+var _cVPixelBufferCopyCreationAttributesSymbol uintptr
 var _cVPixelBufferCopyCreationAttributesErr error
 
 // TryCVPixelBufferCopyCreationAttributes is like [CVPixelBufferCopyCreationAttributes] but returns an error
 // instead of panicking if CVPixelBufferCopyCreationAttributes is unavailable at run time.
 func TryCVPixelBufferCopyCreationAttributes(pixelBuffer CVPixelBufferRef) (corefoundation.CFDictionaryRef, error) {
-	if _cVPixelBufferCopyCreationAttributes == nil {
+	if _cVPixelBufferCopyCreationAttributesSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CVPixelBufferCopyCreationAttributes", "12.0", _cVPixelBufferCopyCreationAttributesErr)
 	}
-	return _cVPixelBufferCopyCreationAttributes(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferCopyCreationAttributesSymbol, uintptr(pixelBuffer))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // CVPixelBufferCopyCreationAttributes.
 //
 // It panics if CVPixelBufferCopyCreationAttributes is unavailable at run time;
 // use [TryCVPixelBufferCopyCreationAttributes] to get an error instead.
+//
+// Introduced in macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferCopyCreationAttributes(_:)
 func CVPixelBufferCopyCreationAttributes(pixelBuffer CVPixelBufferRef) corefoundation.CFDictionaryRef {
@@ -2426,22 +2653,25 @@ func CVPixelBufferCopyCreationAttributes(pixelBuffer CVPixelBufferRef) corefound
 	return result
 }
 
-var _cVPixelBufferCreate func(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, pixelFormatType uint32, pixelBufferAttributes corefoundation.CFDictionaryRef, pixelBufferOut *CVPixelBufferRef) CVReturn
+var _cVPixelBufferCreateSymbol uintptr
 var _cVPixelBufferCreateErr error
 
 // TryCVPixelBufferCreate is like [CVPixelBufferCreate] but returns an error
 // instead of panicking if CVPixelBufferCreate is unavailable at run time.
 func TryCVPixelBufferCreate(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, pixelFormatType uint32, pixelBufferAttributes corefoundation.CFDictionaryRef, pixelBufferOut *CVPixelBufferRef) (CVReturn, error) {
-	if _cVPixelBufferCreate == nil {
+	if _cVPixelBufferCreateSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVPixelBufferCreate", "10.4", _cVPixelBufferCreateErr)
 	}
-	return _cVPixelBufferCreate(allocator, width, height, pixelFormatType, pixelBufferAttributes, pixelBufferOut), nil
+	_r1 := appleffi.Call6(_cVPixelBufferCreateSymbol, uintptr(allocator), width, height, uintptr(pixelFormatType), uintptr(pixelBufferAttributes), uintptr(unsafe.Pointer(pixelBufferOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVPixelBufferCreate creates a single pixel buffer for a given size and pixel format.
 //
 // It panics if CVPixelBufferCreate is unavailable at run time;
 // use [TryCVPixelBufferCreate] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferCreate(_:_:_:_:_:_:)
 func CVPixelBufferCreate(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, pixelFormatType uint32, pixelBufferAttributes corefoundation.CFDictionaryRef, pixelBufferOut *CVPixelBufferRef) CVReturn {
@@ -2452,22 +2682,25 @@ func CVPixelBufferCreate(allocator corefoundation.CFAllocatorRef, width uintptr,
 	return result
 }
 
-var _cVPixelBufferCreateResolvedAttributesDictionary func(allocator corefoundation.CFAllocatorRef, attributes corefoundation.CFArrayRef, resolvedDictionaryOut *corefoundation.CFDictionaryRef) CVReturn
+var _cVPixelBufferCreateResolvedAttributesDictionarySymbol uintptr
 var _cVPixelBufferCreateResolvedAttributesDictionaryErr error
 
 // TryCVPixelBufferCreateResolvedAttributesDictionary is like [CVPixelBufferCreateResolvedAttributesDictionary] but returns an error
 // instead of panicking if CVPixelBufferCreateResolvedAttributesDictionary is unavailable at run time.
 func TryCVPixelBufferCreateResolvedAttributesDictionary(allocator corefoundation.CFAllocatorRef, attributes corefoundation.CFArrayRef, resolvedDictionaryOut *corefoundation.CFDictionaryRef) (CVReturn, error) {
-	if _cVPixelBufferCreateResolvedAttributesDictionary == nil {
+	if _cVPixelBufferCreateResolvedAttributesDictionarySymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVPixelBufferCreateResolvedAttributesDictionary", "10.4", _cVPixelBufferCreateResolvedAttributesDictionaryErr)
 	}
-	return _cVPixelBufferCreateResolvedAttributesDictionary(allocator, attributes, resolvedDictionaryOut), nil
+	_r1 := appleffi.Call3(_cVPixelBufferCreateResolvedAttributesDictionarySymbol, uintptr(allocator), uintptr(attributes), uintptr(unsafe.Pointer(resolvedDictionaryOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVPixelBufferCreateResolvedAttributesDictionary resolves an array of [CFDictionary] objects describing various pixel buffer attributes into a single dictionary.
 //
 // It panics if CVPixelBufferCreateResolvedAttributesDictionary is unavailable at run time;
 // use [TryCVPixelBufferCreateResolvedAttributesDictionary] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferCreateResolvedAttributesDictionary(_:_:_:)
 func CVPixelBufferCreateResolvedAttributesDictionary(allocator corefoundation.CFAllocatorRef, attributes corefoundation.CFArrayRef, resolvedDictionaryOut *corefoundation.CFDictionaryRef) CVReturn {
@@ -2495,6 +2728,8 @@ func TryCVPixelBufferCreateWithBytes(allocator corefoundation.CFAllocatorRef, wi
 // It panics if CVPixelBufferCreateWithBytes is unavailable at run time;
 // use [TryCVPixelBufferCreateWithBytes] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferCreateWithBytes(_:_:_:_:_:_:_:_:_:_:)
 func CVPixelBufferCreateWithBytes(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, pixelFormatType uint32, baseAddress unsafe.Pointer, bytesPerRow uintptr, releaseCallback CVPixelBufferReleaseBytesCallback, releaseRefCon unsafe.Pointer, pixelBufferAttributes corefoundation.CFDictionaryRef, pixelBufferOut *CVPixelBufferRef) CVReturn {
 	result, callErr := TryCVPixelBufferCreateWithBytes(allocator, width, height, pixelFormatType, baseAddress, bytesPerRow, releaseCallback, releaseRefCon, pixelBufferAttributes, pixelBufferOut)
@@ -2504,22 +2739,25 @@ func CVPixelBufferCreateWithBytes(allocator corefoundation.CFAllocatorRef, width
 	return result
 }
 
-var _cVPixelBufferCreateWithIOSurface func(allocator corefoundation.CFAllocatorRef, surface unsafe.Pointer, pixelBufferAttributes corefoundation.CFDictionaryRef, pixelBufferOut *CVPixelBufferRef) CVReturn
+var _cVPixelBufferCreateWithIOSurfaceSymbol uintptr
 var _cVPixelBufferCreateWithIOSurfaceErr error
 
 // TryCVPixelBufferCreateWithIOSurface is like [CVPixelBufferCreateWithIOSurface] but returns an error
 // instead of panicking if CVPixelBufferCreateWithIOSurface is unavailable at run time.
 func TryCVPixelBufferCreateWithIOSurface(allocator corefoundation.CFAllocatorRef, surface unsafe.Pointer, pixelBufferAttributes corefoundation.CFDictionaryRef, pixelBufferOut *CVPixelBufferRef) (CVReturn, error) {
-	if _cVPixelBufferCreateWithIOSurface == nil {
+	if _cVPixelBufferCreateWithIOSurfaceSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVPixelBufferCreateWithIOSurface", "10.6", _cVPixelBufferCreateWithIOSurfaceErr)
 	}
-	return _cVPixelBufferCreateWithIOSurface(allocator, surface, pixelBufferAttributes, pixelBufferOut), nil
+	_r1 := appleffi.Call4(_cVPixelBufferCreateWithIOSurfaceSymbol, uintptr(allocator), uintptr(surface), uintptr(pixelBufferAttributes), uintptr(unsafe.Pointer(pixelBufferOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVPixelBufferCreateWithIOSurface creates a single pixel buffer for the IO surface that you specify.
 //
 // It panics if CVPixelBufferCreateWithIOSurface is unavailable at run time;
 // use [TryCVPixelBufferCreateWithIOSurface] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferCreateWithIOSurface(_:_:_:_:)
 func CVPixelBufferCreateWithIOSurface(allocator corefoundation.CFAllocatorRef, surface unsafe.Pointer, pixelBufferAttributes corefoundation.CFDictionaryRef, pixelBufferOut *CVPixelBufferRef) CVReturn {
@@ -2547,6 +2785,8 @@ func TryCVPixelBufferCreateWithPlanarBytes(allocator corefoundation.CFAllocatorR
 // It panics if CVPixelBufferCreateWithPlanarBytes is unavailable at run time;
 // use [TryCVPixelBufferCreateWithPlanarBytes] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferCreateWithPlanarBytes(_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 func CVPixelBufferCreateWithPlanarBytes(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, pixelFormatType uint32, dataPtr unsafe.Pointer, dataSize uintptr, numberOfPlanes uintptr, planeBaseAddress unsafe.Pointer, planeWidth *uintptr, planeHeight *uintptr, planeBytesPerRow *uintptr, releaseCallback CVPixelBufferReleasePlanarBytesCallback, releaseRefCon unsafe.Pointer, pixelBufferAttributes corefoundation.CFDictionaryRef, pixelBufferOut *CVPixelBufferRef) CVReturn {
 	result, callErr := TryCVPixelBufferCreateWithPlanarBytes(allocator, width, height, pixelFormatType, dataPtr, dataSize, numberOfPlanes, planeBaseAddress, planeWidth, planeHeight, planeBytesPerRow, releaseCallback, releaseRefCon, pixelBufferAttributes, pixelBufferOut)
@@ -2556,22 +2796,25 @@ func CVPixelBufferCreateWithPlanarBytes(allocator corefoundation.CFAllocatorRef,
 	return result
 }
 
-var _cVPixelBufferFillExtendedPixels func(pixelBuffer CVPixelBufferRef) CVReturn
+var _cVPixelBufferFillExtendedPixelsSymbol uintptr
 var _cVPixelBufferFillExtendedPixelsErr error
 
 // TryCVPixelBufferFillExtendedPixels is like [CVPixelBufferFillExtendedPixels] but returns an error
 // instead of panicking if CVPixelBufferFillExtendedPixels is unavailable at run time.
 func TryCVPixelBufferFillExtendedPixels(pixelBuffer CVPixelBufferRef) (CVReturn, error) {
-	if _cVPixelBufferFillExtendedPixels == nil {
+	if _cVPixelBufferFillExtendedPixelsSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVPixelBufferFillExtendedPixels", "10.4", _cVPixelBufferFillExtendedPixelsErr)
 	}
-	return _cVPixelBufferFillExtendedPixels(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferFillExtendedPixelsSymbol, uintptr(pixelBuffer))
+	return CVReturn(_r1), nil
 }
 
 // CVPixelBufferFillExtendedPixels fills the extended pixels of the pixel buffer.
 //
 // It panics if CVPixelBufferFillExtendedPixels is unavailable at run time;
 // use [TryCVPixelBufferFillExtendedPixels] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferFillExtendedPixels(_:)
 func CVPixelBufferFillExtendedPixels(pixelBuffer CVPixelBufferRef) CVReturn {
@@ -2582,22 +2825,25 @@ func CVPixelBufferFillExtendedPixels(pixelBuffer CVPixelBufferRef) CVReturn {
 	return result
 }
 
-var _cVPixelBufferGetBaseAddress func(pixelBuffer CVPixelBufferRef) unsafe.Pointer
+var _cVPixelBufferGetBaseAddressSymbol uintptr
 var _cVPixelBufferGetBaseAddressErr error
 
 // TryCVPixelBufferGetBaseAddress is like [CVPixelBufferGetBaseAddress] but returns an error
 // instead of panicking if CVPixelBufferGetBaseAddress is unavailable at run time.
 func TryCVPixelBufferGetBaseAddress(pixelBuffer CVPixelBufferRef) (unsafe.Pointer, error) {
-	if _cVPixelBufferGetBaseAddress == nil {
+	if _cVPixelBufferGetBaseAddressSymbol == 0 {
 		return nil, symbolCallError("CVPixelBufferGetBaseAddress", "10.4", _cVPixelBufferGetBaseAddressErr)
 	}
-	return _cVPixelBufferGetBaseAddress(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferGetBaseAddressSymbol, uintptr(pixelBuffer))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // CVPixelBufferGetBaseAddress returns the base address of the pixel buffer.
 //
 // It panics if CVPixelBufferGetBaseAddress is unavailable at run time;
 // use [TryCVPixelBufferGetBaseAddress] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetBaseAddress(_:)
 func CVPixelBufferGetBaseAddress(pixelBuffer CVPixelBufferRef) unsafe.Pointer {
@@ -2608,22 +2854,25 @@ func CVPixelBufferGetBaseAddress(pixelBuffer CVPixelBufferRef) unsafe.Pointer {
 	return result
 }
 
-var _cVPixelBufferGetBaseAddressOfPlane func(pixelBuffer CVPixelBufferRef, planeIndex uintptr) unsafe.Pointer
+var _cVPixelBufferGetBaseAddressOfPlaneSymbol uintptr
 var _cVPixelBufferGetBaseAddressOfPlaneErr error
 
 // TryCVPixelBufferGetBaseAddressOfPlane is like [CVPixelBufferGetBaseAddressOfPlane] but returns an error
 // instead of panicking if CVPixelBufferGetBaseAddressOfPlane is unavailable at run time.
 func TryCVPixelBufferGetBaseAddressOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uintptr) (unsafe.Pointer, error) {
-	if _cVPixelBufferGetBaseAddressOfPlane == nil {
+	if _cVPixelBufferGetBaseAddressOfPlaneSymbol == 0 {
 		return nil, symbolCallError("CVPixelBufferGetBaseAddressOfPlane", "10.4", _cVPixelBufferGetBaseAddressOfPlaneErr)
 	}
-	return _cVPixelBufferGetBaseAddressOfPlane(pixelBuffer, planeIndex), nil
+	_r1 := appleffi.Call2(_cVPixelBufferGetBaseAddressOfPlaneSymbol, uintptr(pixelBuffer), planeIndex)
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // CVPixelBufferGetBaseAddressOfPlane returns the base address of the plane at the specified plane index.
 //
 // It panics if CVPixelBufferGetBaseAddressOfPlane is unavailable at run time;
 // use [TryCVPixelBufferGetBaseAddressOfPlane] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetBaseAddressOfPlane(_:_:)
 func CVPixelBufferGetBaseAddressOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uintptr) unsafe.Pointer {
@@ -2634,22 +2883,25 @@ func CVPixelBufferGetBaseAddressOfPlane(pixelBuffer CVPixelBufferRef, planeIndex
 	return result
 }
 
-var _cVPixelBufferGetBytesPerRow func(pixelBuffer CVPixelBufferRef) uintptr
+var _cVPixelBufferGetBytesPerRowSymbol uintptr
 var _cVPixelBufferGetBytesPerRowErr error
 
 // TryCVPixelBufferGetBytesPerRow is like [CVPixelBufferGetBytesPerRow] but returns an error
 // instead of panicking if CVPixelBufferGetBytesPerRow is unavailable at run time.
 func TryCVPixelBufferGetBytesPerRow(pixelBuffer CVPixelBufferRef) (uintptr, error) {
-	if _cVPixelBufferGetBytesPerRow == nil {
+	if _cVPixelBufferGetBytesPerRowSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetBytesPerRow", "10.4", _cVPixelBufferGetBytesPerRowErr)
 	}
-	return _cVPixelBufferGetBytesPerRow(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferGetBytesPerRowSymbol, uintptr(pixelBuffer))
+	return _r1, nil
 }
 
 // CVPixelBufferGetBytesPerRow returns the number of bytes per row of the pixel buffer.
 //
 // It panics if CVPixelBufferGetBytesPerRow is unavailable at run time;
 // use [TryCVPixelBufferGetBytesPerRow] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetBytesPerRow(_:)
 func CVPixelBufferGetBytesPerRow(pixelBuffer CVPixelBufferRef) uintptr {
@@ -2660,22 +2912,25 @@ func CVPixelBufferGetBytesPerRow(pixelBuffer CVPixelBufferRef) uintptr {
 	return result
 }
 
-var _cVPixelBufferGetBytesPerRowOfPlane func(pixelBuffer CVPixelBufferRef, planeIndex uintptr) uintptr
+var _cVPixelBufferGetBytesPerRowOfPlaneSymbol uintptr
 var _cVPixelBufferGetBytesPerRowOfPlaneErr error
 
 // TryCVPixelBufferGetBytesPerRowOfPlane is like [CVPixelBufferGetBytesPerRowOfPlane] but returns an error
 // instead of panicking if CVPixelBufferGetBytesPerRowOfPlane is unavailable at run time.
 func TryCVPixelBufferGetBytesPerRowOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uintptr) (uintptr, error) {
-	if _cVPixelBufferGetBytesPerRowOfPlane == nil {
+	if _cVPixelBufferGetBytesPerRowOfPlaneSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetBytesPerRowOfPlane", "10.4", _cVPixelBufferGetBytesPerRowOfPlaneErr)
 	}
-	return _cVPixelBufferGetBytesPerRowOfPlane(pixelBuffer, planeIndex), nil
+	_r1 := appleffi.Call2(_cVPixelBufferGetBytesPerRowOfPlaneSymbol, uintptr(pixelBuffer), planeIndex)
+	return _r1, nil
 }
 
 // CVPixelBufferGetBytesPerRowOfPlane returns the number of bytes per row for a plane at the specified index in the pixel buffer.
 //
 // It panics if CVPixelBufferGetBytesPerRowOfPlane is unavailable at run time;
 // use [TryCVPixelBufferGetBytesPerRowOfPlane] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetBytesPerRowOfPlane(_:_:)
 func CVPixelBufferGetBytesPerRowOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uintptr) uintptr {
@@ -2686,22 +2941,25 @@ func CVPixelBufferGetBytesPerRowOfPlane(pixelBuffer CVPixelBufferRef, planeIndex
 	return result
 }
 
-var _cVPixelBufferGetDataSize func(pixelBuffer CVPixelBufferRef) uintptr
+var _cVPixelBufferGetDataSizeSymbol uintptr
 var _cVPixelBufferGetDataSizeErr error
 
 // TryCVPixelBufferGetDataSize is like [CVPixelBufferGetDataSize] but returns an error
 // instead of panicking if CVPixelBufferGetDataSize is unavailable at run time.
 func TryCVPixelBufferGetDataSize(pixelBuffer CVPixelBufferRef) (uintptr, error) {
-	if _cVPixelBufferGetDataSize == nil {
+	if _cVPixelBufferGetDataSizeSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetDataSize", "10.4", _cVPixelBufferGetDataSizeErr)
 	}
-	return _cVPixelBufferGetDataSize(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferGetDataSizeSymbol, uintptr(pixelBuffer))
+	return _r1, nil
 }
 
 // CVPixelBufferGetDataSize returns the data size for contiguous planes of the pixel buffer.
 //
 // It panics if CVPixelBufferGetDataSize is unavailable at run time;
 // use [TryCVPixelBufferGetDataSize] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetDataSize(_:)
 func CVPixelBufferGetDataSize(pixelBuffer CVPixelBufferRef) uintptr {
@@ -2712,16 +2970,16 @@ func CVPixelBufferGetDataSize(pixelBuffer CVPixelBufferRef) uintptr {
 	return result
 }
 
-var _cVPixelBufferGetExtendedPixels func(pixelBuffer CVPixelBufferRef, extraColumnsOnLeft *uintptr, extraColumnsOnRight *uintptr, extraRowsOnTop *uintptr, extraRowsOnBottom *uintptr)
+var _cVPixelBufferGetExtendedPixelsSymbol uintptr
 var _cVPixelBufferGetExtendedPixelsErr error
 
 // TryCVPixelBufferGetExtendedPixels is like [CVPixelBufferGetExtendedPixels] but returns an error
 // instead of panicking if CVPixelBufferGetExtendedPixels is unavailable at run time.
 func TryCVPixelBufferGetExtendedPixels(pixelBuffer CVPixelBufferRef, extraColumnsOnLeft *uintptr, extraColumnsOnRight *uintptr, extraRowsOnTop *uintptr, extraRowsOnBottom *uintptr) error {
-	if _cVPixelBufferGetExtendedPixels == nil {
+	if _cVPixelBufferGetExtendedPixelsSymbol == 0 {
 		return symbolCallError("CVPixelBufferGetExtendedPixels", "10.4", _cVPixelBufferGetExtendedPixelsErr)
 	}
-	_cVPixelBufferGetExtendedPixels(pixelBuffer, extraColumnsOnLeft, extraColumnsOnRight, extraRowsOnTop, extraRowsOnBottom)
+	appleffi.Call5(_cVPixelBufferGetExtendedPixelsSymbol, uintptr(pixelBuffer), uintptr(unsafe.Pointer(extraColumnsOnLeft)), uintptr(unsafe.Pointer(extraColumnsOnRight)), uintptr(unsafe.Pointer(extraRowsOnTop)), uintptr(unsafe.Pointer(extraRowsOnBottom)))
 	return nil
 }
 
@@ -2730,6 +2988,8 @@ func TryCVPixelBufferGetExtendedPixels(pixelBuffer CVPixelBufferRef, extraColumn
 // It panics if CVPixelBufferGetExtendedPixels is unavailable at run time;
 // use [TryCVPixelBufferGetExtendedPixels] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetExtendedPixels(_:_:_:_:_:)
 func CVPixelBufferGetExtendedPixels(pixelBuffer CVPixelBufferRef, extraColumnsOnLeft *uintptr, extraColumnsOnRight *uintptr, extraRowsOnTop *uintptr, extraRowsOnBottom *uintptr) {
 	if callErr := TryCVPixelBufferGetExtendedPixels(pixelBuffer, extraColumnsOnLeft, extraColumnsOnRight, extraRowsOnTop, extraRowsOnBottom); callErr != nil {
@@ -2737,22 +2997,25 @@ func CVPixelBufferGetExtendedPixels(pixelBuffer CVPixelBufferRef, extraColumnsOn
 	}
 }
 
-var _cVPixelBufferGetHeight func(pixelBuffer CVPixelBufferRef) uintptr
+var _cVPixelBufferGetHeightSymbol uintptr
 var _cVPixelBufferGetHeightErr error
 
 // TryCVPixelBufferGetHeight is like [CVPixelBufferGetHeight] but returns an error
 // instead of panicking if CVPixelBufferGetHeight is unavailable at run time.
 func TryCVPixelBufferGetHeight(pixelBuffer CVPixelBufferRef) (uintptr, error) {
-	if _cVPixelBufferGetHeight == nil {
+	if _cVPixelBufferGetHeightSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetHeight", "10.4", _cVPixelBufferGetHeightErr)
 	}
-	return _cVPixelBufferGetHeight(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferGetHeightSymbol, uintptr(pixelBuffer))
+	return _r1, nil
 }
 
 // CVPixelBufferGetHeight returns the height of the pixel buffer.
 //
 // It panics if CVPixelBufferGetHeight is unavailable at run time;
 // use [TryCVPixelBufferGetHeight] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetHeight(_:)
 func CVPixelBufferGetHeight(pixelBuffer CVPixelBufferRef) uintptr {
@@ -2763,22 +3026,25 @@ func CVPixelBufferGetHeight(pixelBuffer CVPixelBufferRef) uintptr {
 	return result
 }
 
-var _cVPixelBufferGetHeightOfPlane func(pixelBuffer CVPixelBufferRef, planeIndex uintptr) uintptr
+var _cVPixelBufferGetHeightOfPlaneSymbol uintptr
 var _cVPixelBufferGetHeightOfPlaneErr error
 
 // TryCVPixelBufferGetHeightOfPlane is like [CVPixelBufferGetHeightOfPlane] but returns an error
 // instead of panicking if CVPixelBufferGetHeightOfPlane is unavailable at run time.
 func TryCVPixelBufferGetHeightOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uintptr) (uintptr, error) {
-	if _cVPixelBufferGetHeightOfPlane == nil {
+	if _cVPixelBufferGetHeightOfPlaneSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetHeightOfPlane", "10.4", _cVPixelBufferGetHeightOfPlaneErr)
 	}
-	return _cVPixelBufferGetHeightOfPlane(pixelBuffer, planeIndex), nil
+	_r1 := appleffi.Call2(_cVPixelBufferGetHeightOfPlaneSymbol, uintptr(pixelBuffer), planeIndex)
+	return _r1, nil
 }
 
 // CVPixelBufferGetHeightOfPlane returns the height of the plane at planeIndex in the pixel buffer.
 //
 // It panics if CVPixelBufferGetHeightOfPlane is unavailable at run time;
 // use [TryCVPixelBufferGetHeightOfPlane] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetHeightOfPlane(_:_:)
 func CVPixelBufferGetHeightOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uintptr) uintptr {
@@ -2789,22 +3055,25 @@ func CVPixelBufferGetHeightOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uint
 	return result
 }
 
-var _cVPixelBufferGetIOSurface func(pixelBuffer CVPixelBufferRef) unsafe.Pointer
+var _cVPixelBufferGetIOSurfaceSymbol uintptr
 var _cVPixelBufferGetIOSurfaceErr error
 
 // TryCVPixelBufferGetIOSurface is like [CVPixelBufferGetIOSurface] but returns an error
 // instead of panicking if CVPixelBufferGetIOSurface is unavailable at run time.
 func TryCVPixelBufferGetIOSurface(pixelBuffer CVPixelBufferRef) (unsafe.Pointer, error) {
-	if _cVPixelBufferGetIOSurface == nil {
+	if _cVPixelBufferGetIOSurfaceSymbol == 0 {
 		return nil, symbolCallError("CVPixelBufferGetIOSurface", "10.6", _cVPixelBufferGetIOSurfaceErr)
 	}
-	return _cVPixelBufferGetIOSurface(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferGetIOSurfaceSymbol, uintptr(pixelBuffer))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // CVPixelBufferGetIOSurface returns the IOSurface backing the pixel buffer, or [NULL] if it is not backed by an IOSurface.
 //
 // It panics if CVPixelBufferGetIOSurface is unavailable at run time;
 // use [TryCVPixelBufferGetIOSurface] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetIOSurface(_:)
 func CVPixelBufferGetIOSurface(pixelBuffer CVPixelBufferRef) unsafe.Pointer {
@@ -2815,22 +3084,25 @@ func CVPixelBufferGetIOSurface(pixelBuffer CVPixelBufferRef) unsafe.Pointer {
 	return result
 }
 
-var _cVPixelBufferGetPixelFormatType func(pixelBuffer CVPixelBufferRef) uint32
+var _cVPixelBufferGetPixelFormatTypeSymbol uintptr
 var _cVPixelBufferGetPixelFormatTypeErr error
 
 // TryCVPixelBufferGetPixelFormatType is like [CVPixelBufferGetPixelFormatType] but returns an error
 // instead of panicking if CVPixelBufferGetPixelFormatType is unavailable at run time.
 func TryCVPixelBufferGetPixelFormatType(pixelBuffer CVPixelBufferRef) (uint32, error) {
-	if _cVPixelBufferGetPixelFormatType == nil {
+	if _cVPixelBufferGetPixelFormatTypeSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetPixelFormatType", "10.4", _cVPixelBufferGetPixelFormatTypeErr)
 	}
-	return _cVPixelBufferGetPixelFormatType(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferGetPixelFormatTypeSymbol, uintptr(pixelBuffer))
+	return uint32(_r1), nil
 }
 
 // CVPixelBufferGetPixelFormatType returns the pixel format type of the pixel buffer.
 //
 // It panics if CVPixelBufferGetPixelFormatType is unavailable at run time;
 // use [TryCVPixelBufferGetPixelFormatType] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetPixelFormatType(_:)
 func CVPixelBufferGetPixelFormatType(pixelBuffer CVPixelBufferRef) uint32 {
@@ -2841,22 +3113,25 @@ func CVPixelBufferGetPixelFormatType(pixelBuffer CVPixelBufferRef) uint32 {
 	return result
 }
 
-var _cVPixelBufferGetPlaneCount func(pixelBuffer CVPixelBufferRef) uintptr
+var _cVPixelBufferGetPlaneCountSymbol uintptr
 var _cVPixelBufferGetPlaneCountErr error
 
 // TryCVPixelBufferGetPlaneCount is like [CVPixelBufferGetPlaneCount] but returns an error
 // instead of panicking if CVPixelBufferGetPlaneCount is unavailable at run time.
 func TryCVPixelBufferGetPlaneCount(pixelBuffer CVPixelBufferRef) (uintptr, error) {
-	if _cVPixelBufferGetPlaneCount == nil {
+	if _cVPixelBufferGetPlaneCountSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetPlaneCount", "10.4", _cVPixelBufferGetPlaneCountErr)
 	}
-	return _cVPixelBufferGetPlaneCount(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferGetPlaneCountSymbol, uintptr(pixelBuffer))
+	return _r1, nil
 }
 
 // CVPixelBufferGetPlaneCount returns number of planes of the pixel buffer.
 //
 // It panics if CVPixelBufferGetPlaneCount is unavailable at run time;
 // use [TryCVPixelBufferGetPlaneCount] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetPlaneCount(_:)
 func CVPixelBufferGetPlaneCount(pixelBuffer CVPixelBufferRef) uintptr {
@@ -2867,22 +3142,25 @@ func CVPixelBufferGetPlaneCount(pixelBuffer CVPixelBufferRef) uintptr {
 	return result
 }
 
-var _cVPixelBufferGetTypeID func() uint
+var _cVPixelBufferGetTypeIDSymbol uintptr
 var _cVPixelBufferGetTypeIDErr error
 
 // TryCVPixelBufferGetTypeID is like [CVPixelBufferGetTypeID] but returns an error
 // instead of panicking if CVPixelBufferGetTypeID is unavailable at run time.
 func TryCVPixelBufferGetTypeID() (uint, error) {
-	if _cVPixelBufferGetTypeID == nil {
+	if _cVPixelBufferGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetTypeID", "10.4", _cVPixelBufferGetTypeIDErr)
 	}
-	return _cVPixelBufferGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVPixelBufferGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVPixelBufferGetTypeID returns the Core Foundation type identifier of the pixel buffer type.
 //
 // It panics if CVPixelBufferGetTypeID is unavailable at run time;
 // use [TryCVPixelBufferGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetTypeID()
 func CVPixelBufferGetTypeID() uint {
@@ -2893,22 +3171,25 @@ func CVPixelBufferGetTypeID() uint {
 	return result
 }
 
-var _cVPixelBufferGetWidth func(pixelBuffer CVPixelBufferRef) uintptr
+var _cVPixelBufferGetWidthSymbol uintptr
 var _cVPixelBufferGetWidthErr error
 
 // TryCVPixelBufferGetWidth is like [CVPixelBufferGetWidth] but returns an error
 // instead of panicking if CVPixelBufferGetWidth is unavailable at run time.
 func TryCVPixelBufferGetWidth(pixelBuffer CVPixelBufferRef) (uintptr, error) {
-	if _cVPixelBufferGetWidth == nil {
+	if _cVPixelBufferGetWidthSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetWidth", "10.4", _cVPixelBufferGetWidthErr)
 	}
-	return _cVPixelBufferGetWidth(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferGetWidthSymbol, uintptr(pixelBuffer))
+	return _r1, nil
 }
 
 // CVPixelBufferGetWidth returns the width of the pixel buffer.
 //
 // It panics if CVPixelBufferGetWidth is unavailable at run time;
 // use [TryCVPixelBufferGetWidth] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetWidth(_:)
 func CVPixelBufferGetWidth(pixelBuffer CVPixelBufferRef) uintptr {
@@ -2919,22 +3200,25 @@ func CVPixelBufferGetWidth(pixelBuffer CVPixelBufferRef) uintptr {
 	return result
 }
 
-var _cVPixelBufferGetWidthOfPlane func(pixelBuffer CVPixelBufferRef, planeIndex uintptr) uintptr
+var _cVPixelBufferGetWidthOfPlaneSymbol uintptr
 var _cVPixelBufferGetWidthOfPlaneErr error
 
 // TryCVPixelBufferGetWidthOfPlane is like [CVPixelBufferGetWidthOfPlane] but returns an error
 // instead of panicking if CVPixelBufferGetWidthOfPlane is unavailable at run time.
 func TryCVPixelBufferGetWidthOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uintptr) (uintptr, error) {
-	if _cVPixelBufferGetWidthOfPlane == nil {
+	if _cVPixelBufferGetWidthOfPlaneSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferGetWidthOfPlane", "10.4", _cVPixelBufferGetWidthOfPlaneErr)
 	}
-	return _cVPixelBufferGetWidthOfPlane(pixelBuffer, planeIndex), nil
+	_r1 := appleffi.Call2(_cVPixelBufferGetWidthOfPlaneSymbol, uintptr(pixelBuffer), planeIndex)
+	return _r1, nil
 }
 
 // CVPixelBufferGetWidthOfPlane returns the width of the plane at a given index in the pixel buffer.
 //
 // It panics if CVPixelBufferGetWidthOfPlane is unavailable at run time;
 // use [TryCVPixelBufferGetWidthOfPlane] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferGetWidthOfPlane(_:_:)
 func CVPixelBufferGetWidthOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uintptr) uintptr {
@@ -2945,22 +3229,25 @@ func CVPixelBufferGetWidthOfPlane(pixelBuffer CVPixelBufferRef, planeIndex uintp
 	return result
 }
 
-var _cVPixelBufferIsCompatibleWithAttributes func(pixelBuffer CVPixelBufferRef, attributes corefoundation.CFDictionaryRef) bool
+var _cVPixelBufferIsCompatibleWithAttributesSymbol uintptr
 var _cVPixelBufferIsCompatibleWithAttributesErr error
 
 // TryCVPixelBufferIsCompatibleWithAttributes is like [CVPixelBufferIsCompatibleWithAttributes] but returns an error
 // instead of panicking if CVPixelBufferIsCompatibleWithAttributes is unavailable at run time.
 func TryCVPixelBufferIsCompatibleWithAttributes(pixelBuffer CVPixelBufferRef, attributes corefoundation.CFDictionaryRef) (bool, error) {
-	if _cVPixelBufferIsCompatibleWithAttributes == nil {
+	if _cVPixelBufferIsCompatibleWithAttributesSymbol == 0 {
 		return false, symbolCallError("CVPixelBufferIsCompatibleWithAttributes", "10.4", _cVPixelBufferIsCompatibleWithAttributesErr)
 	}
-	return _cVPixelBufferIsCompatibleWithAttributes(pixelBuffer, attributes), nil
+	_r1 := appleffi.Call2(_cVPixelBufferIsCompatibleWithAttributesSymbol, uintptr(pixelBuffer), uintptr(attributes))
+	return byte(_r1) != 0, nil
 }
 
 // CVPixelBufferIsCompatibleWithAttributes.
 //
 // It panics if CVPixelBufferIsCompatibleWithAttributes is unavailable at run time;
 // use [TryCVPixelBufferIsCompatibleWithAttributes] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferIsCompatibleWithAttributes(_:_:)
 func CVPixelBufferIsCompatibleWithAttributes(pixelBuffer CVPixelBufferRef, attributes corefoundation.CFDictionaryRef) bool {
@@ -2971,22 +3258,25 @@ func CVPixelBufferIsCompatibleWithAttributes(pixelBuffer CVPixelBufferRef, attri
 	return result
 }
 
-var _cVPixelBufferIsPlanar func(pixelBuffer CVPixelBufferRef) bool
+var _cVPixelBufferIsPlanarSymbol uintptr
 var _cVPixelBufferIsPlanarErr error
 
 // TryCVPixelBufferIsPlanar is like [CVPixelBufferIsPlanar] but returns an error
 // instead of panicking if CVPixelBufferIsPlanar is unavailable at run time.
 func TryCVPixelBufferIsPlanar(pixelBuffer CVPixelBufferRef) (bool, error) {
-	if _cVPixelBufferIsPlanar == nil {
+	if _cVPixelBufferIsPlanarSymbol == 0 {
 		return false, symbolCallError("CVPixelBufferIsPlanar", "10.4", _cVPixelBufferIsPlanarErr)
 	}
-	return _cVPixelBufferIsPlanar(pixelBuffer), nil
+	_r1 := appleffi.Call1(_cVPixelBufferIsPlanarSymbol, uintptr(pixelBuffer))
+	return byte(_r1) != 0, nil
 }
 
 // CVPixelBufferIsPlanar determines whether the pixel buffer is planar.
 //
 // It panics if CVPixelBufferIsPlanar is unavailable at run time;
 // use [TryCVPixelBufferIsPlanar] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferIsPlanar(_:)
 func CVPixelBufferIsPlanar(pixelBuffer CVPixelBufferRef) bool {
@@ -2997,22 +3287,25 @@ func CVPixelBufferIsPlanar(pixelBuffer CVPixelBufferRef) bool {
 	return result
 }
 
-var _cVPixelBufferLockBaseAddress func(pixelBuffer CVPixelBufferRef, lockFlags CVPixelBufferLockFlags) CVReturn
+var _cVPixelBufferLockBaseAddressSymbol uintptr
 var _cVPixelBufferLockBaseAddressErr error
 
 // TryCVPixelBufferLockBaseAddress is like [CVPixelBufferLockBaseAddress] but returns an error
 // instead of panicking if CVPixelBufferLockBaseAddress is unavailable at run time.
 func TryCVPixelBufferLockBaseAddress(pixelBuffer CVPixelBufferRef, lockFlags CVPixelBufferLockFlags) (CVReturn, error) {
-	if _cVPixelBufferLockBaseAddress == nil {
+	if _cVPixelBufferLockBaseAddressSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVPixelBufferLockBaseAddress", "10.4", _cVPixelBufferLockBaseAddressErr)
 	}
-	return _cVPixelBufferLockBaseAddress(pixelBuffer, lockFlags), nil
+	_r1 := appleffi.Call2(_cVPixelBufferLockBaseAddressSymbol, uintptr(pixelBuffer), uintptr(lockFlags))
+	return CVReturn(_r1), nil
 }
 
 // CVPixelBufferLockBaseAddress locks the base address of the pixel buffer.
 //
 // It panics if CVPixelBufferLockBaseAddress is unavailable at run time;
 // use [TryCVPixelBufferLockBaseAddress] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferLockBaseAddress(_:_:)
 func CVPixelBufferLockBaseAddress(pixelBuffer CVPixelBufferRef, lockFlags CVPixelBufferLockFlags) CVReturn {
@@ -3023,22 +3316,25 @@ func CVPixelBufferLockBaseAddress(pixelBuffer CVPixelBufferRef, lockFlags CVPixe
 	return result
 }
 
-var _cVPixelBufferPoolCreate func(allocator corefoundation.CFAllocatorRef, poolAttributes corefoundation.CFDictionaryRef, pixelBufferAttributes corefoundation.CFDictionaryRef, poolOut *CVPixelBufferPoolRef) CVReturn
+var _cVPixelBufferPoolCreateSymbol uintptr
 var _cVPixelBufferPoolCreateErr error
 
 // TryCVPixelBufferPoolCreate is like [CVPixelBufferPoolCreate] but returns an error
 // instead of panicking if CVPixelBufferPoolCreate is unavailable at run time.
 func TryCVPixelBufferPoolCreate(allocator corefoundation.CFAllocatorRef, poolAttributes corefoundation.CFDictionaryRef, pixelBufferAttributes corefoundation.CFDictionaryRef, poolOut *CVPixelBufferPoolRef) (CVReturn, error) {
-	if _cVPixelBufferPoolCreate == nil {
+	if _cVPixelBufferPoolCreateSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVPixelBufferPoolCreate", "10.4", _cVPixelBufferPoolCreateErr)
 	}
-	return _cVPixelBufferPoolCreate(allocator, poolAttributes, pixelBufferAttributes, poolOut), nil
+	_r1 := appleffi.Call4(_cVPixelBufferPoolCreateSymbol, uintptr(allocator), uintptr(poolAttributes), uintptr(pixelBufferAttributes), uintptr(unsafe.Pointer(poolOut)))
+	return CVReturn(_r1), nil
 }
 
 // CVPixelBufferPoolCreate creates a pixel buffer pool using the allocator and attributes that you specify.
 //
 // It panics if CVPixelBufferPoolCreate is unavailable at run time;
 // use [TryCVPixelBufferPoolCreate] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolCreate(_:_:_:_:)
 func CVPixelBufferPoolCreate(allocator corefoundation.CFAllocatorRef, poolAttributes corefoundation.CFDictionaryRef, pixelBufferAttributes corefoundation.CFDictionaryRef, poolOut *CVPixelBufferPoolRef) CVReturn {
@@ -3066,6 +3362,8 @@ func TryCVPixelBufferPoolCreatePixelBuffer(allocator corefoundation.CFAllocatorR
 // It panics if CVPixelBufferPoolCreatePixelBuffer is unavailable at run time;
 // use [TryCVPixelBufferPoolCreatePixelBuffer] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolCreatePixelBuffer(_:_:_:)
 func CVPixelBufferPoolCreatePixelBuffer(allocator corefoundation.CFAllocatorRef, pixelBufferPool CVPixelBufferPoolRef, pixelBufferOut *CVPixelBufferRef) CVReturn {
 	result, callErr := TryCVPixelBufferPoolCreatePixelBuffer(allocator, pixelBufferPool, pixelBufferOut)
@@ -3091,6 +3389,8 @@ func TryCVPixelBufferPoolCreatePixelBufferWithAuxAttributes(allocator corefounda
 //
 // It panics if CVPixelBufferPoolCreatePixelBufferWithAuxAttributes is unavailable at run time;
 // use [TryCVPixelBufferPoolCreatePixelBufferWithAuxAttributes] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(_:_:_:_:)
 func CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(allocator corefoundation.CFAllocatorRef, pixelBufferPool CVPixelBufferPoolRef, auxAttributes corefoundation.CFDictionaryRef, pixelBufferOut *CVPixelBufferRef) CVReturn {
@@ -3119,6 +3419,8 @@ func TryCVPixelBufferPoolFlush(pool CVPixelBufferPoolRef, options CVPixelBufferP
 // It panics if CVPixelBufferPoolFlush is unavailable at run time;
 // use [TryCVPixelBufferPoolFlush] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolFlush(_:_:)
 func CVPixelBufferPoolFlush(pool CVPixelBufferPoolRef, options CVPixelBufferPoolFlushFlags) {
 	if callErr := TryCVPixelBufferPoolFlush(pool, options); callErr != nil {
@@ -3142,6 +3444,8 @@ func TryCVPixelBufferPoolGetAttributes(pool CVPixelBufferPoolRef) (corefoundatio
 //
 // It panics if CVPixelBufferPoolGetAttributes is unavailable at run time;
 // use [TryCVPixelBufferPoolGetAttributes] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolGetAttributes(_:)
 func CVPixelBufferPoolGetAttributes(pool CVPixelBufferPoolRef) corefoundation.CFDictionaryRef {
@@ -3169,6 +3473,8 @@ func TryCVPixelBufferPoolGetPixelBufferAttributes(pool CVPixelBufferPoolRef) (co
 // It panics if CVPixelBufferPoolGetPixelBufferAttributes is unavailable at run time;
 // use [TryCVPixelBufferPoolGetPixelBufferAttributes] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolGetPixelBufferAttributes(_:)
 func CVPixelBufferPoolGetPixelBufferAttributes(pool CVPixelBufferPoolRef) corefoundation.CFDictionaryRef {
 	result, callErr := TryCVPixelBufferPoolGetPixelBufferAttributes(pool)
@@ -3178,22 +3484,25 @@ func CVPixelBufferPoolGetPixelBufferAttributes(pool CVPixelBufferPoolRef) corefo
 	return result
 }
 
-var _cVPixelBufferPoolGetTypeID func() uint
+var _cVPixelBufferPoolGetTypeIDSymbol uintptr
 var _cVPixelBufferPoolGetTypeIDErr error
 
 // TryCVPixelBufferPoolGetTypeID is like [CVPixelBufferPoolGetTypeID] but returns an error
 // instead of panicking if CVPixelBufferPoolGetTypeID is unavailable at run time.
 func TryCVPixelBufferPoolGetTypeID() (uint, error) {
-	if _cVPixelBufferPoolGetTypeID == nil {
+	if _cVPixelBufferPoolGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("CVPixelBufferPoolGetTypeID", "10.4", _cVPixelBufferPoolGetTypeIDErr)
 	}
-	return _cVPixelBufferPoolGetTypeID(), nil
+	_r1 := appleffi.Call0(_cVPixelBufferPoolGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // CVPixelBufferPoolGetTypeID returns the Core Foundation type identifier of the pixel buffer pool type.
 //
 // It panics if CVPixelBufferPoolGetTypeID is unavailable at run time;
 // use [TryCVPixelBufferPoolGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolGetTypeID()
 func CVPixelBufferPoolGetTypeID() uint {
@@ -3222,6 +3531,8 @@ func TryCVPixelBufferPoolRelease(pixelBufferPool CVPixelBufferPoolRef) error {
 // It panics if CVPixelBufferPoolRelease is unavailable at run time;
 // use [TryCVPixelBufferPoolRelease] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolRelease
 func CVPixelBufferPoolRelease(pixelBufferPool CVPixelBufferPoolRef) {
 	if callErr := TryCVPixelBufferPoolRelease(pixelBufferPool); callErr != nil {
@@ -3246,6 +3557,8 @@ func TryCVPixelBufferPoolRetain(pixelBufferPool CVPixelBufferPoolRef) (CVPixelBu
 // It panics if CVPixelBufferPoolRetain is unavailable at run time;
 // use [TryCVPixelBufferPoolRetain] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolRetain
 func CVPixelBufferPoolRetain(pixelBufferPool CVPixelBufferPoolRef) CVPixelBufferPoolRef {
 	result, callErr := TryCVPixelBufferPoolRetain(pixelBufferPool)
@@ -3255,16 +3568,16 @@ func CVPixelBufferPoolRetain(pixelBufferPool CVPixelBufferPoolRef) CVPixelBuffer
 	return result
 }
 
-var _cVPixelBufferRelease func(texture CVPixelBufferRef)
+var _cVPixelBufferReleaseSymbol uintptr
 var _cVPixelBufferReleaseErr error
 
 // TryCVPixelBufferRelease is like [CVPixelBufferRelease] but returns an error
 // instead of panicking if CVPixelBufferRelease is unavailable at run time.
 func TryCVPixelBufferRelease(texture CVPixelBufferRef) error {
-	if _cVPixelBufferRelease == nil {
+	if _cVPixelBufferReleaseSymbol == 0 {
 		return symbolCallError("CVPixelBufferRelease", "10.4", _cVPixelBufferReleaseErr)
 	}
-	_cVPixelBufferRelease(texture)
+	appleffi.Call1(_cVPixelBufferReleaseSymbol, uintptr(texture))
 	return nil
 }
 
@@ -3273,6 +3586,8 @@ func TryCVPixelBufferRelease(texture CVPixelBufferRef) error {
 // It panics if CVPixelBufferRelease is unavailable at run time;
 // use [TryCVPixelBufferRelease] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferRelease
 func CVPixelBufferRelease(texture CVPixelBufferRef) {
 	if callErr := TryCVPixelBufferRelease(texture); callErr != nil {
@@ -3280,22 +3595,25 @@ func CVPixelBufferRelease(texture CVPixelBufferRef) {
 	}
 }
 
-var _cVPixelBufferRetain func(texture CVPixelBufferRef) CVPixelBufferRef
+var _cVPixelBufferRetainSymbol uintptr
 var _cVPixelBufferRetainErr error
 
 // TryCVPixelBufferRetain is like [CVPixelBufferRetain] but returns an error
 // instead of panicking if CVPixelBufferRetain is unavailable at run time.
 func TryCVPixelBufferRetain(texture CVPixelBufferRef) (CVPixelBufferRef, error) {
-	if _cVPixelBufferRetain == nil {
+	if _cVPixelBufferRetainSymbol == 0 {
 		return *new(CVPixelBufferRef), symbolCallError("CVPixelBufferRetain", "10.4", _cVPixelBufferRetainErr)
 	}
-	return _cVPixelBufferRetain(texture), nil
+	_r1 := appleffi.Call1(_cVPixelBufferRetainSymbol, uintptr(texture))
+	return CVPixelBufferRef(_r1), nil
 }
 
 // CVPixelBufferRetain retains a pixel buffer.
 //
 // It panics if CVPixelBufferRetain is unavailable at run time;
 // use [TryCVPixelBufferRetain] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferRetain
 func CVPixelBufferRetain(texture CVPixelBufferRef) CVPixelBufferRef {
@@ -3306,22 +3624,25 @@ func CVPixelBufferRetain(texture CVPixelBufferRef) CVPixelBufferRef {
 	return result
 }
 
-var _cVPixelBufferUnlockBaseAddress func(pixelBuffer CVPixelBufferRef, unlockFlags CVPixelBufferLockFlags) CVReturn
+var _cVPixelBufferUnlockBaseAddressSymbol uintptr
 var _cVPixelBufferUnlockBaseAddressErr error
 
 // TryCVPixelBufferUnlockBaseAddress is like [CVPixelBufferUnlockBaseAddress] but returns an error
 // instead of panicking if CVPixelBufferUnlockBaseAddress is unavailable at run time.
 func TryCVPixelBufferUnlockBaseAddress(pixelBuffer CVPixelBufferRef, unlockFlags CVPixelBufferLockFlags) (CVReturn, error) {
-	if _cVPixelBufferUnlockBaseAddress == nil {
+	if _cVPixelBufferUnlockBaseAddressSymbol == 0 {
 		return *new(CVReturn), symbolCallError("CVPixelBufferUnlockBaseAddress", "10.4", _cVPixelBufferUnlockBaseAddressErr)
 	}
-	return _cVPixelBufferUnlockBaseAddress(pixelBuffer, unlockFlags), nil
+	_r1 := appleffi.Call2(_cVPixelBufferUnlockBaseAddressSymbol, uintptr(pixelBuffer), uintptr(unlockFlags))
+	return CVReturn(_r1), nil
 }
 
 // CVPixelBufferUnlockBaseAddress unlocks the base address of the pixel buffer.
 //
 // It panics if CVPixelBufferUnlockBaseAddress is unavailable at run time;
 // use [TryCVPixelBufferUnlockBaseAddress] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferUnlockBaseAddress(_:_:)
 func CVPixelBufferUnlockBaseAddress(pixelBuffer CVPixelBufferRef, unlockFlags CVPixelBufferLockFlags) CVReturn {
@@ -3332,22 +3653,25 @@ func CVPixelBufferUnlockBaseAddress(pixelBuffer CVPixelBufferRef, unlockFlags CV
 	return result
 }
 
-var _cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes func(allocator corefoundation.CFAllocatorRef) corefoundation.CFArrayRef
+var _cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypesSymbol uintptr
 var _cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypesErr error
 
 // TryCVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes is like [CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes] but returns an error
 // instead of panicking if CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes is unavailable at run time.
 func TryCVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes(allocator corefoundation.CFAllocatorRef) (corefoundation.CFArrayRef, error) {
-	if _cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes == nil {
+	if _cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes", "10.4", _cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypesErr)
 	}
-	return _cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes(allocator), nil
+	_r1 := appleffi.Call1(_cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypesSymbol, uintptr(allocator))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes returns all the pixel format descriptions known to Core Video.
 //
 // It panics if CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes is unavailable at run time;
 // use [TryCVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes(_:)
 func CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes(allocator corefoundation.CFAllocatorRef) corefoundation.CFArrayRef {
@@ -3358,22 +3682,25 @@ func CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes(allocator corefo
 	return result
 }
 
-var _cVPixelFormatDescriptionCreateWithPixelFormatType func(allocator corefoundation.CFAllocatorRef, pixelFormat uint32) corefoundation.CFDictionaryRef
+var _cVPixelFormatDescriptionCreateWithPixelFormatTypeSymbol uintptr
 var _cVPixelFormatDescriptionCreateWithPixelFormatTypeErr error
 
 // TryCVPixelFormatDescriptionCreateWithPixelFormatType is like [CVPixelFormatDescriptionCreateWithPixelFormatType] but returns an error
 // instead of panicking if CVPixelFormatDescriptionCreateWithPixelFormatType is unavailable at run time.
 func TryCVPixelFormatDescriptionCreateWithPixelFormatType(allocator corefoundation.CFAllocatorRef, pixelFormat uint32) (corefoundation.CFDictionaryRef, error) {
-	if _cVPixelFormatDescriptionCreateWithPixelFormatType == nil {
+	if _cVPixelFormatDescriptionCreateWithPixelFormatTypeSymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CVPixelFormatDescriptionCreateWithPixelFormatType", "10.4", _cVPixelFormatDescriptionCreateWithPixelFormatTypeErr)
 	}
-	return _cVPixelFormatDescriptionCreateWithPixelFormatType(allocator, pixelFormat), nil
+	_r1 := appleffi.Call2(_cVPixelFormatDescriptionCreateWithPixelFormatTypeSymbol, uintptr(allocator), uintptr(pixelFormat))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // CVPixelFormatDescriptionCreateWithPixelFormatType creates a pixel format description from a given [OSType] identifier.
 //
 // It panics if CVPixelFormatDescriptionCreateWithPixelFormatType is unavailable at run time;
 // use [TryCVPixelFormatDescriptionCreateWithPixelFormatType] to get an error instead.
+//
+// Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelFormatDescriptionCreateWithPixelFormatType(_:_:)
 func CVPixelFormatDescriptionCreateWithPixelFormatType(allocator corefoundation.CFAllocatorRef, pixelFormat uint32) corefoundation.CFDictionaryRef {
@@ -3384,16 +3711,16 @@ func CVPixelFormatDescriptionCreateWithPixelFormatType(allocator corefoundation.
 	return result
 }
 
-var _cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType func(description corefoundation.CFDictionaryRef, pixelFormat uint32)
+var _cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatTypeSymbol uintptr
 var _cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatTypeErr error
 
 // TryCVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType is like [CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType] but returns an error
 // instead of panicking if CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType is unavailable at run time.
 func TryCVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType(description corefoundation.CFDictionaryRef, pixelFormat uint32) error {
-	if _cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType == nil {
+	if _cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatTypeSymbol == 0 {
 		return symbolCallError("CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType", "10.4", _cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatTypeErr)
 	}
-	_cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType(description, pixelFormat)
+	appleffi.Call2(_cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatTypeSymbol, uintptr(description), uintptr(pixelFormat))
 	return nil
 }
 
@@ -3402,6 +3729,8 @@ func TryCVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType(descripti
 // It panics if CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType is unavailable at run time;
 // use [TryCVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType] to get an error instead.
 //
+// Introduced in macOS 10.4.
+//
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType(_:_:)
 func CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType(description corefoundation.CFDictionaryRef, pixelFormat uint32) {
 	if callErr := TryCVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType(description, pixelFormat); callErr != nil {
@@ -3409,22 +3738,25 @@ func CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType(description 
 	}
 }
 
-var _cVPixelFormatTypeCopyFourCharCodeString func(pixelFormat uint32) corefoundation.CFStringRef
+var _cVPixelFormatTypeCopyFourCharCodeStringSymbol uintptr
 var _cVPixelFormatTypeCopyFourCharCodeStringErr error
 
 // TryCVPixelFormatTypeCopyFourCharCodeString is like [CVPixelFormatTypeCopyFourCharCodeString] but returns an error
 // instead of panicking if CVPixelFormatTypeCopyFourCharCodeString is unavailable at run time.
 func TryCVPixelFormatTypeCopyFourCharCodeString(pixelFormat uint32) (corefoundation.CFStringRef, error) {
-	if _cVPixelFormatTypeCopyFourCharCodeString == nil {
+	if _cVPixelFormatTypeCopyFourCharCodeStringSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("CVPixelFormatTypeCopyFourCharCodeString", "26.0", _cVPixelFormatTypeCopyFourCharCodeStringErr)
 	}
-	return _cVPixelFormatTypeCopyFourCharCodeString(pixelFormat), nil
+	_r1 := appleffi.Call1(_cVPixelFormatTypeCopyFourCharCodeStringSymbol, uintptr(pixelFormat))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // CVPixelFormatTypeCopyFourCharCodeString.
 //
 // It panics if CVPixelFormatTypeCopyFourCharCodeString is unavailable at run time;
 // use [TryCVPixelFormatTypeCopyFourCharCodeString] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVPixelFormatTypeCopyFourCharCodeString(_:)
 func CVPixelFormatTypeCopyFourCharCodeString(pixelFormat uint32) corefoundation.CFStringRef {
@@ -3435,22 +3767,25 @@ func CVPixelFormatTypeCopyFourCharCodeString(pixelFormat uint32) corefoundation.
 	return result
 }
 
-var _cVTransferFunctionGetIntegerCodePointForString func(transferFunctionString corefoundation.CFStringRef) int32
+var _cVTransferFunctionGetIntegerCodePointForStringSymbol uintptr
 var _cVTransferFunctionGetIntegerCodePointForStringErr error
 
 // TryCVTransferFunctionGetIntegerCodePointForString is like [CVTransferFunctionGetIntegerCodePointForString] but returns an error
 // instead of panicking if CVTransferFunctionGetIntegerCodePointForString is unavailable at run time.
 func TryCVTransferFunctionGetIntegerCodePointForString(transferFunctionString corefoundation.CFStringRef) (int32, error) {
-	if _cVTransferFunctionGetIntegerCodePointForString == nil {
+	if _cVTransferFunctionGetIntegerCodePointForStringSymbol == 0 {
 		return 0, symbolCallError("CVTransferFunctionGetIntegerCodePointForString", "10.13", _cVTransferFunctionGetIntegerCodePointForStringErr)
 	}
-	return _cVTransferFunctionGetIntegerCodePointForString(transferFunctionString), nil
+	_r1 := appleffi.Call1(_cVTransferFunctionGetIntegerCodePointForStringSymbol, uintptr(transferFunctionString))
+	return int32(_r1), nil
 }
 
 // CVTransferFunctionGetIntegerCodePointForString returns the standard integer code point corresponding to the Core Video transfer function string that you specify.
 //
 // It panics if CVTransferFunctionGetIntegerCodePointForString is unavailable at run time;
 // use [TryCVTransferFunctionGetIntegerCodePointForString] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVTransferFunctionGetIntegerCodePointForString(_:)
 func CVTransferFunctionGetIntegerCodePointForString(transferFunctionString corefoundation.CFStringRef) int32 {
@@ -3461,22 +3796,25 @@ func CVTransferFunctionGetIntegerCodePointForString(transferFunctionString coref
 	return result
 }
 
-var _cVTransferFunctionGetStringForIntegerCodePoint func(transferFunctionCodePoint int32) corefoundation.CFStringRef
+var _cVTransferFunctionGetStringForIntegerCodePointSymbol uintptr
 var _cVTransferFunctionGetStringForIntegerCodePointErr error
 
 // TryCVTransferFunctionGetStringForIntegerCodePoint is like [CVTransferFunctionGetStringForIntegerCodePoint] but returns an error
 // instead of panicking if CVTransferFunctionGetStringForIntegerCodePoint is unavailable at run time.
 func TryCVTransferFunctionGetStringForIntegerCodePoint(transferFunctionCodePoint int32) (corefoundation.CFStringRef, error) {
-	if _cVTransferFunctionGetStringForIntegerCodePoint == nil {
+	if _cVTransferFunctionGetStringForIntegerCodePointSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("CVTransferFunctionGetStringForIntegerCodePoint", "10.13", _cVTransferFunctionGetStringForIntegerCodePointErr)
 	}
-	return _cVTransferFunctionGetStringForIntegerCodePoint(transferFunctionCodePoint), nil
+	_r1 := appleffi.Call1(_cVTransferFunctionGetStringForIntegerCodePointSymbol, uintptr(transferFunctionCodePoint))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // CVTransferFunctionGetStringForIntegerCodePoint returns the Core Video transfer function string corresponding to the standard integer code point that you specify.
 //
 // It panics if CVTransferFunctionGetStringForIntegerCodePoint is unavailable at run time;
 // use [TryCVTransferFunctionGetStringForIntegerCodePoint] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVTransferFunctionGetStringForIntegerCodePoint(_:)
 func CVTransferFunctionGetStringForIntegerCodePoint(transferFunctionCodePoint int32) corefoundation.CFStringRef {
@@ -3487,22 +3825,25 @@ func CVTransferFunctionGetStringForIntegerCodePoint(transferFunctionCodePoint in
 	return result
 }
 
-var _cVYCbCrMatrixGetIntegerCodePointForString func(yCbCrMatrixString corefoundation.CFStringRef) int32
+var _cVYCbCrMatrixGetIntegerCodePointForStringSymbol uintptr
 var _cVYCbCrMatrixGetIntegerCodePointForStringErr error
 
 // TryCVYCbCrMatrixGetIntegerCodePointForString is like [CVYCbCrMatrixGetIntegerCodePointForString] but returns an error
 // instead of panicking if CVYCbCrMatrixGetIntegerCodePointForString is unavailable at run time.
 func TryCVYCbCrMatrixGetIntegerCodePointForString(yCbCrMatrixString corefoundation.CFStringRef) (int32, error) {
-	if _cVYCbCrMatrixGetIntegerCodePointForString == nil {
+	if _cVYCbCrMatrixGetIntegerCodePointForStringSymbol == 0 {
 		return 0, symbolCallError("CVYCbCrMatrixGetIntegerCodePointForString", "10.13", _cVYCbCrMatrixGetIntegerCodePointForStringErr)
 	}
-	return _cVYCbCrMatrixGetIntegerCodePointForString(yCbCrMatrixString), nil
+	_r1 := appleffi.Call1(_cVYCbCrMatrixGetIntegerCodePointForStringSymbol, uintptr(yCbCrMatrixString))
+	return int32(_r1), nil
 }
 
 // CVYCbCrMatrixGetIntegerCodePointForString returns the standard integer code point corresponding to the Core Video YCbCr matrix string that you specify.
 //
 // It panics if CVYCbCrMatrixGetIntegerCodePointForString is unavailable at run time;
 // use [TryCVYCbCrMatrixGetIntegerCodePointForString] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVYCbCrMatrixGetIntegerCodePointForString(_:)
 func CVYCbCrMatrixGetIntegerCodePointForString(yCbCrMatrixString corefoundation.CFStringRef) int32 {
@@ -3513,22 +3854,25 @@ func CVYCbCrMatrixGetIntegerCodePointForString(yCbCrMatrixString corefoundation.
 	return result
 }
 
-var _cVYCbCrMatrixGetStringForIntegerCodePoint func(yCbCrMatrixCodePoint int32) corefoundation.CFStringRef
+var _cVYCbCrMatrixGetStringForIntegerCodePointSymbol uintptr
 var _cVYCbCrMatrixGetStringForIntegerCodePointErr error
 
 // TryCVYCbCrMatrixGetStringForIntegerCodePoint is like [CVYCbCrMatrixGetStringForIntegerCodePoint] but returns an error
 // instead of panicking if CVYCbCrMatrixGetStringForIntegerCodePoint is unavailable at run time.
 func TryCVYCbCrMatrixGetStringForIntegerCodePoint(yCbCrMatrixCodePoint int32) (corefoundation.CFStringRef, error) {
-	if _cVYCbCrMatrixGetStringForIntegerCodePoint == nil {
+	if _cVYCbCrMatrixGetStringForIntegerCodePointSymbol == 0 {
 		return *new(corefoundation.CFStringRef), symbolCallError("CVYCbCrMatrixGetStringForIntegerCodePoint", "10.13", _cVYCbCrMatrixGetStringForIntegerCodePointErr)
 	}
-	return _cVYCbCrMatrixGetStringForIntegerCodePoint(yCbCrMatrixCodePoint), nil
+	_r1 := appleffi.Call1(_cVYCbCrMatrixGetStringForIntegerCodePointSymbol, uintptr(yCbCrMatrixCodePoint))
+	return corefoundation.CFStringRef(_r1), nil
 }
 
 // CVYCbCrMatrixGetStringForIntegerCodePoint returns the Core Video YCbCr matrix string corresponding to the standard integer code point that you specify.
 //
 // It panics if CVYCbCrMatrixGetStringForIntegerCodePoint is unavailable at run time;
 // use [TryCVYCbCrMatrixGetStringForIntegerCodePoint] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/CoreVideo/CVYCbCrMatrixGetStringForIntegerCodePoint(_:)
 func CVYCbCrMatrixGetStringForIntegerCodePoint(yCbCrMatrixCodePoint int32) corefoundation.CFStringRef {
@@ -3555,18 +3899,18 @@ func init() {
 	registerFunc(&_cVBufferRetain, &_cVBufferRetainErr, frameworkHandle, "CVBufferRetain", "10.4")
 	registerFunc(&_cVBufferSetAttachment, &_cVBufferSetAttachmentErr, frameworkHandle, "CVBufferSetAttachment", "10.4")
 	registerFunc(&_cVBufferSetAttachments, &_cVBufferSetAttachmentsErr, frameworkHandle, "CVBufferSetAttachments", "10.4")
-	registerFunc(&_cVColorPrimariesGetIntegerCodePointForString, &_cVColorPrimariesGetIntegerCodePointForStringErr, frameworkHandle, "CVColorPrimariesGetIntegerCodePointForString", "10.13")
-	registerFunc(&_cVColorPrimariesGetStringForIntegerCodePoint, &_cVColorPrimariesGetStringForIntegerCodePointErr, frameworkHandle, "CVColorPrimariesGetStringForIntegerCodePoint", "10.13")
-	registerFunc(&_cVDisplayLinkCreateWithActiveCGDisplays, &_cVDisplayLinkCreateWithActiveCGDisplaysErr, frameworkHandle, "CVDisplayLinkCreateWithActiveCGDisplays", "10.4")
-	registerFunc(&_cVDisplayLinkCreateWithCGDisplay, &_cVDisplayLinkCreateWithCGDisplayErr, frameworkHandle, "CVDisplayLinkCreateWithCGDisplay", "10.4")
-	registerFunc(&_cVDisplayLinkCreateWithCGDisplays, &_cVDisplayLinkCreateWithCGDisplaysErr, frameworkHandle, "CVDisplayLinkCreateWithCGDisplays", "10.4")
-	registerFunc(&_cVDisplayLinkCreateWithOpenGLDisplayMask, &_cVDisplayLinkCreateWithOpenGLDisplayMaskErr, frameworkHandle, "CVDisplayLinkCreateWithOpenGLDisplayMask", "10.4")
+	registerSymbol(&_cVColorPrimariesGetIntegerCodePointForStringSymbol, &_cVColorPrimariesGetIntegerCodePointForStringErr, frameworkHandle, "CVColorPrimariesGetIntegerCodePointForString", "10.13")
+	registerSymbol(&_cVColorPrimariesGetStringForIntegerCodePointSymbol, &_cVColorPrimariesGetStringForIntegerCodePointErr, frameworkHandle, "CVColorPrimariesGetStringForIntegerCodePoint", "10.13")
+	registerSymbol(&_cVDisplayLinkCreateWithActiveCGDisplaysSymbol, &_cVDisplayLinkCreateWithActiveCGDisplaysErr, frameworkHandle, "CVDisplayLinkCreateWithActiveCGDisplays", "10.4")
+	registerSymbol(&_cVDisplayLinkCreateWithCGDisplaySymbol, &_cVDisplayLinkCreateWithCGDisplayErr, frameworkHandle, "CVDisplayLinkCreateWithCGDisplay", "10.4")
+	registerSymbol(&_cVDisplayLinkCreateWithCGDisplaysSymbol, &_cVDisplayLinkCreateWithCGDisplaysErr, frameworkHandle, "CVDisplayLinkCreateWithCGDisplays", "10.4")
+	registerSymbol(&_cVDisplayLinkCreateWithOpenGLDisplayMaskSymbol, &_cVDisplayLinkCreateWithOpenGLDisplayMaskErr, frameworkHandle, "CVDisplayLinkCreateWithOpenGLDisplayMask", "10.4")
 	registerFunc(&_cVDisplayLinkGetActualOutputVideoRefreshPeriod, &_cVDisplayLinkGetActualOutputVideoRefreshPeriodErr, frameworkHandle, "CVDisplayLinkGetActualOutputVideoRefreshPeriod", "10.4")
 	registerFunc(&_cVDisplayLinkGetCurrentCGDisplay, &_cVDisplayLinkGetCurrentCGDisplayErr, frameworkHandle, "CVDisplayLinkGetCurrentCGDisplay", "10.4")
 	registerFunc(&_cVDisplayLinkGetCurrentTime, &_cVDisplayLinkGetCurrentTimeErr, frameworkHandle, "CVDisplayLinkGetCurrentTime", "10.4")
 	registerFunc(&_cVDisplayLinkGetNominalOutputVideoRefreshPeriod, &_cVDisplayLinkGetNominalOutputVideoRefreshPeriodErr, frameworkHandle, "CVDisplayLinkGetNominalOutputVideoRefreshPeriod", "10.4")
 	registerFunc(&_cVDisplayLinkGetOutputVideoLatency, &_cVDisplayLinkGetOutputVideoLatencyErr, frameworkHandle, "CVDisplayLinkGetOutputVideoLatency", "10.4")
-	registerFunc(&_cVDisplayLinkGetTypeID, &_cVDisplayLinkGetTypeIDErr, frameworkHandle, "CVDisplayLinkGetTypeID", "10.4")
+	registerSymbol(&_cVDisplayLinkGetTypeIDSymbol, &_cVDisplayLinkGetTypeIDErr, frameworkHandle, "CVDisplayLinkGetTypeID", "10.4")
 	registerFunc(&_cVDisplayLinkIsRunning, &_cVDisplayLinkIsRunningErr, frameworkHandle, "CVDisplayLinkIsRunning", "10.4")
 	registerFunc(&_cVDisplayLinkRelease, &_cVDisplayLinkReleaseErr, frameworkHandle, "CVDisplayLinkRelease", "10.4")
 	registerFunc(&_cVDisplayLinkRetain, &_cVDisplayLinkRetainErr, frameworkHandle, "CVDisplayLinkRetain", "10.4")
@@ -3577,98 +3921,98 @@ func init() {
 	registerFunc(&_cVDisplayLinkStart, &_cVDisplayLinkStartErr, frameworkHandle, "CVDisplayLinkStart", "10.4")
 	registerFunc(&_cVDisplayLinkStop, &_cVDisplayLinkStopErr, frameworkHandle, "CVDisplayLinkStop", "10.4")
 	registerFunc(&_cVDisplayLinkTranslateTime, &_cVDisplayLinkTranslateTimeErr, frameworkHandle, "CVDisplayLinkTranslateTime", "10.4")
-	registerFunc(&_cVGetCurrentHostTime, &_cVGetCurrentHostTimeErr, frameworkHandle, "CVGetCurrentHostTime", "10.4")
-	registerFunc(&_cVGetHostClockFrequency, &_cVGetHostClockFrequencyErr, frameworkHandle, "CVGetHostClockFrequency", "10.4")
-	registerFunc(&_cVGetHostClockMinimumTimeDelta, &_cVGetHostClockMinimumTimeDeltaErr, frameworkHandle, "CVGetHostClockMinimumTimeDelta", "10.4")
-	registerFunc(&_cVImageBufferCreateColorSpaceFromAttachments, &_cVImageBufferCreateColorSpaceFromAttachmentsErr, frameworkHandle, "CVImageBufferCreateColorSpaceFromAttachments", "10.8")
+	registerSymbol(&_cVGetCurrentHostTimeSymbol, &_cVGetCurrentHostTimeErr, frameworkHandle, "CVGetCurrentHostTime", "10.4")
+	registerSymbol(&_cVGetHostClockFrequencySymbol, &_cVGetHostClockFrequencyErr, frameworkHandle, "CVGetHostClockFrequency", "10.4")
+	registerSymbol(&_cVGetHostClockMinimumTimeDeltaSymbol, &_cVGetHostClockMinimumTimeDeltaErr, frameworkHandle, "CVGetHostClockMinimumTimeDelta", "10.4")
+	registerSymbol(&_cVImageBufferCreateColorSpaceFromAttachmentsSymbol, &_cVImageBufferCreateColorSpaceFromAttachmentsErr, frameworkHandle, "CVImageBufferCreateColorSpaceFromAttachments", "10.8")
 	registerFunc(&_cVImageBufferGetCleanRect, &_cVImageBufferGetCleanRectErr, frameworkHandle, "CVImageBufferGetCleanRect", "10.4")
-	registerFunc(&_cVImageBufferGetColorSpace, &_cVImageBufferGetColorSpaceErr, frameworkHandle, "CVImageBufferGetColorSpace", "10.4")
+	registerSymbol(&_cVImageBufferGetColorSpaceSymbol, &_cVImageBufferGetColorSpaceErr, frameworkHandle, "CVImageBufferGetColorSpace", "10.4")
 	registerFunc(&_cVImageBufferGetDisplaySize, &_cVImageBufferGetDisplaySizeErr, frameworkHandle, "CVImageBufferGetDisplaySize", "10.4")
 	registerFunc(&_cVImageBufferGetEncodedSize, &_cVImageBufferGetEncodedSizeErr, frameworkHandle, "CVImageBufferGetEncodedSize", "10.4")
-	registerFunc(&_cVImageBufferIsFlipped, &_cVImageBufferIsFlippedErr, frameworkHandle, "CVImageBufferIsFlipped", "10.4")
-	registerFunc(&_cVIsCompressedPixelFormatAvailable, &_cVIsCompressedPixelFormatAvailableErr, frameworkHandle, "CVIsCompressedPixelFormatAvailable", "12.0")
+	registerSymbol(&_cVImageBufferIsFlippedSymbol, &_cVImageBufferIsFlippedErr, frameworkHandle, "CVImageBufferIsFlipped", "10.4")
+	registerSymbol(&_cVIsCompressedPixelFormatAvailableSymbol, &_cVIsCompressedPixelFormatAvailableErr, frameworkHandle, "CVIsCompressedPixelFormatAvailable", "12.0")
 	registerFunc(&_cVMetalBufferCacheCreate, &_cVMetalBufferCacheCreateErr, frameworkHandle, "CVMetalBufferCacheCreate", "15.0")
 	registerFunc(&_cVMetalBufferCacheCreateBufferFromImage, &_cVMetalBufferCacheCreateBufferFromImageErr, frameworkHandle, "CVMetalBufferCacheCreateBufferFromImage", "15.0")
 	registerFunc(&_cVMetalBufferCacheFlush, &_cVMetalBufferCacheFlushErr, frameworkHandle, "CVMetalBufferCacheFlush", "15.0")
-	registerFunc(&_cVMetalBufferCacheGetTypeID, &_cVMetalBufferCacheGetTypeIDErr, frameworkHandle, "CVMetalBufferCacheGetTypeID", "15.0")
+	registerSymbol(&_cVMetalBufferCacheGetTypeIDSymbol, &_cVMetalBufferCacheGetTypeIDErr, frameworkHandle, "CVMetalBufferCacheGetTypeID", "15.0")
 	registerFunc(&_cVMetalBufferGetBuffer, &_cVMetalBufferGetBufferErr, frameworkHandle, "CVMetalBufferGetBuffer", "15.0")
-	registerFunc(&_cVMetalBufferGetTypeID, &_cVMetalBufferGetTypeIDErr, frameworkHandle, "CVMetalBufferGetTypeID", "15.0")
+	registerSymbol(&_cVMetalBufferGetTypeIDSymbol, &_cVMetalBufferGetTypeIDErr, frameworkHandle, "CVMetalBufferGetTypeID", "15.0")
 	registerFunc(&_cVMetalTextureCacheCreate, &_cVMetalTextureCacheCreateErr, frameworkHandle, "CVMetalTextureCacheCreate", "10.11")
 	registerFunc(&_cVMetalTextureCacheCreateTextureFromImage, &_cVMetalTextureCacheCreateTextureFromImageErr, frameworkHandle, "CVMetalTextureCacheCreateTextureFromImage", "10.11")
 	registerFunc(&_cVMetalTextureCacheFlush, &_cVMetalTextureCacheFlushErr, frameworkHandle, "CVMetalTextureCacheFlush", "10.11")
-	registerFunc(&_cVMetalTextureCacheGetTypeID, &_cVMetalTextureCacheGetTypeIDErr, frameworkHandle, "CVMetalTextureCacheGetTypeID", "10.11")
+	registerSymbol(&_cVMetalTextureCacheGetTypeIDSymbol, &_cVMetalTextureCacheGetTypeIDErr, frameworkHandle, "CVMetalTextureCacheGetTypeID", "10.11")
 	registerFunc(&_cVMetalTextureGetCleanTexCoords, &_cVMetalTextureGetCleanTexCoordsErr, frameworkHandle, "CVMetalTextureGetCleanTexCoords", "10.11")
 	registerFunc(&_cVMetalTextureGetTexture, &_cVMetalTextureGetTextureErr, frameworkHandle, "CVMetalTextureGetTexture", "10.11")
-	registerFunc(&_cVMetalTextureGetTypeID, &_cVMetalTextureGetTypeIDErr, frameworkHandle, "CVMetalTextureGetTypeID", "10.11")
-	registerFunc(&_cVMetalTextureIsFlipped, &_cVMetalTextureIsFlippedErr, frameworkHandle, "CVMetalTextureIsFlipped", "10.11")
-	registerFunc(&_cVOpenGLBufferAttach, &_cVOpenGLBufferAttachErr, frameworkHandle, "CVOpenGLBufferAttach", "10.4")
-	registerFunc(&_cVOpenGLBufferCreate, &_cVOpenGLBufferCreateErr, frameworkHandle, "CVOpenGLBufferCreate", "10.4")
-	registerFunc(&_cVOpenGLBufferGetAttributes, &_cVOpenGLBufferGetAttributesErr, frameworkHandle, "CVOpenGLBufferGetAttributes", "10.4")
-	registerFunc(&_cVOpenGLBufferGetTypeID, &_cVOpenGLBufferGetTypeIDErr, frameworkHandle, "CVOpenGLBufferGetTypeID", "10.4")
-	registerFunc(&_cVOpenGLBufferPoolCreate, &_cVOpenGLBufferPoolCreateErr, frameworkHandle, "CVOpenGLBufferPoolCreate", "10.4")
+	registerSymbol(&_cVMetalTextureGetTypeIDSymbol, &_cVMetalTextureGetTypeIDErr, frameworkHandle, "CVMetalTextureGetTypeID", "10.11")
+	registerSymbol(&_cVMetalTextureIsFlippedSymbol, &_cVMetalTextureIsFlippedErr, frameworkHandle, "CVMetalTextureIsFlipped", "10.11")
+	registerSymbol(&_cVOpenGLBufferAttachSymbol, &_cVOpenGLBufferAttachErr, frameworkHandle, "CVOpenGLBufferAttach", "10.4")
+	registerSymbol(&_cVOpenGLBufferCreateSymbol, &_cVOpenGLBufferCreateErr, frameworkHandle, "CVOpenGLBufferCreate", "10.4")
+	registerSymbol(&_cVOpenGLBufferGetAttributesSymbol, &_cVOpenGLBufferGetAttributesErr, frameworkHandle, "CVOpenGLBufferGetAttributes", "10.4")
+	registerSymbol(&_cVOpenGLBufferGetTypeIDSymbol, &_cVOpenGLBufferGetTypeIDErr, frameworkHandle, "CVOpenGLBufferGetTypeID", "10.4")
+	registerSymbol(&_cVOpenGLBufferPoolCreateSymbol, &_cVOpenGLBufferPoolCreateErr, frameworkHandle, "CVOpenGLBufferPoolCreate", "10.4")
 	registerFunc(&_cVOpenGLBufferPoolCreateOpenGLBuffer, &_cVOpenGLBufferPoolCreateOpenGLBufferErr, frameworkHandle, "CVOpenGLBufferPoolCreateOpenGLBuffer", "10.4")
 	registerFunc(&_cVOpenGLBufferPoolGetAttributes, &_cVOpenGLBufferPoolGetAttributesErr, frameworkHandle, "CVOpenGLBufferPoolGetAttributes", "10.4")
 	registerFunc(&_cVOpenGLBufferPoolGetOpenGLBufferAttributes, &_cVOpenGLBufferPoolGetOpenGLBufferAttributesErr, frameworkHandle, "CVOpenGLBufferPoolGetOpenGLBufferAttributes", "10.4")
-	registerFunc(&_cVOpenGLBufferPoolGetTypeID, &_cVOpenGLBufferPoolGetTypeIDErr, frameworkHandle, "CVOpenGLBufferPoolGetTypeID", "10.4")
+	registerSymbol(&_cVOpenGLBufferPoolGetTypeIDSymbol, &_cVOpenGLBufferPoolGetTypeIDErr, frameworkHandle, "CVOpenGLBufferPoolGetTypeID", "10.4")
 	registerFunc(&_cVOpenGLBufferPoolRelease, &_cVOpenGLBufferPoolReleaseErr, frameworkHandle, "CVOpenGLBufferPoolRelease", "10.4")
 	registerFunc(&_cVOpenGLBufferPoolRetain, &_cVOpenGLBufferPoolRetainErr, frameworkHandle, "CVOpenGLBufferPoolRetain", "10.4")
-	registerFunc(&_cVOpenGLBufferRelease, &_cVOpenGLBufferReleaseErr, frameworkHandle, "CVOpenGLBufferRelease", "10.4")
-	registerFunc(&_cVOpenGLBufferRetain, &_cVOpenGLBufferRetainErr, frameworkHandle, "CVOpenGLBufferRetain", "10.4")
-	registerFunc(&_cVOpenGLTextureCacheCreate, &_cVOpenGLTextureCacheCreateErr, frameworkHandle, "CVOpenGLTextureCacheCreate", "10.4")
+	registerSymbol(&_cVOpenGLBufferReleaseSymbol, &_cVOpenGLBufferReleaseErr, frameworkHandle, "CVOpenGLBufferRelease", "10.4")
+	registerSymbol(&_cVOpenGLBufferRetainSymbol, &_cVOpenGLBufferRetainErr, frameworkHandle, "CVOpenGLBufferRetain", "10.4")
+	registerSymbol(&_cVOpenGLTextureCacheCreateSymbol, &_cVOpenGLTextureCacheCreateErr, frameworkHandle, "CVOpenGLTextureCacheCreate", "10.4")
 	registerFunc(&_cVOpenGLTextureCacheCreateTextureFromImage, &_cVOpenGLTextureCacheCreateTextureFromImageErr, frameworkHandle, "CVOpenGLTextureCacheCreateTextureFromImage", "10.4")
 	registerFunc(&_cVOpenGLTextureCacheFlush, &_cVOpenGLTextureCacheFlushErr, frameworkHandle, "CVOpenGLTextureCacheFlush", "10.4")
-	registerFunc(&_cVOpenGLTextureCacheGetTypeID, &_cVOpenGLTextureCacheGetTypeIDErr, frameworkHandle, "CVOpenGLTextureCacheGetTypeID", "10.4")
+	registerSymbol(&_cVOpenGLTextureCacheGetTypeIDSymbol, &_cVOpenGLTextureCacheGetTypeIDErr, frameworkHandle, "CVOpenGLTextureCacheGetTypeID", "10.4")
 	registerFunc(&_cVOpenGLTextureCacheRelease, &_cVOpenGLTextureCacheReleaseErr, frameworkHandle, "CVOpenGLTextureCacheRelease", "10.4")
 	registerFunc(&_cVOpenGLTextureCacheRetain, &_cVOpenGLTextureCacheRetainErr, frameworkHandle, "CVOpenGLTextureCacheRetain", "10.4")
-	registerFunc(&_cVOpenGLTextureGetCleanTexCoords, &_cVOpenGLTextureGetCleanTexCoordsErr, frameworkHandle, "CVOpenGLTextureGetCleanTexCoords", "10.4")
-	registerFunc(&_cVOpenGLTextureGetName, &_cVOpenGLTextureGetNameErr, frameworkHandle, "CVOpenGLTextureGetName", "10.4")
-	registerFunc(&_cVOpenGLTextureGetTarget, &_cVOpenGLTextureGetTargetErr, frameworkHandle, "CVOpenGLTextureGetTarget", "10.4")
-	registerFunc(&_cVOpenGLTextureGetTypeID, &_cVOpenGLTextureGetTypeIDErr, frameworkHandle, "CVOpenGLTextureGetTypeID", "10.4")
-	registerFunc(&_cVOpenGLTextureIsFlipped, &_cVOpenGLTextureIsFlippedErr, frameworkHandle, "CVOpenGLTextureIsFlipped", "10.4")
-	registerFunc(&_cVOpenGLTextureRelease, &_cVOpenGLTextureReleaseErr, frameworkHandle, "CVOpenGLTextureRelease", "10.4")
-	registerFunc(&_cVOpenGLTextureRetain, &_cVOpenGLTextureRetainErr, frameworkHandle, "CVOpenGLTextureRetain", "10.4")
-	registerFunc(&_cVPixelBufferCopyCreationAttributes, &_cVPixelBufferCopyCreationAttributesErr, frameworkHandle, "CVPixelBufferCopyCreationAttributes", "12.0")
-	registerFunc(&_cVPixelBufferCreate, &_cVPixelBufferCreateErr, frameworkHandle, "CVPixelBufferCreate", "10.4")
-	registerFunc(&_cVPixelBufferCreateResolvedAttributesDictionary, &_cVPixelBufferCreateResolvedAttributesDictionaryErr, frameworkHandle, "CVPixelBufferCreateResolvedAttributesDictionary", "10.4")
+	registerSymbol(&_cVOpenGLTextureGetCleanTexCoordsSymbol, &_cVOpenGLTextureGetCleanTexCoordsErr, frameworkHandle, "CVOpenGLTextureGetCleanTexCoords", "10.4")
+	registerSymbol(&_cVOpenGLTextureGetNameSymbol, &_cVOpenGLTextureGetNameErr, frameworkHandle, "CVOpenGLTextureGetName", "10.4")
+	registerSymbol(&_cVOpenGLTextureGetTargetSymbol, &_cVOpenGLTextureGetTargetErr, frameworkHandle, "CVOpenGLTextureGetTarget", "10.4")
+	registerSymbol(&_cVOpenGLTextureGetTypeIDSymbol, &_cVOpenGLTextureGetTypeIDErr, frameworkHandle, "CVOpenGLTextureGetTypeID", "10.4")
+	registerSymbol(&_cVOpenGLTextureIsFlippedSymbol, &_cVOpenGLTextureIsFlippedErr, frameworkHandle, "CVOpenGLTextureIsFlipped", "10.4")
+	registerSymbol(&_cVOpenGLTextureReleaseSymbol, &_cVOpenGLTextureReleaseErr, frameworkHandle, "CVOpenGLTextureRelease", "10.4")
+	registerSymbol(&_cVOpenGLTextureRetainSymbol, &_cVOpenGLTextureRetainErr, frameworkHandle, "CVOpenGLTextureRetain", "10.4")
+	registerSymbol(&_cVPixelBufferCopyCreationAttributesSymbol, &_cVPixelBufferCopyCreationAttributesErr, frameworkHandle, "CVPixelBufferCopyCreationAttributes", "12.0")
+	registerSymbol(&_cVPixelBufferCreateSymbol, &_cVPixelBufferCreateErr, frameworkHandle, "CVPixelBufferCreate", "10.4")
+	registerSymbol(&_cVPixelBufferCreateResolvedAttributesDictionarySymbol, &_cVPixelBufferCreateResolvedAttributesDictionaryErr, frameworkHandle, "CVPixelBufferCreateResolvedAttributesDictionary", "10.4")
 	registerFunc(&_cVPixelBufferCreateWithBytes, &_cVPixelBufferCreateWithBytesErr, frameworkHandle, "CVPixelBufferCreateWithBytes", "10.4")
-	registerFunc(&_cVPixelBufferCreateWithIOSurface, &_cVPixelBufferCreateWithIOSurfaceErr, frameworkHandle, "CVPixelBufferCreateWithIOSurface", "10.6")
+	registerSymbol(&_cVPixelBufferCreateWithIOSurfaceSymbol, &_cVPixelBufferCreateWithIOSurfaceErr, frameworkHandle, "CVPixelBufferCreateWithIOSurface", "10.6")
 	registerFunc(&_cVPixelBufferCreateWithPlanarBytes, &_cVPixelBufferCreateWithPlanarBytesErr, frameworkHandle, "CVPixelBufferCreateWithPlanarBytes", "10.4")
-	registerFunc(&_cVPixelBufferFillExtendedPixels, &_cVPixelBufferFillExtendedPixelsErr, frameworkHandle, "CVPixelBufferFillExtendedPixels", "10.4")
-	registerFunc(&_cVPixelBufferGetBaseAddress, &_cVPixelBufferGetBaseAddressErr, frameworkHandle, "CVPixelBufferGetBaseAddress", "10.4")
-	registerFunc(&_cVPixelBufferGetBaseAddressOfPlane, &_cVPixelBufferGetBaseAddressOfPlaneErr, frameworkHandle, "CVPixelBufferGetBaseAddressOfPlane", "10.4")
-	registerFunc(&_cVPixelBufferGetBytesPerRow, &_cVPixelBufferGetBytesPerRowErr, frameworkHandle, "CVPixelBufferGetBytesPerRow", "10.4")
-	registerFunc(&_cVPixelBufferGetBytesPerRowOfPlane, &_cVPixelBufferGetBytesPerRowOfPlaneErr, frameworkHandle, "CVPixelBufferGetBytesPerRowOfPlane", "10.4")
-	registerFunc(&_cVPixelBufferGetDataSize, &_cVPixelBufferGetDataSizeErr, frameworkHandle, "CVPixelBufferGetDataSize", "10.4")
-	registerFunc(&_cVPixelBufferGetExtendedPixels, &_cVPixelBufferGetExtendedPixelsErr, frameworkHandle, "CVPixelBufferGetExtendedPixels", "10.4")
-	registerFunc(&_cVPixelBufferGetHeight, &_cVPixelBufferGetHeightErr, frameworkHandle, "CVPixelBufferGetHeight", "10.4")
-	registerFunc(&_cVPixelBufferGetHeightOfPlane, &_cVPixelBufferGetHeightOfPlaneErr, frameworkHandle, "CVPixelBufferGetHeightOfPlane", "10.4")
-	registerFunc(&_cVPixelBufferGetIOSurface, &_cVPixelBufferGetIOSurfaceErr, frameworkHandle, "CVPixelBufferGetIOSurface", "10.6")
-	registerFunc(&_cVPixelBufferGetPixelFormatType, &_cVPixelBufferGetPixelFormatTypeErr, frameworkHandle, "CVPixelBufferGetPixelFormatType", "10.4")
-	registerFunc(&_cVPixelBufferGetPlaneCount, &_cVPixelBufferGetPlaneCountErr, frameworkHandle, "CVPixelBufferGetPlaneCount", "10.4")
-	registerFunc(&_cVPixelBufferGetTypeID, &_cVPixelBufferGetTypeIDErr, frameworkHandle, "CVPixelBufferGetTypeID", "10.4")
-	registerFunc(&_cVPixelBufferGetWidth, &_cVPixelBufferGetWidthErr, frameworkHandle, "CVPixelBufferGetWidth", "10.4")
-	registerFunc(&_cVPixelBufferGetWidthOfPlane, &_cVPixelBufferGetWidthOfPlaneErr, frameworkHandle, "CVPixelBufferGetWidthOfPlane", "10.4")
-	registerFunc(&_cVPixelBufferIsCompatibleWithAttributes, &_cVPixelBufferIsCompatibleWithAttributesErr, frameworkHandle, "CVPixelBufferIsCompatibleWithAttributes", "10.4")
-	registerFunc(&_cVPixelBufferIsPlanar, &_cVPixelBufferIsPlanarErr, frameworkHandle, "CVPixelBufferIsPlanar", "10.4")
-	registerFunc(&_cVPixelBufferLockBaseAddress, &_cVPixelBufferLockBaseAddressErr, frameworkHandle, "CVPixelBufferLockBaseAddress", "10.4")
-	registerFunc(&_cVPixelBufferPoolCreate, &_cVPixelBufferPoolCreateErr, frameworkHandle, "CVPixelBufferPoolCreate", "10.4")
+	registerSymbol(&_cVPixelBufferFillExtendedPixelsSymbol, &_cVPixelBufferFillExtendedPixelsErr, frameworkHandle, "CVPixelBufferFillExtendedPixels", "10.4")
+	registerSymbol(&_cVPixelBufferGetBaseAddressSymbol, &_cVPixelBufferGetBaseAddressErr, frameworkHandle, "CVPixelBufferGetBaseAddress", "10.4")
+	registerSymbol(&_cVPixelBufferGetBaseAddressOfPlaneSymbol, &_cVPixelBufferGetBaseAddressOfPlaneErr, frameworkHandle, "CVPixelBufferGetBaseAddressOfPlane", "10.4")
+	registerSymbol(&_cVPixelBufferGetBytesPerRowSymbol, &_cVPixelBufferGetBytesPerRowErr, frameworkHandle, "CVPixelBufferGetBytesPerRow", "10.4")
+	registerSymbol(&_cVPixelBufferGetBytesPerRowOfPlaneSymbol, &_cVPixelBufferGetBytesPerRowOfPlaneErr, frameworkHandle, "CVPixelBufferGetBytesPerRowOfPlane", "10.4")
+	registerSymbol(&_cVPixelBufferGetDataSizeSymbol, &_cVPixelBufferGetDataSizeErr, frameworkHandle, "CVPixelBufferGetDataSize", "10.4")
+	registerSymbol(&_cVPixelBufferGetExtendedPixelsSymbol, &_cVPixelBufferGetExtendedPixelsErr, frameworkHandle, "CVPixelBufferGetExtendedPixels", "10.4")
+	registerSymbol(&_cVPixelBufferGetHeightSymbol, &_cVPixelBufferGetHeightErr, frameworkHandle, "CVPixelBufferGetHeight", "10.4")
+	registerSymbol(&_cVPixelBufferGetHeightOfPlaneSymbol, &_cVPixelBufferGetHeightOfPlaneErr, frameworkHandle, "CVPixelBufferGetHeightOfPlane", "10.4")
+	registerSymbol(&_cVPixelBufferGetIOSurfaceSymbol, &_cVPixelBufferGetIOSurfaceErr, frameworkHandle, "CVPixelBufferGetIOSurface", "10.6")
+	registerSymbol(&_cVPixelBufferGetPixelFormatTypeSymbol, &_cVPixelBufferGetPixelFormatTypeErr, frameworkHandle, "CVPixelBufferGetPixelFormatType", "10.4")
+	registerSymbol(&_cVPixelBufferGetPlaneCountSymbol, &_cVPixelBufferGetPlaneCountErr, frameworkHandle, "CVPixelBufferGetPlaneCount", "10.4")
+	registerSymbol(&_cVPixelBufferGetTypeIDSymbol, &_cVPixelBufferGetTypeIDErr, frameworkHandle, "CVPixelBufferGetTypeID", "10.4")
+	registerSymbol(&_cVPixelBufferGetWidthSymbol, &_cVPixelBufferGetWidthErr, frameworkHandle, "CVPixelBufferGetWidth", "10.4")
+	registerSymbol(&_cVPixelBufferGetWidthOfPlaneSymbol, &_cVPixelBufferGetWidthOfPlaneErr, frameworkHandle, "CVPixelBufferGetWidthOfPlane", "10.4")
+	registerSymbol(&_cVPixelBufferIsCompatibleWithAttributesSymbol, &_cVPixelBufferIsCompatibleWithAttributesErr, frameworkHandle, "CVPixelBufferIsCompatibleWithAttributes", "10.4")
+	registerSymbol(&_cVPixelBufferIsPlanarSymbol, &_cVPixelBufferIsPlanarErr, frameworkHandle, "CVPixelBufferIsPlanar", "10.4")
+	registerSymbol(&_cVPixelBufferLockBaseAddressSymbol, &_cVPixelBufferLockBaseAddressErr, frameworkHandle, "CVPixelBufferLockBaseAddress", "10.4")
+	registerSymbol(&_cVPixelBufferPoolCreateSymbol, &_cVPixelBufferPoolCreateErr, frameworkHandle, "CVPixelBufferPoolCreate", "10.4")
 	registerFunc(&_cVPixelBufferPoolCreatePixelBuffer, &_cVPixelBufferPoolCreatePixelBufferErr, frameworkHandle, "CVPixelBufferPoolCreatePixelBuffer", "10.4")
 	registerFunc(&_cVPixelBufferPoolCreatePixelBufferWithAuxAttributes, &_cVPixelBufferPoolCreatePixelBufferWithAuxAttributesErr, frameworkHandle, "CVPixelBufferPoolCreatePixelBufferWithAuxAttributes", "10.7")
 	registerFunc(&_cVPixelBufferPoolFlush, &_cVPixelBufferPoolFlushErr, frameworkHandle, "CVPixelBufferPoolFlush", "10.4")
 	registerFunc(&_cVPixelBufferPoolGetAttributes, &_cVPixelBufferPoolGetAttributesErr, frameworkHandle, "CVPixelBufferPoolGetAttributes", "10.4")
 	registerFunc(&_cVPixelBufferPoolGetPixelBufferAttributes, &_cVPixelBufferPoolGetPixelBufferAttributesErr, frameworkHandle, "CVPixelBufferPoolGetPixelBufferAttributes", "10.4")
-	registerFunc(&_cVPixelBufferPoolGetTypeID, &_cVPixelBufferPoolGetTypeIDErr, frameworkHandle, "CVPixelBufferPoolGetTypeID", "10.4")
+	registerSymbol(&_cVPixelBufferPoolGetTypeIDSymbol, &_cVPixelBufferPoolGetTypeIDErr, frameworkHandle, "CVPixelBufferPoolGetTypeID", "10.4")
 	registerFunc(&_cVPixelBufferPoolRelease, &_cVPixelBufferPoolReleaseErr, frameworkHandle, "CVPixelBufferPoolRelease", "10.4")
 	registerFunc(&_cVPixelBufferPoolRetain, &_cVPixelBufferPoolRetainErr, frameworkHandle, "CVPixelBufferPoolRetain", "10.4")
-	registerFunc(&_cVPixelBufferRelease, &_cVPixelBufferReleaseErr, frameworkHandle, "CVPixelBufferRelease", "10.4")
-	registerFunc(&_cVPixelBufferRetain, &_cVPixelBufferRetainErr, frameworkHandle, "CVPixelBufferRetain", "10.4")
-	registerFunc(&_cVPixelBufferUnlockBaseAddress, &_cVPixelBufferUnlockBaseAddressErr, frameworkHandle, "CVPixelBufferUnlockBaseAddress", "10.4")
-	registerFunc(&_cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes, &_cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypesErr, frameworkHandle, "CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes", "10.4")
-	registerFunc(&_cVPixelFormatDescriptionCreateWithPixelFormatType, &_cVPixelFormatDescriptionCreateWithPixelFormatTypeErr, frameworkHandle, "CVPixelFormatDescriptionCreateWithPixelFormatType", "10.4")
-	registerFunc(&_cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType, &_cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatTypeErr, frameworkHandle, "CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType", "10.4")
-	registerFunc(&_cVPixelFormatTypeCopyFourCharCodeString, &_cVPixelFormatTypeCopyFourCharCodeStringErr, frameworkHandle, "CVPixelFormatTypeCopyFourCharCodeString", "26.0")
-	registerFunc(&_cVTransferFunctionGetIntegerCodePointForString, &_cVTransferFunctionGetIntegerCodePointForStringErr, frameworkHandle, "CVTransferFunctionGetIntegerCodePointForString", "10.13")
-	registerFunc(&_cVTransferFunctionGetStringForIntegerCodePoint, &_cVTransferFunctionGetStringForIntegerCodePointErr, frameworkHandle, "CVTransferFunctionGetStringForIntegerCodePoint", "10.13")
-	registerFunc(&_cVYCbCrMatrixGetIntegerCodePointForString, &_cVYCbCrMatrixGetIntegerCodePointForStringErr, frameworkHandle, "CVYCbCrMatrixGetIntegerCodePointForString", "10.13")
-	registerFunc(&_cVYCbCrMatrixGetStringForIntegerCodePoint, &_cVYCbCrMatrixGetStringForIntegerCodePointErr, frameworkHandle, "CVYCbCrMatrixGetStringForIntegerCodePoint", "10.13")
+	registerSymbol(&_cVPixelBufferReleaseSymbol, &_cVPixelBufferReleaseErr, frameworkHandle, "CVPixelBufferRelease", "10.4")
+	registerSymbol(&_cVPixelBufferRetainSymbol, &_cVPixelBufferRetainErr, frameworkHandle, "CVPixelBufferRetain", "10.4")
+	registerSymbol(&_cVPixelBufferUnlockBaseAddressSymbol, &_cVPixelBufferUnlockBaseAddressErr, frameworkHandle, "CVPixelBufferUnlockBaseAddress", "10.4")
+	registerSymbol(&_cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypesSymbol, &_cVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypesErr, frameworkHandle, "CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes", "10.4")
+	registerSymbol(&_cVPixelFormatDescriptionCreateWithPixelFormatTypeSymbol, &_cVPixelFormatDescriptionCreateWithPixelFormatTypeErr, frameworkHandle, "CVPixelFormatDescriptionCreateWithPixelFormatType", "10.4")
+	registerSymbol(&_cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatTypeSymbol, &_cVPixelFormatDescriptionRegisterDescriptionWithPixelFormatTypeErr, frameworkHandle, "CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType", "10.4")
+	registerSymbol(&_cVPixelFormatTypeCopyFourCharCodeStringSymbol, &_cVPixelFormatTypeCopyFourCharCodeStringErr, frameworkHandle, "CVPixelFormatTypeCopyFourCharCodeString", "26.0")
+	registerSymbol(&_cVTransferFunctionGetIntegerCodePointForStringSymbol, &_cVTransferFunctionGetIntegerCodePointForStringErr, frameworkHandle, "CVTransferFunctionGetIntegerCodePointForString", "10.13")
+	registerSymbol(&_cVTransferFunctionGetStringForIntegerCodePointSymbol, &_cVTransferFunctionGetStringForIntegerCodePointErr, frameworkHandle, "CVTransferFunctionGetStringForIntegerCodePoint", "10.13")
+	registerSymbol(&_cVYCbCrMatrixGetIntegerCodePointForStringSymbol, &_cVYCbCrMatrixGetIntegerCodePointForStringErr, frameworkHandle, "CVYCbCrMatrixGetIntegerCodePointForString", "10.13")
+	registerSymbol(&_cVYCbCrMatrixGetStringForIntegerCodePointSymbol, &_cVYCbCrMatrixGetStringForIntegerCodePointErr, frameworkHandle, "CVYCbCrMatrixGetStringForIntegerCodePoint", "10.13")
 }

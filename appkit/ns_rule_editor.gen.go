@@ -346,12 +346,8 @@ func NewNSRuleEditor() NSRuleEditor {
 	return rv
 }
 
-// Deprecated: Use [NewNSRuleEditor] instead.
-//
-//go:fix inline
-func NewRuleEditor() NSRuleEditor {
-	return NewNSRuleEditor()
-}
+// Deprecated: use NewNSRuleEditor instead.
+var NewRuleEditor = NewNSRuleEditor
 
 // Initializes a control with data in an unarchiver.
 //
@@ -362,12 +358,8 @@ func NewNSRuleEditorWithCoder(coder foundation.INSCoder) NSRuleEditor {
 	return NSRuleEditorFromID(rv)
 }
 
-// Deprecated: Use [NewNSRuleEditorWithCoder] instead.
-//
-//go:fix inline
-func NewRuleEditorWithCoder(coder foundation.INSCoder) NSRuleEditor {
-	return NewNSRuleEditorWithCoder(coder)
-}
+// Deprecated: use NewNSRuleEditorWithCoder instead.
+var NewRuleEditorWithCoder = NewNSRuleEditorWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -395,12 +387,8 @@ func NewNSRuleEditorWithFrame(frameRect corefoundation.CGRect) NSRuleEditor {
 	return NSRuleEditorFromID(rv)
 }
 
-// Deprecated: Use [NewNSRuleEditorWithFrame] instead.
-//
-//go:fix inline
-func NewRuleEditorWithFrame(frameRect corefoundation.CGRect) NSRuleEditor {
-	return NewNSRuleEditorWithFrame(frameRect)
-}
+// Deprecated: use NewNSRuleEditorWithFrame instead.
+var NewRuleEditorWithFrame = NewNSRuleEditorWithFrame
 
 // Instructs the receiver to refetch criteria from its delegate.
 //
@@ -545,8 +533,8 @@ func (r NSRuleEditor) RowTypeForRow(rowIndex int) NSRuleEditorRowType {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/subrowIndexes(forRow:)
 func (r NSRuleEditor) SubrowIndexesForRow(rowIndex int) foundation.NSIndexSet {
-	rv := objc.Send[objc.ID](r.ID, objc.Sel("subrowIndexesForRow:"), rowIndex)
-	return foundation.NSIndexSetFromID(rv)
+	rv := objc.Send[foundation.NSIndexSet](r.ID, objc.Sel("subrowIndexesForRow:"), rowIndex)
+	return foundation.NSIndexSet(rv)
 }
 
 // Sets in the receiver the indexes of rows that are selected.
@@ -647,8 +635,8 @@ func (r NSRuleEditor) ReloadPredicate() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/predicate(forRow:)
 func (r NSRuleEditor) PredicateForRow(row int) foundation.NSPredicate {
-	rv := objc.Send[objc.ID](r.ID, objc.Sel("predicateForRow:"), row)
-	return foundation.NSPredicateFromID(rv)
+	rv := objc.Send[foundation.NSPredicate](r.ID, objc.Sel("predicateForRow:"), row)
+	return foundation.NSPredicate(rv)
 }
 
 // The rule editor’s delegate.
@@ -767,8 +755,8 @@ func (r NSRuleEditor) NumberOfRows() int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/selectedRowIndexes
 func (r NSRuleEditor) SelectedRowIndexes() foundation.NSIndexSet {
-	rv := objc.Send[objc.ID](r.ID, objc.Sel("selectedRowIndexes"))
-	return foundation.NSIndexSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSIndexSet](r.ID, objc.Sel("selectedRowIndexes"))
+	return foundation.NSIndexSet(rv)
 }
 
 // The rule editor’s predicate.
@@ -782,8 +770,8 @@ func (r NSRuleEditor) SelectedRowIndexes() foundation.NSIndexSet {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/predicate
 func (r NSRuleEditor) Predicate() foundation.NSPredicate {
-	rv := objc.Send[objc.ID](r.ID, objc.Sel("predicate"))
-	return foundation.NSPredicateFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSPredicate](r.ID, objc.Sel("predicate"))
+	return foundation.NSPredicate(rv)
 }
 
 // The class used to create a new row in the “rows” binding.

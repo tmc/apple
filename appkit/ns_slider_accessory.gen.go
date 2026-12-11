@@ -111,7 +111,7 @@ type INSSliderAccessory interface {
 	// Returns the column header accessibility elements for the table or outline.
 	AccessibilityColumnHeaderUIElements() foundation.INSArray
 	// Returns the column index range of the cell.
-	AccessibilityColumnIndexRange() foundation.Range
+	AccessibilityColumnIndexRange() foundation.NSRange
 	// Returns the column titles for the accessibility element.
 	AccessibilityColumnTitles() foundation.INSArray
 	// Returns the column accessibility elements for the table or outline.
@@ -243,11 +243,11 @@ type INSSliderAccessory interface {
 	// Returns the rich text format (RTF) data that describes the specified range of characters.
 	AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData
 	// Returns the range of characters for the glyph that includes the specified character.
-	AccessibilityRangeForIndex(index int) foundation.Range
+	AccessibilityRangeForIndex(index int) foundation.NSRange
 	// Returns the range of characters in the specified line.
-	AccessibilityRangeForLine(line int) foundation.Range
+	AccessibilityRangeForLine(line int) foundation.NSRange
 	// Returns the range of characters for the glyph at the specified point.
-	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range
+	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange
 	// Returns the type of interface element that the accessibility element represents.
 	AccessibilityRole() NSAccessibilityRole
 	// Returns a localized, human-intelligible description of the accessibility element’s role, such as radio button.
@@ -257,7 +257,7 @@ type INSSliderAccessory interface {
 	// Returns the row header accessibility elements for the table or outline.
 	AccessibilityRowHeaderUIElements() foundation.INSArray
 	// Returns the row index range of the cell.
-	AccessibilityRowIndexRange() foundation.Range
+	AccessibilityRowIndexRange() foundation.NSRange
 	// Returns the row accessibility elements for the table or outline.
 	AccessibilityRows() foundation.INSArray
 	// Returns the type of markers for the ruler.
@@ -281,13 +281,13 @@ type INSSliderAccessory interface {
 	// Returns the currently selected text.
 	AccessibilitySelectedText() string
 	// Returns the range of the currently selected text.
-	AccessibilitySelectedTextRange() foundation.Range
+	AccessibilitySelectedTextRange() foundation.NSRange
 	// Returns an array of ranges for the currently selected text.
 	AccessibilitySelectedTextRanges() []foundation.NSValue
 	// Returns the list of elements that the accessibility element is a title for.
 	AccessibilityServesAsTitleForUIElements() foundation.INSArray
 	// Returns the range of characters that the accessibility element displays.
-	AccessibilitySharedCharacterRange() foundation.Range
+	AccessibilitySharedCharacterRange() foundation.NSRange
 	// Returns the array of elements that shares the keyboard focus with the accessibility element.
 	AccessibilitySharedFocusElements() foundation.INSArray
 	// Returns the other elements that share text with the accessibility element.
@@ -301,7 +301,7 @@ type INSSliderAccessory interface {
 	// Returns the substring for the specified range.
 	AccessibilityStringForRange(range_ foundation.NSRange) string
 	// Returns a range of characters that all have the same style as the specified character.
-	AccessibilityStyleRangeForIndex(index int) foundation.Range
+	AccessibilityStyleRangeForIndex(index int) foundation.NSRange
 	// Returns the specialized interface element type that the accessibility element represents.
 	AccessibilitySubrole() NSAccessibilitySubrole
 	// Returns the tab accessibility elements for the tab view.
@@ -334,7 +334,7 @@ type INSSliderAccessory interface {
 	// Returns the visible cells for the table.
 	AccessibilityVisibleCells() foundation.INSArray
 	// Returns the range of visible characters in the document.
-	AccessibilityVisibleCharacterRange() foundation.Range
+	AccessibilityVisibleCharacterRange() foundation.NSRange
 	// Returns the accessibility element’s visible child accessibility elements.
 	AccessibilityVisibleChildren() foundation.INSArray
 	// Returns the visible columns for the table or outline.
@@ -652,12 +652,8 @@ func NewNSSliderAccessory() NSSliderAccessory {
 	return rv
 }
 
-// Deprecated: Use [NewNSSliderAccessory] instead.
-//
-//go:fix inline
-func NewSliderAccessory() NSSliderAccessory {
-	return NewNSSliderAccessory()
-}
+// Deprecated: use NewNSSliderAccessory instead.
+var NewSliderAccessory = NewNSSliderAccessory
 
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessory/init(coder:)
 func NewNSSliderAccessoryWithCoder(coder foundation.INSCoder) NSSliderAccessory {
@@ -666,12 +662,8 @@ func NewNSSliderAccessoryWithCoder(coder foundation.INSCoder) NSSliderAccessory 
 	return NSSliderAccessoryFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderAccessoryWithCoder] instead.
-//
-//go:fix inline
-func NewSliderAccessoryWithCoder(coder foundation.INSCoder) NSSliderAccessory {
-	return NewNSSliderAccessoryWithCoder(coder)
-}
+// Deprecated: use NewNSSliderAccessoryWithCoder instead.
+var NewSliderAccessoryWithCoder = NewNSSliderAccessoryWithCoder
 
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessory/init(image:)
 func NewNSSliderAccessoryWithImage(image INSImage) NSSliderAccessory {
@@ -679,12 +671,8 @@ func NewNSSliderAccessoryWithImage(image INSImage) NSSliderAccessory {
 	return NSSliderAccessoryFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderAccessoryWithImage] instead.
-//
-//go:fix inline
-func NewSliderAccessoryWithImage(image INSImage) NSSliderAccessory {
-	return NewNSSliderAccessoryWithImage(image)
-}
+// Deprecated: use NewNSSliderAccessoryWithImage instead.
+var NewSliderAccessoryWithImage = NewNSSliderAccessoryWithImage
 
 // Returns the activation point for the user interface element.
 //
@@ -722,8 +710,8 @@ func (s NSSliderAccessory) AccessibilityApplicationFocusedUIElement() objectivec
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityAttributedString(for:)
 func (s NSSliderAccessory) AccessibilityAttributedStringForRange(range_ foundation.NSRange) foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](s.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
+	return foundation.NSAttributedString(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityAttributedUserInputLabels()
@@ -819,9 +807,9 @@ func (s NSSliderAccessory) AccessibilityColumnHeaderUIElements() foundation.INSA
 // Returns the column index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityColumnIndexRange()
-func (s NSSliderAccessory) AccessibilityColumnIndexRange() foundation.Range {
+func (s NSSliderAccessory) AccessibilityColumnIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("accessibilityColumnIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the column titles for the accessibility element.
@@ -1538,8 +1526,8 @@ func (s NSSliderAccessory) AccessibilityProxy() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRTF(for:)
 func (s NSSliderAccessory) AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("accessibilityRTFForRange:"), range_)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](s.ID, objc.Sel("accessibilityRTFForRange:"), range_)
+	return foundation.NSData(rv)
 }
 
 // Returns the range of characters for the glyph that includes the specified
@@ -1557,9 +1545,9 @@ func (s NSSliderAccessory) AccessibilityRTFForRange(range_ foundation.NSRange) f
 // additional characters if that character is part of a multicharacter glyph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-func (s NSSliderAccessory) AccessibilityRangeForIndex(index int) foundation.Range {
+func (s NSSliderAccessory) AccessibilityRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("accessibilityRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range of characters in the specified line.
@@ -1572,9 +1560,9 @@ func (s NSSliderAccessory) AccessibilityRangeForIndex(index int) foundation.Rang
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-func (s NSSliderAccessory) AccessibilityRangeForLine(line int) foundation.Range {
+func (s NSSliderAccessory) AccessibilityRangeForLine(line int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("accessibilityRangeForLine:"), line)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range of characters for the glyph at the specified point.
@@ -1586,9 +1574,9 @@ func (s NSSliderAccessory) AccessibilityRangeForLine(line int) foundation.Range 
 // The range of characters that make up the glyph at the given point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-func (s NSSliderAccessory) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range {
+func (s NSSliderAccessory) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("accessibilityRangeForPosition:"), point)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the type of interface element that the accessibility element
@@ -1628,9 +1616,9 @@ func (s NSSliderAccessory) AccessibilityRowHeaderUIElements() foundation.INSArra
 // Returns the row index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRowIndexRange()
-func (s NSSliderAccessory) AccessibilityRowIndexRange() foundation.Range {
+func (s NSSliderAccessory) AccessibilityRowIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("accessibilityRowIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the row accessibility elements for the table or outline.
@@ -1738,9 +1726,9 @@ func (s NSSliderAccessory) AccessibilitySelectedText() string {
 // Returns the range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySelectedTextRange()
-func (s NSSliderAccessory) AccessibilitySelectedTextRange() foundation.Range {
+func (s NSSliderAccessory) AccessibilitySelectedTextRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("accessibilitySelectedTextRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns an array of ranges for the currently selected text.
@@ -1764,9 +1752,9 @@ func (s NSSliderAccessory) AccessibilityServesAsTitleForUIElements() foundation.
 // Returns the range of characters that the accessibility element displays.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySharedCharacterRange()
-func (s NSSliderAccessory) AccessibilitySharedCharacterRange() foundation.Range {
+func (s NSSliderAccessory) AccessibilitySharedCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("accessibilitySharedCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the array of elements that shares the keyboard focus with the
@@ -1843,9 +1831,9 @@ func (s NSSliderAccessory) AccessibilityStringForRange(range_ foundation.NSRange
 // returns only the specified character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-func (s NSSliderAccessory) AccessibilityStyleRangeForIndex(index int) foundation.Range {
+func (s NSSliderAccessory) AccessibilityStyleRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("accessibilityStyleRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the specialized interface element type that the accessibility
@@ -1904,8 +1892,8 @@ func (s NSSliderAccessory) AccessibilityTopLevelUIElement() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityURL()
 func (s NSSliderAccessory) AccessibilityURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("accessibilityURL"))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](s.ID, objc.Sel("accessibilityURL"))
+	return foundation.NSURL(rv)
 }
 
 // Returns the human-readable description of the ruler’s units.
@@ -1982,9 +1970,9 @@ func (s NSSliderAccessory) AccessibilityVisibleCells() foundation.INSArray {
 // Returns the range of visible characters in the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityVisibleCharacterRange()
-func (s NSSliderAccessory) AccessibilityVisibleCharacterRange() foundation.Range {
+func (s NSSliderAccessory) AccessibilityVisibleCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the accessibility element’s visible child accessibility elements.

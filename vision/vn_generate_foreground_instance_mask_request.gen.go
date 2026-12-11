@@ -86,12 +86,8 @@ func NewVNGenerateForegroundInstanceMaskRequest() VNGenerateForegroundInstanceMa
 	return rv
 }
 
-// Deprecated: Use [NewVNGenerateForegroundInstanceMaskRequest] instead.
-//
-//go:fix inline
-func NewGenerateForegroundInstanceMaskRequest() VNGenerateForegroundInstanceMaskRequest {
-	return NewVNGenerateForegroundInstanceMaskRequest()
-}
+// Deprecated: use NewVNGenerateForegroundInstanceMaskRequest instead.
+var NewGenerateForegroundInstanceMaskRequest = NewVNGenerateForegroundInstanceMaskRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -105,15 +101,12 @@ func NewGenerateForegroundInstanceMaskRequest() VNGenerateForegroundInstanceMask
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateForegroundInstanceMaskRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNGenerateForegroundInstanceMaskRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNGenerateForegroundInstanceMaskRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateForegroundInstanceMaskRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateForegroundInstanceMaskRequest {
-	return NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler instead.
+var NewGenerateForegroundInstanceMaskRequestWithCompletionHandler = NewVNGenerateForegroundInstanceMaskRequestWithCompletionHandler

@@ -272,12 +272,8 @@ func NewNSClipView() NSClipView {
 	return rv
 }
 
-// Deprecated: Use [NewNSClipView] instead.
-//
-//go:fix inline
-func NewClipView() NSClipView {
-	return NewNSClipView()
-}
+// Deprecated: use NewNSClipView instead.
+var NewClipView = NewNSClipView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -294,12 +290,8 @@ func NewNSClipViewWithCoder(coder foundation.INSCoder) NSClipView {
 	return NSClipViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSClipViewWithCoder] instead.
-//
-//go:fix inline
-func NewClipViewWithCoder(coder foundation.INSCoder) NSClipView {
-	return NewNSClipViewWithCoder(coder)
-}
+// Deprecated: use NewNSClipViewWithCoder instead.
+var NewClipViewWithCoder = NewNSClipViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -323,12 +315,8 @@ func NewNSClipViewWithFrame(frameRect corefoundation.CGRect) NSClipView {
 	return NSClipViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSClipViewWithFrame] instead.
-//
-//go:fix inline
-func NewClipViewWithFrame(frameRect corefoundation.CGRect) NSClipView {
-	return NewNSClipViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSClipViewWithFrame instead.
+var NewClipViewWithFrame = NewNSClipViewWithFrame
 
 // Changes the origin of the clip view’s bounds rectangle to `newOrigin`.
 //
@@ -350,15 +338,13 @@ func (c NSClipView) ScrollToPoint(newOrigin corefoundation.CGPoint) {
 // # Discussion
 //
 // Note that you can move an implementation of the deprecated
-// [constrainScroll(_:)] to this method by adjusting the origin of
+// [NSClipView.ConstrainScrollPoint] to this method by adjusting the origin of
 // `proposedBounds` (instead of using the `newOrigin` parameter in `-`). To
 // preserve compatibility, if a subclass overrides `-`, the default behavior
 // of [NSClipView.ConstrainBoundsRect] will be to use that `-` to adjust the
 // origin of `proposedBounds`, and to not change the size.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSClipView/constrainBoundsRect(_:)
-//
-// [constrainScroll(_:)]: https://developer.apple.com/documentation/AppKit/NSClipView/constrainScroll(_:)
 func (c NSClipView) ConstrainBoundsRect(proposedBounds corefoundation.CGRect) corefoundation.CGRect {
 	rv := objc.Send[corefoundation.CGRect](c.ID, objc.Sel("constrainBoundsRect:"), proposedBounds)
 	return corefoundation.CGRect(rv)

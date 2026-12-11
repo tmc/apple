@@ -233,12 +233,8 @@ func NewNSSlider() NSSlider {
 	return rv
 }
 
-// Deprecated: Use [NewNSSlider] instead.
-//
-//go:fix inline
-func NewSlider() NSSlider {
-	return NewNSSlider()
-}
+// Deprecated: use NewNSSlider instead.
+var NewSlider = NewNSSlider
 
 // Initializes a control with data in an unarchiver.
 //
@@ -249,12 +245,8 @@ func NewNSSliderWithCoder(coder foundation.INSCoder) NSSlider {
 	return NSSliderFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderWithCoder] instead.
-//
-//go:fix inline
-func NewSliderWithCoder(coder foundation.INSCoder) NSSlider {
-	return NewNSSliderWithCoder(coder)
-}
+// Deprecated: use NewNSSliderWithCoder instead.
+var NewSliderWithCoder = NewNSSliderWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -282,12 +274,8 @@ func NewNSSliderWithFrame(frameRect corefoundation.CGRect) NSSlider {
 	return NSSliderFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderWithFrame] instead.
-//
-//go:fix inline
-func NewSliderWithFrame(frameRect corefoundation.CGRect) NSSlider {
-	return NewNSSliderWithFrame(frameRect)
-}
+// Deprecated: use NewNSSliderWithFrame instead.
+var NewSliderWithFrame = NewNSSliderWithFrame
 
 // Creates a continuous horizontal slider whose values range from `0.0` to
 // `1.0`.
@@ -306,12 +294,8 @@ func NewNSSliderWithTargetAction(target objectivec.IObject, action objc.SEL) NSS
 	return NSSliderFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderWithTargetAction] instead.
-//
-//go:fix inline
-func NewSliderWithTargetAction(target objectivec.IObject, action objc.SEL) NSSlider {
-	return NewNSSliderWithTargetAction(target, action)
-}
+// Deprecated: use NewNSSliderWithTargetAction instead.
+var NewSliderWithTargetAction = NewNSSliderWithTargetAction
 
 // Creates a continuous horizontal slider that represents values over the
 // specified range.
@@ -336,12 +320,8 @@ func NewNSSliderWithValueMinValueMaxValueTargetAction(value float64, minValue fl
 	return NSSliderFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderWithValueMinValueMaxValueTargetAction] instead.
-//
-//go:fix inline
-func NewSliderWithValueMinValueMaxValueTargetAction(value float64, minValue float64, maxValue float64, target objectivec.IObject, action objc.SEL) NSSlider {
-	return NewNSSliderWithValueMinValueMaxValueTargetAction(value, minValue, maxValue, target, action)
-}
+// Deprecated: use NewNSSliderWithValueMinValueMaxValueTargetAction instead.
+var NewSliderWithValueMinValueMaxValueTargetAction = NewNSSliderWithValueMinValueMaxValueTargetAction
 
 // Returns the value of the tick mark closest to the specified value.
 //

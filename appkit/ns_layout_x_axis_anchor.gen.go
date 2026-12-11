@@ -129,12 +129,8 @@ func NewNSLayoutXAxisAnchor() NSLayoutXAxisAnchor {
 	return rv
 }
 
-// Deprecated: Use [NewNSLayoutXAxisAnchor] instead.
-//
-//go:fix inline
-func NewLayoutXAxisAnchor() NSLayoutXAxisAnchor {
-	return NewNSLayoutXAxisAnchor()
-}
+// Deprecated: use NewNSLayoutXAxisAnchor instead.
+var NewLayoutXAxisAnchor = NewNSLayoutXAxisAnchor
 
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutAnchor/init(coder:)
 func NewNSLayoutXAxisAnchorWithCoder(coder foundation.INSCoder) NSLayoutXAxisAnchor {
@@ -143,12 +139,8 @@ func NewNSLayoutXAxisAnchorWithCoder(coder foundation.INSCoder) NSLayoutXAxisAnc
 	return NSLayoutXAxisAnchorFromID(rv)
 }
 
-// Deprecated: Use [NewNSLayoutXAxisAnchorWithCoder] instead.
-//
-//go:fix inline
-func NewLayoutXAxisAnchorWithCoder(coder foundation.INSCoder) NSLayoutXAxisAnchor {
-	return NewNSLayoutXAxisAnchorWithCoder(coder)
-}
+// Deprecated: use NewNSLayoutXAxisAnchorWithCoder instead.
+var NewLayoutXAxisAnchorWithCoder = NewNSLayoutXAxisAnchorWithCoder
 
 // Returns a constraint that defines by how much the current anchor trails the
 // specified anchor.

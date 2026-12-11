@@ -17,14 +17,6 @@
 //
 //   - [OSBlock]: A block that takes no arguments and returns no value.
 //   - [OSFunction]: A pointer to a function.
-//   - [OSRelease]
-//   - [OSRetain]
-//
-// # Functions
-//
-//   - [OSSecurityConfigGet]
-//   - [OSSecurityConfigGetForProc]
-//   - [OSSecurityConfigGetForTask]
 //
 // # Enumerations
 //

@@ -154,12 +154,8 @@ func NewVNDetectRectanglesRequest() VNDetectRectanglesRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNDetectRectanglesRequest] instead.
-//
-//go:fix inline
-func NewDetectRectanglesRequest() VNDetectRectanglesRequest {
-	return NewVNDetectRectanglesRequest()
-}
+// Deprecated: use NewVNDetectRectanglesRequest instead.
+var NewDetectRectanglesRequest = NewVNDetectRectanglesRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -173,18 +169,15 @@ func NewDetectRectanglesRequest() VNDetectRectanglesRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNDetectRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectRectanglesRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNDetectRectanglesRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectRectanglesRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectRectanglesRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewDetectRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectRectanglesRequest {
-	return NewVNDetectRectanglesRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNDetectRectanglesRequestWithCompletionHandler instead.
+var NewDetectRectanglesRequestWithCompletionHandler = NewVNDetectRectanglesRequestWithCompletionHandler
 
 // A `float` specifying the minimum aspect ratio of the rectangle to detect,
 // defined as the shorter dimension over the longer dimension.

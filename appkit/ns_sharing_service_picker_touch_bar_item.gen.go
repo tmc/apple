@@ -142,12 +142,8 @@ func NewNSSharingServicePickerTouchBarItem() NSSharingServicePickerTouchBarItem 
 	return rv
 }
 
-// Deprecated: Use [NewNSSharingServicePickerTouchBarItem] instead.
-//
-//go:fix inline
-func NewSharingServicePickerTouchBarItem() NSSharingServicePickerTouchBarItem {
-	return NewNSSharingServicePickerTouchBarItem()
-}
+// Deprecated: use NewNSSharingServicePickerTouchBarItem instead.
+var NewSharingServicePickerTouchBarItem = NewNSSharingServicePickerTouchBarItem
 
 // Initializes and returns a new item from a storyboard or nib file.
 //
@@ -158,12 +154,8 @@ func NewNSSharingServicePickerTouchBarItemWithCoder(coder foundation.INSCoder) N
 	return NSSharingServicePickerTouchBarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSSharingServicePickerTouchBarItemWithCoder] instead.
-//
-//go:fix inline
-func NewSharingServicePickerTouchBarItemWithCoder(coder foundation.INSCoder) NSSharingServicePickerTouchBarItem {
-	return NewNSSharingServicePickerTouchBarItemWithCoder(coder)
-}
+// Deprecated: use NewNSSharingServicePickerTouchBarItemWithCoder instead.
+var NewSharingServicePickerTouchBarItemWithCoder = NewNSSharingServicePickerTouchBarItemWithCoder
 
 // Creates a new item with the specified identifier.
 //
@@ -179,12 +171,8 @@ func NewNSSharingServicePickerTouchBarItemWithIdentifier(identifier NSTouchBarIt
 	return NSSharingServicePickerTouchBarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSSharingServicePickerTouchBarItemWithIdentifier] instead.
-//
-//go:fix inline
-func NewSharingServicePickerTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSSharingServicePickerTouchBarItem {
-	return NewNSSharingServicePickerTouchBarItemWithIdentifier(identifier)
-}
+// Deprecated: use NewNSSharingServicePickerTouchBarItemWithIdentifier instead.
+var NewSharingServicePickerTouchBarItemWithIdentifier = NewNSSharingServicePickerTouchBarItemWithIdentifier
 
 // The object that acts as the delegate of the sharing service picker bar
 // item.

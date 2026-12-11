@@ -98,12 +98,8 @@ func NewVNHumanBodyRecognizedPoint3D() VNHumanBodyRecognizedPoint3D {
 	return rv
 }
 
-// Deprecated: Use [NewVNHumanBodyRecognizedPoint3D] instead.
-//
-//go:fix inline
-func NewHumanBodyRecognizedPoint3D() VNHumanBodyRecognizedPoint3D {
-	return NewVNHumanBodyRecognizedPoint3D()
-}
+// Deprecated: use NewVNHumanBodyRecognizedPoint3D instead.
+var NewHumanBodyRecognizedPoint3D = NewVNHumanBodyRecognizedPoint3D
 
 // See: https://developer.apple.com/documentation/Vision/VNPoint3D/init(coder:)
 func NewVNHumanBodyRecognizedPoint3DWithCoder(coder foundation.INSCoder) VNHumanBodyRecognizedPoint3D {
@@ -112,30 +108,8 @@ func NewVNHumanBodyRecognizedPoint3DWithCoder(coder foundation.INSCoder) VNHuman
 	return VNHumanBodyRecognizedPoint3DFromID(rv)
 }
 
-// Deprecated: Use [NewVNHumanBodyRecognizedPoint3DWithCoder] instead.
-//
-//go:fix inline
-func NewHumanBodyRecognizedPoint3DWithCoder(coder foundation.INSCoder) VNHumanBodyRecognizedPoint3D {
-	return NewVNHumanBodyRecognizedPoint3DWithCoder(coder)
-}
-
-// Creates a point object with the position you specify.
-//
-// position: The three-dimensional position.
-//
-// See: https://developer.apple.com/documentation/Vision/VNPoint3D/init(position:)
-func NewVNHumanBodyRecognizedPoint3DWithPosition(position [4][4]float32) VNHumanBodyRecognizedPoint3D {
-	instance := getVNHumanBodyRecognizedPoint3DClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPosition:"), position)
-	return VNHumanBodyRecognizedPoint3DFromID(rv)
-}
-
-// Deprecated: Use [NewVNHumanBodyRecognizedPoint3DWithPosition] instead.
-//
-//go:fix inline
-func NewHumanBodyRecognizedPoint3DWithPosition(position [4][4]float32) VNHumanBodyRecognizedPoint3D {
-	return NewVNHumanBodyRecognizedPoint3DWithPosition(position)
-}
+// Deprecated: use NewVNHumanBodyRecognizedPoint3DWithCoder instead.
+var NewHumanBodyRecognizedPoint3DWithCoder = NewVNHumanBodyRecognizedPoint3DWithCoder
 
 // The parent joint in the observation.
 //

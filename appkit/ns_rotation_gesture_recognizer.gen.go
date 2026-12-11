@@ -120,12 +120,8 @@ func NewNSRotationGestureRecognizer() NSRotationGestureRecognizer {
 	return rv
 }
 
-// Deprecated: Use [NewNSRotationGestureRecognizer] instead.
-//
-//go:fix inline
-func NewRotationGestureRecognizer() NSRotationGestureRecognizer {
-	return NewNSRotationGestureRecognizer()
-}
+// Deprecated: use NewNSRotationGestureRecognizer instead.
+var NewRotationGestureRecognizer = NewNSRotationGestureRecognizer
 
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
 func NewNSRotationGestureRecognizerWithCoder(coder foundation.INSCoder) NSRotationGestureRecognizer {
@@ -134,12 +130,8 @@ func NewNSRotationGestureRecognizerWithCoder(coder foundation.INSCoder) NSRotati
 	return NSRotationGestureRecognizerFromID(rv)
 }
 
-// Deprecated: Use [NewNSRotationGestureRecognizerWithCoder] instead.
-//
-//go:fix inline
-func NewRotationGestureRecognizerWithCoder(coder foundation.INSCoder) NSRotationGestureRecognizer {
-	return NewNSRotationGestureRecognizerWithCoder(coder)
-}
+// Deprecated: use NewNSRotationGestureRecognizerWithCoder instead.
+var NewRotationGestureRecognizerWithCoder = NewNSRotationGestureRecognizerWithCoder
 
 // Initializes the gesture recognizer with the specified target and action
 // information.
@@ -173,12 +165,8 @@ func NewNSRotationGestureRecognizerWithTargetAction(target objectivec.IObject, a
 	return NSRotationGestureRecognizerFromID(rv)
 }
 
-// Deprecated: Use [NewNSRotationGestureRecognizerWithTargetAction] instead.
-//
-//go:fix inline
-func NewRotationGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSRotationGestureRecognizer {
-	return NewNSRotationGestureRecognizerWithTargetAction(target, action)
-}
+// Deprecated: use NewNSRotationGestureRecognizerWithTargetAction instead.
+var NewRotationGestureRecognizerWithTargetAction = NewNSRotationGestureRecognizerWithTargetAction
 
 // The rotation of the gesture in radians.
 //

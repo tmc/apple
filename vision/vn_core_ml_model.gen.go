@@ -121,12 +121,8 @@ func NewVNCoreMLModel() VNCoreMLModel {
 	return rv
 }
 
-// Deprecated: Use [NewVNCoreMLModel] instead.
-//
-//go:fix inline
-func NewCoreMLModel() VNCoreMLModel {
-	return NewVNCoreMLModel()
-}
+// Deprecated: use NewVNCoreMLModel instead.
+var NewCoreMLModel = NewVNCoreMLModel
 
 // Creates a model container to use with a Core ML request.
 //
@@ -152,12 +148,8 @@ func NewVNCoreMLModelForMLModelError(model *coreml.MLModel) (VNCoreMLModel, erro
 	return VNCoreMLModelFromID(rv), nil
 }
 
-// Deprecated: Use [NewVNCoreMLModelForMLModelError] instead.
-//
-//go:fix inline
-func NewCoreMLModelForMLModelError(model *coreml.MLModel) (VNCoreMLModel, error) {
-	return NewVNCoreMLModelForMLModelError(model)
-}
+// Deprecated: use NewVNCoreMLModelForMLModelError instead.
+var NewCoreMLModelForMLModelError = NewVNCoreMLModelForMLModelError
 
 // An optional object to support inputs outside Vision.
 //

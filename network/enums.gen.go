@@ -6,26 +6,26 @@ import (
 	"fmt"
 )
 
-type NWBrowseResultChange uint32
+type NWBrowseResultChangeConstants uint32
 
 const (
 	// NWBrowseResultChangeIdentical: The compared services are identical.
-	NWBrowseResultChangeIdentical NWBrowseResultChange = 0x1
+	NWBrowseResultChangeIdentical NWBrowseResultChangeConstants = 0x1
 	// NWBrowseResultChangeInterfaceAdded: The service was discovered over a new interface.
-	NWBrowseResultChangeInterfaceAdded NWBrowseResultChange = 0x8
+	NWBrowseResultChangeInterfaceAdded NWBrowseResultChangeConstants = 0x8
 	// NWBrowseResultChangeInterfaceRemoved: The service was no longer discovered over a certain interface.
-	NWBrowseResultChangeInterfaceRemoved NWBrowseResultChange = 0x10
+	NWBrowseResultChangeInterfaceRemoved NWBrowseResultChangeConstants = 0x10
 	// NWBrowseResultChangeInvalid: The comparison was invallid.
-	NWBrowseResultChangeInvalid NWBrowseResultChange = 0
+	NWBrowseResultChangeInvalid NWBrowseResultChangeConstants = 0
 	// NWBrowseResultChangeResultAdded: A new service was discovered.
-	NWBrowseResultChangeResultAdded NWBrowseResultChange = 0x2
+	NWBrowseResultChangeResultAdded NWBrowseResultChangeConstants = 0x2
 	// NWBrowseResultChangeResultRemoved: A previously discovered service was removed.
-	NWBrowseResultChangeResultRemoved NWBrowseResultChange = 0x4
+	NWBrowseResultChangeResultRemoved NWBrowseResultChangeConstants = 0x4
 	// NWBrowseResultChangeTXTRecordChanged: The service’s associated TXT record changed.
-	NWBrowseResultChangeTXTRecordChanged NWBrowseResultChange = 0x20
+	NWBrowseResultChangeTXTRecordChanged NWBrowseResultChangeConstants = 0x20
 )
 
-func (e NWBrowseResultChange) String() string {
+func (e NWBrowseResultChangeConstants) String() string {
 	switch e {
 	case NWBrowseResultChangeIdentical:
 		return "NWBrowseResultChangeIdentical"
@@ -42,7 +42,7 @@ func (e NWBrowseResultChange) String() string {
 	case NWBrowseResultChangeTXTRecordChanged:
 		return "NWBrowseResultChangeTXTRecordChanged"
 	default:
-		return fmt.Sprintf("NWBrowseResultChange(%d)", e)
+		return fmt.Sprintf("NWBrowseResultChangeConstants(%d)", e)
 	}
 }
 
@@ -466,7 +466,7 @@ func (e NWIPVersion) String() string {
 }
 
 // See: https://developer.apple.com/documentation/Network/nw_link_quality_t
-type NWLinkQuality uint32
+type NWLinkQuality uint8
 
 const (
 	NWLinkQualityGood     NWLinkQuality = 30

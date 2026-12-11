@@ -253,12 +253,8 @@ func NewNSSliderCell() NSSliderCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSSliderCell] instead.
-//
-//go:fix inline
-func NewSliderCell() NSSliderCell {
-	return NewNSSliderCell()
-}
+// Deprecated: use NewNSSliderCell instead.
+var NewSliderCell = NewNSSliderCell
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -282,12 +278,8 @@ func NewNSSliderCellImageCell(image INSImage) NSSliderCell {
 	return NSSliderCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderCellImageCell] instead.
-//
-//go:fix inline
-func NewSliderCellImageCell(image INSImage) NSSliderCell {
-	return NewNSSliderCellImageCell(image)
-}
+// Deprecated: use NewNSSliderCellImageCell instead.
+var NewSliderCellImageCell = NewNSSliderCellImageCell
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -314,12 +306,8 @@ func NewNSSliderCellTextCell(string_ string) NSSliderCell {
 	return NSSliderCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderCellTextCell] instead.
-//
-//go:fix inline
-func NewSliderCellTextCell(string_ string) NSSliderCell {
-	return NewNSSliderCellTextCell(string_)
-}
+// Deprecated: use NewNSSliderCellTextCell instead.
+var NewSliderCellTextCell = NewNSSliderCellTextCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSSliderCellWithCoder(coder foundation.INSCoder) NSSliderCell {
@@ -328,12 +316,8 @@ func NewNSSliderCellWithCoder(coder foundation.INSCoder) NSSliderCell {
 	return NSSliderCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderCellWithCoder] instead.
-//
-//go:fix inline
-func NewSliderCellWithCoder(coder foundation.INSCoder) NSSliderCell {
-	return NewNSSliderCellWithCoder(coder)
-}
+// Deprecated: use NewNSSliderCellWithCoder instead.
+var NewSliderCellWithCoder = NewNSSliderCellWithCoder
 
 // Returns the rectangle in which the bar is drawn.
 //
@@ -442,15 +426,13 @@ func (s NSSliderCell) DrawKnob() {
 //
 // # Discussion
 //
-// Before this message is sent, a [lockFocus()] message must be sent to the
-// cell’s control view.
+// Before this message is sent, a [NSView.LockFocus] message must be sent to
+// the cell’s control view.
 //
 // You should not call this method explicitly. It’s included so you can
 // override it in a subclass.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSliderCell/drawKnob(_:)
-//
-// [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/lockFocus()
 func (s NSSliderCell) DrawKnobWithKnobRect(knobRect corefoundation.CGRect) {
 	objc.Send[struct{}](s.ID, objc.Sel("drawKnob:"), knobRect)
 }

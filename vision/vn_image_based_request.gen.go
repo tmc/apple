@@ -108,12 +108,8 @@ func NewVNImageBasedRequest() VNImageBasedRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNImageBasedRequest] instead.
-//
-//go:fix inline
-func NewImageBasedRequest() VNImageBasedRequest {
-	return NewVNImageBasedRequest()
-}
+// Deprecated: use NewVNImageBasedRequest instead.
+var NewImageBasedRequest = NewVNImageBasedRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -127,18 +123,15 @@ func NewImageBasedRequest() VNImageBasedRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNImageBasedRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNImageBasedRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNImageBasedRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNImageBasedRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNImageBasedRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewImageBasedRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNImageBasedRequest {
-	return NewVNImageBasedRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNImageBasedRequestWithCompletionHandler instead.
+var NewImageBasedRequestWithCompletionHandler = NewVNImageBasedRequestWithCompletionHandler
 
 // The region of the image in which Vision will perform the request.
 //

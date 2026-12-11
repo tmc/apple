@@ -2446,9 +2446,6 @@ type ThreadEntryUPP = unsafe.Pointer
 // See: https://developer.apple.com/documentation/coreservices/threadid
 type ThreadID = uint
 
-// See: https://developer.apple.com/documentation/coreservices/threadoptions
-type ThreadOptions = uint32
-
 // See: https://developer.apple.com/documentation/coreservices/threadschedulertpp
 type ThreadSchedulerTPP = unsafe.Pointer
 

@@ -167,12 +167,8 @@ func NewNSTextViewportLayoutController() NSTextViewportLayoutController {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextViewportLayoutController] instead.
-//
-//go:fix inline
-func NewTextViewportLayoutController() NSTextViewportLayoutController {
-	return NewNSTextViewportLayoutController()
-}
+// Deprecated: use NewNSTextViewportLayoutController instead.
+var NewTextViewportLayoutController = NewNSTextViewportLayoutController
 
 // Creates a new instance with the text layout manager you provide.
 //
@@ -186,12 +182,8 @@ func NewNSTextViewportLayoutControllerWithTextLayoutManager(textLayoutManager IN
 	return NSTextViewportLayoutControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextViewportLayoutControllerWithTextLayoutManager] instead.
-//
-//go:fix inline
-func NewTextViewportLayoutControllerWithTextLayoutManager(textLayoutManager INSTextLayoutManager) NSTextViewportLayoutController {
-	return NewNSTextViewportLayoutControllerWithTextLayoutManager(textLayoutManager)
-}
+// Deprecated: use NewNSTextViewportLayoutControllerWithTextLayoutManager instead.
+var NewTextViewportLayoutControllerWithTextLayoutManager = NewNSTextViewportLayoutControllerWithTextLayoutManager
 
 // Creates a new instance with the text layout manager you provide.
 //

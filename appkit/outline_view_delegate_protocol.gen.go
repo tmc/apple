@@ -273,8 +273,8 @@ func (o NSOutlineViewDelegateObject) OutlineViewShouldSelectItem(outlineView INS
 //
 // [NSIndexSet]: https://developer.apple.com/documentation/Foundation/NSIndexSet
 func (o NSOutlineViewDelegateObject) OutlineViewSelectionIndexesForProposedSelection(outlineView INSOutlineView, proposedSelectionIndexes foundation.NSIndexSet) foundation.NSIndexSet {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("outlineView:selectionIndexesForProposedSelection:"), outlineView, proposedSelectionIndexes)
-	return foundation.NSIndexSetFromID(rv)
+	rv := objc.Send[foundation.NSIndexSet](o.ID, objc.Sel("outlineView:selectionIndexesForProposedSelection:"), outlineView, proposedSelectionIndexes)
+	return rv
 }
 
 // Returns a Boolean value that indicates whether the outline view should
@@ -722,16 +722,14 @@ func (o NSOutlineViewDelegateObject) OutlineViewHeightOfRowByItem(outlineView IN
 // # Discussion
 //
 // By default, [NSOutlineView] iterates every row in the table, accesses a
-// cell via [preparedCell(atColumn:row:)], and requests the [NSCell.CellSize]
-// to find the appropriate largest width to use.
+// cell via [NSTableView.PreparedCellAtColumnRow], and requests the
+// [NSCell.CellSize] to find the appropriate largest width to use.
 //
 // For accurate results and performance, it is recommended that this method is
 // implemented when using large tables. By default, large tables use a monte
 // carlo simulation instead of iterating every row.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineViewDelegate/outlineView(_:sizeToFitWidthOfColumn:)
-//
-// [preparedCell(atColumn:row:)]: https://developer.apple.com/documentation/AppKit/NSTableView/preparedCell(atColumn:row:)
 func (o NSOutlineViewDelegateObject) OutlineViewSizeToFitWidthOfColumn(outlineView INSOutlineView, column int) float64 {
 	rv := objc.Send[float64](o.ID, objc.Sel("outlineView:sizeToFitWidthOfColumn:"), outlineView, column)
 	return rv
@@ -1221,6 +1219,10 @@ type NSOutlineViewDelegateConfig struct {
 	// ItemDidCollapse — Invoked when the did collapse notification is posted—that is, whenever the user collapses an item in the outline view.
 	ItemDidCollapse func(notification foundation.NSNotification)
 
+	// Customizing Column and Row Sizes
+	// SizeToFitWidthOfColumn — Invoked to allow the delegate to provide custom sizing behavior when a column’s resize divider is double clicked.
+	SizeToFitWidthOfColumn func(outlineView NSOutlineView, column int) float64
+
 	// Other Methods
 	// ShouldSelectTableColumn — Returns a Boolean value that indicates whether the outline view should select a given table column.
 	ShouldSelectTableColumn func(outlineView NSOutlineView, tableColumn NSTableColumn) bool
@@ -1241,12 +1243,9 @@ type NSOutlineViewDelegateConfig struct {
 
 // NewNSOutlineViewDelegate creates an Objective-C object implementing the [NSOutlineViewDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSOutlineViewDelegateObject] satisfies the [NSOutlineViewDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -1255,479 +1254,475 @@ type NSOutlineViewDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsoutlineviewdelegate
 func NewNSOutlineViewDelegate(config NSOutlineViewDelegateConfig) NSOutlineViewDelegateObject {
-	instance, err := delegateClassNSOutlineViewDelegate.New(&config, []bool{
-		config.ShouldSelectTableColumn != nil,
-		config.SelectionIndexesForProposedSelection != nil,
-		config.SelectionShouldChangeInOutlineView != nil,
-		config.SelectionIsChanging != nil,
-		config.SelectionDidChange != nil,
-		config.ShouldReorderColumnToColumn != nil,
-		config.ColumnDidMove != nil,
-		config.ColumnDidResize != nil,
-		config.ItemWillExpand != nil,
-		config.ItemDidExpand != nil,
-		config.ItemWillCollapse != nil,
-		config.ItemDidCollapse != nil,
-		config.MouseDownInHeaderOfTableColumn != nil,
-		config.DidClickTableColumn != nil,
-		config.DidDragTableColumn != nil,
-		config.DidAddRowViewForRow != nil,
-		config.DidRemoveRowViewForRow != nil,
-		config.UserCanChangeVisibilityOfTableColumn != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSOutlineViewDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSOutlineViewDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ShouldSelectTableColumn != nil {
+		fn := config.ShouldSelectTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:shouldSelectTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, tableColumnID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:shouldSelectTableColumn:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				_delegateResult := fn(outlineView, tableColumn)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.SelectionIndexesForProposedSelection != nil {
+		fn := config.SelectionIndexesForProposedSelection
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:selectionIndexesForProposedSelection:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, proposedSelectionIndexesID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:selectionIndexesForProposedSelection:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				proposedSelectionIndexes := foundation.NSIndexSetFromID(proposedSelectionIndexesID)
+				_delegateResult := fn(outlineView, proposedSelectionIndexes).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SelectionShouldChangeInOutlineView != nil {
+		fn := config.SelectionShouldChangeInOutlineView
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("selectionShouldChangeInOutlineView:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "selectionShouldChangeInOutlineView:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				_delegateResult := fn(outlineView)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.SelectionIsChanging != nil {
+		fn := config.SelectionIsChanging
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineViewSelectionIsChanging:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewSelectionIsChanging:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.SelectionDidChange != nil {
+		fn := config.SelectionDidChange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineViewSelectionDidChange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewSelectionDidChange:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ShouldReorderColumnToColumn != nil {
+		fn := config.ShouldReorderColumnToColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:shouldReorderColumn:toColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, columnIndex int, newColumnIndex int) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:shouldReorderColumn:toColumn:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				_delegateResult := fn(outlineView, columnIndex, newColumnIndex)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ColumnDidMove != nil {
+		fn := config.ColumnDidMove
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineViewColumnDidMove:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewColumnDidMove:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ColumnDidResize != nil {
+		fn := config.ColumnDidResize
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineViewColumnDidResize:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewColumnDidResize:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ItemWillExpand != nil {
+		fn := config.ItemWillExpand
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineViewItemWillExpand:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewItemWillExpand:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ItemDidExpand != nil {
+		fn := config.ItemDidExpand
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineViewItemDidExpand:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewItemDidExpand:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ItemWillCollapse != nil {
+		fn := config.ItemWillCollapse
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineViewItemWillCollapse:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewItemWillCollapse:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ItemDidCollapse != nil {
+		fn := config.ItemDidCollapse
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineViewItemDidCollapse:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewItemDidCollapse:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.MouseDownInHeaderOfTableColumn != nil {
+		fn := config.MouseDownInHeaderOfTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:mouseDownInHeaderOfTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, tableColumnID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:mouseDownInHeaderOfTableColumn:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				fn(outlineView, tableColumn)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidClickTableColumn != nil {
+		fn := config.DidClickTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:didClickTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, tableColumnID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:didClickTableColumn:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				fn(outlineView, tableColumn)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidDragTableColumn != nil {
+		fn := config.DidDragTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:didDragTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, tableColumnID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:didDragTableColumn:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				tableColumn := NSTableColumnFromID(tableColumnID)
+				fn(outlineView, tableColumn)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.SizeToFitWidthOfColumn != nil {
+		fn := config.SizeToFitWidthOfColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:sizeToFitWidthOfColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, column int) float64 {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:sizeToFitWidthOfColumn:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				_delegateResult := fn(outlineView, column)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DidAddRowViewForRow != nil {
+		fn := config.DidAddRowViewForRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:didAddRowView:forRow:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, rowViewID objc.ID, row int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:didAddRowView:forRow:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				rowView := NSTableRowViewFromID(rowViewID)
+				fn(outlineView, rowView, row)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.DidRemoveRowViewForRow != nil {
+		fn := config.DidRemoveRowViewForRow
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:didRemoveRowView:forRow:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, rowViewID objc.ID, row int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:didRemoveRowView:forRow:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				rowView := NSTableRowViewFromID(rowViewID)
+				fn(outlineView, rowView, row)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.UserCanChangeVisibilityOfTableColumn != nil {
+		fn := config.UserCanChangeVisibilityOfTableColumn
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("outlineView:userCanChangeVisibilityOfTableColumn:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, columnID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:userCanChangeVisibilityOfTableColumn:")
+					}
+				}()
+				outlineView := NSOutlineViewFromID(outlineViewID)
+				column := NSTableColumnFromID(columnID)
+				_delegateResult := fn(outlineView, column)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSOutlineViewDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSOutlineViewDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSOutlineViewDelegateObjectFromID(instance)
 }
-
-// delegateClassNSOutlineViewDelegate holds the Objective-C classes behind
-// [NewNSOutlineViewDelegate]. Its methods are shared by every object and find the
-// object's [NSOutlineViewDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSOutlineViewDelegate = objc.NewDelegateClass("NSOutlineViewDelegate",
-	objc.DelegateMethod{
-		Selector: "outlineView:shouldSelectTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, tableColumnID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldSelectTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldSelectTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:shouldSelectTableColumn:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			_delegateResult = fn(outlineView, tableColumn)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineView:selectionIndexesForProposedSelection:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, proposedSelectionIndexesID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionIndexesForProposedSelection == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionIndexesForProposedSelection
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:selectionIndexesForProposedSelection:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			proposedSelectionIndexes := foundation.NSIndexSetFromID(proposedSelectionIndexesID)
-			_delegateResult = fn(outlineView, proposedSelectionIndexes).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "selectionShouldChangeInOutlineView:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionShouldChangeInOutlineView == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionShouldChangeInOutlineView
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "selectionShouldChangeInOutlineView:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			_delegateResult = fn(outlineView)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineViewSelectionIsChanging:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionIsChanging == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionIsChanging
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewSelectionIsChanging:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineViewSelectionDidChange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.SelectionDidChange == nil {
-				return
-			}
-			fn := _delegateConfig.SelectionDidChange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewSelectionDidChange:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineView:shouldReorderColumn:toColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, columnIndex int, newColumnIndex int) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldReorderColumnToColumn == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldReorderColumnToColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:shouldReorderColumn:toColumn:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			_delegateResult = fn(outlineView, columnIndex, newColumnIndex)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineViewColumnDidMove:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ColumnDidMove == nil {
-				return
-			}
-			fn := _delegateConfig.ColumnDidMove
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewColumnDidMove:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineViewColumnDidResize:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ColumnDidResize == nil {
-				return
-			}
-			fn := _delegateConfig.ColumnDidResize
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewColumnDidResize:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineViewItemWillExpand:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ItemWillExpand == nil {
-				return
-			}
-			fn := _delegateConfig.ItemWillExpand
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewItemWillExpand:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineViewItemDidExpand:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ItemDidExpand == nil {
-				return
-			}
-			fn := _delegateConfig.ItemDidExpand
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewItemDidExpand:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineViewItemWillCollapse:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ItemWillCollapse == nil {
-				return
-			}
-			fn := _delegateConfig.ItemWillCollapse
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewItemWillCollapse:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineViewItemDidCollapse:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ItemDidCollapse == nil {
-				return
-			}
-			fn := _delegateConfig.ItemDidCollapse
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineViewItemDidCollapse:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineView:mouseDownInHeaderOfTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, tableColumnID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.MouseDownInHeaderOfTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.MouseDownInHeaderOfTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:mouseDownInHeaderOfTableColumn:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			fn(outlineView, tableColumn)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineView:didClickTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, tableColumnID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidClickTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.DidClickTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:didClickTableColumn:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			fn(outlineView, tableColumn)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineView:didDragTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, tableColumnID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidDragTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.DidDragTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:didDragTableColumn:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			tableColumn := NSTableColumnFromID(tableColumnID)
-			fn(outlineView, tableColumn)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineView:didAddRowView:forRow:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, rowViewID objc.ID, row int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidAddRowViewForRow == nil {
-				return
-			}
-			fn := _delegateConfig.DidAddRowViewForRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:didAddRowView:forRow:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			rowView := NSTableRowViewFromID(rowViewID)
-			fn(outlineView, rowView, row)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineView:didRemoveRowView:forRow:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, rowViewID objc.ID, row int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidRemoveRowViewForRow == nil {
-				return
-			}
-			fn := _delegateConfig.DidRemoveRowViewForRow
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:didRemoveRowView:forRow:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			rowView := NSTableRowViewFromID(rowViewID)
-			fn(outlineView, rowView, row)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "outlineView:userCanChangeVisibilityOfTableColumn:",
-		Fn: func(self objc.ID, _cmd objc.SEL, outlineViewID objc.ID, columnID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSOutlineViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.UserCanChangeVisibilityOfTableColumn == nil {
-				return
-			}
-			fn := _delegateConfig.UserCanChangeVisibilityOfTableColumn
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSOutlineViewDelegate", "outlineView:userCanChangeVisibilityOfTableColumn:")
-				}
-			}()
-			outlineView := NSOutlineViewFromID(outlineViewID)
-			column := NSTableColumnFromID(columnID)
-			_delegateResult = fn(outlineView, column)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

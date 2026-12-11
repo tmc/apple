@@ -147,12 +147,8 @@ func NewNSStoryboardSegue() NSStoryboardSegue {
 	return rv
 }
 
-// Deprecated: Use [NewNSStoryboardSegue] instead.
-//
-//go:fix inline
-func NewStoryboardSegue() NSStoryboardSegue {
-	return NewNSStoryboardSegue()
-}
+// Deprecated: use NewNSStoryboardSegue instead.
+var NewStoryboardSegue = NewNSStoryboardSegue
 
 // The designated initializer for a storyboard segue.
 //
@@ -185,12 +181,8 @@ func NewNSStoryboardSegueWithIdentifierSourceDestination(identifier NSStoryboard
 	return NSStoryboardSegueFromID(rv)
 }
 
-// Deprecated: Use [NewNSStoryboardSegueWithIdentifierSourceDestination] instead.
-//
-//go:fix inline
-func NewStoryboardSegueWithIdentifierSourceDestination(identifier NSStoryboardSegueIdentifier, sourceController objectivec.IObject, destinationController objectivec.IObject) NSStoryboardSegue {
-	return NewNSStoryboardSegueWithIdentifierSourceDestination(identifier, sourceController, destinationController)
-}
+// Deprecated: use NewNSStoryboardSegueWithIdentifierSourceDestination instead.
+var NewStoryboardSegueWithIdentifierSourceDestination = NewNSStoryboardSegueWithIdentifierSourceDestination
 
 // The designated initializer for a storyboard segue.
 //
@@ -269,7 +261,8 @@ func (s NSStoryboardSegue) Perform() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStoryboardSegue/init(identifier:source:destination:performHandler:)
 func (_NSStoryboardSegueClass NSStoryboardSegueClass) SegueWithIdentifierSourceDestinationPerformHandler(identifier NSStoryboardSegueIdentifier, sourceController objectivec.IObject, destinationController objectivec.IObject, performHandler VoidHandler) NSStoryboardSegue {
-	_block3, _ := NewVoidBlock(performHandler)
+	_block3, _cleanup3 := NewVoidBlock(performHandler)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](objc.ID(_NSStoryboardSegueClass.class), objc.Sel("segueWithIdentifier:source:destination:performHandler:"), identifier, sourceController, destinationController, _block3)
 	return NSStoryboardSegueFromID(rv)
 }

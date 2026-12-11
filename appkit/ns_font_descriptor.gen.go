@@ -233,12 +233,8 @@ func NewNSFontDescriptor() NSFontDescriptor {
 	return rv
 }
 
-// Deprecated: Use [NewNSFontDescriptor] instead.
-//
-//go:fix inline
-func NewFontDescriptor() NSFontDescriptor {
-	return NewNSFontDescriptor()
-}
+// Deprecated: use NewNSFontDescriptor instead.
+var NewFontDescriptor = NewNSFontDescriptor
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontDescriptor/init(coder:)
 func NewNSFontDescriptorWithCoder(coder foundation.INSCoder) NSFontDescriptor {
@@ -247,12 +243,8 @@ func NewNSFontDescriptorWithCoder(coder foundation.INSCoder) NSFontDescriptor {
 	return NSFontDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontDescriptorWithCoder] instead.
-//
-//go:fix inline
-func NewFontDescriptorWithCoder(coder foundation.INSCoder) NSFontDescriptor {
-	return NewNSFontDescriptorWithCoder(coder)
-}
+// Deprecated: use NewNSFontDescriptorWithCoder instead.
+var NewFontDescriptorWithCoder = NewNSFontDescriptorWithCoder
 
 // Initializes and returns a new font descriptor with the specified
 // attributes.
@@ -271,12 +263,8 @@ func NewNSFontDescriptorWithFontAttributes(attributes foundation.INSDictionary) 
 	return NSFontDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontDescriptorWithFontAttributes] instead.
-//
-//go:fix inline
-func NewFontDescriptorWithFontAttributes(attributes foundation.INSDictionary) NSFontDescriptor {
-	return NewNSFontDescriptorWithFontAttributes(attributes)
-}
+// Deprecated: use NewNSFontDescriptorWithFontAttributes instead.
+var NewFontDescriptorWithFontAttributes = NewNSFontDescriptorWithFontAttributes
 
 // Returns a font descriptor with the name and matrix attributes set to the
 // given values.
@@ -295,12 +283,8 @@ func NewNSFontDescriptorWithNameMatrix(fontName string, matrix foundation.NSAffi
 	return NSFontDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontDescriptorWithNameMatrix] instead.
-//
-//go:fix inline
-func NewFontDescriptorWithNameMatrix(fontName string, matrix foundation.NSAffineTransform) NSFontDescriptor {
-	return NewNSFontDescriptorWithNameMatrix(fontName, matrix)
-}
+// Deprecated: use NewNSFontDescriptorWithNameMatrix instead.
+var NewFontDescriptorWithNameMatrix = NewNSFontDescriptorWithNameMatrix
 
 // Returns a font descriptor with the name and size attributes set to the
 // given values.
@@ -319,12 +303,8 @@ func NewNSFontDescriptorWithNameSize(fontName string, size float64) NSFontDescri
 	return NSFontDescriptorFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontDescriptorWithNameSize] instead.
-//
-//go:fix inline
-func NewFontDescriptorWithNameSize(fontName string, size float64) NSFontDescriptor {
-	return NewNSFontDescriptorWithNameSize(fontName, size)
-}
+// Deprecated: use NewNSFontDescriptorWithNameSize instead.
+var NewFontDescriptorWithNameSize = NewNSFontDescriptorWithNameSize
 
 // Initializes and returns a new font descriptor with the specified
 // attributes.
@@ -579,8 +559,8 @@ func (f NSFontDescriptor) FontAttributes() foundation.INSDictionary {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontDescriptor/matrix
 func (f NSFontDescriptor) Matrix() foundation.NSAffineTransform {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("matrix"))
-	return foundation.NSAffineTransformFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAffineTransform](f.ID, objc.Sel("matrix"))
+	return foundation.NSAffineTransform(rv)
 }
 
 // The point size of the receiver.

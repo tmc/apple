@@ -105,12 +105,8 @@ func NewVNDetectTextRectanglesRequest() VNDetectTextRectanglesRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNDetectTextRectanglesRequest] instead.
-//
-//go:fix inline
-func NewDetectTextRectanglesRequest() VNDetectTextRectanglesRequest {
-	return NewVNDetectTextRectanglesRequest()
-}
+// Deprecated: use NewVNDetectTextRectanglesRequest instead.
+var NewDetectTextRectanglesRequest = NewVNDetectTextRectanglesRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -124,18 +120,15 @@ func NewDetectTextRectanglesRequest() VNDetectTextRectanglesRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNDetectTextRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectTextRectanglesRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNDetectTextRectanglesRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectTextRectanglesRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectTextRectanglesRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewDetectTextRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectTextRectanglesRequest {
-	return NewVNDetectTextRectanglesRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNDetectTextRectanglesRequestWithCompletionHandler instead.
+var NewDetectTextRectanglesRequestWithCompletionHandler = NewVNDetectTextRectanglesRequestWithCompletionHandler
 
 // A Boolean value that indicates whether the request detects character
 // bounding boxes.

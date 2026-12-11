@@ -132,12 +132,8 @@ func NewVNGenerateOpticalFlowRequest() VNGenerateOpticalFlowRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequest] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequest() VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequest()
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequest instead.
+var NewGenerateOpticalFlowRequest = NewVNGenerateOpticalFlowRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -151,18 +147,15 @@ func NewGenerateOpticalFlowRequest() VNGenerateOpticalFlowRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNGenerateOpticalFlowRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithCompletionHandler = NewVNGenerateOpticalFlowRequestWithCompletionHandler
 
 // Creates a new request targeting a Core Graphics image.
 //
@@ -177,12 +170,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptions(cgImage coregraph
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCGImageOptions(cgImage coregraphics.CGImageRef, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptions(cgImage, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedCGImageOptions = NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptions
 
 // Creates a new request targeting a Core Graphics image, executing the
 // completion handler when done.
@@ -195,18 +184,15 @@ func NewGenerateOpticalFlowRequestWithTargetedCGImageOptions(cgImage coregraphic
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedCGImage:options:completionHandler:)
 func NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptionsCompletionHandler(cgImage coregraphics.CGImageRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCGImage:options:completionHandler:"), cgImage, options, _block2)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCGImageOptionsCompletionHandler(cgImage coregraphics.CGImageRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptionsCompletionHandler(cgImage, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedCGImageOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedCGImageOptionsCompletionHandler
 
 // Creates a new request targeting a Core Graphics image of known orientation.
 //
@@ -227,12 +213,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptions(cgImag
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptions(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptions(cgImage, orientation, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptions = NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptions
 
 // Creates a new request targeting a Core Graphics image of known orientation,
 // executing the completion handler when done.
@@ -251,18 +233,15 @@ func NewGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptions(cgImage 
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptionsCompletionHandler(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCGImage:orientation:options:completionHandler:"), cgImage, orientation, options, _block3)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptionsCompletionHandler(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptionsCompletionHandler(cgImage, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedCGImageOrientationOptionsCompletionHandler
 
 // Creates a new request targeting a Core Image image.
 //
@@ -279,12 +258,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptions(ciImage *coreimag
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCIImageOptions(ciImage *coreimage.CIImage, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptions(ciImage, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedCIImageOptions = NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptions
 
 // Creates a new request targeting a Core Image image.
 //
@@ -298,18 +273,15 @@ func NewGenerateOpticalFlowRequestWithTargetedCIImageOptions(ciImage *coreimage.
 //
 // [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
 func NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptionsCompletionHandler(ciImage *coreimage.CIImage, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCIImage:options:completionHandler:"), ciImage, options, _block2)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCIImageOptionsCompletionHandler(ciImage *coreimage.CIImage, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptionsCompletionHandler(ciImage, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedCIImageOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedCIImageOptionsCompletionHandler
 
 // Creates a new request targeting a Core Image image of known orientation.
 //
@@ -331,12 +303,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptions(ciImag
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptions(ciImage *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptions(ciImage, orientation, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptions = NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptions
 
 // Creates a new request targeting a Core Image image of known orientation,
 // executing the completion handler when done.
@@ -356,18 +324,15 @@ func NewGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptions(ciImage 
 // [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptionsCompletionHandler(ciImage *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCIImage:orientation:options:completionHandler:"), ciImage, orientation, options, _block3)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptionsCompletionHandler(ciImage *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptionsCompletionHandler(ciImage, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedCIImageOrientationOptionsCompletionHandler
 
 // Creates a new request that targets an image in a sample buffer.
 //
@@ -384,12 +349,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptions(sampleBuff
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptions(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptions(sampleBuffer, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptions = NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptions
 
 // Creates a new request with a completion handler that targets an image in a
 // sample buffer.
@@ -404,18 +365,15 @@ func NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptions(sampleBuffer
 //
 // [imageBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer/imageBuffer
 func NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCMSampleBuffer:options:completionHandler:"), sampleBuffer, options, _block2)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptionsCompletionHandler(sampleBuffer, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOptionsCompletionHandler
 
 // Creates a new request that targets an image of a known orientation in a
 // sample buffer.
@@ -437,12 +395,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptions
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptions(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptions(sampleBuffer, orientation, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptions = NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptions
 
 // Creates a new request with a completion handler that targets an image of a
 // known orientation in a sample buffer.
@@ -461,18 +415,15 @@ func NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptions(s
 // [imageBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer/imageBuffer
 // [CGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/CGImagePropertyOrientation
 func NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCMSampleBuffer:orientation:options:completionHandler:"), sampleBuffer, orientation, options, _block3)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(sampleBuffer, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler
 
 // Creates a new request targeting an image in a pixel buffer.
 //
@@ -487,12 +438,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptions(pixelBuffer
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptions(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptions(pixelBuffer, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptions = NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptions
 
 // Creates a new request targeting an image in a pixel buffer.
 //
@@ -504,18 +451,15 @@ func NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptions(pixelBuffer c
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedCVPixelBuffer:options:completionHandler:)
 func NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCVPixelBuffer:options:completionHandler:"), pixelBuffer, options, _block2)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptionsCompletionHandler(pixelBuffer, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOptionsCompletionHandler
 
 // Creates a new request targeting an image in a pixel buffer of known
 // orientation.
@@ -537,12 +481,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptions(
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptions(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptions(pixelBuffer, orientation, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptions = NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptions
 
 // Creates a new request targeting an image in a pixel buffer of known
 // orientation.
@@ -561,18 +501,15 @@ func NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptions(pi
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCVPixelBuffer:orientation:options:completionHandler:"), pixelBuffer, orientation, options, _block3)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(pixelBuffer, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler
 
 // Creates a new request targeting an image as raw data.
 //
@@ -587,12 +524,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptions(imageData found
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedImageDataOptions(imageData foundation.NSData, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptions(imageData, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedImageDataOptions = NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptions
 
 // Creates a new request targeting an image as raw data, executing the
 // completion handler when done.
@@ -605,18 +538,15 @@ func NewGenerateOpticalFlowRequestWithTargetedImageDataOptions(imageData foundat
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedImageData:options:completionHandler:)
 func NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptionsCompletionHandler(imageData foundation.NSData, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedImageData:options:completionHandler:"), imageData, options, _block2)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedImageDataOptionsCompletionHandler(imageData foundation.NSData, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptionsCompletionHandler(imageData, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedImageDataOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedImageDataOptionsCompletionHandler
 
 // Creates a new request targeting a raw data image of known orientation.
 //
@@ -637,12 +567,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptions(imag
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptions(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptions(imageData, orientation, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptions = NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptions
 
 // Creates a new request targeting a raw data image of known orientation,
 // executing the completion handler when done.
@@ -661,18 +587,15 @@ func NewGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptions(imageD
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptionsCompletionHandler(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedImageData:orientation:options:completionHandler:"), imageData, orientation, options, _block3)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptionsCompletionHandler(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptionsCompletionHandler(imageData, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedImageDataOrientationOptionsCompletionHandler
 
 // Creates a new request targeting an image at the specified URL.
 //
@@ -687,12 +610,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptions(imageURL foundat
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedImageURLOptions(imageURL foundation.NSURL, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptions(imageURL, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedImageURLOptions = NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptions
 
 // Creates a new request targeting an image at the specified URL, executing
 // the completion handler when done.
@@ -705,18 +624,15 @@ func NewGenerateOpticalFlowRequestWithTargetedImageURLOptions(imageURL foundatio
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedImageURL:options:completionHandler:)
 func NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptionsCompletionHandler(imageURL foundation.NSURL, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedImageURL:options:completionHandler:"), imageURL, options, _block2)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedImageURLOptionsCompletionHandler(imageURL foundation.NSURL, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptionsCompletionHandler(imageURL, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedImageURLOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedImageURLOptionsCompletionHandler
 
 // Creates a new request targeting an image of known orientation, at the
 // specified URL.
@@ -738,12 +654,8 @@ func NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptions(image
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptions] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptions(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptions(imageURL, orientation, options)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptions instead.
+var NewGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptions = NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptions
 
 // Creates a new request targeting an image of known orientation, at the
 // specified URL, executing the completion handler when done.
@@ -762,18 +674,15 @@ func NewGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptions(imageUR
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptionsCompletionHandler(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNGenerateOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedImageURL:orientation:options:completionHandler:"), imageURL, orientation, options, _block3)
 	return VNGenerateOpticalFlowRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptionsCompletionHandler(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNGenerateOpticalFlowRequest {
-	return NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptionsCompletionHandler(imageURL, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptionsCompletionHandler instead.
+var NewGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptionsCompletionHandler = NewVNGenerateOpticalFlowRequestWithTargetedImageURLOrientationOptionsCompletionHandler
 
 // The accuracy level for computing optical flow.
 //

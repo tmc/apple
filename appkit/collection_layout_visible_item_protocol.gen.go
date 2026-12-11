@@ -116,8 +116,8 @@ func (o NSCollectionLayoutVisibleItemObject) RepresentedElementCategory() NSColl
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutVisibleItem/indexPath
 func (o NSCollectionLayoutVisibleItemObject) IndexPath() foundation.NSIndexPath {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("indexPath"))
-	return foundation.NSIndexPathFromID(rv)
+	rv := objc.Send[foundation.NSIndexPath](o.ID, objc.Sel("indexPath"))
+	return foundation.NSIndexPath(rv)
 }
 
 // The transparency of the item.

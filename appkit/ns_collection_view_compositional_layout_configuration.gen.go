@@ -148,12 +148,8 @@ func NewNSCollectionViewCompositionalLayoutConfiguration() NSCollectionViewCompo
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionViewCompositionalLayoutConfiguration] instead.
-//
-//go:fix inline
-func NewCollectionViewCompositionalLayoutConfiguration() NSCollectionViewCompositionalLayoutConfiguration {
-	return NewNSCollectionViewCompositionalLayoutConfiguration()
-}
+// Deprecated: use NewNSCollectionViewCompositionalLayoutConfiguration instead.
+var NewCollectionViewCompositionalLayoutConfiguration = NewNSCollectionViewCompositionalLayoutConfiguration
 
 // The axis that the content in the collection view layout scrolls along.
 //

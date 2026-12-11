@@ -242,12 +242,8 @@ func NewNSVisualEffectView() NSVisualEffectView {
 	return rv
 }
 
-// Deprecated: Use [NewNSVisualEffectView] instead.
-//
-//go:fix inline
-func NewVisualEffectView() NSVisualEffectView {
-	return NewNSVisualEffectView()
-}
+// Deprecated: use NewNSVisualEffectView instead.
+var NewVisualEffectView = NewNSVisualEffectView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -264,12 +260,8 @@ func NewNSVisualEffectViewWithCoder(coder foundation.INSCoder) NSVisualEffectVie
 	return NSVisualEffectViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSVisualEffectViewWithCoder] instead.
-//
-//go:fix inline
-func NewVisualEffectViewWithCoder(coder foundation.INSCoder) NSVisualEffectView {
-	return NewNSVisualEffectViewWithCoder(coder)
-}
+// Deprecated: use NewNSVisualEffectViewWithCoder instead.
+var NewVisualEffectViewWithCoder = NewNSVisualEffectViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -293,12 +285,8 @@ func NewNSVisualEffectViewWithFrame(frameRect corefoundation.CGRect) NSVisualEff
 	return NSVisualEffectViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSVisualEffectViewWithFrame] instead.
-//
-//go:fix inline
-func NewVisualEffectViewWithFrame(frameRect corefoundation.CGRect) NSVisualEffectView {
-	return NewNSVisualEffectViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSVisualEffectViewWithFrame instead.
+var NewVisualEffectViewWithFrame = NewNSVisualEffectViewWithFrame
 
 // The material shown by the visual effect view.
 //

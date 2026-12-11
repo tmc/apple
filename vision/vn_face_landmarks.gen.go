@@ -109,12 +109,8 @@ func NewVNFaceLandmarks() VNFaceLandmarks {
 	return rv
 }
 
-// Deprecated: Use [NewVNFaceLandmarks] instead.
-//
-//go:fix inline
-func NewFaceLandmarks() VNFaceLandmarks {
-	return NewVNFaceLandmarks()
-}
+// Deprecated: use NewVNFaceLandmarks instead.
+var NewFaceLandmarks = NewVNFaceLandmarks
 
 // See: https://developer.apple.com/documentation/Vision/VNFaceLandmarks/init(coder:)
 func NewVNFaceLandmarksWithCoder(coder foundation.INSCoder) VNFaceLandmarks {
@@ -123,12 +119,8 @@ func NewVNFaceLandmarksWithCoder(coder foundation.INSCoder) VNFaceLandmarks {
 	return VNFaceLandmarksFromID(rv)
 }
 
-// Deprecated: Use [NewVNFaceLandmarksWithCoder] instead.
-//
-//go:fix inline
-func NewFaceLandmarksWithCoder(coder foundation.INSCoder) VNFaceLandmarks {
-	return NewVNFaceLandmarksWithCoder(coder)
-}
+// Deprecated: use NewVNFaceLandmarksWithCoder instead.
+var NewFaceLandmarksWithCoder = NewVNFaceLandmarksWithCoder
 
 // See: https://developer.apple.com/documentation/Vision/VNFaceLandmarks/init(coder:)
 func (f VNFaceLandmarks) InitWithCoder(coder foundation.INSCoder) VNFaceLandmarks {

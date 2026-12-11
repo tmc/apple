@@ -155,12 +155,8 @@ func NewNSTreeNode() NSTreeNode {
 	return rv
 }
 
-// Deprecated: Use [NewNSTreeNode] instead.
-//
-//go:fix inline
-func NewTreeNode() NSTreeNode {
-	return NewNSTreeNode()
-}
+// Deprecated: use NewNSTreeNode instead.
+var NewTreeNode = NewNSTreeNode
 
 // Initializes a newly allocated tree node that represents the specified
 // object.
@@ -178,12 +174,8 @@ func NewNSTreeNodeWithRepresentedObject(modelObject objectivec.IObject) NSTreeNo
 	return NSTreeNodeFromID(rv)
 }
 
-// Deprecated: Use [NewNSTreeNodeWithRepresentedObject] instead.
-//
-//go:fix inline
-func NewTreeNodeWithRepresentedObject(modelObject objectivec.IObject) NSTreeNode {
-	return NewNSTreeNodeWithRepresentedObject(modelObject)
-}
+// Deprecated: use NewNSTreeNodeWithRepresentedObject instead.
+var NewTreeNodeWithRepresentedObject = NewNSTreeNodeWithRepresentedObject
 
 // Initializes a newly allocated tree node that represents the specified
 // object.
@@ -258,8 +250,8 @@ func (t NSTreeNode) RepresentedObject() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeNode/indexPath
 func (t NSTreeNode) IndexPath() foundation.NSIndexPath {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("indexPath"))
-	return foundation.NSIndexPathFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSIndexPath](t.ID, objc.Sel("indexPath"))
+	return foundation.NSIndexPath(rv)
 }
 
 // A Boolean that indicates whether the receiver is a leaf node.

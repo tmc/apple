@@ -53,10 +53,8 @@ func (nc NSPanelClass) Alloc() NSPanel {
 //
 // # Configuring Panels
 //
-//   - [NSPanel.SetFloatingPanel]: A Boolean value that indicates whether the receiver is a floating panel.
 //   - [NSPanel.BecomesKeyOnlyIfNeeded]: A Boolean value that indicates whether the receiver becomes the key window only when needed.
 //   - [NSPanel.SetBecomesKeyOnlyIfNeeded]
-//   - [NSPanel.SetWorksWhenModal]: A Boolean value that indicates whether the panel receives keyboard and mouse events even when some other window is being run modally.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPanel
 //
@@ -80,10 +78,8 @@ func NSPanelFromID(id objc.ID) NSPanel {
 //
 // # Configuring Panels
 //
-//   - [INSPanel.SetFloatingPanel]: A Boolean value that indicates whether the receiver is a floating panel.
 //   - [INSPanel.BecomesKeyOnlyIfNeeded]: A Boolean value that indicates whether the receiver becomes the key window only when needed.
 //   - [INSPanel.SetBecomesKeyOnlyIfNeeded]
-//   - [INSPanel.SetWorksWhenModal]: A Boolean value that indicates whether the panel receives keyboard and mouse events even when some other window is being run modally.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPanel
 type INSPanel interface {
@@ -91,13 +87,9 @@ type INSPanel interface {
 
 	// Topic: Configuring Panels
 
-	// A Boolean value that indicates whether the receiver is a floating panel.
-	SetFloatingPanel(value bool)
 	// A Boolean value that indicates whether the receiver becomes the key window only when needed.
 	BecomesKeyOnlyIfNeeded() bool
 	SetBecomesKeyOnlyIfNeeded(value bool)
-	// A Boolean value that indicates whether the panel receives keyboard and mouse events even when some other window is being run modally.
-	SetWorksWhenModal(value bool)
 }
 
 // Init initializes the instance.
@@ -119,12 +111,8 @@ func NewNSPanel() NSPanel {
 	return rv
 }
 
-// Deprecated: Use [NewNSPanel] instead.
-//
-//go:fix inline
-func NewPanel() NSPanel {
-	return NewNSPanel()
-}
+// Deprecated: use NewNSPanel instead.
+var NewPanel = NewNSPanel
 
 // Creates a titled window that contains the specified content view
 // controller.
@@ -156,12 +144,8 @@ func NewNSPanelWindowWithContentViewController(contentViewController INSViewCont
 	return NSPanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSPanelWindowWithContentViewController] instead.
-//
-//go:fix inline
-func NewPanelWindowWithContentViewController(contentViewController INSViewController) NSPanel {
-	return NewNSPanelWindowWithContentViewController(contentViewController)
-}
+// Deprecated: use NewNSPanelWindowWithContentViewController instead.
+var NewPanelWindowWithContentViewController = NewNSPanelWindowWithContentViewController
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -174,12 +158,8 @@ func NewNSPanelWithCoder(coder foundation.INSCoder) NSPanel {
 	return NSPanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSPanelWithCoder] instead.
-//
-//go:fix inline
-func NewPanelWithCoder(coder foundation.INSCoder) NSPanel {
-	return NewNSPanelWithCoder(coder)
-}
+// Deprecated: use NewNSPanelWithCoder instead.
+var NewPanelWithCoder = NewNSPanelWithCoder
 
 // Initializes the window with the specified values.
 //
@@ -229,12 +209,8 @@ func NewNSPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.C
 	return NSPanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSPanelWithContentRectStyleMaskBackingDefer] instead.
-//
-//go:fix inline
-func NewPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSPanel {
-	return NewNSPanelWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
-}
+// Deprecated: use NewNSPanelWithContentRectStyleMaskBackingDefer instead.
+var NewPanelWithContentRectStyleMaskBackingDefer = NewNSPanelWithContentRectStyleMaskBackingDefer
 
 // Initializes an allocated window with the specified values.
 //
@@ -287,19 +263,8 @@ func NewNSPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefounda
 	return NSPanelFromID(rv)
 }
 
-// Deprecated: Use [NewNSPanelWithContentRectStyleMaskBackingDeferScreen] instead.
-//
-//go:fix inline
-func NewPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSPanel {
-	return NewNSPanelWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
-}
-
-// SetFloatingPanel sets the floatingPanel property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSPanel/isFloatingPanel
-func (p NSPanel) SetFloatingPanel(value bool) {
-	objc.Send[struct{}](p.ID, objc.Sel("setFloatingPanel:"), value)
-}
+// Deprecated: use NewNSPanelWithContentRectStyleMaskBackingDeferScreen instead.
+var NewPanelWithContentRectStyleMaskBackingDeferScreen = NewNSPanelWithContentRectStyleMaskBackingDeferScreen
 
 // A Boolean value that indicates whether the receiver becomes the key window
 // only when needed.
@@ -326,11 +291,4 @@ func (p NSPanel) BecomesKeyOnlyIfNeeded() bool {
 }
 func (p NSPanel) SetBecomesKeyOnlyIfNeeded(value bool) {
 	objc.Send[struct{}](p.ID, objc.Sel("setBecomesKeyOnlyIfNeeded:"), value)
-}
-
-// SetWorksWhenModal sets the worksWhenModal property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSPanel/worksWhenModal
-func (p NSPanel) SetWorksWhenModal(value bool) {
-	objc.Send[struct{}](p.ID, objc.Sel("setWorksWhenModal:"), value)
 }

@@ -131,12 +131,8 @@ func NewNSCollectionLayoutEdgeSpacing() NSCollectionLayoutEdgeSpacing {
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionLayoutEdgeSpacing] instead.
-//
-//go:fix inline
-func NewCollectionLayoutEdgeSpacing() NSCollectionLayoutEdgeSpacing {
-	return NewNSCollectionLayoutEdgeSpacing()
-}
+// Deprecated: use NewNSCollectionLayoutEdgeSpacing instead.
+var NewCollectionLayoutEdgeSpacing = NewNSCollectionLayoutEdgeSpacing
 
 // Creates an edge spacing object with the specified leading, top, trailing,
 // and bottom spacing.
@@ -147,12 +143,8 @@ func NewNSCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom(leading INSColl
 	return NSCollectionLayoutEdgeSpacingFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom] instead.
-//
-//go:fix inline
-func NewCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom(leading INSCollectionLayoutSpacing, top INSCollectionLayoutSpacing, trailing INSCollectionLayoutSpacing, bottom INSCollectionLayoutSpacing) NSCollectionLayoutEdgeSpacing {
-	return NewNSCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom(leading, top, trailing, bottom)
-}
+// Deprecated: use NewNSCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom instead.
+var NewCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom = NewNSCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom
 
 // The leading edge spacing value.
 //

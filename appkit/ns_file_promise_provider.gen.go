@@ -156,12 +156,8 @@ func NewNSFilePromiseProvider() NSFilePromiseProvider {
 	return rv
 }
 
-// Deprecated: Use [NewNSFilePromiseProvider] instead.
-//
-//go:fix inline
-func NewFilePromiseProvider() NSFilePromiseProvider {
-	return NewNSFilePromiseProvider()
-}
+// Deprecated: use NewNSFilePromiseProvider instead.
+var NewFilePromiseProvider = NewNSFilePromiseProvider
 
 // Initializes a file promise provider for a certain file type.
 //
@@ -177,12 +173,8 @@ func NewNSFilePromiseProviderWithFileTypeDelegate(fileType string, delegate NSFi
 	return NSFilePromiseProviderFromID(rv)
 }
 
-// Deprecated: Use [NewNSFilePromiseProviderWithFileTypeDelegate] instead.
-//
-//go:fix inline
-func NewFilePromiseProviderWithFileTypeDelegate(fileType string, delegate NSFilePromiseProviderDelegate) NSFilePromiseProvider {
-	return NewNSFilePromiseProviderWithFileTypeDelegate(fileType, delegate)
-}
+// Deprecated: use NewNSFilePromiseProviderWithFileTypeDelegate instead.
+var NewFilePromiseProviderWithFileTypeDelegate = NewNSFilePromiseProviderWithFileTypeDelegate
 
 // Initializes a file promise provider for a certain file type.
 //

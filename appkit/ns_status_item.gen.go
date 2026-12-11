@@ -258,12 +258,8 @@ func NewNSStatusItem() NSStatusItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSStatusItem] instead.
-//
-//go:fix inline
-func NewStatusItem() NSStatusItem {
-	return NewNSStatusItem()
-}
+// Deprecated: use NewNSStatusItem instead.
+var NewStatusItem = NewNSStatusItem
 
 // The status bar that displays the status item.
 //
@@ -472,8 +468,8 @@ func (s NSStatusItem) SetTitle(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStatusItem/attributedTitle
 func (s NSStatusItem) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](s.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedString(rv)
 }
 func (s NSStatusItem) SetAttributedTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](s.ID, objc.Sel("setAttributedTitle:"), value)

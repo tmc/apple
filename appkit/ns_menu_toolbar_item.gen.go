@@ -119,12 +119,8 @@ func NewNSMenuToolbarItem() NSMenuToolbarItem {
 	return rv
 }
 
-// Deprecated: Use [NewNSMenuToolbarItem] instead.
-//
-//go:fix inline
-func NewMenuToolbarItem() NSMenuToolbarItem {
-	return NewNSMenuToolbarItem()
-}
+// Deprecated: use NewNSMenuToolbarItem instead.
+var NewMenuToolbarItem = NewNSMenuToolbarItem
 
 // Creates a toolbar item with the specified identifier.
 //
@@ -143,12 +139,8 @@ func NewNSMenuToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifi
 	return NSMenuToolbarItemFromID(rv)
 }
 
-// Deprecated: Use [NewNSMenuToolbarItemWithItemIdentifier] instead.
-//
-//go:fix inline
-func NewMenuToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSMenuToolbarItem {
-	return NewNSMenuToolbarItemWithItemIdentifier(itemIdentifier)
-}
+// Deprecated: use NewNSMenuToolbarItemWithItemIdentifier instead.
+var NewMenuToolbarItemWithItemIdentifier = NewNSMenuToolbarItemWithItemIdentifier
 
 // A Boolean value that determines whether the toolbar item displays an
 // indicator of additional functionality.

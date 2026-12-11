@@ -23,12 +23,12 @@ type NSTextInputClient interface {
 	// Returns the range of the marked text.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/markedRange()
-	MarkedRange() foundation.Range
+	MarkedRange() foundation.NSRange
 
 	// Returns the range of selected text.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/selectedRange()
-	SelectedRange() foundation.Range
+	SelectedRange() foundation.NSRange
 
 	// Replaces a specified range in the receiver’s text storage with the given string and sets the selection.
 	//
@@ -43,7 +43,7 @@ type NSTextInputClient interface {
 	// Returns an array of attribute names recognized by the receiver.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/validAttributesForMarkedText()
-	ValidAttributesForMarkedText() []string
+	ValidAttributesForMarkedText() foundation.INSArray
 
 	// Returns an attributed string derived from the given range in the receiver’s text storage.
 	//
@@ -134,9 +134,9 @@ func (o NSTextInputClientObject) HasMarkedText() bool {
 // is 0 if and only if [HasMarkedText] returns false.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/markedRange()
-func (o NSTextInputClientObject) MarkedRange() foundation.Range {
+func (o NSTextInputClientObject) MarkedRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("markedRange"))
-	return foundation.Range(rv)
+	return rv
 }
 
 // Returns the range of selected text.
@@ -151,9 +151,9 @@ func (o NSTextInputClientObject) MarkedRange() foundation.Range {
 // storage, that is, from 0 to the document length.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/selectedRange()
-func (o NSTextInputClientObject) SelectedRange() foundation.Range {
+func (o NSTextInputClientObject) SelectedRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("selectedRange"))
-	return foundation.Range(rv)
+	return rv
 }
 
 // Replaces a specified range in the receiver’s text storage with the given
@@ -209,9 +209,9 @@ func (o NSTextInputClientObject) UnmarkText() {
 // string constants representing standard attributes.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/validAttributesForMarkedText()
-func (o NSTextInputClientObject) ValidAttributesForMarkedText() []string {
-	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("validAttributesForMarkedText"))
-	return objc.ConvertSliceToStrings(rv)
+func (o NSTextInputClientObject) ValidAttributesForMarkedText() foundation.INSArray {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("validAttributesForMarkedText"))
+	return foundation.NSArrayFromID(rv)
 }
 
 // Returns an attributed string derived from the given range in the
@@ -238,8 +238,8 @@ func (o NSTextInputClientObject) ValidAttributesForMarkedText() []string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/attributedSubstring(forProposedRange:actualRange:)
 func (o NSTextInputClientObject) AttributedSubstringForProposedRangeActualRange(range_ foundation.NSRange, actualRange foundation.NSRangePointer) foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("attributedSubstringForProposedRange:actualRange:"), range_, actualRange)
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("attributedSubstringForProposedRange:actualRange:"), range_, actualRange)
+	return rv
 }
 
 // Inserts the given string into the receiver, replacing the specified
@@ -344,8 +344,8 @@ func (o NSTextInputClientObject) DoCommandBySelector(selector objc.SEL) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/attributedString()
 func (o NSTextInputClientObject) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("attributedString"))
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](o.ID, objc.Sel("attributedString"))
+	return rv
 }
 
 // Returns the baseline position of a given character relative to the origin

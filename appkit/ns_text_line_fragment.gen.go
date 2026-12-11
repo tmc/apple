@@ -130,7 +130,7 @@ type INSTextLineFragment interface {
 	// The source attributed string.
 	AttributedString() foundation.NSAttributedString
 	// The string range for the source attributed string that corresponds to this line fragment.
-	CharacterRange() foundation.Range
+	CharacterRange() foundation.NSRange
 	// Rendering origin for the left-most glyph in the line fragment coordinate system.
 	GlyphOrigin() corefoundation.CGPoint
 	// The typographic bounds that specifies the dimensions of the line fragment for laying out line fragments to each other.
@@ -172,12 +172,8 @@ func NewNSTextLineFragment() NSTextLineFragment {
 	return rv
 }
 
-// Deprecated: Use [NewNSTextLineFragment] instead.
-//
-//go:fix inline
-func NewTextLineFragment() NSTextLineFragment {
-	return NewNSTextLineFragment()
-}
+// Deprecated: use NewNSTextLineFragment instead.
+var NewTextLineFragment = NewNSTextLineFragment
 
 // Creates a new line fragment from the attributed string for the range of
 // characters you specify.
@@ -195,12 +191,8 @@ func NewNSTextLineFragmentWithAttributedStringRange(attributedString foundation.
 	return NSTextLineFragmentFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextLineFragmentWithAttributedStringRange] instead.
-//
-//go:fix inline
-func NewTextLineFragmentWithAttributedStringRange(attributedString foundation.NSAttributedString, range_ foundation.NSRange) NSTextLineFragment {
-	return NewNSTextLineFragmentWithAttributedStringRange(attributedString, range_)
-}
+// Deprecated: use NewNSTextLineFragmentWithAttributedStringRange instead.
+var NewTextLineFragmentWithAttributedStringRange = NewNSTextLineFragmentWithAttributedStringRange
 
 // Creates a new line fragment with from data in an unarchiver.
 //
@@ -215,12 +207,8 @@ func NewNSTextLineFragmentWithCoder(aDecoder foundation.INSCoder) NSTextLineFrag
 	return NSTextLineFragmentFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextLineFragmentWithCoder] instead.
-//
-//go:fix inline
-func NewTextLineFragmentWithCoder(aDecoder foundation.INSCoder) NSTextLineFragment {
-	return NewNSTextLineFragmentWithCoder(aDecoder)
-}
+// Deprecated: use NewNSTextLineFragmentWithCoder instead.
+var NewTextLineFragmentWithCoder = NewNSTextLineFragmentWithCoder
 
 // Creates a new line fragment using the string, attributes, and range you
 // provide.
@@ -238,12 +226,8 @@ func NewNSTextLineFragmentWithStringAttributesRange(string_ string, attributes f
 	return NSTextLineFragmentFromID(rv)
 }
 
-// Deprecated: Use [NewNSTextLineFragmentWithStringAttributesRange] instead.
-//
-//go:fix inline
-func NewTextLineFragmentWithStringAttributesRange(string_ string, attributes foundation.INSDictionary, range_ foundation.NSRange) NSTextLineFragment {
-	return NewNSTextLineFragmentWithStringAttributesRange(string_, attributes, range_)
-}
+// Deprecated: use NewNSTextLineFragmentWithStringAttributesRange instead.
+var NewTextLineFragmentWithStringAttributesRange = NewNSTextLineFragmentWithStringAttributesRange
 
 // Creates a new line fragment from the attributed string for the range of
 // characters you specify.
@@ -360,17 +344,17 @@ func (t NSTextLineFragment) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLineFragment/attributedString
 func (t NSTextLineFragment) AttributedString() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("attributedString"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](t.ID, objc.Sel("attributedString"))
+	return foundation.NSAttributedString(rv)
 }
 
 // The string range for the source attributed string that corresponds to this
 // line fragment.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLineFragment/characterRange
-func (t NSTextLineFragment) CharacterRange() foundation.Range {
+func (t NSTextLineFragment) CharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("characterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Rendering origin for the left-most glyph in the line fragment coordinate

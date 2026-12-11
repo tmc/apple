@@ -77,8 +77,7 @@ func (nc NSCollectionViewDiffableDataSourceClass) Alloc() NSCollectionViewDiffab
 //
 // # Creating Supplementary Views
 //
-//   - [NSCollectionViewDiffableDataSource.SupplementaryViewProvider]: The closure that configures and returns the collection view’s supplementary views, such as headers and footers, from the diffable data source.
-//   - [NSCollectionViewDiffableDataSource.SetSupplementaryViewProvider]
+//   - [NSCollectionViewDiffableDataSource.SetSupplementaryViewProvider]: The closure that configures and returns the collection view’s supplementary views, such as headers and footers, from the diffable data source.
 //
 // # Identifying Items
 //
@@ -113,8 +112,7 @@ func NSCollectionViewDiffableDataSourceFromID(id objc.ID) NSCollectionViewDiffab
 //
 // # Creating Supplementary Views
 //
-//   - [INSCollectionViewDiffableDataSource.SupplementaryViewProvider]: The closure that configures and returns the collection view’s supplementary views, such as headers and footers, from the diffable data source.
-//   - [INSCollectionViewDiffableDataSource.SetSupplementaryViewProvider]
+//   - [INSCollectionViewDiffableDataSource.SetSupplementaryViewProvider]: The closure that configures and returns the collection view’s supplementary views, such as headers and footers, from the diffable data source.
 //
 // # Identifying Items
 //
@@ -138,7 +136,6 @@ type INSCollectionViewDiffableDataSource interface {
 	// Topic: Creating Supplementary Views
 
 	// The closure that configures and returns the collection view’s supplementary views, such as headers and footers, from the diffable data source.
-	SupplementaryViewProvider() NSViewCollectionViewStringIndexPathHandler
 	SetSupplementaryViewProvider(value NSViewCollectionViewStringIndexPathHandler)
 
 	// Topic: Identifying Items
@@ -184,12 +181,8 @@ func NewNSCollectionViewDiffableDataSource() NSCollectionViewDiffableDataSource 
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionViewDiffableDataSource] instead.
-//
-//go:fix inline
-func NewCollectionViewDiffableDataSource() NSCollectionViewDiffableDataSource {
-	return NewNSCollectionViewDiffableDataSource()
-}
+// Deprecated: use NewNSCollectionViewDiffableDataSource instead.
+var NewCollectionViewDiffableDataSource = NewNSCollectionViewDiffableDataSource
 
 // Creates a diffable data source with the specified item provider, and
 // connects it to the specified collection view.
@@ -202,18 +195,15 @@ func NewCollectionViewDiffableDataSource() NSCollectionViewDiffableDataSource {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDiffableDataSourceReference/init(collectionView:itemProvider:)
 func NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collectionView INSCollectionView, itemProvider NSCollectionViewItemCollectionViewIndexPathIObjectHandler) NSCollectionViewDiffableDataSource {
-	_block1, _ := NewNSCollectionViewItemCollectionViewIndexPathIObjectBlock(itemProvider)
+	_block1, _cleanup1 := NewNSCollectionViewItemCollectionViewIndexPathIObjectBlock(itemProvider)
+	defer _cleanup1()
 	instance := getNSCollectionViewDiffableDataSourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCollectionView:itemProvider:"), collectionView, _block1)
 	return NSCollectionViewDiffableDataSourceFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider] instead.
-//
-//go:fix inline
-func NewCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collectionView INSCollectionView, itemProvider NSCollectionViewItemCollectionViewIndexPathIObjectHandler) NSCollectionViewDiffableDataSource {
-	return NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collectionView, itemProvider)
-}
+// Deprecated: use NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider instead.
+var NewCollectionViewDiffableDataSourceWithCollectionViewItemProvider = NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider
 
 var _nscollectionviewdiffabledatasource_initwithcollectionview_itemprovider_p1_key byte
 
@@ -228,7 +218,8 @@ var _nscollectionviewdiffabledatasource_initwithcollectionview_itemprovider_p1_k
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDiffableDataSourceReference/init(collectionView:itemProvider:)
 func (c NSCollectionViewDiffableDataSource) InitWithCollectionViewItemProvider(collectionView INSCollectionView, itemProvider NSCollectionViewItemCollectionViewIndexPathIObjectHandler) NSCollectionViewDiffableDataSource {
-	_block1, _ := NewNSCollectionViewItemCollectionViewIndexPathIObjectBlock(itemProvider)
+	_block1, _cleanup1 := NewNSCollectionViewItemCollectionViewIndexPathIObjectBlock(itemProvider)
+	defer _cleanup1()
 	rv := objc.Send[NSCollectionViewDiffableDataSource](c.ID, objc.Sel("initWithCollectionView:itemProvider:"), collectionView, _block1)
 	return rv
 }
@@ -273,8 +264,8 @@ func (c NSCollectionViewDiffableDataSource) ItemIdentifierForIndexPath(indexPath
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDiffableDataSourceReference/indexPath(forItemIdentifier:)
 func (c NSCollectionViewDiffableDataSource) IndexPathForItemIdentifier(identifier unsafe.Pointer) foundation.NSIndexPath {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("indexPathForItemIdentifier:"), identifier)
-	return foundation.NSIndexPathFromID(rv)
+	rv := objc.Send[foundation.NSIndexPath](c.ID, objc.Sel("indexPathForItemIdentifier:"), identifier)
+	return foundation.NSIndexPath(rv)
 }
 
 // Returns a representation of the current state of the data in the collection
@@ -438,11 +429,6 @@ func (c NSCollectionViewDiffableDataSource) NumberOfSectionsInCollectionView(col
 // source.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDiffableDataSourceReference/supplementaryViewProvider
-func (c NSCollectionViewDiffableDataSource) SupplementaryViewProvider() NSViewCollectionViewStringIndexPathHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("supplementaryViewProvider"))
-	_ = rv
-	return nil
-}
 func (c NSCollectionViewDiffableDataSource) SetSupplementaryViewProvider(value NSViewCollectionViewStringIndexPathHandler) {
 	block, cleanup := NewNSViewCollectionViewStringIndexPathBlock(value)
 	defer cleanup()

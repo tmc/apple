@@ -126,12 +126,8 @@ func NewNSFilePromiseReceiver() NSFilePromiseReceiver {
 	return rv
 }
 
-// Deprecated: Use [NewNSFilePromiseReceiver] instead.
-//
-//go:fix inline
-func NewFilePromiseReceiver() NSFilePromiseReceiver {
-	return NewNSFilePromiseReceiver()
-}
+// Deprecated: use NewNSFilePromiseReceiver instead.
+var NewFilePromiseReceiver = NewNSFilePromiseReceiver
 
 // See: https://developer.apple.com/documentation/AppKit/NSFilePromiseReceiver/init(pasteboardPropertyList:ofType:)
 func NewNSFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSFilePromiseReceiver {
@@ -140,12 +136,8 @@ func NewNSFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objec
 	return NSFilePromiseReceiverFromID(rv)
 }
 
-// Deprecated: Use [NewNSFilePromiseReceiverWithPasteboardPropertyListOfType] instead.
-//
-//go:fix inline
-func NewFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSFilePromiseReceiver {
-	return NewNSFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList, type_)
-}
+// Deprecated: use NewNSFilePromiseReceiverWithPasteboardPropertyListOfType instead.
+var NewFilePromiseReceiverWithPasteboardPropertyListOfType = NewNSFilePromiseReceiverWithPasteboardPropertyListOfType
 
 // Fulfills the promises at the specified destination.
 //
@@ -173,7 +165,8 @@ func NewFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objecti
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFilePromiseReceiver/receivePromisedFiles(atDestination:options:operationQueue:reader:)
 func (f NSFilePromiseReceiver) ReceivePromisedFilesAtDestinationOptionsOperationQueueReader(destinationDir foundation.NSURL, options foundation.INSDictionary, operationQueue foundation.NSOperationQueue, reader URLErrorHandler) {
-	_block3, _ := NewURLErrorBlock(reader)
+	_block3, _cleanup3 := NewURLErrorBlock(reader)
+	defer _cleanup3()
 	objc.Send[struct{}](f.ID, objc.Sel("receivePromisedFilesAtDestination:options:operationQueue:reader:"), destinationDir, options, operationQueue, _block3)
 }
 

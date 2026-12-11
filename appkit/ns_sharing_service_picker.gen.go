@@ -161,12 +161,8 @@ func NewNSSharingServicePicker() NSSharingServicePicker {
 	return rv
 }
 
-// Deprecated: Use [NewNSSharingServicePicker] instead.
-//
-//go:fix inline
-func NewSharingServicePicker() NSSharingServicePicker {
-	return NewNSSharingServicePicker()
-}
+// Deprecated: use NewNSSharingServicePicker instead.
+var NewSharingServicePicker = NewNSSharingServicePicker
 
 // Creates a new sharing service picker for the selected items.
 //
@@ -200,12 +196,8 @@ func NewNSSharingServicePickerWithItems(items foundation.INSArray) NSSharingServ
 	return NSSharingServicePickerFromID(rv)
 }
 
-// Deprecated: Use [NewNSSharingServicePickerWithItems] instead.
-//
-//go:fix inline
-func NewSharingServicePickerWithItems(items foundation.INSArray) NSSharingServicePicker {
-	return NewNSSharingServicePickerWithItems(items)
-}
+// Deprecated: use NewNSSharingServicePickerWithItems instead.
+var NewSharingServicePickerWithItems = NewNSSharingServicePickerWithItems
 
 // Creates a new sharing service picker for the selected items.
 //

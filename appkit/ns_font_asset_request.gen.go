@@ -121,12 +121,8 @@ func NewNSFontAssetRequest() NSFontAssetRequest {
 	return rv
 }
 
-// Deprecated: Use [NewNSFontAssetRequest] instead.
-//
-//go:fix inline
-func NewFontAssetRequest() NSFontAssetRequest {
-	return NewNSFontAssetRequest()
-}
+// Deprecated: use NewNSFontAssetRequest instead.
+var NewFontAssetRequest = NewNSFontAssetRequest
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/init(fontDescriptors:options:)
 func NewNSFontAssetRequestWithFontDescriptorsOptions(fontDescriptors []NSFontDescriptor, options NSFontAssetRequestOptions) NSFontAssetRequest {
@@ -135,12 +131,8 @@ func NewNSFontAssetRequestWithFontDescriptorsOptions(fontDescriptors []NSFontDes
 	return NSFontAssetRequestFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontAssetRequestWithFontDescriptorsOptions] instead.
-//
-//go:fix inline
-func NewFontAssetRequestWithFontDescriptorsOptions(fontDescriptors []NSFontDescriptor, options NSFontAssetRequestOptions) NSFontAssetRequest {
-	return NewNSFontAssetRequestWithFontDescriptorsOptions(fontDescriptors, options)
-}
+// Deprecated: use NewNSFontAssetRequestWithFontDescriptorsOptions instead.
+var NewFontAssetRequestWithFontDescriptorsOptions = NewNSFontAssetRequestWithFontDescriptorsOptions
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/init(fontDescriptors:options:)
 func (f NSFontAssetRequest) InitWithFontDescriptorsOptions(fontDescriptors []NSFontDescriptor, options NSFontAssetRequestOptions) NSFontAssetRequest {
@@ -150,7 +142,8 @@ func (f NSFontAssetRequest) InitWithFontDescriptorsOptions(fontDescriptors []NSF
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/download(withCompletionHandler:)
 func (f NSFontAssetRequest) DownloadFontAssetsWithCompletionHandler(completionHandler BoolErrorHandler) {
-	_block0, _ := NewBoolErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewBoolErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](f.ID, objc.Sel("downloadFontAssetsWithCompletionHandler:"), _block0)
 }
 
@@ -164,6 +157,6 @@ func (f NSFontAssetRequest) DownloadedFontDescriptors() []NSFontDescriptor {
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/progress
 func (f NSFontAssetRequest) Progress() foundation.Progress {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("progress"))
-	return foundation.ProgressFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSProgress](f.ID, objc.Sel("progress"))
+	return foundation.Progress(rv)
 }

@@ -818,14 +818,14 @@ func NewNSAttributedStringIObjectBlock(handler NSAttributedStringIObjectHandler)
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 int64) objc.ID {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 int64) foundation.NSAttributedString {
 		var primitive objectivec.IObject
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			obj := objectivec.ObjectFromID(primitiveID)
 			primitive = &obj
 		}
-		return handler(primitive, extra0).ID
+		return handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
 }

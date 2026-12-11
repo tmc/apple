@@ -66,41 +66,6 @@
 //   - [Taking Advantage of Third-Party Network Debugging Tools]: Learn about the available third-party network debugging tools.
 //   - [Testing and Debugging L4S in Your App]: Learn how to verify your app on an L4S-capable host and network to improve your app’s responsiveness.
 //
-// # Protocols
-//
-//   - [OSNwAdvertiseDescriptor]
-//   - [OSNwBrowseDescriptor]
-//   - [OSNwBrowseResult]
-//   - [OSNwBrowser]
-//   - [OSNwConnection]
-//   - [OSNwConnectionGroup]
-//   - [OSNwContentContext]
-//   - [OSNwDataTransferReport]
-//   - [OSNwEndpoint]
-//   - [OSNwError]
-//   - [OSNwEstablishmentReport]
-//   - [OSNwEthernetChannel]
-//   - [OSNwFramer]
-//   - [OSNwGroupDescriptor]
-//   - [OSNwInterface]
-//   - [OSNwListener]
-//   - [OSNwObject]
-//   - [OSNwParameters]
-//   - [OSNwPath]
-//   - [OSNwPathMonitor]
-//   - [OSNwPrivacyContext]
-//   - [OSNwProtocolDefinition]
-//   - [OSNwProtocolMetadata]
-//   - [OSNwProtocolOptions]
-//   - [OSNwProtocolStack]
-//   - [OSNwProxyConfig]
-//   - [OSNwRelayHop]
-//   - [OSNwResolutionReport]
-//   - [OSNwResolverConfig]
-//   - [OSNwTXTRecord]
-//   - [OSNwWsRequest]
-//   - [OSNwWsResponse]
-//
 // # Variables
 //
 //   - [KNWErrorDomainWiFiAware]

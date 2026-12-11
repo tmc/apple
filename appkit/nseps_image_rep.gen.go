@@ -103,12 +103,8 @@ func NewNSEPSImageRep() NSEPSImageRep {
 	return rv
 }
 
-// Deprecated: Use [NewNSEPSImageRep] instead.
-//
-//go:fix inline
-func NewEPSImageRep() NSEPSImageRep {
-	return NewNSEPSImageRep()
-}
+// Deprecated: use NewNSEPSImageRep instead.
+var NewEPSImageRep = NewNSEPSImageRep
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -120,12 +116,8 @@ func NewNSEPSImageRepWithCoder(coder foundation.INSCoder) NSEPSImageRep {
 	return NSEPSImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSEPSImageRepWithCoder] instead.
-//
-//go:fix inline
-func NewEPSImageRepWithCoder(coder foundation.INSCoder) NSEPSImageRep {
-	return NewNSEPSImageRepWithCoder(coder)
-}
+// Deprecated: use NewNSEPSImageRepWithCoder instead.
+var NewEPSImageRepWithCoder = NewNSEPSImageRepWithCoder
 
 // Returns a representation of an image initialized with the specified EPS
 // data.
@@ -149,12 +141,8 @@ func NewNSEPSImageRepWithData(epsData foundation.NSData) NSEPSImageRep {
 	return NSEPSImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSEPSImageRepWithData] instead.
-//
-//go:fix inline
-func NewEPSImageRepWithData(epsData foundation.NSData) NSEPSImageRep {
-	return NewNSEPSImageRepWithData(epsData)
-}
+// Deprecated: use NewNSEPSImageRepWithData instead.
+var NewEPSImageRepWithData = NewNSEPSImageRepWithData
 
 // The rectangle that bounds the image representation.
 //
@@ -168,6 +156,6 @@ func (e NSEPSImageRep) BoundingBox() corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEPSImageRep/epsRepresentation
 func (e NSEPSImageRep) EPSRepresentation() foundation.NSData {
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("EPSRepresentation"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](e.ID, objc.Sel("EPSRepresentation"))
+	return foundation.NSData(rv)
 }

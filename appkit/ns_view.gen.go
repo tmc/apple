@@ -241,12 +241,19 @@ type INSView interface {
 	// An array of Core Image filters to apply to the contents of the view and its sublayers.
 	ContentFilters() []coreimage.CIFilter
 	SetContentFilters(value []coreimage.CIFilter)
+	// Defines the corner styles (e.g., square, capsule, concentric, etc) for the view’s corners.
+	CornerConfiguration() unsafe.Pointer
 	// A Boolean value indicating whether the view or one of its ancestors is being drawn for a find indicator.
 	IsDrawingFindIndicator() bool
+	// The effective radius of each corner in the view, calculated based on the corner configuration (`cornerConfiguration`). This value is `nil` when the corner configuration is `nil`.
+	EffectiveCornerRadii() unsafe.Pointer
 	// The menu item containing the view or any of its superviews in the view hierarchy.
 	EnclosingMenuItem() INSMenuItem
 	// The nearest ancestor scroll view that contains the current view.
 	EnclosingScrollView() INSScrollView
+	// Declares whether gesture recognizers should be exclusive in this view and its subviews.
+	ExclusiveGestureBehavior() NSViewExclusiveGestureBehavior
+	SetExclusiveGestureBehavior(value NSViewExclusiveGestureBehavior)
 	// A layout anchor representing the baseline for the topmost line of text in the view.
 	FirstBaselineAnchor() INSLayoutYAxisAnchor
 	// The distance (in points) between the top of the view’s alignment rectangle and its topmost baseline.
@@ -390,6 +397,9 @@ type INSView interface {
 	Superview() INSView
 	// The view’s tag, which is an integer that you use to identify the view within your app.
 	Tag() int
+	// The text selection manager for this view.
+	TextSelectionManager() unsafe.Pointer
+	SetTextSelectionManager(value unsafe.Pointer)
 	// The text for the view’s tooltip.
 	ToolTip() string
 	SetToolTip(value string)
@@ -459,7 +469,7 @@ type INSView interface {
 	// Returns the column header accessibility elements for the table or outline.
 	AccessibilityColumnHeaderUIElements() foundation.INSArray
 	// Returns the column index range of the cell.
-	AccessibilityColumnIndexRange() foundation.Range
+	AccessibilityColumnIndexRange() foundation.NSRange
 	// Returns the column titles for the accessibility element.
 	AccessibilityColumnTitles() foundation.INSArray
 	// Returns the column accessibility elements for the table or outline.
@@ -591,11 +601,11 @@ type INSView interface {
 	// Returns the rich text format (RTF) data that describes the specified range of characters.
 	AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData
 	// Returns the range of characters for the glyph that includes the specified character.
-	AccessibilityRangeForIndex(index int) foundation.Range
+	AccessibilityRangeForIndex(index int) foundation.NSRange
 	// Returns the range of characters in the specified line.
-	AccessibilityRangeForLine(line int) foundation.Range
+	AccessibilityRangeForLine(line int) foundation.NSRange
 	// Returns the range of characters for the glyph at the specified point.
-	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range
+	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange
 	// Returns the type of interface element that the accessibility element represents.
 	AccessibilityRole() NSAccessibilityRole
 	// Returns a localized, human-intelligible description of the accessibility element’s role, such as radio button.
@@ -605,7 +615,7 @@ type INSView interface {
 	// Returns the row header accessibility elements for the table or outline.
 	AccessibilityRowHeaderUIElements() foundation.INSArray
 	// Returns the row index range of the cell.
-	AccessibilityRowIndexRange() foundation.Range
+	AccessibilityRowIndexRange() foundation.NSRange
 	// Returns the row accessibility elements for the table or outline.
 	AccessibilityRows() foundation.INSArray
 	// Returns the type of markers for the ruler.
@@ -629,13 +639,13 @@ type INSView interface {
 	// Returns the currently selected text.
 	AccessibilitySelectedText() string
 	// Returns the range of the currently selected text.
-	AccessibilitySelectedTextRange() foundation.Range
+	AccessibilitySelectedTextRange() foundation.NSRange
 	// Returns an array of ranges for the currently selected text.
 	AccessibilitySelectedTextRanges() []foundation.NSValue
 	// Returns the list of elements that the accessibility element is a title for.
 	AccessibilityServesAsTitleForUIElements() foundation.INSArray
 	// Returns the range of characters that the accessibility element displays.
-	AccessibilitySharedCharacterRange() foundation.Range
+	AccessibilitySharedCharacterRange() foundation.NSRange
 	// Returns the array of elements that shares the keyboard focus with the accessibility element.
 	AccessibilitySharedFocusElements() foundation.INSArray
 	// Returns the other elements that share text with the accessibility element.
@@ -649,7 +659,7 @@ type INSView interface {
 	// Returns the substring for the specified range.
 	AccessibilityStringForRange(range_ foundation.NSRange) string
 	// Returns a range of characters that all have the same style as the specified character.
-	AccessibilityStyleRangeForIndex(index int) foundation.Range
+	AccessibilityStyleRangeForIndex(index int) foundation.NSRange
 	// Returns the specialized interface element type that the accessibility element represents.
 	AccessibilitySubrole() NSAccessibilitySubrole
 	// Returns the tab accessibility elements for the tab view.
@@ -682,7 +692,7 @@ type INSView interface {
 	// Returns the visible cells for the table.
 	AccessibilityVisibleCells() foundation.INSArray
 	// Returns the range of visible characters in the document.
-	AccessibilityVisibleCharacterRange() foundation.Range
+	AccessibilityVisibleCharacterRange() foundation.NSRange
 	// Returns the accessibility element’s visible child accessibility elements.
 	AccessibilityVisibleChildren() foundation.INSArray
 	// Returns the visible columns for the table or outline.
@@ -850,6 +860,8 @@ type INSView interface {
 	HitTest(point corefoundation.CGPoint) INSView
 	// A string that identifies the user interface item.
 	Identifier() NSUserInterfaceItemIdentifier
+	// Invalidates the corner configuration, causing both the configuration and its dependencies to be recomputed.
+	InvalidateCornerConfiguration()
 	// Invalidates the view’s intrinsic content size.
 	InvalidateIntrinsicContentSize()
 	// Returns the Boolean value that determines whether the accessibility element’s alternative UI is currently visible.
@@ -1270,6 +1282,8 @@ type INSView interface {
 	ViewDidChangeBackingProperties()
 	// Informs the view that its effective appearance changed.
 	ViewDidChangeEffectiveAppearance()
+	// Informs the view that its effective corner radii changed. This method should be overridden to apply the corner radii to the view as required.
+	ViewDidChangeEffectiveCornerRadii()
 	// Informs the view of the end of a live resize—the user has finished resizing the view.
 	ViewDidEndLiveResize()
 	// Invoked when the view is hidden, either directly, or in response to an ancestor being hidden.
@@ -1319,12 +1333,8 @@ func NewNSView() NSView {
 	return rv
 }
 
-// Deprecated: Use [NewNSView] instead.
-//
-//go:fix inline
-func NewView() NSView {
-	return NewNSView()
-}
+// Deprecated: use NewNSView instead.
+var NewView = NewNSView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -1341,12 +1351,8 @@ func NewNSViewWithCoder(coder foundation.INSCoder) NSView {
 	return NSViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSViewWithCoder] instead.
-//
-//go:fix inline
-func NewViewWithCoder(coder foundation.INSCoder) NSView {
-	return NewNSViewWithCoder(coder)
-}
+// Deprecated: use NewNSViewWithCoder instead.
+var NewViewWithCoder = NewNSViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -1370,12 +1376,8 @@ func NewNSViewWithFrame(frameRect corefoundation.CGRect) NSView {
 	return NSViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSViewWithFrame] instead.
-//
-//go:fix inline
-func NewViewWithFrame(frameRect corefoundation.CGRect) NSView {
-	return NewNSViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSViewWithFrame instead.
+var NewViewWithFrame = NewNSViewWithFrame
 
 // Restores the view to an initial state so that it can be reused.
 //
@@ -1463,8 +1465,8 @@ func (v NSView) AccessibilityApplicationFocusedUIElement() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityAttributedString(for:)
 func (v NSView) AccessibilityAttributedStringForRange(range_ foundation.NSRange) foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
-	return foundation.NSAttributedStringFromID(rv)
+	rv := objc.Send[foundation.NSAttributedString](v.ID, objc.Sel("accessibilityAttributedStringForRange:"), range_)
+	return foundation.NSAttributedString(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityAttributedUserInputLabels()
@@ -1560,9 +1562,9 @@ func (v NSView) AccessibilityColumnHeaderUIElements() foundation.INSArray {
 // Returns the column index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityColumnIndexRange()
-func (v NSView) AccessibilityColumnIndexRange() foundation.Range {
+func (v NSView) AccessibilityColumnIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](v.ID, objc.Sel("accessibilityColumnIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the column titles for the accessibility element.
@@ -2279,8 +2281,8 @@ func (v NSView) AccessibilityProxy() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRTF(for:)
 func (v NSView) AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("accessibilityRTFForRange:"), range_)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](v.ID, objc.Sel("accessibilityRTFForRange:"), range_)
+	return foundation.NSData(rv)
 }
 
 // Returns the range of characters for the glyph that includes the specified
@@ -2298,9 +2300,9 @@ func (v NSView) AccessibilityRTFForRange(range_ foundation.NSRange) foundation.N
 // additional characters if that character is part of a multicharacter glyph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-func (v NSView) AccessibilityRangeForIndex(index int) foundation.Range {
+func (v NSView) AccessibilityRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](v.ID, objc.Sel("accessibilityRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range of characters in the specified line.
@@ -2313,9 +2315,9 @@ func (v NSView) AccessibilityRangeForIndex(index int) foundation.Range {
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-func (v NSView) AccessibilityRangeForLine(line int) foundation.Range {
+func (v NSView) AccessibilityRangeForLine(line int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](v.ID, objc.Sel("accessibilityRangeForLine:"), line)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range of characters for the glyph at the specified point.
@@ -2327,9 +2329,9 @@ func (v NSView) AccessibilityRangeForLine(line int) foundation.Range {
 // The range of characters that make up the glyph at the given point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-func (v NSView) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range {
+func (v NSView) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](v.ID, objc.Sel("accessibilityRangeForPosition:"), point)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the type of interface element that the accessibility element
@@ -2369,9 +2371,9 @@ func (v NSView) AccessibilityRowHeaderUIElements() foundation.INSArray {
 // Returns the row index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRowIndexRange()
-func (v NSView) AccessibilityRowIndexRange() foundation.Range {
+func (v NSView) AccessibilityRowIndexRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](v.ID, objc.Sel("accessibilityRowIndexRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the row accessibility elements for the table or outline.
@@ -2479,9 +2481,9 @@ func (v NSView) AccessibilitySelectedText() string {
 // Returns the range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySelectedTextRange()
-func (v NSView) AccessibilitySelectedTextRange() foundation.Range {
+func (v NSView) AccessibilitySelectedTextRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](v.ID, objc.Sel("accessibilitySelectedTextRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns an array of ranges for the currently selected text.
@@ -2505,9 +2507,9 @@ func (v NSView) AccessibilityServesAsTitleForUIElements() foundation.INSArray {
 // Returns the range of characters that the accessibility element displays.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySharedCharacterRange()
-func (v NSView) AccessibilitySharedCharacterRange() foundation.Range {
+func (v NSView) AccessibilitySharedCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](v.ID, objc.Sel("accessibilitySharedCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the array of elements that shares the keyboard focus with the
@@ -2584,9 +2586,9 @@ func (v NSView) AccessibilityStringForRange(range_ foundation.NSRange) string {
 // returns only the specified character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-func (v NSView) AccessibilityStyleRangeForIndex(index int) foundation.Range {
+func (v NSView) AccessibilityStyleRangeForIndex(index int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](v.ID, objc.Sel("accessibilityStyleRangeForIndex:"), index)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the specialized interface element type that the accessibility
@@ -2645,8 +2647,8 @@ func (v NSView) AccessibilityTopLevelUIElement() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityURL()
 func (v NSView) AccessibilityURL() foundation.NSURL {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("accessibilityURL"))
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](v.ID, objc.Sel("accessibilityURL"))
+	return foundation.NSURL(rv)
 }
 
 // Returns the human-readable description of the ruler’s units.
@@ -2723,9 +2725,9 @@ func (v NSView) AccessibilityVisibleCells() foundation.INSArray {
 // Returns the range of visible characters in the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityVisibleCharacterRange()
-func (v NSView) AccessibilityVisibleCharacterRange() foundation.Range {
+func (v NSView) AccessibilityVisibleCharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](v.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the accessibility element’s visible child accessibility elements.
@@ -3938,8 +3940,8 @@ func (v NSView) ConvertSizeToView(size corefoundation.CGSize, view INSView) core
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/dataWithEPS(inside:)
 func (v NSView) DataWithEPSInsideRect(rect corefoundation.CGRect) foundation.NSData {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("dataWithEPSInsideRect:"), rect)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](v.ID, objc.Sel("dataWithEPSInsideRect:"), rect)
+	return foundation.NSData(rv)
 }
 
 // Returns PDF data that draws the region of the view within a specified
@@ -3954,8 +3956,8 @@ func (v NSView) DataWithEPSInsideRect(rect corefoundation.CGRect) foundation.NSD
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/dataWithPDF(inside:)
 func (v NSView) DataWithPDFInsideRect(rect corefoundation.CGRect) foundation.NSData {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("dataWithPDFInsideRect:"), rect)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](v.ID, objc.Sel("dataWithPDFInsideRect:"), rect)
+	return foundation.NSData(rv)
 }
 
 // Overridden by subclasses to perform additional actions when subviews are
@@ -4013,8 +4015,8 @@ func (v NSView) DiscardCursorRects() {
 }
 
 // Displays the view and all its subviews if possible, invoking each of the
-// [NSView] methods [lockFocus()], [NSView.DrawRect], and [unlockFocus()] as
-// necessary.
+// [NSView] methods [NSView.LockFocus], [NSView.DrawRect], and
+// [NSView.UnlockFocus] as necessary.
 //
 // # Discussion
 //
@@ -4023,9 +4025,6 @@ func (v NSView) DiscardCursorRects() {
 // covered by the view, and begins displaying from there.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/display()
-//
-// [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/lockFocus()
-// [unlockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/unlockFocus()
 func (v NSView) Display() {
 	objc.Send[struct{}](v.ID, objc.Sel("display"))
 }
@@ -4035,16 +4034,13 @@ func (v NSView) Display() {
 //
 // # Discussion
 //
-// This method invokes the [NSView] methods [lockFocus()], [NSView.DrawRect],
-// and [unlockFocus()] as necessary. If the view isn’t opaque, this method
-// backs up the view hierarchy to the first opaque ancestor, calculates the
-// portion of the opaque ancestor covered by the view, and begins displaying
-// from there.
+// This method invokes the [NSView] methods [NSView.LockFocus],
+// [NSView.DrawRect], and [NSView.UnlockFocus] as necessary. If the view
+// isn’t opaque, this method backs up the view hierarchy to the first opaque
+// ancestor, calculates the portion of the opaque ancestor covered by the
+// view, and begins displaying from there.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/displayIfNeeded()
-//
-// [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/lockFocus()
-// [unlockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/unlockFocus()
 func (v NSView) DisplayIfNeeded() {
 	objc.Send[struct{}](v.ID, objc.Sel("displayIfNeeded"))
 }
@@ -4091,8 +4087,8 @@ func (v NSView) DisplayIfNeededInRectIgnoringOpacity(rect corefoundation.CGRect)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/displayLink(target:selector:)
 func (v NSView) DisplayLinkWithTargetSelector(target objectivec.IObject, selector objc.SEL) quartzcore.CADisplayLink {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
-	return quartzcore.CADisplayLinkFromID(rv)
+	rv := objc.Send[quartzcore.CADisplayLink](v.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
+	return quartzcore.CADisplayLink(rv)
 }
 
 // Acts as [NSView.Display], but confining drawing to a rectangular region of
@@ -4375,12 +4371,10 @@ func (v NSView) EndDocument() {
 // # Discussion
 //
 // This method is invoked after each page is printed. It invokes
-// [unlockFocus()]. This method also generates comments for the bounding box
-// and page fonts, if they were specified as being at the end of the page.
+// [NSView.UnlockFocus]. This method also generates comments for the bounding
+// box and page fonts, if they were specified as being at the end of the page.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/endPage()
-//
-// [unlockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/unlockFocus()
 func (v NSView) EndPage() {
 	objc.Send[struct{}](v.ID, objc.Sel("endPage"))
 }
@@ -4586,6 +4580,14 @@ func (v NSView) HitTest(point corefoundation.CGPoint) INSView {
 func (v NSView) Identifier() NSUserInterfaceItemIdentifier {
 	rv := objc.Send[objc.ID](v.ID, objc.Sel("identifier"))
 	return NSUserInterfaceItemIdentifier(foundation.NSStringFromID(rv).String())
+}
+
+// Invalidates the corner configuration, causing both the configuration and
+// its dependencies to be recomputed.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSView/invalidateCornerConfiguration()
+func (v NSView) InvalidateCornerConfiguration() {
+	objc.Send[struct{}](v.ID, objc.Sel("invalidateCornerConfiguration"))
 }
 
 // Invalidates the view’s intrinsic content size.
@@ -4891,8 +4893,8 @@ func (v NSView) LocationOfPrintRect(rect corefoundation.CGRect) corefoundation.C
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/makeBackingLayer()
 func (v NSView) MakeBackingLayer() quartzcore.CALayer {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("makeBackingLayer"))
-	return quartzcore.CALayerFromID(rv)
+	rv := objc.Send[quartzcore.CALayer](v.ID, objc.Sel("makeBackingLayer"))
+	return quartzcore.CALayer(rv)
 }
 
 // Overridden by subclasses to return a context-sensitive pop-up menu for a
@@ -6897,7 +6899,8 @@ func (v NSView) ShowDefinitionForAttributedStringAtPoint(attrString foundation.N
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/showDefinition(for:range:options:baselineOriginProvider:)
 func (v NSView) ShowDefinitionForAttributedStringRangeOptionsBaselineOriginProvider(attrString foundation.NSAttributedString, targetRange foundation.NSRange, options foundation.INSDictionary, originProvider CGPointNSRangeHandler) {
-	_block3, _ := NewCGPointNSRangeBlock(originProvider)
+	_block3, _cleanup3 := NewCGPointNSRangeBlock(originProvider)
+	defer _cleanup3()
 	objc.Send[struct{}](v.ID, objc.Sel("showDefinitionForAttributedString:range:options:baselineOriginProvider:"), attrString, targetRange, options, _block3)
 }
 
@@ -6957,9 +6960,9 @@ func (v NSView) TranslateOriginToPoint(translation corefoundation.CGPoint) {
 // # Discussion
 //
 // This method performs the shifting of dirty rectangles that an equivalent
-// [scroll(_:by:)] operation would cause, without performing the actual scroll
-// operation. It is only useful in very rare cases where a view implements its
-// own low-level scrolling mechanics.
+// [NSView.ScrollRectBy] operation would cause, without performing the actual
+// scroll operation. It is only useful in very rare cases where a view
+// implements its own low-level scrolling mechanics.
 //
 // This method:
 //
@@ -6977,7 +6980,6 @@ func (v NSView) TranslateOriginToPoint(translation corefoundation.CGPoint) {
 // See: https://developer.apple.com/documentation/AppKit/NSView/translateRectsNeedingDisplay(in:by:)
 //
 // [Transforming View Coordinates To and From Base Space]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CocoaViewsGuide/WorkingWithAViewHierarchy/WorkingWithAViewHierarchy.html#//apple_ref/doc/uid/TP40002978-CH4-SW25
-// [scroll(_:by:)]: https://developer.apple.com/documentation/AppKit/NSView/scroll(_:by:)
 func (v NSView) TranslateRectsNeedingDisplayInRectBy(clipRect corefoundation.CGRect, delta corefoundation.CGSize) {
 	objc.Send[struct{}](v.ID, objc.Sel("translateRectsNeedingDisplayInRect:by:"), clipRect, delta)
 }
@@ -7121,6 +7123,14 @@ func (v NSView) ViewDidChangeBackingProperties() {
 // See: https://developer.apple.com/documentation/AppKit/NSView/viewDidChangeEffectiveAppearance()
 func (v NSView) ViewDidChangeEffectiveAppearance() {
 	objc.Send[struct{}](v.ID, objc.Sel("viewDidChangeEffectiveAppearance"))
+}
+
+// Informs the view that its effective corner radii changed. This method
+// should be overridden to apply the corner radii to the view as required.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSView/viewDidChangeEffectiveCornerRadii()
+func (v NSView) ViewDidChangeEffectiveCornerRadii() {
+	objc.Send[struct{}](v.ID, objc.Sel("viewDidChangeEffectiveCornerRadii"))
 }
 
 // Informs the view of the end of a live resize—the user has finished
@@ -7808,14 +7818,12 @@ func (v NSView) CanBecomeKeyView() bool {
 //
 // Check the value of this property before attempting to force drawing to a
 // specific context. For example, if the value of this property is false, do
-// not call [lockFocus()] or do issue any drawing commands from the view. You
-// do not need to check whether drawing can occur when calling the
+// not call [NSView.LockFocus] or do issue any drawing commands from the view.
+// You do not need to check whether drawing can occur when calling the
 // [NSView.Display] method or any of its related methods. The display methods
 // perform appropriate checks before asking the view to draw itself.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/canDraw
-//
-// [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/lockFocus()
 func (v NSView) CanDraw() bool {
 	rv := objc.Send[bool](v.ID, objc.Sel("canDraw"))
 	return rv
@@ -7981,8 +7989,8 @@ func (v NSView) SetClipsToBounds(value bool) {
 //
 // [compositingFilter]: https://developer.apple.com/documentation/QuartzCore/CALayer/compositingFilter
 func (v NSView) CompositingFilter() coreimage.CIFilter {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("compositingFilter"))
-	return coreimage.CIFilterFromID(objc.ID(rv))
+	rv := objc.Send[coreimage.CIFilter](v.ID, objc.Sel("compositingFilter"))
+	return coreimage.CIFilter(rv)
 }
 func (v NSView) SetCompositingFilter(value coreimage.CIFilter) {
 	objc.Send[struct{}](v.ID, objc.Sel("setCompositingFilter:"), value)
@@ -8028,6 +8036,15 @@ func (v NSView) SetContentFilters(value []coreimage.CIFilter) {
 	objc.Send[struct{}](v.ID, objc.Sel("setContentFilters:"), objectivec.IObjectSliceToNSArray(value))
 }
 
+// Defines the corner styles (e.g., square, capsule, concentric, etc) for the
+// view’s corners.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSView/cornerConfiguration
+func (v NSView) CornerConfiguration() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](v.ID, objc.Sel("cornerConfiguration"))
+	return rv
+}
+
 // A Boolean value indicating whether the view or one of its ancestors is
 // being drawn for a find indicator.
 //
@@ -8040,6 +8057,16 @@ func (v NSView) SetContentFilters(value []coreimage.CIFilter) {
 // See: https://developer.apple.com/documentation/AppKit/NSView/isDrawingFindIndicator
 func (v NSView) IsDrawingFindIndicator() bool {
 	rv := objc.Send[bool](v.ID, objc.Sel("isDrawingFindIndicator"))
+	return rv
+}
+
+// The effective radius of each corner in the view, calculated based on the
+// corner configuration (`cornerConfiguration`). This value is `nil` when the
+// corner configuration is `nil`.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSView/effectiveCornerRadii
+func (v NSView) EffectiveCornerRadii() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](v.ID, objc.Sel("effectiveCornerRadii"))
 	return rv
 }
 
@@ -8069,6 +8096,27 @@ func (v NSView) EnclosingMenuItem() INSMenuItem {
 func (v NSView) EnclosingScrollView() INSScrollView {
 	rv := objc.Send[objc.ID](v.ID, objc.Sel("enclosingScrollView"))
 	return NSScrollViewFromID(objc.ID(rv))
+}
+
+// Declares whether gesture recognizers should be exclusive in this view and
+// its subviews.
+//
+// # Discussion
+//
+// When a view is set to `XCUIElementTypeExclusive`, and one or more of its
+// gesture recognizers is active, a second input event will not activate any
+// further gesture recognizers, unless that event hit tests to this view or
+// its subviews.
+//
+// Defaults to `XCUIElementTypeInherit`.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSView/exclusiveGestureBehavior-swift.property
+func (v NSView) ExclusiveGestureBehavior() NSViewExclusiveGestureBehavior {
+	rv := objc.Send[NSViewExclusiveGestureBehavior](v.ID, objc.Sel("exclusiveGestureBehavior"))
+	return NSViewExclusiveGestureBehavior(rv)
+}
+func (v NSView) SetExclusiveGestureBehavior(value NSViewExclusiveGestureBehavior) {
+	objc.Send[struct{}](v.ID, objc.Sel("setExclusiveGestureBehavior:"), value)
 }
 
 // A layout anchor representing the baseline for the topmost line of text in
@@ -8550,8 +8598,8 @@ func (v NSView) LastBaselineOffsetFromBottom() float64 {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/layer
 func (v NSView) Layer() quartzcore.CALayer {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("layer"))
-	return quartzcore.CALayerFromID(objc.ID(rv))
+	rv := objc.Send[quartzcore.CALayer](v.ID, objc.Sel("layer"))
+	return quartzcore.CALayer(rv)
 }
 func (v NSView) SetLayer(value quartzcore.CALayer) {
 	objc.Send[struct{}](v.ID, objc.Sel("setLayer:"), value)
@@ -8915,8 +8963,8 @@ func (v NSView) OpaqueAncestor() INSView {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/pageFooter
 func (v NSView) PageFooter() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("pageFooter"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](v.ID, objc.Sel("pageFooter"))
+	return foundation.NSAttributedString(rv)
 }
 
 // A default header string that includes the print job title and date.
@@ -8933,8 +8981,8 @@ func (v NSView) PageFooter() foundation.NSAttributedString {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/pageHeader
 func (v NSView) PageHeader() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("pageHeader"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](v.ID, objc.Sel("pageHeader"))
+	return foundation.NSAttributedString(rv)
 }
 
 // A Boolean value indicating whether the view posts notifications when its
@@ -9372,6 +9420,23 @@ func (v NSView) Superview() INSView {
 func (v NSView) Tag() int {
 	rv := objc.Send[int](v.ID, objc.Sel("tag"))
 	return rv
+}
+
+// The text selection manager for this view.
+//
+// # Discussion
+//
+// Setting this property installs gesture recognizers and configures the view
+// to handle text selection interactions. Setting it to `nil` removes text
+// selection support. The default value is `nil`.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSView/textSelectionManager
+func (v NSView) TextSelectionManager() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](v.ID, objc.Sel("textSelectionManager"))
+	return rv
+}
+func (v NSView) SetTextSelectionManager(value unsafe.Pointer) {
+	objc.Send[struct{}](v.ID, objc.Sel("setTextSelectionManager:"), value)
 }
 
 // The text for the view’s tooltip.

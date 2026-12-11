@@ -99,12 +99,8 @@ func NewNSSliderAccessoryBehavior() NSSliderAccessoryBehavior {
 	return rv
 }
 
-// Deprecated: Use [NewNSSliderAccessoryBehavior] instead.
-//
-//go:fix inline
-func NewSliderAccessoryBehavior() NSSliderAccessoryBehavior {
-	return NewNSSliderAccessoryBehavior()
-}
+// Deprecated: use NewNSSliderAccessoryBehavior instead.
+var NewSliderAccessoryBehavior = NewNSSliderAccessoryBehavior
 
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessoryBehavior/init(coder:)
 func NewNSSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAccessoryBehavior {
@@ -113,12 +109,8 @@ func NewNSSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAc
 	return NSSliderAccessoryBehaviorFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderAccessoryBehaviorWithCoder] instead.
-//
-//go:fix inline
-func NewSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAccessoryBehavior {
-	return NewNSSliderAccessoryBehaviorWithCoder(coder)
-}
+// Deprecated: use NewNSSliderAccessoryBehaviorWithCoder instead.
+var NewSliderAccessoryBehaviorWithCoder = NewNSSliderAccessoryBehaviorWithCoder
 
 // The action is sent to the target on interaction.
 //
@@ -130,12 +122,8 @@ func NewNSSliderAccessoryBehaviorWithTargetAction(target objectivec.IObject, act
 	return NSSliderAccessoryBehaviorFromID(rv)
 }
 
-// Deprecated: Use [NewNSSliderAccessoryBehaviorWithTargetAction] instead.
-//
-//go:fix inline
-func NewSliderAccessoryBehaviorWithTargetAction(target objectivec.IObject, action objc.SEL) NSSliderAccessoryBehavior {
-	return NewNSSliderAccessoryBehaviorWithTargetAction(target, action)
-}
+// Deprecated: use NewNSSliderAccessoryBehaviorWithTargetAction instead.
+var NewSliderAccessoryBehaviorWithTargetAction = NewNSSliderAccessoryBehaviorWithTargetAction
 
 // Override point for custom subclasses to handle interaction.
 //
@@ -161,7 +149,8 @@ func (s NSSliderAccessoryBehavior) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessoryBehavior/init(handler:)
 func (_NSSliderAccessoryBehaviorClass NSSliderAccessoryBehaviorClass) BehaviorWithHandler(handler SliderAccessoryHandler) NSSliderAccessoryBehavior {
-	_block0, _ := NewSliderAccessoryBlock(handler)
+	_block0, _cleanup0 := NewSliderAccessoryBlock(handler)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](objc.ID(_NSSliderAccessoryBehaviorClass.class), objc.Sel("behaviorWithHandler:"), _block0)
 	return NSSliderAccessoryBehaviorFromID(rv)
 }

@@ -227,12 +227,9 @@ type NSGestureRecognizerDelegateConfig struct {
 
 // NewNSGestureRecognizerDelegate creates an Objective-C object implementing the [NSGestureRecognizerDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSGestureRecognizerDelegateObject] satisfies the [NSGestureRecognizerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -241,177 +238,173 @@ type NSGestureRecognizerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsgesturerecognizerdelegate
 func NewNSGestureRecognizerDelegate(config NSGestureRecognizerDelegateConfig) NSGestureRecognizerDelegateObject {
-	instance, err := delegateClassNSGestureRecognizerDelegate.New(&config, []bool{
-		config.ShouldAttemptToRecognizeWithEvent != nil,
-		config.ShouldBegin != nil,
-		config.ShouldRecognizeSimultaneouslyWithGestureRecognizer != nil,
-		config.ShouldRequireFailureOfGestureRecognizer != nil,
-		config.ShouldBeRequiredToFailByGestureRecognizer != nil,
-		config.ShouldReceiveTouch != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSGestureRecognizerDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSGestureRecognizerDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ShouldAttemptToRecognizeWithEvent != nil {
+		fn := config.ShouldAttemptToRecognizeWithEvent
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("gestureRecognizer:shouldAttemptToRecognizeWithEvent:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, eventID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldAttemptToRecognizeWithEvent:")
+					}
+				}()
+				gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
+				event := NSEventFromID(eventID)
+				_delegateResult := fn(gestureRecognizer, event)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.ShouldBegin != nil {
+		fn := config.ShouldBegin
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("gestureRecognizerShouldBegin:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizerShouldBegin:")
+					}
+				}()
+				gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
+				_delegateResult := fn(gestureRecognizer)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldRecognizeSimultaneouslyWithGestureRecognizer != nil {
+		fn := config.ShouldRecognizeSimultaneouslyWithGestureRecognizer
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, otherGestureRecognizerID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:")
+					}
+				}()
+				gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
+				otherGestureRecognizer := NSGestureRecognizerFromID(otherGestureRecognizerID)
+				_delegateResult := fn(gestureRecognizer, otherGestureRecognizer)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldRequireFailureOfGestureRecognizer != nil {
+		fn := config.ShouldRequireFailureOfGestureRecognizer
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("gestureRecognizer:shouldRequireFailureOfGestureRecognizer:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, otherGestureRecognizerID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldRequireFailureOfGestureRecognizer:")
+					}
+				}()
+				gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
+				otherGestureRecognizer := NSGestureRecognizerFromID(otherGestureRecognizerID)
+				_delegateResult := fn(gestureRecognizer, otherGestureRecognizer)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldBeRequiredToFailByGestureRecognizer != nil {
+		fn := config.ShouldBeRequiredToFailByGestureRecognizer
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("gestureRecognizer:shouldBeRequiredToFailByGestureRecognizer:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, otherGestureRecognizerID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldBeRequiredToFailByGestureRecognizer:")
+					}
+				}()
+				gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
+				otherGestureRecognizer := NSGestureRecognizerFromID(otherGestureRecognizerID)
+				_delegateResult := fn(gestureRecognizer, otherGestureRecognizer)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldReceiveTouch != nil {
+		fn := config.ShouldReceiveTouch
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("gestureRecognizer:shouldReceiveTouch:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, touchID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldReceiveTouch:")
+					}
+				}()
+				gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
+				touch := NSTouchFromID(touchID)
+				_delegateResult := fn(gestureRecognizer, touch)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSGestureRecognizerDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSGestureRecognizerDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSGestureRecognizerDelegateObjectFromID(instance)
 }
-
-// delegateClassNSGestureRecognizerDelegate holds the Objective-C classes behind
-// [NewNSGestureRecognizerDelegate]. Its methods are shared by every object and find the
-// object's [NSGestureRecognizerDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSGestureRecognizerDelegate = objc.NewDelegateClass("NSGestureRecognizerDelegate",
-	objc.DelegateMethod{
-		Selector: "gestureRecognizer:shouldAttemptToRecognizeWithEvent:",
-		Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, eventID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSGestureRecognizerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldAttemptToRecognizeWithEvent == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldAttemptToRecognizeWithEvent
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldAttemptToRecognizeWithEvent:")
-				}
-			}()
-			gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
-			event := NSEventFromID(eventID)
-			_delegateResult = fn(gestureRecognizer, event)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "gestureRecognizerShouldBegin:",
-		Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSGestureRecognizerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldBegin == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldBegin
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizerShouldBegin:")
-				}
-			}()
-			gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
-			_delegateResult = fn(gestureRecognizer)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:",
-		Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, otherGestureRecognizerID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSGestureRecognizerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldRecognizeSimultaneouslyWithGestureRecognizer == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldRecognizeSimultaneouslyWithGestureRecognizer
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:")
-				}
-			}()
-			gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
-			otherGestureRecognizer := NSGestureRecognizerFromID(otherGestureRecognizerID)
-			_delegateResult = fn(gestureRecognizer, otherGestureRecognizer)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "gestureRecognizer:shouldRequireFailureOfGestureRecognizer:",
-		Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, otherGestureRecognizerID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSGestureRecognizerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldRequireFailureOfGestureRecognizer == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldRequireFailureOfGestureRecognizer
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldRequireFailureOfGestureRecognizer:")
-				}
-			}()
-			gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
-			otherGestureRecognizer := NSGestureRecognizerFromID(otherGestureRecognizerID)
-			_delegateResult = fn(gestureRecognizer, otherGestureRecognizer)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "gestureRecognizer:shouldBeRequiredToFailByGestureRecognizer:",
-		Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, otherGestureRecognizerID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSGestureRecognizerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldBeRequiredToFailByGestureRecognizer == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldBeRequiredToFailByGestureRecognizer
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldBeRequiredToFailByGestureRecognizer:")
-				}
-			}()
-			gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
-			otherGestureRecognizer := NSGestureRecognizerFromID(otherGestureRecognizerID)
-			_delegateResult = fn(gestureRecognizer, otherGestureRecognizer)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "gestureRecognizer:shouldReceiveTouch:",
-		Fn: func(self objc.ID, _cmd objc.SEL, gestureRecognizerID objc.ID, touchID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSGestureRecognizerDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldReceiveTouch == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldReceiveTouch
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSGestureRecognizerDelegate", "gestureRecognizer:shouldReceiveTouch:")
-				}
-			}()
-			gestureRecognizer := NSGestureRecognizerFromID(gestureRecognizerID)
-			touch := NSTouchFromID(touchID)
-			_delegateResult = fn(gestureRecognizer, touch)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

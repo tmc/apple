@@ -149,12 +149,8 @@ func NewNSPanGestureRecognizer() NSPanGestureRecognizer {
 	return rv
 }
 
-// Deprecated: Use [NewNSPanGestureRecognizer] instead.
-//
-//go:fix inline
-func NewPanGestureRecognizer() NSPanGestureRecognizer {
-	return NewNSPanGestureRecognizer()
-}
+// Deprecated: use NewNSPanGestureRecognizer instead.
+var NewPanGestureRecognizer = NewNSPanGestureRecognizer
 
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
 func NewNSPanGestureRecognizerWithCoder(coder foundation.INSCoder) NSPanGestureRecognizer {
@@ -163,12 +159,8 @@ func NewNSPanGestureRecognizerWithCoder(coder foundation.INSCoder) NSPanGestureR
 	return NSPanGestureRecognizerFromID(rv)
 }
 
-// Deprecated: Use [NewNSPanGestureRecognizerWithCoder] instead.
-//
-//go:fix inline
-func NewPanGestureRecognizerWithCoder(coder foundation.INSCoder) NSPanGestureRecognizer {
-	return NewNSPanGestureRecognizerWithCoder(coder)
-}
+// Deprecated: use NewNSPanGestureRecognizerWithCoder instead.
+var NewPanGestureRecognizerWithCoder = NewNSPanGestureRecognizerWithCoder
 
 // Initializes the gesture recognizer with the specified target and action
 // information.
@@ -202,12 +194,8 @@ func NewNSPanGestureRecognizerWithTargetAction(target objectivec.IObject, action
 	return NSPanGestureRecognizerFromID(rv)
 }
 
-// Deprecated: Use [NewNSPanGestureRecognizerWithTargetAction] instead.
-//
-//go:fix inline
-func NewPanGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSPanGestureRecognizer {
-	return NewNSPanGestureRecognizerWithTargetAction(target, action)
-}
+// Deprecated: use NewNSPanGestureRecognizerWithTargetAction instead.
+var NewPanGestureRecognizerWithTargetAction = NewNSPanGestureRecognizerWithTargetAction
 
 // The distance traveled by the mouse during the gesture.
 //

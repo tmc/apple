@@ -104,12 +104,8 @@ func NewVNTextObservation() VNTextObservation {
 	return rv
 }
 
-// Deprecated: Use [NewVNTextObservation] instead.
-//
-//go:fix inline
-func NewTextObservation() VNTextObservation {
-	return NewVNTextObservation()
-}
+// Deprecated: use NewVNTextObservation instead.
+var NewTextObservation = NewVNTextObservation
 
 // Creates a rectangle observation from its corner points.
 //
@@ -130,12 +126,8 @@ func NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLef
 	return VNTextObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight] instead.
-//
-//go:fix inline
-func NewTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNTextObservation {
-	return NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision, topLeft, bottomLeft, bottomRight, topRight)
-}
+// Deprecated: use NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight instead.
+var NewTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight = NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight
 
 // Creates a rectangle observation from its corner points.
 //
@@ -156,12 +148,8 @@ func NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightB
 	return VNTextObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft] instead.
-//
-//go:fix inline
-func NewTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNTextObservation {
-	return NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision, topLeft, topRight, bottomRight, bottomLeft)
-}
+// Deprecated: use NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft instead.
+var NewTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft = NewVNTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft
 
 // Creates an observation with a bounding box.
 //
@@ -175,12 +163,8 @@ func NewVNTextObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNTe
 	return VNTextObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNTextObservationWithBoundingBox] instead.
-//
-//go:fix inline
-func NewTextObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNTextObservation {
-	return NewVNTextObservationWithBoundingBox(boundingBox)
-}
+// Deprecated: use NewVNTextObservationWithBoundingBox instead.
+var NewTextObservationWithBoundingBox = NewVNTextObservationWithBoundingBox
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNTextObservationWithCoder(coder foundation.INSCoder) VNTextObservation {
@@ -189,12 +173,8 @@ func NewVNTextObservationWithCoder(coder foundation.INSCoder) VNTextObservation 
 	return VNTextObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNTextObservationWithCoder] instead.
-//
-//go:fix inline
-func NewTextObservationWithCoder(coder foundation.INSCoder) VNTextObservation {
-	return NewVNTextObservationWithCoder(coder)
-}
+// Deprecated: use NewVNTextObservationWithCoder instead.
+var NewTextObservationWithCoder = NewVNTextObservationWithCoder
 
 // Creates an observation with a revision number and bounding box.
 //
@@ -210,12 +190,8 @@ func NewVNTextObservationWithRequestRevisionBoundingBox(requestRevision uint, bo
 	return VNTextObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNTextObservationWithRequestRevisionBoundingBox] instead.
-//
-//go:fix inline
-func NewTextObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNTextObservation {
-	return NewVNTextObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
-}
+// Deprecated: use NewVNTextObservationWithRequestRevisionBoundingBox instead.
+var NewTextObservationWithRequestRevisionBoundingBox = NewVNTextObservationWithRequestRevisionBoundingBox
 
 // An array of detected individual character bounding boxes.
 //

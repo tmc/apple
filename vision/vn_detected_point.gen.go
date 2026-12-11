@@ -101,12 +101,8 @@ func NewVNDetectedPoint() VNDetectedPoint {
 	return rv
 }
 
-// Deprecated: Use [NewVNDetectedPoint] instead.
-//
-//go:fix inline
-func NewDetectedPoint() VNDetectedPoint {
-	return NewVNDetectedPoint()
-}
+// Deprecated: use NewVNDetectedPoint instead.
+var NewDetectedPoint = NewVNDetectedPoint
 
 // See: https://developer.apple.com/documentation/Vision/VNPoint/init(coder:)
 func NewVNDetectedPointWithCoder(coder foundation.INSCoder) VNDetectedPoint {
@@ -115,12 +111,8 @@ func NewVNDetectedPointWithCoder(coder foundation.INSCoder) VNDetectedPoint {
 	return VNDetectedPointFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectedPointWithCoder] instead.
-//
-//go:fix inline
-func NewDetectedPointWithCoder(coder foundation.INSCoder) VNDetectedPoint {
-	return NewVNDetectedPointWithCoder(coder)
-}
+// Deprecated: use NewVNDetectedPointWithCoder instead.
+var NewDetectedPointWithCoder = NewVNDetectedPointWithCoder
 
 // Creates a point object from the specified Core Graphics point.
 //
@@ -133,12 +125,8 @@ func NewVNDetectedPointWithLocation(location corefoundation.CGPoint) VNDetectedP
 	return VNDetectedPointFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectedPointWithLocation] instead.
-//
-//go:fix inline
-func NewDetectedPointWithLocation(location corefoundation.CGPoint) VNDetectedPoint {
-	return NewVNDetectedPointWithLocation(location)
-}
+// Deprecated: use NewVNDetectedPointWithLocation instead.
+var NewDetectedPointWithLocation = NewVNDetectedPointWithLocation
 
 // Creates a point object with the specified coordinates.
 //
@@ -153,12 +141,8 @@ func NewVNDetectedPointWithXY(x float64, y float64) VNDetectedPoint {
 	return VNDetectedPointFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectedPointWithXY] instead.
-//
-//go:fix inline
-func NewDetectedPointWithXY(x float64, y float64) VNDetectedPoint {
-	return NewVNDetectedPointWithXY(x, y)
-}
+// Deprecated: use NewVNDetectedPointWithXY instead.
+var NewDetectedPointWithXY = NewVNDetectedPointWithXY
 
 // A confidence score that indicates the detected point’s accuracy.
 //

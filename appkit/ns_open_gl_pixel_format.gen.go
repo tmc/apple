@@ -119,12 +119,8 @@ func NewNSOpenGLPixelFormat() NSOpenGLPixelFormat {
 	return rv
 }
 
-// Deprecated: Use [NewNSOpenGLPixelFormat] instead.
-//
-//go:fix inline
-func NewOpenGLPixelFormat() NSOpenGLPixelFormat {
-	return NewNSOpenGLPixelFormat()
-}
+// Deprecated: use NewNSOpenGLPixelFormat instead.
+var NewOpenGLPixelFormat = NewNSOpenGLPixelFormat
 
 // Returns an OpenGL pixel format object initialized with specified pixel
 // format attributes.
@@ -177,12 +173,8 @@ func NewNSOpenGLPixelFormatWithAttributes(attribs NSOpenGLPixelFormatAttribute) 
 	return NSOpenGLPixelFormatFromID(rv)
 }
 
-// Deprecated: Use [NewNSOpenGLPixelFormatWithAttributes] instead.
-//
-//go:fix inline
-func NewOpenGLPixelFormatWithAttributes(attribs NSOpenGLPixelFormatAttribute) NSOpenGLPixelFormat {
-	return NewNSOpenGLPixelFormatWithAttributes(attribs)
-}
+// Deprecated: use NewNSOpenGLPixelFormatWithAttributes instead.
+var NewOpenGLPixelFormatWithAttributes = NewNSOpenGLPixelFormatWithAttributes
 
 // Returns an OpenGL pixel format object initialized with using an existing
 // CGL pixel format object.
@@ -212,12 +204,8 @@ func NewNSOpenGLPixelFormatWithCGLPixelFormatObj(format unsafe.Pointer) NSOpenGL
 	return NSOpenGLPixelFormatFromID(rv)
 }
 
-// Deprecated: Use [NewNSOpenGLPixelFormatWithCGLPixelFormatObj] instead.
-//
-//go:fix inline
-func NewOpenGLPixelFormatWithCGLPixelFormatObj(format unsafe.Pointer) NSOpenGLPixelFormat {
-	return NewNSOpenGLPixelFormatWithCGLPixelFormatObj(format)
-}
+// Deprecated: use NewNSOpenGLPixelFormatWithCGLPixelFormatObj instead.
+var NewOpenGLPixelFormatWithCGLPixelFormatObj = NewNSOpenGLPixelFormatWithCGLPixelFormatObj
 
 // See: https://developer.apple.com/documentation/AppKit/NSOpenGLPixelFormat/init(coder:)
 func NewNSOpenGLPixelFormatWithCoder(coder foundation.INSCoder) NSOpenGLPixelFormat {
@@ -226,12 +214,8 @@ func NewNSOpenGLPixelFormatWithCoder(coder foundation.INSCoder) NSOpenGLPixelFor
 	return NSOpenGLPixelFormatFromID(rv)
 }
 
-// Deprecated: Use [NewNSOpenGLPixelFormatWithCoder] instead.
-//
-//go:fix inline
-func NewOpenGLPixelFormatWithCoder(coder foundation.INSCoder) NSOpenGLPixelFormat {
-	return NewNSOpenGLPixelFormatWithCoder(coder)
-}
+// Deprecated: use NewNSOpenGLPixelFormatWithCoder instead.
+var NewOpenGLPixelFormatWithCoder = NewNSOpenGLPixelFormatWithCoder
 
 // Returns an OpenGL pixel format object initialized with specified pixel
 // format attribute data.
@@ -243,12 +227,8 @@ func NewNSOpenGLPixelFormatWithData(attribs foundation.NSData) NSOpenGLPixelForm
 	return NSOpenGLPixelFormatFromID(rv)
 }
 
-// Deprecated: Use [NewNSOpenGLPixelFormatWithData] instead.
-//
-//go:fix inline
-func NewOpenGLPixelFormatWithData(attribs foundation.NSData) NSOpenGLPixelFormat {
-	return NewNSOpenGLPixelFormatWithData(attribs)
-}
+// Deprecated: use NewNSOpenGLPixelFormatWithData instead.
+var NewOpenGLPixelFormatWithData = NewNSOpenGLPixelFormatWithData
 
 func (o NSOpenGLPixelFormat) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)

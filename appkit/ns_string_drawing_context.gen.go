@@ -134,12 +134,8 @@ func NewNSStringDrawingContext() NSStringDrawingContext {
 	return rv
 }
 
-// Deprecated: Use [NewNSStringDrawingContext] instead.
-//
-//go:fix inline
-func NewStringDrawingContext() NSStringDrawingContext {
-	return NewNSStringDrawingContext()
-}
+// Deprecated: use NewNSStringDrawingContext instead.
+var NewStringDrawingContext = NewNSStringDrawingContext
 
 // The scale factor that determines the smallest font size to use during
 // drawing.

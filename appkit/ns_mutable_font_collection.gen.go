@@ -52,10 +52,8 @@ func (nc NSMutableFontCollectionClass) Alloc() NSMutableFontCollection {
 //
 // # Getting the Font Descriptors
 //
-//   - [NSMutableFontCollection.SetQueryDescriptors]: The font descriptors to include in query results.
 //   - [NSMutableFontCollection.AddQueryForDescriptors]: Edits the query and exclusion arrays by adding the specified font descriptors.
 //   - [NSMutableFontCollection.RemoveQueryForDescriptors]: Edits the query and exclusion arrays by removing the specified font descriptors.
-//   - [NSMutableFontCollection.SetExclusionDescriptors]: The font descriptors to exclude from query results.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMutableFontCollection
 type NSMutableFontCollection struct {
@@ -76,10 +74,8 @@ func NSMutableFontCollectionFromID(id objc.ID) NSMutableFontCollection {
 //
 // # Getting the Font Descriptors
 //
-//   - [INSMutableFontCollection.SetQueryDescriptors]: The font descriptors to include in query results.
 //   - [INSMutableFontCollection.AddQueryForDescriptors]: Edits the query and exclusion arrays by adding the specified font descriptors.
 //   - [INSMutableFontCollection.RemoveQueryForDescriptors]: Edits the query and exclusion arrays by removing the specified font descriptors.
-//   - [INSMutableFontCollection.SetExclusionDescriptors]: The font descriptors to exclude from query results.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMutableFontCollection
 type INSMutableFontCollection interface {
@@ -87,14 +83,10 @@ type INSMutableFontCollection interface {
 
 	// Topic: Getting the Font Descriptors
 
-	// The font descriptors to include in query results.
-	SetQueryDescriptors(value []NSFontDescriptor)
 	// Edits the query and exclusion arrays by adding the specified font descriptors.
 	AddQueryForDescriptors(descriptors []NSFontDescriptor)
 	// Edits the query and exclusion arrays by removing the specified font descriptors.
 	RemoveQueryForDescriptors(descriptors []NSFontDescriptor)
-	// The font descriptors to exclude from query results.
-	SetExclusionDescriptors(value []NSFontDescriptor)
 }
 
 // Init initializes the instance.
@@ -116,12 +108,8 @@ func NewNSMutableFontCollection() NSMutableFontCollection {
 	return rv
 }
 
-// Deprecated: Use [NewNSMutableFontCollection] instead.
-//
-//go:fix inline
-func NewMutableFontCollection() NSMutableFontCollection {
-	return NewNSMutableFontCollection()
-}
+// Deprecated: use NewNSMutableFontCollection instead.
+var NewMutableFontCollection = NewNSMutableFontCollection
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontCollection/init(coder:)
 func NewNSMutableFontCollectionWithCoder(coder foundation.INSCoder) NSMutableFontCollection {
@@ -130,12 +118,8 @@ func NewNSMutableFontCollectionWithCoder(coder foundation.INSCoder) NSMutableFon
 	return NSMutableFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableFontCollectionWithCoder] instead.
-//
-//go:fix inline
-func NewMutableFontCollectionWithCoder(coder foundation.INSCoder) NSMutableFontCollection {
-	return NewNSMutableFontCollectionWithCoder(coder)
-}
+// Deprecated: use NewNSMutableFontCollectionWithCoder instead.
+var NewMutableFontCollectionWithCoder = NewNSMutableFontCollectionWithCoder
 
 // Creates a mutable font collection containing the fonts that match the
 // specified font descriptors.
@@ -153,12 +137,8 @@ func NewNSMutableFontCollectionWithDescriptors(queryDescriptors []NSFontDescript
 	return NSMutableFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableFontCollectionWithDescriptors] instead.
-//
-//go:fix inline
-func NewMutableFontCollectionWithDescriptors(queryDescriptors []NSFontDescriptor) NSMutableFontCollection {
-	return NewNSMutableFontCollectionWithDescriptors(queryDescriptors)
-}
+// Deprecated: use NewNSMutableFontCollectionWithDescriptors instead.
+var NewMutableFontCollectionWithDescriptors = NewNSMutableFontCollectionWithDescriptors
 
 // Creates a mutable font collection containing fonts suitable for the
 // specified locale.
@@ -175,12 +155,8 @@ func NewNSMutableFontCollectionWithLocale(locale foundation.NSLocale) NSMutableF
 	return NSMutableFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableFontCollectionWithLocale] instead.
-//
-//go:fix inline
-func NewMutableFontCollectionWithLocale(locale foundation.NSLocale) NSMutableFontCollection {
-	return NewNSMutableFontCollectionWithLocale(locale)
-}
+// Deprecated: use NewNSMutableFontCollectionWithLocale instead.
+var NewMutableFontCollectionWithLocale = NewNSMutableFontCollectionWithLocale
 
 // Creates a mutable named font collection object.
 //
@@ -196,12 +172,8 @@ func NewNSMutableFontCollectionWithName(name NSFontCollectionName) NSMutableFont
 	return NSMutableFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableFontCollectionWithName] instead.
-//
-//go:fix inline
-func NewMutableFontCollectionWithName(name NSFontCollectionName) NSMutableFontCollection {
-	return NewNSMutableFontCollectionWithName(name)
-}
+// Deprecated: use NewNSMutableFontCollectionWithName instead.
+var NewMutableFontCollectionWithName = NewNSMutableFontCollectionWithName
 
 // Creates a mutable font collection with the specified name and font
 // visibility.
@@ -220,12 +192,8 @@ func NewNSMutableFontCollectionWithNameVisibility(name NSFontCollectionName, vis
 	return NSMutableFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSMutableFontCollectionWithNameVisibility] instead.
-//
-//go:fix inline
-func NewMutableFontCollectionWithNameVisibility(name NSFontCollectionName, visibility NSFontCollectionVisibility) NSMutableFontCollection {
-	return NewNSMutableFontCollectionWithNameVisibility(name, visibility)
-}
+// Deprecated: use NewNSMutableFontCollectionWithNameVisibility instead.
+var NewMutableFontCollectionWithNameVisibility = NewNSMutableFontCollectionWithNameVisibility
 
 // Edits the query and exclusion arrays by adding the specified font
 // descriptors.
@@ -245,18 +213,4 @@ func (m NSMutableFontCollection) AddQueryForDescriptors(descriptors []NSFontDesc
 // See: https://developer.apple.com/documentation/AppKit/NSMutableFontCollection/removeQuery(for:)
 func (m NSMutableFontCollection) RemoveQueryForDescriptors(descriptors []NSFontDescriptor) {
 	objc.Send[struct{}](m.ID, objc.Sel("removeQueryForDescriptors:"), objectivec.IObjectSliceToNSArray(descriptors))
-}
-
-// SetQueryDescriptors sets the queryDescriptors property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSMutableFontCollection/queryDescriptors
-func (m NSMutableFontCollection) SetQueryDescriptors(value []NSFontDescriptor) {
-	objc.Send[struct{}](m.ID, objc.Sel("setQueryDescriptors:"), objectivec.IObjectSliceToNSArray(value))
-}
-
-// SetExclusionDescriptors sets the exclusionDescriptors property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSMutableFontCollection/exclusionDescriptors
-func (m NSMutableFontCollection) SetExclusionDescriptors(value []NSFontDescriptor) {
-	objc.Send[struct{}](m.ID, objc.Sel("setExclusionDescriptors:"), objectivec.IObjectSliceToNSArray(value))
 }

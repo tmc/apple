@@ -104,12 +104,8 @@ func NewVNFaceLandmarkRegion() VNFaceLandmarkRegion {
 	return rv
 }
 
-// Deprecated: Use [NewVNFaceLandmarkRegion] instead.
-//
-//go:fix inline
-func NewFaceLandmarkRegion() VNFaceLandmarkRegion {
-	return NewVNFaceLandmarkRegion()
-}
+// Deprecated: use NewVNFaceLandmarkRegion instead.
+var NewFaceLandmarkRegion = NewVNFaceLandmarkRegion
 
 // See: https://developer.apple.com/documentation/Vision/VNFaceLandmarkRegion/init(coder:)
 func NewVNFaceLandmarkRegionWithCoder(coder foundation.INSCoder) VNFaceLandmarkRegion {
@@ -118,12 +114,8 @@ func NewVNFaceLandmarkRegionWithCoder(coder foundation.INSCoder) VNFaceLandmarkR
 	return VNFaceLandmarkRegionFromID(rv)
 }
 
-// Deprecated: Use [NewVNFaceLandmarkRegionWithCoder] instead.
-//
-//go:fix inline
-func NewFaceLandmarkRegionWithCoder(coder foundation.INSCoder) VNFaceLandmarkRegion {
-	return NewVNFaceLandmarkRegionWithCoder(coder)
-}
+// Deprecated: use NewVNFaceLandmarkRegionWithCoder instead.
+var NewFaceLandmarkRegionWithCoder = NewVNFaceLandmarkRegionWithCoder
 
 // See: https://developer.apple.com/documentation/Vision/VNFaceLandmarkRegion/init(coder:)
 func (f VNFaceLandmarkRegion) InitWithCoder(coder foundation.INSCoder) VNFaceLandmarkRegion {

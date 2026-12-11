@@ -113,12 +113,8 @@ func NewNSScrubberTextItemView() NSScrubberTextItemView {
 	return rv
 }
 
-// Deprecated: Use [NewNSScrubberTextItemView] instead.
-//
-//go:fix inline
-func NewScrubberTextItemView() NSScrubberTextItemView {
-	return NewNSScrubberTextItemView()
-}
+// Deprecated: use NewNSScrubberTextItemView instead.
+var NewScrubberTextItemView = NewNSScrubberTextItemView
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -135,12 +131,8 @@ func NewNSScrubberTextItemViewWithCoder(coder foundation.INSCoder) NSScrubberTex
 	return NSScrubberTextItemViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrubberTextItemViewWithCoder] instead.
-//
-//go:fix inline
-func NewScrubberTextItemViewWithCoder(coder foundation.INSCoder) NSScrubberTextItemView {
-	return NewNSScrubberTextItemViewWithCoder(coder)
-}
+// Deprecated: use NewNSScrubberTextItemViewWithCoder instead.
+var NewScrubberTextItemViewWithCoder = NewNSScrubberTextItemViewWithCoder
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -164,12 +156,8 @@ func NewNSScrubberTextItemViewWithFrame(frameRect corefoundation.CGRect) NSScrub
 	return NSScrubberTextItemViewFromID(rv)
 }
 
-// Deprecated: Use [NewNSScrubberTextItemViewWithFrame] instead.
-//
-//go:fix inline
-func NewScrubberTextItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberTextItemView {
-	return NewNSScrubberTextItemViewWithFrame(frameRect)
-}
+// Deprecated: use NewNSScrubberTextItemViewWithFrame instead.
+var NewScrubberTextItemViewWithFrame = NewNSScrubberTextItemViewWithFrame
 
 // The text displayed for the scrubber item.
 //

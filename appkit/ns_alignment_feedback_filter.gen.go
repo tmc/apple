@@ -194,12 +194,8 @@ func NewNSAlignmentFeedbackFilter() NSAlignmentFeedbackFilter {
 	return rv
 }
 
-// Deprecated: Use [NewNSAlignmentFeedbackFilter] instead.
-//
-//go:fix inline
-func NewAlignmentFeedbackFilter() NSAlignmentFeedbackFilter {
-	return NewNSAlignmentFeedbackFilter()
-}
+// Deprecated: use NewNSAlignmentFeedbackFilter instead.
+var NewAlignmentFeedbackFilter = NewNSAlignmentFeedbackFilter
 
 // Informs the feedback filter about a new event.
 //

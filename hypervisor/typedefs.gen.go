@@ -41,16 +41,6 @@ type HVGpaddr = uint64
 // See: https://developer.apple.com/documentation/Hypervisor/hv_ipa_t
 type HVIPA = uint64
 
-// HVMsrFlags is the type representing the native Model-Specific Register (MSR) permissions.
-//
-// See: https://developer.apple.com/documentation/Hypervisor/hv_msr_flags_t
-type HVMsrFlags = uint32
-
-// HVShadowFlags is shadow VMCS permissions for the set shadow access function.
-//
-// See: https://developer.apple.com/documentation/Hypervisor/hv_shadow_flags_t
-type HVShadowFlags = uint64
-
 // HVSIMDFPUchar16 is the value that represents an ARM SIMD and FP register.
 //
 // See: https://developer.apple.com/documentation/Hypervisor/hv_simd_fp_uchar16_t
@@ -83,6 +73,16 @@ type HVVcpuid = uint32
 //
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_t
 type HVVmConfig = unsafe.Pointer
+
+// HVVmOptions is options you use when creating a virtual machine.
+//
+// See: https://developer.apple.com/documentation/Hypervisor/hv_vm_options_t
+type HVVmOptions = uint64
+
+// HVVmSpace is the type of a guest-address space.
+//
+// See: https://developer.apple.com/documentation/Hypervisor/hv_vm_space_t
+type HVVmSpace = uint32
 
 // HVVmxMsrInfo is the type that describes Move to Status Register (MSR) information fields.
 //

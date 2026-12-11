@@ -70,10 +70,8 @@ func (nc NSWritingToolsCoordinatorAnimationParametersClass) Alloc() NSWritingToo
 //
 // # Creating custom animations
 //
-//   - [NSWritingToolsCoordinatorAnimationParameters.ProgressHandler]: A custom block that runs at the same time as the system animations.
-//   - [NSWritingToolsCoordinatorAnimationParameters.SetProgressHandler]
-//   - [NSWritingToolsCoordinatorAnimationParameters.CompletionHandler]: A custom block to run when the system animations finish.
-//   - [NSWritingToolsCoordinatorAnimationParameters.SetCompletionHandler]
+//   - [NSWritingToolsCoordinatorAnimationParameters.SetProgressHandler]: A custom block that runs at the same time as the system animations.
+//   - [NSWritingToolsCoordinatorAnimationParameters.SetCompletionHandler]: A custom block to run when the system animations finish.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/AnimationParameters
 type NSWritingToolsCoordinatorAnimationParameters struct {
@@ -100,10 +98,8 @@ func NSWritingToolsCoordinatorAnimationParametersFromID(id objc.ID) NSWritingToo
 //
 // # Creating custom animations
 //
-//   - [INSWritingToolsCoordinatorAnimationParameters.ProgressHandler]: A custom block that runs at the same time as the system animations.
-//   - [INSWritingToolsCoordinatorAnimationParameters.SetProgressHandler]
-//   - [INSWritingToolsCoordinatorAnimationParameters.CompletionHandler]: A custom block to run when the system animations finish.
-//   - [INSWritingToolsCoordinatorAnimationParameters.SetCompletionHandler]
+//   - [INSWritingToolsCoordinatorAnimationParameters.SetProgressHandler]: A custom block that runs at the same time as the system animations.
+//   - [INSWritingToolsCoordinatorAnimationParameters.SetCompletionHandler]: A custom block to run when the system animations finish.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/AnimationParameters
 type INSWritingToolsCoordinatorAnimationParameters interface {
@@ -119,10 +115,8 @@ type INSWritingToolsCoordinatorAnimationParameters interface {
 	// Topic: Creating custom animations
 
 	// A custom block that runs at the same time as the system animations.
-	ProgressHandler() Float32Handler
 	SetProgressHandler(value Float32Handler)
 	// A custom block to run when the system animations finish.
-	CompletionHandler() VoidHandler
 	SetCompletionHandler(value VoidHandler)
 }
 
@@ -145,12 +139,8 @@ func NewNSWritingToolsCoordinatorAnimationParameters() NSWritingToolsCoordinator
 	return rv
 }
 
-// Deprecated: Use [NewNSWritingToolsCoordinatorAnimationParameters] instead.
-//
-//go:fix inline
-func NewWritingToolsCoordinatorAnimationParameters() NSWritingToolsCoordinatorAnimationParameters {
-	return NewNSWritingToolsCoordinatorAnimationParameters()
-}
+// Deprecated: use NewNSWritingToolsCoordinatorAnimationParameters instead.
+var NewWritingToolsCoordinatorAnimationParameters = NewNSWritingToolsCoordinatorAnimationParameters
 
 // The number of seconds it takes the system animations to run.
 //
@@ -181,11 +171,6 @@ func (w NSWritingToolsCoordinatorAnimationParameters) Delay() float64 {
 // animations, providing an updated completion value each time.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/AnimationParameters/progressHandler
-func (w NSWritingToolsCoordinatorAnimationParameters) ProgressHandler() Float32Handler {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("progressHandler"))
-	_ = rv
-	return nil
-}
 func (w NSWritingToolsCoordinatorAnimationParameters) SetProgressHandler(value Float32Handler) {
 	block, cleanup := NewFloat32Block(value)
 	defer cleanup()
@@ -202,11 +187,6 @@ func (w NSWritingToolsCoordinatorAnimationParameters) SetProgressHandler(value F
 // finish.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/AnimationParameters/completionHandler
-func (w NSWritingToolsCoordinatorAnimationParameters) CompletionHandler() VoidHandler {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("completionHandler"))
-	_ = rv
-	return nil
-}
 func (w NSWritingToolsCoordinatorAnimationParameters) SetCompletionHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()

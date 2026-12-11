@@ -130,8 +130,8 @@ type INSTokenFieldCell interface {
 	// Topic: Configuring the Completion Delay
 
 	// The receiver’s completion delay to a given delay.
-	CompletionDelay() foundation.TimeInterval
-	SetCompletionDelay(value foundation.TimeInterval)
+	CompletionDelay() foundation.NSTimeInterval
+	SetCompletionDelay(value foundation.NSTimeInterval)
 
 	// Topic: Managing the Delegate
 
@@ -159,12 +159,8 @@ func NewNSTokenFieldCell() NSTokenFieldCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSTokenFieldCell] instead.
-//
-//go:fix inline
-func NewTokenFieldCell() NSTokenFieldCell {
-	return NewNSTokenFieldCell()
-}
+// Deprecated: use NewNSTokenFieldCell instead.
+var NewTokenFieldCell = NewNSTokenFieldCell
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -188,12 +184,8 @@ func NewNSTokenFieldCellImageCell(image INSImage) NSTokenFieldCell {
 	return NSTokenFieldCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSTokenFieldCellImageCell] instead.
-//
-//go:fix inline
-func NewTokenFieldCellImageCell(image INSImage) NSTokenFieldCell {
-	return NewNSTokenFieldCellImageCell(image)
-}
+// Deprecated: use NewNSTokenFieldCellImageCell instead.
+var NewTokenFieldCellImageCell = NewNSTokenFieldCellImageCell
 
 // Initializes a text field cell that displays the specified string.
 //
@@ -210,12 +202,8 @@ func NewNSTokenFieldCellTextCell(string_ string) NSTokenFieldCell {
 	return NSTokenFieldCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSTokenFieldCellTextCell] instead.
-//
-//go:fix inline
-func NewTokenFieldCellTextCell(string_ string) NSTokenFieldCell {
-	return NewNSTokenFieldCellTextCell(string_)
-}
+// Deprecated: use NewNSTokenFieldCellTextCell instead.
+var NewTokenFieldCellTextCell = NewNSTokenFieldCellTextCell
 
 // Initializes a text field cell from data in the provided unarchiver.
 //
@@ -232,12 +220,8 @@ func NewNSTokenFieldCellWithCoder(coder foundation.INSCoder) NSTokenFieldCell {
 	return NSTokenFieldCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSTokenFieldCellWithCoder] instead.
-//
-//go:fix inline
-func NewTokenFieldCellWithCoder(coder foundation.INSCoder) NSTokenFieldCell {
-	return NewNSTokenFieldCellWithCoder(coder)
-}
+// Deprecated: use NewNSTokenFieldCellWithCoder instead.
+var NewTokenFieldCellWithCoder = NewNSTokenFieldCellWithCoder
 
 // The token style of the receiver.
 //
@@ -260,8 +244,8 @@ func (t NSTokenFieldCell) SetTokenStyle(value NSTokenStyle) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenFieldCell/tokenizingCharacterSet
 func (t NSTokenFieldCell) TokenizingCharacterSet() foundation.NSCharacterSet {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("tokenizingCharacterSet"))
-	return foundation.NSCharacterSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSCharacterSet](t.ID, objc.Sel("tokenizingCharacterSet"))
+	return foundation.NSCharacterSet(rv)
 }
 func (t NSTokenFieldCell) SetTokenizingCharacterSet(value foundation.NSCharacterSet) {
 	objc.Send[struct{}](t.ID, objc.Sel("setTokenizingCharacterSet:"), value)
@@ -270,11 +254,11 @@ func (t NSTokenFieldCell) SetTokenizingCharacterSet(value foundation.NSCharacter
 // The receiver’s completion delay to a given delay.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenFieldCell/completionDelay
-func (t NSTokenFieldCell) CompletionDelay() foundation.TimeInterval {
+func (t NSTokenFieldCell) CompletionDelay() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("completionDelay"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (t NSTokenFieldCell) SetCompletionDelay(value foundation.TimeInterval) {
+func (t NSTokenFieldCell) SetCompletionDelay(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](t.ID, objc.Sel("setCompletionDelay:"), value)
 }
 
@@ -302,8 +286,8 @@ func (t NSTokenFieldCell) SetDelegate(value NSTokenFieldCellDelegate) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenFieldCell/defaultTokenizingCharacterSet
 func (_NSTokenFieldCellClass NSTokenFieldCellClass) DefaultTokenizingCharacterSet() foundation.NSCharacterSet {
-	rv := objc.Send[objc.ID](objc.ID(_NSTokenFieldCellClass.class), objc.Sel("defaultTokenizingCharacterSet"))
-	return foundation.NSCharacterSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSCharacterSet](objc.ID(_NSTokenFieldCellClass.class), objc.Sel("defaultTokenizingCharacterSet"))
+	return foundation.NSCharacterSet(rv)
 }
 
 // Returns the default completion delay.

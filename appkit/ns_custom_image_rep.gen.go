@@ -59,10 +59,6 @@ func (nc NSCustomImageRepClass) Alloc() NSCustomImageRep {
 //   - [NSCustomImageRep.InitWithDrawSelectorDelegate]: Returns a representation of an image initialized with the specified delegate information.
 //   - [NSCustomImageRep.InitWithSizeFlippedDrawingHandler]: Initializes a representation of an image of the specified size and flipped status, using a block to draw its content.
 //
-// # Getting Drawing Handlers
-//
-//   - [NSCustomImageRep.DrawingHandler]: The destination rectangle of the drawing handler block.
-//
 // # Getting Information About Images
 //
 //   - [NSCustomImageRep.Delegate]: The delegate object that renders the image for the image representation.
@@ -91,10 +87,6 @@ func NSCustomImageRepFromID(id objc.ID) NSCustomImageRep {
 //   - [INSCustomImageRep.InitWithDrawSelectorDelegate]: Returns a representation of an image initialized with the specified delegate information.
 //   - [INSCustomImageRep.InitWithSizeFlippedDrawingHandler]: Initializes a representation of an image of the specified size and flipped status, using a block to draw its content.
 //
-// # Getting Drawing Handlers
-//
-//   - [INSCustomImageRep.DrawingHandler]: The destination rectangle of the drawing handler block.
-//
 // # Getting Information About Images
 //
 //   - [INSCustomImageRep.Delegate]: The delegate object that renders the image for the image representation.
@@ -110,11 +102,6 @@ type INSCustomImageRep interface {
 	InitWithDrawSelectorDelegate(selector objc.SEL, delegate objectivec.IObject) NSCustomImageRep
 	// Initializes a representation of an image of the specified size and flipped status, using a block to draw its content.
 	InitWithSizeFlippedDrawingHandler(size corefoundation.CGSize, drawingHandlerShouldBeCalledWithFlippedContext bool, drawingHandler BoolCGRectHandler) NSCustomImageRep
-
-	// Topic: Getting Drawing Handlers
-
-	// The destination rectangle of the drawing handler block.
-	DrawingHandler() BoolCGRectHandler
 
 	// Topic: Getting Information About Images
 
@@ -143,12 +130,8 @@ func NewNSCustomImageRep() NSCustomImageRep {
 	return rv
 }
 
-// Deprecated: Use [NewNSCustomImageRep] instead.
-//
-//go:fix inline
-func NewCustomImageRep() NSCustomImageRep {
-	return NewNSCustomImageRep()
-}
+// Deprecated: use NewNSCustomImageRep instead.
+var NewCustomImageRep = NewNSCustomImageRep
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -160,12 +143,8 @@ func NewNSCustomImageRepWithCoder(coder foundation.INSCoder) NSCustomImageRep {
 	return NSCustomImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSCustomImageRepWithCoder] instead.
-//
-//go:fix inline
-func NewCustomImageRepWithCoder(coder foundation.INSCoder) NSCustomImageRep {
-	return NewNSCustomImageRepWithCoder(coder)
-}
+// Deprecated: use NewNSCustomImageRepWithCoder instead.
+var NewCustomImageRepWithCoder = NewNSCustomImageRepWithCoder
 
 // Returns a representation of an image initialized with the specified
 // delegate information.
@@ -195,12 +174,8 @@ func NewNSCustomImageRepWithDrawSelectorDelegate(selector objc.SEL, delegate obj
 	return NSCustomImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSCustomImageRepWithDrawSelectorDelegate] instead.
-//
-//go:fix inline
-func NewCustomImageRepWithDrawSelectorDelegate(selector objc.SEL, delegate objectivec.IObject) NSCustomImageRep {
-	return NewNSCustomImageRepWithDrawSelectorDelegate(selector, delegate)
-}
+// Deprecated: use NewNSCustomImageRepWithDrawSelectorDelegate instead.
+var NewCustomImageRepWithDrawSelectorDelegate = NewNSCustomImageRepWithDrawSelectorDelegate
 
 // Returns a representation of an image initialized with the specified
 // delegate information.
@@ -244,10 +219,10 @@ func (c NSCustomImageRep) InitWithDrawSelectorDelegate(selector objc.SEL, delega
 // is drawn on. Care should be taken to ensure that all state accessed within
 // the drawingHandler block is done so in a thread safe manner.
 //
-// This Block replaces the [lockFocus()] and [unlockFocus()] technique of
-// creating drawing content. The block is invoked at draw time, the drawing
-// can be adjusted to suit the destination’s pixel density, color space, and
-// other properties.
+// This Block replaces the [NSImage.LockFocus] and [NSImage.UnlockFocus]
+// technique of creating drawing content. The block is invoked at draw time,
+// the drawing can be adjusted to suit the destination’s pixel density,
+// color space, and other properties.
 //
 // # Return Value
 //
@@ -266,22 +241,11 @@ func (c NSCustomImageRep) InitWithDrawSelectorDelegate(selector objc.SEL, delega
 // to the same type of destination will reuse the previously generated bitmap.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCustomImageRep/init(size:flipped:drawingHandler:)
-//
-// [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSImage/lockFocus()
-// [unlockFocus()]: https://developer.apple.com/documentation/AppKit/NSImage/unlockFocus()
 func (c NSCustomImageRep) InitWithSizeFlippedDrawingHandler(size corefoundation.CGSize, drawingHandlerShouldBeCalledWithFlippedContext bool, drawingHandler BoolCGRectHandler) NSCustomImageRep {
-	_block2, _ := NewBoolCGRectBlock(drawingHandler)
+	_block2, _cleanup2 := NewBoolCGRectBlock(drawingHandler)
+	defer _cleanup2()
 	rv := objc.Send[NSCustomImageRep](c.ID, objc.Sel("initWithSize:flipped:drawingHandler:"), size, drawingHandlerShouldBeCalledWithFlippedContext, _block2)
 	return rv
-}
-
-// The destination rectangle of the drawing handler block.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSCustomImageRep/drawingHandler
-func (c NSCustomImageRep) DrawingHandler() BoolCGRectHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("drawingHandler"))
-	_ = rv
-	return nil
 }
 
 // The delegate object that renders the image for the image representation.

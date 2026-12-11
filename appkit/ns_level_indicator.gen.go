@@ -268,12 +268,8 @@ func NewNSLevelIndicator() NSLevelIndicator {
 	return rv
 }
 
-// Deprecated: Use [NewNSLevelIndicator] instead.
-//
-//go:fix inline
-func NewLevelIndicator() NSLevelIndicator {
-	return NewNSLevelIndicator()
-}
+// Deprecated: use NewNSLevelIndicator instead.
+var NewLevelIndicator = NewNSLevelIndicator
 
 // Initializes a control with data in an unarchiver.
 //
@@ -284,12 +280,8 @@ func NewNSLevelIndicatorWithCoder(coder foundation.INSCoder) NSLevelIndicator {
 	return NSLevelIndicatorFromID(rv)
 }
 
-// Deprecated: Use [NewNSLevelIndicatorWithCoder] instead.
-//
-//go:fix inline
-func NewLevelIndicatorWithCoder(coder foundation.INSCoder) NSLevelIndicator {
-	return NewNSLevelIndicatorWithCoder(coder)
-}
+// Deprecated: use NewNSLevelIndicatorWithCoder instead.
+var NewLevelIndicatorWithCoder = NewNSLevelIndicatorWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -317,12 +309,8 @@ func NewNSLevelIndicatorWithFrame(frameRect corefoundation.CGRect) NSLevelIndica
 	return NSLevelIndicatorFromID(rv)
 }
 
-// Deprecated: Use [NewNSLevelIndicatorWithFrame] instead.
-//
-//go:fix inline
-func NewLevelIndicatorWithFrame(frameRect corefoundation.CGRect) NSLevelIndicator {
-	return NewNSLevelIndicatorWithFrame(frameRect)
-}
+// Deprecated: use NewNSLevelIndicatorWithFrame instead.
+var NewLevelIndicatorWithFrame = NewNSLevelIndicatorWithFrame
 
 // Returns the receiver’s value represented by the tick mark at the
 // specified index (the minimum-value tick mark has an index of 0).

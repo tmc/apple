@@ -99,12 +99,8 @@ func NewVNHumanObservation() VNHumanObservation {
 	return rv
 }
 
-// Deprecated: Use [NewVNHumanObservation] instead.
-//
-//go:fix inline
-func NewHumanObservation() VNHumanObservation {
-	return NewVNHumanObservation()
-}
+// Deprecated: use NewVNHumanObservation instead.
+var NewHumanObservation = NewVNHumanObservation
 
 // Creates an observation with a bounding box.
 //
@@ -118,12 +114,8 @@ func NewVNHumanObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNH
 	return VNHumanObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNHumanObservationWithBoundingBox] instead.
-//
-//go:fix inline
-func NewHumanObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNHumanObservation {
-	return NewVNHumanObservationWithBoundingBox(boundingBox)
-}
+// Deprecated: use NewVNHumanObservationWithBoundingBox instead.
+var NewHumanObservationWithBoundingBox = NewVNHumanObservationWithBoundingBox
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNHumanObservationWithCoder(coder foundation.INSCoder) VNHumanObservation {
@@ -132,12 +124,8 @@ func NewVNHumanObservationWithCoder(coder foundation.INSCoder) VNHumanObservatio
 	return VNHumanObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNHumanObservationWithCoder] instead.
-//
-//go:fix inline
-func NewHumanObservationWithCoder(coder foundation.INSCoder) VNHumanObservation {
-	return NewVNHumanObservationWithCoder(coder)
-}
+// Deprecated: use NewVNHumanObservationWithCoder instead.
+var NewHumanObservationWithCoder = NewVNHumanObservationWithCoder
 
 // Creates an observation with a revision number and bounding box.
 //
@@ -153,12 +141,8 @@ func NewVNHumanObservationWithRequestRevisionBoundingBox(requestRevision uint, b
 	return VNHumanObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNHumanObservationWithRequestRevisionBoundingBox] instead.
-//
-//go:fix inline
-func NewHumanObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNHumanObservation {
-	return NewVNHumanObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
-}
+// Deprecated: use NewVNHumanObservationWithRequestRevisionBoundingBox instead.
+var NewHumanObservationWithRequestRevisionBoundingBox = NewVNHumanObservationWithRequestRevisionBoundingBox
 
 // A Boolean value that indicates whether the observation represents an
 // upper-body or full-body rectangle.

@@ -7,6 +7,7 @@ import (
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 type unavailableSymbolError struct {
@@ -99,6 +100,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the Vision C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the Vision C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the Vision symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -125,16 +140,17 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _vNElementTypeSize func(elementType VNElementType) uint
+var _vNElementTypeSizeSymbol uintptr
 var _vNElementTypeSizeErr error
 
 // TryVNElementTypeSize is like [VNElementTypeSize] but returns an error
 // instead of panicking if VNElementTypeSize is unavailable at run time.
 func TryVNElementTypeSize(elementType VNElementType) (uint, error) {
-	if _vNElementTypeSize == nil {
+	if _vNElementTypeSizeSymbol == 0 {
 		return 0, symbolCallError("VNElementTypeSize", "10.15", _vNElementTypeSizeErr)
 	}
-	return _vNElementTypeSize(elementType), nil
+	_r1 := appleffi.Call1(_vNElementTypeSizeSymbol, uintptr(elementType))
+	return uint(_r1), nil
 }
 
 // VNElementTypeSize returns the size of a feature print element.
@@ -142,35 +158,11 @@ func TryVNElementTypeSize(elementType VNElementType) (uint, error) {
 // It panics if VNElementTypeSize is unavailable at run time;
 // use [TryVNElementTypeSize] to get an error instead.
 //
+// Introduced in macOS 10.15.
+//
 // See: https://developer.apple.com/documentation/Vision/VNElementTypeSize(_:)
 func VNElementTypeSize(elementType VNElementType) uint {
 	result, callErr := TryVNElementTypeSize(elementType)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _vNImagePointForFaceLandmarkPoint func(faceLandmarkPoint *[2]float32, faceBoundingBox corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr) corefoundation.CGPoint
-var _vNImagePointForFaceLandmarkPointErr error
-
-// TryVNImagePointForFaceLandmarkPoint is like [VNImagePointForFaceLandmarkPoint] but returns an error
-// instead of panicking if VNImagePointForFaceLandmarkPoint is unavailable at run time.
-func TryVNImagePointForFaceLandmarkPoint(faceLandmarkPoint [2]float32, faceBoundingBox corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr) (corefoundation.CGPoint, error) {
-	if _vNImagePointForFaceLandmarkPoint == nil {
-		return corefoundation.CGPoint{}, symbolCallError("VNImagePointForFaceLandmarkPoint", "10.13", _vNImagePointForFaceLandmarkPointErr)
-	}
-	return _vNImagePointForFaceLandmarkPoint(&faceLandmarkPoint, faceBoundingBox, imageWidth, imageHeight), nil
-}
-
-// VNImagePointForFaceLandmarkPoint returns the image coordinates of a specified face landmark point.
-//
-// It panics if VNImagePointForFaceLandmarkPoint is unavailable at run time;
-// use [TryVNImagePointForFaceLandmarkPoint] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/Vision/VNImagePointForFaceLandmarkPoint(_:_:_:_:)
-func VNImagePointForFaceLandmarkPoint(faceLandmarkPoint [2]float32, faceBoundingBox corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr) corefoundation.CGPoint {
-	result, callErr := TryVNImagePointForFaceLandmarkPoint(faceLandmarkPoint, faceBoundingBox, imageWidth, imageHeight)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -193,6 +185,8 @@ func TryVNImagePointForNormalizedPoint(normalizedPoint corefoundation.CGPoint, i
 //
 // It panics if VNImagePointForNormalizedPoint is unavailable at run time;
 // use [TryVNImagePointForNormalizedPoint] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/Vision/VNImagePointForNormalizedPoint(_:_:_:)
 func VNImagePointForNormalizedPoint(normalizedPoint corefoundation.CGPoint, imageWidth uintptr, imageHeight uintptr) corefoundation.CGPoint {
@@ -220,6 +214,8 @@ func TryVNImagePointForNormalizedPointUsingRegionOfInterest(normalizedPoint core
 // It panics if VNImagePointForNormalizedPointUsingRegionOfInterest is unavailable at run time;
 // use [TryVNImagePointForNormalizedPointUsingRegionOfInterest] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/Vision/VNImagePointForNormalizedPointUsingRegionOfInterest(_:_:_:_:)
 func VNImagePointForNormalizedPointUsingRegionOfInterest(normalizedPoint corefoundation.CGPoint, imageWidth uintptr, imageHeight uintptr, roi corefoundation.CGRect) corefoundation.CGPoint {
 	result, callErr := TryVNImagePointForNormalizedPointUsingRegionOfInterest(normalizedPoint, imageWidth, imageHeight, roi)
@@ -245,6 +241,8 @@ func TryVNImageRectForNormalizedRect(normalizedRect corefoundation.CGRect, image
 //
 // It panics if VNImageRectForNormalizedRect is unavailable at run time;
 // use [TryVNImageRectForNormalizedRect] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/Vision/VNImageRectForNormalizedRect(_:_:_:)
 func VNImageRectForNormalizedRect(normalizedRect corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr) corefoundation.CGRect {
@@ -272,35 +270,11 @@ func TryVNImageRectForNormalizedRectUsingRegionOfInterest(normalizedRect corefou
 // It panics if VNImageRectForNormalizedRectUsingRegionOfInterest is unavailable at run time;
 // use [TryVNImageRectForNormalizedRectUsingRegionOfInterest] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/Vision/VNImageRectForNormalizedRectUsingRegionOfInterest(_:_:_:_:)
 func VNImageRectForNormalizedRectUsingRegionOfInterest(normalizedRect corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr, roi corefoundation.CGRect) corefoundation.CGRect {
 	result, callErr := TryVNImageRectForNormalizedRectUsingRegionOfInterest(normalizedRect, imageWidth, imageHeight, roi)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _vNNormalizedFaceBoundingBoxPointForLandmarkPoint func(faceLandmarkPoint *[2]float32, faceBoundingBox corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr) corefoundation.CGPoint
-var _vNNormalizedFaceBoundingBoxPointForLandmarkPointErr error
-
-// TryVNNormalizedFaceBoundingBoxPointForLandmarkPoint is like [VNNormalizedFaceBoundingBoxPointForLandmarkPoint] but returns an error
-// instead of panicking if VNNormalizedFaceBoundingBoxPointForLandmarkPoint is unavailable at run time.
-func TryVNNormalizedFaceBoundingBoxPointForLandmarkPoint(faceLandmarkPoint [2]float32, faceBoundingBox corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr) (corefoundation.CGPoint, error) {
-	if _vNNormalizedFaceBoundingBoxPointForLandmarkPoint == nil {
-		return corefoundation.CGPoint{}, symbolCallError("VNNormalizedFaceBoundingBoxPointForLandmarkPoint", "10.13", _vNNormalizedFaceBoundingBoxPointForLandmarkPointErr)
-	}
-	return _vNNormalizedFaceBoundingBoxPointForLandmarkPoint(&faceLandmarkPoint, faceBoundingBox, imageWidth, imageHeight), nil
-}
-
-// VNNormalizedFaceBoundingBoxPointForLandmarkPoint returns the coordinates of a specified face landmark point, in bounding box coordinates.
-//
-// It panics if VNNormalizedFaceBoundingBoxPointForLandmarkPoint is unavailable at run time;
-// use [TryVNNormalizedFaceBoundingBoxPointForLandmarkPoint] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/Vision/VNNormalizedFaceBoundingBoxPointForLandmarkPoint(_:_:_:_:)
-func VNNormalizedFaceBoundingBoxPointForLandmarkPoint(faceLandmarkPoint [2]float32, faceBoundingBox corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr) corefoundation.CGPoint {
-	result, callErr := TryVNNormalizedFaceBoundingBoxPointForLandmarkPoint(faceLandmarkPoint, faceBoundingBox, imageWidth, imageHeight)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -323,6 +297,8 @@ func TryVNNormalizedPointForImagePoint(imagePoint corefoundation.CGPoint, imageW
 //
 // It panics if VNNormalizedPointForImagePoint is unavailable at run time;
 // use [TryVNNormalizedPointForImagePoint] to get an error instead.
+//
+// Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/Vision/VNNormalizedPointForImagePoint(_:_:_:)
 func VNNormalizedPointForImagePoint(imagePoint corefoundation.CGPoint, imageWidth uintptr, imageHeight uintptr) corefoundation.CGPoint {
@@ -350,6 +326,8 @@ func TryVNNormalizedPointForImagePointUsingRegionOfInterest(imagePoint corefound
 // It panics if VNNormalizedPointForImagePointUsingRegionOfInterest is unavailable at run time;
 // use [TryVNNormalizedPointForImagePointUsingRegionOfInterest] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/Vision/VNNormalizedPointForImagePointUsingRegionOfInterest(_:_:_:_:)
 func VNNormalizedPointForImagePointUsingRegionOfInterest(imagePoint corefoundation.CGPoint, imageWidth uintptr, imageHeight uintptr, roi corefoundation.CGRect) corefoundation.CGPoint {
 	result, callErr := TryVNNormalizedPointForImagePointUsingRegionOfInterest(imagePoint, imageWidth, imageHeight, roi)
@@ -375,6 +353,8 @@ func TryVNNormalizedRectForImageRect(imageRect corefoundation.CGRect, imageWidth
 //
 // It panics if VNNormalizedRectForImageRect is unavailable at run time;
 // use [TryVNNormalizedRectForImageRect] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/Vision/VNNormalizedRectForImageRect(_:_:_:)
 func VNNormalizedRectForImageRect(imageRect corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr) corefoundation.CGRect {
@@ -402,6 +382,8 @@ func TryVNNormalizedRectForImageRectUsingRegionOfInterest(imageRect corefoundati
 // It panics if VNNormalizedRectForImageRectUsingRegionOfInterest is unavailable at run time;
 // use [TryVNNormalizedRectForImageRectUsingRegionOfInterest] to get an error instead.
 //
+// Introduced in macOS 12.0.
+//
 // See: https://developer.apple.com/documentation/Vision/VNNormalizedRectForImageRectUsingRegionOfInterest(_:_:_:_:)
 func VNNormalizedRectForImageRectUsingRegionOfInterest(imageRect corefoundation.CGRect, imageWidth uintptr, imageHeight uintptr, roi corefoundation.CGRect) corefoundation.CGRect {
 	result, callErr := TryVNNormalizedRectForImageRectUsingRegionOfInterest(imageRect, imageWidth, imageHeight, roi)
@@ -428,6 +410,8 @@ func TryVNNormalizedRectIsIdentityRect(normalizedRect corefoundation.CGRect) (bo
 // It panics if VNNormalizedRectIsIdentityRect is unavailable at run time;
 // use [TryVNNormalizedRectIsIdentityRect] to get an error instead.
 //
+// Introduced in macOS 10.13.
+//
 // See: https://developer.apple.com/documentation/Vision/VNNormalizedRectIsIdentityRect(_:)
 func VNNormalizedRectIsIdentityRect(normalizedRect corefoundation.CGRect) bool {
 	result, callErr := TryVNNormalizedRectIsIdentityRect(normalizedRect)
@@ -441,13 +425,11 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_vNElementTypeSize, &_vNElementTypeSizeErr, frameworkHandle, "VNElementTypeSize", "10.15")
-	registerFunc(&_vNImagePointForFaceLandmarkPoint, &_vNImagePointForFaceLandmarkPointErr, frameworkHandle, "VNImagePointForFaceLandmarkPoint", "10.13")
+	registerSymbol(&_vNElementTypeSizeSymbol, &_vNElementTypeSizeErr, frameworkHandle, "VNElementTypeSize", "10.15")
 	registerFunc(&_vNImagePointForNormalizedPoint, &_vNImagePointForNormalizedPointErr, frameworkHandle, "VNImagePointForNormalizedPoint", "10.13")
 	registerFunc(&_vNImagePointForNormalizedPointUsingRegionOfInterest, &_vNImagePointForNormalizedPointUsingRegionOfInterestErr, frameworkHandle, "VNImagePointForNormalizedPointUsingRegionOfInterest", "12.0")
 	registerFunc(&_vNImageRectForNormalizedRect, &_vNImageRectForNormalizedRectErr, frameworkHandle, "VNImageRectForNormalizedRect", "10.13")
 	registerFunc(&_vNImageRectForNormalizedRectUsingRegionOfInterest, &_vNImageRectForNormalizedRectUsingRegionOfInterestErr, frameworkHandle, "VNImageRectForNormalizedRectUsingRegionOfInterest", "12.0")
-	registerFunc(&_vNNormalizedFaceBoundingBoxPointForLandmarkPoint, &_vNNormalizedFaceBoundingBoxPointForLandmarkPointErr, frameworkHandle, "VNNormalizedFaceBoundingBoxPointForLandmarkPoint", "10.13")
 	registerFunc(&_vNNormalizedPointForImagePoint, &_vNNormalizedPointForImagePointErr, frameworkHandle, "VNNormalizedPointForImagePoint", "11.0")
 	registerFunc(&_vNNormalizedPointForImagePointUsingRegionOfInterest, &_vNNormalizedPointForImagePointUsingRegionOfInterestErr, frameworkHandle, "VNNormalizedPointForImagePointUsingRegionOfInterest", "12.0")
 	registerFunc(&_vNNormalizedRectForImageRect, &_vNNormalizedRectForImageRectErr, frameworkHandle, "VNNormalizedRectForImageRect", "10.13")

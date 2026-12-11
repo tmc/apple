@@ -151,12 +151,8 @@ func NewNSGlyphInfo() NSGlyphInfo {
 	return rv
 }
 
-// Deprecated: Use [NewNSGlyphInfo] instead.
-//
-//go:fix inline
-func NewGlyphInfo() NSGlyphInfo {
-	return NewNSGlyphInfo()
-}
+// Deprecated: use NewNSGlyphInfo instead.
+var NewGlyphInfo = NewNSGlyphInfo
 
 // Creates a glyph info object from the specified glyph identifier and font
 // informaton.
@@ -180,12 +176,8 @@ func NewNSGlyphInfoWithCGGlyphForFontBaseString(glyph coregraphics.CGGlyph, font
 	return NSGlyphInfoFromID(rv)
 }
 
-// Deprecated: Use [NewNSGlyphInfoWithCGGlyphForFontBaseString] instead.
-//
-//go:fix inline
-func NewGlyphInfoWithCGGlyphForFontBaseString(glyph coregraphics.CGGlyph, font INSFont, string_ string) NSGlyphInfo {
-	return NewNSGlyphInfoWithCGGlyphForFontBaseString(glyph, font, string_)
-}
+// Deprecated: use NewNSGlyphInfoWithCGGlyphForFontBaseString instead.
+var NewGlyphInfoWithCGGlyphForFontBaseString = NewNSGlyphInfoWithCGGlyphForFontBaseString
 
 // Instantiates and returns an [NSGlyphInfo] object using a character
 // identifier and a character collection.
@@ -211,12 +203,8 @@ func NewNSGlyphInfoWithCharacterIdentifierCollectionBaseString(cid uint, charact
 	return NSGlyphInfoFromID(rv)
 }
 
-// Deprecated: Use [NewNSGlyphInfoWithCharacterIdentifierCollectionBaseString] instead.
-//
-//go:fix inline
-func NewGlyphInfoWithCharacterIdentifierCollectionBaseString(cid uint, characterCollection NSCharacterCollection, string_ string) NSGlyphInfo {
-	return NewNSGlyphInfoWithCharacterIdentifierCollectionBaseString(cid, characterCollection, string_)
-}
+// Deprecated: use NewNSGlyphInfoWithCharacterIdentifierCollectionBaseString instead.
+var NewGlyphInfoWithCharacterIdentifierCollectionBaseString = NewNSGlyphInfoWithCharacterIdentifierCollectionBaseString
 
 // See: https://developer.apple.com/documentation/AppKit/NSGlyphInfo/init(coder:)
 func NewNSGlyphInfoWithCoder(coder foundation.INSCoder) NSGlyphInfo {
@@ -225,12 +213,8 @@ func NewNSGlyphInfoWithCoder(coder foundation.INSCoder) NSGlyphInfo {
 	return NSGlyphInfoFromID(rv)
 }
 
-// Deprecated: Use [NewNSGlyphInfoWithCoder] instead.
-//
-//go:fix inline
-func NewGlyphInfoWithCoder(coder foundation.INSCoder) NSGlyphInfo {
-	return NewNSGlyphInfoWithCoder(coder)
-}
+// Deprecated: use NewNSGlyphInfoWithCoder instead.
+var NewGlyphInfoWithCoder = NewNSGlyphInfoWithCoder
 
 // Instantiates and returns a glyph information object using a glyph index and
 // a specified font.
@@ -253,12 +237,8 @@ func NewNSGlyphInfoWithGlyphForFontBaseString(glyph NSGlyph, font INSFont, strin
 	return NSGlyphInfoFromID(rv)
 }
 
-// Deprecated: Use [NewNSGlyphInfoWithGlyphForFontBaseString] instead.
-//
-//go:fix inline
-func NewGlyphInfoWithGlyphForFontBaseString(glyph NSGlyph, font INSFont, string_ string) NSGlyphInfo {
-	return NewNSGlyphInfoWithGlyphForFontBaseString(glyph, font, string_)
-}
+// Deprecated: use NewNSGlyphInfoWithGlyphForFontBaseString instead.
+var NewGlyphInfoWithGlyphForFontBaseString = NewNSGlyphInfoWithGlyphForFontBaseString
 
 // Instantiates and returns a glyph information object using a glyph name and
 // a specified font.
@@ -281,12 +261,8 @@ func NewNSGlyphInfoWithGlyphNameForFontBaseString(glyphName string, font INSFont
 	return NSGlyphInfoFromID(rv)
 }
 
-// Deprecated: Use [NewNSGlyphInfoWithGlyphNameForFontBaseString] instead.
-//
-//go:fix inline
-func NewGlyphInfoWithGlyphNameForFontBaseString(glyphName string, font INSFont, string_ string) NSGlyphInfo {
-	return NewNSGlyphInfoWithGlyphNameForFontBaseString(glyphName, font, string_)
-}
+// Deprecated: use NewNSGlyphInfoWithGlyphNameForFontBaseString instead.
+var NewGlyphInfoWithGlyphNameForFontBaseString = NewNSGlyphInfoWithGlyphNameForFontBaseString
 
 // See: https://developer.apple.com/documentation/AppKit/NSGlyphInfo/init(coder:)
 func (g NSGlyphInfo) InitWithCoder(coder foundation.INSCoder) NSGlyphInfo {

@@ -1884,11 +1884,6 @@ type CSSM_X509_VALIDITY_PTR = uintptr
 
 // Deprecated: Deprecated since macOS 10.7.
 //
-// See: https://developer.apple.com/documentation/Security/MDS_DB_HANDLE
-type MDS_DB_HANDLE = [2]uint64
-
-// Deprecated: Deprecated since macOS 10.7.
-//
 // See: https://developer.apple.com/documentation/Security/MDS_FUNCS-c.typealias
 type MDS_FUNCS = Mds_funcs
 
@@ -1945,6 +1940,8 @@ type SecACLRef uintptr
 
 // SecAFPServerSignature is represents a 16-byte Apple File Protocol server signature block.
 //
+// Deprecated: Use internet password items instead of AppleShare password items.
+//
 // See: https://developer.apple.com/documentation/Security/SecAFPServerSignature
 type SecAFPServerSignature = [16]uint8
 
@@ -1996,7 +1993,7 @@ type SecAsn1Template = SecAsn1Template_struct
 // Deprecated: Deprecated since macOS 12.0. SecAsn1 is not supported
 //
 // See: https://developer.apple.com/documentation/Security/SecAsn1TemplateChooser
-type SecAsn1TemplateChooser = *byte
+type SecAsn1TemplateChooser = *objc.ID
 
 // SecAsn1TemplateChooserPtr is a pointer to the template chooser function.
 //
@@ -2467,9 +2464,6 @@ type CssmAppleTpActionFlags = CSSM_APPLE_TP_ACTION_FLAGS
 // CssmAppleTpCrlOptFlags is a Go-name alias for CSSM_APPLE_TP_CRL_OPT_FLAGS.
 type CssmAppleTpCrlOptFlags = CSSM_APPLE_TP_CRL_OPT_FLAGS
 
-// CssmAttachFlags is a Go-name alias for CSSM_ATTACH_FLAGS.
-type CssmAttachFlags = CSSM_ATTACH_FLAGS
-
 // CssmAttributeType is a Go-name alias for CSSM_ATTRIBUTE_TYPE.
 type CssmAttributeType = CSSM_ATTRIBUTE_TYPE
 
@@ -2611,9 +2605,6 @@ type CssmCryptoDataPtr = CSSM_CRYPTO_DATA_PTR
 // CssmCsptype is a Go-name alias for CSSM_CSPTYPE.
 type CssmCsptype = CSSM_CSPTYPE
 
-// CssmCspFlags is a Go-name alias for CSSM_CSP_FLAGS.
-type CssmCspFlags = CSSM_CSP_FLAGS
-
 // CssmCspHandle is a Go-name alias for CSSM_CSP_HANDLE.
 type CssmCspHandle = CSSM_CSP_HANDLE
 
@@ -2688,9 +2679,6 @@ type CssmDbIndexInfoPtr = CSSM_DB_INDEX_INFO_PTR
 
 // CssmDbIndexType is a Go-name alias for CSSM_DB_INDEX_TYPE.
 type CssmDbIndexType = CSSM_DB_INDEX_TYPE
-
-// CssmDbModifyMode is a Go-name alias for CSSM_DB_MODIFY_MODE.
-type CssmDbModifyMode = CSSM_DB_MODIFY_MODE
 
 // CssmDbOperator is a Go-name alias for CSSM_DB_OPERATOR.
 type CssmDbOperator = CSSM_DB_OPERATOR
@@ -2853,9 +2841,6 @@ type CssmKeaDeriveParamsPtr = CSSM_KEA_DERIVE_PARAMS_PTR
 
 // CssmKey is a Go-name alias for CSSM_KEY.
 type CssmKey = CSSM_KEY
-
-// CssmKeyattrFlags is a Go-name alias for CSSM_KEYATTR_FLAGS.
-type CssmKeyattrFlags = CSSM_KEYATTR_FLAGS
 
 // CssmKeyblobFormat is a Go-name alias for CSSM_KEYBLOB_FORMAT.
 type CssmKeyblobFormat = CSSM_KEYBLOB_FORMAT
@@ -3052,9 +3037,6 @@ type CssmProcAddr = CSSM_PROC_ADDR
 // CssmProcAddrPtr is a Go-name alias for CSSM_PROC_ADDR_PTR.
 type CssmProcAddrPtr = CSSM_PROC_ADDR_PTR
 
-// CssmPvcMode is a Go-name alias for CSSM_PVC_MODE.
-type CssmPvcMode = CSSM_PVC_MODE
-
 // CssmQuery is a Go-name alias for CSSM_QUERY.
 type CssmQuery = CSSM_QUERY
 
@@ -3117,9 +3099,6 @@ type CssmSelectionPredicate = CSSM_SELECTION_PREDICATE
 
 // CssmSelectionPredicatePtr is a Go-name alias for CSSM_SELECTION_PREDICATE_PTR.
 type CssmSelectionPredicatePtr = CSSM_SELECTION_PREDICATE_PTR
-
-// CssmServiceMask is a Go-name alias for CSSM_SERVICE_MASK.
-type CssmServiceMask = CSSM_SERVICE_MASK
 
 // CssmServiceType is a Go-name alias for CSSM_SERVICE_TYPE.
 type CssmServiceType = CSSM_SERVICE_TYPE
@@ -3528,9 +3507,6 @@ type CssmX509Validity = CSSM_X509_VALIDITY
 
 // CssmX509ValidityPtr is a Go-name alias for CSSM_X509_VALIDITY_PTR.
 type CssmX509ValidityPtr = CSSM_X509_VALIDITY_PTR
-
-// MdsDbHandle is a Go-name alias for MDS_DB_HANDLE.
-type MdsDbHandle = MDS_DB_HANDLE
 
 // MdsFuncs is a Go-name alias for MDS_FUNCS.
 type MdsFuncs = MDS_FUNCS

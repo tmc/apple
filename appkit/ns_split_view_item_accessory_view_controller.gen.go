@@ -128,12 +128,8 @@ func NewNSSplitViewItemAccessoryViewController() NSSplitViewItemAccessoryViewCon
 	return rv
 }
 
-// Deprecated: Use [NewNSSplitViewItemAccessoryViewController] instead.
-//
-//go:fix inline
-func NewSplitViewItemAccessoryViewController() NSSplitViewItemAccessoryViewController {
-	return NewNSSplitViewItemAccessoryViewController()
-}
+// Deprecated: use NewNSSplitViewItemAccessoryViewController instead.
+var NewSplitViewItemAccessoryViewController = NewNSSplitViewItemAccessoryViewController
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
 func NewNSSplitViewItemAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewItemAccessoryViewController {
@@ -142,12 +138,8 @@ func NewNSSplitViewItemAccessoryViewControllerWithCoder(coder foundation.INSCode
 	return NSSplitViewItemAccessoryViewControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSSplitViewItemAccessoryViewControllerWithCoder] instead.
-//
-//go:fix inline
-func NewSplitViewItemAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewItemAccessoryViewController {
-	return NewNSSplitViewItemAccessoryViewControllerWithCoder(coder)
-}
+// Deprecated: use NewNSSplitViewItemAccessoryViewControllerWithCoder instead.
+var NewSplitViewItemAccessoryViewControllerWithCoder = NewNSSplitViewItemAccessoryViewControllerWithCoder
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -183,12 +175,8 @@ func NewNSSplitViewItemAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSN
 	return NSSplitViewItemAccessoryViewControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSSplitViewItemAccessoryViewControllerWithNibNameBundle] instead.
-//
-//go:fix inline
-func NewSplitViewItemAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSSplitViewItemAccessoryViewController {
-	return NewNSSplitViewItemAccessoryViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
-}
+// Deprecated: use NewNSSplitViewItemAccessoryViewControllerWithNibNameBundle instead.
+var NewSplitViewItemAccessoryViewControllerWithNibNameBundle = NewNSSplitViewItemAccessoryViewControllerWithNibNameBundle
 
 // Returns the animation that should be performed for the specified key.
 //
@@ -310,27 +298,8 @@ func (s NSSplitViewItemAccessoryViewController) PreferredScrollEdgeEffectStyle()
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("preferredScrollEdgeEffectStyle"))
 	return NSScrollEdgeEffectStyleFromID(objc.ID(rv))
 }
-
-// PreferredScrollEdgeEffectStyleChecked calls PreferredScrollEdgeEffectStyle if the receiver responds to the getter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (s NSSplitViewItemAccessoryViewController) PreferredScrollEdgeEffectStyleChecked() (INSScrollEdgeEffectStyle, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("preferredScrollEdgeEffectStyle")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "preferredScrollEdgeEffectStyle"}
-	}
-	return s.PreferredScrollEdgeEffectStyle(), nil
-}
 func (s NSSplitViewItemAccessoryViewController) SetPreferredScrollEdgeEffectStyle(value INSScrollEdgeEffectStyle) {
 	objc.Send[struct{}](s.ID, objc.Sel("setPreferredScrollEdgeEffectStyle:"), value)
-}
-
-// SetPreferredScrollEdgeEffectStyleChecked calls SetPreferredScrollEdgeEffectStyle if the receiver responds to the setter selector.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (s NSSplitViewItemAccessoryViewController) SetPreferredScrollEdgeEffectStyleChecked(value INSScrollEdgeEffectStyle) error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("setPreferredScrollEdgeEffectStyle:")) {
-		return &objc.UnrecognizedSelectorError{Selector: "setPreferredScrollEdgeEffectStyle:"}
-	}
-	s.SetPreferredScrollEdgeEffectStyle(value)
-	return nil
 }
 
 // Whether or not standard content insets should be applied to the view.

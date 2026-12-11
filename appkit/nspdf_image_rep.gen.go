@@ -127,12 +127,8 @@ func NewNSPDFImageRep() NSPDFImageRep {
 	return rv
 }
 
-// Deprecated: Use [NewNSPDFImageRep] instead.
-//
-//go:fix inline
-func NewPDFImageRep() NSPDFImageRep {
-	return NewNSPDFImageRep()
-}
+// Deprecated: use NewNSPDFImageRep instead.
+var NewPDFImageRep = NewNSPDFImageRep
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -144,12 +140,8 @@ func NewNSPDFImageRepWithCoder(coder foundation.INSCoder) NSPDFImageRep {
 	return NSPDFImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSPDFImageRepWithCoder] instead.
-//
-//go:fix inline
-func NewPDFImageRepWithCoder(coder foundation.INSCoder) NSPDFImageRep {
-	return NewNSPDFImageRepWithCoder(coder)
-}
+// Deprecated: use NewNSPDFImageRepWithCoder instead.
+var NewPDFImageRepWithCoder = NewNSPDFImageRepWithCoder
 
 // Returns a representation of an image initialized with the specified PDF
 // data.
@@ -169,12 +161,8 @@ func NewNSPDFImageRepWithData(pdfData foundation.NSData) NSPDFImageRep {
 	return NSPDFImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSPDFImageRepWithData] instead.
-//
-//go:fix inline
-func NewPDFImageRepWithData(pdfData foundation.NSData) NSPDFImageRep {
-	return NewNSPDFImageRepWithData(pdfData)
-}
+// Deprecated: use NewNSPDFImageRepWithData instead.
+var NewPDFImageRepWithData = NewNSPDFImageRepWithData
 
 // Returns a representation of an image initialized with the specified PDF
 // data.
@@ -245,6 +233,6 @@ func (p NSPDFImageRep) PageCount() int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPDFImageRep/pdfRepresentation
 func (p NSPDFImageRep) PDFRepresentation() foundation.NSData {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("PDFRepresentation"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](p.ID, objc.Sel("PDFRepresentation"))
+	return foundation.NSData(rv)
 }

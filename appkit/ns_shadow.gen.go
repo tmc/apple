@@ -166,12 +166,8 @@ func NewNSShadow() NSShadow {
 	return rv
 }
 
-// Deprecated: Use [NewNSShadow] instead.
-//
-//go:fix inline
-func NewShadow() NSShadow {
-	return NewNSShadow()
-}
+// Deprecated: use NewNSShadow instead.
+var NewShadow = NewNSShadow
 
 // See: https://developer.apple.com/documentation/AppKit/NSShadow/init(coder:)
 func NewNSShadowWithCoder(coder foundation.INSCoder) NSShadow {
@@ -180,12 +176,8 @@ func NewNSShadowWithCoder(coder foundation.INSCoder) NSShadow {
 	return NSShadowFromID(rv)
 }
 
-// Deprecated: Use [NewNSShadowWithCoder] instead.
-//
-//go:fix inline
-func NewShadowWithCoder(coder foundation.INSCoder) NSShadow {
-	return NewNSShadowWithCoder(coder)
-}
+// Deprecated: use NewNSShadowWithCoder instead.
+var NewShadowWithCoder = NewNSShadowWithCoder
 
 // Sets the shadow of subsequent drawing operations to the current shadow.
 //

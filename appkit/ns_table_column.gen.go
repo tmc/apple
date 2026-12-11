@@ -291,12 +291,8 @@ func NewNSTableColumn() NSTableColumn {
 	return rv
 }
 
-// Deprecated: Use [NewNSTableColumn] instead.
-//
-//go:fix inline
-func NewTableColumn() NSTableColumn {
-	return NewNSTableColumn()
-}
+// Deprecated: use NewNSTableColumn instead.
+var NewTableColumn = NewNSTableColumn
 
 // See: https://developer.apple.com/documentation/AppKit/NSTableColumn/init(coder:)
 func NewNSTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
@@ -305,12 +301,8 @@ func NewNSTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
 	return NSTableColumnFromID(rv)
 }
 
-// Deprecated: Use [NewNSTableColumnWithCoder] instead.
-//
-//go:fix inline
-func NewTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
-	return NewNSTableColumnWithCoder(coder)
-}
+// Deprecated: use NewNSTableColumnWithCoder instead.
+var NewTableColumnWithCoder = NewNSTableColumnWithCoder
 
 // Initializes a newly created table column with a string identifier.
 //
@@ -335,12 +327,8 @@ func NewNSTableColumnWithIdentifier(identifier NSUserInterfaceItemIdentifier) NS
 	return NSTableColumnFromID(rv)
 }
 
-// Deprecated: Use [NewNSTableColumnWithIdentifier] instead.
-//
-//go:fix inline
-func NewTableColumnWithIdentifier(identifier NSUserInterfaceItemIdentifier) NSTableColumn {
-	return NewNSTableColumnWithIdentifier(identifier)
-}
+// Deprecated: use NewNSTableColumnWithIdentifier instead.
+var NewTableColumnWithIdentifier = NewNSTableColumnWithIdentifier
 
 // Initializes a newly created table column with a string identifier.
 //
@@ -603,8 +591,8 @@ func (t NSTableColumn) SetEditable(value bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableColumn/sortDescriptorPrototype
 func (t NSTableColumn) SortDescriptorPrototype() foundation.NSSortDescriptor {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("sortDescriptorPrototype"))
-	return foundation.NSSortDescriptorFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSSortDescriptor](t.ID, objc.Sel("sortDescriptorPrototype"))
+	return foundation.NSSortDescriptor(rv)
 }
 func (t NSTableColumn) SetSortDescriptorPrototype(value foundation.NSSortDescriptor) {
 	objc.Send[struct{}](t.ID, objc.Sel("setSortDescriptorPrototype:"), value)

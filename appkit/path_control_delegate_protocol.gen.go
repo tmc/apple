@@ -177,12 +177,9 @@ type NSPathControlDelegateConfig struct {
 
 // NewNSPathControlDelegate creates an Objective-C object implementing the [NSPathControlDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSPathControlDelegateObject] satisfies the [NSPathControlDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -191,124 +188,124 @@ type NSPathControlDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nspathcontroldelegate
 func NewNSPathControlDelegate(config NSPathControlDelegateConfig) NSPathControlDelegateObject {
-	instance, err := delegateClassNSPathControlDelegate.New(&config, []bool{
-		config.ShouldDragPathComponentCellWithPasteboard != nil,
-		config.WillDisplayOpenPanel != nil,
-		config.WillPopUpMenu != nil,
-		config.ShouldDragItemWithPasteboard != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSPathControlDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSPathControlDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ShouldDragPathComponentCellWithPasteboard != nil {
+		fn := config.ShouldDragPathComponentCellWithPasteboard
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("pathControl:shouldDragPathComponentCell:withPasteboard:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, pathControlID objc.ID, pathComponentCellID objc.ID, pasteboardID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSPathControlDelegate", "pathControl:shouldDragPathComponentCell:withPasteboard:")
+					}
+				}()
+				pathControl := NSPathControlFromID(pathControlID)
+				pathComponentCell := NSPathComponentCellFromID(pathComponentCellID)
+				pasteboard := NSPasteboardFromID(pasteboardID)
+				_delegateResult := fn(pathControl, pathComponentCell, pasteboard)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.WillDisplayOpenPanel != nil {
+		fn := config.WillDisplayOpenPanel
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("pathControl:willDisplayOpenPanel:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, pathControlID objc.ID, openPanelID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSPathControlDelegate", "pathControl:willDisplayOpenPanel:")
+					}
+				}()
+				pathControl := NSPathControlFromID(pathControlID)
+				openPanel := NSOpenPanelFromID(openPanelID)
+				fn(pathControl, openPanel)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.WillPopUpMenu != nil {
+		fn := config.WillPopUpMenu
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("pathControl:willPopUpMenu:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, pathControlID objc.ID, menuID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSPathControlDelegate", "pathControl:willPopUpMenu:")
+					}
+				}()
+				pathControl := NSPathControlFromID(pathControlID)
+				menu := NSMenuFromID(menuID)
+				fn(pathControl, menu)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ShouldDragItemWithPasteboard != nil {
+		fn := config.ShouldDragItemWithPasteboard
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("pathControl:shouldDragItem:withPasteboard:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, pathControlID objc.ID, pathItemID objc.ID, pasteboardID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSPathControlDelegate", "pathControl:shouldDragItem:withPasteboard:")
+					}
+				}()
+				pathControl := NSPathControlFromID(pathControlID)
+				pathItem := NSPathControlItemFromID(pathItemID)
+				pasteboard := NSPasteboardFromID(pasteboardID)
+				_delegateResult := fn(pathControl, pathItem, pasteboard)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSPathControlDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSPathControlDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSPathControlDelegateObjectFromID(instance)
 }
-
-// delegateClassNSPathControlDelegate holds the Objective-C classes behind
-// [NewNSPathControlDelegate]. Its methods are shared by every object and find the
-// object's [NSPathControlDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSPathControlDelegate = objc.NewDelegateClass("NSPathControlDelegate",
-	objc.DelegateMethod{
-		Selector: "pathControl:shouldDragPathComponentCell:withPasteboard:",
-		Fn: func(self objc.ID, _cmd objc.SEL, pathControlID objc.ID, pathComponentCellID objc.ID, pasteboardID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPathControlDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldDragPathComponentCellWithPasteboard == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldDragPathComponentCellWithPasteboard
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSPathControlDelegate", "pathControl:shouldDragPathComponentCell:withPasteboard:")
-				}
-			}()
-			pathControl := NSPathControlFromID(pathControlID)
-			pathComponentCell := NSPathComponentCellFromID(pathComponentCellID)
-			pasteboard := NSPasteboardFromID(pasteboardID)
-			_delegateResult = fn(pathControl, pathComponentCell, pasteboard)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "pathControl:willDisplayOpenPanel:",
-		Fn: func(self objc.ID, _cmd objc.SEL, pathControlID objc.ID, openPanelID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPathControlDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillDisplayOpenPanel == nil {
-				return
-			}
-			fn := _delegateConfig.WillDisplayOpenPanel
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSPathControlDelegate", "pathControl:willDisplayOpenPanel:")
-				}
-			}()
-			pathControl := NSPathControlFromID(pathControlID)
-			openPanel := NSOpenPanelFromID(openPanelID)
-			fn(pathControl, openPanel)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "pathControl:willPopUpMenu:",
-		Fn: func(self objc.ID, _cmd objc.SEL, pathControlID objc.ID, menuID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPathControlDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillPopUpMenu == nil {
-				return
-			}
-			fn := _delegateConfig.WillPopUpMenu
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSPathControlDelegate", "pathControl:willPopUpMenu:")
-				}
-			}()
-			pathControl := NSPathControlFromID(pathControlID)
-			menu := NSMenuFromID(menuID)
-			fn(pathControl, menu)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "pathControl:shouldDragItem:withPasteboard:",
-		Fn: func(self objc.ID, _cmd objc.SEL, pathControlID objc.ID, pathItemID objc.ID, pasteboardID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPathControlDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldDragItemWithPasteboard == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldDragItemWithPasteboard
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSPathControlDelegate", "pathControl:shouldDragItem:withPasteboard:")
-				}
-			}()
-			pathControl := NSPathControlFromID(pathControlID)
-			pathItem := NSPathControlItemFromID(pathItemID)
-			pasteboard := NSPasteboardFromID(pasteboardID)
-			_delegateResult = fn(pathControl, pathItem, pasteboard)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

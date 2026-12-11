@@ -105,7 +105,6 @@ func (nc NSButtonCellClass) Alloc() NSButtonCell {
 //
 // # Managing the Key Equivalent
 //
-//   - [NSButtonCell.SetKeyEquivalent]: The button’s key-equivalent character.
 //   - [NSButtonCell.KeyEquivalentFont]: The font used to draw the button’s key equivalent.
 //   - [NSButtonCell.SetKeyEquivalentFont]
 //   - [NSButtonCell.KeyEquivalentModifierMask]: The mask that identifies the modifier keys for the button’s key equivalent.
@@ -196,7 +195,6 @@ func NSButtonCellFromID(id objc.ID) NSButtonCell {
 //
 // # Managing the Key Equivalent
 //
-//   - [INSButtonCell.SetKeyEquivalent]: The button’s key-equivalent character.
 //   - [INSButtonCell.KeyEquivalentFont]: The font used to draw the button’s key equivalent.
 //   - [INSButtonCell.SetKeyEquivalentFont]
 //   - [INSButtonCell.KeyEquivalentModifierMask]: The mask that identifies the modifier keys for the button’s key equivalent.
@@ -276,8 +274,6 @@ type INSButtonCell interface {
 
 	// Topic: Managing the Key Equivalent
 
-	// The button’s key-equivalent character.
-	SetKeyEquivalent(value string)
 	// The font used to draw the button’s key equivalent.
 	KeyEquivalentFont() INSFont
 	SetKeyEquivalentFont(value INSFont)
@@ -359,12 +355,8 @@ func NewNSButtonCell() NSButtonCell {
 	return rv
 }
 
-// Deprecated: Use [NewNSButtonCell] instead.
-//
-//go:fix inline
-func NewButtonCell() NSButtonCell {
-	return NewNSButtonCell()
-}
+// Deprecated: use NewNSButtonCell instead.
+var NewButtonCell = NewNSButtonCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(imageCell:)
 func NewNSButtonCellImageCell(image INSImage) NSButtonCell {
@@ -373,12 +365,8 @@ func NewNSButtonCellImageCell(image INSImage) NSButtonCell {
 	return NSButtonCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSButtonCellImageCell] instead.
-//
-//go:fix inline
-func NewButtonCellImageCell(image INSImage) NSButtonCell {
-	return NewNSButtonCellImageCell(image)
-}
+// Deprecated: use NewNSButtonCellImageCell instead.
+var NewButtonCellImageCell = NewNSButtonCellImageCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(textCell:)
 func NewNSButtonCellTextCell(string_ string) NSButtonCell {
@@ -387,12 +375,8 @@ func NewNSButtonCellTextCell(string_ string) NSButtonCell {
 	return NSButtonCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSButtonCellTextCell] instead.
-//
-//go:fix inline
-func NewButtonCellTextCell(string_ string) NSButtonCell {
-	return NewNSButtonCellTextCell(string_)
-}
+// Deprecated: use NewNSButtonCellTextCell instead.
+var NewButtonCellTextCell = NewNSButtonCellTextCell
 
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(coder:)
 func NewNSButtonCellWithCoder(coder foundation.INSCoder) NSButtonCell {
@@ -401,12 +385,8 @@ func NewNSButtonCellWithCoder(coder foundation.INSCoder) NSButtonCell {
 	return NSButtonCellFromID(rv)
 }
 
-// Deprecated: Use [NewNSButtonCellWithCoder] instead.
-//
-//go:fix inline
-func NewButtonCellWithCoder(coder foundation.INSCoder) NSButtonCell {
-	return NewNSButtonCellWithCoder(coder)
-}
+// Deprecated: use NewNSButtonCellWithCoder instead.
+var NewButtonCellWithCoder = NewNSButtonCellWithCoder
 
 // Sets the message delay and interval for the button.
 //
@@ -579,8 +559,8 @@ func (b NSButtonCell) SetAlternateTitle(value string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/attributedAlternateTitle
 func (b NSButtonCell) AttributedAlternateTitle() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("attributedAlternateTitle"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](b.ID, objc.Sel("attributedAlternateTitle"))
+	return foundation.NSAttributedString(rv)
 }
 func (b NSButtonCell) SetAttributedAlternateTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](b.ID, objc.Sel("setAttributedAlternateTitle:"), value)
@@ -605,8 +585,8 @@ func (b NSButtonCell) SetAttributedAlternateTitle(value foundation.NSAttributedS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/attributedTitle
 func (b NSButtonCell) AttributedTitle() foundation.NSAttributedString {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("attributedTitle"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAttributedString](b.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedString(rv)
 }
 func (b NSButtonCell) SetAttributedTitle(value foundation.NSAttributedString) {
 	objc.Send[struct{}](b.ID, objc.Sel("setAttributedTitle:"), value)
@@ -658,13 +638,6 @@ func (b NSButtonCell) ImageScaling() NSImageScaling {
 }
 func (b NSButtonCell) SetImageScaling(value NSImageScaling) {
 	objc.Send[struct{}](b.ID, objc.Sel("setImageScaling:"), value)
-}
-
-// SetKeyEquivalent sets the keyEquivalent property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSButtonCell/keyEquivalent
-func (b NSButtonCell) SetKeyEquivalent(value string) {
-	objc.Send[struct{}](b.ID, objc.Sel("setKeyEquivalent:"), objc.String(value))
 }
 
 // The font used to draw the button’s key equivalent.

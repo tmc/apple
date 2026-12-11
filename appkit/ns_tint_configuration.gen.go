@@ -121,12 +121,8 @@ func NewNSTintConfiguration() NSTintConfiguration {
 	return rv
 }
 
-// Deprecated: Use [NewNSTintConfiguration] instead.
-//
-//go:fix inline
-func NewTintConfiguration() NSTintConfiguration {
-	return NewNSTintConfiguration()
-}
+// Deprecated: use NewNSTintConfiguration instead.
+var NewTintConfiguration = NewNSTintConfiguration
 
 // See: https://developer.apple.com/documentation/AppKit/NSTintConfiguration/init(coder:)
 func NewNSTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfiguration {
@@ -135,12 +131,8 @@ func NewNSTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfigurat
 	return NSTintConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSTintConfigurationWithCoder] instead.
-//
-//go:fix inline
-func NewTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfiguration {
-	return NewNSTintConfigurationWithCoder(coder)
-}
+// Deprecated: use NewNSTintConfigurationWithCoder instead.
+var NewTintConfigurationWithCoder = NewNSTintConfigurationWithCoder
 
 // Creates a new tint configuration using a specific color value.
 //
@@ -152,12 +144,8 @@ func NewNSTintConfigurationWithFixedColor(color INSColor) NSTintConfiguration {
 	return NSTintConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSTintConfigurationWithFixedColor] instead.
-//
-//go:fix inline
-func NewTintConfigurationWithFixedColor(color INSColor) NSTintConfiguration {
-	return NewNSTintConfigurationWithFixedColor(color)
-}
+// Deprecated: use NewNSTintConfigurationWithFixedColor instead.
+var NewTintConfigurationWithFixedColor = NewNSTintConfigurationWithFixedColor
 
 // Creates a new tint configuration for the system to use when the app’s
 // preferred accent color is in use.
@@ -178,12 +166,8 @@ func NewNSTintConfigurationWithPreferredColor(color INSColor) NSTintConfiguratio
 	return NSTintConfigurationFromID(rv)
 }
 
-// Deprecated: Use [NewNSTintConfigurationWithPreferredColor] instead.
-//
-//go:fix inline
-func NewTintConfigurationWithPreferredColor(color INSColor) NSTintConfiguration {
-	return NewNSTintConfigurationWithPreferredColor(color)
-}
+// Deprecated: use NewNSTintConfigurationWithPreferredColor instead.
+var NewTintConfigurationWithPreferredColor = NewNSTintConfigurationWithPreferredColor
 
 // See: https://developer.apple.com/documentation/AppKit/NSTintConfiguration/init(coder:)
 func (t NSTintConfiguration) InitWithCoder(coder foundation.INSCoder) NSTintConfiguration {

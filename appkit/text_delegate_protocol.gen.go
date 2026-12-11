@@ -137,12 +137,9 @@ type NSTextDelegateConfig struct {
 
 // NewNSTextDelegate creates an Objective-C object implementing the [NSTextDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSTextDelegateObject] satisfies the [NSTextDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -151,143 +148,141 @@ type NSTextDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstextdelegate
 func NewNSTextDelegate(config NSTextDelegateConfig) NSTextDelegateObject {
-	instance, err := delegateClassNSTextDelegate.New(&config, []bool{
-		config.TextDidChange != nil,
-		config.TextShouldBeginEditing != nil,
-		config.TextDidBeginEditing != nil,
-		config.TextShouldEndEditing != nil,
-		config.TextDidEndEditing != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSTextDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSTextDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.TextDidChange != nil {
+		fn := config.TextDidChange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textDidChange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextDelegate", "textDidChange:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.TextShouldBeginEditing != nil {
+		fn := config.TextShouldBeginEditing
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textShouldBeginEditing:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textObjectID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextDelegate", "textShouldBeginEditing:")
+					}
+				}()
+				textObject := NSTextFromID(textObjectID)
+				_delegateResult := fn(textObject)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.TextDidBeginEditing != nil {
+		fn := config.TextDidBeginEditing
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textDidBeginEditing:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextDelegate", "textDidBeginEditing:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.TextShouldEndEditing != nil {
+		fn := config.TextShouldEndEditing
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textShouldEndEditing:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textObjectID objc.ID) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextDelegate", "textShouldEndEditing:")
+					}
+				}()
+				textObject := NSTextFromID(textObjectID)
+				_delegateResult := fn(textObject)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.TextDidEndEditing != nil {
+		fn := config.TextDidEndEditing
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textDidEndEditing:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextDelegate", "textDidEndEditing:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSTextDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSTextDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSTextDelegateObjectFromID(instance)
 }
-
-// delegateClassNSTextDelegate holds the Objective-C classes behind
-// [NewNSTextDelegate]. Its methods are shared by every object and find the
-// object's [NSTextDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSTextDelegate = objc.NewDelegateClass("NSTextDelegate",
-	objc.DelegateMethod{
-		Selector: "textDidChange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextDidChange == nil {
-				return
-			}
-			fn := _delegateConfig.TextDidChange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextDelegate", "textDidChange:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textShouldBeginEditing:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textObjectID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextShouldBeginEditing == nil {
-				return
-			}
-			fn := _delegateConfig.TextShouldBeginEditing
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextDelegate", "textShouldBeginEditing:")
-				}
-			}()
-			textObject := NSTextFromID(textObjectID)
-			_delegateResult = fn(textObject)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textDidBeginEditing:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextDidBeginEditing == nil {
-				return
-			}
-			fn := _delegateConfig.TextDidBeginEditing
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextDelegate", "textDidBeginEditing:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textShouldEndEditing:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textObjectID objc.ID) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextShouldEndEditing == nil {
-				return
-			}
-			fn := _delegateConfig.TextShouldEndEditing
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextDelegate", "textShouldEndEditing:")
-				}
-			}()
-			textObject := NSTextFromID(textObjectID)
-			_delegateResult = fn(textObject)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textDidEndEditing:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.TextDidEndEditing == nil {
-				return
-			}
-			fn := _delegateConfig.TextDidEndEditing
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextDelegate", "textDidEndEditing:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-)

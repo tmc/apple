@@ -173,12 +173,8 @@ func NewNSNib() NSNib {
 	return rv
 }
 
-// Deprecated: Use [NewNSNib] instead.
-//
-//go:fix inline
-func NewNib() NSNib {
-	return NewNSNib()
-}
+// Deprecated: use NewNSNib instead.
+var NewNib = NewNSNib
 
 // See: https://developer.apple.com/documentation/AppKit/NSNib/init(coder:)
 func NewNSNibWithCoder(coder foundation.INSCoder) NSNib {
@@ -187,12 +183,8 @@ func NewNSNibWithCoder(coder foundation.INSCoder) NSNib {
 	return NSNibFromID(rv)
 }
 
-// Deprecated: Use [NewNSNibWithCoder] instead.
-//
-//go:fix inline
-func NewNibWithCoder(coder foundation.INSCoder) NSNib {
-	return NewNSNibWithCoder(coder)
-}
+// Deprecated: use NewNSNibWithCoder instead.
+var NewNibWithCoder = NewNSNibWithCoder
 
 // Returns an [NSNib] object initialized to the nib file at the specified URL.
 //
@@ -219,12 +211,8 @@ func NewNSNibWithContentsOfURL(nibFileURL foundation.NSURL) NSNib {
 	return NSNibFromID(rv)
 }
 
-// Deprecated: Use [NewNSNibWithContentsOfURL] instead.
-//
-//go:fix inline
-func NewNibWithContentsOfURL(nibFileURL foundation.NSURL) NSNib {
-	return NewNSNibWithContentsOfURL(nibFileURL)
-}
+// Deprecated: use NewNSNibWithContentsOfURL instead.
+var NewNibWithContentsOfURL = NewNSNibWithContentsOfURL
 
 // Initializes an instance with nib data and specified bundle for locating
 // resources.
@@ -246,12 +234,8 @@ func NewNSNibWithNibDataBundle(nibData foundation.NSData, bundle foundation.NSBu
 	return NSNibFromID(rv)
 }
 
-// Deprecated: Use [NewNSNibWithNibDataBundle] instead.
-//
-//go:fix inline
-func NewNibWithNibDataBundle(nibData foundation.NSData, bundle foundation.NSBundle) NSNib {
-	return NewNSNibWithNibDataBundle(nibData, bundle)
-}
+// Deprecated: use NewNSNibWithNibDataBundle instead.
+var NewNibWithNibDataBundle = NewNSNibWithNibDataBundle
 
 // Returns an [NSNib] object initialized to the nib file in the specified
 // bundle.
@@ -287,12 +271,8 @@ func NewNSNibWithNibNamedBundle(nibName NSNibName, bundle foundation.NSBundle) N
 	return NSNibFromID(rv)
 }
 
-// Deprecated: Use [NewNSNibWithNibNamedBundle] instead.
-//
-//go:fix inline
-func NewNibWithNibNamedBundle(nibName NSNibName, bundle foundation.NSBundle) NSNib {
-	return NewNSNibWithNibNamedBundle(nibName, bundle)
-}
+// Deprecated: use NewNSNibWithNibNamedBundle instead.
+var NewNibWithNibNamedBundle = NewNSNibWithNibNamedBundle
 
 // Returns an [NSNib] object initialized to the nib file in the specified
 // bundle.

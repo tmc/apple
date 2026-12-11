@@ -357,12 +357,8 @@ func NewNSFontManager() NSFontManager {
 	return rv
 }
 
-// Deprecated: Use [NewNSFontManager] instead.
-//
-//go:fix inline
-func NewFontManager() NSFontManager {
-	return NewNSFontManager()
-}
+// Deprecated: use NewNSFontManager instead.
+var NewFontManager = NewNSFontManager
 
 // Returns the names of the fonts available in the system whose traits are
 // described exactly by the given font trait mask (not the [NSFont] objects

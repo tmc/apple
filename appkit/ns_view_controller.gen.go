@@ -463,12 +463,8 @@ func NewNSViewController() NSViewController {
 	return rv
 }
 
-// Deprecated: Use [NewNSViewController] instead.
-//
-//go:fix inline
-func NewViewController() NSViewController {
-	return NewNSViewController()
-}
+// Deprecated: use NewNSViewController instead.
+var NewViewController = NewNSViewController
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
 func NewNSViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
@@ -477,12 +473,8 @@ func NewNSViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
 	return NSViewControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSViewControllerWithCoder] instead.
-//
-//go:fix inline
-func NewViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
-	return NewNSViewControllerWithCoder(coder)
-}
+// Deprecated: use NewNSViewControllerWithCoder instead.
+var NewViewControllerWithCoder = NewNSViewControllerWithCoder
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -518,12 +510,8 @@ func NewNSViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil
 	return NSViewControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSViewControllerWithNibNameBundle] instead.
-//
-//go:fix inline
-func NewViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSViewController {
-	return NewNSViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
-}
+// Deprecated: use NewNSViewControllerWithNibNameBundle instead.
+var NewViewControllerWithNibNameBundle = NewNSViewControllerWithNibNameBundle
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -900,7 +888,8 @@ func (v NSViewController) AddChildViewController(childViewController INSViewCont
 //
 // [NSViewController.TransitionOptions]: https://developer.apple.com/documentation/AppKit/NSViewController/TransitionOptions
 func (v NSViewController) TransitionFromViewControllerToViewControllerOptionsCompletionHandler(fromViewController INSViewController, toViewController INSViewController, options NSViewControllerTransitionOptions, completion VoidHandler) {
-	_block3, _ := NewVoidBlock(completion)
+	_block3, _cleanup3 := NewVoidBlock(completion)
+	defer _cleanup3()
 	objc.Send[struct{}](v.ID, objc.Sel("transitionFromViewController:toViewController:options:completionHandler:"), fromViewController, toViewController, options, _block3)
 }
 
@@ -1266,8 +1255,8 @@ func (v NSViewController) SetRepresentedObject(value objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/nibBundle
 func (v NSViewController) NibBundle() foundation.Bundle {
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("nibBundle"))
-	return foundation.BundleFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSBundle](v.ID, objc.Sel("nibBundle"))
+	return foundation.Bundle(rv)
 }
 
 // The name of the nib file to be loaded to instantiate the receiver’s

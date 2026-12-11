@@ -127,12 +127,8 @@ func NewVNInstanceMaskObservation() VNInstanceMaskObservation {
 	return rv
 }
 
-// Deprecated: Use [NewVNInstanceMaskObservation] instead.
-//
-//go:fix inline
-func NewInstanceMaskObservation() VNInstanceMaskObservation {
-	return NewVNInstanceMaskObservation()
-}
+// Deprecated: use NewVNInstanceMaskObservation instead.
+var NewInstanceMaskObservation = NewVNInstanceMaskObservation
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
 func NewVNInstanceMaskObservationWithCoder(coder foundation.INSCoder) VNInstanceMaskObservation {
@@ -141,12 +137,8 @@ func NewVNInstanceMaskObservationWithCoder(coder foundation.INSCoder) VNInstance
 	return VNInstanceMaskObservationFromID(rv)
 }
 
-// Deprecated: Use [NewVNInstanceMaskObservationWithCoder] instead.
-//
-//go:fix inline
-func NewInstanceMaskObservationWithCoder(coder foundation.INSCoder) VNInstanceMaskObservation {
-	return NewVNInstanceMaskObservationWithCoder(coder)
-}
+// Deprecated: use NewVNInstanceMaskObservationWithCoder instead.
+var NewInstanceMaskObservationWithCoder = NewVNInstanceMaskObservationWithCoder
 
 // Creates a low-resolution mask from the instances you specify.
 //
@@ -221,8 +213,8 @@ func (i VNInstanceMaskObservation) GenerateScaledMaskForImageForInstancesFromReq
 //
 // See: https://developer.apple.com/documentation/Vision/VNInstanceMaskObservation/allInstances
 func (i VNInstanceMaskObservation) AllInstances() foundation.NSIndexSet {
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("allInstances"))
-	return foundation.NSIndexSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSIndexSet](i.ID, objc.Sel("allInstances"))
+	return foundation.NSIndexSet(rv)
 }
 
 // The resulting mask that represents all instances.

@@ -196,12 +196,9 @@ type NSImageDelegateConfig struct {
 
 // NewNSImageDelegate creates an Objective-C object implementing the [NSImageDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSImageDelegateObject] satisfies the [NSImageDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -210,120 +207,120 @@ type NSImageDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsimagedelegate
 func NewNSImageDelegate(config NSImageDelegateConfig) NSImageDelegateObject {
-	instance, err := delegateClassNSImageDelegate.New(&config, []bool{
-		config.ImageDidLoadPartOfRepresentationWithValidRows != nil,
-		config.ImageDidLoadRepresentationHeader != nil,
-		config.ImageDidLoadRepresentationWithStatus != nil,
-		config.ImageWillLoadRepresentation != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSImageDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSImageDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.ImageDidLoadPartOfRepresentationWithValidRows != nil {
+		fn := config.ImageDidLoadPartOfRepresentationWithValidRows
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("image:didLoadPartOfRepresentation:withValidRows:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, imageID objc.ID, repID objc.ID, rows int) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSImageDelegate", "image:didLoadPartOfRepresentation:withValidRows:")
+					}
+				}()
+				image := NSImageFromID(imageID)
+				rep := NSImageRepFromID(repID)
+				fn(image, rep, rows)
+				_delegateDone = true
+			},
+		})
 	}
+
+	if config.ImageDidLoadRepresentationHeader != nil {
+		fn := config.ImageDidLoadRepresentationHeader
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("image:didLoadRepresentationHeader:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, imageID objc.ID, repID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSImageDelegate", "image:didLoadRepresentationHeader:")
+					}
+				}()
+				image := NSImageFromID(imageID)
+				rep := NSImageRepFromID(repID)
+				fn(image, rep)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ImageDidLoadRepresentationWithStatus != nil {
+		fn := config.ImageDidLoadRepresentationWithStatus
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("image:didLoadRepresentation:withStatus:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, imageID objc.ID, repID objc.ID, status NSImageLoadStatus) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSImageDelegate", "image:didLoadRepresentation:withStatus:")
+					}
+				}()
+				image := NSImageFromID(imageID)
+				rep := NSImageRepFromID(repID)
+				fn(image, rep, status)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ImageWillLoadRepresentation != nil {
+		fn := config.ImageWillLoadRepresentation
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("image:willLoadRepresentation:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, imageID objc.ID, repID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSImageDelegate", "image:willLoadRepresentation:")
+					}
+				}()
+				image := NSImageFromID(imageID)
+				rep := NSImageRepFromID(repID)
+				fn(image, rep)
+				_delegateDone = true
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSImageDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSImageDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSImageDelegateObjectFromID(instance)
 }
-
-// delegateClassNSImageDelegate holds the Objective-C classes behind
-// [NewNSImageDelegate]. Its methods are shared by every object and find the
-// object's [NSImageDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSImageDelegate = objc.NewDelegateClass("NSImageDelegate",
-	objc.DelegateMethod{
-		Selector: "image:didLoadPartOfRepresentation:withValidRows:",
-		Fn: func(self objc.ID, _cmd objc.SEL, imageID objc.ID, repID objc.ID, rows int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSImageDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ImageDidLoadPartOfRepresentationWithValidRows == nil {
-				return
-			}
-			fn := _delegateConfig.ImageDidLoadPartOfRepresentationWithValidRows
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSImageDelegate", "image:didLoadPartOfRepresentation:withValidRows:")
-				}
-			}()
-			image := NSImageFromID(imageID)
-			rep := NSImageRepFromID(repID)
-			fn(image, rep, rows)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "image:didLoadRepresentationHeader:",
-		Fn: func(self objc.ID, _cmd objc.SEL, imageID objc.ID, repID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSImageDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ImageDidLoadRepresentationHeader == nil {
-				return
-			}
-			fn := _delegateConfig.ImageDidLoadRepresentationHeader
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSImageDelegate", "image:didLoadRepresentationHeader:")
-				}
-			}()
-			image := NSImageFromID(imageID)
-			rep := NSImageRepFromID(repID)
-			fn(image, rep)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "image:didLoadRepresentation:withStatus:",
-		Fn: func(self objc.ID, _cmd objc.SEL, imageID objc.ID, repID objc.ID, status NSImageLoadStatus) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSImageDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ImageDidLoadRepresentationWithStatus == nil {
-				return
-			}
-			fn := _delegateConfig.ImageDidLoadRepresentationWithStatus
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSImageDelegate", "image:didLoadRepresentation:withStatus:")
-				}
-			}()
-			image := NSImageFromID(imageID)
-			rep := NSImageRepFromID(repID)
-			fn(image, rep, status)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "image:willLoadRepresentation:",
-		Fn: func(self objc.ID, _cmd objc.SEL, imageID objc.ID, repID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSImageDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ImageWillLoadRepresentation == nil {
-				return
-			}
-			fn := _delegateConfig.ImageWillLoadRepresentation
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSImageDelegate", "image:willLoadRepresentation:")
-				}
-			}()
-			image := NSImageFromID(imageID)
-			rep := NSImageRepFromID(repID)
-			fn(image, rep)
-			_delegateDone = true
-		},
-	},
-)

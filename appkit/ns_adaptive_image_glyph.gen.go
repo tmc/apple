@@ -157,12 +157,8 @@ func NewNSAdaptiveImageGlyph() NSAdaptiveImageGlyph {
 	return rv
 }
 
-// Deprecated: Use [NewNSAdaptiveImageGlyph] instead.
-//
-//go:fix inline
-func NewAdaptiveImageGlyph() NSAdaptiveImageGlyph {
-	return NewNSAdaptiveImageGlyph()
-}
+// Deprecated: use NewNSAdaptiveImageGlyph instead.
+var NewAdaptiveImageGlyph = NewNSAdaptiveImageGlyph
 
 // See: https://developer.apple.com/documentation/AppKit/NSAdaptiveImageGlyph/init(coder:)
 func NewNSAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImageGlyph {
@@ -171,12 +167,8 @@ func NewNSAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImage
 	return NSAdaptiveImageGlyphFromID(rv)
 }
 
-// Deprecated: Use [NewNSAdaptiveImageGlyphWithCoder] instead.
-//
-//go:fix inline
-func NewAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImageGlyph {
-	return NewNSAdaptiveImageGlyphWithCoder(coder)
-}
+// Deprecated: use NewNSAdaptiveImageGlyphWithCoder instead.
+var NewAdaptiveImageGlyphWithCoder = NewNSAdaptiveImageGlyphWithCoder
 
 // Create an adaptive image glyph from the previously saved data.
 //
@@ -202,12 +194,8 @@ func NewNSAdaptiveImageGlyphWithImageContent(imageContent foundation.NSData) NSA
 	return NSAdaptiveImageGlyphFromID(rv)
 }
 
-// Deprecated: Use [NewNSAdaptiveImageGlyphWithImageContent] instead.
-//
-//go:fix inline
-func NewAdaptiveImageGlyphWithImageContent(imageContent foundation.NSData) NSAdaptiveImageGlyph {
-	return NewNSAdaptiveImageGlyphWithImageContent(imageContent)
-}
+// Deprecated: use NewNSAdaptiveImageGlyphWithImageContent instead.
+var NewAdaptiveImageGlyphWithImageContent = NewNSAdaptiveImageGlyphWithImageContent
 
 // Create an adaptive image glyph from the previously saved data.
 //
@@ -253,8 +241,8 @@ func (a NSAdaptiveImageGlyph) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAdaptiveImageGlyph/imageContent
 func (a NSAdaptiveImageGlyph) ImageContent() foundation.NSData {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("imageContent"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](a.ID, objc.Sel("imageContent"))
+	return foundation.NSData(rv)
 }
 
 // A unique identifier for this image.
@@ -295,6 +283,6 @@ func (a NSAdaptiveImageGlyph) ContentDescription() string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAdaptiveImageGlyph/contentType
 func (_NSAdaptiveImageGlyphClass NSAdaptiveImageGlyphClass) ContentType() uniformtypeidentifiers.UTType {
-	rv := objc.Send[objc.ID](objc.ID(_NSAdaptiveImageGlyphClass.class), objc.Sel("contentType"))
-	return uniformtypeidentifiers.UTTypeFromID(objc.ID(rv))
+	rv := objc.Send[uniformtypeidentifiers.UTType](objc.ID(_NSAdaptiveImageGlyphClass.class), objc.Sel("contentType"))
+	return uniformtypeidentifiers.UTType(rv)
 }

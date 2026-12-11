@@ -142,12 +142,8 @@ func NewVNCoreMLRequest() VNCoreMLRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNCoreMLRequest] instead.
-//
-//go:fix inline
-func NewCoreMLRequest() VNCoreMLRequest {
-	return NewVNCoreMLRequest()
-}
+// Deprecated: use NewVNCoreMLRequest instead.
+var NewCoreMLRequest = NewVNCoreMLRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -161,18 +157,15 @@ func NewCoreMLRequest() VNCoreMLRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNCoreMLRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNCoreMLRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNCoreMLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNCoreMLRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNCoreMLRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewCoreMLRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNCoreMLRequest {
-	return NewVNCoreMLRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNCoreMLRequestWithCompletionHandler instead.
+var NewCoreMLRequestWithCompletionHandler = NewVNCoreMLRequestWithCompletionHandler
 
 // Creates a model container to use with an image analysis request based on
 // the model you provide.
@@ -196,12 +189,8 @@ func NewVNCoreMLRequestWithModel(model IVNCoreMLModel) VNCoreMLRequest {
 	return VNCoreMLRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNCoreMLRequestWithModel] instead.
-//
-//go:fix inline
-func NewCoreMLRequestWithModel(model IVNCoreMLModel) VNCoreMLRequest {
-	return NewVNCoreMLRequestWithModel(model)
-}
+// Deprecated: use NewVNCoreMLRequestWithModel instead.
+var NewCoreMLRequestWithModel = NewVNCoreMLRequestWithModel
 
 // Creates a model container to use with an image analysis request based on
 // the model you provide, with an optional completion handler.
@@ -222,18 +211,15 @@ func NewCoreMLRequestWithModel(model IVNCoreMLModel) VNCoreMLRequest {
 //
 // [Core ML]: https://developer.apple.com/documentation/CoreML
 func NewVNCoreMLRequestWithModelCompletionHandler(model IVNCoreMLModel, completionHandler VNRequestErrorHandler) VNCoreMLRequest {
-	_block1, _ := NewVNRequestErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup1()
 	instance := getVNCoreMLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithModel:completionHandler:"), model, _block1)
 	return VNCoreMLRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNCoreMLRequestWithModelCompletionHandler] instead.
-//
-//go:fix inline
-func NewCoreMLRequestWithModelCompletionHandler(model IVNCoreMLModel, completionHandler VNRequestErrorHandler) VNCoreMLRequest {
-	return NewVNCoreMLRequestWithModelCompletionHandler(model, completionHandler)
-}
+// Deprecated: use NewVNCoreMLRequestWithModelCompletionHandler instead.
+var NewCoreMLRequestWithModelCompletionHandler = NewVNCoreMLRequestWithModelCompletionHandler
 
 // Creates a model container to use with an image analysis request based on
 // the model you provide.
@@ -275,7 +261,8 @@ func (c VNCoreMLRequest) InitWithModel(model IVNCoreMLModel) VNCoreMLRequest {
 //
 // [Core ML]: https://developer.apple.com/documentation/CoreML
 func (c VNCoreMLRequest) InitWithModelCompletionHandler(model IVNCoreMLModel, completionHandler VNRequestErrorHandler) VNCoreMLRequest {
-	_block1, _ := NewVNRequestErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[VNCoreMLRequest](c.ID, objc.Sel("initWithModel:completionHandler:"), model, _block1)
 	return rv
 }

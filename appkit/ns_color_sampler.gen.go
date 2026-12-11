@@ -109,12 +109,8 @@ func NewNSColorSampler() NSColorSampler {
 	return rv
 }
 
-// Deprecated: Use [NewNSColorSampler] instead.
-//
-//go:fix inline
-func NewColorSampler() NSColorSampler {
-	return NewNSColorSampler()
-}
+// Deprecated: use NewNSColorSampler instead.
+var NewColorSampler = NewNSColorSampler
 
 // Displays the system color-sampling interface asynchronously and reports the
 // selected color back to your app.
@@ -135,7 +131,8 @@ func NewColorSampler() NSColorSampler {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorSampler/show(selectionHandler:)
 func (c NSColorSampler) ShowSamplerWithSelectionHandler(selectionHandler ColorHandler) {
-	_block0, _ := NewColorBlock(selectionHandler)
+	_block0, _cleanup0 := NewColorBlock(selectionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("showSamplerWithSelectionHandler:"), _block0)
 }
 

@@ -145,12 +145,8 @@ func NewNSCollectionViewCompositionalLayout() NSCollectionViewCompositionalLayou
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionViewCompositionalLayout] instead.
-//
-//go:fix inline
-func NewCollectionViewCompositionalLayout() NSCollectionViewCompositionalLayout {
-	return NewNSCollectionViewCompositionalLayout()
-}
+// Deprecated: use NewNSCollectionViewCompositionalLayout instead.
+var NewCollectionViewCompositionalLayout = NewNSCollectionViewCompositionalLayout
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
 func NewNSCollectionViewCompositionalLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewCompositionalLayout {
@@ -159,12 +155,8 @@ func NewNSCollectionViewCompositionalLayoutWithCoder(coder foundation.INSCoder) 
 	return NSCollectionViewCompositionalLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithCoder] instead.
-//
-//go:fix inline
-func NewCollectionViewCompositionalLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewCompositionalLayout {
-	return NewNSCollectionViewCompositionalLayoutWithCoder(coder)
-}
+// Deprecated: use NewNSCollectionViewCompositionalLayoutWithCoder instead.
+var NewCollectionViewCompositionalLayoutWithCoder = NewNSCollectionViewCompositionalLayoutWithCoder
 
 // Creates a compositional layout object with a single section.
 //
@@ -175,12 +167,8 @@ func NewNSCollectionViewCompositionalLayoutWithSection(section INSCollectionLayo
 	return NSCollectionViewCompositionalLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithSection] instead.
-//
-//go:fix inline
-func NewCollectionViewCompositionalLayoutWithSection(section INSCollectionLayoutSection) NSCollectionViewCompositionalLayout {
-	return NewNSCollectionViewCompositionalLayoutWithSection(section)
-}
+// Deprecated: use NewNSCollectionViewCompositionalLayoutWithSection instead.
+var NewCollectionViewCompositionalLayoutWithSection = NewNSCollectionViewCompositionalLayoutWithSection
 
 // Creates a compositional layout object with a single section and an
 // additional configuration.
@@ -192,48 +180,38 @@ func NewNSCollectionViewCompositionalLayoutWithSectionConfiguration(section INSC
 	return NSCollectionViewCompositionalLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithSectionConfiguration] instead.
-//
-//go:fix inline
-func NewCollectionViewCompositionalLayoutWithSectionConfiguration(section INSCollectionLayoutSection, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
-	return NewNSCollectionViewCompositionalLayoutWithSectionConfiguration(section, configuration)
-}
+// Deprecated: use NewNSCollectionViewCompositionalLayoutWithSectionConfiguration instead.
+var NewCollectionViewCompositionalLayoutWithSectionConfiguration = NewNSCollectionViewCompositionalLayoutWithSectionConfiguration
 
 // Creates a compositional layout object with a section provider to supply the
 // layout’s sections.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewCompositionalLayout/init(sectionProvider:)
 func NewNSCollectionViewCompositionalLayoutWithSectionProvider(sectionProvider NSCollectionLayoutSectionInt64Handler) NSCollectionViewCompositionalLayout {
-	_block0, _ := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
+	_block0, _cleanup0 := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
+	defer _cleanup0()
 	instance := getNSCollectionViewCompositionalLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSectionProvider:"), _block0)
 	return NSCollectionViewCompositionalLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithSectionProvider] instead.
-//
-//go:fix inline
-func NewCollectionViewCompositionalLayoutWithSectionProvider(sectionProvider NSCollectionLayoutSectionInt64Handler) NSCollectionViewCompositionalLayout {
-	return NewNSCollectionViewCompositionalLayoutWithSectionProvider(sectionProvider)
-}
+// Deprecated: use NewNSCollectionViewCompositionalLayoutWithSectionProvider instead.
+var NewCollectionViewCompositionalLayoutWithSectionProvider = NewNSCollectionViewCompositionalLayoutWithSectionProvider
 
 // Creates a compositional layout object with a section provider and an
 // additional configuration.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewCompositionalLayout/init(sectionProvider:configuration:)
 func NewNSCollectionViewCompositionalLayoutWithSectionProviderConfiguration(sectionProvider NSCollectionLayoutSectionInt64Handler, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
-	_block0, _ := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
+	_block0, _cleanup0 := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
+	defer _cleanup0()
 	instance := getNSCollectionViewCompositionalLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSectionProvider:configuration:"), _block0, configuration)
 	return NSCollectionViewCompositionalLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithSectionProviderConfiguration] instead.
-//
-//go:fix inline
-func NewCollectionViewCompositionalLayoutWithSectionProviderConfiguration(sectionProvider NSCollectionLayoutSectionInt64Handler, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
-	return NewNSCollectionViewCompositionalLayoutWithSectionProviderConfiguration(sectionProvider, configuration)
-}
+// Deprecated: use NewNSCollectionViewCompositionalLayoutWithSectionProviderConfiguration instead.
+var NewCollectionViewCompositionalLayoutWithSectionProviderConfiguration = NewNSCollectionViewCompositionalLayoutWithSectionProviderConfiguration
 
 // Creates a compositional layout object with a single section.
 //
@@ -259,7 +237,8 @@ var _nscollectionviewcompositionallayout_initwithsectionprovider_p0_key byte
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewCompositionalLayout/init(sectionProvider:)
 func (c NSCollectionViewCompositionalLayout) InitWithSectionProvider(sectionProvider NSCollectionLayoutSectionInt64Handler) NSCollectionViewCompositionalLayout {
-	_block0, _ := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
+	_block0, _cleanup0 := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
+	defer _cleanup0()
 	rv := objc.Send[NSCollectionViewCompositionalLayout](c.ID, objc.Sel("initWithSectionProvider:"), _block0)
 	return rv
 }
@@ -271,7 +250,8 @@ var _nscollectionviewcompositionallayout_initwithsectionprovider_configuration_p
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewCompositionalLayout/init(sectionProvider:configuration:)
 func (c NSCollectionViewCompositionalLayout) InitWithSectionProviderConfiguration(sectionProvider NSCollectionLayoutSectionInt64Handler, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
-	_block0, _ := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
+	_block0, _cleanup0 := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
+	defer _cleanup0()
 	rv := objc.Send[NSCollectionViewCompositionalLayout](c.ID, objc.Sel("initWithSectionProvider:configuration:"), _block0, configuration)
 	return rv
 }

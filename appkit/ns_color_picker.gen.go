@@ -178,12 +178,8 @@ func NewNSColorPicker() NSColorPicker {
 	return rv
 }
 
-// Deprecated: Use [NewNSColorPicker] instead.
-//
-//go:fix inline
-func NewColorPicker() NSColorPicker {
-	return NewNSColorPicker()
-}
+// Deprecated: use NewNSColorPicker instead.
+var NewColorPicker = NewNSColorPicker
 
 // Initializes the color picker with the specified color panel and color
 // picker mode mask.
@@ -210,12 +206,8 @@ func NewNSColorPickerWithPickerMaskColorPanel(mask uint, owningColorPanel INSCol
 	return NSColorPickerFromID(rv)
 }
 
-// Deprecated: Use [NewNSColorPickerWithPickerMaskColorPanel] instead.
-//
-//go:fix inline
-func NewColorPickerWithPickerMaskColorPanel(mask uint, owningColorPanel INSColorPanel) NSColorPicker {
-	return NewNSColorPickerWithPickerMaskColorPanel(mask, owningColorPanel)
-}
+// Deprecated: use NewNSColorPickerWithPickerMaskColorPanel instead.
+var NewColorPickerWithPickerMaskColorPanel = NewNSColorPickerWithPickerMaskColorPanel
 
 // Initializes the color picker with the specified color panel and color
 // picker mode mask.

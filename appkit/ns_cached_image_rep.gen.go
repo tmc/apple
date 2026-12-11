@@ -102,12 +102,8 @@ func NewNSCachedImageRep() NSCachedImageRep {
 	return rv
 }
 
-// Deprecated: Use [NewNSCachedImageRep] instead.
-//
-//go:fix inline
-func NewCachedImageRep() NSCachedImageRep {
-	return NewNSCachedImageRep()
-}
+// Deprecated: use NewNSCachedImageRep instead.
+var NewCachedImageRep = NewNSCachedImageRep
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -119,12 +115,8 @@ func NewNSCachedImageRepWithCoder(coder foundation.INSCoder) NSCachedImageRep {
 	return NSCachedImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSCachedImageRepWithCoder] instead.
-//
-//go:fix inline
-func NewCachedImageRepWithCoder(coder foundation.INSCoder) NSCachedImageRep {
-	return NewNSCachedImageRepWithCoder(coder)
-}
+// Deprecated: use NewNSCachedImageRepWithCoder instead.
+var NewCachedImageRepWithCoder = NewNSCachedImageRepWithCoder
 
 // Returns a cached image representation initialized with the specified image
 // characteristics.
@@ -151,12 +143,8 @@ func NewNSCachedImageRepWithSizeDepthSeparateAlpha(size corefoundation.CGSize, d
 	return NSCachedImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSCachedImageRepWithSizeDepthSeparateAlpha] instead.
-//
-//go:fix inline
-func NewCachedImageRepWithSizeDepthSeparateAlpha(size corefoundation.CGSize, depth NSWindowDepth, flag bool, alpha bool) NSCachedImageRep {
-	return NewNSCachedImageRepWithSizeDepthSeparateAlpha(size, depth, flag, alpha)
-}
+// Deprecated: use NewNSCachedImageRepWithSizeDepthSeparateAlpha instead.
+var NewCachedImageRepWithSizeDepthSeparateAlpha = NewNSCachedImageRepWithSizeDepthSeparateAlpha
 
 // Returns a cached image representation initialized for drawing in the
 // specified window.
@@ -179,9 +167,5 @@ func NewNSCachedImageRepWithWindowRect(win INSWindow, rect corefoundation.CGRect
 	return NSCachedImageRepFromID(rv)
 }
 
-// Deprecated: Use [NewNSCachedImageRepWithWindowRect] instead.
-//
-//go:fix inline
-func NewCachedImageRepWithWindowRect(win INSWindow, rect corefoundation.CGRect) NSCachedImageRep {
-	return NewNSCachedImageRepWithWindowRect(win, rect)
-}
+// Deprecated: use NewNSCachedImageRepWithWindowRect instead.
+var NewCachedImageRepWithWindowRect = NewNSCachedImageRepWithWindowRect

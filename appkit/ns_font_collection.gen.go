@@ -133,12 +133,8 @@ func NewNSFontCollection() NSFontCollection {
 	return rv
 }
 
-// Deprecated: Use [NewNSFontCollection] instead.
-//
-//go:fix inline
-func NewFontCollection() NSFontCollection {
-	return NewNSFontCollection()
-}
+// Deprecated: use NewNSFontCollection instead.
+var NewFontCollection = NewNSFontCollection
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontCollection/init(coder:)
 func NewNSFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
@@ -147,12 +143,8 @@ func NewNSFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontCollectionWithCoder] instead.
-//
-//go:fix inline
-func NewFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
-	return NewNSFontCollectionWithCoder(coder)
-}
+// Deprecated: use NewNSFontCollectionWithCoder instead.
+var NewFontCollectionWithCoder = NewNSFontCollectionWithCoder
 
 // Returns a font collection matching the given descriptors.
 //
@@ -168,12 +160,8 @@ func NewNSFontCollectionWithDescriptors(queryDescriptors []NSFontDescriptor) NSF
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontCollectionWithDescriptors] instead.
-//
-//go:fix inline
-func NewFontCollectionWithDescriptors(queryDescriptors []NSFontDescriptor) NSFontCollection {
-	return NewNSFontCollectionWithDescriptors(queryDescriptors)
-}
+// Deprecated: use NewNSFontCollectionWithDescriptors instead.
+var NewFontCollectionWithDescriptors = NewNSFontCollectionWithDescriptors
 
 // Returns a collection of fonts matching the given locale.
 //
@@ -189,12 +177,8 @@ func NewNSFontCollectionWithLocale(locale foundation.NSLocale) NSFontCollection 
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontCollectionWithLocale] instead.
-//
-//go:fix inline
-func NewFontCollectionWithLocale(locale foundation.NSLocale) NSFontCollection {
-	return NewNSFontCollectionWithLocale(locale)
-}
+// Deprecated: use NewNSFontCollectionWithLocale instead.
+var NewFontCollectionWithLocale = NewNSFontCollectionWithLocale
 
 // Creates a named font collection object.
 //
@@ -210,12 +194,8 @@ func NewNSFontCollectionWithName(name NSFontCollectionName) NSFontCollection {
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontCollectionWithName] instead.
-//
-//go:fix inline
-func NewFontCollectionWithName(name NSFontCollectionName) NSFontCollection {
-	return NewNSFontCollectionWithName(name)
-}
+// Deprecated: use NewNSFontCollectionWithName instead.
+var NewFontCollectionWithName = NewNSFontCollectionWithName
 
 // Creates a font collection with the specified name and font visibility.
 //
@@ -233,12 +213,8 @@ func NewNSFontCollectionWithNameVisibility(name NSFontCollectionName, visibility
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontCollectionWithNameVisibility] instead.
-//
-//go:fix inline
-func NewFontCollectionWithNameVisibility(name NSFontCollectionName, visibility NSFontCollectionVisibility) NSFontCollection {
-	return NewNSFontCollectionWithNameVisibility(name, visibility)
-}
+// Deprecated: use NewNSFontCollectionWithNameVisibility instead.
+var NewFontCollectionWithNameVisibility = NewNSFontCollectionWithNameVisibility
 
 // Returns an array of font descriptors matching the logical descriptors for
 // the given font family.

@@ -182,12 +182,8 @@ func NewVNTargetedImageRequest() VNTargetedImageRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNTargetedImageRequest] instead.
-//
-//go:fix inline
-func NewTargetedImageRequest() VNTargetedImageRequest {
-	return NewVNTargetedImageRequest()
-}
+// Deprecated: use NewVNTargetedImageRequest instead.
+var NewTargetedImageRequest = NewVNTargetedImageRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -201,18 +197,15 @@ func NewTargetedImageRequest() VNTargetedImageRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNTargetedImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithCompletionHandler instead.
+var NewTargetedImageRequestWithCompletionHandler = NewVNTargetedImageRequestWithCompletionHandler
 
 // Creates a new request targeting a Core Graphics image.
 //
@@ -227,12 +220,8 @@ func NewVNTargetedImageRequestWithTargetedCGImageOptions(cgImage coregraphics.CG
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCGImageOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCGImageOptions(cgImage coregraphics.CGImageRef, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCGImageOptions(cgImage, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCGImageOptions instead.
+var NewTargetedImageRequestWithTargetedCGImageOptions = NewVNTargetedImageRequestWithTargetedCGImageOptions
 
 // Creates a new request targeting a Core Graphics image, executing the
 // completion handler when done.
@@ -245,18 +234,15 @@ func NewTargetedImageRequestWithTargetedCGImageOptions(cgImage coregraphics.CGIm
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedCGImage:options:completionHandler:)
 func NewVNTargetedImageRequestWithTargetedCGImageOptionsCompletionHandler(cgImage coregraphics.CGImageRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCGImage:options:completionHandler:"), cgImage, options, _block2)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCGImageOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCGImageOptionsCompletionHandler(cgImage coregraphics.CGImageRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCGImageOptionsCompletionHandler(cgImage, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCGImageOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedCGImageOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedCGImageOptionsCompletionHandler
 
 // Creates a new request targeting a Core Graphics image of known orientation.
 //
@@ -277,12 +263,8 @@ func NewVNTargetedImageRequestWithTargetedCGImageOrientationOptions(cgImage core
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCGImageOrientationOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCGImageOrientationOptions(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCGImageOrientationOptions(cgImage, orientation, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCGImageOrientationOptions instead.
+var NewTargetedImageRequestWithTargetedCGImageOrientationOptions = NewVNTargetedImageRequestWithTargetedCGImageOrientationOptions
 
 // Creates a new request targeting a Core Graphics image of known orientation,
 // executing the completion handler when done.
@@ -301,18 +283,15 @@ func NewTargetedImageRequestWithTargetedCGImageOrientationOptions(cgImage coregr
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNTargetedImageRequestWithTargetedCGImageOrientationOptionsCompletionHandler(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCGImage:orientation:options:completionHandler:"), cgImage, orientation, options, _block3)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCGImageOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCGImageOrientationOptionsCompletionHandler(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCGImageOrientationOptionsCompletionHandler(cgImage, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCGImageOrientationOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedCGImageOrientationOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedCGImageOrientationOptionsCompletionHandler
 
 // Creates a new request targeting a Core Image image.
 //
@@ -329,12 +308,8 @@ func NewVNTargetedImageRequestWithTargetedCIImageOptions(ciImage *coreimage.CIIm
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCIImageOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCIImageOptions(ciImage *coreimage.CIImage, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCIImageOptions(ciImage, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCIImageOptions instead.
+var NewTargetedImageRequestWithTargetedCIImageOptions = NewVNTargetedImageRequestWithTargetedCIImageOptions
 
 // Creates a new request targeting a Core Image image.
 //
@@ -348,18 +323,15 @@ func NewTargetedImageRequestWithTargetedCIImageOptions(ciImage *coreimage.CIImag
 //
 // [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
 func NewVNTargetedImageRequestWithTargetedCIImageOptionsCompletionHandler(ciImage *coreimage.CIImage, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCIImage:options:completionHandler:"), ciImage, options, _block2)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCIImageOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCIImageOptionsCompletionHandler(ciImage *coreimage.CIImage, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCIImageOptionsCompletionHandler(ciImage, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCIImageOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedCIImageOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedCIImageOptionsCompletionHandler
 
 // Creates a new request targeting a Core Image image of known orientation.
 //
@@ -381,12 +353,8 @@ func NewVNTargetedImageRequestWithTargetedCIImageOrientationOptions(ciImage *cor
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCIImageOrientationOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCIImageOrientationOptions(ciImage *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCIImageOrientationOptions(ciImage, orientation, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCIImageOrientationOptions instead.
+var NewTargetedImageRequestWithTargetedCIImageOrientationOptions = NewVNTargetedImageRequestWithTargetedCIImageOrientationOptions
 
 // Creates a new request targeting a Core Image image of known orientation,
 // executing the completion handler when done.
@@ -406,18 +374,15 @@ func NewTargetedImageRequestWithTargetedCIImageOrientationOptions(ciImage *corei
 // [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNTargetedImageRequestWithTargetedCIImageOrientationOptionsCompletionHandler(ciImage *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCIImage:orientation:options:completionHandler:"), ciImage, orientation, options, _block3)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCIImageOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCIImageOrientationOptionsCompletionHandler(ciImage *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCIImageOrientationOptionsCompletionHandler(ciImage, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCIImageOrientationOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedCIImageOrientationOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedCIImageOrientationOptionsCompletionHandler
 
 // Creates a new request that targets an image in a sample buffer.
 //
@@ -434,12 +399,8 @@ func NewVNTargetedImageRequestWithTargetedCMSampleBufferOptions(sampleBuffer cor
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCMSampleBufferOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCMSampleBufferOptions(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCMSampleBufferOptions(sampleBuffer, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCMSampleBufferOptions instead.
+var NewTargetedImageRequestWithTargetedCMSampleBufferOptions = NewVNTargetedImageRequestWithTargetedCMSampleBufferOptions
 
 // Creates a new request with a completion handler that targets an image in a
 // sample buffer.
@@ -454,18 +415,15 @@ func NewTargetedImageRequestWithTargetedCMSampleBufferOptions(sampleBuffer corem
 //
 // [imageBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer/imageBuffer
 func NewVNTargetedImageRequestWithTargetedCMSampleBufferOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCMSampleBuffer:options:completionHandler:"), sampleBuffer, options, _block2)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCMSampleBufferOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCMSampleBufferOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCMSampleBufferOptionsCompletionHandler(sampleBuffer, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCMSampleBufferOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedCMSampleBufferOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedCMSampleBufferOptionsCompletionHandler
 
 // Creates a new request that targets an image of a known orientation in a
 // sample buffer.
@@ -487,12 +445,8 @@ func NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptions(sampl
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCMSampleBufferOrientationOptions(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptions(sampleBuffer, orientation, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptions instead.
+var NewTargetedImageRequestWithTargetedCMSampleBufferOrientationOptions = NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptions
 
 // Creates a new request with a completion handler that targets an image of a
 // known orientation in a sample buffer.
@@ -511,18 +465,15 @@ func NewTargetedImageRequestWithTargetedCMSampleBufferOrientationOptions(sampleB
 // [imageBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer/imageBuffer
 // [CGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/CGImagePropertyOrientation
 func NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCMSampleBuffer:orientation:options:completionHandler:"), sampleBuffer, orientation, options, _block3)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(sampleBuffer, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedCMSampleBufferOrientationOptionsCompletionHandler
 
 // Creates a new request targeting an image in a pixel buffer.
 //
@@ -537,12 +488,8 @@ func NewVNTargetedImageRequestWithTargetedCVPixelBufferOptions(pixelBuffer corev
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCVPixelBufferOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCVPixelBufferOptions(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCVPixelBufferOptions(pixelBuffer, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCVPixelBufferOptions instead.
+var NewTargetedImageRequestWithTargetedCVPixelBufferOptions = NewVNTargetedImageRequestWithTargetedCVPixelBufferOptions
 
 // Creates a new request targeting an image in a pixel buffer.
 //
@@ -554,18 +501,15 @@ func NewTargetedImageRequestWithTargetedCVPixelBufferOptions(pixelBuffer corevid
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedCVPixelBuffer:options:completionHandler:)
 func NewVNTargetedImageRequestWithTargetedCVPixelBufferOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCVPixelBuffer:options:completionHandler:"), pixelBuffer, options, _block2)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCVPixelBufferOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCVPixelBufferOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCVPixelBufferOptionsCompletionHandler(pixelBuffer, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCVPixelBufferOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedCVPixelBufferOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedCVPixelBufferOptionsCompletionHandler
 
 // Creates a new request targeting an image in a pixel buffer of known
 // orientation.
@@ -587,12 +531,8 @@ func NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptions(pixelB
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCVPixelBufferOrientationOptions(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptions(pixelBuffer, orientation, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptions instead.
+var NewTargetedImageRequestWithTargetedCVPixelBufferOrientationOptions = NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptions
 
 // Creates a new request targeting an image in a pixel buffer of known
 // orientation.
@@ -611,18 +551,15 @@ func NewTargetedImageRequestWithTargetedCVPixelBufferOrientationOptions(pixelBuf
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedCVPixelBuffer:orientation:options:completionHandler:"), pixelBuffer, orientation, options, _block3)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(pixelBuffer, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedCVPixelBufferOrientationOptionsCompletionHandler
 
 // Creates a new request targeting an image as raw data.
 //
@@ -637,12 +574,8 @@ func NewVNTargetedImageRequestWithTargetedImageDataOptions(imageData foundation.
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedImageDataOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedImageDataOptions(imageData foundation.NSData, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedImageDataOptions(imageData, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedImageDataOptions instead.
+var NewTargetedImageRequestWithTargetedImageDataOptions = NewVNTargetedImageRequestWithTargetedImageDataOptions
 
 // Creates a new request targeting an image as raw data, executing the
 // completion handler when done.
@@ -655,18 +588,15 @@ func NewTargetedImageRequestWithTargetedImageDataOptions(imageData foundation.NS
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedImageData:options:completionHandler:)
 func NewVNTargetedImageRequestWithTargetedImageDataOptionsCompletionHandler(imageData foundation.NSData, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedImageData:options:completionHandler:"), imageData, options, _block2)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedImageDataOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedImageDataOptionsCompletionHandler(imageData foundation.NSData, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedImageDataOptionsCompletionHandler(imageData, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedImageDataOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedImageDataOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedImageDataOptionsCompletionHandler
 
 // Creates a new request targeting a raw data image of known orientation.
 //
@@ -687,12 +617,8 @@ func NewVNTargetedImageRequestWithTargetedImageDataOrientationOptions(imageData 
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedImageDataOrientationOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedImageDataOrientationOptions(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedImageDataOrientationOptions(imageData, orientation, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedImageDataOrientationOptions instead.
+var NewTargetedImageRequestWithTargetedImageDataOrientationOptions = NewVNTargetedImageRequestWithTargetedImageDataOrientationOptions
 
 // Creates a new request targeting a raw data image of known orientation,
 // executing the completion handler when done.
@@ -711,18 +637,15 @@ func NewTargetedImageRequestWithTargetedImageDataOrientationOptions(imageData fo
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNTargetedImageRequestWithTargetedImageDataOrientationOptionsCompletionHandler(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedImageData:orientation:options:completionHandler:"), imageData, orientation, options, _block3)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedImageDataOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedImageDataOrientationOptionsCompletionHandler(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedImageDataOrientationOptionsCompletionHandler(imageData, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedImageDataOrientationOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedImageDataOrientationOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedImageDataOrientationOptionsCompletionHandler
 
 // Creates a new request targeting an image at the specified URL.
 //
@@ -737,12 +660,8 @@ func NewVNTargetedImageRequestWithTargetedImageURLOptions(imageURL foundation.NS
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedImageURLOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedImageURLOptions(imageURL foundation.NSURL, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedImageURLOptions(imageURL, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedImageURLOptions instead.
+var NewTargetedImageRequestWithTargetedImageURLOptions = NewVNTargetedImageRequestWithTargetedImageURLOptions
 
 // Creates a new request targeting an image at the specified URL, executing
 // the completion handler when done.
@@ -755,18 +674,15 @@ func NewTargetedImageRequestWithTargetedImageURLOptions(imageURL foundation.NSUR
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedImageURL:options:completionHandler:)
 func NewVNTargetedImageRequestWithTargetedImageURLOptionsCompletionHandler(imageURL foundation.NSURL, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedImageURL:options:completionHandler:"), imageURL, options, _block2)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedImageURLOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedImageURLOptionsCompletionHandler(imageURL foundation.NSURL, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedImageURLOptionsCompletionHandler(imageURL, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedImageURLOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedImageURLOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedImageURLOptionsCompletionHandler
 
 // Creates a new request targeting an image of known orientation, at the
 // specified URL.
@@ -788,12 +704,8 @@ func NewVNTargetedImageRequestWithTargetedImageURLOrientationOptions(imageURL fo
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedImageURLOrientationOptions] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedImageURLOrientationOptions(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedImageURLOrientationOptions(imageURL, orientation, options)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedImageURLOrientationOptions instead.
+var NewTargetedImageRequestWithTargetedImageURLOrientationOptions = NewVNTargetedImageRequestWithTargetedImageURLOrientationOptions
 
 // Creates a new request targeting an image of known orientation, at the
 // specified URL, executing the completion handler when done.
@@ -812,18 +724,15 @@ func NewTargetedImageRequestWithTargetedImageURLOrientationOptions(imageURL foun
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func NewVNTargetedImageRequestWithTargetedImageURLOrientationOptionsCompletionHandler(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	instance := getVNTargetedImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTargetedImageURL:orientation:options:completionHandler:"), imageURL, orientation, options, _block3)
 	return VNTargetedImageRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNTargetedImageRequestWithTargetedImageURLOrientationOptionsCompletionHandler] instead.
-//
-//go:fix inline
-func NewTargetedImageRequestWithTargetedImageURLOrientationOptionsCompletionHandler(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	return NewVNTargetedImageRequestWithTargetedImageURLOrientationOptionsCompletionHandler(imageURL, orientation, options, completionHandler)
-}
+// Deprecated: use NewVNTargetedImageRequestWithTargetedImageURLOrientationOptionsCompletionHandler instead.
+var NewTargetedImageRequestWithTargetedImageURLOrientationOptionsCompletionHandler = NewVNTargetedImageRequestWithTargetedImageURLOrientationOptionsCompletionHandler
 
 // Creates a new request targeting a Core Graphics image, executing the
 // completion handler when done.
@@ -836,7 +745,8 @@ func NewTargetedImageRequestWithTargetedImageURLOrientationOptionsCompletionHand
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedCGImage:options:completionHandler:)
 func (t VNTargetedImageRequest) InitWithTargetedCGImageOptionsCompletionHandler(cgImage coregraphics.CGImageRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedCGImage:options:completionHandler:"), cgImage, options, _block2)
 	return rv
 }
@@ -858,7 +768,8 @@ func (t VNTargetedImageRequest) InitWithTargetedCGImageOptionsCompletionHandler(
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func (t VNTargetedImageRequest) InitWithTargetedCGImageOrientationOptionsCompletionHandler(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedCGImage:orientation:options:completionHandler:"), cgImage, orientation, options, _block3)
 	return rv
 }
@@ -875,7 +786,8 @@ func (t VNTargetedImageRequest) InitWithTargetedCGImageOrientationOptionsComplet
 //
 // [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
 func (t VNTargetedImageRequest) InitWithTargetedCIImageOptionsCompletionHandler(ciImage *coreimage.CIImage, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedCIImage:options:completionHandler:"), ciImage, options, _block2)
 	return rv
 }
@@ -898,7 +810,8 @@ func (t VNTargetedImageRequest) InitWithTargetedCIImageOptionsCompletionHandler(
 // [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func (t VNTargetedImageRequest) InitWithTargetedCIImageOrientationOptionsCompletionHandler(ciImage *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedCIImage:orientation:options:completionHandler:"), ciImage, orientation, options, _block3)
 	return rv
 }
@@ -913,7 +826,8 @@ func (t VNTargetedImageRequest) InitWithTargetedCIImageOrientationOptionsComplet
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedCVPixelBuffer:options:completionHandler:)
 func (t VNTargetedImageRequest) InitWithTargetedCVPixelBufferOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedCVPixelBuffer:options:completionHandler:"), pixelBuffer, options, _block2)
 	return rv
 }
@@ -935,7 +849,8 @@ func (t VNTargetedImageRequest) InitWithTargetedCVPixelBufferOptionsCompletionHa
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func (t VNTargetedImageRequest) InitWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedCVPixelBuffer:orientation:options:completionHandler:"), pixelBuffer, orientation, options, _block3)
 	return rv
 }
@@ -953,7 +868,8 @@ func (t VNTargetedImageRequest) InitWithTargetedCVPixelBufferOrientationOptionsC
 //
 // [imageBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer/imageBuffer
 func (t VNTargetedImageRequest) InitWithTargetedCMSampleBufferOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedCMSampleBuffer:options:completionHandler:"), sampleBuffer, options, _block2)
 	return rv
 }
@@ -975,7 +891,8 @@ func (t VNTargetedImageRequest) InitWithTargetedCMSampleBufferOptionsCompletionH
 // [imageBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer/imageBuffer
 // [CGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/CGImagePropertyOrientation
 func (t VNTargetedImageRequest) InitWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedCMSampleBuffer:orientation:options:completionHandler:"), sampleBuffer, orientation, options, _block3)
 	return rv
 }
@@ -991,7 +908,8 @@ func (t VNTargetedImageRequest) InitWithTargetedCMSampleBufferOrientationOptions
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedImageData:options:completionHandler:)
 func (t VNTargetedImageRequest) InitWithTargetedImageDataOptionsCompletionHandler(imageData foundation.NSData, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedImageData:options:completionHandler:"), imageData, options, _block2)
 	return rv
 }
@@ -1013,7 +931,8 @@ func (t VNTargetedImageRequest) InitWithTargetedImageDataOptionsCompletionHandle
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func (t VNTargetedImageRequest) InitWithTargetedImageDataOrientationOptionsCompletionHandler(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedImageData:orientation:options:completionHandler:"), imageData, orientation, options, _block3)
 	return rv
 }
@@ -1029,7 +948,8 @@ func (t VNTargetedImageRequest) InitWithTargetedImageDataOrientationOptionsCompl
 //
 // See: https://developer.apple.com/documentation/Vision/VNTargetedImageRequest/init(targetedImageURL:options:completionHandler:)
 func (t VNTargetedImageRequest) InitWithTargetedImageURLOptionsCompletionHandler(imageURL foundation.NSURL, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block2, _ := NewVNRequestErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedImageURL:options:completionHandler:"), imageURL, options, _block2)
 	return rv
 }
@@ -1051,7 +971,8 @@ func (t VNTargetedImageRequest) InitWithTargetedImageURLOptionsCompletionHandler
 //
 // [kCGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyOrientation
 func (t VNTargetedImageRequest) InitWithTargetedImageURLOrientationOptionsCompletionHandler(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary, completionHandler VNRequestErrorHandler) VNTargetedImageRequest {
-	_block3, _ := NewVNRequestErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[VNTargetedImageRequest](t.ID, objc.Sel("initWithTargetedImageURL:orientation:options:completionHandler:"), imageURL, orientation, options, _block3)
 	return rv
 }

@@ -574,12 +574,8 @@ func NewNSImage() NSImage {
 	return rv
 }
 
-// Deprecated: Use [NewNSImage] instead.
-//
-//go:fix inline
-func NewImage() NSImage {
-	return NewNSImage()
-}
+// Deprecated: use NewNSImage instead.
+var NewImage = NewNSImage
 
 // Initializes and returns an image object using the specified file.
 //
@@ -607,9 +603,9 @@ func NewImage() NSImage {
 // image; one way to do so is by accessing the [NSImage.Valid] property to
 // check whether the image can be drawn.
 //
-// This method invokes [setDataRetained:] with an argument of true, thus
-// enabling it to hold onto its filename. When archiving an image created with
-// this method, only the image’s filename is written to the archive.
+// This method invokes [NSImage.SetDataRetained] with an argument of true,
+// thus enabling it to hold onto its filename. When archiving an image created
+// with this method, only the image’s filename is written to the archive.
 //
 // If the cached version of the image uses less memory than the original image
 // data, AppKit deletes the original data and uses the cached image. (This can
@@ -619,20 +615,14 @@ func NewImage() NSImage {
 // [NSImage.InitWithContentsOfFile] instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(byReferencingFile:)
-//
-// [setDataRetained:]: https://developer.apple.com/documentation/AppKit/NSImage/setDataRetained:
 func NewNSImageByReferencingFile(fileName string) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initByReferencingFile:"), objc.String(fileName))
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageByReferencingFile] instead.
-//
-//go:fix inline
-func NewImageByReferencingFile(fileName string) NSImage {
-	return NewNSImageByReferencingFile(fileName)
-}
+// Deprecated: use NewNSImageByReferencingFile instead.
+var NewImageByReferencingFile = NewNSImageByReferencingFile
 
 // Initializes and returns an image object using the specified URL.
 //
@@ -659,25 +649,19 @@ func NewImageByReferencingFile(fileName string) NSImage {
 // image; one way to do so is by accessing the [NSImage.Valid] property to
 // check whether the image can be drawn.
 //
-// This method invokes [setDataRetained:] with an argument of true, thus
-// enabling it to hold onto its URL. When archiving an image created with this
-// method, only the image’s URL is written to the archive.
+// This method invokes [NSImage.SetDataRetained] with an argument of true,
+// thus enabling it to hold onto its URL. When archiving an image created with
+// this method, only the image’s URL is written to the archive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(byReferencing:)
-//
-// [setDataRetained:]: https://developer.apple.com/documentation/AppKit/NSImage/setDataRetained:
 func NewNSImageByReferencingURL(url foundation.NSURL) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initByReferencingURL:"), url)
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageByReferencingURL] instead.
-//
-//go:fix inline
-func NewImageByReferencingURL(url foundation.NSURL) NSImage {
-	return NewNSImageByReferencingURL(url)
-}
+// Deprecated: use NewNSImageByReferencingURL instead.
+var NewImageByReferencingURL = NewNSImageByReferencingURL
 
 // Returns the image object associated with the specified name.
 //
@@ -741,12 +725,8 @@ func NewNSImageNamed(name NSImageName) NSImage {
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageNamed] instead.
-//
-//go:fix inline
-func NewImageNamed(name NSImageName) NSImage {
-	return NewNSImageNamed(name)
-}
+// Deprecated: use NewNSImageNamed instead.
+var NewImageNamed = NewNSImageNamed
 
 // Creates a new image using the contents of the provided image.
 //
@@ -772,12 +752,8 @@ func NewNSImageWithCGImageSize(cgImage coregraphics.CGImageRef, size corefoundat
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithCGImageSize] instead.
-//
-//go:fix inline
-func NewImageWithCGImageSize(cgImage coregraphics.CGImageRef, size corefoundation.CGSize) NSImage {
-	return NewNSImageWithCGImageSize(cgImage, size)
-}
+// Deprecated: use NewNSImageWithCGImageSize instead.
+var NewImageWithCGImageSize = NewNSImageWithCGImageSize
 
 // Initializes and returns an image object from data in an unarchiver.
 //
@@ -788,12 +764,8 @@ func NewNSImageWithCoder(coder foundation.INSCoder) NSImage {
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithCoder] instead.
-//
-//go:fix inline
-func NewImageWithCoder(coder foundation.INSCoder) NSImage {
-	return NewNSImageWithCoder(coder)
-}
+// Deprecated: use NewNSImageWithCoder instead.
+var NewImageWithCoder = NewNSImageWithCoder
 
 // Initializes and returns an image object with the contents of the specified
 // file.
@@ -823,12 +795,8 @@ func NewNSImageWithContentsOfFile(fileName string) NSImage {
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithContentsOfFile] instead.
-//
-//go:fix inline
-func NewImageWithContentsOfFile(fileName string) NSImage {
-	return NewNSImageWithContentsOfFile(fileName)
-}
+// Deprecated: use NewNSImageWithContentsOfFile instead.
+var NewImageWithContentsOfFile = NewNSImageWithContentsOfFile
 
 // Initializes and returns an image object with the contents of the specified
 // URL.
@@ -847,12 +815,8 @@ func NewNSImageWithContentsOfURL(url foundation.NSURL) NSImage {
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithContentsOfURL] instead.
-//
-//go:fix inline
-func NewImageWithContentsOfURL(url foundation.NSURL) NSImage {
-	return NewNSImageWithContentsOfURL(url)
-}
+// Deprecated: use NewNSImageWithContentsOfURL instead.
+var NewImageWithContentsOfURL = NewNSImageWithContentsOfURL
 
 // Initializes and returns an image object using the provided image data.
 //
@@ -879,12 +843,8 @@ func NewNSImageWithData(data foundation.NSData) NSImage {
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithData] instead.
-//
-//go:fix inline
-func NewImageWithData(data foundation.NSData) NSImage {
-	return NewNSImageWithData(data)
-}
+// Deprecated: use NewNSImageWithData instead.
+var NewImageWithData = NewNSImageWithData
 
 // Initializes and returns an image object using the provided image data and
 // ignoring the EXIF orientation tags.
@@ -905,12 +865,8 @@ func NewNSImageWithDataIgnoringOrientation(data foundation.NSData) NSImage {
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithDataIgnoringOrientation] instead.
-//
-//go:fix inline
-func NewImageWithDataIgnoringOrientation(data foundation.NSData) NSImage {
-	return NewNSImageWithDataIgnoringOrientation(data)
-}
+// Deprecated: use NewNSImageWithDataIgnoringOrientation instead.
+var NewImageWithDataIgnoringOrientation = NewNSImageWithDataIgnoringOrientation
 
 // Initializes the image object with a Carbon-style icon resource.
 //
@@ -934,12 +890,8 @@ func NewNSImageWithIconRef(iconRef coreservices.IconRef) NSImage {
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithIconRef] instead.
-//
-//go:fix inline
-func NewImageWithIconRef(iconRef coreservices.IconRef) NSImage {
-	return NewNSImageWithIconRef(iconRef)
-}
+// Deprecated: use NewNSImageWithIconRef instead.
+var NewImageWithIconRef = NewNSImageWithIconRef
 
 // Initializes and returns an image object with data from the specified
 // pasteboard.
@@ -964,24 +916,18 @@ func NewImageWithIconRef(iconRef coreservices.IconRef) NSImage {
 // If the specified pasteboard contains the value [NSFilenamesPboardType],
 // each filename on the pasteboard should have an extension supported by one
 // of the registered [NSImageRep] subclasses. You can use the
-// [imageUnfilteredFileTypes()] method of a given subclass to obtain the list
-// of supported types for that class.
+// [NSImageRepClass.ImageUnfilteredFileTypes] method of a given subclass to
+// obtain the list of supported types for that class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(pasteboard:)
-//
-// [imageUnfilteredFileTypes()]: https://developer.apple.com/documentation/AppKit/NSImageRep/imageUnfilteredFileTypes()
 func NewNSImageWithPasteboard(pasteboard INSPasteboard) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboard:"), pasteboard)
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithPasteboard] instead.
-//
-//go:fix inline
-func NewImageWithPasteboard(pasteboard INSPasteboard) NSImage {
-	return NewNSImageWithPasteboard(pasteboard)
-}
+// Deprecated: use NewNSImageWithPasteboard instead.
+var NewImageWithPasteboard = NewNSImageWithPasteboard
 
 // Initializes an instance with a property list object and a type string.
 //
@@ -1015,12 +961,8 @@ func NewNSImageWithPasteboardPropertyListOfType(propertyList objectivec.IObject,
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithPasteboardPropertyListOfType] instead.
-//
-//go:fix inline
-func NewImageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSImage {
-	return NewNSImageWithPasteboardPropertyListOfType(propertyList, type_)
-}
+// Deprecated: use NewNSImageWithPasteboardPropertyListOfType instead.
+var NewImageWithPasteboardPropertyListOfType = NewNSImageWithPasteboardPropertyListOfType
 
 // Initializes and returns an image object with the specified dimensions.
 //
@@ -1049,12 +991,8 @@ func NewNSImageWithSize(size corefoundation.CGSize) NSImage {
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithSize] instead.
-//
-//go:fix inline
-func NewImageWithSize(size corefoundation.CGSize) NSImage {
-	return NewNSImageWithSize(size)
-}
+// Deprecated: use NewNSImageWithSize instead.
+var NewImageWithSize = NewNSImageWithSize
 
 // Creates a symbol image with the specified symbol name and variable value.
 //
@@ -1075,12 +1013,8 @@ func NewNSImageWithSymbolNameBundleVariableValue(name string, bundle foundation.
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithSymbolNameBundleVariableValue] instead.
-//
-//go:fix inline
-func NewImageWithSymbolNameBundleVariableValue(name string, bundle foundation.NSBundle, value float64) NSImage {
-	return NewNSImageWithSymbolNameBundleVariableValue(name, bundle, value)
-}
+// Deprecated: use NewNSImageWithSymbolNameBundleVariableValue instead.
+var NewImageWithSymbolNameBundleVariableValue = NewNSImageWithSymbolNameBundleVariableValue
 
 // Creates a symbol image with the symbol name and variable value you specify.
 //
@@ -1099,12 +1033,8 @@ func NewNSImageWithSymbolNameVariableValue(name string, value float64) NSImage {
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithSymbolNameVariableValue] instead.
-//
-//go:fix inline
-func NewImageWithSymbolNameVariableValue(name string, value float64) NSImage {
-	return NewNSImageWithSymbolNameVariableValue(name, value)
-}
+// Deprecated: use NewNSImageWithSymbolNameVariableValue instead.
+var NewImageWithSymbolNameVariableValue = NewNSImageWithSymbolNameVariableValue
 
 // Creates a symbol image with the system symbol name and accessibility
 // description you specify.
@@ -1131,12 +1061,8 @@ func NewNSImageWithSystemSymbolNameAccessibilityDescription(name string, descrip
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithSystemSymbolNameAccessibilityDescription] instead.
-//
-//go:fix inline
-func NewImageWithSystemSymbolNameAccessibilityDescription(name string, description string) NSImage {
-	return NewNSImageWithSystemSymbolNameAccessibilityDescription(name, description)
-}
+// Deprecated: use NewNSImageWithSystemSymbolNameAccessibilityDescription instead.
+var NewImageWithSystemSymbolNameAccessibilityDescription = NewNSImageWithSystemSymbolNameAccessibilityDescription
 
 // Creates a symbol image with the system symbol name and variable value you
 // specify.
@@ -1163,12 +1089,8 @@ func NewNSImageWithSystemSymbolNameVariableValueAccessibilityDescription(name st
 	return NSImageFromID(rv)
 }
 
-// Deprecated: Use [NewNSImageWithSystemSymbolNameVariableValueAccessibilityDescription] instead.
-//
-//go:fix inline
-func NewImageWithSystemSymbolNameVariableValueAccessibilityDescription(name string, value float64, description string) NSImage {
-	return NewNSImageWithSystemSymbolNameVariableValueAccessibilityDescription(name, value, description)
-}
+// Deprecated: use NewNSImageWithSystemSymbolNameVariableValueAccessibilityDescription instead.
+var NewImageWithSystemSymbolNameVariableValueAccessibilityDescription = NewNSImageWithSystemSymbolNameVariableValueAccessibilityDescription
 
 // Registers the image object under the specified name.
 //
@@ -1238,9 +1160,9 @@ func (i NSImage) Name() NSImageName {
 // image; one way to do so is by accessing the [NSImage.Valid] property to
 // check whether the image can be drawn.
 //
-// This method invokes [setDataRetained:] with an argument of true, thus
-// enabling it to hold onto its filename. When archiving an image created with
-// this method, only the image’s filename is written to the archive.
+// This method invokes [NSImage.SetDataRetained] with an argument of true,
+// thus enabling it to hold onto its filename. When archiving an image created
+// with this method, only the image’s filename is written to the archive.
 //
 // If the cached version of the image uses less memory than the original image
 // data, AppKit deletes the original data and uses the cached image. (This can
@@ -1250,8 +1172,6 @@ func (i NSImage) Name() NSImageName {
 // [NSImage.InitWithContentsOfFile] instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(byReferencingFile:)
-//
-// [setDataRetained:]: https://developer.apple.com/documentation/AppKit/NSImage/setDataRetained:
 func (i NSImage) InitByReferencingFile(fileName string) NSImage {
 	rv := objc.Send[NSImage](i.ID, objc.Sel("initByReferencingFile:"), objc.String(fileName))
 	return rv
@@ -1282,13 +1202,11 @@ func (i NSImage) InitByReferencingFile(fileName string) NSImage {
 // image; one way to do so is by accessing the [NSImage.Valid] property to
 // check whether the image can be drawn.
 //
-// This method invokes [setDataRetained:] with an argument of true, thus
-// enabling it to hold onto its URL. When archiving an image created with this
-// method, only the image’s URL is written to the archive.
+// This method invokes [NSImage.SetDataRetained] with an argument of true,
+// thus enabling it to hold onto its URL. When archiving an image created with
+// this method, only the image’s URL is written to the archive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(byReferencing:)
-//
-// [setDataRetained:]: https://developer.apple.com/documentation/AppKit/NSImage/setDataRetained:
 func (i NSImage) InitByReferencingURL(url foundation.NSURL) NSImage {
 	rv := objc.Send[NSImage](i.ID, objc.Sel("initByReferencingURL:"), url)
 	return rv
@@ -1425,12 +1343,10 @@ func (i NSImage) InitWithCGImageSize(cgImage coregraphics.CGImageRef, size coref
 // If the specified pasteboard contains the value [NSFilenamesPboardType],
 // each filename on the pasteboard should have an extension supported by one
 // of the registered [NSImageRep] subclasses. You can use the
-// [imageUnfilteredFileTypes()] method of a given subclass to obtain the list
-// of supported types for that class.
+// [NSImageRepClass.ImageUnfilteredFileTypes] method of a given subclass to
+// obtain the list of supported types for that class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(pasteboard:)
-//
-// [imageUnfilteredFileTypes()]: https://developer.apple.com/documentation/AppKit/NSImageRep/imageUnfilteredFileTypes()
 func (i NSImage) InitWithPasteboard(pasteboard INSPasteboard) NSImage {
 	rv := objc.Send[NSImage](i.ID, objc.Sel("initWithPasteboard:"), pasteboard)
 	return rv
@@ -1593,16 +1509,14 @@ func (i NSImage) DrawInRect(rect corefoundation.CGRect) {
 // factor. The image is otherwise positioned and oriented using the current
 // coordinate system.
 //
-// Unlike the [compositeToPoint:fromRect:operation:] and
-// [compositeToPoint:fromRect:operation:fraction:] methods, this method checks
-// the rectangle you pass to the `srcRect` parameter and makes sure it does
-// not lie outside the image bounds.
+// Unlike the [NSImage.CompositeToPointFromRectOperation] and
+// [NSImage.CompositeToPointFromRectOperationFraction] methods, this method
+// checks the rectangle you pass to the `srcRect` parameter and makes sure it
+// does not lie outside the image bounds.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/draw(at:from:operation:fraction:)
 //
 // [NSCompositingOperation]: https://developer.apple.com/documentation/AppKit/NSCompositingOperation
-// [compositeToPoint:fromRect:operation:]: https://developer.apple.com/documentation/AppKit/NSImage/compositeToPoint:fromRect:operation:
-// [compositeToPoint:fromRect:operation:fraction:]: https://developer.apple.com/documentation/AppKit/NSImage/compositeToPoint:fromRect:operation:fraction:
 func (i NSImage) DrawAtPointFromRectOperationFraction(point corefoundation.CGPoint, fromRect corefoundation.CGRect, op NSCompositingOperation, delta float64) {
 	objc.Send[struct{}](i.ID, objc.Sel("drawAtPoint:fromRect:operation:fraction:"), point, fromRect, op, delta)
 }
@@ -1632,16 +1546,14 @@ func (i NSImage) DrawAtPointFromRectOperationFraction(point corefoundation.CGPoi
 // The image is otherwise positioned and oriented using the current coordinate
 // system.
 //
-// Unlike the [compositeToPoint:fromRect:operation:] and
-// [compositeToPoint:fromRect:operation:fraction:] methods, this method checks
-// the rectangle you pass to the `srcRect` parameter and makes sure it does
-// not lie outside the image bounds.
+// Unlike the [NSImage.CompositeToPointFromRectOperation] and
+// [NSImage.CompositeToPointFromRectOperationFraction] methods, this method
+// checks the rectangle you pass to the `srcRect` parameter and makes sure it
+// does not lie outside the image bounds.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/draw(in:from:operation:fraction:)
 //
 // [NSCompositingOperation]: https://developer.apple.com/documentation/AppKit/NSCompositingOperation
-// [compositeToPoint:fromRect:operation:]: https://developer.apple.com/documentation/AppKit/NSImage/compositeToPoint:fromRect:operation:
-// [compositeToPoint:fromRect:operation:fraction:]: https://developer.apple.com/documentation/AppKit/NSImage/compositeToPoint:fromRect:operation:fraction:
 func (i NSImage) DrawInRectFromRectOperationFraction(rect corefoundation.CGRect, fromRect corefoundation.CGRect, op NSCompositingOperation, delta float64) {
 	objc.Send[struct{}](i.ID, objc.Sel("drawInRect:fromRect:operation:fraction:"), rect, fromRect, op, delta)
 }
@@ -1771,8 +1683,8 @@ func (i NSImage) Recache() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/tiffRepresentation(using:factor:)
 func (i NSImage) TIFFRepresentationUsingCompressionFactor(comp NSTIFFCompression, factor float32) foundation.NSData {
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("TIFFRepresentationUsingCompression:factor:"), comp, factor)
-	return foundation.NSDataFromID(rv)
+	rv := objc.Send[foundation.NSData](i.ID, objc.Sel("TIFFRepresentationUsingCompression:factor:"), comp, factor)
+	return foundation.NSData(rv)
 }
 
 // Returns a Core Graphics image based on the contents of the current image
@@ -2087,7 +1999,8 @@ func (i NSImage) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(size:flipped:drawingHandler:)
 func (_NSImageClass NSImageClass) ImageWithSizeFlippedDrawingHandler(size corefoundation.CGSize, drawingHandlerShouldBeCalledWithFlippedContext bool, drawingHandler BoolCGRectHandler) NSImage {
-	_block2, _ := NewBoolCGRectBlock(drawingHandler)
+	_block2, _cleanup2 := NewBoolCGRectBlock(drawingHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](objc.ID(_NSImageClass.class), objc.Sel("imageWithSize:flipped:drawingHandler:"), size, drawingHandlerShouldBeCalledWithFlippedContext, _block2)
 	return NSImageFromID(rv)
 }
@@ -2105,14 +2018,13 @@ func (_NSImageClass NSImageClass) ImageWithSizeFlippedDrawingHandler(size corefo
 // # Discussion
 //
 // This method uses the [NSImageRep] class method
-// [imageUnfilteredPasteboardTypes()] to find a class that can handle the data
-// in the specified pasteboard. If you create your own [NSImageRep]
-// subclasses, override the [imageUnfilteredPasteboardTypes()] method to
-// notify [NSImage] of the pasteboard types your class supports.
+// [NSImageRepClass.ImageUnfilteredPasteboardTypes] to find a class that can
+// handle the data in the specified pasteboard. If you create your own
+// [NSImageRep] subclasses, override the
+// [NSImageRepClass.ImageUnfilteredPasteboardTypes] method to notify [NSImage]
+// of the pasteboard types your class supports.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/canInit(with:)
-//
-// [imageUnfilteredPasteboardTypes()]: https://developer.apple.com/documentation/AppKit/NSImageRep/imageUnfilteredPasteboardTypes()
 func (_NSImageClass NSImageClass) CanInitWithPasteboard(pasteboard INSPasteboard) bool {
 	rv := objc.Send[bool](objc.ID(_NSImageClass.class), objc.Sel("canInitWithPasteboard:"), pasteboard)
 	return rv
@@ -2471,8 +2383,8 @@ func (i NSImage) SetCacheMode(value NSImageCacheMode) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/tiffRepresentation
 func (i NSImage) TIFFRepresentation() foundation.NSData {
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("TIFFRepresentation"))
-	return foundation.NSDataFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSData](i.ID, objc.Sel("TIFFRepresentation"))
+	return foundation.NSData(rv)
 }
 
 // The image’s accessibility description.
@@ -2521,8 +2433,8 @@ func (i NSImage) SetMatchesOnlyOnBestFittingAxis(value bool) {
 
 // See: https://developer.apple.com/documentation/AppKit/NSImage/locale
 func (i NSImage) Locale() foundation.NSLocale {
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("locale"))
-	return foundation.NSLocaleFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSLocale](i.ID, objc.Sel("locale"))
+	return foundation.NSLocale(rv)
 }
 
 // Returns an array of UTI strings identifying the image types supported by

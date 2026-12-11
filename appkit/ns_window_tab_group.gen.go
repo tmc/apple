@@ -157,12 +157,8 @@ func NewNSWindowTabGroup() NSWindowTabGroup {
 	return rv
 }
 
-// Deprecated: Use [NewNSWindowTabGroup] instead.
-//
-//go:fix inline
-func NewWindowTabGroup() NSWindowTabGroup {
-	return NewNSWindowTabGroup()
-}
+// Deprecated: use NewNSWindowTabGroup instead.
+var NewWindowTabGroup = NewNSWindowTabGroup
 
 // Adds a window to the tab group.
 //

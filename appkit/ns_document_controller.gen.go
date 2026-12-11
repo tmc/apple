@@ -298,8 +298,8 @@ type INSDocumentController interface {
 	// Topic: Autosaving
 
 	// The time interval (in seconds) for periodic autosaving.
-	AutosavingDelay() foundation.TimeInterval
-	SetAutosavingDelay(value foundation.TimeInterval)
+	AutosavingDelay() foundation.NSTimeInterval
+	SetAutosavingDelay(value foundation.NSTimeInterval)
 
 	// Topic: Closing Documents
 
@@ -383,12 +383,8 @@ func NewNSDocumentController() NSDocumentController {
 	return rv
 }
 
-// Deprecated: Use [NewNSDocumentController] instead.
-//
-//go:fix inline
-func NewDocumentController() NSDocumentController {
-	return NewNSDocumentController()
-}
+// Deprecated: use NewNSDocumentController instead.
+var NewDocumentController = NewNSDocumentController
 
 // This method initializes a new NSDocumentController from the coder.
 //
@@ -399,12 +395,8 @@ func NewNSDocumentControllerWithCoder(coder foundation.INSCoder) NSDocumentContr
 	return NSDocumentControllerFromID(rv)
 }
 
-// Deprecated: Use [NewNSDocumentControllerWithCoder] instead.
-//
-//go:fix inline
-func NewDocumentControllerWithCoder(coder foundation.INSCoder) NSDocumentController {
-	return NewNSDocumentControllerWithCoder(coder)
-}
+// Deprecated: use NewNSDocumentControllerWithCoder instead.
+var NewDocumentControllerWithCoder = NewNSDocumentControllerWithCoder
 
 // This method initializes a new NSDocumentController from the coder.
 //
@@ -555,18 +547,19 @@ func (d NSDocumentController) DuplicateDocumentWithContentsOfURLCopyingDisplayNa
 //
 // For backward binary compatibility with OS X v10.6 and earlier, the default
 // implementation of this method calls `[self url displayDocument &anError]`
-// if that method or the even older [openDocumentWithContentsOfFile:display:]
-// method is overridden and this one is not, instead of calling
+// if that method or the even older
+// [NSDocumentController.OpenDocumentWithContentsOfFileDisplay] method is
+// overridden and this one is not, instead of calling
 // [NSDocumentController.DocumentWithContentsOfURLOfTypeError] and all the
 // rest.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/openDocument(withContentsOf:display:completionHandler:)
 //
 // [addFilePresenter(_:)]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/addFilePresenter(_:)
-// [openDocumentWithContentsOfFile:display:]: https://developer.apple.com/documentation/AppKit/NSDocumentController/openDocumentWithContentsOfFile:display:
 // [removeFilePresenter(_:)]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/removeFilePresenter(_:)
 func (d NSDocumentController) OpenDocumentWithContentsOfURLDisplayCompletionHandler(url foundation.NSURL, displayDocument bool, completionHandler DocumentBoolErrorHandler) {
-	_block2, _ := NewDocumentBoolErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewDocumentBoolErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](d.ID, objc.Sel("openDocumentWithContentsOfURL:display:completionHandler:"), url, displayDocument, _block2)
 }
 
@@ -760,7 +753,8 @@ func (d NSDocumentController) MakeUntitledDocumentOfTypeError(typeName string) (
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/reopenDocument(for:withContentsOf:display:completionHandler:)
 func (d NSDocumentController) ReopenDocumentForURLWithContentsOfURLDisplayCompletionHandler(urlOrNil foundation.NSURL, contentsURL foundation.NSURL, displayDocument bool, completionHandler DocumentBoolErrorHandler) {
-	_block3, _ := NewDocumentBoolErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewDocumentBoolErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](d.ID, objc.Sel("reopenDocumentForURL:withContentsOfURL:display:completionHandler:"), urlOrNil, contentsURL, displayDocument, _block3)
 }
 
@@ -1030,7 +1024,8 @@ func (d NSDocumentController) SaveAllDocuments(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/beginOpenPanel(completionHandler:)
 func (d NSDocumentController) BeginOpenPanelWithCompletionHandler(completionHandler NSURLArrayHandler) {
-	_block0, _ := NewNSURLArrayBlock(completionHandler)
+	_block0, _cleanup0 := NewNSURLArrayBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](d.ID, objc.Sel("beginOpenPanelWithCompletionHandler:"), _block0)
 }
 
@@ -1066,7 +1061,8 @@ func (d NSDocumentController) BeginOpenPanelWithCompletionHandler(completionHand
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/beginOpenPanel(_:forTypes:completionHandler:)
 func (d NSDocumentController) BeginOpenPanelForTypesCompletionHandler(openPanel INSOpenPanel, inTypes []string, completionHandler IntHandler) {
-	_block2, _ := NewIntBlock(completionHandler)
+	_block2, _cleanup2 := NewIntBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](d.ID, objc.Sel("beginOpenPanel:forTypes:completionHandler:"), openPanel, inTypes, _block2)
 }
 
@@ -1080,14 +1076,12 @@ func (d NSDocumentController) BeginOpenPanelForTypesCompletionHandler(openPanel 
 //
 // This method is called by the
 // [NSDocumentController.URLsFromRunningOpenPanel] method. It calls the
-// [NSOpenPanel] [runModalForTypes:] method, passing the `openPanel` object
-// and the file extensions associated with a document type. The `extensions`
-// parameter may also contain encoded HFS file types as well as filename
-// extensions.
+// [NSOpenPanel] [NSOpenPanel.RunModalForTypes] method, passing the
+// `openPanel` object and the file extensions associated with a document type.
+// The `extensions` parameter may also contain encoded HFS file types as well
+// as filename extensions.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/runModalOpenPanel(_:forTypes:)
-//
-// [runModalForTypes:]: https://developer.apple.com/documentation/AppKit/NSOpenPanel/runModalForTypes:
 func (d NSDocumentController) RunModalOpenPanelForTypes(openPanel INSOpenPanel, types []string) int {
 	rv := objc.Send[int](d.ID, objc.Sel("runModalOpenPanel:forTypes:"), openPanel, objectivec.StringSliceToNSArray(types))
 	return rv
@@ -1290,8 +1284,8 @@ func (d NSDocumentController) PresentErrorModalForWindowDelegateDidPresentSelect
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/willPresentError(_:)
 func (d NSDocumentController) WillPresentError(error_ foundation.NSError) foundation.NSError {
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("willPresentError:"), error_)
-	return foundation.NSErrorFromID(rv)
+	rv := objc.Send[foundation.NSError](d.ID, objc.Sel("willPresentError:"), error_)
+	return foundation.NSError(rv)
 }
 
 // Implemented to override the default action of enabling or disabling a
@@ -1367,7 +1361,8 @@ func (d NSDocumentController) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowRestoration/restoreWindow(withIdentifier:state:completionHandler:)
 func (_NSDocumentControllerClass NSDocumentControllerClass) RestoreWindowWithIdentifierStateCompletionHandler(identifier NSUserInterfaceItemIdentifier, state foundation.INSCoder, completionHandler WindowErrorHandler) {
-	_block2, _ := NewWindowErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewWindowErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_NSDocumentControllerClass.class), objc.Sel("restoreWindowWithIdentifier:state:completionHandler:"), identifier, state, _block2)
 }
 
@@ -1462,11 +1457,11 @@ func (d NSDocumentController) DefaultType() string {
 // message. The default value is `0`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/autosavingDelay
-func (d NSDocumentController) AutosavingDelay() foundation.TimeInterval {
+func (d NSDocumentController) AutosavingDelay() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("autosavingDelay"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (d NSDocumentController) SetAutosavingDelay(value foundation.TimeInterval) {
+func (d NSDocumentController) SetAutosavingDelay(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setAutosavingDelay:"), value)
 }
 

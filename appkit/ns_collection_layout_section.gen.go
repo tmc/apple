@@ -84,8 +84,7 @@ func (nc NSCollectionLayoutSectionClass) Alloc() NSCollectionLayoutSection {
 //
 // # Rendering items
 //
-//   - [NSCollectionLayoutSection.VisibleItemsInvalidationHandler]: A closure called before each layout cycle to allow modification of the items in the section immediately before they’re displayed.
-//   - [NSCollectionLayoutSection.SetVisibleItemsInvalidationHandler]
+//   - [NSCollectionLayoutSection.SetVisibleItemsInvalidationHandler]: A closure called before each layout cycle to allow modification of the items in the section immediately before they’re displayed.
 //
 // # Deprecated
 //
@@ -130,8 +129,7 @@ func NSCollectionLayoutSectionFromID(id objc.ID) NSCollectionLayoutSection {
 //
 // # Rendering items
 //
-//   - [INSCollectionLayoutSection.VisibleItemsInvalidationHandler]: A closure called before each layout cycle to allow modification of the items in the section immediately before they’re displayed.
-//   - [INSCollectionLayoutSection.SetVisibleItemsInvalidationHandler]
+//   - [INSCollectionLayoutSection.SetVisibleItemsInvalidationHandler]: A closure called before each layout cycle to allow modification of the items in the section immediately before they’re displayed.
 //
 // # Deprecated
 //
@@ -169,7 +167,6 @@ type INSCollectionLayoutSection interface {
 	// Topic: Rendering items
 
 	// A closure called before each layout cycle to allow modification of the items in the section immediately before they’re displayed.
-	VisibleItemsInvalidationHandler() CGPointNSCollectionLayoutEnvironmentHandler
 	SetVisibleItemsInvalidationHandler(value CGPointNSCollectionLayoutEnvironmentHandler)
 
 	// Topic: Deprecated
@@ -198,12 +195,8 @@ func NewNSCollectionLayoutSection() NSCollectionLayoutSection {
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionLayoutSection] instead.
-//
-//go:fix inline
-func NewCollectionLayoutSection() NSCollectionLayoutSection {
-	return NewNSCollectionLayoutSection()
-}
+// Deprecated: use NewNSCollectionLayoutSection instead.
+var NewCollectionLayoutSection = NewNSCollectionLayoutSection
 
 // Creates a section containing the specified group.
 //
@@ -213,12 +206,8 @@ func NewNSCollectionLayoutSectionWithGroup(group INSCollectionLayoutGroup) NSCol
 	return NSCollectionLayoutSectionFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionLayoutSectionWithGroup] instead.
-//
-//go:fix inline
-func NewCollectionLayoutSectionWithGroup(group INSCollectionLayoutGroup) NSCollectionLayoutSection {
-	return NewNSCollectionLayoutSectionWithGroup(group)
-}
+// Deprecated: use NewNSCollectionLayoutSectionWithGroup instead.
+var NewCollectionLayoutSectionWithGroup = NewNSCollectionLayoutSectionWithGroup
 
 // The section’s scrolling behavior in relation to the main layout axis.
 //
@@ -297,11 +286,6 @@ func (c NSCollectionLayoutSection) SetDecorationItems(value []NSCollectionLayout
 // items in the section immediately before they’re displayed.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutSection/visibleItemsInvalidationHandler
-func (c NSCollectionLayoutSection) VisibleItemsInvalidationHandler() CGPointNSCollectionLayoutEnvironmentHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("visibleItemsInvalidationHandler"))
-	_ = rv
-	return nil
-}
 func (c NSCollectionLayoutSection) SetVisibleItemsInvalidationHandler(value CGPointNSCollectionLayoutEnvironmentHandler) {
 	block, cleanup := NewCGPointNSCollectionLayoutEnvironmentBlock(value)
 	defer cleanup()

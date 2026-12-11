@@ -5,6 +5,7 @@ package iokit
 import (
 	"unsafe"
 
+	"github.com/tmc/apple/applicationservices"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
@@ -186,7 +187,7 @@ type CSRNodeUniqueID = uint64
 type ColorSpec [4]uint16
 
 // See: https://developer.apple.com/documentation/iokit/colorspecptr
-type ColorSpecPtr = unsafe.Pointer
+type ColorSpecPtr = *applicationservices.ColorSpec
 
 // See: https://developer.apple.com/documentation/iokit/dasdmodeparameterblockdescriptor
 // DASDModeParameterBlockDescriptor is opaque storage with the size and alignment C gives DASDModeParameterBlockDescriptor:
@@ -2885,7 +2886,7 @@ type RGBColor [3]uint16
 type RGBColorHdl = *RGBColorPtr
 
 // See: https://developer.apple.com/documentation/iokit/rgbcolorptr
-type RGBColorPtr = unsafe.Pointer
+type RGBColorPtr = *applicationservices.RGBColor
 
 // See: https://developer.apple.com/documentation/iokit/rawsensecode
 type RawSenseCode = uint8
@@ -3645,7 +3646,7 @@ type VDFlagRecord [2]byte
 // VDGamRecPtr is represents a type used by the Video Components API.
 //
 // See: https://developer.apple.com/documentation/iokit/vdgamrecptr
-type VDGamRecPtr = unsafe.Pointer
+type VDGamRecPtr = *applicationservices.VDGammaRecord
 
 // See: https://developer.apple.com/documentation/iokit/vdgammainfoptr
 type VDGammaInfoPtr = unsafe.Pointer

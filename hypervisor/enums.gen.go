@@ -91,6 +91,30 @@ func (e HVMemoryFlags) String() string {
 	}
 }
 
+type HVMsrFlags uint32
+
+const (
+	// HVMsrNone: The Model-Specific Register (MSR) no-access permission.
+	HVMsrNone HVMsrFlags = 0
+	// HVMsrRead: The Model-Specific Register (MSR) read permission.
+	HVMsrRead HVMsrFlags = 1
+	// HVMsrWrite: The Model-Specific Register (MSR) write permission.
+	HVMsrWrite HVMsrFlags = 2
+)
+
+func (e HVMsrFlags) String() string {
+	switch e {
+	case HVMsrNone:
+		return "HVMsrNone"
+	case HVMsrRead:
+		return "HVMsrRead"
+	case HVMsrWrite:
+		return "HVMsrWrite"
+	default:
+		return fmt.Sprintf("HVMsrFlags(%d)", e)
+	}
+}
+
 type HVReturn int32
 
 const (
@@ -142,6 +166,30 @@ func (e HVReturn) String() string {
 	}
 }
 
+type HVShadowFlags uint64
+
+const (
+	// HVShadowVmcsNone: The value that indicates no access to the shadow VMCS fields.
+	HVShadowVmcsNone HVShadowFlags = 0
+	// HVShadowVmcsRead: The value that indicates read access to the shadow VMCS fields.
+	HVShadowVmcsRead HVShadowFlags = 1
+	// HVShadowVmcsWrite: The value that indicates read access to the write access shadow VMCS fields.
+	HVShadowVmcsWrite HVShadowFlags = 2
+)
+
+func (e HVShadowFlags) String() string {
+	switch e {
+	case HVShadowVmcsNone:
+		return "HVShadowVmcsNone"
+	case HVShadowVmcsRead:
+		return "HVShadowVmcsRead"
+	case HVShadowVmcsWrite:
+		return "HVShadowVmcsWrite"
+	default:
+		return fmt.Sprintf("HVShadowFlags(%d)", e)
+	}
+}
+
 type HVVCPUOptions uint64
 
 const (
@@ -163,43 +211,6 @@ func (e HVVCPUOptions) String() string {
 		return "HVVCPUTscRelative"
 	default:
 		return fmt.Sprintf("HVVCPUOptions(%d)", e)
-	}
-}
-
-type HVVmOptions uint64
-
-const (
-	HVVmAccelAPIC HVVmOptions = 1024
-	// HVVmDefault: The default VM creation behavior.
-	HVVmDefault            HVVmOptions = 0
-	HVVmMitigationAEnable  HVVmOptions = 2
-	HVVmMitigationBEnable  HVVmOptions = 4
-	HVVmMitigationCEnable  HVVmOptions = 8
-	HVVmMitigationDEnable  HVVmOptions = 16
-	HVVmMitigationEEnable  HVVmOptions = 64
-	HVVmSpecifyMitigations HVVmOptions = 1
-)
-
-func (e HVVmOptions) String() string {
-	switch e {
-	case HVVmAccelAPIC:
-		return "HVVmAccelAPIC"
-	case HVVmDefault:
-		return "HVVmDefault"
-	case HVVmMitigationAEnable:
-		return "HVVmMitigationAEnable"
-	case HVVmMitigationBEnable:
-		return "HVVmMitigationBEnable"
-	case HVVmMitigationCEnable:
-		return "HVVmMitigationCEnable"
-	case HVVmMitigationDEnable:
-		return "HVVmMitigationDEnable"
-	case HVVmMitigationEEnable:
-		return "HVVmMitigationEEnable"
-	case HVVmSpecifyMitigations:
-		return "HVVmSpecifyMitigations"
-	default:
-		return fmt.Sprintf("HVVmOptions(%d)", e)
 	}
 }
 
@@ -423,69 +434,44 @@ func (e HVMsrIa32Tsc) String() string {
 	}
 }
 
-type HVMsrNone uint
+type HVVmDefault uint
 
 const (
-	// HVMsrNoneValue: The Model-Specific Register (MSR) no-access permission.
-	HVMsrNoneValue HVMsrNone = 0
-	// HVMsrRead: The Model-Specific Register (MSR) read permission.
-	HVMsrRead HVMsrNone = 1
-	// HVMsrWrite: The Model-Specific Register (MSR) write permission.
-	HVMsrWrite HVMsrNone = 2
+	HVVmAccelAPIC HVVmDefault = 1024
+	// HVVmDefaultValue: The default VM creation behavior.
+	HVVmDefaultValue       HVVmDefault = 0
+	HVVmMitigationAEnable  HVVmDefault = 2
+	HVVmMitigationBEnable  HVVmDefault = 4
+	HVVmMitigationCEnable  HVVmDefault = 8
+	HVVmMitigationDEnable  HVVmDefault = 16
+	HVVmMitigationEEnable  HVVmDefault = 64
+	HVVmSpecifyMitigations HVVmDefault = 1
 )
 
-func (e HVMsrNone) String() string {
+func (e HVVmDefault) String() string {
 	switch e {
-	case HVMsrNoneValue:
-		return "HVMsrNoneValue"
-	case HVMsrRead:
-		return "HVMsrRead"
-	case HVMsrWrite:
-		return "HVMsrWrite"
+	case HVVmAccelAPIC:
+		return "HVVmAccelAPIC"
+	case HVVmDefaultValue:
+		return "HVVmDefaultValue"
+	case HVVmMitigationAEnable:
+		return "HVVmMitigationAEnable"
+	case HVVmMitigationBEnable:
+		return "HVVmMitigationBEnable"
+	case HVVmMitigationCEnable:
+		return "HVVmMitigationCEnable"
+	case HVVmMitigationDEnable:
+		return "HVVmMitigationDEnable"
+	case HVVmMitigationEEnable:
+		return "HVVmMitigationEEnable"
+	case HVVmSpecifyMitigations:
+		return "HVVmSpecifyMitigations"
 	default:
-		return fmt.Sprintf("HVMsrNone(%d)", e)
+		return fmt.Sprintf("HVVmDefault(%d)", e)
 	}
 }
 
-type HVShadowVmcs uint
-
-const (
-	// HVShadowVmcsNone: The value that indicates no access to the shadow VMCS fields.
-	HVShadowVmcsNone HVShadowVmcs = 0
-	// HVShadowVmcsRead: The value that indicates read access to the shadow VMCS fields.
-	HVShadowVmcsRead HVShadowVmcs = 1
-	// HVShadowVmcsWrite: The value that indicates read access to the write access shadow VMCS fields.
-	HVShadowVmcsWrite HVShadowVmcs = 2
-)
-
-func (e HVShadowVmcs) String() string {
-	switch e {
-	case HVShadowVmcsNone:
-		return "HVShadowVmcsNone"
-	case HVShadowVmcsRead:
-		return "HVShadowVmcsRead"
-	case HVShadowVmcsWrite:
-		return "HVShadowVmcsWrite"
-	default:
-		return fmt.Sprintf("HVShadowVmcs(%d)", e)
-	}
-}
-
-type HVVmSpace uint
-
-const (
-	// HVVmSpaceDefault: The value that represents the default VM address space.
-	HVVmSpaceDefault HVVmSpace = 0
-)
-
-func (e HVVmSpace) String() string {
-	switch e {
-	case HVVmSpaceDefault:
-		return "HVVmSpaceDefault"
-	default:
-		return fmt.Sprintf("HVVmSpace(%d)", e)
-	}
-}
+const HVVmSpaceDefault uint = 0
 
 type HVVmx uint
 

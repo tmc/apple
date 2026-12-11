@@ -52,8 +52,8 @@ func (nc NSOpenGLPixelBufferClass) Alloc() NSOpenGLPixelBuffer {
 // initialize an [NSOpenGLPixelBuffer] object using the
 // [NSOpenGLPixelBuffer.InitWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh]
 // method and attach the resulting object to an OpenGL context with the
-// [setPixelBuffer:cubeMapFace:mipMapLevel:currentVirtualScreen:] method of
-// [NSOpenGLContext].
+// [NSOpenGLContext.SetPixelBufferCubeMapFaceMipMapLevelCurrentVirtualScreen]
+// method of [NSOpenGLContext].
 //
 // Every [NSOpenGLPixelBuffer] object wraps a low-level, platform-specific
 // Core OpenGL (CGL) pixel buffer object. Your application can retrieve the
@@ -70,8 +70,6 @@ func (nc NSOpenGLPixelBufferClass) Alloc() NSOpenGLPixelBuffer {
 //   - [NSOpenGLPixelBuffer.TextureTarget]: The texture target of the OpenGL pixel buffer.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOpenGLPixelBuffer
-//
-// [setPixelBuffer:cubeMapFace:mipMapLevel:currentVirtualScreen:]: https://developer.apple.com/documentation/AppKit/NSOpenGLContext/setPixelBuffer:cubeMapFace:mipMapLevel:currentVirtualScreen:
 type NSOpenGLPixelBuffer struct {
 	objectivec.Object
 }
@@ -136,12 +134,8 @@ func NewNSOpenGLPixelBuffer() NSOpenGLPixelBuffer {
 	return rv
 }
 
-// Deprecated: Use [NewNSOpenGLPixelBuffer] instead.
-//
-//go:fix inline
-func NewOpenGLPixelBuffer() NSOpenGLPixelBuffer {
-	return NewNSOpenGLPixelBuffer()
-}
+// Deprecated: use NewNSOpenGLPixelBuffer instead.
+var NewOpenGLPixelBuffer = NewNSOpenGLPixelBuffer
 
 // Initializes and returns an OpenGL pixel buffer object that encapsulates an
 // existing CGL pixel buffer object.
@@ -170,12 +164,8 @@ func NewNSOpenGLPixelBufferWithCGLPBufferObj(pbuffer unsafe.Pointer) NSOpenGLPix
 	return NSOpenGLPixelBufferFromID(rv)
 }
 
-// Deprecated: Use [NewNSOpenGLPixelBufferWithCGLPBufferObj] instead.
-//
-//go:fix inline
-func NewOpenGLPixelBufferWithCGLPBufferObj(pbuffer unsafe.Pointer) NSOpenGLPixelBuffer {
-	return NewNSOpenGLPixelBufferWithCGLPBufferObj(pbuffer)
-}
+// Deprecated: use NewNSOpenGLPixelBufferWithCGLPBufferObj instead.
+var NewOpenGLPixelBufferWithCGLPBufferObj = NewNSOpenGLPixelBufferWithCGLPBufferObj
 
 // Returns an [NSOpenGLPixelBuffer] object initialized with the specified
 // parameters.
@@ -227,12 +217,8 @@ func NewNSOpenGLPixelBufferWithTextureTargetTextureInternalFormatTextureMaxMipMa
 	return NSOpenGLPixelBufferFromID(rv)
 }
 
-// Deprecated: Use [NewNSOpenGLPixelBufferWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh] instead.
-//
-//go:fix inline
-func NewOpenGLPixelBufferWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh(target uint32, format uint32, maxLevel int32, pixelsWide int32, pixelsHigh int32) NSOpenGLPixelBuffer {
-	return NewNSOpenGLPixelBufferWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh(target, format, maxLevel, pixelsWide, pixelsHigh)
-}
+// Deprecated: use NewNSOpenGLPixelBufferWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh instead.
+var NewOpenGLPixelBufferWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh = NewNSOpenGLPixelBufferWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh
 
 // The underlying CGL pixel buffer object associated with the OpenGL pixel
 // buffer object.

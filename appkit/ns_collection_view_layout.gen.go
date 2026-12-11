@@ -511,12 +511,8 @@ func NewNSCollectionViewLayout() NSCollectionViewLayout {
 	return rv
 }
 
-// Deprecated: Use [NewNSCollectionViewLayout] instead.
-//
-//go:fix inline
-func NewCollectionViewLayout() NSCollectionViewLayout {
-	return NewNSCollectionViewLayout()
-}
+// Deprecated: use NewNSCollectionViewLayout instead.
+var NewCollectionViewLayout = NewNSCollectionViewLayout
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
 func NewNSCollectionViewLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewLayout {
@@ -525,12 +521,8 @@ func NewNSCollectionViewLayoutWithCoder(coder foundation.INSCoder) NSCollectionV
 	return NSCollectionViewLayoutFromID(rv)
 }
 
-// Deprecated: Use [NewNSCollectionViewLayoutWithCoder] instead.
-//
-//go:fix inline
-func NewCollectionViewLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewLayout {
-	return NewNSCollectionViewLayoutWithCoder(coder)
-}
+// Deprecated: use NewNSCollectionViewLayoutWithCoder instead.
+var NewCollectionViewLayoutWithCoder = NewNSCollectionViewLayoutWithCoder
 
 // Prepares the layout object to begin laying out content.
 //

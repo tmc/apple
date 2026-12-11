@@ -239,12 +239,8 @@ func NewNSSharingService() NSSharingService {
 	return rv
 }
 
-// Deprecated: Use [NewNSSharingService] instead.
-//
-//go:fix inline
-func NewSharingService() NSSharingService {
-	return NewNSSharingService()
-}
+// Deprecated: use NewNSSharingService instead.
+var NewSharingService = NewNSSharingService
 
 // Returns a sharing service instance representing the specified service name.
 //
@@ -261,12 +257,8 @@ func NewNSSharingServiceNamed(serviceName NSSharingServiceName) NSSharingService
 	return NSSharingServiceFromID(rv)
 }
 
-// Deprecated: Use [NewNSSharingServiceNamed] instead.
-//
-//go:fix inline
-func NewSharingServiceNamed(serviceName NSSharingServiceName) NSSharingService {
-	return NewNSSharingServiceNamed(serviceName)
-}
+// Deprecated: use NewNSSharingServiceNamed instead.
+var NewSharingServiceNamed = NewNSSharingServiceNamed
 
 // Creates a custom sharing service object.
 //
@@ -289,14 +281,14 @@ func NewSharingServiceNamed(serviceName NSSharingServiceName) NSSharingService {
 // delegate method.
 //
 // When implementing this method, consider subclassing [NSSharingService] so
-// the [NSSharingService.CanPerformWithItems] and [sharingServices(forItems:)]
-// can provide accurate results.
+// the [NSSharingService.CanPerformWithItems] and
+// [NSSharingServiceClass.SharingServicesForItems] can provide accurate
+// results.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingService/init(title:image:alternateImage:handler:)
-//
-// [sharingServices(forItems:)]: https://developer.apple.com/documentation/AppKit/NSSharingService/sharingServices(forItems:)
 func (s NSSharingService) InitWithTitleImageAlternateImageHandler(title string, image INSImage, alternateImage INSImage, block VoidHandler) NSSharingService {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.Send[NSSharingService](s.ID, objc.Sel("initWithTitle:image:alternateImage:handler:"), objc.String(title), image, alternateImage, _block3)
 	return rv
 }
@@ -451,8 +443,8 @@ func (s NSSharingService) MessageBody() string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingService/permanentLink
 func (s NSSharingService) PermanentLink() foundation.NSURL {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("permanentLink"))
-	return foundation.NSURLFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSURL](s.ID, objc.Sel("permanentLink"))
+	return foundation.NSURL(rv)
 }
 
 // InitWithTitleImageAlternateImageHandlerSync is a synchronous wrapper around [NSSharingService.InitWithTitleImageAlternateImageHandler].

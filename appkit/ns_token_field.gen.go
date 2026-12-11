@@ -123,8 +123,8 @@ type INSTokenField interface {
 	// Topic: Configuring the Completion Delay
 
 	// The receiver’s completion delay.
-	CompletionDelay() foundation.TimeInterval
-	SetCompletionDelay(value foundation.TimeInterval)
+	CompletionDelay() foundation.NSTimeInterval
+	SetCompletionDelay(value foundation.NSTimeInterval)
 }
 
 // Init initializes the instance.
@@ -146,12 +146,8 @@ func NewNSTokenField() NSTokenField {
 	return rv
 }
 
-// Deprecated: Use [NewNSTokenField] instead.
-//
-//go:fix inline
-func NewTokenField() NSTokenField {
-	return NewNSTokenField()
-}
+// Deprecated: use NewNSTokenField instead.
+var NewTokenField = NewNSTokenField
 
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
@@ -174,12 +170,8 @@ func NewNSTokenFieldLabelWithAttributedString(attributedStringValue foundation.N
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTokenFieldLabelWithAttributedString] instead.
-//
-//go:fix inline
-func NewTokenFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSTokenField {
-	return NewNSTokenFieldLabelWithAttributedString(attributedStringValue)
-}
+// Deprecated: use NewNSTokenFieldLabelWithAttributedString instead.
+var NewTokenFieldLabelWithAttributedString = NewNSTokenFieldLabelWithAttributedString
 
 // Initializes a text field for use as a static label that uses the system
 // default font, doesn’t wrap, and doesn’t have selectable text.
@@ -196,12 +188,8 @@ func NewNSTokenFieldLabelWithString(stringValue string) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTokenFieldLabelWithString] instead.
-//
-//go:fix inline
-func NewTokenFieldLabelWithString(stringValue string) NSTokenField {
-	return NewNSTokenFieldLabelWithString(stringValue)
-}
+// Deprecated: use NewNSTokenFieldLabelWithString instead.
+var NewTokenFieldLabelWithString = NewNSTokenFieldLabelWithString
 
 // Initializes a single-line editable text field for user input using the
 // system default font and standard visual appearance.
@@ -218,12 +206,8 @@ func NewNSTokenFieldTextFieldWithString(stringValue string) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTokenFieldTextFieldWithString] instead.
-//
-//go:fix inline
-func NewTokenFieldTextFieldWithString(stringValue string) NSTokenField {
-	return NewNSTokenFieldTextFieldWithString(stringValue)
-}
+// Deprecated: use NewNSTokenFieldTextFieldWithString instead.
+var NewTokenFieldTextFieldWithString = NewNSTokenFieldTextFieldWithString
 
 // Initializes a control with data in an unarchiver.
 //
@@ -234,12 +218,8 @@ func NewNSTokenFieldWithCoder(coder foundation.INSCoder) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTokenFieldWithCoder] instead.
-//
-//go:fix inline
-func NewTokenFieldWithCoder(coder foundation.INSCoder) NSTokenField {
-	return NewNSTokenFieldWithCoder(coder)
-}
+// Deprecated: use NewNSTokenFieldWithCoder instead.
+var NewTokenFieldWithCoder = NewNSTokenFieldWithCoder
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -267,12 +247,8 @@ func NewNSTokenFieldWithFrame(frameRect corefoundation.CGRect) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTokenFieldWithFrame] instead.
-//
-//go:fix inline
-func NewTokenFieldWithFrame(frameRect corefoundation.CGRect) NSTokenField {
-	return NewNSTokenFieldWithFrame(frameRect)
-}
+// Deprecated: use NewNSTokenFieldWithFrame instead.
+var NewTokenFieldWithFrame = NewNSTokenFieldWithFrame
 
 // Initializes a text field for use as a multiline static label with
 // selectable text that uses the system default font.
@@ -289,12 +265,8 @@ func NewNSTokenFieldWrappingLabelWithString(stringValue string) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: Use [NewNSTokenFieldWrappingLabelWithString] instead.
-//
-//go:fix inline
-func NewTokenFieldWrappingLabelWithString(stringValue string) NSTokenField {
-	return NewNSTokenFieldWrappingLabelWithString(stringValue)
-}
+// Deprecated: use NewNSTokenFieldWrappingLabelWithString instead.
+var NewTokenFieldWrappingLabelWithString = NewNSTokenFieldWrappingLabelWithString
 
 // The token style of the receiver.
 //
@@ -311,8 +283,8 @@ func (t NSTokenField) SetTokenStyle(value NSTokenStyle) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenField/tokenizingCharacterSet
 func (t NSTokenField) TokenizingCharacterSet() foundation.NSCharacterSet {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("tokenizingCharacterSet"))
-	return foundation.NSCharacterSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSCharacterSet](t.ID, objc.Sel("tokenizingCharacterSet"))
+	return foundation.NSCharacterSet(rv)
 }
 func (t NSTokenField) SetTokenizingCharacterSet(value foundation.NSCharacterSet) {
 	objc.Send[struct{}](t.ID, objc.Sel("setTokenizingCharacterSet:"), value)
@@ -321,11 +293,11 @@ func (t NSTokenField) SetTokenizingCharacterSet(value foundation.NSCharacterSet)
 // The receiver’s completion delay.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenField/completionDelay
-func (t NSTokenField) CompletionDelay() foundation.TimeInterval {
+func (t NSTokenField) CompletionDelay() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("completionDelay"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (t NSTokenField) SetCompletionDelay(value foundation.TimeInterval) {
+func (t NSTokenField) SetCompletionDelay(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](t.ID, objc.Sel("setCompletionDelay:"), value)
 }
 
@@ -337,8 +309,8 @@ func (t NSTokenField) SetCompletionDelay(value foundation.TimeInterval) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenField/defaultTokenizingCharacterSet
 func (_NSTokenFieldClass NSTokenFieldClass) DefaultTokenizingCharacterSet() foundation.NSCharacterSet {
-	rv := objc.Send[objc.ID](objc.ID(_NSTokenFieldClass.class), objc.Sel("defaultTokenizingCharacterSet"))
-	return foundation.NSCharacterSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSCharacterSet](objc.ID(_NSTokenFieldClass.class), objc.Sel("defaultTokenizingCharacterSet"))
+	return foundation.NSCharacterSet(rv)
 }
 
 // Returns the default completion delay.

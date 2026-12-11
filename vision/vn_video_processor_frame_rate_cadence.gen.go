@@ -110,12 +110,8 @@ func NewVNVideoProcessorFrameRateCadence() VNVideoProcessorFrameRateCadence {
 	return rv
 }
 
-// Deprecated: Use [NewVNVideoProcessorFrameRateCadence] instead.
-//
-//go:fix inline
-func NewVideoProcessorFrameRateCadence() VNVideoProcessorFrameRateCadence {
-	return NewVNVideoProcessorFrameRateCadence()
-}
+// Deprecated: use NewVNVideoProcessorFrameRateCadence instead.
+var NewVideoProcessorFrameRateCadence = NewVNVideoProcessorFrameRateCadence
 
 // Creates a new frame-based cadence with a frame rate.
 //
@@ -128,12 +124,8 @@ func NewVNVideoProcessorFrameRateCadenceWithFrameRate(frameRate int) VNVideoProc
 	return VNVideoProcessorFrameRateCadenceFromID(rv)
 }
 
-// Deprecated: Use [NewVNVideoProcessorFrameRateCadenceWithFrameRate] instead.
-//
-//go:fix inline
-func NewVideoProcessorFrameRateCadenceWithFrameRate(frameRate int) VNVideoProcessorFrameRateCadence {
-	return NewVNVideoProcessorFrameRateCadenceWithFrameRate(frameRate)
-}
+// Deprecated: use NewVNVideoProcessorFrameRateCadenceWithFrameRate instead.
+var NewVideoProcessorFrameRateCadenceWithFrameRate = NewVNVideoProcessorFrameRateCadenceWithFrameRate
 
 // Creates a new frame-based cadence with a frame rate.
 //

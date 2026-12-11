@@ -231,12 +231,8 @@ func NewNSLayoutGuide() NSLayoutGuide {
 	return rv
 }
 
-// Deprecated: Use [NewNSLayoutGuide] instead.
-//
-//go:fix inline
-func NewLayoutGuide() NSLayoutGuide {
-	return NewNSLayoutGuide()
-}
+// Deprecated: use NewNSLayoutGuide instead.
+var NewLayoutGuide = NewNSLayoutGuide
 
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutGuide/init(coder:)
 func NewNSLayoutGuideWithCoder(coder foundation.INSCoder) NSLayoutGuide {
@@ -245,12 +241,8 @@ func NewNSLayoutGuideWithCoder(coder foundation.INSCoder) NSLayoutGuide {
 	return NSLayoutGuideFromID(rv)
 }
 
-// Deprecated: Use [NewNSLayoutGuideWithCoder] instead.
-//
-//go:fix inline
-func NewLayoutGuideWithCoder(coder foundation.INSCoder) NSLayoutGuide {
-	return NewNSLayoutGuideWithCoder(coder)
-}
+// Deprecated: use NewNSLayoutGuideWithCoder instead.
+var NewLayoutGuideWithCoder = NewNSLayoutGuideWithCoder
 
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutGuide/constraintsAffectingLayout(for:)
 func (l NSLayoutGuide) ConstraintsAffectingLayoutForOrientation(orientation NSLayoutConstraintOrientation) []NSLayoutConstraint {

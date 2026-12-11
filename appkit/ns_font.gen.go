@@ -200,7 +200,7 @@ type INSFont interface {
 	// A Boolean value indicating whether all glyphs in the font have the same advancement.
 	IsFixedPitch() bool
 	// The string encoding that works best with the font.
-	MostCompatibleStringEncoding() foundation.NSStringEncoding
+	MostCompatibleStringEncoding() uint
 
 	// Topic: Getting Information About Glyphs
 
@@ -305,12 +305,8 @@ func NewNSFont() NSFont {
 	return rv
 }
 
-// Deprecated: Use [NewNSFont] instead.
-//
-//go:fix inline
-func NewFont() NSFont {
-	return NewNSFont()
-}
+// Deprecated: use NewNSFont instead.
+var NewFont = NewNSFont
 
 // See: https://developer.apple.com/documentation/AppKit/NSFont/init(coder:)
 func NewNSFontWithCoder(coder foundation.INSCoder) NSFont {
@@ -319,12 +315,8 @@ func NewNSFontWithCoder(coder foundation.INSCoder) NSFont {
 	return NSFontFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontWithCoder] instead.
-//
-//go:fix inline
-func NewFontWithCoder(coder foundation.INSCoder) NSFont {
-	return NewNSFontWithCoder(coder)
-}
+// Deprecated: use NewNSFontWithCoder instead.
+var NewFontWithCoder = NewNSFontWithCoder
 
 // Returns a font object for the specified font descriptor and font size.
 //
@@ -347,12 +339,8 @@ func NewNSFontWithDescriptorSize(fontDescriptor INSFontDescriptor, fontSize floa
 	return NSFontFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontWithDescriptorSize] instead.
-//
-//go:fix inline
-func NewFontWithDescriptorSize(fontDescriptor INSFontDescriptor, fontSize float64) NSFont {
-	return NewNSFontWithDescriptorSize(fontDescriptor, fontSize)
-}
+// Deprecated: use NewNSFontWithDescriptorSize instead.
+var NewFontWithDescriptorSize = NewNSFontWithDescriptorSize
 
 // Returns a font object for the specified font descriptor and text transform.
 //
@@ -376,12 +364,8 @@ func NewNSFontWithDescriptorTextTransform(fontDescriptor INSFontDescriptor, text
 	return NSFontFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontWithDescriptorTextTransform] instead.
-//
-//go:fix inline
-func NewFontWithDescriptorTextTransform(fontDescriptor INSFontDescriptor, textTransform foundation.NSAffineTransform) NSFont {
-	return NewNSFontWithDescriptorTextTransform(fontDescriptor, textTransform)
-}
+// Deprecated: use NewNSFontWithDescriptorTextTransform instead.
+var NewFontWithDescriptorTextTransform = NewNSFontWithDescriptorTextTransform
 
 // Returns a font object for the specified font name and matrix.
 //
@@ -412,12 +396,8 @@ func NewNSFontWithNameMatrix(fontName string, fontMatrix *float64) NSFont {
 	return NSFontFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontWithNameMatrix] instead.
-//
-//go:fix inline
-func NewFontWithNameMatrix(fontName string, fontMatrix *float64) NSFont {
-	return NewNSFontWithNameMatrix(fontName, fontMatrix)
-}
+// Deprecated: use NewNSFontWithNameMatrix instead.
+var NewFontWithNameMatrix = NewNSFontWithNameMatrix
 
 // Creates a font object for the specified font name and font size.
 //
@@ -449,12 +429,8 @@ func NewNSFontWithNameSize(fontName string, fontSize float64) NSFont {
 	return NSFontFromID(rv)
 }
 
-// Deprecated: Use [NewNSFontWithNameSize] instead.
-//
-//go:fix inline
-func NewFontWithNameSize(fontName string, fontSize float64) NSFont {
-	return NewNSFontWithNameSize(fontName, fontSize)
-}
+// Deprecated: use NewNSFontWithNameSize instead.
+var NewFontWithNameSize = NewNSFontWithNameSize
 
 // Sets this font as the font for the current graphics context.
 //
@@ -1126,8 +1102,8 @@ func (f NSFont) PointSize() float64 {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/coveredCharacterSet
 func (f NSFont) CoveredCharacterSet() foundation.NSCharacterSet {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("coveredCharacterSet"))
-	return foundation.NSCharacterSetFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSCharacterSet](f.ID, objc.Sel("coveredCharacterSet"))
+	return foundation.NSCharacterSet(rv)
 }
 
 // The font descriptor object for the font.
@@ -1183,9 +1159,9 @@ func (f NSFont) IsFixedPitch() bool {
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 // [data(using:)]: https://developer.apple.com/documentation/Foundation/NSString/data(using:)
 // [data(using:allowLossyConversion:)]: https://developer.apple.com/documentation/Foundation/NSString/data(using:allowLossyConversion:)
-func (f NSFont) MostCompatibleStringEncoding() foundation.NSStringEncoding {
-	rv := objc.Send[foundation.NSStringEncoding](f.ID, objc.Sel("mostCompatibleStringEncoding"))
-	return foundation.NSStringEncoding(rv)
+func (f NSFont) MostCompatibleStringEncoding() uint {
+	rv := objc.Send[uint](f.ID, objc.Sel("mostCompatibleStringEncoding"))
+	return rv
 }
 
 // The number of glyphs in the font.
@@ -1426,8 +1402,8 @@ func (f NSFont) MaximumAdvancement() corefoundation.CGSize {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/textTransform
 func (f NSFont) TextTransform() foundation.NSAffineTransform {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("textTransform"))
-	return foundation.NSAffineTransformFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSAffineTransform](f.ID, objc.Sel("textTransform"))
+	return foundation.NSAffineTransform(rv)
 }
 
 // The baseline offset to use when drawing underlines with the font.

@@ -129,12 +129,8 @@ func NewVNDetectContoursRequest() VNDetectContoursRequest {
 	return rv
 }
 
-// Deprecated: Use [NewVNDetectContoursRequest] instead.
-//
-//go:fix inline
-func NewDetectContoursRequest() VNDetectContoursRequest {
-	return NewVNDetectContoursRequest()
-}
+// Deprecated: use NewVNDetectContoursRequest instead.
+var NewDetectContoursRequest = NewVNDetectContoursRequest
 
 // Creates a new Vision request with an optional completion handler.
 //
@@ -148,18 +144,15 @@ func NewDetectContoursRequest() VNDetectContoursRequest {
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
 func NewVNDetectContoursRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectContoursRequest {
-	_block0, _ := NewVNRequestErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewVNRequestErrorBlock(completionHandler)
+	defer _cleanup0()
 	instance := getVNDetectContoursRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectContoursRequestFromID(rv)
 }
 
-// Deprecated: Use [NewVNDetectContoursRequestWithCompletionHandler] instead.
-//
-//go:fix inline
-func NewDetectContoursRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectContoursRequest {
-	return NewVNDetectContoursRequestWithCompletionHandler(completionHandler)
-}
+// Deprecated: use NewVNDetectContoursRequestWithCompletionHandler instead.
+var NewDetectContoursRequestWithCompletionHandler = NewVNDetectContoursRequestWithCompletionHandler
 
 // The amount by which to adjust the image contrast.
 //
@@ -192,8 +185,8 @@ func (d VNDetectContoursRequest) SetContrastAdjustment(value float32) {
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectContoursRequest/contrastPivot
 func (d VNDetectContoursRequest) ContrastPivot() foundation.NSNumber {
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("contrastPivot"))
-	return foundation.NSNumberFromID(objc.ID(rv))
+	rv := objc.Send[foundation.NSNumber](d.ID, objc.Sel("contrastPivot"))
+	return foundation.NSNumber(rv)
 }
 func (d VNDetectContoursRequest) SetContrastPivot(value foundation.NSNumber) {
 	objc.Send[struct{}](d.ID, objc.Sel("setContrastPivot:"), value)

@@ -4,7 +4,6 @@ package appkit
 
 import (
 	"fmt"
-	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
@@ -151,8 +150,8 @@ func (o NSTextViewDelegateObject) TextViewDraggedCellInRectEvent(view INSTextVie
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/undoManager(for:)
 func (o NSTextViewDelegateObject) UndoManagerForTextView(view INSTextView) foundation.UndoManager {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("undoManagerForTextView:"), view)
-	return foundation.NSUndoManagerFromID(rv)
+	rv := objc.Send[foundation.NSUndoManager](o.ID, objc.Sel("undoManagerForTextView:"), view)
+	return foundation.UndoManager(rv)
 }
 
 // Returns the actual tooltip to display.
@@ -206,8 +205,8 @@ func (o NSTextViewDelegateObject) TextViewWillDisplayToolTipForCharacterAtIndex(
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:urlForContentsOf:at:)
 func (o NSTextViewDelegateObject) TextViewURLForContentsOfTextAttachmentAtIndex(textView INSTextView, textAttachment INSTextAttachment, charIndex uint) foundation.NSURL {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("textView:URLForContentsOfTextAttachment:atIndex:"), textView, textAttachment, charIndex)
-	return foundation.NSURLFromID(rv)
+	rv := objc.Send[foundation.NSURL](o.ID, objc.Sel("textView:URLForContentsOfTextAttachment:atIndex:"), textView, textAttachment, charIndex)
+	return rv
 }
 
 // Returns the actual range to select.
@@ -246,9 +245,9 @@ func (o NSTextViewDelegateObject) TextViewURLForContentsOfTextAttachmentAtIndex(
 // only a single selected range is set.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)
-func (o NSTextViewDelegateObject) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range {
+func (o NSTextViewDelegateObject) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("textView:willChangeSelectionFromCharacterRange:toCharacterRange:"), textView, oldSelectedCharRange, newSelectedCharRange)
-	return foundation.Range(rv)
+	return rv
 }
 
 // Returns the actual character ranges to select.
@@ -649,8 +648,8 @@ func (o NSTextViewDelegateObject) TextViewShouldSetSpellingStateRange(textView I
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:willCheckTextIn:options:types:)
 //
 // [NSTextCheckingTypes]: https://developer.apple.com/documentation/Foundation/NSTextCheckingTypes
-func (o NSTextViewDelegateObject) TextViewWillCheckTextInRangeOptionsTypes(view INSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes *foundation.NSTextCheckingTypes) foundation.INSDictionary {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("textView:willCheckTextInRange:options:types:"), view, range_, options, unsafe.Pointer(checkingTypes))
+func (o NSTextViewDelegateObject) TextViewWillCheckTextInRangeOptionsTypes(view INSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes uint64) foundation.INSDictionary {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("textView:willCheckTextInRange:options:types:"), view, range_, options, checkingTypes)
 	return foundation.NSDictionaryFromID(rv)
 }
 
@@ -692,7 +691,7 @@ func (o NSTextViewDelegateObject) TextViewWillCheckTextInRangeOptionsTypes(view 
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
 //
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
-func (o NSTextViewDelegateObject) TextViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(view INSTextView, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, results []foundation.NSTextCheckingResult, orthography foundation.NSOrthography, wordCount int) []foundation.NSTextCheckingResult {
+func (o NSTextViewDelegateObject) TextViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(view INSTextView, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, results []foundation.NSTextCheckingResult, orthography foundation.NSOrthography, wordCount int) []foundation.NSTextCheckingResult {
 	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("textView:didCheckTextInRange:types:options:results:orthography:wordCount:"), view, range_, checkingTypes, options, objectivec.IObjectSliceToNSArray(results), orthography, wordCount)
 	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSTextCheckingResult {
 		return foundation.NSTextCheckingResultFromID(id)
@@ -953,7 +952,7 @@ type NSTextViewDelegateConfig struct {
 	// ShouldSelectCandidateAtIndex — Returns a Boolean value that indicates whether to select the text object at the index.
 	ShouldSelectCandidateAtIndex func(textView NSTextView, index uint) bool
 	// WillCheckTextInRangeOptionsTypes — Invoked to allow the delegate to modify the text checking process before it occurs.
-	WillCheckTextInRangeOptionsTypes func(view NSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes *foundation.NSTextCheckingTypes) foundation.INSDictionary
+	WillCheckTextInRangeOptionsTypes func(view NSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes uint64) foundation.INSDictionary
 	// WillShowSharingServicePickerForItems — Returns a sharing service picker for the current selection.
 	WillShowSharingServicePickerForItems func(textView NSTextView, servicePicker NSSharingServicePicker, items foundation.INSArray) NSSharingServicePicker
 	// MenuForEventAtIndex — Allows delegate to control the context menu returned by the text view.
@@ -962,12 +961,9 @@ type NSTextViewDelegateConfig struct {
 
 // NewNSTextViewDelegate creates an Objective-C object implementing the [NSTextViewDelegate] protocol.
 //
-// The object implements only the methods set in config, so
-// [NSObject.RespondsToSelector] reports optional delegate methods
-// accurately. Objects with the same set of methods share one Objective-C
-// class, registered on first use, so creating many of them costs no
-// class or callback registration. The caller owns the returned object;
-// config is dropped when it deallocates.
+// Each call registers a unique Objective-C class containing only the methods
+// set in config. This means [NSObject.RespondsToSelector] works correctly
+// for optional delegate methods — only non-nil callbacks are registered.
 //
 // The returned [NSTextViewDelegateObject] satisfies the [NSTextViewDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -976,384 +972,364 @@ type NSTextViewDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstextviewdelegate
 func NewNSTextViewDelegate(config NSTextViewDelegateConfig) NSTextViewDelegateObject {
-	instance, err := delegateClassNSTextViewDelegate.New(&config, []bool{
-		config.UndoManagerForTextView != nil,
-		config.URLForContentsOfTextAttachmentAtIndex != nil,
-		config.WillChangeSelectionFromCharacterRangeToCharacterRange != nil,
-		config.DidChangeSelection != nil,
-		config.CandidatesForSelectedRange != nil,
-		config.ShouldSelectCandidateAtIndex != nil,
-		config.ShouldChangeTypingAttributesToAttributes != nil,
-		config.DidChangeTypingAttributes != nil,
-		config.ShouldSetSpellingStateRange != nil,
-		config.WillCheckTextInRangeOptionsTypes != nil,
-		config.WritingToolsWillBegin != nil,
-		config.WritingToolsDidEnd != nil,
-		config.WillShowSharingServicePickerForItems != nil,
-		config.MenuForEventAtIndex != nil,
-	})
-	if err != nil {
-		panic(fmt.Sprintf("NewNSTextViewDelegate: %v", err))
+	n := delegateClassCounter.Add(1)
+	className := fmt.Sprintf("GoNSTextViewDelegate_%d", n)
+
+	var methods []objc.MethodDef
+
+	if config.UndoManagerForTextView != nil {
+		fn := config.UndoManagerForTextView
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("undoManagerForTextView:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, viewID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "undoManagerForTextView:")
+					}
+				}()
+				view := NSTextViewFromID(viewID)
+				_delegateResult := fn(view).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
 	}
+
+	if config.URLForContentsOfTextAttachmentAtIndex != nil {
+		fn := config.URLForContentsOfTextAttachmentAtIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textView:URLForContentsOfTextAttachment:atIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, textAttachmentID objc.ID, charIndex uint) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textView:URLForContentsOfTextAttachment:atIndex:")
+					}
+				}()
+				textView := NSTextViewFromID(textViewID)
+				textAttachment := NSTextAttachmentFromID(textAttachmentID)
+				_delegateResult := fn(textView, textAttachment, charIndex).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.WillChangeSelectionFromCharacterRangeToCharacterRange != nil {
+		fn := config.WillChangeSelectionFromCharacterRangeToCharacterRange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textView:willChangeSelectionFromCharacterRange:toCharacterRange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textView:willChangeSelectionFromCharacterRange:toCharacterRange:")
+					}
+				}()
+				textView := NSTextViewFromID(textViewID)
+				_delegateResult := fn(textView, oldSelectedCharRange, newSelectedCharRange)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DidChangeSelection != nil {
+		fn := config.DidChangeSelection
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textViewDidChangeSelection:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textViewDidChangeSelection:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.CandidatesForSelectedRange != nil {
+		fn := config.CandidatesForSelectedRange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textView:candidatesForSelectedRange:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, selectedRange foundation.NSRange) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textView:candidatesForSelectedRange:")
+					}
+				}()
+				textView := NSTextViewFromID(textViewID)
+				_delegateResult := fn(textView, selectedRange).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldSelectCandidateAtIndex != nil {
+		fn := config.ShouldSelectCandidateAtIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textView:shouldSelectCandidateAtIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, index uint) bool {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textView:shouldSelectCandidateAtIndex:")
+					}
+				}()
+				textView := NSTextViewFromID(textViewID)
+				_delegateResult := fn(textView, index)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.ShouldChangeTypingAttributesToAttributes != nil {
+		fn := config.ShouldChangeTypingAttributesToAttributes
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textView:shouldChangeTypingAttributes:toAttributes:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, oldTypingAttributesID objc.ID, newTypingAttributesID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textView:shouldChangeTypingAttributes:toAttributes:")
+					}
+				}()
+				textView := NSTextViewFromID(textViewID)
+				oldTypingAttributes := foundation.NSDictionaryFromID(oldTypingAttributesID)
+				newTypingAttributes := foundation.NSDictionaryFromID(newTypingAttributesID)
+				_delegateResult := fn(textView, oldTypingAttributes, newTypingAttributes).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.DidChangeTypingAttributes != nil {
+		fn := config.DidChangeTypingAttributes
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textViewDidChangeTypingAttributes:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textViewDidChangeTypingAttributes:")
+					}
+				}()
+				notification := foundation.NSNotificationFromID(notificationID)
+				fn(notification)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.ShouldSetSpellingStateRange != nil {
+		fn := config.ShouldSetSpellingStateRange
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textView:shouldSetSpellingState:range:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, value int, affectedCharRange foundation.NSRange) int {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textView:shouldSetSpellingState:range:")
+					}
+				}()
+				textView := NSTextViewFromID(textViewID)
+				_delegateResult := fn(textView, value, affectedCharRange)
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.WillCheckTextInRangeOptionsTypes != nil {
+		fn := config.WillCheckTextInRangeOptionsTypes
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textView:willCheckTextInRange:options:types:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, viewID objc.ID, range_ foundation.NSRange, optionsID objc.ID, checkingTypes uint64) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textView:willCheckTextInRange:options:types:")
+					}
+				}()
+				view := NSTextViewFromID(viewID)
+				options := foundation.NSDictionaryFromID(optionsID)
+				_delegateResult := fn(view, range_, options, checkingTypes).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.WritingToolsWillBegin != nil {
+		fn := config.WritingToolsWillBegin
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textViewWritingToolsWillBegin:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textViewWritingToolsWillBegin:")
+					}
+				}()
+				textView := NSTextViewFromID(textViewID)
+				fn(textView)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.WritingToolsDidEnd != nil {
+		fn := config.WritingToolsDidEnd
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textViewWritingToolsDidEnd:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID) {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textViewWritingToolsDidEnd:")
+					}
+				}()
+				textView := NSTextViewFromID(textViewID)
+				fn(textView)
+				_delegateDone = true
+			},
+		})
+	}
+
+	if config.WillShowSharingServicePickerForItems != nil {
+		fn := config.WillShowSharingServicePickerForItems
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textView:willShowSharingServicePicker:forItems:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, servicePickerID objc.ID, itemsID objc.ID) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textView:willShowSharingServicePicker:forItems:")
+					}
+				}()
+				textView := NSTextViewFromID(textViewID)
+				servicePicker := NSSharingServicePickerFromID(servicePickerID)
+				items := foundation.NSArrayFromID(itemsID)
+				_delegateResult := fn(textView, servicePicker, items).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	if config.MenuForEventAtIndex != nil {
+		fn := config.MenuForEventAtIndex
+		methods = append(methods, objc.MethodDef{
+			Cmd: objc.RegisterName("textView:menu:forEvent:atIndex:"),
+			Fn: func(self objc.ID, _cmd objc.SEL, viewID objc.ID, menuID objc.ID, eventID objc.ID, charIndex uint) objc.ID {
+				// Names which delegate was running if a panic unwinds out of
+				// it. The frames between here and the Objective-C caller are
+				// runtime and purego dispatch, so without this the traceback
+				// never says which selector dispatched. Deliberately no
+				// recover: see [objc.NoteDelegatePanic].
+				_delegateDone := false
+				defer func() {
+					if !_delegateDone {
+						objc.NoteDelegatePanic("NSTextViewDelegate", "textView:menu:forEvent:atIndex:")
+					}
+				}()
+				view := NSTextViewFromID(viewID)
+				menu := NSMenuFromID(menuID)
+				event := NSEventFromID(eventID)
+				_delegateResult := fn(view, menu, event, charIndex).GetID()
+				_delegateDone = true
+				return _delegateResult
+			},
+		})
+	}
+
+	nsObjectClass := objc.GetClass("NSObject")
+	proto := objc.GetProtocol("NSTextViewDelegate")
+
+	var protocols []*objc.Protocol
+	if proto != nil {
+		protocols = append(protocols, proto)
+	}
+
+	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	if err != nil {
+		panic(fmt.Sprintf("NewNSTextViewDelegate: RegisterClass %s: %v", className, err))
+	}
+
+	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSTextViewDelegateObjectFromID(instance)
 }
-
-// delegateClassNSTextViewDelegate holds the Objective-C classes behind
-// [NewNSTextViewDelegate]. Its methods are shared by every object and find the
-// object's [NSTextViewDelegateConfig] with [objc.DelegateConfig].
-var delegateClassNSTextViewDelegate = objc.NewDelegateClass("NSTextViewDelegate",
-	objc.DelegateMethod{
-		Selector: "undoManagerForTextView:",
-		Fn: func(self objc.ID, _cmd objc.SEL, viewID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.UndoManagerForTextView == nil {
-				return
-			}
-			fn := _delegateConfig.UndoManagerForTextView
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "undoManagerForTextView:")
-				}
-			}()
-			view := NSTextViewFromID(viewID)
-			_delegateResult = fn(view).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textView:URLForContentsOfTextAttachment:atIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, textAttachmentID objc.ID, charIndex uint) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.URLForContentsOfTextAttachmentAtIndex == nil {
-				return
-			}
-			fn := _delegateConfig.URLForContentsOfTextAttachmentAtIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textView:URLForContentsOfTextAttachment:atIndex:")
-				}
-			}()
-			textView := NSTextViewFromID(textViewID)
-			textAttachment := NSTextAttachmentFromID(textAttachmentID)
-			_delegateResult = fn(textView, textAttachment, charIndex).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textView:willChangeSelectionFromCharacterRange:toCharacterRange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) (_delegateResult foundation.NSRange) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillChangeSelectionFromCharacterRangeToCharacterRange == nil {
-				return
-			}
-			fn := _delegateConfig.WillChangeSelectionFromCharacterRangeToCharacterRange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textView:willChangeSelectionFromCharacterRange:toCharacterRange:")
-				}
-			}()
-			textView := NSTextViewFromID(textViewID)
-			_delegateResult = fn(textView, oldSelectedCharRange, newSelectedCharRange)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textViewDidChangeSelection:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidChangeSelection == nil {
-				return
-			}
-			fn := _delegateConfig.DidChangeSelection
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textViewDidChangeSelection:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textView:candidatesForSelectedRange:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, selectedRange foundation.NSRange) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.CandidatesForSelectedRange == nil {
-				return
-			}
-			fn := _delegateConfig.CandidatesForSelectedRange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textView:candidatesForSelectedRange:")
-				}
-			}()
-			textView := NSTextViewFromID(textViewID)
-			_delegateResult = fn(textView, selectedRange).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textView:shouldSelectCandidateAtIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, index uint) (_delegateResult bool) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldSelectCandidateAtIndex == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldSelectCandidateAtIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textView:shouldSelectCandidateAtIndex:")
-				}
-			}()
-			textView := NSTextViewFromID(textViewID)
-			_delegateResult = fn(textView, index)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textView:shouldChangeTypingAttributes:toAttributes:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, oldTypingAttributesID objc.ID, newTypingAttributesID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldChangeTypingAttributesToAttributes == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldChangeTypingAttributesToAttributes
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textView:shouldChangeTypingAttributes:toAttributes:")
-				}
-			}()
-			textView := NSTextViewFromID(textViewID)
-			oldTypingAttributes := foundation.NSDictionaryFromID(oldTypingAttributesID)
-			newTypingAttributes := foundation.NSDictionaryFromID(newTypingAttributesID)
-			_delegateResult = fn(textView, oldTypingAttributes, newTypingAttributes).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textViewDidChangeTypingAttributes:",
-		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.DidChangeTypingAttributes == nil {
-				return
-			}
-			fn := _delegateConfig.DidChangeTypingAttributes
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textViewDidChangeTypingAttributes:")
-				}
-			}()
-			notification := foundation.NSNotificationFromID(notificationID)
-			fn(notification)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textView:shouldSetSpellingState:range:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, value int, affectedCharRange foundation.NSRange) (_delegateResult int) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.ShouldSetSpellingStateRange == nil {
-				return
-			}
-			fn := _delegateConfig.ShouldSetSpellingStateRange
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textView:shouldSetSpellingState:range:")
-				}
-			}()
-			textView := NSTextViewFromID(textViewID)
-			_delegateResult = fn(textView, value, affectedCharRange)
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textView:willCheckTextInRange:options:types:",
-		Fn: func(self objc.ID, _cmd objc.SEL, viewID objc.ID, range_ foundation.NSRange, optionsID objc.ID, checkingTypes *foundation.NSTextCheckingTypes) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillCheckTextInRangeOptionsTypes == nil {
-				return
-			}
-			fn := _delegateConfig.WillCheckTextInRangeOptionsTypes
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textView:willCheckTextInRange:options:types:")
-				}
-			}()
-			view := NSTextViewFromID(viewID)
-			options := foundation.NSDictionaryFromID(optionsID)
-			_delegateResult = fn(view, range_, options, checkingTypes).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textViewWritingToolsWillBegin:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WritingToolsWillBegin == nil {
-				return
-			}
-			fn := _delegateConfig.WritingToolsWillBegin
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textViewWritingToolsWillBegin:")
-				}
-			}()
-			textView := NSTextViewFromID(textViewID)
-			fn(textView)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textViewWritingToolsDidEnd:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WritingToolsDidEnd == nil {
-				return
-			}
-			fn := _delegateConfig.WritingToolsDidEnd
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textViewWritingToolsDidEnd:")
-				}
-			}()
-			textView := NSTextViewFromID(textViewID)
-			fn(textView)
-			_delegateDone = true
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textView:willShowSharingServicePicker:forItems:",
-		Fn: func(self objc.ID, _cmd objc.SEL, textViewID objc.ID, servicePickerID objc.ID, itemsID objc.ID) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.WillShowSharingServicePickerForItems == nil {
-				return
-			}
-			fn := _delegateConfig.WillShowSharingServicePickerForItems
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textView:willShowSharingServicePicker:forItems:")
-				}
-			}()
-			textView := NSTextViewFromID(textViewID)
-			servicePicker := NSSharingServicePickerFromID(servicePickerID)
-			items := foundation.NSArrayFromID(itemsID)
-			_delegateResult = fn(textView, servicePicker, items).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-	objc.DelegateMethod{
-		Selector: "textView:menu:forEvent:atIndex:",
-		Fn: func(self objc.ID, _cmd objc.SEL, viewID objc.ID, menuID objc.ID, eventID objc.ID, charIndex uint) (_delegateResult objc.ID) {
-			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextViewDelegateConfig)
-			if _delegateConfig == nil || _delegateConfig.MenuForEventAtIndex == nil {
-				return
-			}
-			fn := _delegateConfig.MenuForEventAtIndex
-			// Names which delegate was running if a panic unwinds out of
-			// it. The frames between here and the Objective-C caller are
-			// runtime and purego dispatch, so without this the traceback
-			// never says which selector dispatched. Deliberately no
-			// recover: see [objc.NoteDelegatePanic].
-			_delegateDone := false
-			defer func() {
-				if !_delegateDone {
-					objc.NoteDelegatePanic("NSTextViewDelegate", "textView:menu:forEvent:atIndex:")
-				}
-			}()
-			view := NSTextViewFromID(viewID)
-			menu := NSMenuFromID(menuID)
-			event := NSEventFromID(eventID)
-			_delegateResult = fn(view, menu, event, charIndex).GetID()
-			_delegateDone = true
-			return _delegateResult
-		},
-	},
-)

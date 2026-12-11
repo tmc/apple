@@ -240,15 +240,15 @@ type INSSpellChecker interface {
 	// Returns the number of words in the specified string.
 	CountWordsInStringLanguage(stringToCount string, language string) int
 	// Starts the search for a misspelled word in `stringToCheck` starting at `startingOffset` within the string object.
-	CheckSpellingOfStringStartingAt(stringToCheck string, startingOffset int) foundation.Range
+	CheckSpellingOfStringStartingAt(stringToCheck string, startingOffset int) foundation.NSRange
 	// Starts the search for a misspelled word in a string starting at specified offset within the string.
-	CheckSpellingOfStringStartingAtLanguageWrapInSpellDocumentWithTagWordCount(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, wordCount *int) foundation.Range
+	CheckSpellingOfStringStartingAtLanguageWrapInSpellDocumentWithTagWordCount(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, wordCount *int) foundation.NSRange
 	// Initiates a grammatical analysis of a given string.
-	CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumentWithTagDetails(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, details *objc.ID) foundation.Range
+	CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumentWithTagDetails(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, details *objc.ID) foundation.NSRange
 	// Requests unified text checking for the given range of the given string.
-	CheckStringRangeTypesOptionsInSpellDocumentWithTagOrthographyWordCount(stringToCheck string, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, orthography *objc.ID, wordCount *int) []foundation.NSTextCheckingResult
+	CheckStringRangeTypesOptionsInSpellDocumentWithTagOrthographyWordCount(stringToCheck string, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, tag int, orthography *objc.ID, wordCount *int) []foundation.NSTextCheckingResult
 	// Requests that the string be checked in the background.
-	RequestCheckingOfStringRangeTypesOptionsInSpellDocumentWithTagCompletionHandler(stringToCheck string, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, completionHandler IntTextCheckingResultArrayOrthographyIntHandler) int
+	RequestCheckingOfStringRangeTypesOptionsInSpellDocumentWithTagCompletionHandler(stringToCheck string, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, tag int, completionHandler IntTextCheckingResultArrayOrthographyIntHandler) int
 	// Returns an array of possible substitutions for the specified string.
 	GuessesForWordRangeInStringLanguageInSpellDocumentWithTag(range_ foundation.NSRange, string_ string, language string, tag int) []string
 
@@ -300,7 +300,7 @@ type INSSpellChecker interface {
 	DeletesAutospaceBetweenStringAndStringLanguage(precedingString string, followingString string, language string) bool
 	LanguageForWordRangeInStringOrthography(range_ foundation.NSRange, string_ string, orthography foundation.NSOrthography) string
 	PreventsAutocorrectionBeforeStringLanguage(string_ string, language string) bool
-	RequestCandidatesForSelectedRangeInStringTypesOptionsInSpellDocumentWithTagCompletionHandler(selectedRange foundation.NSRange, stringToCheck string, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, completionHandler IntTextCheckingResultArrayHandler) int
+	RequestCandidatesForSelectedRangeInStringTypesOptionsInSpellDocumentWithTagCompletionHandler(selectedRange foundation.NSRange, stringToCheck string, checkingTypes uint64, options foundation.INSDictionary, tag int, completionHandler IntTextCheckingResultArrayHandler) int
 	ShowInlinePredictionForCandidatesClient(candidates []foundation.NSTextCheckingResult, client NSTextInputClient)
 }
 
@@ -323,12 +323,8 @@ func NewNSSpellChecker() NSSpellChecker {
 	return rv
 }
 
-// Deprecated: Use [NewNSSpellChecker] instead.
-//
-//go:fix inline
-func NewSpellChecker() NSSpellChecker {
-	return NewNSSpellChecker()
-}
+// Deprecated: use NewNSSpellChecker instead.
+var NewSpellChecker = NewNSSpellChecker
 
 // Returns the current language used in spell checking.
 //
@@ -441,9 +437,9 @@ func (s NSSpellChecker) CountWordsInStringLanguage(stringToCount string, languag
 // Wrapping occurs, but no ignored-words dictionary is used.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/checkSpelling(of:startingAt:)
-func (s NSSpellChecker) CheckSpellingOfStringStartingAt(stringToCheck string, startingOffset int) foundation.Range {
+func (s NSSpellChecker) CheckSpellingOfStringStartingAt(stringToCheck string, startingOffset int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("checkSpellingOfString:startingAt:"), objc.String(stringToCheck), startingOffset)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Starts the search for a misspelled word in a string starting at specified
@@ -478,9 +474,9 @@ func (s NSSpellChecker) CheckSpellingOfStringStartingAt(stringToCheck string, st
 // the count of words spellchecked in the string in `wordCount`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/checkSpelling(of:startingAt:language:wrap:inSpellDocumentWithTag:wordCount:)
-func (s NSSpellChecker) CheckSpellingOfStringStartingAtLanguageWrapInSpellDocumentWithTagWordCount(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, wordCount *int) foundation.Range {
+func (s NSSpellChecker) CheckSpellingOfStringStartingAtLanguageWrapInSpellDocumentWithTagWordCount(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, wordCount *int) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("checkSpellingOfString:startingAt:language:wrap:inSpellDocumentWithTag:wordCount:"), objc.String(stringToCheck), startingOffset, objc.String(language), wrapFlag, tag, wordCount)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Initiates a grammatical analysis of a given string.
@@ -513,9 +509,9 @@ func (s NSSpellChecker) CheckSpellingOfStringStartingAtLanguageWrapInSpellDocume
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/checkGrammar(of:startingAt:language:wrap:inSpellDocumentWithTag:details:)
 //
 // [NSSpellServer]: https://developer.apple.com/documentation/Foundation/NSSpellServer
-func (s NSSpellChecker) CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumentWithTagDetails(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, details *objc.ID) foundation.Range {
+func (s NSSpellChecker) CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumentWithTagDetails(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, details *objc.ID) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("checkGrammarOfString:startingAt:language:wrap:inSpellDocumentWithTag:details:"), objc.String(stringToCheck), startingOffset, objc.String(language), wrapFlag, tag, unsafe.Pointer(details))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Requests unified text checking for the given range of the given string.
@@ -553,7 +549,7 @@ func (s NSSpellChecker) CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumen
 // [NSTextCheckingResult.CheckingType]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult/CheckingType
 // [NSOrthography]: https://developer.apple.com/documentation/Foundation/NSOrthography
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
-func (s NSSpellChecker) CheckStringRangeTypesOptionsInSpellDocumentWithTagOrthographyWordCount(stringToCheck string, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, orthography *objc.ID, wordCount *int) []foundation.NSTextCheckingResult {
+func (s NSSpellChecker) CheckStringRangeTypesOptionsInSpellDocumentWithTagOrthographyWordCount(stringToCheck string, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, tag int, orthography *objc.ID, wordCount *int) []foundation.NSTextCheckingResult {
 	rv := objc.Send[[]objc.ID](s.ID, objc.Sel("checkString:range:types:options:inSpellDocumentWithTag:orthography:wordCount:"), objc.String(stringToCheck), range_, checkingTypes, options, tag, unsafe.Pointer(orthography), wordCount)
 	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSTextCheckingResult {
 		return foundation.NSTextCheckingResultFromID(id)
@@ -598,8 +594,9 @@ func (s NSSpellChecker) CheckStringRangeTypesOptionsInSpellDocumentWithTagOrthog
 //
 // [NSTextCheckingResult.CheckingType]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult/CheckingType
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
-func (s NSSpellChecker) RequestCheckingOfStringRangeTypesOptionsInSpellDocumentWithTagCompletionHandler(stringToCheck string, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, completionHandler IntTextCheckingResultArrayOrthographyIntHandler) int {
-	_block5, _ := NewIntTextCheckingResultArrayOrthographyIntBlock(completionHandler)
+func (s NSSpellChecker) RequestCheckingOfStringRangeTypesOptionsInSpellDocumentWithTagCompletionHandler(stringToCheck string, range_ foundation.NSRange, checkingTypes uint64, options foundation.INSDictionary, tag int, completionHandler IntTextCheckingResultArrayOrthographyIntHandler) int {
+	_block5, _cleanup5 := NewIntTextCheckingResultArrayOrthographyIntBlock(completionHandler)
+	defer _cleanup5()
 	rv := objc.Send[int](s.ID, objc.Sel("requestCheckingOfString:range:types:options:inSpellDocumentWithTag:completionHandler:"), objc.String(stringToCheck), range_, checkingTypes, options, tag, _block5)
 	return rv
 }
@@ -857,7 +854,8 @@ func (s NSSpellChecker) CorrectionForWordRangeInStringLanguageInSpellDocumentWit
 //
 // [NSSpellChecker.CorrectionIndicatorType]: https://developer.apple.com/documentation/AppKit/NSSpellChecker/CorrectionIndicatorType
 func (s NSSpellChecker) ShowCorrectionIndicatorOfTypePrimaryStringAlternativeStringsForStringInRectViewCompletionHandler(type_ NSCorrectionIndicatorType, primaryString string, alternativeStrings []string, rectOfTypedString corefoundation.CGRect, view INSView, completionBlock StringHandler) {
-	_block5, _ := NewStringBlock(completionBlock)
+	_block5, _cleanup5 := NewStringBlock(completionBlock)
+	defer _cleanup5()
 	objc.Send[struct{}](s.ID, objc.Sel("showCorrectionIndicatorOfType:primaryString:alternativeStrings:forStringInRect:view:completionHandler:"), type_, objc.String(primaryString), alternativeStrings, rectOfTypedString, view, _block5)
 }
 
@@ -919,8 +917,9 @@ func (s NSSpellChecker) PreventsAutocorrectionBeforeStringLanguage(string_ strin
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/requestCandidates(forSelectedRange:in:types:options:inSpellDocumentWithTag:completionHandler:)
-func (s NSSpellChecker) RequestCandidatesForSelectedRangeInStringTypesOptionsInSpellDocumentWithTagCompletionHandler(selectedRange foundation.NSRange, stringToCheck string, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, completionHandler IntTextCheckingResultArrayHandler) int {
-	_block5, _ := NewIntTextCheckingResultArrayBlock(completionHandler)
+func (s NSSpellChecker) RequestCandidatesForSelectedRangeInStringTypesOptionsInSpellDocumentWithTagCompletionHandler(selectedRange foundation.NSRange, stringToCheck string, checkingTypes uint64, options foundation.INSDictionary, tag int, completionHandler IntTextCheckingResultArrayHandler) int {
+	_block5, _cleanup5 := NewIntTextCheckingResultArrayBlock(completionHandler)
+	defer _cleanup5()
 	rv := objc.Send[int](s.ID, objc.Sel("requestCandidatesForSelectedRange:inString:types:options:inSpellDocumentWithTag:completionHandler:"), selectedRange, objc.String(stringToCheck), checkingTypes, options, tag, _block5)
 	return rv
 }
