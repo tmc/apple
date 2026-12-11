@@ -36676,12 +36676,12 @@ func VImageConvolveMultiKernel_ARGB8888(src *VImage_Buffer, dest *VImage_Buffer,
 	return result
 }
 
-var _vImageConvolveMultiKernel_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4][]float32, kernel_height uint32, kernel_width uint32, biases *[4]float32, backgroundColor *Pixel_FFFF, flags VImage_Flags) VImage_Error
+var _vImageConvolveMultiKernel_ARGBFFFF func(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4]*float32, kernel_height uint32, kernel_width uint32, biases *[4]float32, backgroundColor *Pixel_FFFF, flags VImage_Flags) VImage_Error
 var _vImageConvolveMultiKernel_ARGBFFFFErr error
 
 // TryVImageConvolveMultiKernel_ARGBFFFF is like [VImageConvolveMultiKernel_ARGBFFFF] but returns an error
 // instead of panicking if vImageConvolveMultiKernel_ARGBFFFF is unavailable at run time.
-func TryVImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4][]float32, kernel_height uint32, kernel_width uint32, biases *[4]float32, backgroundColor Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
+func TryVImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4]*float32, kernel_height uint32, kernel_width uint32, biases *[4]float32, backgroundColor Pixel_FFFF, flags VImage_Flags) (VImage_Error, error) {
 	if _vImageConvolveMultiKernel_ARGBFFFF == nil {
 		return *new(VImage_Error), symbolCallError("vImageConvolveMultiKernel_ARGBFFFF", "10.4", _vImageConvolveMultiKernel_ARGBFFFFErr)
 	}
@@ -36696,7 +36696,7 @@ func TryVImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buff
 // Introduced in macOS 10.4.
 //
 // See: https://developer.apple.com/documentation/Accelerate/vImageConvolveMultiKernel_ARGBFFFF(_:_:_:_:_:_:_:_:_:_:_:)
-func VImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4][]float32, kernel_height uint32, kernel_width uint32, biases *[4]float32, backgroundColor Pixel_FFFF, flags VImage_Flags) VImage_Error {
+func VImageConvolveMultiKernel_ARGBFFFF(src *VImage_Buffer, dest *VImage_Buffer, tempBuffer unsafe.Pointer, srcOffsetToROI_X VImagePixelCount, srcOffsetToROI_Y VImagePixelCount, kernels *[4]*float32, kernel_height uint32, kernel_width uint32, biases *[4]float32, backgroundColor Pixel_FFFF, flags VImage_Flags) VImage_Error {
 	result, callErr := TryVImageConvolveMultiKernel_ARGBFFFF(src, dest, tempBuffer, srcOffsetToROI_X, srcOffsetToROI_Y, kernels, kernel_height, kernel_width, biases, backgroundColor, flags)
 	if callErr != nil {
 		panic(callErr)
