@@ -4,6 +4,7 @@ package avfoundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
@@ -75,6 +76,10 @@ func (ac AVAudioMixInputParametersClass) Alloc() AVAudioMixInputParameters {
 //
 //   - [AVAudioMixInputParameters.TrackID]: The identifier of the audio track to which the parameters should be applied.
 //
+// # Getting volume ramps
+//
+//   - [AVAudioMixInputParameters.GetVolumeRampForTimeStartVolumeEndVolumeTimeRange]: Retrieves the volume ramp that includes the specified time.
+//
 // # Getting the time pitch algorithm setting
 //
 //   - [AVAudioMixInputParameters.AudioTimePitchAlgorithm]: The processing algorithm used to manage audio pitch for scaled audio edits.
@@ -101,6 +106,10 @@ func AVAudioMixInputParametersFromID(id objc.ID) AVAudioMixInputParameters {
 //
 //   - [IAVAudioMixInputParameters.TrackID]: The identifier of the audio track to which the parameters should be applied.
 //
+// # Getting volume ramps
+//
+//   - [IAVAudioMixInputParameters.GetVolumeRampForTimeStartVolumeEndVolumeTimeRange]: Retrieves the volume ramp that includes the specified time.
+//
 // # Getting the time pitch algorithm setting
 //
 //   - [IAVAudioMixInputParameters.AudioTimePitchAlgorithm]: The processing algorithm used to manage audio pitch for scaled audio edits.
@@ -113,6 +122,11 @@ type IAVAudioMixInputParameters interface {
 
 	// The identifier of the audio track to which the parameters should be applied.
 	TrackID() coremedia.CMPersistentTrackID
+
+	// Topic: Getting volume ramps
+
+	// Retrieves the volume ramp that includes the specified time.
+	GetVolumeRampForTimeStartVolumeEndVolumeTimeRange(time coremedia.CMTime, timeRange *coremedia.CMTimeRange) (float32, float32, bool)
 
 	// Topic: Getting the time pitch algorithm setting
 
@@ -141,6 +155,48 @@ func NewAVAudioMixInputParameters() AVAudioMixInputParameters {
 
 // Deprecated: use NewAVAudioMixInputParameters instead.
 var NewAudioMixInputParameters = NewAVAudioMixInputParameters
+
+// Retrieves the volume ramp that includes the specified time.
+//
+// time: If a ramp with a time range that contains the specified time has been set,
+// information about the effective ramp for that time is supplied. Otherwise,
+// information about the first ramp that starts after the specified time is
+// supplied.
+//
+// startVolume: A pointer to a float to receive the starting volume value for the volume
+// ramp.
+//
+// This value may be [NULL].
+//
+// endVolume: A pointer to a float to receive the ending volume value for the volume
+// ramp.
+//
+// This value may be [NULL].
+//
+// timeRange: A pointer to a [CMTimeRange] to receive the time range of the volume ramp.
+//
+// This value may be [NULL].
+//
+// # Return Value
+//
+// true if the values were retrieved successfully, otherwise false. Returns
+// false if `time` is beyond the duration of the last volume ramp that has
+// been set.
+//
+// # Discussion
+//
+// The process of setting up volume ramps requires the configuration of an
+// instance of [AVMutableAudioMixInputParameters].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAudioMixInputParameters/getVolumeRamp(for:startVolume:endVolume:timeRange:)
+//
+// [CMTimeRange]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange
+func (a AVAudioMixInputParameters) GetVolumeRampForTimeStartVolumeEndVolumeTimeRange(time coremedia.CMTime, timeRange *coremedia.CMTimeRange) (float32, float32, bool) {
+	var startVolume float32
+	var endVolume float32
+	rv := objc.Send[bool](a.ID, objc.Sel("getVolumeRampForTime:startVolume:endVolume:timeRange:"), time, unsafe.Pointer(&startVolume), unsafe.Pointer(&endVolume), timeRange)
+	return startVolume, endVolume, rv
+}
 
 // The identifier of the audio track to which the parameters should be
 // applied.

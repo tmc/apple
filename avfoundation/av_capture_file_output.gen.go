@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -49,11 +50,14 @@ func (ac AVCaptureFileOutputClass) Alloc() AVCaptureFileOutput {
 //
 //   - [AVCaptureFileOutput.Delegate]: The delegate object for the capture file output.
 //   - [AVCaptureFileOutput.SetDelegate]
+//   - [AVCaptureFileOutput.MaxRecordedDuration]: The longest duration allowed for the recording.
+//   - [AVCaptureFileOutput.SetMaxRecordedDuration]
 //   - [AVCaptureFileOutput.MaxRecordedFileSize]: The maximum size, in bytes, of the data that should be recorded by the receiver.
 //   - [AVCaptureFileOutput.SetMaxRecordedFileSize]
 //   - [AVCaptureFileOutput.MinFreeDiskSpaceLimit]: The minimum amount of free space, in bytes, required for recording to continue on a given volume.
 //   - [AVCaptureFileOutput.SetMinFreeDiskSpaceLimit]
 //   - [AVCaptureFileOutput.OutputFileURL]: The URL to which output is directed.
+//   - [AVCaptureFileOutput.RecordedDuration]: Indicates the duration of the media recorded to the current output file.
 //   - [AVCaptureFileOutput.RecordedFileSize]: Indicates the size, in bytes, of the data recorded to the current output file.
 //   - [AVCaptureFileOutput.IsRecording]: Indicates whether recording is in progress.
 //   - [AVCaptureFileOutput.IsRecordingPaused]: Indicates whether recording to the current output file is paused.
@@ -87,11 +91,14 @@ func AVCaptureFileOutputFromID(id objc.ID) AVCaptureFileOutput {
 //
 //   - [IAVCaptureFileOutput.Delegate]: The delegate object for the capture file output.
 //   - [IAVCaptureFileOutput.SetDelegate]
+//   - [IAVCaptureFileOutput.MaxRecordedDuration]: The longest duration allowed for the recording.
+//   - [IAVCaptureFileOutput.SetMaxRecordedDuration]
 //   - [IAVCaptureFileOutput.MaxRecordedFileSize]: The maximum size, in bytes, of the data that should be recorded by the receiver.
 //   - [IAVCaptureFileOutput.SetMaxRecordedFileSize]
 //   - [IAVCaptureFileOutput.MinFreeDiskSpaceLimit]: The minimum amount of free space, in bytes, required for recording to continue on a given volume.
 //   - [IAVCaptureFileOutput.SetMinFreeDiskSpaceLimit]
 //   - [IAVCaptureFileOutput.OutputFileURL]: The URL to which output is directed.
+//   - [IAVCaptureFileOutput.RecordedDuration]: Indicates the duration of the media recorded to the current output file.
 //   - [IAVCaptureFileOutput.RecordedFileSize]: Indicates the size, in bytes, of the data recorded to the current output file.
 //   - [IAVCaptureFileOutput.IsRecording]: Indicates whether recording is in progress.
 //   - [IAVCaptureFileOutput.IsRecordingPaused]: Indicates whether recording to the current output file is paused.
@@ -112,6 +119,9 @@ type IAVCaptureFileOutput interface {
 	// The delegate object for the capture file output.
 	Delegate() AVCaptureFileOutputDelegate
 	SetDelegate(value AVCaptureFileOutputDelegate)
+	// The longest duration allowed for the recording.
+	MaxRecordedDuration() coremedia.CMTime
+	SetMaxRecordedDuration(value coremedia.CMTime)
 	// The maximum size, in bytes, of the data that should be recorded by the receiver.
 	MaxRecordedFileSize() int64
 	SetMaxRecordedFileSize(value int64)
@@ -120,6 +130,8 @@ type IAVCaptureFileOutput interface {
 	SetMinFreeDiskSpaceLimit(value int64)
 	// The URL to which output is directed.
 	OutputFileURL() foundation.NSURL
+	// Indicates the duration of the media recorded to the current output file.
+	RecordedDuration() coremedia.CMTime
 	// Indicates the size, in bytes, of the data recorded to the current output file.
 	RecordedFileSize() int64
 	// Indicates whether recording is in progress.
@@ -294,6 +306,27 @@ func (c AVCaptureFileOutput) SetDelegate(value AVCaptureFileOutputDelegate) {
 	objc.Send[struct{}](c.ID, objc.Sel("setDelegate:"), value)
 }
 
+// The longest duration allowed for the recording.
+//
+// # Discussion
+//
+// This property specifies a hard limit on the duration of recorded files.
+// Recording is stopped when the limit is reached and the
+// [CaptureOutputDidFinishRecordingToOutputFileAtURLFromConnectionsError]
+// delegate method is invoked with an appropriate error. The default value of
+// this property is [invalid], which indicates no limit.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureFileOutput/maxRecordedDuration
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (c AVCaptureFileOutput) MaxRecordedDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("maxRecordedDuration"))
+	return coremedia.CMTime(rv)
+}
+func (c AVCaptureFileOutput) SetMaxRecordedDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](c.ID, objc.Sel("setMaxRecordedDuration:"), value)
+}
+
 // The maximum size, in bytes, of the data that should be recorded by the
 // receiver.
 //
@@ -340,6 +373,19 @@ func (c AVCaptureFileOutput) SetMinFreeDiskSpaceLimit(value int64) {
 func (c AVCaptureFileOutput) OutputFileURL() foundation.NSURL {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("outputFileURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
+}
+
+// Indicates the duration of the media recorded to the current output file.
+//
+// # Discussion
+//
+// If recording is in progress, this property returns the total time recorded
+// so far.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureFileOutput/recordedDuration
+func (c AVCaptureFileOutput) RecordedDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("recordedDuration"))
+	return coremedia.CMTime(rv)
 }
 
 // Indicates the size, in bytes, of the data recorded to the current output

@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -76,8 +77,11 @@ func (ac AVPlayerInterstitialEventClass) Alloc() AVPlayerInterstitialEvent {
 //
 // # Inspecting timing
 //
+//   - [AVPlayerInterstitialEvent.Time]: A time within the timeline of the primary content that playback of interstitial content begins.
 //   - [AVPlayerInterstitialEvent.Date]: A date within the date range of the primary content that playback of interstitial content begins.
 //   - [AVPlayerInterstitialEvent.WillPlayOnce]: A Boolean value that indicates whether to schedule this event one time only and suppress subsequent replay.
+//   - [AVPlayerInterstitialEvent.ResumptionOffset]: A time offset at which playback of primary content resumes after interstitial content finishes.
+//   - [AVPlayerInterstitialEvent.PlayoutLimit]: The time offset at which playback of the interstitial ends.
 //   - [AVPlayerInterstitialEvent.AlignsStartWithPrimarySegmentBoundary]: A Boolean value that indicates whether the start time of interstitial playback should snap to a segment boundary of the primary asset.
 //   - [AVPlayerInterstitialEvent.AlignsResumptionWithPrimarySegmentBoundary]: A Boolean value that indicates whether the resumption time of primary playback should snap to a segment boundary of the primary asset.
 //
@@ -98,10 +102,13 @@ func (ac AVPlayerInterstitialEventClass) Alloc() AVPlayerInterstitialEvent {
 //   - [AVPlayerInterstitialEvent.TimelineOccupancy]: An event’s occupancy on the integrated timeline.
 //   - [AVPlayerInterstitialEvent.SupplementsPrimaryContent]: A Boolean value that indicates whether an event supplements the primary content and should present with the primary item.
 //   - [AVPlayerInterstitialEvent.ContentMayVary]: A Boolean value that indicates whether an event’s content is dynamic and the server may respond with different interstitial assets for other participants in a coordinated playback session.
+//   - [AVPlayerInterstitialEvent.PlannedDuration]: The planned duration of the event.
+//   - [AVPlayerInterstitialEvent.SetPlannedDuration]
 //
 // # Managing skipping behavior
 //
 //   - [AVPlayerInterstitialEvent.SkipControlLocalizedLabelBundleKey]: The key defined in the AVPlayerInterstitialEventController’s localizedStringsBundle that points to the localized label for the skip button.
+//   - [AVPlayerInterstitialEvent.SkipControlTimeRange]: The time range within the duration of the interstitial event for which a skip button should be displayed.
 //
 // # Instance Properties
 //
@@ -140,8 +147,11 @@ func AVPlayerInterstitialEventFromID(id objc.ID) AVPlayerInterstitialEvent {
 //
 // # Inspecting timing
 //
+//   - [IAVPlayerInterstitialEvent.Time]: A time within the timeline of the primary content that playback of interstitial content begins.
 //   - [IAVPlayerInterstitialEvent.Date]: A date within the date range of the primary content that playback of interstitial content begins.
 //   - [IAVPlayerInterstitialEvent.WillPlayOnce]: A Boolean value that indicates whether to schedule this event one time only and suppress subsequent replay.
+//   - [IAVPlayerInterstitialEvent.ResumptionOffset]: A time offset at which playback of primary content resumes after interstitial content finishes.
+//   - [IAVPlayerInterstitialEvent.PlayoutLimit]: The time offset at which playback of the interstitial ends.
 //   - [IAVPlayerInterstitialEvent.AlignsStartWithPrimarySegmentBoundary]: A Boolean value that indicates whether the start time of interstitial playback should snap to a segment boundary of the primary asset.
 //   - [IAVPlayerInterstitialEvent.AlignsResumptionWithPrimarySegmentBoundary]: A Boolean value that indicates whether the resumption time of primary playback should snap to a segment boundary of the primary asset.
 //
@@ -162,10 +172,13 @@ func AVPlayerInterstitialEventFromID(id objc.ID) AVPlayerInterstitialEvent {
 //   - [IAVPlayerInterstitialEvent.TimelineOccupancy]: An event’s occupancy on the integrated timeline.
 //   - [IAVPlayerInterstitialEvent.SupplementsPrimaryContent]: A Boolean value that indicates whether an event supplements the primary content and should present with the primary item.
 //   - [IAVPlayerInterstitialEvent.ContentMayVary]: A Boolean value that indicates whether an event’s content is dynamic and the server may respond with different interstitial assets for other participants in a coordinated playback session.
+//   - [IAVPlayerInterstitialEvent.PlannedDuration]: The planned duration of the event.
+//   - [IAVPlayerInterstitialEvent.SetPlannedDuration]
 //
 // # Managing skipping behavior
 //
 //   - [IAVPlayerInterstitialEvent.SkipControlLocalizedLabelBundleKey]: The key defined in the AVPlayerInterstitialEventController’s localizedStringsBundle that points to the localized label for the skip button.
+//   - [IAVPlayerInterstitialEvent.SkipControlTimeRange]: The time range within the duration of the interstitial event for which a skip button should be displayed.
 //
 // # Instance Properties
 //
@@ -194,10 +207,16 @@ type IAVPlayerInterstitialEvent interface {
 
 	// Topic: Inspecting timing
 
+	// A time within the timeline of the primary content that playback of interstitial content begins.
+	Time() coremedia.CMTime
 	// A date within the date range of the primary content that playback of interstitial content begins.
 	Date() foundation.NSDate
 	// A Boolean value that indicates whether to schedule this event one time only and suppress subsequent replay.
 	WillPlayOnce() bool
+	// A time offset at which playback of primary content resumes after interstitial content finishes.
+	ResumptionOffset() coremedia.CMTime
+	// The time offset at which playback of the interstitial ends.
+	PlayoutLimit() coremedia.CMTime
 	// A Boolean value that indicates whether the start time of interstitial playback should snap to a segment boundary of the primary asset.
 	AlignsStartWithPrimarySegmentBoundary() bool
 	// A Boolean value that indicates whether the resumption time of primary playback should snap to a segment boundary of the primary asset.
@@ -226,11 +245,16 @@ type IAVPlayerInterstitialEvent interface {
 	SupplementsPrimaryContent() bool
 	// A Boolean value that indicates whether an event’s content is dynamic and the server may respond with different interstitial assets for other participants in a coordinated playback session.
 	ContentMayVary() bool
+	// The planned duration of the event.
+	PlannedDuration() coremedia.CMTime
+	SetPlannedDuration(value coremedia.CMTime)
 
 	// Topic: Managing skipping behavior
 
 	// The key defined in the AVPlayerInterstitialEventController’s localizedStringsBundle that points to the localized label for the skip button.
 	SkipControlLocalizedLabelBundleKey() string
+	// The time range within the duration of the interstitial event for which a skip button should be displayed.
+	SkipControlTimeRange() coremedia.CMTimeRange
 
 	// Topic: Instance Properties
 
@@ -278,6 +302,25 @@ func NewAVPlayerInterstitialEventWithPrimaryItemDate(primaryItem IAVPlayerItem, 
 
 // Deprecated: use NewAVPlayerInterstitialEventWithPrimaryItemDate instead.
 var NewPlayerInterstitialEventWithPrimaryItemDate = NewAVPlayerInterstitialEventWithPrimaryItemDate
+
+// Creates an interstitial event for the specified time.
+//
+// primaryItem: A player item that provides the primary playback content. It defines the
+// timeline during which an interstitial event occurs. The item must have an
+// asset that provides an intrinsic mapping from its timeline to real-time
+// dates.
+//
+// time: A time within the timeline of the primary item at which to temporarily
+// suspend playback of primary content, and play interstitial content instead.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEvent/init(primaryItem:time:)
+func NewAVPlayerInterstitialEventWithPrimaryItemTime(primaryItem IAVPlayerItem, time coremedia.CMTime) AVPlayerInterstitialEvent {
+	rv := objc.Send[objc.ID](objc.ID(getAVPlayerInterstitialEventClass().class), objc.Sel("interstitialEventWithPrimaryItem:time:"), primaryItem, time)
+	return AVPlayerInterstitialEventFromID(rv)
+}
+
+// Deprecated: use NewAVPlayerInterstitialEventWithPrimaryItemTime instead.
+var NewPlayerInterstitialEventWithPrimaryItemTime = NewAVPlayerInterstitialEventWithPrimaryItemTime
 
 // An identifier for the event.
 //
@@ -336,6 +379,22 @@ func (p AVPlayerInterstitialEvent) Cue() AVPlayerInterstitialEventCue {
 	return AVPlayerInterstitialEventCue(foundation.NSStringFromID(rv).String())
 }
 
+// A time within the timeline of the primary content that playback of
+// interstitial content begins.
+//
+// # Discussion
+//
+// This property value is [invalid] if you initialized the event with a date
+// instead of a time.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEvent/time
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (p AVPlayerInterstitialEvent) Time() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("time"))
+	return coremedia.CMTime(rv)
+}
+
 // A date within the date range of the primary content that playback of
 // interstitial content begins.
 //
@@ -363,6 +422,42 @@ func (p AVPlayerInterstitialEvent) Date() foundation.NSDate {
 func (p AVPlayerInterstitialEvent) WillPlayOnce() bool {
 	rv := objc.Send[bool](p.ID, objc.Sel("willPlayOnce"))
 	return rv
+}
+
+// A time offset at which playback of primary content resumes after
+// interstitial content finishes.
+//
+// # Discussion
+//
+// This property supports definite time values. Specify [indefinite] to
+// indicate that the effective resumption time offset should align with the
+// clock time elapsed during interstitial playback; this value is typically
+// suitable for live broadcasts.
+//
+// The default value is [zero].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEvent/resumptionOffset
+//
+// [indefinite]: https://developer.apple.com/documentation/CoreMedia/CMTime/indefinite
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func (p AVPlayerInterstitialEvent) ResumptionOffset() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("resumptionOffset"))
+	return coremedia.CMTime(rv)
+}
+
+// The time offset at which playback of the interstitial ends.
+//
+// # Discussion
+//
+// This value can be any positive numeric value, or [invalid] (the default)
+// which indicates no limit.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEvent/playoutLimit
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (p AVPlayerInterstitialEvent) PlayoutLimit() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("playoutLimit"))
+	return coremedia.CMTime(rv)
 }
 
 // A Boolean value that indicates whether the start time of interstitial
@@ -471,6 +566,23 @@ func (p AVPlayerInterstitialEvent) ContentMayVary() bool {
 	return rv
 }
 
+// The planned duration of the event.
+//
+// # Discussion
+//
+// The default value is [zero].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEvent/plannedDuration
+//
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func (p AVPlayerInterstitialEvent) PlannedDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("plannedDuration"))
+	return coremedia.CMTime(rv)
+}
+func (p AVPlayerInterstitialEvent) SetPlannedDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](p.ID, objc.Sel("setPlannedDuration:"), value)
+}
+
 // The key defined in the AVPlayerInterstitialEventController’s
 // localizedStringsBundle that points to the localized label for the skip
 // button.
@@ -487,6 +599,25 @@ func (p AVPlayerInterstitialEvent) ContentMayVary() bool {
 func (p AVPlayerInterstitialEvent) SkipControlLocalizedLabelBundleKey() string {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("skipControlLocalizedLabelBundleKey"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// The time range within the duration of the interstitial event for which a
+// skip button should be displayed.
+//
+// # Discussion
+//
+// The start of the time range should indicate at which point the skip button
+// should appear. The duration of the time range should indicate how long the
+// skip button should be available. If this value is set to
+// kCMTimePositiveInfinity, then the skip button will be available for the
+// remainder of the interstitial’s duration after appearing. If either the
+// start or duration of the time range is kCMTimeInvalid, then the
+// interstitial will NOT be eligible to be skipped.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEvent/skipControlTimeRange
+func (p AVPlayerInterstitialEvent) SkipControlTimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](p.ID, objc.Sel("skipControlTimeRange"))
+	return coremedia.CMTimeRange(rv)
 }
 
 // The identifier of the daterange-schedule that produced this event. nil if

@@ -7,6 +7,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -60,6 +61,8 @@ func (ac AVCaptureScreenInputClass) Alloc() AVCaptureScreenInput {
 //
 // # Setting video capture options
 //
+//   - [AVCaptureScreenInput.MinFrameDuration]: The screen input’s minimum frame duration.
+//   - [AVCaptureScreenInput.SetMinFrameDuration]
 //   - [AVCaptureScreenInput.CropRect]: Indicates the bounding rectangle of the screen area to be captured, in pixels.
 //   - [AVCaptureScreenInput.SetCropRect]
 //   - [AVCaptureScreenInput.ScaleFactor]: Indicates the factor by which video buffers captured from the screen are to be scaled.
@@ -102,6 +105,8 @@ func AVCaptureScreenInputFromID(id objc.ID) AVCaptureScreenInput {
 //
 // # Setting video capture options
 //
+//   - [IAVCaptureScreenInput.MinFrameDuration]: The screen input’s minimum frame duration.
+//   - [IAVCaptureScreenInput.SetMinFrameDuration]
 //   - [IAVCaptureScreenInput.CropRect]: Indicates the bounding rectangle of the screen area to be captured, in pixels.
 //   - [IAVCaptureScreenInput.SetCropRect]
 //   - [IAVCaptureScreenInput.ScaleFactor]: Indicates the factor by which video buffers captured from the screen are to be scaled.
@@ -130,6 +135,9 @@ type IAVCaptureScreenInput interface {
 
 	// Topic: Setting video capture options
 
+	// The screen input’s minimum frame duration.
+	MinFrameDuration() coremedia.CMTime
+	SetMinFrameDuration(value coremedia.CMTime)
 	// Indicates the bounding rectangle of the screen area to be captured, in pixels.
 	CropRect() corefoundation.CGRect
 	SetCropRect(value corefoundation.CGRect)
@@ -215,6 +223,25 @@ var NewCaptureScreenInputWithDisplayID = NewAVCaptureScreenInputWithDisplayID
 func (c AVCaptureScreenInput) InitWithDisplayID(displayID coregraphics.CGDirectDisplayID) AVCaptureScreenInput {
 	rv := objc.Send[AVCaptureScreenInput](c.ID, objc.Sel("initWithDisplayID:"), displayID)
 	return rv
+}
+
+// The screen input’s minimum frame duration.
+//
+// # Discussion
+//
+// The `minFrameDuration` is the reciprocal of its maximum frame rate.
+//
+// You use this property to request a maximum frame rate at which the input
+// produces video frames. The requested rate may not be achievable due to
+// overall bandwidth, so actual frame rates may be lower.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureScreenInput/minFrameDuration
+func (c AVCaptureScreenInput) MinFrameDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("minFrameDuration"))
+	return coremedia.CMTime(rv)
+}
+func (c AVCaptureScreenInput) SetMinFrameDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](c.ID, objc.Sel("setMinFrameDuration:"), value)
 }
 
 // Indicates the bounding rectangle of the screen area to be captured, in

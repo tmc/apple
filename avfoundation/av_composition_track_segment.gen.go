@@ -51,6 +51,11 @@ func (ac AVCompositionTrackSegmentClass) Alloc() AVCompositionTrackSegment {
 // You typically use this class to save a low-level representation of a
 // composition.
 //
+// # Creating a segment
+//
+//   - [AVCompositionTrackSegment.InitWithTimeRange]: Creates an object that presents an empty composition track segment.
+//   - [AVCompositionTrackSegment.InitWithURLTrackIDSourceTimeRangeTargetTimeRange]: Creates an object that presents a segment of a media file that the specified URL references.
+//
 // # Accessing segment properties
 //
 //   - [AVCompositionTrackSegment.SourceURL]: A URL of the container file whose media this track segment presents.
@@ -74,6 +79,11 @@ func AVCompositionTrackSegmentFromID(id objc.ID) AVCompositionTrackSegment {
 
 // An interface definition for the [AVCompositionTrackSegment] class.
 //
+// # Creating a segment
+//
+//   - [IAVCompositionTrackSegment.InitWithTimeRange]: Creates an object that presents an empty composition track segment.
+//   - [IAVCompositionTrackSegment.InitWithURLTrackIDSourceTimeRangeTargetTimeRange]: Creates an object that presents a segment of a media file that the specified URL references.
+//
 // # Accessing segment properties
 //
 //   - [IAVCompositionTrackSegment.SourceURL]: A URL of the container file whose media this track segment presents.
@@ -82,6 +92,13 @@ func AVCompositionTrackSegmentFromID(id objc.ID) AVCompositionTrackSegment {
 // See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackSegment
 type IAVCompositionTrackSegment interface {
 	IAVAssetTrackSegment
+
+	// Topic: Creating a segment
+
+	// Creates an object that presents an empty composition track segment.
+	InitWithTimeRange(timeRange coremedia.CMTimeRange) AVCompositionTrackSegment
+	// Creates an object that presents a segment of a media file that the specified URL references.
+	InitWithURLTrackIDSourceTimeRangeTargetTimeRange(URL foundation.NSURL, trackID coremedia.CMPersistentTrackID, sourceTimeRange coremedia.CMTimeRange, targetTimeRange coremedia.CMTimeRange) AVCompositionTrackSegment
 
 	// Topic: Accessing segment properties
 
@@ -112,6 +129,103 @@ func NewAVCompositionTrackSegment() AVCompositionTrackSegment {
 
 // Deprecated: use NewAVCompositionTrackSegment instead.
 var NewCompositionTrackSegment = NewAVCompositionTrackSegment
+
+// Creates an object that presents an empty composition track segment.
+//
+// timeRange: The time range of the empty track segment.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackSegment/init(timeRange:)
+func NewAVCompositionTrackSegmentWithTimeRange(timeRange coremedia.CMTimeRange) AVCompositionTrackSegment {
+	instance := getAVCompositionTrackSegmentClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTimeRange:"), timeRange)
+	return AVCompositionTrackSegmentFromID(rv)
+}
+
+// Deprecated: use NewAVCompositionTrackSegmentWithTimeRange instead.
+var NewCompositionTrackSegmentWithTimeRange = NewAVCompositionTrackSegmentWithTimeRange
+
+// Creates an object that presents a segment of a media file that the
+// specified URL references.
+//
+// URL: A URL of the source media file.
+//
+// trackID: The identifier of the track whose media this segment presents.
+//
+// sourceTimeRange: The time range of the track whose media this segment presents.
+//
+// targetTimeRange: The time range of the composition track to present the segment’s media.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackSegment/init(url:trackID:sourceTimeRange:targetTimeRange:)
+func NewAVCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange(URL foundation.NSURL, trackID coremedia.CMPersistentTrackID, sourceTimeRange coremedia.CMTimeRange, targetTimeRange coremedia.CMTimeRange) AVCompositionTrackSegment {
+	instance := getAVCompositionTrackSegmentClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:trackID:sourceTimeRange:targetTimeRange:"), URL, trackID, sourceTimeRange, targetTimeRange)
+	return AVCompositionTrackSegmentFromID(rv)
+}
+
+// Deprecated: use NewAVCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange instead.
+var NewCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange = NewAVCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange
+
+// Creates an object that presents an empty composition track segment.
+//
+// timeRange: The time range of the empty track segment.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackSegment/init(timeRange:)
+func (c AVCompositionTrackSegment) InitWithTimeRange(timeRange coremedia.CMTimeRange) AVCompositionTrackSegment {
+	rv := objc.Send[AVCompositionTrackSegment](c.ID, objc.Sel("initWithTimeRange:"), timeRange)
+	return rv
+}
+
+// Creates an object that presents a segment of a media file that the
+// specified URL references.
+//
+// URL: A URL of the source media file.
+//
+// trackID: The identifier of the track whose media this segment presents.
+//
+// sourceTimeRange: The time range of the track whose media this segment presents.
+//
+// targetTimeRange: The time range of the composition track to present the segment’s media.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackSegment/init(url:trackID:sourceTimeRange:targetTimeRange:)
+func (c AVCompositionTrackSegment) InitWithURLTrackIDSourceTimeRangeTargetTimeRange(URL foundation.NSURL, trackID coremedia.CMPersistentTrackID, sourceTimeRange coremedia.CMTimeRange, targetTimeRange coremedia.CMTimeRange) AVCompositionTrackSegment {
+	rv := objc.Send[AVCompositionTrackSegment](c.ID, objc.Sel("initWithURL:trackID:sourceTimeRange:targetTimeRange:"), URL, trackID, sourceTimeRange, targetTimeRange)
+	return rv
+}
+
+// Returns a new object that presents an empty composition track segment.
+//
+// timeRange: The time range of the empty composition track segment.
+//
+// # Return Value
+//
+// A new composition track segment.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackSegment/compositionTrackSegmentWithTimeRange:
+func (_AVCompositionTrackSegmentClass AVCompositionTrackSegmentClass) CompositionTrackSegmentWithTimeRange(timeRange coremedia.CMTimeRange) AVCompositionTrackSegment {
+	rv := objc.Send[objc.ID](objc.ID(_AVCompositionTrackSegmentClass.class), objc.Sel("compositionTrackSegmentWithTimeRange:"), timeRange)
+	return AVCompositionTrackSegmentFromID(rv)
+}
+
+// Returns a new an object that presents a segment of a media file that the
+// specified URL references.
+//
+// URL: A URL of the source media file.
+//
+// trackID: The identifier of the track whose media this segment presents.
+//
+// sourceTimeRange: The time range of the track whose media this segment presents.
+//
+// targetTimeRange: The time range of the composition track to present the segment’s media.
+//
+// # Return Value
+//
+// A new composition track segment.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCompositionTrackSegment/compositionTrackSegmentWithURL:trackID:sourceTimeRange:targetTimeRange:
+func (_AVCompositionTrackSegmentClass AVCompositionTrackSegmentClass) CompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange(URL foundation.NSURL, trackID coremedia.CMPersistentTrackID, sourceTimeRange coremedia.CMTimeRange, targetTimeRange coremedia.CMTimeRange) AVCompositionTrackSegment {
+	rv := objc.Send[objc.ID](objc.ID(_AVCompositionTrackSegmentClass.class), objc.Sel("compositionTrackSegmentWithURL:trackID:sourceTimeRange:targetTimeRange:"), URL, trackID, sourceTimeRange, targetTimeRange)
+	return AVCompositionTrackSegmentFromID(rv)
+}
 
 // A URL of the container file whose media this track segment presents.
 //

@@ -148,6 +148,7 @@ type IAVSampleBufferVideoRenderer interface {
 
 	// Sends a sample buffer to the queue for rendering.
 	EnqueueSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef)
+	ExpectMinimumUpcomingSampleBufferPresentationTime(minimumUpcomingPresentationTime coremedia.CMTime)
 	ExpectMonotonicallyIncreasingUpcomingSampleBufferPresentationTimes()
 	// Discards all pending enqueued sample buffers.
 	Flush()
@@ -240,6 +241,11 @@ func (s AVSampleBufferVideoRenderer) LoadVideoPerformanceMetricsWithCompletionHa
 // [kCMSampleBufferAttachmentKey_EmptyMedia]: https://developer.apple.com/documentation/CoreMedia/kCMSampleBufferAttachmentKey_EmptyMedia
 func (s AVSampleBufferVideoRenderer) EnqueueSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) {
 	objc.Send[struct{}](s.ID, objc.Sel("enqueueSampleBuffer:"), sampleBuffer)
+}
+
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/expectMinimumUpcomingSampleBufferPresentationTime:
+func (s AVSampleBufferVideoRenderer) ExpectMinimumUpcomingSampleBufferPresentationTime(minimumUpcomingPresentationTime coremedia.CMTime) {
+	objc.Send[struct{}](s.ID, objc.Sel("expectMinimumUpcomingSampleBufferPresentationTime:"), minimumUpcomingPresentationTime)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/expectMonotonicallyIncreasingUpcomingSampleBufferPresentationTimes

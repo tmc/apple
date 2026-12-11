@@ -46,6 +46,15 @@ func (ac AVMutableDateRangeMetadataGroupClass) Alloc() AVMutableDateRangeMetadat
 // A mutable collection of metadata items that are valid for use within a
 // specific range of dates.
 //
+// # Configuring the metadata
+//
+//   - [AVMutableDateRangeMetadataGroup.SetItems]: An array of associated metadata items.
+//
+// # Configuring the date range
+//
+//   - [AVMutableDateRangeMetadataGroup.SetStartDate]: The start date for the metadata date range group.
+//   - [AVMutableDateRangeMetadataGroup.SetEndDate]: The end date for the metadata date range group.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableDateRangeMetadataGroup
 type AVMutableDateRangeMetadataGroup struct {
 	AVDateRangeMetadataGroup
@@ -64,9 +73,30 @@ func AVMutableDateRangeMetadataGroupFromID(id objc.ID) AVMutableDateRangeMetadat
 
 // An interface definition for the [AVMutableDateRangeMetadataGroup] class.
 //
+// # Configuring the metadata
+//
+//   - [IAVMutableDateRangeMetadataGroup.SetItems]: An array of associated metadata items.
+//
+// # Configuring the date range
+//
+//   - [IAVMutableDateRangeMetadataGroup.SetStartDate]: The start date for the metadata date range group.
+//   - [IAVMutableDateRangeMetadataGroup.SetEndDate]: The end date for the metadata date range group.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableDateRangeMetadataGroup
 type IAVMutableDateRangeMetadataGroup interface {
 	IAVDateRangeMetadataGroup
+
+	// Topic: Configuring the metadata
+
+	// An array of associated metadata items.
+	SetItems(value []AVMetadataItem)
+
+	// Topic: Configuring the date range
+
+	// The start date for the metadata date range group.
+	SetStartDate(value foundation.NSDate)
+	// The end date for the metadata date range group.
+	SetEndDate(value foundation.NSDate)
 }
 
 // Init initializes the instance.
@@ -120,3 +150,24 @@ func NewAVMutableDateRangeMetadataGroupWithItemsStartDateEndDate(items []AVMetad
 
 // Deprecated: use NewAVMutableDateRangeMetadataGroupWithItemsStartDateEndDate instead.
 var NewMutableDateRangeMetadataGroupWithItemsStartDateEndDate = NewAVMutableDateRangeMetadataGroupWithItemsStartDateEndDate
+
+// SetItems sets the items property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableDateRangeMetadataGroup/items
+func (m AVMutableDateRangeMetadataGroup) SetItems(value []AVMetadataItem) {
+	objc.Send[struct{}](m.ID, objc.Sel("setItems:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// SetStartDate sets the startDate property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableDateRangeMetadataGroup/startDate
+func (m AVMutableDateRangeMetadataGroup) SetStartDate(value foundation.NSDate) {
+	objc.Send[struct{}](m.ID, objc.Sel("setStartDate:"), value)
+}
+
+// SetEndDate sets the endDate property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableDateRangeMetadataGroup/endDate
+func (m AVMutableDateRangeMetadataGroup) SetEndDate(value foundation.NSDate) {
+	objc.Send[struct{}](m.ID, objc.Sel("setEndDate:"), value)
+}

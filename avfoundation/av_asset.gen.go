@@ -199,6 +199,8 @@ type IAVAsset interface {
 	ContainsFragments() bool
 	// A metadata item that indicates the asset’s creation date.
 	CreationDate() IAVMetadataItem
+	// A time value that indicates the asset’s duration.
+	Duration() coremedia.CMTime
 	// A Boolean value that indicates whether you can export this asset using an export session.
 	IsExportable() bool
 	// A Boolean value that indicates whether the asset contains protected content.
@@ -207,6 +209,10 @@ type IAVAsset interface {
 	Lyrics() string
 	// An array of metadata items for all metadata identifiers for which a value is available.
 	Metadata() []AVMetadataItem
+	// A time value that indicates how closely playback follows the latest live stream content.
+	MinimumTimeOffsetFromLive() coremedia.CMTime
+	// The total duration of fragments that currently exist, or may exist in the future.
+	OverallDurationHint() coremedia.CMTime
 	// A Boolean value that indicates whether the asset has playable content.
 	IsPlayable() bool
 	// The default media selections for this asset’s media selection groups.
@@ -620,6 +626,25 @@ func (a AVAsset) CreationDate() IAVMetadataItem {
 	return AVMetadataItemFromID(objc.ID(rv))
 }
 
+// A time value that indicates the asset’s duration.
+//
+// # Discussion
+//
+// If you initialized the asset by passing the
+// [AVURLAssetPreferPreciseDurationAndTimingKey] initialization option, this
+// property value provides the asset’s precise duration; otherwise, it
+// provides a best-available estimate. You can determine the value’s
+// accuracy by querying the asset’s
+// [AVAsset.ProvidesPreciseDurationAndTiming] property.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/duration
+//
+// [AVURLAssetPreferPreciseDurationAndTimingKey]: https://developer.apple.com/documentation/AVFoundation/AVURLAssetPreferPreciseDurationAndTimingKey
+func (a AVAsset) Duration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("duration"))
+	return coremedia.CMTime(rv)
+}
+
 // A Boolean value that indicates whether you can export this asset using an
 // export session.
 //
@@ -673,6 +698,39 @@ func (a AVAsset) Metadata() []AVMetadataItem {
 	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
 		return AVMetadataItemFromID(id)
 	})
+}
+
+// A time value that indicates how closely playback follows the latest live
+// stream content.
+//
+// # Discussion
+//
+// This property value is only valid when working with live streaming content.
+// For non-live assets, this property value is [invalid].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/minimumTimeOffsetFromLive
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (a AVAsset) MinimumTimeOffsetFromLive() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("minimumTimeOffsetFromLive"))
+	return coremedia.CMTime(rv)
+}
+
+// The total duration of fragments that currently exist, or may exist in the
+// future.
+//
+// # Discussion
+//
+// For QuickTime movie files and MPEG-4 files, the asset retrieves this value
+// from the `mehd` box of the `mvex` box, if present. If no total fragment
+// duration hint is available, the value of this property is [invalid].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/overallDurationHint
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (a AVAsset) OverallDurationHint() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("overallDurationHint"))
+	return coremedia.CMTime(rv)
 }
 
 // A Boolean value that indicates whether the asset has playable content.

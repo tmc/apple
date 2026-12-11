@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -64,6 +65,8 @@ func (ac AVAssetReaderClass) Alloc() AVAssetReader {
 //
 // # Configuring reading
 //
+//   - [AVAssetReader.TimeRange]: The time range within the asset to read.
+//   - [AVAssetReader.SetTimeRange]
 //   - [AVAssetReader.Status]: The status of reading sample buffers from the asset.
 //   - [AVAssetReader.Error]: An error that describes the reason for a failure.
 //
@@ -103,6 +106,8 @@ func AVAssetReaderFromID(id objc.ID) AVAssetReader {
 //
 // # Configuring reading
 //
+//   - [IAVAssetReader.TimeRange]: The time range within the asset to read.
+//   - [IAVAssetReader.SetTimeRange]
 //   - [IAVAssetReader.Status]: The status of reading sample buffers from the asset.
 //   - [IAVAssetReader.Error]: An error that describes the reason for a failure.
 //
@@ -132,6 +137,9 @@ type IAVAssetReader interface {
 
 	// Topic: Configuring reading
 
+	// The time range within the asset to read.
+	TimeRange() coremedia.CMTimeRange
+	SetTimeRange(value coremedia.CMTimeRange)
 	// The status of reading sample buffers from the asset.
 	Status() AVAssetReaderStatus
 	// An error that describes the reason for a failure.
@@ -276,6 +284,27 @@ func (a AVAssetReader) Outputs() []AVAssetReaderOutput {
 	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetReaderOutput {
 		return AVAssetReaderOutputFromID(id)
 	})
+}
+
+// The time range within the asset to read.
+//
+// # Discussion
+//
+// The default value is a time range with a start time of [zero] and a
+// duration of [positiveInfinity].
+//
+// You can’t modify this value after reading starts.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetReader/timeRange
+//
+// [positiveInfinity]: https://developer.apple.com/documentation/CoreMedia/CMTime/positiveInfinity
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func (a AVAssetReader) TimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](a.ID, objc.Sel("timeRange"))
+	return coremedia.CMTimeRange(rv)
+}
+func (a AVAssetReader) SetTimeRange(value coremedia.CMTimeRange) {
+	objc.Send[struct{}](a.ID, objc.Sel("setTimeRange:"), value)
 }
 
 // The status of reading sample buffers from the asset.

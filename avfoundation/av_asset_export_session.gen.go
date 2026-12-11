@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -74,6 +75,8 @@ func (ac AVAssetExportSessionClass) Alloc() AVAssetExportSession {
 //   - [AVAssetExportSession.SetShouldOptimizeForNetworkUse]
 //   - [AVAssetExportSession.CanPerformMultiplePassesOverSourceMediaData]: A Boolean value that indicates whether the export session can perform multiple passes over the source media to achieve better results.
 //   - [AVAssetExportSession.SetCanPerformMultiplePassesOverSourceMediaData]
+//   - [AVAssetExportSession.TimeRange]: The time range of the source asset to export.
+//   - [AVAssetExportSession.SetTimeRange]
 //   - [AVAssetExportSession.FileLengthLimit]: The file length that the output of the session must not exceed.
 //   - [AVAssetExportSession.SetFileLengthLimit]
 //   - [AVAssetExportSession.DirectoryForTemporaryFiles]: A directory suitable to store temporary files that the export process generates.
@@ -114,6 +117,10 @@ func (ac AVAssetExportSessionClass) Alloc() AVAssetExportSession {
 //
 //   - [AVAssetExportSession.EstimateOutputFileLengthWithCompletionHandler]: Starts estimating the output file length of the export while considering the asset, preset, and time range configuration of the export session.
 //   - [AVAssetExportSession.EstimatedOutputFileLength]: The estimated length of the exported file, in bytes.
+//
+// # Estimating duration
+//
+//   - [AVAssetExportSession.MaxDuration]: Provides an estimate of the maximum duration of the exported media.
 //
 // # Accessing the asset
 //
@@ -159,6 +166,8 @@ func AVAssetExportSessionFromID(id objc.ID) AVAssetExportSession {
 //   - [IAVAssetExportSession.SetShouldOptimizeForNetworkUse]
 //   - [IAVAssetExportSession.CanPerformMultiplePassesOverSourceMediaData]: A Boolean value that indicates whether the export session can perform multiple passes over the source media to achieve better results.
 //   - [IAVAssetExportSession.SetCanPerformMultiplePassesOverSourceMediaData]
+//   - [IAVAssetExportSession.TimeRange]: The time range of the source asset to export.
+//   - [IAVAssetExportSession.SetTimeRange]
 //   - [IAVAssetExportSession.FileLengthLimit]: The file length that the output of the session must not exceed.
 //   - [IAVAssetExportSession.SetFileLengthLimit]
 //   - [IAVAssetExportSession.DirectoryForTemporaryFiles]: A directory suitable to store temporary files that the export process generates.
@@ -200,6 +209,10 @@ func AVAssetExportSessionFromID(id objc.ID) AVAssetExportSession {
 //   - [IAVAssetExportSession.EstimateOutputFileLengthWithCompletionHandler]: Starts estimating the output file length of the export while considering the asset, preset, and time range configuration of the export session.
 //   - [IAVAssetExportSession.EstimatedOutputFileLength]: The estimated length of the exported file, in bytes.
 //
+// # Estimating duration
+//
+//   - [IAVAssetExportSession.MaxDuration]: Provides an estimate of the maximum duration of the exported media.
+//
 // # Accessing the asset
 //
 //   - [IAVAssetExportSession.Asset]: An asset that a session exports.
@@ -239,6 +252,9 @@ type IAVAssetExportSession interface {
 	// A Boolean value that indicates whether the export session can perform multiple passes over the source media to achieve better results.
 	CanPerformMultiplePassesOverSourceMediaData() bool
 	SetCanPerformMultiplePassesOverSourceMediaData(value bool)
+	// The time range of the source asset to export.
+	TimeRange() coremedia.CMTimeRange
+	SetTimeRange(value coremedia.CMTimeRange)
 	// The file length that the output of the session must not exceed.
 	FileLengthLimit() int64
 	SetFileLengthLimit(value int64)
@@ -293,6 +309,11 @@ type IAVAssetExportSession interface {
 	EstimateOutputFileLengthWithCompletionHandler(handler int64_tErrorHandler)
 	// The estimated length of the exported file, in bytes.
 	EstimatedOutputFileLength() int64
+
+	// Topic: Estimating duration
+
+	// Provides an estimate of the maximum duration of the exported media.
+	MaxDuration() coremedia.CMTime
 
 	// Topic: Accessing the asset
 
@@ -551,6 +572,17 @@ func (a AVAssetExportSession) SetCanPerformMultiplePassesOverSourceMediaData(val
 	objc.Send[struct{}](a.ID, objc.Sel("setCanPerformMultiplePassesOverSourceMediaData:"), value)
 }
 
+// The time range of the source asset to export.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/timeRange
+func (a AVAssetExportSession) TimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](a.ID, objc.Sel("timeRange"))
+	return coremedia.CMTimeRange(rv)
+}
+func (a AVAssetExportSession) SetTimeRange(value coremedia.CMTimeRange) {
+	objc.Send[struct{}](a.ID, objc.Sel("setTimeRange:"), value)
+}
+
 // The file length that the output of the session must not exceed.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/fileLengthLimit
@@ -735,6 +767,14 @@ func (a AVAssetExportSession) Error() foundation.NSError {
 func (a AVAssetExportSession) EstimatedOutputFileLength() int64 {
 	rv := objc.Send[int64](a.ID, objc.Sel("estimatedOutputFileLength"))
 	return rv
+}
+
+// Provides an estimate of the maximum duration of the exported media.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/maxDuration
+func (a AVAssetExportSession) MaxDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("maxDuration"))
+	return coremedia.CMTime(rv)
 }
 
 // An asset that a session exports.

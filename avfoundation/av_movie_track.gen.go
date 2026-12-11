@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -48,6 +49,8 @@ func (ac AVMovieTrackClass) Alloc() AVMovieTrack {
 //
 //   - [AVMovieTrack.AlternateGroupID]: A value that identifies the track as a member of a particular alternate group.
 //   - [AVMovieTrack.MediaDataStorage]: The storage container for media data added to a track.
+//   - [AVMovieTrack.MediaDecodeTimeRange]: A range of decode times for the track’s media.
+//   - [AVMovieTrack.MediaPresentationTimeRange]: A range of presentation times for the track’s media.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovieTrack
 type AVMovieTrack struct {
@@ -71,6 +74,8 @@ func AVMovieTrackFromID(id objc.ID) AVMovieTrack {
 //
 //   - [IAVMovieTrack.AlternateGroupID]: A value that identifies the track as a member of a particular alternate group.
 //   - [IAVMovieTrack.MediaDataStorage]: The storage container for media data added to a track.
+//   - [IAVMovieTrack.MediaDecodeTimeRange]: A range of decode times for the track’s media.
+//   - [IAVMovieTrack.MediaPresentationTimeRange]: A range of presentation times for the track’s media.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovieTrack
 type IAVMovieTrack interface {
@@ -82,6 +87,10 @@ type IAVMovieTrack interface {
 	AlternateGroupID() int
 	// The storage container for media data added to a track.
 	MediaDataStorage() IAVMediaDataStorage
+	// A range of decode times for the track’s media.
+	MediaDecodeTimeRange() coremedia.CMTimeRange
+	// A range of presentation times for the track’s media.
+	MediaPresentationTimeRange() coremedia.CMTimeRange
 }
 
 // Init initializes the instance.
@@ -127,4 +136,20 @@ func (m AVMovieTrack) AlternateGroupID() int {
 func (m AVMovieTrack) MediaDataStorage() IAVMediaDataStorage {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("mediaDataStorage"))
 	return AVMediaDataStorageFromID(objc.ID(rv))
+}
+
+// A range of decode times for the track’s media.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMovieTrack/mediaDecodeTimeRange
+func (m AVMovieTrack) MediaDecodeTimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](m.ID, objc.Sel("mediaDecodeTimeRange"))
+	return coremedia.CMTimeRange(rv)
+}
+
+// A range of presentation times for the track’s media.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMovieTrack/mediaPresentationTimeRange
+func (m AVMovieTrack) MediaPresentationTimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](m.ID, objc.Sel("mediaPresentationTimeRange"))
+	return coremedia.CMTimeRange(rv)
 }

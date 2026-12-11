@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -49,6 +50,10 @@ func (ac AVCaptionGrouperClass) Alloc() AVCaptionGrouper {
 //
 //   - [AVCaptionGrouper.AddCaption]: Adds a caption to the pending group.
 //
+// # Generating captions groups
+//
+//   - [AVCaptionGrouper.FlushAddedCaptionsIntoGroupsUpToTime]: Creates caption groups for the captions you enqueue up to the time.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGrouper
 type AVCaptionGrouper struct {
 	objectivec.Object
@@ -71,6 +76,10 @@ func AVCaptionGrouperFromID(id objc.ID) AVCaptionGrouper {
 //
 //   - [IAVCaptionGrouper.AddCaption]: Adds a caption to the pending group.
 //
+// # Generating captions groups
+//
+//   - [IAVCaptionGrouper.FlushAddedCaptionsIntoGroupsUpToTime]: Creates caption groups for the captions you enqueue up to the time.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGrouper
 type IAVCaptionGrouper interface {
 	objectivec.IObject
@@ -79,6 +88,11 @@ type IAVCaptionGrouper interface {
 
 	// Adds a caption to the pending group.
 	AddCaption(input IAVCaption)
+
+	// Topic: Generating captions groups
+
+	// Creates caption groups for the captions you enqueue up to the time.
+	FlushAddedCaptionsIntoGroupsUpToTime(upToTime coremedia.CMTime) []AVCaptionGroup
 }
 
 // Init initializes the instance.
@@ -110,4 +124,20 @@ var NewCaptionGrouper = NewAVCaptionGrouper
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGrouper/add(_:)
 func (c AVCaptionGrouper) AddCaption(input IAVCaption) {
 	objc.Send[struct{}](c.ID, objc.Sel("addCaption:"), input)
+}
+
+// Creates caption groups for the captions you enqueue up to the time.
+//
+// upToTime: The time up to which the system flushes the queue.
+//
+// # Return Value
+//
+// An array of zero or more caption groups.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGrouper/flushAddedCaptions(upTo:)
+func (c AVCaptionGrouper) FlushAddedCaptionsIntoGroupsUpToTime(upToTime coremedia.CMTime) []AVCaptionGroup {
+	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("flushAddedCaptionsIntoGroupsUpToTime:"), upToTime)
+	return objc.ConvertSlice(rv, func(id objc.ID) AVCaptionGroup {
+		return AVCaptionGroupFromID(id)
+	})
 }

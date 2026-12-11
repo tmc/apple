@@ -61,6 +61,7 @@ func (ac AVPlannedSegmentWritingRequestClass) Alloc() AVPlannedSegmentWritingReq
 //
 // # Inspecting the request
 //
+//   - [AVPlannedSegmentWritingRequest.TimeRange]: The PTS range for this segment.
 //   - [AVPlannedSegmentWritingRequest.SegmentFileOutputURL]: The URL of the file where this incremental segment should be written to.
 //   - [AVPlannedSegmentWritingRequest.Progress]: The current progress for the track identified by assemblyTrackID.
 //   - [AVPlannedSegmentWritingRequest.AssemblyTrackID]: The trackID identifies which track should be written to this segment file. This is the same track ID in the AVAssetTrackPlan object. This is also the trackID the AVAssetWritingPlanner uses to build the assembled AVComposition before it calls the completion handler.
@@ -90,6 +91,7 @@ func AVPlannedSegmentWritingRequestFromID(id objc.ID) AVPlannedSegmentWritingReq
 //
 // # Inspecting the request
 //
+//   - [IAVPlannedSegmentWritingRequest.TimeRange]: The PTS range for this segment.
 //   - [IAVPlannedSegmentWritingRequest.SegmentFileOutputURL]: The URL of the file where this incremental segment should be written to.
 //   - [IAVPlannedSegmentWritingRequest.Progress]: The current progress for the track identified by assemblyTrackID.
 //   - [IAVPlannedSegmentWritingRequest.AssemblyTrackID]: The trackID identifies which track should be written to this segment file. This is the same track ID in the AVAssetTrackPlan object. This is also the trackID the AVAssetWritingPlanner uses to build the assembled AVComposition before it calls the completion handler.
@@ -104,6 +106,8 @@ type IAVPlannedSegmentWritingRequest interface {
 
 	// Topic: Inspecting the request
 
+	// The PTS range for this segment.
+	TimeRange() coremedia.CMTimeRange
 	// The URL of the file where this incremental segment should be written to.
 	SegmentFileOutputURL() foundation.NSURL
 	// The current progress for the track identified by assemblyTrackID.
@@ -138,6 +142,20 @@ func NewAVPlannedSegmentWritingRequest() AVPlannedSegmentWritingRequest {
 
 // Deprecated: use NewAVPlannedSegmentWritingRequest instead.
 var NewPlannedSegmentWritingRequest = NewAVPlannedSegmentWritingRequest
+
+// The PTS range for this segment.
+//
+// # Discussion
+//
+// The client is responsible for delivering the appropriate sample
+// corresponding to timeRange.start if we are resuming a previous session that
+// has already made incremental progress for this track.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentWritingRequest/timeRange
+func (p AVPlannedSegmentWritingRequest) TimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](p.ID, objc.Sel("timeRange"))
+	return coremedia.CMTimeRange(rv)
+}
 
 // The URL of the file where this incremental segment should be written to.
 //

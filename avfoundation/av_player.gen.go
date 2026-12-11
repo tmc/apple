@@ -138,11 +138,16 @@ func (ac AVPlayerClass) Alloc() AVPlayer {
 //
 // # Observing playback time
 //
+//   - [AVPlayer.CurrentTime]: Returns the current time of the current player item.
 //   - [AVPlayer.AddBoundaryTimeObserverForTimesQueueUsingBlock]: Requests the invocation of a block when specified times are traversed during normal playback.
 //   - [AVPlayer.RemoveTimeObserver]: Cancels a previously registered periodic or boundary time observer.
 //
 // # Seeking through media
 //
+//   - [AVPlayer.SeekToTime]: Requests that the player seek to a specified time.
+//   - [AVPlayer.SeekToTimeCompletionHandler]: Requests that the player seek to a specified time, and to notify you when the seek is complete.
+//   - [AVPlayer.SeekToTimeToleranceBeforeToleranceAfter]: Requests that the player seek to a specified time with the amount of accuracy specified by the time tolerance values.
+//   - [AVPlayer.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler]: Requests that the player seek to a specified time with the amount of accuracy specified by the time tolerance values, and to notify you when the seek is complete.
 //   - [AVPlayer.SeekToDate]: Requests that the player seek to a specified date.
 //   - [AVPlayer.SeekToDateCompletionHandler]: Requests that the player seek to a specified date, and to notify you when the seek is complete.
 //
@@ -195,6 +200,7 @@ func (ac AVPlayerClass) Alloc() AVPlayer {
 //
 // # Synchronizing multiple players
 //
+//   - [AVPlayer.SetRateTimeAtHostTime]: Synchronizes the playback rate and time of the current item with an external source.
 //   - [AVPlayer.PrerollAtRateCompletionHandler]: Begins loading media data to prime the media pipelines for playback.
 //   - [AVPlayer.CancelPendingPrerolls]: Cancels any pending preroll requests and invokes the corresponding completion handlers, if present.
 //   - [AVPlayer.SourceClock]: A clock the player uses for item time bases.
@@ -280,11 +286,16 @@ func AVPlayerFromID(id objc.ID) AVPlayer {
 //
 // # Observing playback time
 //
+//   - [IAVPlayer.CurrentTime]: Returns the current time of the current player item.
 //   - [IAVPlayer.AddBoundaryTimeObserverForTimesQueueUsingBlock]: Requests the invocation of a block when specified times are traversed during normal playback.
 //   - [IAVPlayer.RemoveTimeObserver]: Cancels a previously registered periodic or boundary time observer.
 //
 // # Seeking through media
 //
+//   - [IAVPlayer.SeekToTime]: Requests that the player seek to a specified time.
+//   - [IAVPlayer.SeekToTimeCompletionHandler]: Requests that the player seek to a specified time, and to notify you when the seek is complete.
+//   - [IAVPlayer.SeekToTimeToleranceBeforeToleranceAfter]: Requests that the player seek to a specified time with the amount of accuracy specified by the time tolerance values.
+//   - [IAVPlayer.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler]: Requests that the player seek to a specified time with the amount of accuracy specified by the time tolerance values, and to notify you when the seek is complete.
 //   - [IAVPlayer.SeekToDate]: Requests that the player seek to a specified date.
 //   - [IAVPlayer.SeekToDateCompletionHandler]: Requests that the player seek to a specified date, and to notify you when the seek is complete.
 //
@@ -337,6 +348,7 @@ func AVPlayerFromID(id objc.ID) AVPlayer {
 //
 // # Synchronizing multiple players
 //
+//   - [IAVPlayer.SetRateTimeAtHostTime]: Synchronizes the playback rate and time of the current item with an external source.
 //   - [IAVPlayer.PrerollAtRateCompletionHandler]: Begins loading media data to prime the media pipelines for playback.
 //   - [IAVPlayer.CancelPendingPrerolls]: Cancels any pending preroll requests and invokes the corresponding completion handlers, if present.
 //   - [IAVPlayer.SourceClock]: A clock the player uses for item time bases.
@@ -415,6 +427,8 @@ type IAVPlayer interface {
 
 	// Topic: Observing playback time
 
+	// Returns the current time of the current player item.
+	CurrentTime() coremedia.CMTime
 	// Requests the invocation of a block when specified times are traversed during normal playback.
 	AddBoundaryTimeObserverForTimesQueueUsingBlock(times []foundation.NSValue, queue dispatch.Queue, block VoidHandler) objectivec.IObject
 	// Cancels a previously registered periodic or boundary time observer.
@@ -422,6 +436,14 @@ type IAVPlayer interface {
 
 	// Topic: Seeking through media
 
+	// Requests that the player seek to a specified time.
+	SeekToTime(time coremedia.CMTime)
+	// Requests that the player seek to a specified time, and to notify you when the seek is complete.
+	SeekToTimeCompletionHandler(time coremedia.CMTime, completionHandler BoolHandler)
+	// Requests that the player seek to a specified time with the amount of accuracy specified by the time tolerance values.
+	SeekToTimeToleranceBeforeToleranceAfter(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime)
+	// Requests that the player seek to a specified time with the amount of accuracy specified by the time tolerance values, and to notify you when the seek is complete.
+	SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime, completionHandler BoolHandler)
 	// Requests that the player seek to a specified date.
 	SeekToDate(date foundation.NSDate)
 	// Requests that the player seek to a specified date, and to notify you when the seek is complete.
@@ -491,6 +513,8 @@ type IAVPlayer interface {
 
 	// Topic: Synchronizing multiple players
 
+	// Synchronizes the playback rate and time of the current item with an external source.
+	SetRateTimeAtHostTime(rate float32, itemTime coremedia.CMTime, hostClockTime coremedia.CMTime)
 	// Begins loading media data to prime the media pipelines for playback.
 	PrerollAtRateCompletionHandler(rate float32, completionHandler BoolHandler)
 	// Cancels any pending preroll requests and invokes the corresponding completion handlers, if present.
@@ -678,6 +702,24 @@ func (p AVPlayer) Pause() {
 	objc.Send[struct{}](p.ID, objc.Sel("pause"))
 }
 
+// Returns the current time of the current player item.
+//
+// # Return Value
+//
+// The current time of the current player item.
+//
+// # Discussion
+//
+// This property isn’t key-value observable. To observe the player’s time,
+// use [AVPlayer.AddPeriodicTimeObserverForIntervalQueueUsingBlock] or
+// [AVPlayer.AddBoundaryTimeObserverForTimesQueueUsingBlock].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/currentTime()
+func (p AVPlayer) CurrentTime() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("currentTime"))
+	return coremedia.CMTime(rv)
+}
+
 // Requests the invocation of a block when specified times are traversed
 // during normal playback.
 //
@@ -755,6 +797,124 @@ func (p AVPlayer) AddBoundaryTimeObserverForTimesQueueUsingBlock(times []foundat
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/removeTimeObserver(_:)
 func (p AVPlayer) RemoveTimeObserver(observer objectivec.IObject) {
 	objc.Send[struct{}](p.ID, objc.Sel("removeTimeObserver:"), observer)
+}
+
+// Requests that the player seek to a specified time.
+//
+// time: The time to which to seek.
+//
+// # Discussion
+//
+// The time to which the player seeks may differ from the specified requested
+// time for efficiency. For sample accurate seeking see
+// [AVPlayer.SeekToTimeToleranceBeforeToleranceAfter].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/seek(to:)-87h2r
+func (p AVPlayer) SeekToTime(time coremedia.CMTime) {
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:"), time)
+}
+
+// Requests that the player seek to a specified time, and to notify you when
+// the seek is complete.
+//
+// time: The time to which to seek.
+//
+// completionHandler: The block to invoke when the seek operation has either been completed or
+// been interrupted. The block takes one argument:
+//
+// finished: Indicates whether the seek operation completed.
+//
+// # Discussion
+//
+// Use this method to seek the current player item to the specified time and
+// be notified when the operation completes. If the seek request completes
+// without being interrupted (either by another seek request or by any other
+// operation), the completion handler you provide is executed with the
+// `finished` parameter set to true.
+//
+// If another seek request is already in progress when you call this method,
+// the completion handler for the in-progress seek request is executed
+// immediately with the `finished` parameter set to false.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/seek(to:completionHandler:)-75bls
+func (p AVPlayer) SeekToTimeCompletionHandler(time coremedia.CMTime, completionHandler BoolHandler) {
+	_block1, _cleanup1 := NewBoolBlock(completionHandler)
+	defer _cleanup1()
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:completionHandler:"), time, _block1)
+}
+
+// Requests that the player seek to a specified time with the amount of
+// accuracy specified by the time tolerance values.
+//
+// time: A time to seek to.
+//
+// toleranceBefore: A tolerance before the target time to allow.
+//
+// toleranceAfter: A tolerance after the target time to allow.
+//
+// # Discussion
+//
+// The player seeks within the range `[time-beforeTolerance,
+// time+afterTolerance]`, and may differ from the specified time for
+// efficiency. You can request sample accurate seeking by passing a time value
+// of`kCMTimeZero` for both `toleranceBefore` and `toleranceAfter`. Sample
+// accurate seeking may incur additional decoding delay which can impact
+// seeking performance.
+//
+// Passing `kCMTimePositiveInfinity` for both `toleranceBefore` and
+// `toleranceAfter` is the same as messaging [AVPlayer.SeekToDate] directly.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/seek(to:toleranceBefore:toleranceAfter:)
+func (p AVPlayer) SeekToTimeToleranceBeforeToleranceAfter(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime) {
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:"), time, toleranceBefore, toleranceAfter)
+}
+
+// Requests that the player seek to a specified time with the amount of
+// accuracy specified by the time tolerance values, and to notify you when the
+// seek is complete.
+//
+// time: The time to which to seek.
+//
+// toleranceBefore: The tolerance allowed before `time`.
+//
+// toleranceAfter: The tolerance allowed after `time`.
+//
+// completionHandler: The block to invoke when the seek operation has either been completed or
+// been interrupted.
+//
+// The block takes one argument:
+//
+// finished: Indicated whether the seek operation completed.
+//
+// # Discussion
+//
+// Use this method to seek to a specified time for the current player item and
+// to be notified when the seek operation is complete.
+//
+// The time seeked to will be within the range `[time-beforeTolerance,
+// time+afterTolerance]`, and may differ from the specified time for
+// efficiency. You can request sample accurate seeking by passing a time value
+// of`kCMTimeZero` for both `toleranceBefore` and `toleranceAfter`. Sample
+// accurate seeking may incur additional decoding delay which can impact
+// seeking performance.
+//
+// Invoking this method with `toleranceBefore` set to [positiveInfinity] and
+// `toleranceAfter` set to [positiveInfinity] is the same as invoking
+// [AVPlayer.SeekToDate].
+//
+// The completion handler for any prior seek request that is still in process
+// will be invoked immediately with the `finished` parameter set to false. If
+// the new request completes without being interrupted by another seek request
+// or by any other operation the specified completion handler will be invoked
+// with the `finished` parameter set to true.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/seek(to:toleranceBefore:toleranceAfter:completionHandler:)
+//
+// [positiveInfinity]: https://developer.apple.com/documentation/CoreMedia/CMTime/positiveInfinity
+func (p AVPlayer) SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime, completionHandler BoolHandler) {
+	_block3, _cleanup3 := NewBoolBlock(completionHandler)
+	defer _cleanup3()
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:completionHandler:"), time, toleranceBefore, toleranceAfter, _block3)
 }
 
 // Requests that the player seek to a specified date.
@@ -878,6 +1038,42 @@ func (p AVPlayer) MediaSelectionCriteriaForMediaCharacteristic(mediaCharacterist
 // [visual]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/visual
 func (p AVPlayer) SetMediaSelectionCriteriaForMediaCharacteristic(criteria IAVPlayerMediaSelectionCriteria, mediaCharacteristic AVMediaCharacteristic) {
 	objc.Send[struct{}](p.ID, objc.Sel("setMediaSelectionCriteria:forMediaCharacteristic:"), criteria, objc.String(string(mediaCharacteristic)))
+}
+
+// Synchronizes the playback rate and time of the current item with an
+// external source.
+//
+// rate: The playback rate for the item.
+//
+// itemTime: The precise time at which to match playback of the item. To use the current
+// item’s current time, specify [invalid].
+//
+// hostClockTime: The host time at which to synchronize playback. If you specify [invalid],
+// the rate and time are set together without any external synchronization.
+//
+// # Discussion
+//
+// This method adjusts the current item’s timebase so that the time in
+// `itemTime` is in sync with the time in `hostClockTime`. Thus, if
+// `hostClockTime` specifies a time in the past, the item’s timebase is
+// adjusted to make it appear as if the item has been running at the specified
+// rate since `itemTime`. And if `hostClockTime` specifies a time in the
+// future, playback is adjusted backward (if possible) so that the value in
+// `itemTime` occurs at the precise moment the host’s clock reaches the
+// value in `hostClockTime`. If there is no content to play before the time
+// specified by `itemTime`, playback holds until the two times come into sync.
+//
+// This method does not ensure that media data is loaded before the timebase
+// starts moving. However, if you specify a host time in the near future, that
+// would give you some time to load the media data and prepare for playback.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/setRate(_:time:atHostTime:)
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (p AVPlayer) SetRateTimeAtHostTime(rate float32, itemTime coremedia.CMTime, hostClockTime coremedia.CMTime) {
+	objc.Send[struct{}](p.ID, objc.Sel("setRate:time:atHostTime:"), rate, itemTime, hostClockTime)
 }
 
 // Begins loading media data to prime the media pipelines for playback.
@@ -1475,6 +1671,36 @@ func (_AVPlayerClass AVPlayerClass) IsObservationEnabled() bool {
 }
 func (_AVPlayerClass AVPlayerClass) SetObservationEnabled(value bool) {
 	objc.Send[struct{}](objc.ID(_AVPlayerClass.class), objc.Sel("setObservationEnabled:"), value)
+}
+
+// SeekToTimeSync is a synchronous wrapper around [AVPlayer.SeekToTimeCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p AVPlayer) SeekToTimeSync(ctx context.Context, time coremedia.CMTime) (bool, error) {
+	done := make(chan bool, 1)
+	p.SeekToTimeCompletionHandler(time, func(val bool) {
+		done <- val
+	})
+	select {
+	case r := <-done:
+		return r, nil
+	case <-ctx.Done():
+		return false, ctx.Err()
+	}
+}
+
+// SeekToTimeToleranceBeforeToleranceAfterSync is a synchronous wrapper around [AVPlayer.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p AVPlayer) SeekToTimeToleranceBeforeToleranceAfterSync(ctx context.Context, time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime) (bool, error) {
+	done := make(chan bool, 1)
+	p.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time, toleranceBefore, toleranceAfter, func(val bool) {
+		done <- val
+	})
+	select {
+	case r := <-done:
+		return r, nil
+	case <-ctx.Done():
+		return false, ctx.Err()
+	}
 }
 
 // SeekToDateSync is a synchronous wrapper around [AVPlayer.SeekToDateCompletionHandler].

@@ -6,6 +6,8 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -45,9 +47,14 @@ func (ac AVCaptionConversionValidatorClass) Alloc() AVCaptionConversionValidator
 
 // An object that validates captions for a conversion operation.
 //
+// # Creating a validator
+//
+//   - [AVCaptionConversionValidator.InitWithCaptionsTimeRangeConversionSettings]: Creates an object that validates captions for a conversion operation.
+//
 // # Inspecting the validator
 //
 //   - [AVCaptionConversionValidator.Captions]: The array of captions that the system validates.
+//   - [AVCaptionConversionValidator.TimeRange]: The time range of the media timeline in which the captions must exist.
 //
 // # Validating captions
 //
@@ -76,9 +83,14 @@ func AVCaptionConversionValidatorFromID(id objc.ID) AVCaptionConversionValidator
 
 // An interface definition for the [AVCaptionConversionValidator] class.
 //
+// # Creating a validator
+//
+//   - [IAVCaptionConversionValidator.InitWithCaptionsTimeRangeConversionSettings]: Creates an object that validates captions for a conversion operation.
+//
 // # Inspecting the validator
 //
 //   - [IAVCaptionConversionValidator.Captions]: The array of captions that the system validates.
+//   - [IAVCaptionConversionValidator.TimeRange]: The time range of the media timeline in which the captions must exist.
 //
 // # Validating captions
 //
@@ -94,10 +106,17 @@ func AVCaptionConversionValidatorFromID(id objc.ID) AVCaptionConversionValidator
 type IAVCaptionConversionValidator interface {
 	objectivec.IObject
 
+	// Topic: Creating a validator
+
+	// Creates an object that validates captions for a conversion operation.
+	InitWithCaptionsTimeRangeConversionSettings(captions []AVCaption, timeRange coremedia.CMTimeRange, conversionSettings foundation.INSDictionary) AVCaptionConversionValidator
+
 	// Topic: Inspecting the validator
 
 	// The array of captions that the system validates.
 	Captions() []AVCaption
+	// The time range of the media timeline in which the captions must exist.
+	TimeRange() coremedia.CMTimeRange
 
 	// Topic: Validating captions
 
@@ -136,6 +155,38 @@ func NewAVCaptionConversionValidator() AVCaptionConversionValidator {
 // Deprecated: use NewAVCaptionConversionValidator instead.
 var NewCaptionConversionValidator = NewAVCaptionConversionValidator
 
+// Creates an object that validates captions for a conversion operation.
+//
+// captions: The array of captions that the system validates.
+//
+// timeRange: The time range of the media timeline where the captions exist.
+//
+// conversionSettings: A dictionary that describes the conversion operation.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionValidator/init(captions:timeRange:conversionSettings:)
+func NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(captions []AVCaption, timeRange coremedia.CMTimeRange, conversionSettings foundation.INSDictionary) AVCaptionConversionValidator {
+	instance := getAVCaptionConversionValidatorClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCaptions:timeRange:conversionSettings:"), objectivec.IObjectSliceToNSArray(captions), timeRange, conversionSettings)
+	return AVCaptionConversionValidatorFromID(rv)
+}
+
+// Deprecated: use NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings instead.
+var NewCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings = NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings
+
+// Creates an object that validates captions for a conversion operation.
+//
+// captions: The array of captions that the system validates.
+//
+// timeRange: The time range of the media timeline where the captions exist.
+//
+// conversionSettings: A dictionary that describes the conversion operation.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionValidator/init(captions:timeRange:conversionSettings:)
+func (c AVCaptionConversionValidator) InitWithCaptionsTimeRangeConversionSettings(captions []AVCaption, timeRange coremedia.CMTimeRange, conversionSettings foundation.INSDictionary) AVCaptionConversionValidator {
+	rv := objc.Send[AVCaptionConversionValidator](c.ID, objc.Sel("initWithCaptions:timeRange:conversionSettings:"), objectivec.IObjectSliceToNSArray(captions), timeRange, conversionSettings)
+	return rv
+}
+
 // Validates the object’s captions.
 //
 // handler: The callback the system invokes when it finishes validation.
@@ -173,6 +224,21 @@ func (c AVCaptionConversionValidator) StopValidating() {
 	objc.Send[struct{}](c.ID, objc.Sel("stopValidating"))
 }
 
+// A convenience initializer to create an object that validates captions for a
+// conversion operation.
+//
+// captions: The array of captions that the system validates.
+//
+// timeRange: The time range of the media timeline where the captions exist.
+//
+// conversionSettings: A dictionary that describes the conversion operation.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionValidator/captionConversionValidatorWithCaptions:timeRange:conversionSettings:
+func (_AVCaptionConversionValidatorClass AVCaptionConversionValidatorClass) CaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(captions []AVCaption, timeRange coremedia.CMTimeRange, conversionSettings foundation.INSDictionary) AVCaptionConversionValidator {
+	rv := objc.Send[objc.ID](objc.ID(_AVCaptionConversionValidatorClass.class), objc.Sel("captionConversionValidatorWithCaptions:timeRange:conversionSettings:"), objectivec.IObjectSliceToNSArray(captions), timeRange, conversionSettings)
+	return AVCaptionConversionValidatorFromID(rv)
+}
+
 // The array of captions that the system validates.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionValidator/captions
@@ -181,6 +247,27 @@ func (c AVCaptionConversionValidator) Captions() []AVCaption {
 	return objc.ConvertSlice(rv, func(id objc.ID) AVCaption {
 		return AVCaptionFromID(id)
 	})
+}
+
+// The time range of the media timeline in which the captions must exist.
+//
+// # Discussion
+//
+// If captions need to appear only after the start of the associated media,
+// the start time of this time range can be less than the start time of the
+// first caption’s time range.
+//
+// If the media duration is unknown, this time range can have a duration of
+// [positiveInfinity]. However, to comprehensively validate the conversion of
+// closed captions, set the duration of the time range to the duration of the
+// associated media.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionValidator/timeRange
+//
+// [positiveInfinity]: https://developer.apple.com/documentation/CoreMedia/CMTime/positiveInfinity
+func (c AVCaptionConversionValidator) TimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](c.ID, objc.Sel("timeRange"))
+	return coremedia.CMTimeRange(rv)
 }
 
 // The collection of warnings the validator encountered.

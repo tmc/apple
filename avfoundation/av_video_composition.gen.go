@@ -66,6 +66,7 @@ func (ac AVVideoCompositionClass) Alloc() AVVideoComposition {
 //
 //   - [AVVideoComposition.RenderSize]: The size at which the video composition should render.
 //   - [AVVideoComposition.RenderScale]: The scale at which the video composition should render.
+//   - [AVVideoComposition.FrameDuration]: A time interval for which the video composition should render composed video frames.
 //   - [AVVideoComposition.AnimationTool]: A video composition tool to use with Core Animation in offline rendering.
 //   - [AVVideoComposition.ColorPrimaries]: The color primaries used for video composition.
 //   - [AVVideoComposition.ColorTransferFunction]: The transfer function used for video composition.
@@ -73,6 +74,10 @@ func (ac AVVideoCompositionClass) Alloc() AVVideoComposition {
 //   - [AVVideoComposition.CustomVideoCompositorClass]: A custom compositor class to use.
 //   - [AVVideoComposition.OutputBufferDescription]: The output buffers of the video composition can be specified with the outputBufferDescription. The value is an array of CMTagCollectionRef objects that describes the output buffers.
 //   - [AVVideoComposition.SpatialVideoConfigurations]: Indicates the spatial configurations that are available to associate with the output of the video composition.
+//
+// # Validating the time range
+//
+//   - [AVVideoComposition.IsValidForTracksAssetDurationTimeRangeValidationDelegate]: Indicates whether the time ranges of the composition’s instructions conform to validation requirements.
 //
 // # Reading instructions
 //
@@ -109,6 +114,7 @@ func AVVideoCompositionFromID(id objc.ID) AVVideoComposition {
 //
 //   - [IAVVideoComposition.RenderSize]: The size at which the video composition should render.
 //   - [IAVVideoComposition.RenderScale]: The scale at which the video composition should render.
+//   - [IAVVideoComposition.FrameDuration]: A time interval for which the video composition should render composed video frames.
 //   - [IAVVideoComposition.AnimationTool]: A video composition tool to use with Core Animation in offline rendering.
 //   - [IAVVideoComposition.ColorPrimaries]: The color primaries used for video composition.
 //   - [IAVVideoComposition.ColorTransferFunction]: The transfer function used for video composition.
@@ -116,6 +122,10 @@ func AVVideoCompositionFromID(id objc.ID) AVVideoComposition {
 //   - [IAVVideoComposition.CustomVideoCompositorClass]: A custom compositor class to use.
 //   - [IAVVideoComposition.OutputBufferDescription]: The output buffers of the video composition can be specified with the outputBufferDescription. The value is an array of CMTagCollectionRef objects that describes the output buffers.
 //   - [IAVVideoComposition.SpatialVideoConfigurations]: Indicates the spatial configurations that are available to associate with the output of the video composition.
+//
+// # Validating the time range
+//
+//   - [IAVVideoComposition.IsValidForTracksAssetDurationTimeRangeValidationDelegate]: Indicates whether the time ranges of the composition’s instructions conform to validation requirements.
 //
 // # Reading instructions
 //
@@ -140,6 +150,8 @@ type IAVVideoComposition interface {
 	RenderSize() corefoundation.CGSize
 	// The scale at which the video composition should render.
 	RenderScale() float32
+	// A time interval for which the video composition should render composed video frames.
+	FrameDuration() coremedia.CMTime
 	// A video composition tool to use with Core Animation in offline rendering.
 	AnimationTool() IAVVideoCompositionCoreAnimationTool
 	// The color primaries used for video composition.
@@ -154,6 +166,11 @@ type IAVVideoComposition interface {
 	OutputBufferDescription() foundation.INSArray
 	// Indicates the spatial configurations that are available to associate with the output of the video composition.
 	SpatialVideoConfigurations() []AVSpatialVideoConfiguration
+
+	// Topic: Validating the time range
+
+	// Indicates whether the time ranges of the composition’s instructions conform to validation requirements.
+	IsValidForTracksAssetDurationTimeRangeValidationDelegate(tracks []AVAssetTrack, duration coremedia.CMTime, timeRange coremedia.CMTimeRange, validationDelegate AVVideoCompositionValidationHandling) bool
 
 	// Topic: Reading instructions
 
@@ -242,6 +259,37 @@ func NewAVVideoCompositionWithPropertiesOfAsset(asset IAVAsset) AVVideoCompositi
 // Deprecated: use NewAVVideoCompositionWithPropertiesOfAsset instead.
 var NewVideoCompositionWithPropertiesOfAsset = NewAVVideoCompositionWithPropertiesOfAsset
 
+// Indicates whether the time ranges of the composition’s instructions
+// conform to validation requirements.
+//
+// tracks: Pass a reference to an asset’s tracks if you wish to validate the track
+// IDs of the layer instructions against the asset’s tracks. Pass `nil` to
+// skip that validation. This method throws an exception if the tracks
+// aren’t all from the same asset.
+//
+// duration: Pass the asset duration to validate the time ranges of the instructions.
+// Pass [invalid] to skip that validation.
+//
+// timeRange: The composition only validates those instructions with time ranges that
+// overlap with the specified time range. To validate all instructions that
+// the composition may use for playback or other processing, regardless of
+// time range, pass `CMTimeRange(XCUIElementTypeZero,
+// XCUIElementTypePositiveInfinity)`.
+//
+// validationDelegate: A delegate that handles validation requests. May be `nil`.
+//
+// # Return Value
+//
+// true if the validation succeeds; otherwise; false.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVVideoComposition/isValid(for:assetDuration:timeRange:validationDelegate:)
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (v AVVideoComposition) IsValidForTracksAssetDurationTimeRangeValidationDelegate(tracks []AVAssetTrack, duration coremedia.CMTime, timeRange coremedia.CMTimeRange, validationDelegate AVVideoCompositionValidationHandling) bool {
+	rv := objc.Send[bool](v.ID, objc.Sel("isValidForTracks:assetDuration:timeRange:validationDelegate:"), objectivec.IObjectSliceToNSArray(tracks), duration, timeRange, validationDelegate)
+	return rv
+}
+
 // Returns a new video composition that’s configured to present the video
 // tracks of the specified asset.
 //
@@ -307,6 +355,15 @@ func (v AVVideoComposition) RenderSize() corefoundation.CGSize {
 func (v AVVideoComposition) RenderScale() float32 {
 	rv := objc.Send[float32](v.ID, objc.Sel("renderScale"))
 	return rv
+}
+
+// A time interval for which the video composition should render composed
+// video frames.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVVideoComposition/frameDuration
+func (v AVVideoComposition) FrameDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](v.ID, objc.Sel("frameDuration"))
+	return coremedia.CMTime(rv)
 }
 
 // A video composition tool to use with Core Animation in offline rendering.

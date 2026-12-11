@@ -5,7 +5,11 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/coremedia"
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVMutableVideoComposition] class.
@@ -56,6 +60,36 @@ func (ac AVMutableVideoCompositionClass) Alloc() AVMutableVideoComposition {
 // playback, and can perform arbitrary graphical operations on them to produce
 // visual output.
 //
+// # Configuring video composition properties
+//
+//   - [AVMutableVideoComposition.SetFrameDuration]: A time interval for which the video composition should render composed video frames.
+//   - [AVMutableVideoComposition.SetRenderSize]: The size at which the video composition should render.
+//   - [AVMutableVideoComposition.SetRenderScale]: The scale at which the video composition should render.
+//   - [AVMutableVideoComposition.SetAnimationTool]: A video composition tool to use with Core Animation in offline rendering.
+//
+// # Specifying composition instructions
+//
+//   - [AVMutableVideoComposition.SetInstructions]: The video composition instructions.
+//
+// # Configuring HDR metadata
+//
+//   - [AVMutableVideoComposition.SetPerFrameHDRDisplayMetadataPolicy]: Configures the policy for display of HDR display metadata on the rendered frame.
+//
+// # Configuring color
+//
+//   - [AVMutableVideoComposition.SetColorPrimaries]: The color primaries used for video composition.
+//   - [AVMutableVideoComposition.SetColorTransferFunction]: The transfer function used for video composition.
+//   - [AVMutableVideoComposition.SetColorYCbCrMatrix]: The YCbCr matrix used for video composition.
+//
+// # Identifying source tracks
+//
+//   - [AVMutableVideoComposition.SetSourceTrackIDForFrameTiming]: An identifier of the source track from which the video composition derives frame timing.
+//   - [AVMutableVideoComposition.SetSourceSampleDataTrackIDs]: The identifiers of source sample data tracks in the composition that the compositor requires to compose frames.
+//
+// # Specifying a custom compositor
+//
+//   - [AVMutableVideoComposition.SetCustomVideoCompositorClass]: The custom compositor class to use.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition
 type AVMutableVideoComposition struct {
 	AVVideoComposition
@@ -73,9 +107,84 @@ func AVMutableVideoCompositionFromID(id objc.ID) AVMutableVideoComposition {
 
 // An interface definition for the [AVMutableVideoComposition] class.
 //
+// # Configuring video composition properties
+//
+//   - [IAVMutableVideoComposition.SetFrameDuration]: A time interval for which the video composition should render composed video frames.
+//   - [IAVMutableVideoComposition.SetRenderSize]: The size at which the video composition should render.
+//   - [IAVMutableVideoComposition.SetRenderScale]: The scale at which the video composition should render.
+//   - [IAVMutableVideoComposition.SetAnimationTool]: A video composition tool to use with Core Animation in offline rendering.
+//
+// # Specifying composition instructions
+//
+//   - [IAVMutableVideoComposition.SetInstructions]: The video composition instructions.
+//
+// # Configuring HDR metadata
+//
+//   - [IAVMutableVideoComposition.SetPerFrameHDRDisplayMetadataPolicy]: Configures the policy for display of HDR display metadata on the rendered frame.
+//
+// # Configuring color
+//
+//   - [IAVMutableVideoComposition.SetColorPrimaries]: The color primaries used for video composition.
+//   - [IAVMutableVideoComposition.SetColorTransferFunction]: The transfer function used for video composition.
+//   - [IAVMutableVideoComposition.SetColorYCbCrMatrix]: The YCbCr matrix used for video composition.
+//
+// # Identifying source tracks
+//
+//   - [IAVMutableVideoComposition.SetSourceTrackIDForFrameTiming]: An identifier of the source track from which the video composition derives frame timing.
+//   - [IAVMutableVideoComposition.SetSourceSampleDataTrackIDs]: The identifiers of source sample data tracks in the composition that the compositor requires to compose frames.
+//
+// # Specifying a custom compositor
+//
+//   - [IAVMutableVideoComposition.SetCustomVideoCompositorClass]: The custom compositor class to use.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition
 type IAVMutableVideoComposition interface {
 	IAVVideoComposition
+
+	// Topic: Configuring video composition properties
+
+	// A time interval for which the video composition should render composed video frames.
+	SetFrameDuration(value coremedia.CMTime)
+	// The size at which the video composition should render.
+	SetRenderSize(value corefoundation.CGSize)
+	// The scale at which the video composition should render.
+	SetRenderScale(value float32)
+	// A video composition tool to use with Core Animation in offline rendering.
+	SetAnimationTool(value IAVVideoCompositionCoreAnimationTool)
+
+	// Topic: Specifying composition instructions
+
+	// The video composition instructions.
+	SetInstructions(value []objectivec.IObject)
+
+	// Topic: Configuring HDR metadata
+
+	// Configures the policy for display of HDR display metadata on the rendered frame.
+	SetPerFrameHDRDisplayMetadataPolicy(value AVVideoCompositionPerFrameHDRDisplayMetadataPolicy)
+
+	// Topic: Configuring color
+
+	// The color primaries used for video composition.
+	SetColorPrimaries(value string)
+	// The transfer function used for video composition.
+	SetColorTransferFunction(value string)
+	// The YCbCr matrix used for video composition.
+	SetColorYCbCrMatrix(value string)
+
+	// Topic: Identifying source tracks
+
+	// An identifier of the source track from which the video composition derives frame timing.
+	SetSourceTrackIDForFrameTiming(value coremedia.CMPersistentTrackID)
+	// The identifiers of source sample data tracks in the composition that the compositor requires to compose frames.
+	SetSourceSampleDataTrackIDs(value []foundation.NSNumber)
+
+	// Topic: Specifying a custom compositor
+
+	// The custom compositor class to use.
+	SetCustomVideoCompositorClass(value objc.Class)
+
+	// The output buffers of the video composition can be specified with the outputBufferDescription. The value is an array of CMTagCollectionRef objects that describes the output buffers.
+	SetOutputBufferDescription(value foundation.INSArray)
 }
 
 // Init initializes the instance.
@@ -172,4 +281,95 @@ var NewMutableVideoCompositionWithPropertiesOfAssetPrototypeInstruction = NewAVM
 func (_AVMutableVideoCompositionClass AVMutableVideoCompositionClass) VideoComposition() AVMutableVideoComposition {
 	rv := objc.Send[objc.ID](objc.ID(_AVMutableVideoCompositionClass.class), objc.Sel("videoComposition"))
 	return AVMutableVideoCompositionFromID(rv)
+}
+
+// SetFrameDuration sets the frameDuration property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/frameDuration
+func (m AVMutableVideoComposition) SetFrameDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](m.ID, objc.Sel("setFrameDuration:"), value)
+}
+
+// SetRenderSize sets the renderSize property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/renderSize
+func (m AVMutableVideoComposition) SetRenderSize(value corefoundation.CGSize) {
+	objc.Send[struct{}](m.ID, objc.Sel("setRenderSize:"), value)
+}
+
+// SetRenderScale sets the renderScale property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/renderScale
+func (m AVMutableVideoComposition) SetRenderScale(value float32) {
+	objc.Send[struct{}](m.ID, objc.Sel("setRenderScale:"), value)
+}
+
+// SetAnimationTool sets the animationTool property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/animationTool
+func (m AVMutableVideoComposition) SetAnimationTool(value IAVVideoCompositionCoreAnimationTool) {
+	objc.Send[struct{}](m.ID, objc.Sel("setAnimationTool:"), value)
+}
+
+// SetInstructions sets the instructions property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/instructions
+func (m AVMutableVideoComposition) SetInstructions(value []objectivec.IObject) {
+	objc.Send[struct{}](m.ID, objc.Sel("setInstructions:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// SetPerFrameHDRDisplayMetadataPolicy sets the perFrameHDRDisplayMetadataPolicy property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/perFrameHDRDisplayMetadataPolicy
+func (m AVMutableVideoComposition) SetPerFrameHDRDisplayMetadataPolicy(value AVVideoCompositionPerFrameHDRDisplayMetadataPolicy) {
+	objc.Send[struct{}](m.ID, objc.Sel("setPerFrameHDRDisplayMetadataPolicy:"), objc.String(string(value)))
+}
+
+// SetColorPrimaries sets the colorPrimaries property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/colorPrimaries
+func (m AVMutableVideoComposition) SetColorPrimaries(value string) {
+	objc.Send[struct{}](m.ID, objc.Sel("setColorPrimaries:"), objc.String(value))
+}
+
+// SetColorTransferFunction sets the colorTransferFunction property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/colorTransferFunction
+func (m AVMutableVideoComposition) SetColorTransferFunction(value string) {
+	objc.Send[struct{}](m.ID, objc.Sel("setColorTransferFunction:"), objc.String(value))
+}
+
+// SetColorYCbCrMatrix sets the colorYCbCrMatrix property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/colorYCbCrMatrix
+func (m AVMutableVideoComposition) SetColorYCbCrMatrix(value string) {
+	objc.Send[struct{}](m.ID, objc.Sel("setColorYCbCrMatrix:"), objc.String(value))
+}
+
+// SetSourceTrackIDForFrameTiming sets the sourceTrackIDForFrameTiming property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/sourceTrackIDForFrameTiming
+func (m AVMutableVideoComposition) SetSourceTrackIDForFrameTiming(value coremedia.CMPersistentTrackID) {
+	objc.Send[struct{}](m.ID, objc.Sel("setSourceTrackIDForFrameTiming:"), value)
+}
+
+// SetSourceSampleDataTrackIDs sets the sourceSampleDataTrackIDs property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/sourceSampleDataTrackIDs-21o6b
+func (m AVMutableVideoComposition) SetSourceSampleDataTrackIDs(value []foundation.NSNumber) {
+	objc.Send[struct{}](m.ID, objc.Sel("setSourceSampleDataTrackIDs:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// SetCustomVideoCompositorClass sets the customVideoCompositorClass property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/customVideoCompositorClass
+func (m AVMutableVideoComposition) SetCustomVideoCompositorClass(value objc.Class) {
+	objc.Send[struct{}](m.ID, objc.Sel("setCustomVideoCompositorClass:"), value)
+}
+
+// SetOutputBufferDescription sets the outputBufferDescription property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/outputBufferDescription
+func (m AVMutableVideoComposition) SetOutputBufferDescription(value foundation.INSArray) {
+	objc.Send[struct{}](m.ID, objc.Sel("setOutputBufferDescription:"), value)
 }

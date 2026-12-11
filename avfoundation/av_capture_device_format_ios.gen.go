@@ -5,6 +5,7 @@
 package avfoundation
 
 import (
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -178,6 +179,22 @@ func (c AVCaptureDeviceFormat) MaxISO() float32 {
 	return rv
 }
 
+// A time value that indicates the minimum supported exposure duration.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/Format/minExposureDuration
+func (c AVCaptureDeviceFormat) MinExposureDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("minExposureDuration"))
+	return coremedia.CMTime(rv)
+}
+
+// A time value that indicates the maximum supported exposure duration.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/Format/maxExposureDuration
+func (c AVCaptureDeviceFormat) MaxExposureDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("maxExposureDuration"))
+	return coremedia.CMTime(rv)
+}
+
 // A maximum zoom factor the format allows.
 //
 // # Discussion
@@ -264,6 +281,24 @@ func (c AVCaptureDeviceFormat) SupportedDepthDataFormats() []AVCaptureDeviceForm
 	return objc.ConvertSlice(rv, func(id objc.ID) AVCaptureDeviceFormat {
 		return AVCaptureDeviceFormatFromID(id)
 	})
+}
+
+// The highest resolution still image the system can produce for this format.
+//
+// # Discussion
+//
+// Normally, the [AVCaptureStillImageOutput] class emits images with the same
+// dimensions as the source [AVCaptureDevice] instance’s
+// [AVCaptureDevice.ActiveFormat]. However, if you set
+// `highResolutionStillImageOutputEnabled` to true,
+// [AVCaptureStillImageOutput] emits still images with its source
+// [AVCaptureDevice] instance’s
+// `activeFormat.HighResolutionStillImageDimensions()` dimensions.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/Format/highResolutionStillImageDimensions
+func (c AVCaptureDeviceFormat) HighResolutionStillImageDimensions() coremedia.CMVideoDimensions {
+	rv := objc.Send[coremedia.CMVideoDimensions](c.ID, objc.Sel("highResolutionStillImageDimensions"))
+	return coremedia.CMVideoDimensions(rv)
 }
 
 // The zoom factors that a format supports for depth data delivery.

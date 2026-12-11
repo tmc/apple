@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -59,6 +60,7 @@ func (ac AVCoordinatedPlaybackSuspensionClass) Alloc() AVCoordinatedPlaybackSusp
 // # Ending a suspension
 //
 //   - [AVCoordinatedPlaybackSuspension.End]: Ends a suspension.
+//   - [AVCoordinatedPlaybackSuspension.EndProposingNewTime]: Ends a suspension and proposes a new playback time to the group.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackSuspension
 type AVCoordinatedPlaybackSuspension struct {
@@ -85,6 +87,7 @@ func AVCoordinatedPlaybackSuspensionFromID(id objc.ID) AVCoordinatedPlaybackSusp
 // # Ending a suspension
 //
 //   - [IAVCoordinatedPlaybackSuspension.End]: Ends a suspension.
+//   - [IAVCoordinatedPlaybackSuspension.EndProposingNewTime]: Ends a suspension and proposes a new playback time to the group.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackSuspension
 type IAVCoordinatedPlaybackSuspension interface {
@@ -101,6 +104,8 @@ type IAVCoordinatedPlaybackSuspension interface {
 
 	// Ends a suspension.
 	End()
+	// Ends a suspension and proposes a new playback time to the group.
+	EndProposingNewTime(time coremedia.CMTime)
 }
 
 // Init initializes the instance.
@@ -139,6 +144,26 @@ var NewCoordinatedPlaybackSuspension = NewAVCoordinatedPlaybackSuspension
 // See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackSuspension/end()
 func (c AVCoordinatedPlaybackSuspension) End() {
 	objc.Send[struct{}](c.ID, objc.Sel("end"))
+}
+
+// Ends a suspension and proposes a new playback time to the group.
+//
+// time: The proposed playback time. Passing a nonnumeric time results in the same
+// behavior as calling the [AVCoordinatedPlaybackSuspension.End] method.
+//
+// # Discussion
+//
+// If this is the last suspension, the coordinator proposes a new time to the
+// group without changing the group’s playback rate. If it isn’t, the
+// coordinator only proposes the new time after all other suspensions end.
+//
+// A suspension that ends after this one ends can override the proposed time.
+// Similarly, playback commands from the group that arrive after this
+// suspension ends, override a pending proposal.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackSuspension/end(proposingNewTime:)
+func (c AVCoordinatedPlaybackSuspension) EndProposingNewTime(time coremedia.CMTime) {
+	objc.Send[struct{}](c.ID, objc.Sel("endProposingNewTime:"), time)
 }
 
 // The time the suspension begins.

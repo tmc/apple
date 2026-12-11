@@ -191,6 +191,22 @@ func (v AVVideoCompositionInstruction) LayerInstructions() []AVVideoCompositionL
 	})
 }
 
+// The time range to which the instruction applies.
+//
+// # Discussion
+//
+// If the time range is invalid, the video compositor will ignore it. See also
+// the requirements of the [AVVideoCompositionInstruction.TimeRange] property
+// in the array of objects implementing the
+// [AVVideoCompositionInstructionProtocol] protocol as described in the
+// [AVVideoComposition] class’s [AVVideoComposition.Instructions] property.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionInstruction-swift.class/timeRange
+func (v AVVideoCompositionInstruction) TimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](v.ID, objc.Sel("timeRange"))
+	return coremedia.CMTimeRange(rv)
+}
+
 // A Boolean value that indicates whether the instruction requires post
 // processing.
 //

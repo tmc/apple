@@ -5,6 +5,8 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coregraphics"
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -50,6 +52,17 @@ func (ac AVMutableVideoCompositionInstructionClass) Alloc() AVMutableVideoCompos
 // An [AVVideoComposition] object maintains an array of
 // [AVVideoComposition.Instructions] to perform its composition.
 //
+// # Configuring the instructions
+//
+//   - [AVMutableVideoCompositionInstruction.SetBackgroundColor]: The background color of the composition.
+//   - [AVMutableVideoCompositionInstruction.SetLayerInstructions]: Instructions that specify how to layer and compose video frames from source tracks.
+//   - [AVMutableVideoCompositionInstruction.SetTimeRange]: The time range to which the instruction applies.
+//   - [AVMutableVideoCompositionInstruction.SetEnablePostProcessing]: A Boolean value that indicates whether the instruction requires post processing.
+//
+// # Configuring source tracks
+//
+//   - [AVMutableVideoCompositionInstruction.SetRequiredSourceSampleDataTrackIDs]: The track identifiers of source sample data that the compositor requires to compose frames for the instruction.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionInstruction
 type AVMutableVideoCompositionInstruction struct {
 	AVVideoCompositionInstruction
@@ -67,9 +80,36 @@ func AVMutableVideoCompositionInstructionFromID(id objc.ID) AVMutableVideoCompos
 
 // An interface definition for the [AVMutableVideoCompositionInstruction] class.
 //
+// # Configuring the instructions
+//
+//   - [IAVMutableVideoCompositionInstruction.SetBackgroundColor]: The background color of the composition.
+//   - [IAVMutableVideoCompositionInstruction.SetLayerInstructions]: Instructions that specify how to layer and compose video frames from source tracks.
+//   - [IAVMutableVideoCompositionInstruction.SetTimeRange]: The time range to which the instruction applies.
+//   - [IAVMutableVideoCompositionInstruction.SetEnablePostProcessing]: A Boolean value that indicates whether the instruction requires post processing.
+//
+// # Configuring source tracks
+//
+//   - [IAVMutableVideoCompositionInstruction.SetRequiredSourceSampleDataTrackIDs]: The track identifiers of source sample data that the compositor requires to compose frames for the instruction.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionInstruction
 type IAVMutableVideoCompositionInstruction interface {
 	objectivec.IObject
+
+	// Topic: Configuring the instructions
+
+	// The background color of the composition.
+	SetBackgroundColor(value coregraphics.CGColorRef)
+	// Instructions that specify how to layer and compose video frames from source tracks.
+	SetLayerInstructions(value []AVVideoCompositionLayerInstruction)
+	// The time range to which the instruction applies.
+	SetTimeRange(value coremedia.CMTimeRange)
+	// A Boolean value that indicates whether the instruction requires post processing.
+	SetEnablePostProcessing(value bool)
+
+	// Topic: Configuring source tracks
+
+	// The track identifiers of source sample data that the compositor requires to compose frames for the instruction.
+	SetRequiredSourceSampleDataTrackIDs(value []foundation.NSNumber)
 }
 
 // Init initializes the instance.
@@ -114,4 +154,39 @@ var NewMutableVideoCompositionInstructionWithCoder = NewAVMutableVideoCompositio
 func (_AVMutableVideoCompositionInstructionClass AVMutableVideoCompositionInstructionClass) VideoCompositionInstruction() AVMutableVideoCompositionInstruction {
 	rv := objc.Send[objc.ID](objc.ID(_AVMutableVideoCompositionInstructionClass.class), objc.Sel("videoCompositionInstruction"))
 	return AVMutableVideoCompositionInstructionFromID(rv)
+}
+
+// SetBackgroundColor sets the backgroundColor property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionInstruction/backgroundColor
+func (m AVMutableVideoCompositionInstruction) SetBackgroundColor(value coregraphics.CGColorRef) {
+	objc.Send[struct{}](m.ID, objc.Sel("setBackgroundColor:"), value)
+}
+
+// SetLayerInstructions sets the layerInstructions property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionInstruction/layerInstructions
+func (m AVMutableVideoCompositionInstruction) SetLayerInstructions(value []AVVideoCompositionLayerInstruction) {
+	objc.Send[struct{}](m.ID, objc.Sel("setLayerInstructions:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// SetTimeRange sets the timeRange property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionInstruction/timeRange
+func (m AVMutableVideoCompositionInstruction) SetTimeRange(value coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("setTimeRange:"), value)
+}
+
+// SetEnablePostProcessing sets the enablePostProcessing property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionInstruction/enablePostProcessing
+func (m AVMutableVideoCompositionInstruction) SetEnablePostProcessing(value bool) {
+	objc.Send[struct{}](m.ID, objc.Sel("setEnablePostProcessing:"), value)
+}
+
+// SetRequiredSourceSampleDataTrackIDs sets the requiredSourceSampleDataTrackIDs property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionInstruction/requiredSourceSampleDataTrackIDs
+func (m AVMutableVideoCompositionInstruction) SetRequiredSourceSampleDataTrackIDs(value []foundation.NSNumber) {
+	objc.Send[struct{}](m.ID, objc.Sel("setRequiredSourceSampleDataTrackIDs:"), objectivec.IObjectSliceToNSArray(value))
 }

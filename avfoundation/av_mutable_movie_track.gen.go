@@ -3,12 +3,15 @@
 package avfoundation
 
 import (
+	"errors"
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVMutableMovieTrack] class.
@@ -47,10 +50,23 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 // A mutable track that conforms to the QuickTime or ISO base media file
 // format.
 //
+// # Managing time ranges
+//
+//   - [AVMutableMovieTrack.InsertTimeRangeOfTrackAtTimeCopySampleDataError]: Inserts a portion of an asset track into the target movie.
+//   - [AVMutableMovieTrack.InsertEmptyTimeRange]: Adds an empty time range to a track.
+//   - [AVMutableMovieTrack.RemoveTimeRange]: Removes the specified time range from a track.
+//   - [AVMutableMovieTrack.ScaleTimeRangeToDuration]: Changes the duration of a time range in a track.
+//
+// # Appending sample data
+//
+//   - [AVMutableMovieTrack.InsertMediaTimeRangeIntoTimeRange]: Inserts a reference to a media time range into a track.
+//
 // # Accessing media chunks
 //
 //   - [AVMutableMovieTrack.PreferredMediaChunkAlignment]: The boundary for media chunk alignment for file types that support media chunk alignment.
 //   - [AVMutableMovieTrack.SetPreferredMediaChunkAlignment]
+//   - [AVMutableMovieTrack.PreferredMediaChunkDuration]: The maximum duration to use for each chunk of sample data written to the file for file types that support media chunk duration.
+//   - [AVMutableMovieTrack.SetPreferredMediaChunkDuration]
 //   - [AVMutableMovieTrack.PreferredMediaChunkSize]: The maximum size to use for each chunk of sample data written to the file for file types that support media chunk duration.
 //   - [AVMutableMovieTrack.SetPreferredMediaChunkSize]
 //
@@ -62,6 +78,8 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 //
 //   - [AVMutableMovieTrack.IsModified]: A Boolean value that indicates whether a track is in a modified state.
 //   - [AVMutableMovieTrack.SetModified]
+//   - [AVMutableMovieTrack.SetAlternateGroupID]: A number that identifies the track as a member of a particular alternate group.
+//   - [AVMutableMovieTrack.SetMediaDataStorage]: A storage container for the media data to be added to a track.
 //   - [AVMutableMovieTrack.SampleReferenceBaseURL]: The base URL for sample references.
 //   - [AVMutableMovieTrack.SetSampleReferenceBaseURL]
 //
@@ -69,6 +87,7 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 //
 //   - [AVMutableMovieTrack.IsPlayable]: A Boolean value that indicates whether the track is playable in the current environment.
 //   - [AVMutableMovieTrack.IsDecodable]: A Boolean value that indicates whether the track is decodable in the current environment.
+//   - [AVMutableMovieTrack.SetEnabled]: A Boolean value that indicates whether the track’s container enables it.
 //   - [AVMutableMovieTrack.IsSelfContained]: A Boolean value that indicates whether this track references sample data only within its container file.
 //   - [AVMutableMovieTrack.HasProtectedContent]: A Boolean value that indicates whether a track contains protected content.
 //
@@ -77,8 +96,15 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 //   - [AVMutableMovieTrack.Timescale]: The time scale for tracks that contain the `moov` atom.
 //   - [AVMutableMovieTrack.SetTimescale]
 //
+// # Accessing language support
+//
+//   - [AVMutableMovieTrack.SetLanguageCode]: The language code of the track.
+//   - [AVMutableMovieTrack.SetExtendedLanguageTag]: The language tag of the track.
+//
 // # Accessing visual characteristics
 //
+//   - [AVMutableMovieTrack.SetNaturalSize]: The dimensions used to display the visual media data for the track.
+//   - [AVMutableMovieTrack.SetPreferredTransform]: The transform performed on the visual media data of the track for display purposes.
 //   - [AVMutableMovieTrack.Layer]: The layer level for the visual media of the track.
 //   - [AVMutableMovieTrack.SetLayer]
 //   - [AVMutableMovieTrack.CleanApertureDimensions]: The clean aperture dimension of the track.
@@ -87,6 +113,14 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 //   - [AVMutableMovieTrack.SetProductionApertureDimensions]
 //   - [AVMutableMovieTrack.EncodedPixelsDimensions]: The encoded pixels dimensions of the track.
 //   - [AVMutableMovieTrack.SetEncodedPixelsDimensions]
+//
+// # Accessing audible characteristics
+//
+//   - [AVMutableMovieTrack.SetPreferredVolume]: The preferred volume for the audible medata data of the track.
+//
+// # Accessing metadata
+//
+//   - [AVMutableMovieTrack.SetMetadata]: An array of metadata stored by the track.
 //
 // # Managing track associations
 //
@@ -111,10 +145,23 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 
 // An interface definition for the [AVMutableMovieTrack] class.
 //
+// # Managing time ranges
+//
+//   - [IAVMutableMovieTrack.InsertTimeRangeOfTrackAtTimeCopySampleDataError]: Inserts a portion of an asset track into the target movie.
+//   - [IAVMutableMovieTrack.InsertEmptyTimeRange]: Adds an empty time range to a track.
+//   - [IAVMutableMovieTrack.RemoveTimeRange]: Removes the specified time range from a track.
+//   - [IAVMutableMovieTrack.ScaleTimeRangeToDuration]: Changes the duration of a time range in a track.
+//
+// # Appending sample data
+//
+//   - [IAVMutableMovieTrack.InsertMediaTimeRangeIntoTimeRange]: Inserts a reference to a media time range into a track.
+//
 // # Accessing media chunks
 //
 //   - [IAVMutableMovieTrack.PreferredMediaChunkAlignment]: The boundary for media chunk alignment for file types that support media chunk alignment.
 //   - [IAVMutableMovieTrack.SetPreferredMediaChunkAlignment]
+//   - [IAVMutableMovieTrack.PreferredMediaChunkDuration]: The maximum duration to use for each chunk of sample data written to the file for file types that support media chunk duration.
+//   - [IAVMutableMovieTrack.SetPreferredMediaChunkDuration]
 //   - [IAVMutableMovieTrack.PreferredMediaChunkSize]: The maximum size to use for each chunk of sample data written to the file for file types that support media chunk duration.
 //   - [IAVMutableMovieTrack.SetPreferredMediaChunkSize]
 //
@@ -126,6 +173,8 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 //
 //   - [IAVMutableMovieTrack.IsModified]: A Boolean value that indicates whether a track is in a modified state.
 //   - [IAVMutableMovieTrack.SetModified]
+//   - [IAVMutableMovieTrack.SetAlternateGroupID]: A number that identifies the track as a member of a particular alternate group.
+//   - [IAVMutableMovieTrack.SetMediaDataStorage]: A storage container for the media data to be added to a track.
 //   - [IAVMutableMovieTrack.SampleReferenceBaseURL]: The base URL for sample references.
 //   - [IAVMutableMovieTrack.SetSampleReferenceBaseURL]
 //
@@ -133,6 +182,7 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 //
 //   - [IAVMutableMovieTrack.IsPlayable]: A Boolean value that indicates whether the track is playable in the current environment.
 //   - [IAVMutableMovieTrack.IsDecodable]: A Boolean value that indicates whether the track is decodable in the current environment.
+//   - [IAVMutableMovieTrack.SetEnabled]: A Boolean value that indicates whether the track’s container enables it.
 //   - [IAVMutableMovieTrack.IsSelfContained]: A Boolean value that indicates whether this track references sample data only within its container file.
 //   - [IAVMutableMovieTrack.HasProtectedContent]: A Boolean value that indicates whether a track contains protected content.
 //
@@ -141,8 +191,15 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 //   - [IAVMutableMovieTrack.Timescale]: The time scale for tracks that contain the `moov` atom.
 //   - [IAVMutableMovieTrack.SetTimescale]
 //
+// # Accessing language support
+//
+//   - [IAVMutableMovieTrack.SetLanguageCode]: The language code of the track.
+//   - [IAVMutableMovieTrack.SetExtendedLanguageTag]: The language tag of the track.
+//
 // # Accessing visual characteristics
 //
+//   - [IAVMutableMovieTrack.SetNaturalSize]: The dimensions used to display the visual media data for the track.
+//   - [IAVMutableMovieTrack.SetPreferredTransform]: The transform performed on the visual media data of the track for display purposes.
 //   - [IAVMutableMovieTrack.Layer]: The layer level for the visual media of the track.
 //   - [IAVMutableMovieTrack.SetLayer]
 //   - [IAVMutableMovieTrack.CleanApertureDimensions]: The clean aperture dimension of the track.
@@ -151,6 +208,14 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 //   - [IAVMutableMovieTrack.SetProductionApertureDimensions]
 //   - [IAVMutableMovieTrack.EncodedPixelsDimensions]: The encoded pixels dimensions of the track.
 //   - [IAVMutableMovieTrack.SetEncodedPixelsDimensions]
+//
+// # Accessing audible characteristics
+//
+//   - [IAVMutableMovieTrack.SetPreferredVolume]: The preferred volume for the audible medata data of the track.
+//
+// # Accessing metadata
+//
+//   - [IAVMutableMovieTrack.SetMetadata]: An array of metadata stored by the track.
 //
 // # Managing track associations
 //
@@ -161,11 +226,30 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 type IAVMutableMovieTrack interface {
 	IAVMovieTrack
 
+	// Topic: Managing time ranges
+
+	// Inserts a portion of an asset track into the target movie.
+	InsertTimeRangeOfTrackAtTimeCopySampleDataError(timeRange coremedia.CMTimeRange, track IAVAssetTrack, startTime coremedia.CMTime, copySampleData bool) (bool, error)
+	// Adds an empty time range to a track.
+	InsertEmptyTimeRange(timeRange coremedia.CMTimeRange)
+	// Removes the specified time range from a track.
+	RemoveTimeRange(timeRange coremedia.CMTimeRange)
+	// Changes the duration of a time range in a track.
+	ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime)
+
+	// Topic: Appending sample data
+
+	// Inserts a reference to a media time range into a track.
+	InsertMediaTimeRangeIntoTimeRange(mediaTimeRange coremedia.CMTimeRange, trackTimeRange coremedia.CMTimeRange) bool
+
 	// Topic: Accessing media chunks
 
 	// The boundary for media chunk alignment for file types that support media chunk alignment.
 	PreferredMediaChunkAlignment() int
 	SetPreferredMediaChunkAlignment(value int)
+	// The maximum duration to use for each chunk of sample data written to the file for file types that support media chunk duration.
+	PreferredMediaChunkDuration() coremedia.CMTime
+	SetPreferredMediaChunkDuration(value coremedia.CMTime)
 	// The maximum size to use for each chunk of sample data written to the file for file types that support media chunk duration.
 	PreferredMediaChunkSize() int
 	SetPreferredMediaChunkSize(value int)
@@ -180,6 +264,10 @@ type IAVMutableMovieTrack interface {
 	// A Boolean value that indicates whether a track is in a modified state.
 	IsModified() bool
 	SetModified(value bool)
+	// A number that identifies the track as a member of a particular alternate group.
+	SetAlternateGroupID(value int)
+	// A storage container for the media data to be added to a track.
+	SetMediaDataStorage(value IAVMediaDataStorage)
 	// The base URL for sample references.
 	SampleReferenceBaseURL() foundation.NSURL
 	SetSampleReferenceBaseURL(value foundation.NSURL)
@@ -190,6 +278,8 @@ type IAVMutableMovieTrack interface {
 	IsPlayable() bool
 	// A Boolean value that indicates whether the track is decodable in the current environment.
 	IsDecodable() bool
+	// A Boolean value that indicates whether the track’s container enables it.
+	SetEnabled(value bool)
 	// A Boolean value that indicates whether this track references sample data only within its container file.
 	IsSelfContained() bool
 	// A Boolean value that indicates whether a track contains protected content.
@@ -201,8 +291,19 @@ type IAVMutableMovieTrack interface {
 	Timescale() coremedia.CMTimeScale
 	SetTimescale(value coremedia.CMTimeScale)
 
+	// Topic: Accessing language support
+
+	// The language code of the track.
+	SetLanguageCode(value string)
+	// The language tag of the track.
+	SetExtendedLanguageTag(value string)
+
 	// Topic: Accessing visual characteristics
 
+	// The dimensions used to display the visual media data for the track.
+	SetNaturalSize(value corefoundation.CGSize)
+	// The transform performed on the visual media data of the track for display purposes.
+	SetPreferredTransform(value corefoundation.CGAffineTransform)
 	// The layer level for the visual media of the track.
 	Layer() int
 	SetLayer(value int)
@@ -215,6 +316,16 @@ type IAVMutableMovieTrack interface {
 	// The encoded pixels dimensions of the track.
 	EncodedPixelsDimensions() corefoundation.CGSize
 	SetEncodedPixelsDimensions(value corefoundation.CGSize)
+
+	// Topic: Accessing audible characteristics
+
+	// The preferred volume for the audible medata data of the track.
+	SetPreferredVolume(value float32)
+
+	// Topic: Accessing metadata
+
+	// An array of metadata stored by the track.
+	SetMetadata(value []AVMetadataItem)
 
 	// Topic: Managing track associations
 
@@ -245,6 +356,98 @@ func NewAVMutableMovieTrack() AVMutableMovieTrack {
 
 // Deprecated: use NewAVMutableMovieTrack instead.
 var NewMutableMovieTrack = NewAVMutableMovieTrack
+
+// Inserts a portion of an asset track into the target movie.
+//
+// timeRange: The time range of the track to insert.
+//
+// track: An [AVAssetTrack] object indicating the source of the inserted media. This
+// value can’t be `nil`.
+//
+// startTime: The time in the target track at which the media is to be inserted.
+//
+// copySampleData: A Boolean value that indicates whether sample data is to be copied from the
+// source to the destination during edits. If [YES], the sample data is
+// written to the location specified by the track property `mediaDataStorage`
+// if non-nil, or else by the movie property `defaultMediaDataStorage` if
+// non-nil; if both are nil, the method fails and returns [NO]. If [NO],
+// sample data isn’t written and sample references to the samples in their
+// original container are added as necessary.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/insertTimeRange(_:of:at:copySampleData:)
+func (m AVMutableMovieTrack) InsertTimeRangeOfTrackAtTimeCopySampleDataError(timeRange coremedia.CMTimeRange, track IAVAssetTrack, startTime coremedia.CMTime, copySampleData bool) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[bool](m.ID, objc.Sel("insertTimeRange:ofTrack:atTime:copySampleData:error:"), timeRange, track, startTime, copySampleData, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("insertTimeRange:ofTrack:atTime:copySampleData:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+
+// Adds an empty time range to a track.
+//
+// timeRange: A time range to insert.
+//
+// # Discussion
+//
+// You can’t add empty time ranges to the end of a track.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/insertEmptyTimeRange(_:)
+func (m AVMutableMovieTrack) InsertEmptyTimeRange(timeRange coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
+}
+
+// Removes the specified time range from a track.
+//
+// timeRange: The time range to remove.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/removeTimeRange(_:)
+func (m AVMutableMovieTrack) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("removeTimeRange:"), timeRange)
+}
+
+// Changes the duration of a time range in a track.
+//
+// timeRange: The time range to change.
+//
+// duration: The new duration for the time range.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/scaleTimeRange(_:toDuration:)
+func (m AVMutableMovieTrack) ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime) {
+	objc.Send[struct{}](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
+}
+
+// Inserts a reference to a media time range into a track.
+//
+// mediaTimeRange: The presentation time range of the media to be inserted.
+//
+// trackTimeRange: The time range of the track into which the media is to be inserted.
+//
+// # Return Value
+//
+// A Boolean value that indicates whether the insertion was successful.
+//
+// # Discussion
+//
+// Use this method after appending samples or sample references to a track’s
+// media. To specify that the media time range be played at its natural rate,
+// pass `mediaTimeRange.Duration() == trackTimeRange.Duration()`; otherwise,
+// the ratio between these is used to determine the playback rate. Pass
+// [invalid] for `trackTimeRange.Start()` to indicate that the segment should
+// be appended to the end of the track.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/insertMediaTimeRange(_:into:)
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (m AVMutableMovieTrack) InsertMediaTimeRangeIntoTimeRange(mediaTimeRange coremedia.CMTimeRange, trackTimeRange coremedia.CMTimeRange) bool {
+	rv := objc.Send[bool](m.ID, objc.Sel("insertMediaTimeRange:intoTimeRange:"), mediaTimeRange, trackTimeRange)
+	return rv
+}
 
 // Replaces the track’s format description with a new format description.
 //
@@ -316,6 +519,26 @@ func (m AVMutableMovieTrack) SetPreferredMediaChunkAlignment(value int) {
 	objc.Send[struct{}](m.ID, objc.Sel("setPreferredMediaChunkAlignment:"), value)
 }
 
+// The maximum duration to use for each chunk of sample data written to the
+// file for file types that support media chunk duration.
+//
+// # Discussion
+//
+// The total duration of the samples in a chunk can be no greater than the
+// preferred chunk duration, or the duration of a single sample if the single
+// sample’s duration is greater than the preferred chunk duration. The
+// default media chunk duration is `1.0` second. Setting a negative or
+// non-numeric value for the chunk duration will cause an error.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/preferredMediaChunkDuration
+func (m AVMutableMovieTrack) PreferredMediaChunkDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("preferredMediaChunkDuration"))
+	return coremedia.CMTime(rv)
+}
+func (m AVMutableMovieTrack) SetPreferredMediaChunkDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](m.ID, objc.Sel("setPreferredMediaChunkDuration:"), value)
+}
+
 // The maximum size to use for each chunk of sample data written to the file
 // for file types that support media chunk duration.
 //
@@ -354,6 +577,20 @@ func (m AVMutableMovieTrack) IsModified() bool {
 }
 func (m AVMutableMovieTrack) SetModified(value bool) {
 	objc.Send[struct{}](m.ID, objc.Sel("setModified:"), value)
+}
+
+// SetAlternateGroupID sets the alternateGroupID property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/alternateGroupID
+func (m AVMutableMovieTrack) SetAlternateGroupID(value int) {
+	objc.Send[struct{}](m.ID, objc.Sel("setAlternateGroupID:"), value)
+}
+
+// SetMediaDataStorage sets the mediaDataStorage property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/mediaDataStorage
+func (m AVMutableMovieTrack) SetMediaDataStorage(value IAVMediaDataStorage) {
+	objc.Send[struct{}](m.ID, objc.Sel("setMediaDataStorage:"), value)
 }
 
 // The base URL for sample references.
@@ -406,6 +643,13 @@ func (m AVMutableMovieTrack) IsDecodable() bool {
 	return rv
 }
 
+// SetEnabled sets the enabled property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/isEnabled
+func (m AVMutableMovieTrack) SetEnabled(value bool) {
+	objc.Send[struct{}](m.ID, objc.Sel("setEnabled:"), value)
+}
+
 // A Boolean value that indicates whether this track references sample data
 // only within its container file.
 //
@@ -437,6 +681,34 @@ func (m AVMutableMovieTrack) Timescale() coremedia.CMTimeScale {
 }
 func (m AVMutableMovieTrack) SetTimescale(value coremedia.CMTimeScale) {
 	objc.Send[struct{}](m.ID, objc.Sel("setTimescale:"), value)
+}
+
+// SetLanguageCode sets the languageCode property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/languageCode
+func (m AVMutableMovieTrack) SetLanguageCode(value string) {
+	objc.Send[struct{}](m.ID, objc.Sel("setLanguageCode:"), objc.String(value))
+}
+
+// SetExtendedLanguageTag sets the extendedLanguageTag property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/extendedLanguageTag
+func (m AVMutableMovieTrack) SetExtendedLanguageTag(value string) {
+	objc.Send[struct{}](m.ID, objc.Sel("setExtendedLanguageTag:"), objc.String(value))
+}
+
+// SetNaturalSize sets the naturalSize property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/naturalSize
+func (m AVMutableMovieTrack) SetNaturalSize(value corefoundation.CGSize) {
+	objc.Send[struct{}](m.ID, objc.Sel("setNaturalSize:"), value)
+}
+
+// SetPreferredTransform sets the preferredTransform property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/preferredTransform
+func (m AVMutableMovieTrack) SetPreferredTransform(value corefoundation.CGAffineTransform) {
+	objc.Send[struct{}](m.ID, objc.Sel("setPreferredTransform:"), value)
 }
 
 // The layer level for the visual media of the track.
@@ -481,4 +753,18 @@ func (m AVMutableMovieTrack) EncodedPixelsDimensions() corefoundation.CGSize {
 }
 func (m AVMutableMovieTrack) SetEncodedPixelsDimensions(value corefoundation.CGSize) {
 	objc.Send[struct{}](m.ID, objc.Sel("setEncodedPixelsDimensions:"), value)
+}
+
+// SetPreferredVolume sets the preferredVolume property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/preferredVolume
+func (m AVMutableMovieTrack) SetPreferredVolume(value float32) {
+	objc.Send[struct{}](m.ID, objc.Sel("setPreferredVolume:"), value)
+}
+
+// SetMetadata sets the metadata property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/metadata
+func (m AVMutableMovieTrack) SetMetadata(value []AVMetadataItem) {
+	objc.Send[struct{}](m.ID, objc.Sel("setMetadata:"), objectivec.IObjectSliceToNSArray(value))
 }

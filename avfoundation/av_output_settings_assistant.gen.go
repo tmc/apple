@@ -71,6 +71,10 @@ func (ac AVOutputSettingsAssistantClass) Alloc() AVOutputSettingsAssistant {
 //   - [AVOutputSettingsAssistant.VideoSettings]: A video settings dictionary.
 //   - [AVOutputSettingsAssistant.SourceVideoFormat]: The format of the source video data.
 //   - [AVOutputSettingsAssistant.SetSourceVideoFormat]
+//   - [AVOutputSettingsAssistant.SourceVideoMinFrameDuration]: A time value that describes the minimum frame duration of the video data.
+//   - [AVOutputSettingsAssistant.SetSourceVideoMinFrameDuration]
+//   - [AVOutputSettingsAssistant.SourceVideoAverageFrameDuration]: A time value that describes the average frame duration of the video data.
+//   - [AVOutputSettingsAssistant.SetSourceVideoAverageFrameDuration]
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVOutputSettingsAssistant
 //
@@ -101,6 +105,10 @@ func AVOutputSettingsAssistantFromID(id objc.ID) AVOutputSettingsAssistant {
 //   - [IAVOutputSettingsAssistant.VideoSettings]: A video settings dictionary.
 //   - [IAVOutputSettingsAssistant.SourceVideoFormat]: The format of the source video data.
 //   - [IAVOutputSettingsAssistant.SetSourceVideoFormat]
+//   - [IAVOutputSettingsAssistant.SourceVideoMinFrameDuration]: A time value that describes the minimum frame duration of the video data.
+//   - [IAVOutputSettingsAssistant.SetSourceVideoMinFrameDuration]
+//   - [IAVOutputSettingsAssistant.SourceVideoAverageFrameDuration]: A time value that describes the average frame duration of the video data.
+//   - [IAVOutputSettingsAssistant.SetSourceVideoAverageFrameDuration]
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVOutputSettingsAssistant
 type IAVOutputSettingsAssistant interface {
@@ -120,6 +128,12 @@ type IAVOutputSettingsAssistant interface {
 	// The format of the source video data.
 	SourceVideoFormat() coremedia.CMVideoFormatDescriptionRef
 	SetSourceVideoFormat(value coremedia.CMVideoFormatDescriptionRef)
+	// A time value that describes the minimum frame duration of the video data.
+	SourceVideoMinFrameDuration() coremedia.CMTime
+	SetSourceVideoMinFrameDuration(value coremedia.CMTime)
+	// A time value that describes the average frame duration of the video data.
+	SourceVideoAverageFrameDuration() coremedia.CMTime
+	SetSourceVideoAverageFrameDuration(value coremedia.CMTime)
 }
 
 // Init initializes the instance.
@@ -248,4 +262,50 @@ func (o AVOutputSettingsAssistant) SourceVideoFormat() coremedia.CMVideoFormatDe
 }
 func (o AVOutputSettingsAssistant) SetSourceVideoFormat(value coremedia.CMVideoFormatDescriptionRef) {
 	objc.Send[struct{}](o.ID, objc.Sel("setSourceVideoFormat:"), value)
+}
+
+// A time value that describes the minimum frame duration of the video data.
+//
+// # Discussion
+//
+// Setting this property enables the output settings assistant to generate
+// more complete video settings. After setting a value, requery the
+// [AVOutputSettingsAssistant.VideoSettings] property to get the latest
+// values.
+//
+// If the source of the video data is an instance of [AVAssetReaderOutput],
+// you can discover the minimum frame duration of your source asset using the
+// [AVAssetTrack] instance’s [AVAssetTrack.MinFrameDuration] property.
+//
+// The default value is `1/30`, which means the output settings assistant
+// assumes that the source video has a maximum frame rate of 30fps.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVOutputSettingsAssistant/sourceVideoMinFrameDuration
+func (o AVOutputSettingsAssistant) SourceVideoMinFrameDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](o.ID, objc.Sel("sourceVideoMinFrameDuration"))
+	return coremedia.CMTime(rv)
+}
+func (o AVOutputSettingsAssistant) SetSourceVideoMinFrameDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](o.ID, objc.Sel("setSourceVideoMinFrameDuration:"), value)
+}
+
+// A time value that describes the average frame duration of the video data.
+//
+// # Discussion
+//
+// Setting this property enables the output settings assistant to generate
+// more complete video settings. After setting a value, requery the
+// [AVOutputSettingsAssistant.VideoSettings] property to get the latest
+// values.
+//
+// The default value is `1/30`, which means the output settings assistant
+// assumes that your source video has a frame rate of 30fps.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVOutputSettingsAssistant/sourceVideoAverageFrameDuration
+func (o AVOutputSettingsAssistant) SourceVideoAverageFrameDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](o.ID, objc.Sel("sourceVideoAverageFrameDuration"))
+	return coremedia.CMTime(rv)
+}
+func (o AVOutputSettingsAssistant) SetSourceVideoAverageFrameDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](o.ID, objc.Sel("setSourceVideoAverageFrameDuration:"), value)
 }

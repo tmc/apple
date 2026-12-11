@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -59,6 +60,10 @@ func (ac AVPlayerItemVideoOutputClass) Alloc() AVPlayerItemVideoOutput {
 //
 //   - [AVPlayerItemVideoOutput.RequestNotificationOfMediaDataChangeWithAdvanceInterval]: Tells the receiver that the video out put client is entering a quiescent state.
 //
+// # Getting pixel buffer data
+//
+//   - [AVPlayerItemVideoOutput.HasNewPixelBufferForItemTime]: Returns a Boolean value that indicates whether video output is available for the specified item time.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemVideoOutput
 type AVPlayerItemVideoOutput struct {
 	AVPlayerItemOutput
@@ -90,6 +95,10 @@ func AVPlayerItemVideoOutputFromID(id objc.ID) AVPlayerItemVideoOutput {
 //
 //   - [IAVPlayerItemVideoOutput.RequestNotificationOfMediaDataChangeWithAdvanceInterval]: Tells the receiver that the video out put client is entering a quiescent state.
 //
+// # Getting pixel buffer data
+//
+//   - [IAVPlayerItemVideoOutput.HasNewPixelBufferForItemTime]: Returns a Boolean value that indicates whether video output is available for the specified item time.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemVideoOutput
 type IAVPlayerItemVideoOutput interface {
 	IAVPlayerItemOutput
@@ -112,6 +121,11 @@ type IAVPlayerItemVideoOutput interface {
 
 	// Tells the receiver that the video out put client is entering a quiescent state.
 	RequestNotificationOfMediaDataChangeWithAdvanceInterval(interval foundation.NSTimeInterval)
+
+	// Topic: Getting pixel buffer data
+
+	// Returns a Boolean value that indicates whether video output is available for the specified item time.
+	HasNewPixelBufferForItemTime(itemTime coremedia.CMTime) bool
 }
 
 // Init initializes the instance.
@@ -239,6 +253,31 @@ func (p AVPlayerItemVideoOutput) SetDelegateQueue(delegate AVPlayerItemOutputPul
 // [CVDisplayLink]: https://developer.apple.com/documentation/CoreVideo/CVDisplayLink
 func (p AVPlayerItemVideoOutput) RequestNotificationOfMediaDataChangeWithAdvanceInterval(interval foundation.NSTimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("requestNotificationOfMediaDataChangeWithAdvanceInterval:"), interval)
+}
+
+// Returns a Boolean value that indicates whether video output is available
+// for the specified item time.
+//
+// itemTime: The item time to query. The time value is relative to the [AVPlayerItem]
+// object with which the receiver is associated.
+//
+// # Return Value
+//
+// true if there is available video output that has not been previously
+// acquired or false if there is not.
+//
+// # Discussion
+//
+// This method returns true if the video data at the specified time has not
+// yet been acquired or is different from the video that was acquired
+// previously. If you require multiple objects to acquire video output from
+// the same [AVPlayerItem] object, you should create separate
+// [AVPlayerItemVideoOutput] objects for each.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemVideoOutput/hasNewPixelBuffer(forItemTime:)
+func (p AVPlayerItemVideoOutput) HasNewPixelBufferForItemTime(itemTime coremedia.CMTime) bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("hasNewPixelBufferForItemTime:"), itemTime)
+	return rv
 }
 
 // The delegate for the video output object.

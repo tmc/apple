@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -57,7 +58,9 @@ func (ac AVFrameRateRangeClass) Alloc() AVFrameRateRange {
 //
 // # Accessing properties
 //
+//   - [AVFrameRateRange.MaxFrameDuration]: The maximum frame duration supported by the range.
 //   - [AVFrameRateRange.MaxFrameRate]: The maximum frame rate supported by the range.
+//   - [AVFrameRateRange.MinFrameDuration]: The minimum frame duration supported by the range.
 //   - [AVFrameRateRange.MinFrameRate]: The minimum frame rate supported by the range.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFrameRateRange
@@ -79,7 +82,9 @@ func AVFrameRateRangeFromID(id objc.ID) AVFrameRateRange {
 //
 // # Accessing properties
 //
+//   - [IAVFrameRateRange.MaxFrameDuration]: The maximum frame duration supported by the range.
 //   - [IAVFrameRateRange.MaxFrameRate]: The maximum frame rate supported by the range.
+//   - [IAVFrameRateRange.MinFrameDuration]: The minimum frame duration supported by the range.
 //   - [IAVFrameRateRange.MinFrameRate]: The minimum frame rate supported by the range.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFrameRateRange
@@ -88,8 +93,12 @@ type IAVFrameRateRange interface {
 
 	// Topic: Accessing properties
 
+	// The maximum frame duration supported by the range.
+	MaxFrameDuration() coremedia.CMTime
 	// The maximum frame rate supported by the range.
 	MaxFrameRate() float64
+	// The minimum frame duration supported by the range.
+	MinFrameDuration() coremedia.CMTime
 	// The minimum frame rate supported by the range.
 	MinFrameRate() float64
 }
@@ -116,6 +125,19 @@ func NewAVFrameRateRange() AVFrameRateRange {
 // Deprecated: use NewAVFrameRateRange instead.
 var NewFrameRateRange = NewAVFrameRateRange
 
+// The maximum frame duration supported by the range.
+//
+// # Discussion
+//
+// This value is the reciprocal of [AVFrameRateRange.MinFrameRate], and
+// expresses the minimum frame rate as a duration.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVFrameRateRange/maxFrameDuration
+func (f AVFrameRateRange) MaxFrameDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](f.ID, objc.Sel("maxFrameDuration"))
+	return coremedia.CMTime(rv)
+}
+
 // The maximum frame rate supported by the range.
 //
 // # Discussion
@@ -126,6 +148,19 @@ var NewFrameRateRange = NewAVFrameRateRange
 func (f AVFrameRateRange) MaxFrameRate() float64 {
 	rv := objc.Send[float64](f.ID, objc.Sel("maxFrameRate"))
 	return rv
+}
+
+// The minimum frame duration supported by the range.
+//
+// # Discussion
+//
+// This value is the reciprocal of [AVFrameRateRange.MaxFrameRate], and
+// expresses the maximum frame rate as a duration.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVFrameRateRange/minFrameDuration
+func (f AVFrameRateRange) MinFrameDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](f.ID, objc.Sel("minFrameDuration"))
+	return coremedia.CMTime(rv)
 }
 
 // The minimum frame rate supported by the range.

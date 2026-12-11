@@ -74,6 +74,7 @@ func (ac AVDelegatingPlaybackCoordinatorClass) Alloc() AVDelegatingPlaybackCoord
 // # Coordinating state changes
 //
 //   - [AVDelegatingPlaybackCoordinator.CoordinateRateChangeToRateOptions]: Coordinates a rate change across all participants, waiting for others to become ready, if necessary.
+//   - [AVDelegatingPlaybackCoordinator.CoordinateSeekToTimeOptions]: Coordinates a seek to the specified time for all connected participants.
 //   - [AVDelegatingPlaybackCoordinator.TransitionToItemWithIdentifierProposingInitialTimingBasedOnTimebase]: Tells the coordinator to transition to a new item.
 //   - [AVDelegatingPlaybackCoordinator.ReapplyCurrentItemStateToPlaybackControlDelegate]: Tells the coordinator to reissue current play state commands to synchronize the current item to the state of other participants.
 //
@@ -112,6 +113,7 @@ func AVDelegatingPlaybackCoordinatorFromID(id objc.ID) AVDelegatingPlaybackCoord
 // # Coordinating state changes
 //
 //   - [IAVDelegatingPlaybackCoordinator.CoordinateRateChangeToRateOptions]: Coordinates a rate change across all participants, waiting for others to become ready, if necessary.
+//   - [IAVDelegatingPlaybackCoordinator.CoordinateSeekToTimeOptions]: Coordinates a seek to the specified time for all connected participants.
 //   - [IAVDelegatingPlaybackCoordinator.TransitionToItemWithIdentifierProposingInitialTimingBasedOnTimebase]: Tells the coordinator to transition to a new item.
 //   - [IAVDelegatingPlaybackCoordinator.ReapplyCurrentItemStateToPlaybackControlDelegate]: Tells the coordinator to reissue current play state commands to synchronize the current item to the state of other participants.
 //
@@ -138,6 +140,8 @@ type IAVDelegatingPlaybackCoordinator interface {
 
 	// Coordinates a rate change across all participants, waiting for others to become ready, if necessary.
 	CoordinateRateChangeToRateOptions(rate float32, options AVDelegatingPlaybackCoordinatorRateChangeOptions)
+	// Coordinates a seek to the specified time for all connected participants.
+	CoordinateSeekToTimeOptions(time coremedia.CMTime, options AVDelegatingPlaybackCoordinatorSeekOptions)
 	// Tells the coordinator to transition to a new item.
 	TransitionToItemWithIdentifierProposingInitialTimingBasedOnTimebase(itemIdentifier string, snapshotTimebase coremedia.CMTimebaseRef)
 	// Tells the coordinator to reissue current play state commands to synchronize the current item to the state of other participants.
@@ -226,6 +230,22 @@ func (d AVDelegatingPlaybackCoordinator) InitWithPlaybackControlDelegate(playbac
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinator/coordinateRateChange(to:options:)
 func (d AVDelegatingPlaybackCoordinator) CoordinateRateChangeToRateOptions(rate float32, options AVDelegatingPlaybackCoordinatorRateChangeOptions) {
 	objc.Send[struct{}](d.ID, objc.Sel("coordinateRateChangeToRate:options:"), rate, options)
+}
+
+// Coordinates a seek to the specified time for all connected participants.
+//
+// time: A time the group seeks to when the command ends.
+//
+// options: Additional configuration of the seek.
+//
+// # Discussion
+//
+// To end a suspension and also affect the group timing, see
+// [AVCoordinatedPlaybackSuspension.EndProposingNewTime].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinator/coordinateSeek(to:options:)
+func (d AVDelegatingPlaybackCoordinator) CoordinateSeekToTimeOptions(time coremedia.CMTime, options AVDelegatingPlaybackCoordinatorSeekOptions) {
+	objc.Send[struct{}](d.ID, objc.Sel("coordinateSeekToTime:options:"), time, options)
 }
 
 // Tells the coordinator to transition to a new item.

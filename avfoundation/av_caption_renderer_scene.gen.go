@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -57,6 +58,7 @@ func (ac AVCaptionRendererSceneClass) Alloc() AVCaptionRendererScene {
 //
 // # Inspecting the scene
 //
+//   - [AVCaptionRendererScene.TimeRange]: The time range during which the system doesn’t modify the scene.
 //   - [AVCaptionRendererScene.HasActiveCaptions]: A Boolean value that indicates whether the scene contains one or more active captions.
 //   - [AVCaptionRendererScene.NeedsPeriodicRefresh]: A Boolean value that indicates whether the scene requires redrawing while your app progresses through the content.
 //
@@ -80,6 +82,7 @@ func AVCaptionRendererSceneFromID(id objc.ID) AVCaptionRendererScene {
 //
 // # Inspecting the scene
 //
+//   - [IAVCaptionRendererScene.TimeRange]: The time range during which the system doesn’t modify the scene.
 //   - [IAVCaptionRendererScene.HasActiveCaptions]: A Boolean value that indicates whether the scene contains one or more active captions.
 //   - [IAVCaptionRendererScene.NeedsPeriodicRefresh]: A Boolean value that indicates whether the scene requires redrawing while your app progresses through the content.
 //
@@ -89,6 +92,8 @@ type IAVCaptionRendererScene interface {
 
 	// Topic: Inspecting the scene
 
+	// The time range during which the system doesn’t modify the scene.
+	TimeRange() coremedia.CMTimeRange
 	// A Boolean value that indicates whether the scene contains one or more active captions.
 	HasActiveCaptions() bool
 	// A Boolean value that indicates whether the scene requires redrawing while your app progresses through the content.
@@ -116,6 +121,14 @@ func NewAVCaptionRendererScene() AVCaptionRendererScene {
 
 // Deprecated: use NewAVCaptionRendererScene instead.
 var NewCaptionRendererScene = NewAVCaptionRendererScene
+
+// The time range during which the system doesn’t modify the scene.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRenderer/Scene/timeRange
+func (c AVCaptionRendererScene) TimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](c.ID, objc.Sel("timeRange"))
+	return coremedia.CMTimeRange(rv)
+}
 
 // A Boolean value that indicates whether the scene contains one or more
 // active captions.

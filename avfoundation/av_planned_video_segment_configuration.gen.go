@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -53,6 +54,10 @@ func (ac AVPlannedVideoSegmentConfigurationClass) Alloc() AVPlannedVideoSegmentC
 // its AVPlannedSegmentWritingRequest that are needed to prevent visual
 // artifacts on segment boundaries.
 //
+// # Creating a video segment configuration
+//
+//   - [AVPlannedVideoSegmentConfiguration.InitWithNumberOfFramesDuration]: Creates an instance of AVPlannedVideoSegmentConfiguration specifying the number of frames in and total duration of the segment.
+//
 // # Inspecting the configuration
 //
 //   - [AVPlannedVideoSegmentConfiguration.FrameCount]: The number of frames in this planned video segment.
@@ -76,6 +81,10 @@ func AVPlannedVideoSegmentConfigurationFromID(id objc.ID) AVPlannedVideoSegmentC
 
 // An interface definition for the [AVPlannedVideoSegmentConfiguration] class.
 //
+// # Creating a video segment configuration
+//
+//   - [IAVPlannedVideoSegmentConfiguration.InitWithNumberOfFramesDuration]: Creates an instance of AVPlannedVideoSegmentConfiguration specifying the number of frames in and total duration of the segment.
+//
 // # Inspecting the configuration
 //
 //   - [IAVPlannedVideoSegmentConfiguration.FrameCount]: The number of frames in this planned video segment.
@@ -83,6 +92,11 @@ func AVPlannedVideoSegmentConfigurationFromID(id objc.ID) AVPlannedVideoSegmentC
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedVideoSegmentConfiguration
 type IAVPlannedVideoSegmentConfiguration interface {
 	IAVPlannedSegmentConfiguration
+
+	// Topic: Creating a video segment configuration
+
+	// Creates an instance of AVPlannedVideoSegmentConfiguration specifying the number of frames in and total duration of the segment.
+	InitWithNumberOfFramesDuration(frameCount int, duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration
 
 	// Topic: Inspecting the configuration
 
@@ -111,6 +125,87 @@ func NewAVPlannedVideoSegmentConfiguration() AVPlannedVideoSegmentConfiguration 
 
 // Deprecated: use NewAVPlannedVideoSegmentConfiguration instead.
 var NewPlannedVideoSegmentConfiguration = NewAVPlannedVideoSegmentConfiguration
+
+// Creates an instance of AVPlannedSegmentConfiguration specifying the
+// duration of the planned segment.
+//
+// duration: The total duration of this planned segment. If an empty edit is included,
+// this duration may be larger than the sum of the durations of the samples in
+// this planned segment.
+//
+// # Return Value
+//
+// An instance of AVPlannedSegmentConfiguration, or nil if initialization
+// fails.
+//
+// # Discussion
+//
+// The duration parameter must be numeric and greater than 0. Otherwise, the
+// initializer throws NSInvalidArgumentException.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentConfiguration/init(duration:)
+func NewAVPlannedVideoSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
+	instance := getAVPlannedVideoSegmentConfigurationClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDuration:"), duration)
+	return AVPlannedVideoSegmentConfigurationFromID(rv)
+}
+
+// Deprecated: use NewAVPlannedVideoSegmentConfigurationWithDuration instead.
+var NewPlannedVideoSegmentConfigurationWithDuration = NewAVPlannedVideoSegmentConfigurationWithDuration
+
+// Creates an instance of AVPlannedVideoSegmentConfiguration specifying the
+// number of frames in and total duration of the segment.
+//
+// frameCount: The number of frames in this planned video segment.
+//
+// duration: The duration of this planned video segment.
+//
+// # Return Value
+//
+// An instance of AVPlannedVideoSegmentConfiguration.
+//
+// # Discussion
+//
+// For best results, frameCount and duration should be greater or equal to the
+// minimumFrameCount and minimumDuration of
+// AVPlannedVideoSegmentBoundaryGuidelines respectively. This initializer
+// throws NSInvalidArgumentException if frameCount is less than or equal to 0,
+// or duration is not numeric, or duration is less than or equal to 0.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlannedVideoSegmentConfiguration/init(numberOfFrames:duration:)
+func NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount int, duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
+	instance := getAVPlannedVideoSegmentConfigurationClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNumberOfFrames:duration:"), frameCount, duration)
+	return AVPlannedVideoSegmentConfigurationFromID(rv)
+}
+
+// Deprecated: use NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration instead.
+var NewPlannedVideoSegmentConfigurationWithNumberOfFramesDuration = NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration
+
+// Creates an instance of AVPlannedVideoSegmentConfiguration specifying the
+// number of frames in and total duration of the segment.
+//
+// frameCount: The number of frames in this planned video segment.
+//
+// duration: The duration of this planned video segment.
+//
+// # Return Value
+//
+// An instance of AVPlannedVideoSegmentConfiguration.
+//
+// # Discussion
+//
+// For best results, frameCount and duration should be greater or equal to the
+// minimumFrameCount and minimumDuration of
+// AVPlannedVideoSegmentBoundaryGuidelines respectively. This initializer
+// throws NSInvalidArgumentException if frameCount is less than or equal to 0,
+// or duration is not numeric, or duration is less than or equal to 0.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlannedVideoSegmentConfiguration/init(numberOfFrames:duration:)
+func (p AVPlannedVideoSegmentConfiguration) InitWithNumberOfFramesDuration(frameCount int, duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
+	rv := objc.Send[AVPlannedVideoSegmentConfiguration](p.ID, objc.Sel("initWithNumberOfFrames:duration:"), frameCount, duration)
+	return rv
+}
 
 // The number of frames in this planned video segment.
 //

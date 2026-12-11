@@ -6,6 +6,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/coregraphics"
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -69,6 +70,7 @@ func (ac AVCapturePhotoClass) Alloc() AVCapturePhoto {
 //
 //   - [AVCapturePhoto.ResolvedSettings]: The settings object that was used to request this photo capture.
 //   - [AVCapturePhoto.PhotoCount]: The 1-based index of this photo capture relative to other results from the same capture request.
+//   - [AVCapturePhoto.Timestamp]: The time at which the image was captured.
 //
 // # Accessing photo pixel data
 //
@@ -106,6 +108,7 @@ func AVCapturePhotoFromID(id objc.ID) AVCapturePhoto {
 //
 //   - [IAVCapturePhoto.ResolvedSettings]: The settings object that was used to request this photo capture.
 //   - [IAVCapturePhoto.PhotoCount]: The 1-based index of this photo capture relative to other results from the same capture request.
+//   - [IAVCapturePhoto.Timestamp]: The time at which the image was captured.
 //
 // # Accessing photo pixel data
 //
@@ -132,6 +135,8 @@ type IAVCapturePhoto interface {
 	ResolvedSettings() IAVCaptureResolvedPhotoSettings
 	// The 1-based index of this photo capture relative to other results from the same capture request.
 	PhotoCount() int
+	// The time at which the image was captured.
+	Timestamp() coremedia.CMTime
 
 	// Topic: Accessing photo pixel data
 
@@ -252,6 +257,20 @@ func (c AVCapturePhoto) ResolvedSettings() IAVCaptureResolvedPhotoSettings {
 func (c AVCapturePhoto) PhotoCount() int {
 	rv := objc.Send[int](c.ID, objc.Sel("photoCount"))
 	return rv
+}
+
+// The time at which the image was captured.
+//
+// # Discussion
+//
+// This timestamp is always synchronized to the [AVCaptureSession.MasterClock]
+// time of the [AVCaptureSession] object to which the photo output is
+// connected.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhoto/timestamp
+func (c AVCapturePhoto) Timestamp() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("timestamp"))
+	return coremedia.CMTime(rv)
 }
 
 // The uncompressed or RAW image sample buffer for the photo, if requested.

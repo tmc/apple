@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -99,7 +100,9 @@ func (ac AVMetadataItemClass) Alloc() AVMetadataItem {
 //
 // # Accessing timing
 //
+//   - [AVMetadataItem.Time]: The timestamp of the metadata item.
 //   - [AVMetadataItem.StartDate]: The start date of the timed metadata.
+//   - [AVMetadataItem.Duration]: The duration of the metadata item.
 //
 // # Accessing language support
 //
@@ -150,7 +153,9 @@ func AVMetadataItemFromID(id objc.ID) AVMetadataItem {
 //
 // # Accessing timing
 //
+//   - [IAVMetadataItem.Time]: The timestamp of the metadata item.
 //   - [IAVMetadataItem.StartDate]: The start date of the timed metadata.
+//   - [IAVMetadataItem.Duration]: The duration of the metadata item.
 //
 // # Accessing language support
 //
@@ -191,8 +196,12 @@ type IAVMetadataItem interface {
 
 	// Topic: Accessing timing
 
+	// The timestamp of the metadata item.
+	Time() coremedia.CMTime
 	// The start date of the timed metadata.
 	StartDate() foundation.NSDate
+	// The duration of the metadata item.
+	Duration() coremedia.CMTime
 
 	// Topic: Accessing language support
 
@@ -556,6 +565,14 @@ func (m AVMetadataItem) KeySpace() AVMetadataKeySpace {
 	return AVMetadataKeySpace(foundation.NSStringFromID(rv).String())
 }
 
+// The timestamp of the metadata item.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/time
+func (m AVMetadataItem) Time() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("time"))
+	return coremedia.CMTime(rv)
+}
+
 // The start date of the timed metadata.
 //
 // # Discussion
@@ -566,6 +583,14 @@ func (m AVMetadataItem) KeySpace() AVMetadataKeySpace {
 func (m AVMetadataItem) StartDate() foundation.NSDate {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("startDate"))
 	return foundation.NSDateFromID(objc.ID(rv))
+}
+
+// The duration of the metadata item.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/duration
+func (m AVMetadataItem) Duration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("duration"))
+	return coremedia.CMTime(rv)
 }
 
 // The locale of the metadata item.

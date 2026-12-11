@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -48,6 +49,7 @@ func (ac AVDelegatingPlaybackCoordinatorSeekCommandClass) Alloc() AVDelegatingPl
 //
 //   - [AVDelegatingPlaybackCoordinatorSeekCommand.ShouldBufferInAnticipationOfPlayback]: A Boolean value that indicates whether the player starts buffering in anticipation of a request to begin playback.
 //   - [AVDelegatingPlaybackCoordinatorSeekCommand.AnticipatedPlaybackRate]: The rate at which the coordinator expects playback to resume.
+//   - [AVDelegatingPlaybackCoordinatorSeekCommand.ItemTime]: The time to seek to in the item timeline.
 //   - [AVDelegatingPlaybackCoordinatorSeekCommand.CompletionDueDate]: The deadline by which the coordinator expects the delegate to handle the command.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorSeekCommand
@@ -71,6 +73,7 @@ func AVDelegatingPlaybackCoordinatorSeekCommandFromID(id objc.ID) AVDelegatingPl
 //
 //   - [IAVDelegatingPlaybackCoordinatorSeekCommand.ShouldBufferInAnticipationOfPlayback]: A Boolean value that indicates whether the player starts buffering in anticipation of a request to begin playback.
 //   - [IAVDelegatingPlaybackCoordinatorSeekCommand.AnticipatedPlaybackRate]: The rate at which the coordinator expects playback to resume.
+//   - [IAVDelegatingPlaybackCoordinatorSeekCommand.ItemTime]: The time to seek to in the item timeline.
 //   - [IAVDelegatingPlaybackCoordinatorSeekCommand.CompletionDueDate]: The deadline by which the coordinator expects the delegate to handle the command.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorSeekCommand
@@ -83,6 +86,8 @@ type IAVDelegatingPlaybackCoordinatorSeekCommand interface {
 	ShouldBufferInAnticipationOfPlayback() bool
 	// The rate at which the coordinator expects playback to resume.
 	AnticipatedPlaybackRate() float32
+	// The time to seek to in the item timeline.
+	ItemTime() coremedia.CMTime
 	// The deadline by which the coordinator expects the delegate to handle the command.
 	CompletionDueDate() foundation.NSDate
 }
@@ -124,6 +129,16 @@ func (d AVDelegatingPlaybackCoordinatorSeekCommand) ShouldBufferInAnticipationOf
 func (d AVDelegatingPlaybackCoordinatorSeekCommand) AnticipatedPlaybackRate() float32 {
 	rv := objc.Send[float32](d.ID, objc.Sel("anticipatedPlaybackRate"))
 	return rv
+}
+
+// The time to seek to in the item timeline.
+//
+// # Discussion
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorSeekCommand/itemTime
+func (d AVDelegatingPlaybackCoordinatorSeekCommand) ItemTime() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](d.ID, objc.Sel("itemTime"))
+	return coremedia.CMTime(rv)
 }
 
 // The deadline by which the coordinator expects the delegate to handle the

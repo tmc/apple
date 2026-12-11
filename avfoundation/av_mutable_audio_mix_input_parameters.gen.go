@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -43,6 +44,19 @@ func (ac AVMutableAudioMixInputParametersClass) Alloc() AVMutableAudioMixInputPa
 
 // The parameters you use when adding an audio track to a mix.
 //
+// # Managing the track ID
+//
+//   - [AVMutableAudioMixInputParameters.SetTrackID]: The identifier of the audio track to which the parameters should be applied.
+//
+// # Setting the volume
+//
+//   - [AVMutableAudioMixInputParameters.SetVolumeAtTime]: Sets the value of the audio volume starting at the specified time.
+//   - [AVMutableAudioMixInputParameters.SetVolumeRampFromStartVolumeToEndVolumeTimeRange]: Sets a volume ramp to apply during a specified time range.
+//
+// # Time pitch settings
+//
+//   - [AVMutableAudioMixInputParameters.SetAudioTimePitchAlgorithm]: The processing algorithm used to manage audio pitch for scaled audio edits.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMixInputParameters
 type AVMutableAudioMixInputParameters struct {
 	AVAudioMixInputParameters
@@ -60,9 +74,39 @@ func AVMutableAudioMixInputParametersFromID(id objc.ID) AVMutableAudioMixInputPa
 
 // An interface definition for the [AVMutableAudioMixInputParameters] class.
 //
+// # Managing the track ID
+//
+//   - [IAVMutableAudioMixInputParameters.SetTrackID]: The identifier of the audio track to which the parameters should be applied.
+//
+// # Setting the volume
+//
+//   - [IAVMutableAudioMixInputParameters.SetVolumeAtTime]: Sets the value of the audio volume starting at the specified time.
+//   - [IAVMutableAudioMixInputParameters.SetVolumeRampFromStartVolumeToEndVolumeTimeRange]: Sets a volume ramp to apply during a specified time range.
+//
+// # Time pitch settings
+//
+//   - [IAVMutableAudioMixInputParameters.SetAudioTimePitchAlgorithm]: The processing algorithm used to manage audio pitch for scaled audio edits.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMixInputParameters
 type IAVMutableAudioMixInputParameters interface {
 	IAVAudioMixInputParameters
+
+	// Topic: Managing the track ID
+
+	// The identifier of the audio track to which the parameters should be applied.
+	SetTrackID(value coremedia.CMPersistentTrackID)
+
+	// Topic: Setting the volume
+
+	// Sets the value of the audio volume starting at the specified time.
+	SetVolumeAtTime(volume float32, time coremedia.CMTime)
+	// Sets a volume ramp to apply during a specified time range.
+	SetVolumeRampFromStartVolumeToEndVolumeTimeRange(startVolume float32, endVolume float32, timeRange coremedia.CMTimeRange)
+
+	// Topic: Time pitch settings
+
+	// The processing algorithm used to manage audio pitch for scaled audio edits.
+	SetAudioTimePitchAlgorithm(value AVAudioTimePitchAlgorithm)
 }
 
 // Init initializes the instance.
@@ -105,6 +149,36 @@ func NewAVMutableAudioMixInputParametersWithTrack(track IAVAssetTrack) AVMutable
 // Deprecated: use NewAVMutableAudioMixInputParametersWithTrack instead.
 var NewMutableAudioMixInputParametersWithTrack = NewAVMutableAudioMixInputParametersWithTrack
 
+// Sets the value of the audio volume starting at the specified time.
+//
+// volume: The volume. The value must be between `0.0` and `1.0`.
+//
+// time: The start time at which to set the volume.
+//
+// # Discussion
+//
+// This method adds a volume ramp starting at `time`. This volume setting
+// remains in effect until the end of the track unless you set a different
+// volume level to start at a later time.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMixInputParameters/setVolume(_:at:)
+func (m AVMutableAudioMixInputParameters) SetVolumeAtTime(volume float32, time coremedia.CMTime) {
+	objc.Send[struct{}](m.ID, objc.Sel("setVolume:atTime:"), volume, time)
+}
+
+// Sets a volume ramp to apply during a specified time range.
+//
+// startVolume: The starting volume. The value must be between `0.0` and 1.0.
+//
+// endVolume: The end volume. The value must be between `0.0` and `1.0`.
+//
+// timeRange: The time range over which to apply the ramp.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMixInputParameters/setVolumeRamp(fromStartVolume:toEndVolume:timeRange:)
+func (m AVMutableAudioMixInputParameters) SetVolumeRampFromStartVolumeToEndVolumeTimeRange(startVolume float32, endVolume float32, timeRange coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("setVolumeRampFromStartVolume:toEndVolume:timeRange:"), startVolume, endVolume, timeRange)
+}
+
 // Creates a mutable input parameters object.
 //
 // # Return Value
@@ -119,4 +193,18 @@ var NewMutableAudioMixInputParametersWithTrack = NewAVMutableAudioMixInputParame
 func (_AVMutableAudioMixInputParametersClass AVMutableAudioMixInputParametersClass) AudioMixInputParameters() AVMutableAudioMixInputParameters {
 	rv := objc.Send[objc.ID](objc.ID(_AVMutableAudioMixInputParametersClass.class), objc.Sel("audioMixInputParameters"))
 	return AVMutableAudioMixInputParametersFromID(rv)
+}
+
+// SetTrackID sets the trackID property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMixInputParameters/trackID
+func (m AVMutableAudioMixInputParameters) SetTrackID(value coremedia.CMPersistentTrackID) {
+	objc.Send[struct{}](m.ID, objc.Sel("setTrackID:"), value)
+}
+
+// SetAudioTimePitchAlgorithm sets the audioTimePitchAlgorithm property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMixInputParameters/audioTimePitchAlgorithm
+func (m AVMutableAudioMixInputParameters) SetAudioTimePitchAlgorithm(value AVAudioTimePitchAlgorithm) {
+	objc.Send[struct{}](m.ID, objc.Sel("setAudioTimePitchAlgorithm:"), objc.String(string(value)))
 }

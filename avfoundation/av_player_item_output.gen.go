@@ -5,6 +5,9 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/coremedia"
+	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -51,6 +54,12 @@ func (ac AVPlayerItemOutputClass) Alloc() AVPlayerItemOutput {
 // timebase of the item. It also provides an option to suppress rendering of
 // the output associated with the specific instance of this class.
 //
+// # Time conversion
+//
+//   - [AVPlayerItemOutput.ItemTimeForHostTime]: Converts a host time, specified in seconds, to the item’s timebase.
+//   - [AVPlayerItemOutput.ItemTimeForMachAbsoluteTime]: Converts a Mach host time to the item’s timebase.
+//   - [AVPlayerItemOutput.ItemTimeForCVTimeStamp]: Converts a Core Video timestamp to the item’s timebase.
+//
 // # Configuring the playback options
 //
 //   - [AVPlayerItemOutput.SuppressesPlayerRendering]: A Boolean value that indicates whether the player object renders the receiver’s output.
@@ -74,6 +83,12 @@ func AVPlayerItemOutputFromID(id objc.ID) AVPlayerItemOutput {
 
 // An interface definition for the [AVPlayerItemOutput] class.
 //
+// # Time conversion
+//
+//   - [IAVPlayerItemOutput.ItemTimeForHostTime]: Converts a host time, specified in seconds, to the item’s timebase.
+//   - [IAVPlayerItemOutput.ItemTimeForMachAbsoluteTime]: Converts a Mach host time to the item’s timebase.
+//   - [IAVPlayerItemOutput.ItemTimeForCVTimeStamp]: Converts a Core Video timestamp to the item’s timebase.
+//
 // # Configuring the playback options
 //
 //   - [IAVPlayerItemOutput.SuppressesPlayerRendering]: A Boolean value that indicates whether the player object renders the receiver’s output.
@@ -82,6 +97,15 @@ func AVPlayerItemOutputFromID(id objc.ID) AVPlayerItemOutput {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemOutput
 type IAVPlayerItemOutput interface {
 	objectivec.IObject
+
+	// Topic: Time conversion
+
+	// Converts a host time, specified in seconds, to the item’s timebase.
+	ItemTimeForHostTime(hostTimeInSeconds corefoundation.CFTimeInterval) coremedia.CMTime
+	// Converts a Mach host time to the item’s timebase.
+	ItemTimeForMachAbsoluteTime(machAbsoluteTime int64) coremedia.CMTime
+	// Converts a Core Video timestamp to the item’s timebase.
+	ItemTimeForCVTimeStamp(timestamp corevideo.CVTimeStamp) coremedia.CMTime
 
 	// Topic: Configuring the playback options
 
@@ -111,6 +135,64 @@ func NewAVPlayerItemOutput() AVPlayerItemOutput {
 
 // Deprecated: use NewAVPlayerItemOutput instead.
 var NewPlayerItemOutput = NewAVPlayerItemOutput
+
+// Converts a host time, specified in seconds, to the item’s timebase.
+//
+// hostTimeInSeconds: A host time value, specified in seconds. For example, you might specify the
+// time value returned by the [CACurrentMediaTime()] function or the timestamp
+// from a [CADisplayLink] object for this parameter.
+//
+// # Return Value
+//
+// The equivalent time in the item’s timebase.
+//
+// # Discussion
+//
+// The timestamp associated with a [CADisplayLink] object represents the time
+// of the most recent screen refresh, which is usually a time in the past. If
+// you want to find the time associated with the next screen refresh, you need
+// to increment the timestamp by the value in the display link’s `duration`
+// property.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemOutput/itemTime(forHostTime:)
+//
+// [CACurrentMediaTime()]: https://developer.apple.com/documentation/QuartzCore/CACurrentMediaTime()
+// [CADisplayLink]: https://developer.apple.com/documentation/QuartzCore/CADisplayLink
+//
+// [CADisplayLink]: https://developer.apple.com/documentation/QuartzCore/CADisplayLink
+func (p AVPlayerItemOutput) ItemTimeForHostTime(hostTimeInSeconds corefoundation.CFTimeInterval) coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("itemTimeForHostTime:"), hostTimeInSeconds)
+	return coremedia.CMTime(rv)
+}
+
+// Converts a Mach host time to the item’s timebase.
+//
+// machAbsoluteTime: The Mach host time to convert. You typically retrieve this value using the
+// `mach_absolute_time` function.
+//
+// # Return Value
+//
+// The equivalent time in the item’s timebase.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemOutput/itemTime(forMachAbsoluteTime:)
+func (p AVPlayerItemOutput) ItemTimeForMachAbsoluteTime(machAbsoluteTime int64) coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("itemTimeForMachAbsoluteTime:"), machAbsoluteTime)
+	return coremedia.CMTime(rv)
+}
+
+// Converts a Core Video timestamp to the item’s timebase.
+//
+// timestamp: A timestamp value provided by the Core Video framework.
+//
+// # Return Value
+//
+// The equivalent time in the item’s timebase.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemOutput/itemTime(for:)
+func (p AVPlayerItemOutput) ItemTimeForCVTimeStamp(timestamp corevideo.CVTimeStamp) coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("itemTimeForCVTimeStamp:"), timestamp)
+	return coremedia.CMTime(rv)
+}
 
 // A Boolean value that indicates whether the player object renders the
 // receiver’s output.

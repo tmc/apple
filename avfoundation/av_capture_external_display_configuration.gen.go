@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -55,6 +56,8 @@ func (ac AVCaptureExternalDisplayConfigurationClass) Alloc() AVCaptureExternalDi
 //
 //   - [AVCaptureExternalDisplayConfiguration.BypassColorSpaceConversion]: A property indicating whether the color space of the configurator’s preview layer should be preserved on the output display by avoiding color space conversions.
 //   - [AVCaptureExternalDisplayConfiguration.SetBypassColorSpaceConversion]
+//   - [AVCaptureExternalDisplayConfiguration.PreferredResolution]: Your preferred external display resolution.
+//   - [AVCaptureExternalDisplayConfiguration.SetPreferredResolution]
 //   - [AVCaptureExternalDisplayConfiguration.ShouldMatchFrameRate]: A property indicating whether the frame rate of the external display should be configured to match the camera’s frame rate.
 //   - [AVCaptureExternalDisplayConfiguration.SetShouldMatchFrameRate]
 //
@@ -80,6 +83,8 @@ func AVCaptureExternalDisplayConfigurationFromID(id objc.ID) AVCaptureExternalDi
 //
 //   - [IAVCaptureExternalDisplayConfiguration.BypassColorSpaceConversion]: A property indicating whether the color space of the configurator’s preview layer should be preserved on the output display by avoiding color space conversions.
 //   - [IAVCaptureExternalDisplayConfiguration.SetBypassColorSpaceConversion]
+//   - [IAVCaptureExternalDisplayConfiguration.PreferredResolution]: Your preferred external display resolution.
+//   - [IAVCaptureExternalDisplayConfiguration.SetPreferredResolution]
 //   - [IAVCaptureExternalDisplayConfiguration.ShouldMatchFrameRate]: A property indicating whether the frame rate of the external display should be configured to match the camera’s frame rate.
 //   - [IAVCaptureExternalDisplayConfiguration.SetShouldMatchFrameRate]
 //
@@ -92,6 +97,9 @@ type IAVCaptureExternalDisplayConfiguration interface {
 	// A property indicating whether the color space of the configurator’s preview layer should be preserved on the output display by avoiding color space conversions.
 	BypassColorSpaceConversion() bool
 	SetBypassColorSpaceConversion(value bool)
+	// Your preferred external display resolution.
+	PreferredResolution() coremedia.CMVideoDimensions
+	SetPreferredResolution(value coremedia.CMVideoDimensions)
 	// A property indicating whether the frame rate of the external display should be configured to match the camera’s frame rate.
 	ShouldMatchFrameRate() bool
 	SetShouldMatchFrameRate(value bool)
@@ -139,6 +147,23 @@ func (c AVCaptureExternalDisplayConfiguration) BypassColorSpaceConversion() bool
 }
 func (c AVCaptureExternalDisplayConfiguration) SetBypassColorSpaceConversion(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setBypassColorSpaceConversion:"), value)
+}
+
+// Your preferred external display resolution.
+//
+// # Discussion
+//
+// Use [AVCaptureExternalDisplayConfiguration.PreferredResolution] to set your
+// desired resolution of the external display. When left at the default value
+// of { 0, 0 }, the native resolution of the external display is used.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureExternalDisplayConfiguration/preferredResolution
+func (c AVCaptureExternalDisplayConfiguration) PreferredResolution() coremedia.CMVideoDimensions {
+	rv := objc.Send[coremedia.CMVideoDimensions](c.ID, objc.Sel("preferredResolution"))
+	return coremedia.CMVideoDimensions(rv)
+}
+func (c AVCaptureExternalDisplayConfiguration) SetPreferredResolution(value coremedia.CMVideoDimensions) {
+	objc.Send[struct{}](c.ID, objc.Sel("setPreferredResolution:"), value)
 }
 
 // A property indicating whether the frame rate of the external display should

@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -56,6 +57,24 @@ func (ac AVMutableCompositionTrackClass) Alloc() AVMutableCompositionTrack {
 // whether they meet the constraints by calling the
 // [AVMutableCompositionTrack.ValidateTrackSegmentsError] method.
 //
+// # Configuring track properties
+//
+//   - [AVMutableCompositionTrack.SetEnabled]: A Boolean value that indicates whether the tracks is in an enabled state.
+//   - [AVMutableCompositionTrack.SetNaturalTimeScale]: The time scale in which you can perform time-based operations without extra numerical conversion.
+//   - [AVMutableCompositionTrack.SetLanguageCode]: The language associated with the track, as an ISO 639-2/T language code.
+//   - [AVMutableCompositionTrack.SetExtendedLanguageTag]: The language tag associated with the track, as an RFC 4646 language tag.
+//   - [AVMutableCompositionTrack.SetPreferredTransform]: The preferred transformation of the visual media data for display purposes.
+//   - [AVMutableCompositionTrack.SetPreferredVolume]: The volume the track prefers for its audible media data.
+//
+// # Managing time ranges
+//
+//   - [AVMutableCompositionTrack.SetSegments]: The track segments that a composition track contains.
+//   - [AVMutableCompositionTrack.InsertEmptyTimeRange]: Adds or extends an empty time range within the track.
+//   - [AVMutableCompositionTrack.InsertTimeRangeOfTrackAtTimeError]: Inserts a time range of media from a source track into a composition track.
+//   - [AVMutableCompositionTrack.InsertTimeRangesOfTracksAtTimeError]: Inserts the time ranges of multiple source tracks into a track of a composition.
+//   - [AVMutableCompositionTrack.RemoveTimeRange]: Removes a time range of media from a composition track.
+//   - [AVMutableCompositionTrack.ScaleTimeRangeToDuration]: Changes the duration of a time range of the track.
+//
 // # Associating tracks
 //
 //   - [AVMutableCompositionTrack.AddTrackAssociationToTrackType]: Establishes a track association of a specific type between two tracks.
@@ -87,6 +106,24 @@ func AVMutableCompositionTrackFromID(id objc.ID) AVMutableCompositionTrack {
 
 // An interface definition for the [AVMutableCompositionTrack] class.
 //
+// # Configuring track properties
+//
+//   - [IAVMutableCompositionTrack.SetEnabled]: A Boolean value that indicates whether the tracks is in an enabled state.
+//   - [IAVMutableCompositionTrack.SetNaturalTimeScale]: The time scale in which you can perform time-based operations without extra numerical conversion.
+//   - [IAVMutableCompositionTrack.SetLanguageCode]: The language associated with the track, as an ISO 639-2/T language code.
+//   - [IAVMutableCompositionTrack.SetExtendedLanguageTag]: The language tag associated with the track, as an RFC 4646 language tag.
+//   - [IAVMutableCompositionTrack.SetPreferredTransform]: The preferred transformation of the visual media data for display purposes.
+//   - [IAVMutableCompositionTrack.SetPreferredVolume]: The volume the track prefers for its audible media data.
+//
+// # Managing time ranges
+//
+//   - [IAVMutableCompositionTrack.SetSegments]: The track segments that a composition track contains.
+//   - [IAVMutableCompositionTrack.InsertEmptyTimeRange]: Adds or extends an empty time range within the track.
+//   - [IAVMutableCompositionTrack.InsertTimeRangeOfTrackAtTimeError]: Inserts a time range of media from a source track into a composition track.
+//   - [IAVMutableCompositionTrack.InsertTimeRangesOfTracksAtTimeError]: Inserts the time ranges of multiple source tracks into a track of a composition.
+//   - [IAVMutableCompositionTrack.RemoveTimeRange]: Removes a time range of media from a composition track.
+//   - [IAVMutableCompositionTrack.ScaleTimeRangeToDuration]: Changes the duration of a time range of the track.
+//
 // # Associating tracks
 //
 //   - [IAVMutableCompositionTrack.AddTrackAssociationToTrackType]: Establishes a track association of a specific type between two tracks.
@@ -103,6 +140,36 @@ func AVMutableCompositionTrackFromID(id objc.ID) AVMutableCompositionTrack {
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack
 type IAVMutableCompositionTrack interface {
 	IAVCompositionTrack
+
+	// Topic: Configuring track properties
+
+	// A Boolean value that indicates whether the tracks is in an enabled state.
+	SetEnabled(value bool)
+	// The time scale in which you can perform time-based operations without extra numerical conversion.
+	SetNaturalTimeScale(value coremedia.CMTimeScale)
+	// The language associated with the track, as an ISO 639-2/T language code.
+	SetLanguageCode(value string)
+	// The language tag associated with the track, as an RFC 4646 language tag.
+	SetExtendedLanguageTag(value string)
+	// The preferred transformation of the visual media data for display purposes.
+	SetPreferredTransform(value corefoundation.CGAffineTransform)
+	// The volume the track prefers for its audible media data.
+	SetPreferredVolume(value float32)
+
+	// Topic: Managing time ranges
+
+	// The track segments that a composition track contains.
+	SetSegments(value []AVCompositionTrackSegment)
+	// Adds or extends an empty time range within the track.
+	InsertEmptyTimeRange(timeRange coremedia.CMTimeRange)
+	// Inserts a time range of media from a source track into a composition track.
+	InsertTimeRangeOfTrackAtTimeError(timeRange coremedia.CMTimeRange, track IAVAssetTrack, startTime coremedia.CMTime) (bool, error)
+	// Inserts the time ranges of multiple source tracks into a track of a composition.
+	InsertTimeRangesOfTracksAtTimeError(timeRanges []foundation.NSValue, tracks []AVAssetTrack, startTime coremedia.CMTime) (bool, error)
+	// Removes a time range of media from a composition track.
+	RemoveTimeRange(timeRange coremedia.CMTimeRange)
+	// Changes the duration of a time range of the track.
+	ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime)
 
 	// Topic: Associating tracks
 
@@ -143,6 +210,88 @@ func NewAVMutableCompositionTrack() AVMutableCompositionTrack {
 
 // Deprecated: use NewAVMutableCompositionTrack instead.
 var NewMutableCompositionTrack = NewAVMutableCompositionTrack
+
+// Adds or extends an empty time range within the track.
+//
+// timeRange: The empty time range to insert.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/insertEmptyTimeRange(_:)
+func (m AVMutableCompositionTrack) InsertEmptyTimeRange(timeRange coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
+}
+
+// Inserts a time range of media from a source track into a composition track.
+//
+// timeRange: The time range of media in the source track to add.
+//
+// track: The source asset track that contains the media to add.
+//
+// startTime: A start time within the composition track to insert the time range.
+//
+// # Discussion
+//
+// The time range you insert presents at its natural duration and rate. If
+// necessary, you can scale it to a different duration by calling the
+// [AVMutableCompositionTrack.ScaleTimeRangeToDuration] method.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/insertTimeRange(_:of:at:)
+func (m AVMutableCompositionTrack) InsertTimeRangeOfTrackAtTimeError(timeRange coremedia.CMTimeRange, track IAVAssetTrack, startTime coremedia.CMTime) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[bool](m.ID, objc.Sel("insertTimeRange:ofTrack:atTime:error:"), timeRange, track, startTime, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("insertTimeRange:ofTrack:atTime:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+
+// Inserts the time ranges of multiple source tracks into a track of a
+// composition.
+//
+// timeRanges: The time ranges of media in the source tracks to insert.
+//
+// tracks: The source asset tracks that contain the media to insert.
+//
+// startTime: A start time within composition the track to insert the time range.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/insertTimeRanges(_:of:at:)
+func (m AVMutableCompositionTrack) InsertTimeRangesOfTracksAtTimeError(timeRanges []foundation.NSValue, tracks []AVAssetTrack, startTime coremedia.CMTime) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[bool](m.ID, objc.Sel("insertTimeRanges:ofTracks:atTime:error:"), objectivec.IObjectSliceToNSArray(timeRanges), objectivec.IObjectSliceToNSArray(tracks), startTime, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("insertTimeRanges:ofTracks:atTime:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+
+// Removes a time range of media from a composition track.
+//
+// timeRange: The time range to remove.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/removeTimeRange(_:)
+func (m AVMutableCompositionTrack) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("removeTimeRange:"), timeRange)
+}
+
+// Changes the duration of a time range of the track.
+//
+// timeRange: The time range to scale.
+//
+// duration: A new duration value.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/scaleTimeRange(_:toDuration:)
+func (m AVMutableCompositionTrack) ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime) {
+	objc.Send[struct{}](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
+}
 
 // Establishes a track association of a specific type between two tracks.
 //
@@ -196,4 +345,53 @@ func (m AVMutableCompositionTrack) ValidateTrackSegmentsError(trackSegments []AV
 	}
 	return rv, nil
 
+}
+
+// SetEnabled sets the enabled property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/isEnabled
+func (m AVMutableCompositionTrack) SetEnabled(value bool) {
+	objc.Send[struct{}](m.ID, objc.Sel("setEnabled:"), value)
+}
+
+// SetNaturalTimeScale sets the naturalTimeScale property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/naturalTimeScale
+func (m AVMutableCompositionTrack) SetNaturalTimeScale(value coremedia.CMTimeScale) {
+	objc.Send[struct{}](m.ID, objc.Sel("setNaturalTimeScale:"), value)
+}
+
+// SetLanguageCode sets the languageCode property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/languageCode
+func (m AVMutableCompositionTrack) SetLanguageCode(value string) {
+	objc.Send[struct{}](m.ID, objc.Sel("setLanguageCode:"), objc.String(value))
+}
+
+// SetExtendedLanguageTag sets the extendedLanguageTag property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/extendedLanguageTag
+func (m AVMutableCompositionTrack) SetExtendedLanguageTag(value string) {
+	objc.Send[struct{}](m.ID, objc.Sel("setExtendedLanguageTag:"), objc.String(value))
+}
+
+// SetPreferredTransform sets the preferredTransform property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/preferredTransform
+func (m AVMutableCompositionTrack) SetPreferredTransform(value corefoundation.CGAffineTransform) {
+	objc.Send[struct{}](m.ID, objc.Sel("setPreferredTransform:"), value)
+}
+
+// SetPreferredVolume sets the preferredVolume property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/preferredVolume
+func (m AVMutableCompositionTrack) SetPreferredVolume(value float32) {
+	objc.Send[struct{}](m.ID, objc.Sel("setPreferredVolume:"), value)
+}
+
+// SetSegments sets the segments property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/segments
+func (m AVMutableCompositionTrack) SetSegments(value []AVCompositionTrackSegment) {
+	objc.Send[struct{}](m.ID, objc.Sel("setSegments:"), objectivec.IObjectSliceToNSArray(value))
 }

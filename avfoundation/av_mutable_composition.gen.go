@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -58,6 +59,16 @@ func (ac AVMutableCompositionClass) Alloc() AVMutableComposition {
 //   - [AVMutableComposition.AddMutableTrackWithMediaTypePreferredTrackID]: Adds an empty track to a composition.
 //   - [AVMutableComposition.RemoveTrack]: Removes a specified track from the composition.
 //
+// # Managing time ranges
+//
+//   - [AVMutableComposition.RemoveTimeRange]: Removes a specified time range from all tracks of the composition.
+//   - [AVMutableComposition.ScaleTimeRangeToDuration]: Changes the duration of all tracks in a given time range.
+//   - [AVMutableComposition.InsertEmptyTimeRange]: Adds or extends an empty time range within all tracks of the composition.
+//
+// # Configuring video size
+//
+//   - [AVMutableComposition.SetNaturalSize]: The encoded or authored size of the visual portion of the asset.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition
 type AVMutableComposition struct {
 	AVComposition
@@ -81,6 +92,16 @@ func AVMutableCompositionFromID(id objc.ID) AVMutableComposition {
 //   - [IAVMutableComposition.AddMutableTrackWithMediaTypePreferredTrackID]: Adds an empty track to a composition.
 //   - [IAVMutableComposition.RemoveTrack]: Removes a specified track from the composition.
 //
+// # Managing time ranges
+//
+//   - [IAVMutableComposition.RemoveTimeRange]: Removes a specified time range from all tracks of the composition.
+//   - [IAVMutableComposition.ScaleTimeRangeToDuration]: Changes the duration of all tracks in a given time range.
+//   - [IAVMutableComposition.InsertEmptyTimeRange]: Adds or extends an empty time range within all tracks of the composition.
+//
+// # Configuring video size
+//
+//   - [IAVMutableComposition.SetNaturalSize]: The encoded or authored size of the visual portion of the asset.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition
 type IAVMutableComposition interface {
 	IAVComposition
@@ -93,6 +114,20 @@ type IAVMutableComposition interface {
 	AddMutableTrackWithMediaTypePreferredTrackID(mediaType AVMediaType, preferredTrackID coremedia.CMPersistentTrackID) IAVMutableCompositionTrack
 	// Removes a specified track from the composition.
 	RemoveTrack(track IAVCompositionTrack)
+
+	// Topic: Managing time ranges
+
+	// Removes a specified time range from all tracks of the composition.
+	RemoveTimeRange(timeRange coremedia.CMTimeRange)
+	// Changes the duration of all tracks in a given time range.
+	ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime)
+	// Adds or extends an empty time range within all tracks of the composition.
+	InsertEmptyTimeRange(timeRange coremedia.CMTimeRange)
+
+	// Topic: Configuring video size
+
+	// The encoded or authored size of the visual portion of the asset.
+	SetNaturalSize(value corefoundation.CGSize)
 
 	// Adds a group of empty tracks associated with a cinematic asset to a mutable composition.
 	AddTracksForCinematicAssetInfoPreferredStartingTrackID(assetInfo unsafe.Pointer, preferredStartingTrackID coremedia.CMPersistentTrackID) unsafe.Pointer
@@ -212,6 +247,56 @@ func (m AVMutableComposition) RemoveTrack(track IAVCompositionTrack) {
 	objc.Send[struct{}](m.ID, objc.Sel("removeTrack:"), track)
 }
 
+// Removes a specified time range from all tracks of the composition.
+//
+// timeRange: The time range to remove.
+//
+// # Discussion
+//
+// After removing, existing content after the time range moves forward in the
+// composition timeline.
+//
+// Removing a time range doesn’t remove any existing tracks from the
+// composition, even if removing it results in an empty track. Instead, it
+// removes or truncates track segments that intersect with the time range.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/removeTimeRange(_:)
+func (m AVMutableComposition) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("removeTimeRange:"), timeRange)
+}
+
+// Changes the duration of all tracks in a given time range.
+//
+// timeRange: The time range of the composition to scale.
+//
+// duration: The new time range duration.
+//
+// # Discussion
+//
+// A composition presents each track segment affected by the scaling operation
+// at a rate equal to `source.duration / target.duration` of its resulting
+// time mapping.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/scaleTimeRange(_:toDuration:)
+func (m AVMutableComposition) ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime) {
+	objc.Send[struct{}](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
+}
+
+// Adds or extends an empty time range within all tracks of the composition.
+//
+// timeRange: The empty time range to insert.
+//
+// # Discussion
+//
+// Inserting an empty time range pushes out existing content by the time
+// range’s duration. Use this method to reserve a time range in the
+// composition for a subsequently created track to present its media.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/insertEmptyTimeRange(_:)
+func (m AVMutableComposition) InsertEmptyTimeRange(timeRange coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
+}
+
 // Adds a group of empty tracks associated with a cinematic asset to a mutable
 // composition.
 //
@@ -239,4 +324,11 @@ func (m AVMutableComposition) AddTracksForCinematicAssetInfoPreferredStartingTra
 func (_AVMutableCompositionClass AVMutableCompositionClass) Composition() AVMutableComposition {
 	rv := objc.Send[objc.ID](objc.ID(_AVMutableCompositionClass.class), objc.Sel("composition"))
 	return AVMutableCompositionFromID(rv)
+}
+
+// SetNaturalSize sets the naturalSize property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/naturalSize
+func (m AVMutableComposition) SetNaturalSize(value corefoundation.CGSize) {
+	objc.Send[struct{}](m.ID, objc.Sel("setNaturalSize:"), value)
 }

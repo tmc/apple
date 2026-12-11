@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -47,6 +48,14 @@ func (ac AVPlannedSegmentConfigurationClass) Alloc() AVPlannedSegmentConfigurati
 // AVAssetWritingPlanner. Subclasses of this type that are used from Swift
 // must fulfill the requirements of a Sendable type.
 //
+// # Creating a segment configuration
+//
+//   - [AVPlannedSegmentConfiguration.InitWithDuration]: Creates an instance of AVPlannedSegmentConfiguration specifying the duration of the planned segment.
+//
+// # Inspecting the configuration
+//
+//   - [AVPlannedSegmentConfiguration.Duration]: The duration of this planned segment.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentConfiguration
 type AVPlannedSegmentConfiguration struct {
 	objectivec.Object
@@ -67,9 +76,27 @@ func AVPlannedSegmentConfigurationFromID(id objc.ID) AVPlannedSegmentConfigurati
 
 // An interface definition for the [AVPlannedSegmentConfiguration] class.
 //
+// # Creating a segment configuration
+//
+//   - [IAVPlannedSegmentConfiguration.InitWithDuration]: Creates an instance of AVPlannedSegmentConfiguration specifying the duration of the planned segment.
+//
+// # Inspecting the configuration
+//
+//   - [IAVPlannedSegmentConfiguration.Duration]: The duration of this planned segment.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentConfiguration
 type IAVPlannedSegmentConfiguration interface {
 	objectivec.IObject
+
+	// Topic: Creating a segment configuration
+
+	// Creates an instance of AVPlannedSegmentConfiguration specifying the duration of the planned segment.
+	InitWithDuration(duration coremedia.CMTime) AVPlannedSegmentConfiguration
+
+	// Topic: Inspecting the configuration
+
+	// The duration of this planned segment.
+	Duration() coremedia.CMTime
 }
 
 // Init initializes the instance.
@@ -93,3 +120,61 @@ func NewAVPlannedSegmentConfiguration() AVPlannedSegmentConfiguration {
 
 // Deprecated: use NewAVPlannedSegmentConfiguration instead.
 var NewPlannedSegmentConfiguration = NewAVPlannedSegmentConfiguration
+
+// Creates an instance of AVPlannedSegmentConfiguration specifying the
+// duration of the planned segment.
+//
+// duration: The total duration of this planned segment. If an empty edit is included,
+// this duration may be larger than the sum of the durations of the samples in
+// this planned segment.
+//
+// # Return Value
+//
+// An instance of AVPlannedSegmentConfiguration, or nil if initialization
+// fails.
+//
+// # Discussion
+//
+// The duration parameter must be numeric and greater than 0. Otherwise, the
+// initializer throws NSInvalidArgumentException.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentConfiguration/init(duration:)
+func NewAVPlannedSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedSegmentConfiguration {
+	instance := getAVPlannedSegmentConfigurationClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDuration:"), duration)
+	return AVPlannedSegmentConfigurationFromID(rv)
+}
+
+// Deprecated: use NewAVPlannedSegmentConfigurationWithDuration instead.
+var NewPlannedSegmentConfigurationWithDuration = NewAVPlannedSegmentConfigurationWithDuration
+
+// Creates an instance of AVPlannedSegmentConfiguration specifying the
+// duration of the planned segment.
+//
+// duration: The total duration of this planned segment. If an empty edit is included,
+// this duration may be larger than the sum of the durations of the samples in
+// this planned segment.
+//
+// # Return Value
+//
+// An instance of AVPlannedSegmentConfiguration, or nil if initialization
+// fails.
+//
+// # Discussion
+//
+// The duration parameter must be numeric and greater than 0. Otherwise, the
+// initializer throws NSInvalidArgumentException.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentConfiguration/init(duration:)
+func (p AVPlannedSegmentConfiguration) InitWithDuration(duration coremedia.CMTime) AVPlannedSegmentConfiguration {
+	rv := objc.Send[AVPlannedSegmentConfiguration](p.ID, objc.Sel("initWithDuration:"), duration)
+	return rv
+}
+
+// The duration of this planned segment.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentConfiguration/duration
+func (p AVPlannedSegmentConfiguration) Duration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("duration"))
+	return coremedia.CMTime(rv)
+}

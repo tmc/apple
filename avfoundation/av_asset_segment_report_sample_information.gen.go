@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,6 +47,7 @@ func (ac AVAssetSegmentReportSampleInformationClass) Alloc() AVAssetSegmentRepor
 //
 // # Inspecting the information
 //
+//   - [AVAssetSegmentReportSampleInformation.PresentationTimeStamp]: The presentation timestamp (PTS) of a sample.
 //   - [AVAssetSegmentReportSampleInformation.Offset]: The offset of a sample in the segment.
 //   - [AVAssetSegmentReportSampleInformation.Length]: The length of the sample data.
 //   - [AVAssetSegmentReportSampleInformation.IsSyncSample]: A Boolean value that indicates whether the sample is a key frame.
@@ -69,6 +71,7 @@ func AVAssetSegmentReportSampleInformationFromID(id objc.ID) AVAssetSegmentRepor
 //
 // # Inspecting the information
 //
+//   - [IAVAssetSegmentReportSampleInformation.PresentationTimeStamp]: The presentation timestamp (PTS) of a sample.
 //   - [IAVAssetSegmentReportSampleInformation.Offset]: The offset of a sample in the segment.
 //   - [IAVAssetSegmentReportSampleInformation.Length]: The length of the sample data.
 //   - [IAVAssetSegmentReportSampleInformation.IsSyncSample]: A Boolean value that indicates whether the sample is a key frame.
@@ -79,6 +82,8 @@ type IAVAssetSegmentReportSampleInformation interface {
 
 	// Topic: Inspecting the information
 
+	// The presentation timestamp (PTS) of a sample.
+	PresentationTimeStamp() coremedia.CMTime
 	// The offset of a sample in the segment.
 	Offset() int
 	// The length of the sample data.
@@ -108,6 +113,20 @@ func NewAVAssetSegmentReportSampleInformation() AVAssetSegmentReportSampleInform
 
 // Deprecated: use NewAVAssetSegmentReportSampleInformation instead.
 var NewAssetSegmentReportSampleInformation = NewAVAssetSegmentReportSampleInformation
+
+// The presentation timestamp (PTS) of a sample.
+//
+// # Discussion
+//
+// This timestamp may be different from the
+// [AVAssetSegmentTrackReport.EarliestPresentationTimeStamp] if the video’s
+// author encodes it using frame reordering.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetSegmentReportSampleInformation/presentationTimeStamp
+func (a AVAssetSegmentReportSampleInformation) PresentationTimeStamp() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("presentationTimeStamp"))
+	return coremedia.CMTime(rv)
+}
 
 // The offset of a sample in the segment.
 //

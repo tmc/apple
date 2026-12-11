@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -72,6 +73,8 @@ func (ac AVCapturePhotoSettingsClass) Alloc() AVCapturePhotoSettings {
 //
 //   - [AVCapturePhotoSettings.FlashMode]: A setting for whether to fire the flash when capturing photos.
 //   - [AVCapturePhotoSettings.SetFlashMode]
+//   - [AVCapturePhotoSettings.MaxPhotoDimensions]: The maximum resolution of the photo to capture.
+//   - [AVCapturePhotoSettings.SetMaxPhotoDimensions]
 //   - [AVCapturePhotoSettings.PhotoQualityPrioritization]: A setting that indicates how to prioritize photo quality against speed of photo delivery.
 //   - [AVCapturePhotoSettings.SetPhotoQualityPrioritization]
 //   - [AVCapturePhotoSettings.IsHighResolutionPhotoEnabled]: A Boolean value that specifies whether to capture still images at the highest resolution supported by the active device and format.
@@ -117,6 +120,8 @@ func AVCapturePhotoSettingsFromID(id objc.ID) AVCapturePhotoSettings {
 //
 //   - [IAVCapturePhotoSettings.FlashMode]: A setting for whether to fire the flash when capturing photos.
 //   - [IAVCapturePhotoSettings.SetFlashMode]
+//   - [IAVCapturePhotoSettings.MaxPhotoDimensions]: The maximum resolution of the photo to capture.
+//   - [IAVCapturePhotoSettings.SetMaxPhotoDimensions]
 //   - [IAVCapturePhotoSettings.PhotoQualityPrioritization]: A setting that indicates how to prioritize photo quality against speed of photo delivery.
 //   - [IAVCapturePhotoSettings.SetPhotoQualityPrioritization]
 //   - [IAVCapturePhotoSettings.IsHighResolutionPhotoEnabled]: A Boolean value that specifies whether to capture still images at the highest resolution supported by the active device and format.
@@ -152,6 +157,9 @@ type IAVCapturePhotoSettings interface {
 	// A setting for whether to fire the flash when capturing photos.
 	FlashMode() AVCaptureFlashMode
 	SetFlashMode(value AVCaptureFlashMode)
+	// The maximum resolution of the photo to capture.
+	MaxPhotoDimensions() coremedia.CMVideoDimensions
+	SetMaxPhotoDimensions(value coremedia.CMVideoDimensions)
 	// A setting that indicates how to prioritize photo quality against speed of photo delivery.
 	PhotoQualityPrioritization() AVCapturePhotoQualityPrioritization
 	SetPhotoQualityPrioritization(value AVCapturePhotoQualityPrioritization)
@@ -585,6 +593,29 @@ func (c AVCapturePhotoSettings) FlashMode() AVCaptureFlashMode {
 }
 func (c AVCapturePhotoSettings) SetFlashMode(value AVCaptureFlashMode) {
 	objc.Send[struct{}](c.ID, objc.Sel("setFlashMode:"), value)
+}
+
+// The maximum resolution of the photo to capture.
+//
+// # Discussion
+//
+// Setting a value specifies a maximum for the captured image. The dimensions
+// must match one of the dimensions returned by capture device’s active
+// format’s [supportedMaxPhotoDimensions], and be equal to or smaller than
+// the value of the photo outputs [AVCapturePhotoOutput.MaxPhotoDimensions].
+//
+// This property defaults to the smallest dimensions returned by
+// [supportedMaxPhotoDimensions].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoSettings/maxPhotoDimensions
+//
+// [supportedMaxPhotoDimensions]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/Format/supportedMaxPhotoDimensions
+func (c AVCapturePhotoSettings) MaxPhotoDimensions() coremedia.CMVideoDimensions {
+	rv := objc.Send[coremedia.CMVideoDimensions](c.ID, objc.Sel("maxPhotoDimensions"))
+	return coremedia.CMVideoDimensions(rv)
+}
+func (c AVCapturePhotoSettings) SetMaxPhotoDimensions(value coremedia.CMVideoDimensions) {
+	objc.Send[struct{}](c.ID, objc.Sel("setMaxPhotoDimensions:"), value)
 }
 
 // A setting that indicates how to prioritize photo quality against speed of

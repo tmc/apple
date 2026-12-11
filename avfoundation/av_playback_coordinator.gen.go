@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -72,6 +73,7 @@ func (ac AVPlaybackCoordinatorClass) Alloc() AVPlaybackCoordinator {
 // # Suspending state coordination
 //
 //   - [AVPlaybackCoordinator.BeginSuspensionForReason]: Tells the coordinator to stop sending playback commands temporarily when the playback object disconnects from the group activity.
+//   - [AVPlaybackCoordinator.ExpectedItemTimeAtHostTime]: Returns a time in the current item’s timeline that the coordinator expects to play at the specified host time.
 //
 // # Observing suspension reasons
 //
@@ -110,6 +112,7 @@ func AVPlaybackCoordinatorFromID(id objc.ID) AVPlaybackCoordinator {
 // # Suspending state coordination
 //
 //   - [IAVPlaybackCoordinator.BeginSuspensionForReason]: Tells the coordinator to stop sending playback commands temporarily when the playback object disconnects from the group activity.
+//   - [IAVPlaybackCoordinator.ExpectedItemTimeAtHostTime]: Returns a time in the current item’s timeline that the coordinator expects to play at the specified host time.
 //
 // # Observing suspension reasons
 //
@@ -140,6 +143,8 @@ type IAVPlaybackCoordinator interface {
 
 	// Tells the coordinator to stop sending playback commands temporarily when the playback object disconnects from the group activity.
 	BeginSuspensionForReason(suspensionReason AVCoordinatedPlaybackSuspensionReason) IAVCoordinatedPlaybackSuspension
+	// Returns a time in the current item’s timeline that the coordinator expects to play at the specified host time.
+	ExpectedItemTimeAtHostTime(hostClockTime coremedia.CMTime) coremedia.CMTime
 
 	// Topic: Observing suspension reasons
 
@@ -230,6 +235,21 @@ func (p AVPlaybackCoordinator) SetParticipantLimitForWaitingOutSuspensionsWithRe
 func (p AVPlaybackCoordinator) BeginSuspensionForReason(suspensionReason AVCoordinatedPlaybackSuspensionReason) IAVCoordinatedPlaybackSuspension {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("beginSuspensionForReason:"), objc.String(string(suspensionReason)))
 	return AVCoordinatedPlaybackSuspensionFromID(rv)
+}
+
+// Returns a time in the current item’s timeline that the coordinator
+// expects to play at the specified host time.
+//
+// hostClockTime: The host time to return a player item time for.
+//
+// # Return Value
+//
+// A time in the current item’s timeline.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlaybackCoordinator/expectedItemTime(atHostTime:)
+func (p AVPlaybackCoordinator) ExpectedItemTimeAtHostTime(hostClockTime coremedia.CMTime) coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("expectedItemTimeAtHostTime:"), hostClockTime)
+	return coremedia.CMTime(rv)
 }
 
 // The reasons that cause a coordinator to suspend playback.

@@ -3,9 +3,11 @@
 package avfoundation
 
 import (
+	"errors"
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -83,6 +85,9 @@ func (ac AVMutableMovieClass) Alloc() AVMutableMovie {
 //   - [AVMutableMovie.SetModified]
 //   - [AVMutableMovie.Timescale]: The time scale of the movie.
 //   - [AVMutableMovie.SetTimescale]
+//   - [AVMutableMovie.InterleavingPeriod]: A time period indicating the duration for interleaving runs of samples for each track.
+//   - [AVMutableMovie.SetInterleavingPeriod]
+//   - [AVMutableMovie.SetDefaultMediaDataStorage]: The default storage container for media data that you add to a movie.
 //
 // # Managing tracks
 //
@@ -91,6 +96,17 @@ func (ac AVMutableMovieClass) Alloc() AVMutableMovie {
 //   - [AVMutableMovie.AddMutableTracksCopyingSettingsFromTracksOptions]: Adds one or more empty tracks to the target movie and copies the track settings from the source tracks.
 //   - [AVMutableMovie.RemoveTrack]: Removes the specified track from the target movie.
 //
+// # Managing time ranges
+//
+//   - [AVMutableMovie.InsertEmptyTimeRange]: Adds an empty time range to a movie.
+//   - [AVMutableMovie.InsertTimeRangeOfAssetAtTimeCopySampleDataError]: Inserts all of the tracks in a specified time range of an asset into a movie.
+//   - [AVMutableMovie.ScaleTimeRangeToDuration]: Changes the duration of a time range in a movie.
+//   - [AVMutableMovie.RemoveTimeRange]: Removes the specified time range from a movie.
+//
+// # Accessing metadata
+//
+//   - [AVMutableMovie.SetMetadata]: An array of metadata items for all metadata identifiers for which a value is available.
+//
 // # Determining suitability
 //
 //   - [AVMutableMovie.IsPlayable]: A Boolean value that indicates whether the asset has playable content.
@@ -98,6 +114,12 @@ func (ac AVMutableMovieClass) Alloc() AVMutableMovie {
 //   - [AVMutableMovie.IsExportable]: A Boolean value that indicates whether you can export this asset using an export session.
 //   - [AVMutableMovie.IsComposable]: A Boolean value that indicates whether you can use the asset as a segment of a composition track.
 //   - [AVMutableMovie.IsCompatibleWithAirPlayVideo]: A Boolean value that indicates whether the asset is compatible with AirPlay Video.
+//
+// # Inspecting preferences
+//
+//   - [AVMutableMovie.SetPreferredRate]: The asset’s rate preference for playing its media.
+//   - [AVMutableMovie.SetPreferredVolume]: The asset’s volume preference for playing its audible media.
+//   - [AVMutableMovie.SetPreferredTransform]: The asset’s transform preference to apply to its visual content during presentation or processing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie
 //
@@ -131,6 +153,9 @@ func AVMutableMovieFromID(id objc.ID) AVMutableMovie {
 //   - [IAVMutableMovie.SetModified]
 //   - [IAVMutableMovie.Timescale]: The time scale of the movie.
 //   - [IAVMutableMovie.SetTimescale]
+//   - [IAVMutableMovie.InterleavingPeriod]: A time period indicating the duration for interleaving runs of samples for each track.
+//   - [IAVMutableMovie.SetInterleavingPeriod]
+//   - [IAVMutableMovie.SetDefaultMediaDataStorage]: The default storage container for media data that you add to a movie.
 //
 // # Managing tracks
 //
@@ -139,6 +164,17 @@ func AVMutableMovieFromID(id objc.ID) AVMutableMovie {
 //   - [IAVMutableMovie.AddMutableTracksCopyingSettingsFromTracksOptions]: Adds one or more empty tracks to the target movie and copies the track settings from the source tracks.
 //   - [IAVMutableMovie.RemoveTrack]: Removes the specified track from the target movie.
 //
+// # Managing time ranges
+//
+//   - [IAVMutableMovie.InsertEmptyTimeRange]: Adds an empty time range to a movie.
+//   - [IAVMutableMovie.InsertTimeRangeOfAssetAtTimeCopySampleDataError]: Inserts all of the tracks in a specified time range of an asset into a movie.
+//   - [IAVMutableMovie.ScaleTimeRangeToDuration]: Changes the duration of a time range in a movie.
+//   - [IAVMutableMovie.RemoveTimeRange]: Removes the specified time range from a movie.
+//
+// # Accessing metadata
+//
+//   - [IAVMutableMovie.SetMetadata]: An array of metadata items for all metadata identifiers for which a value is available.
+//
 // # Determining suitability
 //
 //   - [IAVMutableMovie.IsPlayable]: A Boolean value that indicates whether the asset has playable content.
@@ -146,6 +182,12 @@ func AVMutableMovieFromID(id objc.ID) AVMutableMovie {
 //   - [IAVMutableMovie.IsExportable]: A Boolean value that indicates whether you can export this asset using an export session.
 //   - [IAVMutableMovie.IsComposable]: A Boolean value that indicates whether you can use the asset as a segment of a composition track.
 //   - [IAVMutableMovie.IsCompatibleWithAirPlayVideo]: A Boolean value that indicates whether the asset is compatible with AirPlay Video.
+//
+// # Inspecting preferences
+//
+//   - [IAVMutableMovie.SetPreferredRate]: The asset’s rate preference for playing its media.
+//   - [IAVMutableMovie.SetPreferredVolume]: The asset’s volume preference for playing its audible media.
+//   - [IAVMutableMovie.SetPreferredTransform]: The asset’s transform preference to apply to its visual content during presentation or processing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie
 type IAVMutableMovie interface {
@@ -168,6 +210,11 @@ type IAVMutableMovie interface {
 	// The time scale of the movie.
 	Timescale() coremedia.CMTimeScale
 	SetTimescale(value coremedia.CMTimeScale)
+	// A time period indicating the duration for interleaving runs of samples for each track.
+	InterleavingPeriod() coremedia.CMTime
+	SetInterleavingPeriod(value coremedia.CMTime)
+	// The default storage container for media data that you add to a movie.
+	SetDefaultMediaDataStorage(value IAVMediaDataStorage)
 
 	// Topic: Managing tracks
 
@@ -179,6 +226,22 @@ type IAVMutableMovie interface {
 	AddMutableTracksCopyingSettingsFromTracksOptions(existingTracks []AVAssetTrack, options foundation.INSDictionary) []AVMutableMovieTrack
 	// Removes the specified track from the target movie.
 	RemoveTrack(track IAVMovieTrack)
+
+	// Topic: Managing time ranges
+
+	// Adds an empty time range to a movie.
+	InsertEmptyTimeRange(timeRange coremedia.CMTimeRange)
+	// Inserts all of the tracks in a specified time range of an asset into a movie.
+	InsertTimeRangeOfAssetAtTimeCopySampleDataError(timeRange coremedia.CMTimeRange, asset IAVAsset, startTime coremedia.CMTime, copySampleData bool) (bool, error)
+	// Changes the duration of a time range in a movie.
+	ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime)
+	// Removes the specified time range from a movie.
+	RemoveTimeRange(timeRange coremedia.CMTimeRange)
+
+	// Topic: Accessing metadata
+
+	// An array of metadata items for all metadata identifiers for which a value is available.
+	SetMetadata(value []AVMetadataItem)
 
 	// Topic: Determining suitability
 
@@ -192,6 +255,15 @@ type IAVMutableMovie interface {
 	IsComposable() bool
 	// A Boolean value that indicates whether the asset is compatible with AirPlay Video.
 	IsCompatibleWithAirPlayVideo() bool
+
+	// Topic: Inspecting preferences
+
+	// The asset’s rate preference for playing its media.
+	SetPreferredRate(value float32)
+	// The asset’s volume preference for playing its audible media.
+	SetPreferredVolume(value float32)
+	// The asset’s transform preference to apply to its visual content during presentation or processing.
+	SetPreferredTransform(value corefoundation.CGAffineTransform)
 }
 
 // Init initializes the instance.
@@ -564,6 +636,72 @@ func (m AVMutableMovie) RemoveTrack(track IAVMovieTrack) {
 	objc.Send[struct{}](m.ID, objc.Sel("removeTrack:"), track)
 }
 
+// Adds an empty time range to a movie.
+//
+// timeRange: The time range to be made empty.
+//
+// # Discussion
+//
+// You can’t add empty time ranges to the end of a movie.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/insertEmptyTimeRange(_:)
+func (m AVMutableMovie) InsertEmptyTimeRange(timeRange coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
+}
+
+// Inserts all of the tracks in a specified time range of an asset into a
+// movie.
+//
+// timeRange: The time range of the asset to be inserted.
+//
+// asset: An [AVAsset] object indicating the source of the inserted media. This value
+// can’t be `nil`.
+//
+// startTime: The time in the target movie at which the media is to be inserted.
+//
+// copySampleData: A Boolean value that indicates whether sample data is to be copied from the
+// source to the destination during edits.
+//
+// # Discussion
+//
+// This method may add new tracks to the target movie to ensure that all
+// tracks of the asset are represented in the inserted time range.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/insertTimeRange(_:of:at:copySampleData:)
+func (m AVMutableMovie) InsertTimeRangeOfAssetAtTimeCopySampleDataError(timeRange coremedia.CMTimeRange, asset IAVAsset, startTime coremedia.CMTime, copySampleData bool) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[bool](m.ID, objc.Sel("insertTimeRange:ofAsset:atTime:copySampleData:error:"), timeRange, asset, startTime, copySampleData, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("insertTimeRange:ofAsset:atTime:copySampleData:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+
+// Changes the duration of a time range in a movie.
+//
+// timeRange: The time range to be changed.
+//
+// duration: The new duration for the time range.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/scale(_:toDuration:)
+func (m AVMutableMovie) ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime) {
+	objc.Send[struct{}](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
+}
+
+// Removes the specified time range from a movie.
+//
+// timeRange: The time range to be removed.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/removeTimeRange(_:)
+func (m AVMutableMovie) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("removeTimeRange:"), timeRange)
+}
+
 // Returns a new mutable movie object from a movie stored in a data object.
 //
 // data: An [NSData] object that contains a movie header.
@@ -702,6 +840,36 @@ func (m AVMutableMovie) SetTimescale(value coremedia.CMTimeScale) {
 	objc.Send[struct{}](m.ID, objc.Sel("setTimescale:"), value)
 }
 
+// A time period indicating the duration for interleaving runs of samples for
+// each track.
+//
+// # Discussion
+//
+// Default value is `0.5` seconds.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/interleavingPeriod
+func (m AVMutableMovie) InterleavingPeriod() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("interleavingPeriod"))
+	return coremedia.CMTime(rv)
+}
+func (m AVMutableMovie) SetInterleavingPeriod(value coremedia.CMTime) {
+	objc.Send[struct{}](m.ID, objc.Sel("setInterleavingPeriod:"), value)
+}
+
+// SetDefaultMediaDataStorage sets the defaultMediaDataStorage property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/defaultMediaDataStorage
+func (m AVMutableMovie) SetDefaultMediaDataStorage(value IAVMediaDataStorage) {
+	objc.Send[struct{}](m.ID, objc.Sel("setDefaultMediaDataStorage:"), value)
+}
+
+// SetMetadata sets the metadata property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/metadata
+func (m AVMutableMovie) SetMetadata(value []AVMetadataItem) {
+	objc.Send[struct{}](m.ID, objc.Sel("setMetadata:"), objectivec.IObjectSliceToNSArray(value))
+}
+
 // A Boolean value that indicates whether the asset has playable content.
 //
 // # Discussion
@@ -769,4 +937,25 @@ func (m AVMutableMovie) IsComposable() bool {
 func (m AVMutableMovie) IsCompatibleWithAirPlayVideo() bool {
 	rv := objc.Send[bool](m.ID, objc.Sel("isCompatibleWithAirPlayVideo"))
 	return rv
+}
+
+// SetPreferredRate sets the preferredRate property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/preferredRate
+func (m AVMutableMovie) SetPreferredRate(value float32) {
+	objc.Send[struct{}](m.ID, objc.Sel("setPreferredRate:"), value)
+}
+
+// SetPreferredVolume sets the preferredVolume property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/preferredVolume
+func (m AVMutableMovie) SetPreferredVolume(value float32) {
+	objc.Send[struct{}](m.ID, objc.Sel("setPreferredVolume:"), value)
+}
+
+// SetPreferredTransform sets the preferredTransform property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/preferredTransform
+func (m AVMutableMovie) SetPreferredTransform(value corefoundation.CGAffineTransform) {
+	objc.Send[struct{}](m.ID, objc.Sel("setPreferredTransform:"), value)
 }

@@ -7,6 +7,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/coregraphics"
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -54,9 +55,14 @@ func (ac AVCaptionClass) Alloc() AVCaption {
 // caption may animate (for example, Karaoke lyrics) by rolling-up, changing
 // visibility, or using other dynamic styling.
 //
+// # Creating a caption
+//
+//   - [AVCaption.InitWithTextTimeRange]: Creates a caption that contains text and a time range.
+//
 // # Accessing text and timing
 //
 //   - [AVCaption.Text]: The caption text.
+//   - [AVCaption.TimeRange]: The time range over which the system presents the caption.
 //
 // # Accessing the region
 //
@@ -87,9 +93,14 @@ func AVCaptionFromID(id objc.ID) AVCaption {
 
 // An interface definition for the [AVCaption] class.
 //
+// # Creating a caption
+//
+//   - [IAVCaption.InitWithTextTimeRange]: Creates a caption that contains text and a time range.
+//
 // # Accessing text and timing
 //
 //   - [IAVCaption.Text]: The caption text.
+//   - [IAVCaption.TimeRange]: The time range over which the system presents the caption.
 //
 // # Accessing the region
 //
@@ -107,10 +118,17 @@ func AVCaptionFromID(id objc.ID) AVCaption {
 type IAVCaption interface {
 	objectivec.IObject
 
+	// Topic: Creating a caption
+
+	// Creates a caption that contains text and a time range.
+	InitWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption
+
 	// Topic: Accessing text and timing
 
 	// The caption text.
 	Text() string
+	// The time range over which the system presents the caption.
+	TimeRange() coremedia.CMTimeRange
 
 	// Topic: Accessing the region
 
@@ -176,6 +194,34 @@ func NewAVCaptionWithCoder(coder foundation.INSCoder) AVCaption {
 
 // Deprecated: use NewAVCaptionWithCoder instead.
 var NewCaptionWithCoder = NewAVCaptionWithCoder
+
+// Creates a caption that contains text and a time range.
+//
+// text: The text the caption displays.
+//
+// timeRange: The range of time when the caption is active.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(_:timeRange:)
+func NewAVCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption {
+	instance := getAVCaptionClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithText:timeRange:"), objc.String(text), timeRange)
+	return AVCaptionFromID(rv)
+}
+
+// Deprecated: use NewAVCaptionWithTextTimeRange instead.
+var NewCaptionWithTextTimeRange = NewAVCaptionWithTextTimeRange
+
+// Creates a caption that contains text and a time range.
+//
+// text: The text the caption displays.
+//
+// timeRange: The range of time when the caption is active.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(_:timeRange:)
+func (c AVCaption) InitWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption {
+	rv := objc.Send[AVCaption](c.ID, objc.Sel("initWithText:timeRange:"), objc.String(text), timeRange)
+	return rv
+}
 
 // Returns the background color at the index position.
 //
@@ -318,6 +364,23 @@ func (c AVCaption) EncodeWithCoder(coder foundation.INSCoder) {
 func (c AVCaption) Text() string {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("text"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// The time range over which the system presents the caption.
+//
+// # Discussion
+//
+// Apple iTT format only permits captions to have overlapping time ranges if
+// they’re associated with different regions.
+//
+// CEA608 closed caption time ranges can’t start with zero, because the
+// decoder needs transmission time. Align time ranges with the video frame
+// rate.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaption/timeRange
+func (c AVCaption) TimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](c.ID, objc.Sel("timeRange"))
+	return coremedia.CMTimeRange(rv)
 }
 
 // The region in which the caption exists.

@@ -62,14 +62,28 @@ func (ac AVSampleCursorClass) Alloc() AVSampleCursor {
 //
 // # Navigating samples
 //
+//   - [AVSampleCursor.StepByDecodeTimeWasPinned]: Moves the cursor by a given delta time on the decode timeline.
+//   - [AVSampleCursor.StepByPresentationTimeWasPinned]: Moves the cursor by a given delta time on the presentation timeline.
 //   - [AVSampleCursor.StepInDecodeOrderByCount]: Moves the cursor a given number of samples in decode order.
 //   - [AVSampleCursor.StepInPresentationOrderByCount]: Moves the cursor a given number of samples in presentation order.
 //
+// # Getting timestamps
+//
+//   - [AVSampleCursor.DecodeTimeStamp]: The decode timestamp of the sample at the current position of the cursor.
+//   - [AVSampleCursor.PresentationTimeStamp]: The presentation timestamp of the sample at the current position of the cursor.
+//
 // # Getting sample information
 //
+//   - [AVSampleCursor.CurrentChunkInfo]: A value that provides information about the chunk of samples to which the current sample belongs.
+//   - [AVSampleCursor.CurrentChunkStorageRange]: The sample range in the storage container to load together with the current sample as a chunk.
 //   - [AVSampleCursor.CurrentChunkStorageURL]: The URL of the storage container of the current sample and other samples to load in the same operation as a chunk.
+//   - [AVSampleCursor.CurrentSampleDependencyInfo]: The dependency information that describes relationships between a media sample and other media samples in the same sample sequence.
+//   - [AVSampleCursor.CurrentSampleDuration]: The decode duration of the sample at the cursor’s current position.
 //   - [AVSampleCursor.CurrentSampleIndexInChunk]: The index of the current sample within the chunk to which it belongs.
+//   - [AVSampleCursor.CurrentSampleStorageRange]: The offset and length of the current sample in the current chunk storage URL.
+//   - [AVSampleCursor.CurrentSampleSyncInfo]: The synchronization information for the current sample for consideration when resynchronizing a decoder.
 //   - [AVSampleCursor.CopyCurrentSampleFormatDescription]: Returns the format description of the sample at the cursor’s current position.
+//   - [AVSampleCursor.CurrentSampleAudioDependencyInfo]: The independent decodability information for the audio sample.
 //   - [AVSampleCursor.CurrentSampleDependencyAttachments]: A dictionary of dependency-related sample buffer attachments.
 //
 // # Accessing samples
@@ -102,14 +116,28 @@ func AVSampleCursorFromID(id objc.ID) AVSampleCursor {
 //
 // # Navigating samples
 //
+//   - [IAVSampleCursor.StepByDecodeTimeWasPinned]: Moves the cursor by a given delta time on the decode timeline.
+//   - [IAVSampleCursor.StepByPresentationTimeWasPinned]: Moves the cursor by a given delta time on the presentation timeline.
 //   - [IAVSampleCursor.StepInDecodeOrderByCount]: Moves the cursor a given number of samples in decode order.
 //   - [IAVSampleCursor.StepInPresentationOrderByCount]: Moves the cursor a given number of samples in presentation order.
 //
+// # Getting timestamps
+//
+//   - [IAVSampleCursor.DecodeTimeStamp]: The decode timestamp of the sample at the current position of the cursor.
+//   - [IAVSampleCursor.PresentationTimeStamp]: The presentation timestamp of the sample at the current position of the cursor.
+//
 // # Getting sample information
 //
+//   - [IAVSampleCursor.CurrentChunkInfo]: A value that provides information about the chunk of samples to which the current sample belongs.
+//   - [IAVSampleCursor.CurrentChunkStorageRange]: The sample range in the storage container to load together with the current sample as a chunk.
 //   - [IAVSampleCursor.CurrentChunkStorageURL]: The URL of the storage container of the current sample and other samples to load in the same operation as a chunk.
+//   - [IAVSampleCursor.CurrentSampleDependencyInfo]: The dependency information that describes relationships between a media sample and other media samples in the same sample sequence.
+//   - [IAVSampleCursor.CurrentSampleDuration]: The decode duration of the sample at the cursor’s current position.
 //   - [IAVSampleCursor.CurrentSampleIndexInChunk]: The index of the current sample within the chunk to which it belongs.
+//   - [IAVSampleCursor.CurrentSampleStorageRange]: The offset and length of the current sample in the current chunk storage URL.
+//   - [IAVSampleCursor.CurrentSampleSyncInfo]: The synchronization information for the current sample for consideration when resynchronizing a decoder.
 //   - [IAVSampleCursor.CopyCurrentSampleFormatDescription]: Returns the format description of the sample at the cursor’s current position.
+//   - [IAVSampleCursor.CurrentSampleAudioDependencyInfo]: The independent decodability information for the audio sample.
 //   - [IAVSampleCursor.CurrentSampleDependencyAttachments]: A dictionary of dependency-related sample buffer attachments.
 //
 // # Accessing samples
@@ -128,19 +156,44 @@ type IAVSampleCursor interface {
 
 	// Topic: Navigating samples
 
+	// Moves the cursor by a given delta time on the decode timeline.
+	StepByDecodeTimeWasPinned(deltaDecodeTime coremedia.CMTime, outWasPinned *bool) coremedia.CMTime
+	// Moves the cursor by a given delta time on the presentation timeline.
+	StepByPresentationTimeWasPinned(deltaPresentationTime coremedia.CMTime, outWasPinned *bool) coremedia.CMTime
 	// Moves the cursor a given number of samples in decode order.
 	StepInDecodeOrderByCount(stepCount int64) int64
 	// Moves the cursor a given number of samples in presentation order.
 	StepInPresentationOrderByCount(stepCount int64) int64
 
+	// Topic: Getting timestamps
+
+	// The decode timestamp of the sample at the current position of the cursor.
+	DecodeTimeStamp() coremedia.CMTime
+	// The presentation timestamp of the sample at the current position of the cursor.
+	PresentationTimeStamp() coremedia.CMTime
+
 	// Topic: Getting sample information
 
+	// A value that provides information about the chunk of samples to which the current sample belongs.
+	CurrentChunkInfo() AVSampleCursorChunkInfo
+	// The sample range in the storage container to load together with the current sample as a chunk.
+	CurrentChunkStorageRange() AVSampleCursorStorageRange
 	// The URL of the storage container of the current sample and other samples to load in the same operation as a chunk.
 	CurrentChunkStorageURL() foundation.NSURL
+	// The dependency information that describes relationships between a media sample and other media samples in the same sample sequence.
+	CurrentSampleDependencyInfo() AVSampleCursorDependencyInfo
+	// The decode duration of the sample at the cursor’s current position.
+	CurrentSampleDuration() coremedia.CMTime
 	// The index of the current sample within the chunk to which it belongs.
 	CurrentSampleIndexInChunk() int64
+	// The offset and length of the current sample in the current chunk storage URL.
+	CurrentSampleStorageRange() AVSampleCursorStorageRange
+	// The synchronization information for the current sample for consideration when resynchronizing a decoder.
+	CurrentSampleSyncInfo() AVSampleCursorSyncInfo
 	// Returns the format description of the sample at the cursor’s current position.
 	CopyCurrentSampleFormatDescription() coremedia.CMFormatDescriptionRef
+	// The independent decodability information for the audio sample.
+	CurrentSampleAudioDependencyInfo() AVSampleCursorAudioDependencyInfo
 	// A dictionary of dependency-related sample buffer attachments.
 	CurrentSampleDependencyAttachments() foundation.INSDictionary
 
@@ -180,6 +233,47 @@ func NewAVSampleCursor() AVSampleCursor {
 
 // Deprecated: use NewAVSampleCursor instead.
 var NewSampleCursor = NewAVSampleCursor
+
+// Moves the cursor by a given delta time on the decode timeline.
+//
+// deltaDecodeTime: The amount of time to move in the decode timeline.
+//
+// outWasPinned: The system sets the value of this pointer to true if the cursor reaches the
+// beginning or the end of the sample sequence before it reaches the requested
+// time. You may specify `nil` if you’re not interested in this information.
+//
+// # Return Value
+//
+// The amount of time the cursor was moved along the decode timeline. Because
+// sample cursors snap to sample boundaries when stepped, this value may not
+// be equal to the specified time delta even if the cursor wasn’t pinned.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/step(byDecodeTime:wasPinned:)
+func (s AVSampleCursor) StepByDecodeTimeWasPinned(deltaDecodeTime coremedia.CMTime, outWasPinned *bool) coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](s.ID, objc.Sel("stepByDecodeTime:wasPinned:"), deltaDecodeTime, outWasPinned)
+	return coremedia.CMTime(rv)
+}
+
+// Moves the cursor by a given delta time on the presentation timeline.
+//
+// deltaPresentationTime: The amount of time to move in the presentation timeline.
+//
+// outWasPinned: The system sets the value of this pointer to true if the cursor reaches the
+// beginning or the end of the sample sequence before it reaches the requested
+// time. You may specify `nil` if you’re not interested in this information.
+//
+// # Return Value
+//
+// The amount of time the cursor was moved along the presentation timeline.
+// Because sample cursors snap to sample boundaries when stepped, this value
+// may not be equal to the specified time delta even if the cursor was not
+// pinned.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/step(byPresentationTime:wasPinned:)
+func (s AVSampleCursor) StepByPresentationTimeWasPinned(deltaPresentationTime coremedia.CMTime, outWasPinned *bool) coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](s.ID, objc.Sel("stepByPresentationTime:wasPinned:"), deltaPresentationTime, outWasPinned)
+	return coremedia.CMTime(rv)
+}
 
 // Moves the cursor a given number of samples in decode order.
 //
@@ -301,6 +395,55 @@ func (s AVSampleCursor) ComparePositionInDecodeOrderWithPositionOfCursor(cursor 
 	return foundation.ComparisonResult(rv)
 }
 
+// The decode timestamp of the sample at the current position of the cursor.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/decodeTimeStamp
+func (s AVSampleCursor) DecodeTimeStamp() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](s.ID, objc.Sel("decodeTimeStamp"))
+	return coremedia.CMTime(rv)
+}
+
+// The presentation timestamp of the sample at the current position of the
+// cursor.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/presentationTimeStamp
+func (s AVSampleCursor) PresentationTimeStamp() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](s.ID, objc.Sel("presentationTimeStamp"))
+	return coremedia.CMTime(rv)
+}
+
+// A value that provides information about the chunk of samples to which the
+// current sample belongs.
+//
+// # Discussion
+//
+// If the media format that defines the sequence of samples doesn’t indicate
+// chunking of samples, the cursor considers each sample to belong to a chunk
+// of one sample only.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/currentChunkInfo
+func (s AVSampleCursor) CurrentChunkInfo() AVSampleCursorChunkInfo {
+	rv := objc.Send[AVSampleCursorChunkInfo](s.ID, objc.Sel("currentChunkInfo"))
+	return AVSampleCursorChunkInfo(rv)
+}
+
+// The sample range in the storage container to load together with the current
+// sample as a chunk.
+//
+// # Discussion
+//
+// If the current chunk isn’t stored contiguously in its storage container,
+// the property value’s [offset] is `-1`. In such cases use
+// [AVSampleBufferGenerator] to obtain the sample data.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/currentChunkStorageRange
+//
+// [offset]: https://developer.apple.com/documentation/AVFoundation/AVSampleCursorStorageRange/offset
+func (s AVSampleCursor) CurrentChunkStorageRange() AVSampleCursorStorageRange {
+	rv := objc.Send[AVSampleCursorStorageRange](s.ID, objc.Sel("currentChunkStorageRange"))
+	return AVSampleCursorStorageRange(rv)
+}
+
 // The URL of the storage container of the current sample and other samples to
 // load in the same operation as a chunk.
 //
@@ -315,12 +458,88 @@ func (s AVSampleCursor) CurrentChunkStorageURL() foundation.NSURL {
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 
+// The dependency information that describes relationships between a media
+// sample and other media samples in the same sample sequence.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/currentSampleDependencyInfo
+func (s AVSampleCursor) CurrentSampleDependencyInfo() AVSampleCursorDependencyInfo {
+	rv := objc.Send[AVSampleCursorDependencyInfo](s.ID, objc.Sel("currentSampleDependencyInfo"))
+	return AVSampleCursorDependencyInfo(rv)
+}
+
+// The decode duration of the sample at the cursor’s current position.
+//
+// # Discussion
+//
+// If the cursor needs to move past its current position to determine the
+// decode duration of the current sample, the value of this property is
+// [indefinite]. This condition can occur with streaming formats such as
+// MPEG-2 transport streams.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/currentSampleDuration
+//
+// [indefinite]: https://developer.apple.com/documentation/CoreMedia/CMTime/indefinite
+func (s AVSampleCursor) CurrentSampleDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](s.ID, objc.Sel("currentSampleDuration"))
+	return coremedia.CMTime(rv)
+}
+
 // The index of the current sample within the chunk to which it belongs.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/currentSampleIndexInChunk
 func (s AVSampleCursor) CurrentSampleIndexInChunk() int64 {
 	rv := objc.Send[int64](s.ID, objc.Sel("currentSampleIndexInChunk"))
 	return rv
+}
+
+// The offset and length of the current sample in the current chunk storage
+// URL.
+//
+// # Discussion
+//
+// If the current chunk isn’t stored contiguously in its storage container,
+// the property value’s [offset] is `-1`. In such cases use
+// [AVSampleBufferGenerator] to obtain the sample data.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/currentSampleStorageRange
+//
+// [offset]: https://developer.apple.com/documentation/AVFoundation/AVSampleCursorStorageRange/offset
+func (s AVSampleCursor) CurrentSampleStorageRange() AVSampleCursorStorageRange {
+	rv := objc.Send[AVSampleCursorStorageRange](s.ID, objc.Sel("currentSampleStorageRange"))
+	return AVSampleCursorStorageRange(rv)
+}
+
+// The synchronization information for the current sample for consideration
+// when resynchronizing a decoder.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/currentSampleSyncInfo
+func (s AVSampleCursor) CurrentSampleSyncInfo() AVSampleCursorSyncInfo {
+	rv := objc.Send[AVSampleCursorSyncInfo](s.ID, objc.Sel("currentSampleSyncInfo"))
+	return AVSampleCursorSyncInfo(rv)
+}
+
+// The independent decodability information for the audio sample.
+//
+// # Discussion
+//
+// To position a sample cursor at the first sample that the audio decoder
+// requires for a full refresh, move it back from the current sample until you
+// find a sample that meets the following criteria:
+//
+// - The value of its [audioSampleIsIndependentlyDecodable] property is true.
+// - The value of its [audioSamplePacketRefreshCount] property is greater than
+// or equal to the number of steps back you’ve taken.
+//
+// You don’t need to reposition the cursorif the current sample is
+// independently decodable with an [audioSamplePacketRefreshCount] of `0`.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/currentSampleAudioDependencyInfo
+//
+// [audioSampleIsIndependentlyDecodable]: https://developer.apple.com/documentation/AVFoundation/AVSampleCursorAudioDependencyInfo/audioSampleIsIndependentlyDecodable
+// [audioSamplePacketRefreshCount]: https://developer.apple.com/documentation/AVFoundation/AVSampleCursorAudioDependencyInfo/audioSamplePacketRefreshCount
+func (s AVSampleCursor) CurrentSampleAudioDependencyInfo() AVSampleCursorAudioDependencyInfo {
+	rv := objc.Send[AVSampleCursorAudioDependencyInfo](s.ID, objc.Sel("currentSampleAudioDependencyInfo"))
+	return AVSampleCursorAudioDependencyInfo(rv)
 }
 
 // A dictionary of dependency-related sample buffer attachments.

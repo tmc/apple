@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -54,6 +55,11 @@ func (ac AVPlayerLooperClass) Alloc() AVPlayerLooper {
 // looper automatically manages the looping playback of this content (see
 // example).
 //
+// # Creating a player looper
+//
+//   - [AVPlayerLooper.InitWithPlayerTemplateItemTimeRangeExistingItemsOrdering]: Creates a player looper that continuously plays the full duration of a player item while adhering to the specified ordering of existing items in the queue.
+//   - [AVPlayerLooper.InitWithPlayerTemplateItemTimeRange]: Creates a player looper that continuously plays the specified time range of a player item.
+//
 // # Configuring looping
 //
 //   - [AVPlayerLooper.LoopingPlayerItems]: An array containing replicas of the template player item used to accomplish the looping.
@@ -85,6 +91,11 @@ func AVPlayerLooperFromID(id objc.ID) AVPlayerLooper {
 
 // An interface definition for the [AVPlayerLooper] class.
 //
+// # Creating a player looper
+//
+//   - [IAVPlayerLooper.InitWithPlayerTemplateItemTimeRangeExistingItemsOrdering]: Creates a player looper that continuously plays the full duration of a player item while adhering to the specified ordering of existing items in the queue.
+//   - [IAVPlayerLooper.InitWithPlayerTemplateItemTimeRange]: Creates a player looper that continuously plays the specified time range of a player item.
+//
 // # Configuring looping
 //
 //   - [IAVPlayerLooper.LoopingPlayerItems]: An array containing replicas of the template player item used to accomplish the looping.
@@ -102,6 +113,13 @@ func AVPlayerLooperFromID(id objc.ID) AVPlayerLooper {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper
 type IAVPlayerLooper interface {
 	objectivec.IObject
+
+	// Topic: Creating a player looper
+
+	// Creates a player looper that continuously plays the full duration of a player item while adhering to the specified ordering of existing items in the queue.
+	InitWithPlayerTemplateItemTimeRangeExistingItemsOrdering(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange, itemOrdering AVPlayerLooperItemOrdering) AVPlayerLooper
+	// Creates a player looper that continuously plays the specified time range of a player item.
+	InitWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange) AVPlayerLooper
 
 	// Topic: Configuring looping
 
@@ -173,6 +191,174 @@ func NewAVPlayerLooperWithPlayerTemplateItem(player IAVQueuePlayer, itemToLoop I
 // Deprecated: use NewAVPlayerLooperWithPlayerTemplateItem instead.
 var NewPlayerLooperWithPlayerTemplateItem = NewAVPlayerLooperWithPlayerTemplateItem
 
+// Creates a player looper that continuously plays the specified time range of
+// a player item.
+//
+// player: The queue player to use for playback. The player must not be `nil`.
+//
+// itemToLoop: The player item to loop, which must not be `nil`.
+//
+// loopRange: The player item time range to loop. Passing a value of [invalid] is
+// equivalent to a time range of [0, player item’s duration].
+//
+// # Return Value
+//
+// An new instance of [AVPlayerLooper].
+//
+// # Discussion
+//
+// The player item you specify will be used as a template to generate at least
+// 3 player item replicas that will be inserted into the specified player’s
+// queue to accomplish the looping playback. As the player item will only be
+// used as a template, and not for actual playback, any changes you make to
+// the player item after initialization will not be reflected in the replicas.
+// If you need to explicitly configure the replica player items, such as
+// adding instances of [AVPlayerItemOutput] to them, you can access them
+// through the [AVPlayerLooper.LoopingPlayerItems] property.
+//
+// You should not modify the player’s queue while [AVPlayerLooper] is
+// performing looping playback. If you need to perform any additional
+// configuration of the player prior to playback, you should set its
+// [AVPlayer.Rate] to `0.0`, perform the required configuration, and then
+// begin playback once the configuration is complete.
+//
+// The [CMTimeRange] you specify will limit each item’s loop iteration to
+// playing within the specified time range. To loop the full duration of the
+// asset, specify a time range value of [invalid] for the `timeRange`
+// parameter. Time range looping will be accomplished by seeking to the time
+// range’s start time and setting player item’s
+// [AVPlayerItem.ForwardPlaybackEndTime] property on the looping item
+// replicas.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper/init(player:templateItem:timeRange:)
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
+// [CMTimeRange]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
+func NewAVPlayerLooperWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange) AVPlayerLooper {
+	instance := getAVPlayerLooperClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPlayer:templateItem:timeRange:"), player, itemToLoop, loopRange)
+	return AVPlayerLooperFromID(rv)
+}
+
+// Deprecated: use NewAVPlayerLooperWithPlayerTemplateItemTimeRange instead.
+var NewPlayerLooperWithPlayerTemplateItemTimeRange = NewAVPlayerLooperWithPlayerTemplateItemTimeRange
+
+// Creates a player looper that continuously plays the full duration of a
+// player item while adhering to the specified ordering of existing items in
+// the queue.
+//
+// player: A queue player to control playback.
+//
+// itemToLoop: A player item to loop.
+//
+// loopRange: The player item time range to loop. Passing a value of [invalid] is
+// equivalent to a time range of [0, player item’s duration].
+//
+// itemOrdering: A value that indicates whether the looper inserts replica items before or
+// after existing items in the specified queue player.
+//
+// # Discussion
+//
+// The player looper doesn’t use the player item you specify for playback,
+// and instead uses it as a template to create at least three player item
+// replicas that it uses for looping playback. Because the looper only uses
+// the player item as a template, any changes that you make to it after
+// initialization aren’t reflected in the looping playback.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper/init(player:templateItem:timeRange:existingItemsOrdering:)
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
+func NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange, itemOrdering AVPlayerLooperItemOrdering) AVPlayerLooper {
+	instance := getAVPlayerLooperClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPlayer:templateItem:timeRange:existingItemsOrdering:"), player, itemToLoop, loopRange, itemOrdering)
+	return AVPlayerLooperFromID(rv)
+}
+
+// Deprecated: use NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering instead.
+var NewPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering = NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering
+
+// Creates a player looper that continuously plays the full duration of a
+// player item while adhering to the specified ordering of existing items in
+// the queue.
+//
+// player: A queue player to control playback.
+//
+// itemToLoop: A player item to loop.
+//
+// loopRange: The player item time range to loop. Passing a value of [invalid] is
+// equivalent to a time range of [0, player item’s duration].
+//
+// itemOrdering: A value that indicates whether the looper inserts replica items before or
+// after existing items in the specified queue player.
+//
+// # Discussion
+//
+// The player looper doesn’t use the player item you specify for playback,
+// and instead uses it as a template to create at least three player item
+// replicas that it uses for looping playback. Because the looper only uses
+// the player item as a template, any changes that you make to it after
+// initialization aren’t reflected in the looping playback.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper/init(player:templateItem:timeRange:existingItemsOrdering:)
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
+func (p AVPlayerLooper) InitWithPlayerTemplateItemTimeRangeExistingItemsOrdering(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange, itemOrdering AVPlayerLooperItemOrdering) AVPlayerLooper {
+	rv := objc.Send[AVPlayerLooper](p.ID, objc.Sel("initWithPlayer:templateItem:timeRange:existingItemsOrdering:"), player, itemToLoop, loopRange, itemOrdering)
+	return rv
+}
+
+// Creates a player looper that continuously plays the specified time range of
+// a player item.
+//
+// player: The queue player to use for playback. The player must not be `nil`.
+//
+// itemToLoop: The player item to loop, which must not be `nil`.
+//
+// loopRange: The player item time range to loop. Passing a value of [invalid] is
+// equivalent to a time range of [0, player item’s duration].
+//
+// # Return Value
+//
+// An new instance of [AVPlayerLooper].
+//
+// # Discussion
+//
+// The player item you specify will be used as a template to generate at least
+// 3 player item replicas that will be inserted into the specified player’s
+// queue to accomplish the looping playback. As the player item will only be
+// used as a template, and not for actual playback, any changes you make to
+// the player item after initialization will not be reflected in the replicas.
+// If you need to explicitly configure the replica player items, such as
+// adding instances of [AVPlayerItemOutput] to them, you can access them
+// through the [AVPlayerLooper.LoopingPlayerItems] property.
+//
+// You should not modify the player’s queue while [AVPlayerLooper] is
+// performing looping playback. If you need to perform any additional
+// configuration of the player prior to playback, you should set its
+// [AVPlayer.Rate] to `0.0`, perform the required configuration, and then
+// begin playback once the configuration is complete.
+//
+// The [CMTimeRange] you specify will limit each item’s loop iteration to
+// playing within the specified time range. To loop the full duration of the
+// asset, specify a time range value of [invalid] for the `timeRange`
+// parameter. Time range looping will be accomplished by seeking to the time
+// range’s start time and setting player item’s
+// [AVPlayerItem.ForwardPlaybackEndTime] property on the looping item
+// replicas.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper/init(player:templateItem:timeRange:)
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
+// [CMTimeRange]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
+func (p AVPlayerLooper) InitWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange) AVPlayerLooper {
+	rv := objc.Send[AVPlayerLooper](p.ID, objc.Sel("initWithPlayer:templateItem:timeRange:"), player, itemToLoop, loopRange)
+	return rv
+}
+
 // Disables looping for the player queue.
 //
 // # Discussion
@@ -184,6 +370,56 @@ var NewPlayerLooperWithPlayerTemplateItem = NewAVPlayerLooperWithPlayerTemplateI
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper/disableLooping()
 func (p AVPlayerLooper) DisableLooping() {
 	objc.Send[struct{}](p.ID, objc.Sel("disableLooping"))
+}
+
+// Returns player looper that continuously plays the specified time range of a
+// player item.
+//
+// player: The queue player to use for playback. The player must not be `nil`.
+//
+// itemToLoop: The player item to loop, which must not be `nil`.
+//
+// loopRange: The player item time range to loop. Passing a value of [invalid] is
+// equivalent to a time range of [0, player item’s duration].
+//
+// # Return Value
+//
+// An new instance of [AVPlayerLooper].
+//
+// # Discussion
+//
+// The player item you specify will be used as a template to generate at least
+// 3 player item replicas that will be inserted into the specified player’s
+// queue to accomplish the looping playback. As the player item will only be
+// used as a template, and not for actual playback, any changes you make to
+// the player item after initialization will not be reflected in the replicas.
+// If you need to explicitly configure the replica player items, such as
+// adding instances of [AVPlayerItemOutput] to them, you can access them
+// through the [AVPlayerLooper.LoopingPlayerItems] property.
+//
+// You should not modify the player’s queue while [AVPlayerLooper] is
+// performing looping playback. If you need to perform any additional
+// configuration of the player prior to playback, you should set its
+// [AVPlayer.Rate] to `0.0`, perform the required configuration, and then
+// begin playback once the configuration is complete.
+//
+// The [CMTimeRange] you specify will limit each item’s loop iteration to
+// playing within the specified time range. To loop the full duration of the
+// asset, specify a time range value of [invalid] for the `timeRange`
+// parameter. Time range looping will be accomplished by seeking to the time
+// range’s start time and setting player item’s
+// [AVPlayerItem.ForwardPlaybackEndTime] property on the looping item
+// replicas.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper/playerLooperWithPlayer:templateItem:timeRange:
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
+// [CMTimeRange]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
+func (_AVPlayerLooperClass AVPlayerLooperClass) PlayerLooperWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange) AVPlayerLooper {
+	rv := objc.Send[objc.ID](objc.ID(_AVPlayerLooperClass.class), objc.Sel("playerLooperWithPlayer:templateItem:timeRange:"), player, itemToLoop, loopRange)
+	return AVPlayerLooperFromID(rv)
 }
 
 // An array containing replicas of the template player item used to accomplish

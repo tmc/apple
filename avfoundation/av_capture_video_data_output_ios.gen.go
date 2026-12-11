@@ -5,6 +5,7 @@
 package avfoundation
 
 import (
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 )
 
@@ -80,4 +81,28 @@ func (c AVCaptureVideoDataOutput) PreparesCellularRadioForNetworkConnection() bo
 }
 func (c AVCaptureVideoDataOutput) SetPreparesCellularRadioForNetworkConnection(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setPreparesCellularRadioForNetworkConnection:"), value)
+}
+
+// The minimum frame duration.
+//
+// # Discussion
+//
+// This property specifies the minimum duration of each video frame produced
+// by the video data output, placing a lower bound on the amount of time that
+// should separate consecutive frames. This is equivalent to the inverse of
+// the maximum frame rate. A value of [zero] or [invalid] indicates an
+// unlimited maximum frame rate.
+//
+// The default value is [invalid].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureVideoDataOutput/minFrameDuration
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func (c AVCaptureVideoDataOutput) MinFrameDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("minFrameDuration"))
+	return coremedia.CMTime(rv)
+}
+func (c AVCaptureVideoDataOutput) SetMinFrameDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](c.ID, objc.Sel("setMinFrameDuration:"), value)
 }

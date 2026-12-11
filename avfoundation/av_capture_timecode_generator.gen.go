@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -57,6 +58,10 @@ func (ac AVCaptureTimecodeGeneratorClass) Alloc() AVCaptureTimecodeGenerator {
 // Use the [AVCaptureTimecodeGenerator.StartSynchronizationWithTimecodeSource]
 // method to set up the desired timecode source.
 //
+// # Generating timecode
+//
+//   - [AVCaptureTimecodeGenerator.GenerateInitialTimecode]: Generates an initial timecode intended to be the first in a sequence.
+//
 // # Managing sources
 //
 //   - [AVCaptureTimecodeGenerator.CurrentSource]: The active timecode source used by [AVCaptureTimecodeGenerator](<https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecodeGenerator>) to maintain clock synchronization for accurate timecode generation.
@@ -69,6 +74,8 @@ func (ac AVCaptureTimecodeGeneratorClass) Alloc() AVCaptureTimecodeGenerator {
 //   - [AVCaptureTimecodeGenerator.SetSynchronizationTimeout]
 //   - [AVCaptureTimecodeGenerator.TimecodeAlignmentOffset]: The time offset, in seconds, applied to the generated timecode.
 //   - [AVCaptureTimecodeGenerator.SetTimecodeAlignmentOffset]
+//   - [AVCaptureTimecodeGenerator.TimecodeFrameDuration]: The frame duration that the generator will use to generate timecodes.
+//   - [AVCaptureTimecodeGenerator.SetTimecodeFrameDuration]
 //   - [AVCaptureTimecodeGenerator.SetDelegateQueue]: Assigns a delegate to receive real-time timecode updates and specifies a queue for callbacks.
 //
 // # Handling delegate callbacks
@@ -94,6 +101,10 @@ func AVCaptureTimecodeGeneratorFromID(id objc.ID) AVCaptureTimecodeGenerator {
 
 // An interface definition for the [AVCaptureTimecodeGenerator] class.
 //
+// # Generating timecode
+//
+//   - [IAVCaptureTimecodeGenerator.GenerateInitialTimecode]: Generates an initial timecode intended to be the first in a sequence.
+//
 // # Managing sources
 //
 //   - [IAVCaptureTimecodeGenerator.CurrentSource]: The active timecode source used by [AVCaptureTimecodeGenerator](<https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecodeGenerator>) to maintain clock synchronization for accurate timecode generation.
@@ -106,6 +117,8 @@ func AVCaptureTimecodeGeneratorFromID(id objc.ID) AVCaptureTimecodeGenerator {
 //   - [IAVCaptureTimecodeGenerator.SetSynchronizationTimeout]
 //   - [IAVCaptureTimecodeGenerator.TimecodeAlignmentOffset]: The time offset, in seconds, applied to the generated timecode.
 //   - [IAVCaptureTimecodeGenerator.SetTimecodeAlignmentOffset]
+//   - [IAVCaptureTimecodeGenerator.TimecodeFrameDuration]: The frame duration that the generator will use to generate timecodes.
+//   - [IAVCaptureTimecodeGenerator.SetTimecodeFrameDuration]
 //   - [IAVCaptureTimecodeGenerator.SetDelegateQueue]: Assigns a delegate to receive real-time timecode updates and specifies a queue for callbacks.
 //
 // # Handling delegate callbacks
@@ -116,6 +129,11 @@ func AVCaptureTimecodeGeneratorFromID(id objc.ID) AVCaptureTimecodeGenerator {
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecodeGenerator
 type IAVCaptureTimecodeGenerator interface {
 	objectivec.IObject
+
+	// Topic: Generating timecode
+
+	// Generates an initial timecode intended to be the first in a sequence.
+	GenerateInitialTimecode() AVCaptureTimecode
 
 	// Topic: Managing sources
 
@@ -134,6 +152,9 @@ type IAVCaptureTimecodeGenerator interface {
 	// The time offset, in seconds, applied to the generated timecode.
 	TimecodeAlignmentOffset() foundation.TimeInterval
 	SetTimecodeAlignmentOffset(value foundation.TimeInterval)
+	// The frame duration that the generator will use to generate timecodes.
+	TimecodeFrameDuration() coremedia.CMTime
+	SetTimecodeFrameDuration(value coremedia.CMTime)
 	// Assigns a delegate to receive real-time timecode updates and specifies a queue for callbacks.
 	SetDelegateQueue(delegate AVCaptureTimecodeGeneratorDelegate, callbackQueue dispatch.Queue)
 
@@ -166,6 +187,20 @@ func NewAVCaptureTimecodeGenerator() AVCaptureTimecodeGenerator {
 
 // Deprecated: use NewAVCaptureTimecodeGenerator instead.
 var NewCaptureTimecodeGenerator = NewAVCaptureTimecodeGenerator
+
+// Generates an initial timecode intended to be the first in a sequence.
+//
+// # Return Value
+//
+// A populated [AVCaptureTimecode] structure.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecodeGenerator/generateInitialTimecode()
+//
+// [AVCaptureTimecode]: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecode
+func (c AVCaptureTimecodeGenerator) GenerateInitialTimecode() AVCaptureTimecode {
+	rv := objc.Send[AVCaptureTimecode](c.ID, objc.Sel("generateInitialTimecode"))
+	return AVCaptureTimecode(rv)
+}
 
 // Synchronizes the generator with the specified timecode source.
 //
@@ -281,6 +316,17 @@ func (c AVCaptureTimecodeGenerator) TimecodeAlignmentOffset() foundation.TimeInt
 }
 func (c AVCaptureTimecodeGenerator) SetTimecodeAlignmentOffset(value foundation.TimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTimecodeAlignmentOffset:"), value)
+}
+
+// The frame duration that the generator will use to generate timecodes.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecodeGenerator/timecodeFrameDuration
+func (c AVCaptureTimecodeGenerator) TimecodeFrameDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("timecodeFrameDuration"))
+	return coremedia.CMTime(rv)
+}
+func (c AVCaptureTimecodeGenerator) SetTimecodeFrameDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](c.ID, objc.Sel("setTimecodeFrameDuration:"), value)
 }
 
 // The delegate that receives timecode updates from the timecode generator.

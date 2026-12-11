@@ -4,7 +4,9 @@ package avfoundation
 
 import (
 	"sync"
+	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -51,6 +53,12 @@ func (ac AVVideoCompositionLayerInstructionClass) Alloc() AVVideoCompositionLaye
 //
 //   - [AVVideoCompositionLayerInstruction.TrackID]: The track identifier of the source track to which the compositor will apply the instruction.
 //
+// # Getting opacity, transform, and cropping ramps
+//
+//   - [AVVideoCompositionLayerInstruction.GetCropRectangleRampForTimeStartCropRectangleEndCropRectangleTimeRange]: Obtains the crop rectangle ramp that includes the specified time.
+//   - [AVVideoCompositionLayerInstruction.GetOpacityRampForTimeStartOpacityEndOpacityTimeRange]: Obtains the opacity ramp that includes a specified time.
+//   - [AVVideoCompositionLayerInstruction.GetTransformRampForTimeStartTransformEndTransformTimeRange]: Obtains the transform ramp that includes a specified time.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionLayerInstruction
 type AVVideoCompositionLayerInstruction struct {
 	objectivec.Object
@@ -73,6 +81,12 @@ func AVVideoCompositionLayerInstructionFromID(id objc.ID) AVVideoCompositionLaye
 //
 //   - [IAVVideoCompositionLayerInstruction.TrackID]: The track identifier of the source track to which the compositor will apply the instruction.
 //
+// # Getting opacity, transform, and cropping ramps
+//
+//   - [IAVVideoCompositionLayerInstruction.GetCropRectangleRampForTimeStartCropRectangleEndCropRectangleTimeRange]: Obtains the crop rectangle ramp that includes the specified time.
+//   - [IAVVideoCompositionLayerInstruction.GetOpacityRampForTimeStartOpacityEndOpacityTimeRange]: Obtains the opacity ramp that includes a specified time.
+//   - [IAVVideoCompositionLayerInstruction.GetTransformRampForTimeStartTransformEndTransformTimeRange]: Obtains the transform ramp that includes a specified time.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionLayerInstruction
 type IAVVideoCompositionLayerInstruction interface {
 	objectivec.IObject
@@ -81,6 +95,15 @@ type IAVVideoCompositionLayerInstruction interface {
 
 	// The track identifier of the source track to which the compositor will apply the instruction.
 	TrackID() coremedia.CMPersistentTrackID
+
+	// Topic: Getting opacity, transform, and cropping ramps
+
+	// Obtains the crop rectangle ramp that includes the specified time.
+	GetCropRectangleRampForTimeStartCropRectangleEndCropRectangleTimeRange(time coremedia.CMTime, startCropRectangle *corefoundation.CGRect, endCropRectangle *corefoundation.CGRect, timeRange *coremedia.CMTimeRange) bool
+	// Obtains the opacity ramp that includes a specified time.
+	GetOpacityRampForTimeStartOpacityEndOpacityTimeRange(time coremedia.CMTime, timeRange *coremedia.CMTimeRange) (float32, float32, bool)
+	// Obtains the transform ramp that includes a specified time.
+	GetTransformRampForTimeStartTransformEndTransformTimeRange(time coremedia.CMTime, startTransform *corefoundation.CGAffineTransform, endTransform *corefoundation.CGAffineTransform, timeRange *coremedia.CMTimeRange) bool
 
 	InitWithCoder(coder foundation.INSCoder) AVVideoCompositionLayerInstruction
 	EncodeWithCoder(coder foundation.INSCoder)
@@ -117,6 +140,108 @@ func NewAVVideoCompositionLayerInstructionWithCoder(coder foundation.INSCoder) A
 
 // Deprecated: use NewAVVideoCompositionLayerInstructionWithCoder instead.
 var NewVideoCompositionLayerInstructionWithCoder = NewAVVideoCompositionLayerInstructionWithCoder
+
+// Obtains the crop rectangle ramp that includes the specified time.
+//
+// time: If a ramp with a time range that contains the specified time has been set,
+// information about the effective ramp for that time is supplied. Otherwise,
+// information about the first ramp that starts after the specified time is
+// supplied.
+//
+// startCropRectangle: A pointer to a [CGRect] to receive the starting crop rectangle value for
+// the crop rectangle ramp.
+//
+// May be NULL.
+//
+// endCropRectangle: A pointer to a [CGRect] to receive the ending crop rectangle value for the
+// crop rectangle ramp.
+//
+// This value may be [NULL].
+//
+// timeRange: A pointer to a [CMTimeRange] to receive the time range of the crop
+// rectangle ramp.
+//
+// This value may be [NULL].
+//
+// # Return Value
+//
+// false will be returned if the specified time is beyond the duration of the
+// last crop rectangle ramp that has been set.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionLayerInstruction/getCropRectangleRamp(for:startCropRectangle:endCropRectangle:timeRange:)
+func (v AVVideoCompositionLayerInstruction) GetCropRectangleRampForTimeStartCropRectangleEndCropRectangleTimeRange(time coremedia.CMTime, startCropRectangle *corefoundation.CGRect, endCropRectangle *corefoundation.CGRect, timeRange *coremedia.CMTimeRange) bool {
+	rv := objc.Send[bool](v.ID, objc.Sel("getCropRectangleRampForTime:startCropRectangle:endCropRectangle:timeRange:"), time, unsafe.Pointer(startCropRectangle), unsafe.Pointer(endCropRectangle), unsafe.Pointer(timeRange))
+	return rv
+}
+
+// Obtains the opacity ramp that includes a specified time.
+//
+// time: If a ramp with a time range that contains the specified time has been set,
+// information about the effective ramp for that time is supplied. Otherwise,
+// information about the first ramp that starts after the specified time is
+// supplied.
+//
+// startOpacity: A pointer to a float to receive the starting opacity value for the opacity
+// ramp.
+//
+// This value may be [NULL].
+//
+// endOpacity: A pointer to a float to receive the ending opacity value for the opacity
+// ramp.
+//
+// This value may be [NULL].
+//
+// timeRange: A pointer to a [CMTimeRange] to receive the time range of the opacity ramp.
+//
+// This value may be [NULL].
+//
+// # Return Value
+//
+// true if values are returned successfully, otherwise false. false is
+// returned if `time` is beyond the duration of the last opacity ramp that has
+// been set.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionLayerInstruction/getOpacityRamp(for:startOpacity:endOpacity:timeRange:)
+func (v AVVideoCompositionLayerInstruction) GetOpacityRampForTimeStartOpacityEndOpacityTimeRange(time coremedia.CMTime, timeRange *coremedia.CMTimeRange) (float32, float32, bool) {
+	var startOpacity float32
+	var endOpacity float32
+	rv := objc.Send[bool](v.ID, objc.Sel("getOpacityRampForTime:startOpacity:endOpacity:timeRange:"), time, unsafe.Pointer(&startOpacity), unsafe.Pointer(&endOpacity), timeRange)
+	return startOpacity, endOpacity, rv
+}
+
+// Obtains the transform ramp that includes a specified time.
+//
+// time: If a ramp with a time range that contains the specified time has been set,
+// information about the effective ramp for that time is supplied. Otherwise,
+// information about the first ramp that starts after the specified time is
+// supplied.
+//
+// startTransform: A pointer to a float to receive the starting transform value for the
+// transform ramp.
+//
+// This value may be [NULL].
+//
+// endTransform: A pointer to a float to receive the ending transform value for the
+// transform ramp.
+//
+// This value may be [NULL].
+//
+// timeRange: A pointer to a [CMTimeRange] to receive the time range of the transform
+// ramp.
+//
+// This value may be [NULL].
+//
+// # Return Value
+//
+// true if values are returned successfully, otherwise false. false is
+// returned if `time` is beyond the duration of the last transform ramp that
+// has been set.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionLayerInstruction/getTransformRamp(for:start:end:timeRange:)
+func (v AVVideoCompositionLayerInstruction) GetTransformRampForTimeStartTransformEndTransformTimeRange(time coremedia.CMTime, startTransform *corefoundation.CGAffineTransform, endTransform *corefoundation.CGAffineTransform, timeRange *coremedia.CMTimeRange) bool {
+	rv := objc.Send[bool](v.ID, objc.Sel("getTransformRampForTime:startTransform:endTransform:timeRange:"), time, unsafe.Pointer(startTransform), unsafe.Pointer(endTransform), unsafe.Pointer(timeRange))
+	return rv
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionLayerInstruction/init(coder:)
 func (v AVVideoCompositionLayerInstruction) InitWithCoder(coder foundation.INSCoder) AVVideoCompositionLayerInstruction {

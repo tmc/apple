@@ -94,6 +94,8 @@ func (ac AVAssetWriterInputClass) Alloc() AVAssetWriterInput {
 //
 //   - [AVAssetWriterInput.PreferredMediaChunkAlignment]: The boundary, in bytes, for aligning media chunks.
 //   - [AVAssetWriterInput.SetPreferredMediaChunkAlignment]
+//   - [AVAssetWriterInput.PreferredMediaChunkDuration]: The duration to use for each chunk of sample data in the output file.
+//   - [AVAssetWriterInput.SetPreferredMediaChunkDuration]
 //   - [AVAssetWriterInput.SampleReferenceBaseURL]: The base URL sample references are relative to.
 //   - [AVAssetWriterInput.SetSampleReferenceBaseURL]
 //   - [AVAssetWriterInput.MediaDataLocation]: Specifies how the input lays out and interleaves media data.
@@ -178,6 +180,8 @@ func AVAssetWriterInputFromID(id objc.ID) AVAssetWriterInput {
 //
 //   - [IAVAssetWriterInput.PreferredMediaChunkAlignment]: The boundary, in bytes, for aligning media chunks.
 //   - [IAVAssetWriterInput.SetPreferredMediaChunkAlignment]
+//   - [IAVAssetWriterInput.PreferredMediaChunkDuration]: The duration to use for each chunk of sample data in the output file.
+//   - [IAVAssetWriterInput.SetPreferredMediaChunkDuration]
 //   - [IAVAssetWriterInput.SampleReferenceBaseURL]: The base URL sample references are relative to.
 //   - [IAVAssetWriterInput.SetSampleReferenceBaseURL]
 //   - [IAVAssetWriterInput.MediaDataLocation]: Specifies how the input lays out and interleaves media data.
@@ -259,6 +263,9 @@ type IAVAssetWriterInput interface {
 	// The boundary, in bytes, for aligning media chunks.
 	PreferredMediaChunkAlignment() int
 	SetPreferredMediaChunkAlignment(value int)
+	// The duration to use for each chunk of sample data in the output file.
+	PreferredMediaChunkDuration() coremedia.CMTime
+	SetPreferredMediaChunkDuration(value coremedia.CMTime)
 	// The base URL sample references are relative to.
 	SampleReferenceBaseURL() foundation.NSURL
 	SetSampleReferenceBaseURL(value foundation.NSURL)
@@ -939,6 +946,38 @@ func (a AVAssetWriterInput) PreferredMediaChunkAlignment() int {
 }
 func (a AVAssetWriterInput) SetPreferredMediaChunkAlignment(value int) {
 	objc.Send[struct{}](a.ID, objc.Sel("setPreferredMediaChunkAlignment:"), value)
+}
+
+// The duration to use for each chunk of sample data in the output file.
+//
+// # Discussion
+//
+// This property supports file types that support media chunk alignment, such
+// as QuickTime Movie files. Chunk duration can influence the granularity of
+// the I/O the system performs when reading a media file; for example, during
+// playback. A larger chunk duration can result in fewer reads from disk, at
+// the potential expense of a higher memory footprint.
+//
+// A chunk contains one or more samples. The total duration of the samples in
+// a chunk is no greater than the preferred chunk duration, or the duration of
+// a single sample if the sample’s duration is greater than this preferred
+// chunk duration.
+//
+// The default value is [invalid], which means that the input chooses an
+// appropriate default value. It’s an error to set a chunk duration that’s
+// negative or nonnumeric.
+//
+// You can’t set this value after writing starts.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/preferredMediaChunkDuration
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (a AVAssetWriterInput) PreferredMediaChunkDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("preferredMediaChunkDuration"))
+	return coremedia.CMTime(rv)
+}
+func (a AVAssetWriterInput) SetPreferredMediaChunkDuration(value coremedia.CMTime) {
+	objc.Send[struct{}](a.ID, objc.Sel("setPreferredMediaChunkDuration:"), value)
 }
 
 // The base URL sample references are relative to.
